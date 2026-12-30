@@ -2,6 +2,8 @@ import { Target } from "lucide-react";
 import WorkedExampleCard from "@/app/guide/_components/WorkedExampleCard";
 import { PresentRegistry } from "@/components/present/PresentRegistry";
 import type { WorkedExample } from "@/lib/guide/loadWorkedExamples";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import CheckpointSelfScore from "./CheckpointSelfScore";
 import BlockText from "@/components/math/BlockText";
 import KatexRenderer from "@/components/math/KatexRenderer";
@@ -16,6 +18,7 @@ type Props = {
   subtopicSlug: string;
   chapterSlug: string;
   subjectRoute: string;
+  lang?: NotesLang;
 };
 
 /**
@@ -35,7 +38,9 @@ export default function SubtopicMasteryCheckpoint({
   subtopicSlug,
   chapterSlug,
   subjectRoute,
+  lang = "en",
 }: Props) {
+  const t = notesText(lang);
   if (questions.length === 0) return null;
 
   return (
@@ -47,11 +52,10 @@ export default function SubtopicMasteryCheckpoint({
         />
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-emerald-900 dark:text-emerald-100">
-            Mastery check — {questions.length} interleaved questions
+            {t.masteryHeading(questions.length)}
           </h2>
           <p className="mt-1 font-serif text-sm leading-relaxed text-emerald-900/80 dark:text-emerald-100/80">
-            Try each one before clicking. Questions are interleaved across the
-            concepts above, not grouped — interleaving sharpens transfer.
+            {t.masteryLine}
           </p>
         </div>
       </header>
@@ -61,7 +65,7 @@ export default function SubtopicMasteryCheckpoint({
       <PresentRegistry>
         <div className="space-y-4">
           {questions.map((q, i) => (
-            <WorkedExampleCard key={q.id} rank={i + 1} example={q} visualSurface="notes" />
+            <WorkedExampleCard key={q.id} rank={i + 1} example={q} visualSurface="notes" lang={lang} />
           ))}
         </div>
       </PresentRegistry>
@@ -71,6 +75,7 @@ export default function SubtopicMasteryCheckpoint({
         subtopicSlug={subtopicSlug}
         chapterSlug={chapterSlug}
         subjectRoute={subjectRoute}
+        lang={lang}
       />
     </section>
   );
@@ -81,12 +86,12 @@ export default function SubtopicMasteryCheckpoint({
  * blurred behind the sign-in wall (PracticeGate `preview`). No buttons: it is
  * decoration, and the real check opens on sign-in.
  */
-export function CheckpointPreview({ question, total }: { question: WorkedExample; total: number }) {
+export function CheckpointPreview({ question, total, lang = "en" }: { question: WorkedExample; total: number; lang?: NotesLang }) {
   return (
     <div className="space-y-3">
       <p className="flex items-center gap-2 text-sm font-semibold text-emerald-800 dark:text-emerald-200">
         <Target className="h-4 w-4" aria-hidden />
-        Mastery check: {total} questions
+        {notesText(lang).masteryPreview(total)}
       </p>
       <div className="font-serif text-[15px] leading-relaxed">
         <BlockText text={question.text} />

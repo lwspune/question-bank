@@ -6,18 +6,23 @@
  * uses), so the database row and the file can be compared by hash alone.
  */
 import { createHash } from "node:crypto";
+import { contentFileName, parseContentFileName } from "./contentFiles";
+import type { NotesAltLang } from "./translation";
 
 export type PublishRow = {
   subjectRoute: string;
   chapterSlug: string;
+  /** Set on a chapter in a second language, which goes to `notes_chapter_translations` (0397). */
+  lang?: NotesAltLang;
   text: string;
   sha256: string;
   /** The chapter's summary (migration 0379, src/lib/notes/chapterMeta.ts) and its hash; absent for callers that give none. */
   metaText?: string;
   metaSha256?: string;
 };
-export type RemoteChapter = { subjectRoute: string; chapterSlug: string; sha256: string; metaSha256?: string | null };
+export type RemoteChapter = { subjectRoute: string; chapterSlug: string; lang?: NotesAltLang; sha256: string; metaSha256?: string | null };
 export type ChapterKey = { subjectRoute: string; chapterSlug: string };
+export type RowKey = ChapterKey & { lang?: NotesAltLang };
 
 export type NotesPublishPlan = {
   inserts: PublishRow[];
@@ -26,15 +31,13 @@ export type NotesPublishPlan = {
   metaUpdates: PublishRow[];
   unchanged: number;
   /** Rows for chapters the registry no longer has. Deleted only with --prune. */
-  removals: ChapterKey[];
+  removals: RowKey[];
 };
-
-const FILE = /^([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/;
 
 export const sha256Hex = (text: string) => createHash("sha256").update(text, "utf8").digest("hex");
 
-const keyOf = (k: ChapterKey) => `${k.subjectRoute}/${k.chapterSlug}`;
-const byKey = (a: ChapterKey, b: ChapterKey) => keyOf(a).localeCompare(keyOf(b));
+const keyOf = (k: RowKey) => contentFileName(k.subjectRoute, k.chapterSlug, k.lang);
+const byKey = (a: RowKey, b: RowKey) => keyOf(a).localeCompare(keyOf(b));
 
 /**
  * The rows to publish, from the content files' map (name -> text, buildContentFiles). Throws on
@@ -50,11 +53,12 @@ export function publishRowsFromFiles(files: ReadonlyMap<string, string>, metas?:
     }
   };
   for (const [name, text] of files) {
-    const m = FILE.exec(name);
-    if (!m) throw new Error(`notes publish: "${name}" is not a chapter file name (<subject>/<chapter>.json)`);
+    const f = parseContentFileName(name);
+    if (!f) throw new Error(`notes publish: "${name}" is not a chapter file name (<subject>/<chapter>.json)`);
     assertStoredUnchanged(name, text, "text");
-    const row: PublishRow = { subjectRoute: m[1], chapterSlug: m[2], text, sha256: sha256Hex(text) };
-    if (metas) {
+    const row: PublishRow = { subjectRoute: f.subjectRoute, chapterSlug: f.chapterSlug, ...(f.lang === "en" ? {} : { lang: f.lang }), text, sha256: sha256Hex(text) };
+    // The summary is the English chapter's: V's lists read names and structure, which a translation shares.
+    if (metas && f.lang === "en") {
       const metaText = metas.get(name);
       if (metaText === undefined) throw new Error(`notes publish ${name}: no summary for this chapter`);
       assertStoredUnchanged(name, metaText, "summary");
@@ -83,14 +87,17 @@ export function planNotesPublish(local: readonly PublishRow[], remote: readonly 
   }
   const removals = remote
     .filter((r) => !localKeys.has(keyOf(r)))
-    .map(({ subjectRoute, chapterSlug }) => ({ subjectRoute, chapterSlug }))
+    .map(({ subjectRoute, chapterSlug, lang }) => ({ subjectRoute, chapterSlug, ...(lang ? { lang } : {}) }))
     .sort(byKey);
   return { inserts, updates, metaUpdates, unchanged, removals };
 }
 
-/** The chapters whose pages a publish changed: every row written, and every row deleted when pruned. */
+/**
+ * The chapters whose pages a publish changed: every row written, and every row deleted when pruned.
+ * Once each: a chapter's refresh covers its pages in every language (refreshPaths.ts).
+ */
 export function chaptersToRefresh(plan: NotesPublishPlan, opts: { pruned: boolean }): ChapterKey[] {
-  const keys = [...plan.inserts, ...plan.updates].map(({ subjectRoute, chapterSlug }) => ({ subjectRoute, chapterSlug }));
-  if (opts.pruned) keys.push(...plan.removals);
-  return keys.sort(byKey);
+  const rows: RowKey[] = [...plan.inserts, ...plan.updates, ...(opts.pruned ? plan.removals : [])];
+  const keys = new Map(rows.map(({ subjectRoute, chapterSlug }) => [`${subjectRoute}/${chapterSlug}`, { subjectRoute, chapterSlug }]));
+  return [...keys.values()].sort(byKey);
 }

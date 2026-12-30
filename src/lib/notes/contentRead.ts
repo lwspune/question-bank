@@ -21,8 +21,8 @@ export type ContentSet = "notes" | "gallery";
 
 const OVERRIDE: Record<ContentSet, string> = { notes: "NOTES_CONTENT_DIR", gallery: "GALLERY_CONTENT_DIR" };
 
-/** "<slug>.json" or "<slug>/<slug>.json": a chapter or subject file, nothing that could leave the folder. */
-const CONTENT_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?\.json$/;
+/** "<slug>.json" or "<slug>/<slug>.json" (a chapter in Marathi: "<slug>.mr.json"), nothing that could leave the folder. */
+const CONTENT_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?(?:\.mr)?\.json$/;
 
 /** What the Workers static-assets binding offers (`env.ASSETS`). */
 export type AssetsBinding = { fetch(input: Request | string): Promise<Response> };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Flame, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import type { YearChoice, YearChoiceKey } from "@/lib/pyqs/yearChoices";
 import { topicYearsQuery } from "@/lib/pyqs/topicRequest";
 import { yearsBetween } from "@/lib/pyqs/yearChoices";
 import { topicsHeading } from "@/lib/pyqs/topics";
+import { PYQS_CONTINUE_EVENT } from "@/lib/pyqs/continueTap";
 import type { AltLang } from "@/lib/i18n/bilingual";
 import { QuestionLangSwitch } from "@/components/i18n/BilingualText";
 import ChapterTopics, { type ChapterTopic } from "./ChapterTopics";
@@ -87,6 +88,18 @@ export default function ChapterQuestions({
   });
   const [busy, setBusy] = useState<YearChoiceKey | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
+
+  // Continue in "Your progress": its topic and count are over all years, so a
+  // year view goes back to All years first.
+  const [continueTapped, setContinueTapped] = useState(false);
+  useEffect(() => {
+    const go = () => {
+      setPicked("all");
+      setContinueTapped(true);
+    };
+    window.addEventListener(PYQS_CONTINUE_EVENT, go);
+    return () => window.removeEventListener(PYQS_CONTINUE_EVENT, go);
+  }, []);
 
   async function pick(c: YearChoice) {
     if (views[c.key]) {
@@ -200,7 +213,6 @@ export default function ChapterQuestions({
           </div>
         </div>
       )}
-      {heading && <h2 className="mb-2 mt-5 text-ui font-semibold text-muted-foreground">{heading}</h2>}
       {view.topics.length === 0 ? (
         <p className="rounded-md border p-6 text-muted-foreground">
           No questions from these years yet.
@@ -208,6 +220,9 @@ export default function ChapterQuestions({
       ) : (
         <ChapterTopics
           key={picked}
+          heading={heading}
+          continueTapped={continueTapped}
+          onContinued={() => setContinueTapped(false)}
           topics={view.topics}
           chapter={chapter}
           resourcesById={view.resourcesById}

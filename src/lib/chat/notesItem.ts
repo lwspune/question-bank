@@ -14,6 +14,7 @@
  * Pure. Spec: tests/chat-notes-item.test.ts.
  */
 import type { SubtopicNote } from "@/app/notes/_types";
+import type { NotesAltLang } from "@/lib/notes/translation";
 import type { CardQuestion } from "./questionCard";
 
 export type NotesItemRef = { concept: string; item: "self" } | { concept: string; item: "practice"; index: number };
@@ -50,12 +51,13 @@ export function parseNotesRefKey(key: string | null | undefined): NotesItemRef |
   return parseNotesItemRef(m[2] === "self" ? { concept: m[1], item: "self" } : { concept: m[1], item: "practice", index: Number(m[2]) });
 }
 
-/** A notes subtopic page (/notes/<subject>/<chapter>/<subtopic>): its chapter key and subtopic slug. */
-export function notesPageOf(pagePath: string | null): { key: string; subtopic: string } | null {
+/** A notes subtopic page (/notes/<subject>/<chapter>/<subtopic>, or the same in Marathi with /mr after it): its chapter key, subtopic slug and language. */
+export function notesPageOf(pagePath: string | null): { key: string; subtopic: string; lang?: NotesAltLang } | null {
   if (!pagePath) return null;
   const parts = pagePath.split(/[?#]/)[0].split("/").filter(Boolean);
+  const lang = parts.length === 5 && parts[4] === "mr" ? parts.pop() : undefined;
   if (parts.length !== 4 || parts[0] !== "notes" || !parts.slice(1).every((p) => SLUG_RE.test(p))) return null;
-  return { key: `${parts[1]}/${parts[2]}`, subtopic: parts[3] };
+  return { key: `${parts[1]}/${parts[2]}`, subtopic: parts[3], ...(lang ? { lang: "mr" as const } : {}) };
 }
 
 /** The chapter keys the generated loader map must cover, in registry order. */

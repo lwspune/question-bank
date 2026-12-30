@@ -875,6 +875,12 @@ export type SubtopicNote = {
 
 export type ChapterNote = {
   chapterName: string;
+  /**
+   * A translated chapter only (src/lib/notes/translation.ts): the names a page SHOWS.
+   * `chapterName` stays the bank's own English name, which every lookup needs.
+   */
+  displayName?: string;
+  displaySubject?: string;
   title: string;
   /**
    * The chapter-page hero opener. It is read by someone who has already chosen

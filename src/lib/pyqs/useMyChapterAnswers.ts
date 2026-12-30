@@ -36,10 +36,17 @@ function load(chapterId: string, kind: "pyq" | "practice"): Promise<MyAnswer[] |
       subtopicId: (r.subtopic_id as string | null) ?? null,
       isRight: (r.is_right as boolean | null) ?? null,
       chose: (r.chose as string | null) ?? null,
+      lastAt: r.last_at,
     }));
   })();
   cache.set(key, { at: Date.now(), p });
   return p;
+}
+
+/** The answers as they are now, for a tap on Continue: some were given on this page after it loaded. */
+export function readMyChapterAnswers(chapterId: string, kind: "pyq" | "practice"): Promise<MyAnswer[] | null> {
+  cache.delete(`${chapterId}:${kind}`);
+  return load(chapterId, kind);
 }
 
 export function useMyChapterAnswers(chapterId: string, kind: "pyq" | "practice"): MyAnswer[] | null {

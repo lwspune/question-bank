@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import { cn } from "@/lib/utils";
 import { activeSectionId, readingProgress } from "@/lib/notes/readingProgress";
 
@@ -61,7 +63,7 @@ export function NotesReadingProgress() {
   );
 }
 
-export function NotesOnThisPage({ items }: { items: { id: string; label: string }[] }) {
+export function NotesOnThisPage({ items, lang = "en" }: { items: { id: string; label: string }[]; lang?: NotesLang }) {
   const [active, setActive] = useState<string | null>(items[0]?.id ?? null);
   useScrollFrame(
     useStableCallback(() => {
@@ -77,9 +79,9 @@ export function NotesOnThisPage({ items }: { items: { id: string; label: string 
 
   if (items.length === 0) return null;
   return (
-    <nav aria-label="On this page" className="sticky top-24">
+    <nav aria-label={notesText(lang).onThisPage} className="sticky top-24">
       <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        On this page
+        {notesText(lang).onThisPage}
       </p>
       <ol className="space-y-1 border-l">
         {items.map((it, i) => {

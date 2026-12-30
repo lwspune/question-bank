@@ -1,0 +1,45 @@
+/**
+ * The `.ts` text of every translated chapter, already laid over its English chapter.
+ *
+ * For development, tests, the build's content files and the publisher. A production page never
+ * imports this: it reads `notes_chapter_translations` or the deploy's file (chapterSource.ts).
+ */
+import type { ChapterContent } from "./contentFiles";
+import { applyTranslation, type ChapterTranslation, type NotesAltLang } from "./translation";
+import { NOTES_TRANSLATIONS } from "./translationIndex";
+
+const LOADERS: Record<string, () => Promise<ChapterTranslation>> = {
+  "mpsc-group-b-c-history/history-of-maharashtra/mr": () =>
+    import("@/app/notes/mpsc-group-b-c-history/history-of-maharashtra/_data/mr").then((m) => m.default),
+};
+
+export const TRANSLATION_LOADER_KEYS = Object.keys(LOADERS);
+
+/** One chapter in `lang`, or null when it has no translation. Throws when it does not match the English. */
+export async function loadTranslatedChapter(
+  subjectRoute: string,
+  chapterSlug: string,
+  lang: NotesAltLang,
+  english: ChapterContent,
+): Promise<ChapterContent | null> {
+  const key = `${subjectRoute}/${chapterSlug}/${lang}`;
+  const load = LOADERS[key];
+  return load ? applyTranslation(english, await load(), key) : null;
+}
+
+export type TranslatedChapter = ChapterContent & { subjectRoute: string; chapterSlug: string; lang: NotesAltLang };
+
+/** Every translated chapter among `chapters` (the English registry), for the content files and the publisher. */
+export async function loadAllTranslations(
+  chapters: readonly (ChapterContent & { subjectRoute: string; chapterSlug: string })[],
+): Promise<TranslatedChapter[]> {
+  const out: TranslatedChapter[] = [];
+  for (const t of NOTES_TRANSLATIONS) {
+    const en = chapters.find((c) => c.subjectRoute === t.subjectRoute && c.chapterSlug === t.chapterSlug);
+    if (!en) continue;
+    const content = await loadTranslatedChapter(t.subjectRoute, t.chapterSlug, t.lang, { chapter: en.chapter, notes: en.notes });
+    if (!content) throw new Error(`${t.subjectRoute}/${t.chapterSlug}: listed in translationIndex.ts with no loader in translationSource.ts`);
+    out.push({ subjectRoute: t.subjectRoute, chapterSlug: t.chapterSlug, lang: t.lang, ...content });
+  }
+  return out;
+}

@@ -22,6 +22,8 @@ type Props = {
   description: string;
   /** Optional ISO date if the page was meaningfully updated after PUBLISHED. */
   dateModified?: string;
+  /** The page's language; English unless the page is written in another. */
+  inLanguage?: string;
 };
 
 export default function GuideJsonLd({
@@ -30,6 +32,7 @@ export default function GuideJsonLd({
   headline,
   description,
   dateModified,
+  inLanguage = "en-IN",
 }: Props) {
   const url = `${SITE_URL}${path}`;
   const base = {
@@ -39,7 +42,7 @@ export default function GuideJsonLd({
     name: headline,
     description,
     url,
-    inLanguage: "en-IN",
+    inLanguage,
     isPartOf: {
       "@type": "WebSite",
       name: PUBLISHER_NAME,

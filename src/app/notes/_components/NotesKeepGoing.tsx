@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import type { NavLink } from "@/lib/notes/keepGoing";
 
 /**
@@ -13,6 +15,7 @@ export default function NotesKeepGoing({
   prev,
   className = "mt-12",
   variant = "card",
+  lang = "en",
 }: {
   next: NavLink | null;
   prev: NavLink | null;
@@ -24,10 +27,11 @@ export default function NotesKeepGoing({
    * link with the same words as the card. A topic page keeps the card.
    */
   variant?: "card" | "primary";
+  lang?: NotesLang;
 }) {
   if (!next && !prev) return null;
   return (
-    <nav aria-label="Keep going" className={className}>
+    <nav aria-label={notesText(lang).keepGoing} className={className}>
       {next && variant === "primary" && (
         <Link
           href={next.href}

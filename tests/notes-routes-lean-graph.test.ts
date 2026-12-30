@@ -26,12 +26,13 @@ function readRepoFile(rel: string): string | null {
 }
 
 /**
- * The generated loader is the ONE allowed gateway: its `import()`s become one lazy chunk per
+ * The loader maps are the ONLY allowed gateways: its `import()`s become one lazy chunk per
  * chapter, loaded only when that chapter renders. Read it as a leaf so its targets do not count;
  * any OTHER path to the corpus is the regression this test exists for.
  */
-const GATEWAY = "src/lib/notes/chapterLoaders.generated.ts";
-const read = (rel: string) => (rel === GATEWAY ? (readRepoFile(rel) === null ? null : "") : readRepoFile(rel));
+// The translations' own loader map (2026-12-30) is reached only inside chapterSource's dev-only branch.
+const GATEWAYS = new Set(["src/lib/notes/chapterLoaders.generated.ts", "src/lib/notes/translationSource.ts"]);
+const read = (rel: string) => (GATEWAYS.has(rel) ? (readRepoFile(rel) === null ? null : "") : readRepoFile(rel));
 
 const isCorpus = (f: string) => f === "src/lib/notes/chapters.ts" || f.includes("/_data/") || f.startsWith("src/lib/sites/imat/notes/");
 
@@ -40,6 +41,9 @@ describe("notes routes stay lean", () => {
     "src/app/notes/_components/notesRoutes.tsx",
     "src/app/notes/[slug]/[chapterSlug]/page.tsx",
     "src/app/notes/[slug]/[chapterSlug]/[subtopicSlug]/page.tsx",
+    "src/app/notes/[slug]/[chapterSlug]/mr/page.tsx",
+    "src/app/notes/[slug]/[chapterSlug]/[subtopicSlug]/mr/page.tsx",
+    "src/app/notes/_components/NotesLangSwitch.tsx",
     "src/app/notes/_components/NotesChapterLanding.tsx",
     "src/app/notes/_components/NotesSubtopicPage.tsx",
     // The /board chapter page links to its notes (2026-11-23) through the index, never the corpus.

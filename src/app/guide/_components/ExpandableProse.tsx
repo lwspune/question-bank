@@ -32,9 +32,12 @@ type Props = {
    * is 6-8 lines on a wide screen but ~16 on a phone.
    */
   mobileOnly?: boolean;
+  /** The control's words; a page in another language passes its own. */
+  moreLabel?: string;
+  lessLabel?: string;
 };
 
-export default function ExpandableProse({ text, className, mobileOnly }: Props) {
+export default function ExpandableProse({ text, className, mobileOnly, moreLabel = "Read more", lessLabel = "Show less" }: Props) {
   const [expanded, setExpanded] = useState(false);
   /**
    * Starts TRUE so the control is in the server-rendered HTML.
@@ -91,7 +94,7 @@ export default function ExpandableProse({ text, className, mobileOnly }: Props) 
             mobileOnly && "sm:hidden"
           )}
         >
-          {expanded ? "Show less" : "Read more"}
+          {expanded ? lessLabel : moreLabel}
           <ChevronDown
             className={cn("h-3.5 w-3.5 transition-transform", expanded && "rotate-180")}
             aria-hidden

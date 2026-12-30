@@ -4,11 +4,14 @@ import { useState } from "react";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import BlockText from "@/components/math/BlockText";
 import { ChevronDown, Lightbulb, NotebookPen } from "lucide-react";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import type { AuthoredExample } from "@/app/notes/_types";
 
 type Props = {
   example: AuthoredExample;
   presentMode?: boolean;
+  lang?: NotesLang;
 };
 
 /**
@@ -19,7 +22,8 @@ type Props = {
  * Distinct from WorkedExampleCard (which renders a bank PYQ with options +
  * reveal logic). KaTeX-aware everywhere.
  */
-export default function WorkedExampleAuthored({ example, presentMode }: Props) {
+export default function WorkedExampleAuthored({ example, presentMode, lang = "en" }: Props) {
+  const t = notesText(lang);
   const [showSolution, setShowSolution] = useState(false);
 
   return (
@@ -41,7 +45,7 @@ export default function WorkedExampleAuthored({ example, presentMode }: Props) {
           className={presentMode ? "h-5 w-5" : "h-3.5 w-3.5"}
           aria-hidden
         />
-        Worked example
+        {t.workedExample}
       </p>
 
       <div
@@ -61,7 +65,7 @@ export default function WorkedExampleAuthored({ example, presentMode }: Props) {
           className="mt-4 inline-flex items-center gap-1.5 rounded-md border bg-background px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
         >
           <ChevronDown className="h-3.5 w-3.5" aria-hidden />
-          Show solution
+          {t.showSolution}
         </button>
       ) : (
         <>
@@ -92,7 +96,7 @@ export default function WorkedExampleAuthored({ example, presentMode }: Props) {
               aria-hidden
             />
             <span className="font-semibold text-emerald-800 dark:text-emerald-200">
-              Answer:
+              {t.answerColon}
             </span>
             <span className="font-serif text-emerald-900 dark:text-emerald-100">
               <KatexRenderer text={example.answer} />

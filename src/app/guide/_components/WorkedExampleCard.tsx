@@ -21,9 +21,11 @@ import ZoomableImage from "@/components/question/ZoomableImage";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import type { WorkedExample } from "@/lib/guide/loadWorkedExamples";
-import { HintButton, HintPanel, HINT_AFTER_MCQ, HINT_AFTER_OPEN, useCardHint } from "@/components/question/CardHint";
+import { HintButton, HintPanel, HINT_AFTER_OPEN, useCardHint } from "@/components/question/CardHint";
 import { hintOutcome, showHintButton } from "@/lib/questions/cardHint";
 import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import { workedAnswerMode } from "@/lib/guide/workedAnswer";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -36,6 +38,8 @@ type Props = {
    * visual's events: answers and the daily limit still count as "guide".
    */
   visualSurface?: "guide" | "notes";
+  /** The language of the page around it (a Marathi notes page): the card's own words follow. */
+  lang?: NotesLang;
 };
 
 /**
@@ -61,7 +65,8 @@ type Props = {
  * button opens the model answer, or the keyed value, straight away, as the bank
  * card does (workedAnswerMode).
  */
-export default function WorkedExampleCard({ rank, example, visualSurface = "guide" }: Props) {
+export default function WorkedExampleCard({ rank, example, visualSurface = "guide", lang = "en" }: Props) {
+  const t = notesText(lang);
   const [picked, setPicked] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
@@ -87,7 +92,7 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
 
   const mode = workedAnswerMode(example);
   const hasPanel = mode.kind === "numeric" || !!example.solution;
-  const panelTitle = mode.kind === "model" ? "Model answer" : mode.kind === "numeric" ? "Answer" : "Solution";
+  const panelTitle = mode.kind === "model" ? "Model answer" : mode.kind === "numeric" ? "Answer" : t.solution;
 
   const reveal = async (label: string | null) => {
     lastLabelRef.current = label;
@@ -138,14 +143,14 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
                 DIFFICULTY_PILL[example.difficulty]
               )}
             >
-              {DIFFICULTY_LABEL[example.difficulty]}
+              {(t.difficulty ?? DIFFICULTY_LABEL)[example.difficulty]}
             </span>
           </div>
           <PresentButton question={presentable} order={rank} surface="guide" />
         </div>
 
         <p className="text-xs text-muted-foreground">
-          <span className="font-semibold tabular-nums text-foreground">Example {rank}</span>
+          <span className="font-semibold tabular-nums text-foreground">{t.example} {rank}</span>
           {path && <span> · {path}</span>}
         </p>
 
@@ -210,13 +215,13 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
                     {showCorrect && (
                       <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                         <Check className="h-3.5 w-3.5" aria-hidden />
-                        Correct
+                        {t.correct}
                       </span>
                     )}
                     {showWrong && (
                       <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold text-red-700 dark:text-red-300">
                         <X className="h-3.5 w-3.5" aria-hidden />
-                        Your pick
+                        {t.yourPick}
                       </span>
                     )}
                   </button>
@@ -243,7 +248,7 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
         )}
 
         {hintVisible && cardHint.open && example.hint && (
-          <HintPanel id={hintPanelId} hints={[{ text: example.hint }]} after={mode.kind === "options" ? HINT_AFTER_MCQ.replace("Show solution", "Show answer") : HINT_AFTER_OPEN} />
+          <HintPanel id={hintPanelId} hints={[{ text: example.hint }]} after={mode.kind === "options" ? t.hintAfter : HINT_AFTER_OPEN} />
         )}
 
         {showSolution && hasPanel && (
@@ -293,7 +298,7 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
 
         {revealed && mode.kind === "options" && !example.solution && correct && (
           <p className="text-xs italic text-muted-foreground">
-            No worked solution recorded for this question. The correct answer is {correct.label}.
+            {t.noSolution(correct.label)}
           </p>
         )}
 
@@ -306,7 +311,7 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
               className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Eye className="h-4 w-4" aria-hidden />
-              {mode.kind === "model" ? "Show model answer" : "Show answer"}
+              {mode.kind === "model" ? "Show model answer" : t.showAnswer}
             </button>
           ) : (
             hasPanel && (
@@ -320,7 +325,11 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
                   className={cn("h-4 w-4 transition-transform", showSolution && "rotate-180")}
                   aria-hidden
                 />
-                {showSolution ? `Hide ${panelTitle.toLowerCase()}` : `Show ${panelTitle.toLowerCase()}`}
+                {mode.kind === "options"
+                  ? showSolution
+                    ? t.hidePanel
+                    : t.showPanel
+                  : `${showSolution ? "Hide" : "Show"} ${panelTitle.toLowerCase()}`}
               </button>
             )
           )}
