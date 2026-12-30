@@ -2,7 +2,7 @@ import type { ChapterTranslation } from "@/lib/notes/translation";
 import { ENVIRONMENT_MR } from "./environment";
 
 /** Environment in Marathi. Names are spelled as MPSC's own Marathi print spells them. */
-const ENVIRONMENT_MR: ChapterTranslation = {
+const ENVIRONMENT_CHAPTER_MR: ChapterTranslation = {
   name: "पर्यावरण",
   subject: "MPSC गट ब व गट क सामान्य विज्ञान",
   title: "पर्यावरण: MPSC गट ब व गट क सामान्य विज्ञान",
@@ -15,4 +15,4 @@ const ENVIRONMENT_MR: ChapterTranslation = {
   },
 };
 
-export default ENVIRONMENT_MR;
+export default ENVIRONMENT_CHAPTER_MR;
