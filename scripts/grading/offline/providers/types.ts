@@ -1,6 +1,6 @@
 import type { Job, Raw } from "../api";
 
-export type ProviderName = "anthropic" | "openai" | "deepseek";
+export type ProviderName = "anthropic" | "openai" | "deepseek" | "session";
 
 /** What every request of a run is sent with. effort null = the field is left out. */
 export type Settings = { model: string; effort: string | null; maxTokens: number };

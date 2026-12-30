@@ -23,6 +23,11 @@
  * that is stopped, or started with --no-wait, picks up its batches next time.
  * Student names never go to the API: requests are numbered.
  *
+ * --session (2026-12-30): no API at all. A Claude session writes each sheet's
+ * answer.json (the shape the API answers in) after reading its pages; this
+ * prepares the pages, then checks, draws and reports exactly as for an API
+ * answer. Run it again after each edit: only changed answers are redone.
+ *
  * --resplit (2026-12-28): sheets graded before two-page photos were split get
  * their pages split now and every mark moved onto the page it sat on; marks and
  * report are rebuilt from the answer they were graded with. No API call, no cost.
@@ -75,6 +80,8 @@ type StudentState = {
   total?: number;
   checkThese?: string[];
   blankPages?: number[];
+  /** --session: the answer.json these marks came from; a changed file is marked again. */
+  answerHash?: string;
 };
 type ClassState = {
   scheme: "none" | "drafted" | "approved";
@@ -146,6 +153,7 @@ function main() {
     if (!exam || !subject) fail('--chapters needs --exam="<bank exam name>" and --subject=<name>');
     return ctx.chapters(exam, subject);
   }
+  if (flag("session")) return ctx.session();
   return flag("resplit") ? ctx.resplit() : ctx.go();
 }
 
@@ -156,7 +164,7 @@ function main() {
  */
 function chooseGrader(state: State, existing: boolean): Provider {
   const was = { provider: state.provider ?? "anthropic", model: state.model };
-  const provider = providerFor(flagValue("provider") ?? was.provider);
+  const provider = providerFor(flag("session") ? "session" : (flagValue("provider") ?? was.provider));
   const same = existing && provider.name === was.provider;
   const model = flagValue("model") ?? (same ? was.model : provider.defaultModel);
   if (!model) fail(`${provider.label} needs --model=<name>: model names change too often to keep a default here. Take it from ${provider.label}'s models page.`);
@@ -219,8 +227,49 @@ class Run {
     return `${this.provider.label} ${s.model}${s.effort ? `, effort ${s.effort}` : ""}`;
   }
 
+  /** --session: mark from the answer.json files a session wrote. Calls no API. */
+  async session() {
+    log(`Grader: ${this.provider.label}. Work folder: ${this.work}`);
+    this.approve();
+    for (const c of this.classes) {
+      const cs = this.state.classes[c.name];
+      if (cs.scheme !== "approved") {
+        log(existsSync(this.schemePath(c)) ? `${c.name}: scheme.json waits for --approve.` : `${c.name}: write the marking scheme to ${this.schemePath(c)}, then run again with --approve.`);
+      }
+      for (const s of c.students) {
+        const st = cs.students[s.name];
+        const dir = this.studentDir(c, s);
+        const answerPath = join(dir, "answer.json");
+        if (!existsSync(join(dir, "pages", "pages.json"))) {
+          const pages = this.prepare(dir, join(this.root, ...s.path), s.scans, false);
+          log(`  ${s.name}: ${pages.length} page(s) ready in ${join(dir, "grid")}`);
+        }
+        if (!existsSync(answerPath)) {
+          log(`  ${s.name}: to mark. Write ${answerPath}`);
+          continue;
+        }
+        if (cs.scheme !== "approved") continue;
+        const text = readFileSync(answerPath, "utf8");
+        // The scheme counts too: marks checked against an older one are checked again.
+        const hash = sha256(text + cs.approvedHash);
+        if (st.status === "graded" && st.answerHash === hash) continue;
+        const done = this.markSheet(c, s, st, JSON.parse(text) as ModelGrade);
+        if (!done.ok) {
+          Object.assign(st, { status: "pending", errors: done.errors, total: undefined });
+          log(`! ${s.name}: fix answer.json:\n${done.errors.map((e) => `    - ${e}`).join("\n")}`);
+          continue;
+        }
+        st.answerHash = hash;
+        log(`  ${s.name}: ${done.total}/${done.max}. Look at every page in ${join(dir, "preview")}`);
+      }
+    }
+    this.save();
+    this.writeWorkbook();
+  }
+
   async go() {
     const p = this.provider;
+    if (p.name === "session") fail("This test is marked in a session: run it with --session (or --fresh with --provider= to grade it all again by API).");
     log(`Grader: ${this.grader()}, ${this.oneByOne ? "one sheet at a time (full price)" : `one batch (${Math.round((1 - p.batchDiscount!) * 100)}% off)`}. Work folder: ${this.work}`);
     if (!this.dry && !this.state.price) {
       fail(`No price for ${this.state.model}: pass --price=IN,OUT[,CACHED] in dollars per million tokens, from ${p.label}'s pricing page. The run keeps count of what it spends.`);
