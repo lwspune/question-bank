@@ -1,5 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import type { ReferenceTable } from "@/app/notes/_types";
 
 type Props = {
@@ -10,6 +12,7 @@ type Props = {
    * the core teaching slot.
    */
   compact?: boolean;
+  lang?: NotesLang;
 };
 
 /**
@@ -23,7 +26,8 @@ type Props = {
  * key terms (`**audible**`) directly in the data. Column headers stay
  * plain text — `notes-latex-audit` enforces no LaTeX leaks there.
  */
-export default function ReferenceTableBlock({ table, compact = false }: Props) {
+export default function ReferenceTableBlock({ table, compact = false, lang = "en" }: Props) {
+  const t = notesText(lang);
   const cellClass = compact
     ? "px-3 py-1.5 text-sm font-serif text-foreground"
     : "px-4 py-2.5 font-serif text-foreground";
@@ -72,11 +76,11 @@ export default function ReferenceTableBlock({ table, compact = false }: Props) {
                         <a
                           href={`/browse?ids=${row.pyqExampleId}`}
                           className="ml-2 inline-flex items-center gap-0.5 rounded-md border border-brand/30 bg-brand/5 px-1.5 py-0.5 align-middle text-[10px] font-medium text-brand-accent hover:bg-brand/10"
-                          aria-label="Featured PYQ for this row"
-                          title="Open the past-year question that tests this row"
+                          aria-label={t.rowQuestionLabel}
+                          title={t.rowQuestionTitle}
                         >
                           <ExternalLink className="h-2.5 w-2.5" aria-hidden />
-                          Q
+                          {t.rowQuestion}
                         </a>
                       )}
                       {cIdx === row.cells.length - 1 && row.noteAmber && (

@@ -5,12 +5,15 @@ import { ChevronDown, ClipboardCheck, Lightbulb } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import BlockText from "@/components/math/BlockText";
 import type { AuthoredExample } from "@/app/notes/_types";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import AskVButton from "@/components/chat/AskVButton";
 
 type Props = {
   example: AuthoredExample;
   /** The concept it belongs to: Ask V finds the question by it (lib/chat/notesItem.ts). */
   conceptSlug: string;
+  lang?: NotesLang;
 };
 
 /**
@@ -20,7 +23,8 @@ type Props = {
  * full independent attempt before checking. Sky/cyan accent to read as
  * "checkpoint" and stay distinct from the neutral worked card above it.
  */
-export default function SelfCheckCard({ example, conceptSlug }: Props) {
+export default function SelfCheckCard({ example, conceptSlug, lang = "en" }: Props) {
+  const t = notesText(lang);
   const [showSolution, setShowSolution] = useState(false);
   // Before the solution (V offers a hint first) and after it (for "I still don't get step 2").
   const askV = <AskVButton notes={{ concept: conceptSlug, item: "self" }} ariaLabel="Ask V about this self-check" />;
@@ -29,7 +33,7 @@ export default function SelfCheckCard({ example, conceptSlug }: Props) {
     <div className="rounded-lg border border-sky-200 bg-sky-50/40 dark:border-sky-900/60 dark:bg-sky-950/20 p-3 sm:p-5">
       <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
         <ClipboardCheck className="h-3.5 w-3.5" aria-hidden />
-        Try it yourself
+        {t.tryYourself}
       </p>
 
       <div className="mt-3 font-serif text-base leading-relaxed text-foreground">
@@ -57,7 +61,7 @@ export default function SelfCheckCard({ example, conceptSlug }: Props) {
             className="inline-flex items-center gap-1.5 rounded-md border border-sky-300 dark:border-sky-800 bg-background px-3 py-1.5 text-sm font-medium text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-950/40 transition-colors"
           >
             <ChevronDown className="h-3.5 w-3.5" aria-hidden />
-            Show solution
+            {t.showSolution}
           </button>
           {askV}
         </div>
@@ -76,7 +80,7 @@ export default function SelfCheckCard({ example, conceptSlug }: Props) {
               aria-hidden
             />
             <span className="font-semibold text-emerald-800 dark:text-emerald-200">
-              Answer:
+              {t.answerColon}
             </span>
             <span className="font-serif text-emerald-900 dark:text-emerald-100">
               <KatexRenderer text={example.answer} />

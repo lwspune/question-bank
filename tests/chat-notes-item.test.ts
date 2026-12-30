@@ -61,6 +61,15 @@ describe("notesPageOf", () => {
     });
   });
 
+  it("reads the same page in Marathi", () => {
+    expect(notesPageOf("/notes/mpsc-group-b-c-history/history-of-maharashtra/mh-freedom-movement/mr")).toEqual({
+      key: "mpsc-group-b-c-history/history-of-maharashtra",
+      subtopic: "mh-freedom-movement",
+      lang: "mr",
+    });
+    expect(notesPageOf("/notes/a/b/c/hi")).toBeNull();
+  });
+
   it("is null for any other page", () => {
     expect(notesPageOf("/notes/mht-cet-chemistry/halogen-derivatives")).toBeNull();
     expect(notesPageOf("/browse")).toBeNull();

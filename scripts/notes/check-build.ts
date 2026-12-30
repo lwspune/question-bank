@@ -19,6 +19,7 @@ import path from "node:path";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { NOTES_CONTENT_DIR } from "@/lib/notes/contentFiles";
 import { buildContentFiles, listContentFiles, readContentFileSync, verifyContentFiles, type ContentManifest } from "@/lib/notes/contentFilesBuild";
+import { loadAllTranslations } from "@/lib/notes/translationSource";
 import { buildGalleryContentFiles, GALLERY_CONTENT_DIR } from "@/lib/gallery/contentFilesBuild";
 import { GALLERY_LOADERS } from "@/lib/gallery/galleryLoaders.generated";
 import { isRouteEntryName } from "../lib/notesContentReach";
@@ -91,7 +92,7 @@ function wholeProjectTraces(): string[] {
 }
 
 async function main() {
-  const notesManifest = buildContentFiles(NOTES_CHAPTERS).manifest;
+  const notesManifest = buildContentFiles([...NOTES_CHAPTERS, ...(await loadAllTranslations(NOTES_CHAPTERS))]).manifest;
   const notes = checkSet("notes content", NOTES_CONTENT_DIR, notesManifest, listContentFiles(path.join(REPO, NOTES_CONTENT_DIR)), CHAPTER_SOURCE);
   const galleryDir = path.join(REPO, GALLERY_CONTENT_DIR);
   const galleryManifest = (await buildGalleryContentFiles(GALLERY_LOADERS)).manifest;

@@ -31,10 +31,15 @@ import { notesSubtopicTitle } from "@/lib/notes/titles";
 import { notesBreadcrumbs } from "@/lib/notes/breadcrumbs";
 import { topicNav, mockCta, extraRelated } from "@/lib/notes/keepGoing";
 import NotesKeepGoing from "./NotesKeepGoing";
+import NotesLangSwitch from "./NotesLangSwitch";
 import NotesMockCard from "./NotesMockCard";
+import { mockCopyMr, notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
+import { notesAltLangOf, notesHreflang, notesLangPath } from "@/lib/notes/translationIndex";
 import { mockCtaCopy, withChapterTest } from "@/lib/mocks/chapterTests";
 import { listChapterTests } from "@/lib/mocks/chapterTestsQuery";
 import NotesTestBar from "./NotesTestBar";
+import { notesAlternates } from "./NotesChapterLanding";
 import BackToQuestionPill from "./BackToQuestionPill";
 import ConceptUnitCard from "./ConceptUnitCard";
 import NotesDrillButton from "./NotesDrillButton";
@@ -43,7 +48,6 @@ import PracticeGate from "./PracticeGate";
 import NotesProgressControls from "./NotesProgressControls";
 import SubtopicMasteryCheckpoint, { CheckpointPreview } from "./SubtopicMasteryCheckpoint";
 import SubtopicSummary from "./SubtopicSummary";
-import { canonicalFor } from "@/lib/sites/intl";
 
 /**
  * Chapter-agnostic renderer for a single /notes subtopic page. Every chapter's
@@ -59,14 +63,15 @@ const routeBase = (c: NotesChapterRegistration) =>
 /** Metadata for a subtopic route — call from the wrapper's generateMetadata. */
 export function buildSubtopicMetadata(
   c: NotesChapterRegistration,
-  subtopicSlug: string
+  subtopicSlug: string,
+  lang: NotesLang = "en"
 ): Metadata {
   const note = c.notes[subtopicSlug];
   if (!note) return { title: "Note not found" };
   return {
     title: { absolute: notesSubtopicTitle(c, subtopicSlug)! },
     description: note.oneLineDefinition,
-    alternates: { canonical: canonicalFor(`${routeBase(c)}/${subtopicSlug}`) },
+    alternates: notesAlternates(c, `${routeBase(c)}/${subtopicSlug}`, lang),
     // The page shows its exam's question figures, so an exam flagged noImageIndex keeps them out of image search.
     robots: examRobotsForName(c.examName),
   };
@@ -75,15 +80,19 @@ export function buildSubtopicMetadata(
 type Props = {
   chapter: NotesChapterRegistration;
   subtopicSlug: string;
+  /** The language the chapter was loaded in (translation.ts). */
+  lang?: NotesLang;
 };
 
 export default async function NotesSubtopicPage({
   chapter,
   subtopicSlug,
+  lang = "en",
 }: Props) {
+  const t = notesText(lang);
   const note = chapter.notes[subtopicSlug];
   if (!note) notFound();
-  const nav = topicNav(chapter, subtopicSlug);
+  const nav = topicNav(chapter, subtopicSlug, undefined, lang);
   const paperCta = mockCta(chapter.examName);
   const related = extraRelated(note.related, nav);
 
@@ -118,16 +127,22 @@ export default async function NotesSubtopicPage({
     : { preview: note.concepts, locked: [] as typeof note.concepts };
 
   const base = routeBase(chapter);
+  const altLang = notesAltLangOf(chapter.subjectRoute, chapter.chapterSlug);
+  // The bank's name for the chapter, and what the page calls it and its subject.
   const chapterName = chapter.chapter.chapterName;
+  const chapterLabel = chapter.chapter.displayName ?? chapterName;
+  const subjectLabel = chapter.chapter.displaySubject ?? chapter.subjectDisplay;
   // Only a subject with a strategy guide links one (JEE Chemistry has none yet).
   const guideHref = hasSubjectGuide(chapter.subjectRoute) ? `/guide/${chapter.subjectRoute}` : null;
-  const metaSuffix = `${chapter.subjectDisplay} ${chapterName} notes`;
+  const headline =
+    lang === "en" ? `${note.title} — ${chapter.subjectDisplay} ${chapterName} notes` : `${note.title}: ${chapterLabel}`;
 
   // "Test yourself" CTA — the newest published public quiz for this chapter, if
   // any (null hides the CTA). Read-self-recall funnel into the lead capture.
   // Guarded so a DB/env hiccup never fails the (ISR-prerendered) notes page.
   let publicQuiz = null;
-  try {
+  // The quiz is in English, so a page in another language does not offer it.
+  if (lang === "en") try {
     // Shared while in progress: a chapter's subtopic pages build at once and
     // all ask for the same quiz (lib/cache/singleFlight). In a build a failure
     // is remembered too, so a slow database is asked once per window, not
@@ -172,6 +187,8 @@ export default async function NotesSubtopicPage({
     chapterName
   );
 
+  const mockCopy = mock ? (lang === "en" ? mockCtaCopy(mock) : mockCopyMr(mock, chapterLabel)) : null;
+
   // Drill tags + total subtopic count fire in parallel.
   const conceptsForResolver = note.concepts.map((c) => ({
     slug: c.slug,
@@ -199,7 +216,17 @@ export default async function NotesSubtopicPage({
     5
   );
   const allBankIds = Array.from(new Set([...editorialPyqIds, ...checkpointIds]));
-  const pyqRows = await loadWorkedExamples(supabase, allBankIds);
+  const bankRows = await loadWorkedExamples(supabase, allBankIds, lang === "en" ? undefined : lang);
+  // A card names its chapter and topic; on a Marathi page in Marathi, where the question is this chapter's.
+  const topicTitles = new Map(Object.values(chapter.notes).map((n) => [n.subtopicName, n.title]));
+  const pyqRows =
+    lang === "en"
+      ? bankRows
+      : bankRows.map((r) =>
+          r.chapter === chapterName
+            ? { ...r, chapter: chapterLabel, subtopic: r.subtopic && (topicTitles.get(r.subtopic) ?? r.subtopic) }
+            : r
+        );
   const pyqById = new Map(pyqRows.map((r) => [r.id, r]));
 
   const checkpointRows = checkpointIds
@@ -208,7 +235,9 @@ export default async function NotesSubtopicPage({
 
   // Return target for the /browse "← Back to notes" pill: this subtopic's URL
   // (per-concept drills append the concept anchor) + a human label.
-  const subtopicUrl = `${base}/${subtopicSlug}`;
+  const englishPath = `${base}/${subtopicSlug}`;
+  const subtopicUrl = notesLangPath(englishPath, lang);
+  const chapterHref = notesLangPath(base, lang);
   const backLabel = `${chapterName} notes`;
 
   // Opens the topic's questions in a panel on this page (2026-11-15); /browse is
@@ -225,9 +254,9 @@ export default async function NotesSubtopicPage({
     drillCount > 0 && subtopicId ? (
       <NotesDrillButton
         link="topic"
-        label={`Drill all ${drillCount} questions`}
+        label={t.drillAll(drillCount)}
         title={note.title}
-        description={`All ${drillCount} ${countKind === "pyq" ? "past-year questions" : "questions"} on this topic`}
+        description={t.drillAllLine(drillCount, countKind === "pyq")}
         source={{ kind: "subtopic", subtopicId, all: countKind === "all" }}
         fullHref={drillHref}
         subtopicSlug={subtopicSlug}
@@ -237,52 +266,55 @@ export default async function NotesSubtopicPage({
         href={drillHref}
         className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
       >
-        <span>Open in the bank</span>
+        <span>{t.openInBank}</span>
         <ArrowRight className="h-3.5 w-3.5" aria-hidden />
       </Link>
     );
 
-  const sideNav = notesReadingSideNav(chapter.examName, "This chapter", [
-    { href: base, label: "Chapter overview" },
+  const sideNav = notesReadingSideNav(chapter.examName, t.thisChapter, [
+    { href: chapterHref, label: t.chapterOverview },
     ...chapter.chapter.subtopicOrder.map((slug) => {
       const n = chapter.notes[slug];
-      return { href: `${base}/${slug}`, label: n ? n.title : slug };
+      return { href: notesLangPath(`${base}/${slug}`, lang), label: n ? n.title : slug };
     }),
   ]);
 
   return (
     <GuideShell
-      guideTitle={`${chapter.examName} ${chapterName} Notes`}
+      guideTitle={lang === "en" ? `${chapter.examName} ${chapterName} Notes` : chapterLabel}
       sideNav={sideNav}
-      landingHref={base}
-      breadcrumbs={notesBreadcrumbs(chapter, note.title)}
+      landingHref={chapterHref}
+      breadcrumbs={notesBreadcrumbs(chapter, note.title, lang)}
       rail={
-        <NotesOnThisPage items={note.concepts.map((c) => ({ id: c.slug, label: c.name }))} />
+        <NotesOnThisPage items={note.concepts.map((c) => ({ id: c.slug, label: c.name }))} lang={lang} />
       }
     >
       <StudyContext chapterId={chapterTax?.id} />
       <NotesReadingProgress />
-      <RememberVisit href={`${base}/${subtopicSlug}`} title={note.title} kind="notes" />
+      <RememberVisit href={subtopicUrl} title={note.title} kind="notes" />
       <GuideJsonLd
         type="Article"
-        path={`${base}/${subtopicSlug}`}
-        headline={`${note.title} — ${metaSuffix}`}
+        path={subtopicUrl}
+        headline={headline}
         description={note.oneLineDefinition}
+        inLanguage={lang === "en" ? undefined : `${lang}-IN`}
       />
 
+      <div {...(lang === "en" ? {} : { lang, "data-notes-lang": lang })}>
       <GuideHero
-        eyebrow={`${chapter.subjectDisplay} · ${chapterName}`}
+        eyebrow={`${subjectLabel} · ${chapterLabel}`}
         title={note.title}
         subtitle={note.oneLineDefinition}
       />
 
       <div className="mb-8 flex flex-wrap items-center gap-2 text-xs">
+        {altLang && <NotesLangSwitch path={englishPath} lang={lang} alt={altLang} />}
         <Link
-          href={base}
+          href={chapterHref}
           className="group inline-flex items-center gap-1.5 rounded-full border border-input bg-background px-3 py-1 font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:bg-brand/5 hover:text-brand-accent"
         >
           <BookOpen className="h-3.5 w-3.5" aria-hidden />
-          <span>All {chapterName} notes</span>
+          <span>{t.allChapterNotes(chapterLabel)}</span>
         </Link>
         {guideHref && (
           <Link
@@ -305,12 +337,13 @@ export default async function NotesSubtopicPage({
         subtopicSlug={subtopicSlug}
         chapterSlug={chapter.chapterSlug}
         subjectRoute={chapter.subjectRoute}
+        lang={lang}
       />
 
       {note.whyItMatters && (
         <section className="mb-10 rounded-lg border-l-4 border-brand bg-brand/5 p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-accent">
-            Why this matters
+            {t.whyThisMatters}
           </p>
           {/* Clamped to 3 lines on a phone (whole from sm up): it ran ~16 phone
               lines before the first concept. Plain-text field, so safe to clamp. */}
@@ -319,6 +352,8 @@ export default async function NotesSubtopicPage({
               text={note.whyItMatters}
               className="font-serif text-base leading-relaxed text-foreground"
               mobileOnly
+              moreLabel={t.readMore}
+              lessLabel={t.readLess}
             />
           </div>
         </section>
@@ -327,11 +362,11 @@ export default async function NotesSubtopicPage({
       {/* Table of concepts — anchor jumps */}
       {note.concepts.length > 0 && (
         <nav
-          aria-label="Concepts in this subtopic"
+          aria-label={t.conceptsNav}
           className="mb-10 rounded-lg border bg-muted/30 p-4 xl:hidden"
         >
           <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {note.concepts.length} concepts in this subtopic
+            {t.conceptsCount(note.concepts.length)}
           </p>
           <ol className="grid gap-1.5 sm:grid-cols-2">
             {note.concepts.map((c, i) => (
@@ -381,6 +416,7 @@ export default async function NotesSubtopicPage({
             backHref={`${subtopicUrl}#${c.slug}`}
             backLabel={backLabel}
             browseKind={notesBrowseKind(countKind)}
+            lang={lang}
           />
         ))}
       </div>
@@ -395,16 +431,17 @@ export default async function NotesSubtopicPage({
         <>
           {/* End-of-subtopic recap — auto-derived from concept.formula + concept.traps.
               Stays free (part of the readable teaching content). */}
-          <SubtopicSummary note={note} />
+          <SubtopicSummary note={note} lang={lang} />
 
           {/* Mastery checkpoint — interleaved questions from the concept-tag pool.
               Gated behind a free sign-in (client-side, so the page stays ISR). */}
           <PracticeGate
             variant="full"
-            label="take the mastery checkpoint"
+            label={t.checkpointGate}
+            lang={lang}
             preview={
               checkpointRows[0] ? (
-                <CheckpointPreview question={checkpointRows[0]} total={checkpointRows.length} />
+                <CheckpointPreview question={checkpointRows[0]} total={checkpointRows.length} lang={lang} />
               ) : undefined
             }
           >
@@ -413,6 +450,7 @@ export default async function NotesSubtopicPage({
               subtopicSlug={subtopicSlug}
               chapterSlug={chapter.chapterSlug}
               subjectRoute={chapter.subjectRoute}
+              lang={lang}
             />
           </PracticeGate>
         </>
@@ -421,24 +459,23 @@ export default async function NotesSubtopicPage({
       {/* The way on: next/previous topic, then ONE card to test the topic: a
           real paper first, the topic's past questions beside it. These were
           five boxed calls to action of equal weight in a row. */}
-      <NotesKeepGoing next={nav.next} prev={nav.prev} />
-      {mock ? (
+      <NotesKeepGoing next={nav.next} prev={nav.prev} lang={lang} />
+      {mock && mockCopy ? (
         <NotesMockCard
           href={mock.href}
           examDisplay={mock.examDisplay}
-          copy={mockCtaCopy(mock)}
+          copy={mockCopy}
           page="topic"
+          lang={lang}
           secondary={drill}
         />
       ) : (
         <section className="mt-6 rounded-2xl border bg-card p-6 shadow-sm">
           <h2 className="text-lg font-semibold tracking-tight">
-            {countKind === "pyq" ? "Drill the past-year questions on this topic" : "Drill the questions on this topic"}
+            {t.drillHeading(countKind === "pyq")}
           </h2>
           <p className="mt-1 font-serif text-sm leading-relaxed text-muted-foreground">
-            {drillCount > 0
-              ? `${drillCount} questions from the bank, with cart and Word export.`
-              : "Open the bank with this topic pre-filtered."}
+            {t.drillBody(drillCount)}
           </p>
           <div className="mt-4">{drill}</div>
         </section>
@@ -463,8 +500,9 @@ export default async function NotesSubtopicPage({
           </ul>
         </section>
       )}
-      {mock && (
-        <NotesTestBar href={mock.href} examDisplay={mock.examDisplay} line={mockCtaCopy(mock).bar} />
+      </div>
+      {mock && mockCopy && (
+        <NotesTestBar href={mock.href} examDisplay={mock.examDisplay} line={mockCopy.bar} lang={lang} />
       )}
       <BackToQuestionPill />
     </GuideShell>

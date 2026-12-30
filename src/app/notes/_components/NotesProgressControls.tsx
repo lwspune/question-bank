@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Bookmark, BookmarkCheck, CircleCheck, Circle } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import { useSignedIn } from "@/components/auth/useSignedIn";
 import { fetchOwnProgressRow, postProgress } from "./progressClient";
 
@@ -17,11 +19,14 @@ export default function NotesProgressControls({
   subtopicSlug,
   chapterSlug,
   subjectRoute,
+  lang = "en",
 }: {
   subtopicSlug: string;
   chapterSlug: string;
   subjectRoute: string;
+  lang?: NotesLang;
 }) {
+  const t = notesText(lang);
   const { signedIn, loading } = useSignedIn();
   const [bookmarked, setBookmarked] = useState(false);
   const [mastered, setMastered] = useState(false);
@@ -52,7 +57,7 @@ export default function NotesProgressControls({
       await postProgress({ subtopicSlug, chapterSlug, subjectRoute, bookmarked: next });
     } catch {
       setBookmarked(!next);
-      toast.error("Couldn't save your bookmark.");
+      toast.error(t.bookmarkFailed);
     } finally {
       setBusy(null);
     }
@@ -64,10 +69,10 @@ export default function NotesProgressControls({
     setMastered(next);
     try {
       await postProgress({ subtopicSlug, chapterSlug, subjectRoute, mastered: next });
-      toast.success(next ? "Marked as mastered" : "Removed from mastered");
+      toast.success(next ? t.masteredToast : t.unmasteredToast);
     } catch {
       setMastered(!next);
-      toast.error("Couldn't save. Try again.");
+      toast.error(t.trackFailed);
     } finally {
       setBusy(null);
     }
@@ -92,7 +97,7 @@ export default function NotesProgressControls({
         ) : (
           <Bookmark className="h-3.5 w-3.5" aria-hidden />
         )}
-        {bookmarked ? "Bookmarked" : "Bookmark"}
+        {bookmarked ? t.bookmarked : t.bookmark}
       </button>
 
       <button
@@ -112,7 +117,7 @@ export default function NotesProgressControls({
         ) : (
           <Circle className="h-3.5 w-3.5" aria-hidden />
         )}
-        {mastered ? "Mastered" : "Mark mastered"}
+        {mastered ? t.mastered : t.markMastered}
       </button>
     </div>
   );

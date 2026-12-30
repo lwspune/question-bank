@@ -7,7 +7,11 @@ import { chapterStart, mockCta, nextChapter } from "@/lib/notes/keepGoing";
 import { getExamByName, getExamBySlug } from "@/lib/exam/examContext";
 import { examHomeHref as examHomeHrefFor } from "@/lib/exam/examHome";
 import NotesKeepGoing from "./NotesKeepGoing";
+import NotesLangSwitch from "./NotesLangSwitch";
 import NotesMockCard from "./NotesMockCard";
+import { mockCopyMr, notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
+import { notesAltLangOf, notesHreflang, notesLangPath } from "@/lib/notes/translationIndex";
 import NotesTestBar from "./NotesTestBar";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronRight, Sparkles } from "lucide-react";
@@ -63,8 +67,17 @@ const routeBase = (c: NotesChapterRegistration) =>
 const QUICK_LINK =
   "inline-flex min-h-11 items-center gap-1 text-ui font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+/** hreflang for a chapter written in two languages; nothing for the rest, whose metadata is unchanged. */
+export function notesAlternates(c: NotesChapterRegistration, path: string, lang: NotesLang): Metadata["alternates"] {
+  const alt = notesAltLangOf(c.subjectRoute, c.chapterSlug);
+  return {
+    canonical: canonicalFor(notesLangPath(path, lang)),
+    ...(alt ? { languages: notesHreflang(path, alt) } : {}),
+  };
+}
+
 /** Metadata for a chapter landing — call from the wrapper's metadata export. */
-export function buildChapterMetadata(c: NotesChapterRegistration): Metadata {
+export function buildChapterMetadata(c: NotesChapterRegistration, lang: NotesLang = "en"): Metadata {
   return {
     title: { absolute: notesChapterTitle(c) },
     // The SHORT line, not `intro`. The full intro averages 171 words (~1,100
@@ -72,14 +85,22 @@ export function buildChapterMetadata(c: NotesChapterRegistration): Metadata {
     // on all 84 chapter pages. Led by "Free <subject> notes on <chapter>, with
     // a PDF" (2026-10-15), the words a student searches.
     description: notesChapterDescription(c),
-    alternates: { canonical: canonicalFor(routeBase(c)) },
+    alternates: notesAlternates(c, routeBase(c), lang),
   };
 }
 
-type Props = { chapter: NotesChapterRegistration };
+type Props = {
+  chapter: NotesChapterRegistration;
+  /** The language the chapter was loaded in (translation.ts). */
+  lang?: NotesLang;
+};
 
-export default async function NotesChapterLanding({ chapter }: Props) {
+export default async function NotesChapterLanding({ chapter, lang = "en" }: Props) {
+  const t = notesText(lang);
   const base = routeBase(chapter);
+  const path = notesLangPath(base, lang);
+  const topicHref = (slug: string) => notesLangPath(`${base}/${slug}`, lang);
+  const altLang = notesAltLangOf(chapter.subjectRoute, chapter.chapterSlug);
   // Only a subject with a strategy guide links one (JEE Chemistry has none yet).
   const guideHref = hasSubjectGuide(chapter.subjectRoute) ? `/guide/${chapter.subjectRoute}` : null;
   const paperCta = mockCta(chapter.examName);
@@ -95,6 +116,9 @@ export default async function NotesChapterLanding({ chapter }: Props) {
   // "/mht-cet" and "/jee mains" were dead links on every other exam's notes.
   const examHomeHref = examHomeHrefFor(getExamByName(chapter.examName)?.slug ?? "nda");
   const meta = chapter.chapter;
+  // What the page calls them; meta.chapterName and chapter.subjectName stay the bank's own names.
+  const chapterLabel = meta.displayName ?? meta.chapterName;
+  const subjectLabel = meta.displaySubject ?? chapter.subjectDisplay;
 
   // The chapter's public /questions page. Notes are the most-cited pages we
   // have, and they linked to the question bank only through /browse, which
@@ -196,7 +220,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
         if (!n) return null;
         return {
           subtopicTitle: n.title,
-          subtopicHref: `${base}/${slug}`,
+          subtopicHref: topicHref(slug),
           concepts: n.concepts.map((c) => ({
             slug: c.slug,
             name: c.name,
@@ -208,11 +232,11 @@ export default async function NotesChapterLanding({ chapter }: Props) {
     chapterTotalPyqs
   );
 
-  const sideNav = notesReadingSideNav(chapter.examName, "This chapter", [
-    { href: base, label: "Chapter overview" },
+  const sideNav = notesReadingSideNav(chapter.examName, t.thisChapter, [
+    { href: path, label: t.chapterOverview },
     ...meta.subtopicOrder.map((slug) => {
       const n = chapter.notes[slug];
-      return { href: `${base}/${slug}`, label: n ? n.title : slug };
+      return { href: topicHref(slug), label: n ? n.title : slug };
     }),
   ]);
 
@@ -224,7 +248,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
       if (!n) return null;
       return {
         subtopicTitle: n.title,
-        subtopicHref: `${base}/${slug}`,
+        subtopicHref: topicHref(slug),
         summary: deriveSummary(n),
       };
     })
@@ -232,8 +256,8 @@ export default async function NotesChapterLanding({ chapter }: Props) {
 
   // The page's facts line: topics, questions, and how many are from past papers.
   const topicCount = meta.subtopicOrder.length;
-  const facts: string[] = [`${topicCount} ${topicCount === 1 ? "topic" : "topics"}`];
-  if (chapterTotalPyqs > 0) facts.push(`${chapterTotalPyqs.toLocaleString("en-IN")} ${countNoun}`);
+  const facts: string[] = [t.topics(topicCount)];
+  if (chapterTotalPyqs > 0) facts.push(t.count(chapterTotalPyqs.toLocaleString("en-IN"), t.noun(countNoun)));
   if (
     questionsLanding &&
     !questionsLanding.practiceOnly &&
@@ -241,7 +265,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
     questionsLanding.questionCount > 0 &&
     questionsLanding.questionCount < chapterTotalPyqs
   ) {
-    facts.push(`${questionsLanding.questionCount.toLocaleString("en-IN")} from past papers`);
+    facts.push(t.fromPastPapers(questionsLanding.questionCount.toLocaleString("en-IN")));
   }
 
   // The two folds render only with content; the card around them follows.
@@ -250,11 +274,11 @@ export default async function NotesChapterLanding({ chapter }: Props) {
   );
   const hasWeights = conceptWeightGroups.some((g) => g.concepts.length > 0);
 
-  const mockCopy = mock ? mockCtaCopy(mock) : null;
+  const mockCopy = mock ? (lang === "en" ? mockCtaCopy(mock) : mockCopyMr(mock, chapterLabel)) : null;
   // The card above the button names the chapter, so the button says only what it does
   // (as on the /questions chapter page).
-  const testLabel = mock && mockCopy ? (mock.kind === "chapter" ? "Take the chapter test" : mockCopy.button) : "";
-  const next = nextChapter(chapter);
+  const testLabel = mock && mockCopy ? (mock.kind === "chapter" ? t.chapterTest : mockCopy.button) : "";
+  const next = nextChapter(chapter, undefined, lang);
   const nextLink = next ? (
     <Link
       href={next.href}
@@ -269,18 +293,19 @@ export default async function NotesChapterLanding({ chapter }: Props) {
 
   return (
     <GuideShell
-      guideTitle={`${chapter.examName} ${meta.chapterName} Notes`}
+      guideTitle={lang === "en" ? `${chapter.examName} ${meta.chapterName} Notes` : chapterLabel}
       sideNav={sideNav}
-      landingHref={base}
-      breadcrumbs={notesBreadcrumbs(chapter)}
+      landingHref={path}
+      breadcrumbs={notesBreadcrumbs(chapter, undefined, lang)}
       wide
     >
       <StudyContext chapterId={chapterTax?.id} />
       <GuideJsonLd
         type="CollectionPage"
-        path={base}
+        path={path}
         headline={meta.title}
         description={chapterCardBlurb(chapter.chapter)}
+        inLanguage={lang === "en" ? undefined : `${lang}-IN`}
       />
 
       {/* Redesigned 2026-12-24 (DESIGN_SPEC.md, owner OK on the mockup): no hero
@@ -288,29 +313,35 @@ export default async function NotesChapterLanding({ chapter }: Props) {
           quiet controls, the topics as rows of one card, a Next step card at
           the bottom. From `xl` the downloads, links and test sit in a right
           column. One copy of everything in the HTML at every width (Rule 13). */}
-      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-x-8">
+      <div
+        {...(lang === "en" ? {} : { lang, "data-notes-lang": lang })}
+        className="xl:grid xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-x-8"
+      >
         <header className="min-w-0 xl:col-start-1">
           <p className="text-caption font-semibold uppercase tracking-wide text-muted-foreground">
-            {chapter.subjectDisplay} · Free notes
+            {subjectLabel} · {t.freeNotes}
           </p>
           <h1 className="mt-1 text-title font-bold tracking-tight md:text-title-lg">{meta.title}</h1>
           {facts.length > 0 && <p className="mt-1.5 text-ui text-muted-foreground">{facts.join(" · ")}</p>}
+          {altLang && <NotesLangSwitch path={base} lang={lang} alt={altLang} className="mt-3" />}
           {/* The full intro is in the HTML; CSS clamps it (tests/notes-hero-collapsible.test.ts).
               It is read by someone who has opened this chapter, so it may say
               "below"; card + metadata take the short blurb. */}
           <ExpandableProse
             text={meta.intro}
             className="mt-3 max-w-2xl text-body leading-relaxed text-muted-foreground"
+            moreLabel={t.readMore}
+            lessLabel={t.readLess}
           />
           {/* The page's one filled button (Rule 1). */}
-          <NotesKeepGoing next={chapterStart(chapter)} prev={null} className="mt-3" variant="primary" />
+          <NotesKeepGoing next={chapterStart(chapter, lang)} prev={null} className="mt-3" variant="primary" lang={lang} />
         </header>
 
         <aside
-          aria-label="More for this chapter"
+          aria-label={t.moreForChapter}
           className="mt-5 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mt-0 xl:self-start xl:rounded-card xl:border xl:bg-card xl:p-5"
         >
-          <p className="hidden text-body font-semibold xl:block">More for this chapter</p>
+          <p className="hidden text-body font-semibold xl:block">{t.moreForChapter}</p>
           {/* Two files. The printable handout (client-gated on sign-in, so this
               page stays ISR-static) and the formula sheet (one free sheet per
               account, then the pass; its box asks the server who is looking).
@@ -321,6 +352,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
                 href={printHandoutHref(chapter.subjectRoute, chapter.chapterSlug)}
                 chapterName={meta.chapterName}
                 chapter={`${chapter.subjectRoute}/${chapter.chapterSlug}`}
+                lang={lang}
               />
             </div>
             {hasFormulaSheet(chapter) && (
@@ -331,15 +363,15 @@ export default async function NotesChapterLanding({ chapter }: Props) {
                   chapterName={meta.chapterName}
                   summary={formulaSheetSummaryLine(revisionGroups.map((g) => g.summary))}
                   buttonVariant="outline"
-                  buttonLabel="Formula sheet"
+                  buttonLabel={t.formulaSheet}
                   buttonClassName="h-11 w-full gap-2"
                 />
               </div>
             )}
           </div>
           <p className="mt-2 text-caption leading-relaxed text-muted-foreground">
-            The PDF has every topic, worked example, formula and trap, with answers.
-            {hasFormulaSheet(chapter) && " The formula sheet is the formulas and traps alone, on one page."}
+            {t.pdfLine}
+            {hasFormulaSheet(chapter) && t.sheetLine}
           </p>
 
           {/* Plain links that wrap (Rule 8): the sideways chip row hid the
@@ -348,8 +380,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
             {questionsLanding && (
               <li>
                 <Link href={landingHref(questionsLanding)} className={QUICK_LINK}>
-                  All {questionsLanding.questionCount.toLocaleString("en-IN")}{" "}
-                  {questionsLanding.practiceOnly ? "practice" : "past"} questions
+                  {t.allQuestions(questionsLanding.questionCount.toLocaleString("en-IN"), questionsLanding.practiceOnly)}
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 </Link>
               </li>
@@ -364,7 +395,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
             )}
             <li>
               <Link href={examHomeHref} className={QUICK_LINK}>
-                {chapter.examName} home
+                {t.examHome(chapter.examName)}
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
               </Link>
             </li>
@@ -400,7 +431,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
               </Link>
               {mock.kind === "chapter" && (
                 <p className="mt-2 text-caption text-muted-foreground">
-                  {mock.questions} questions · {mock.minutes} minutes · free to start
+                  {t.testFacts(mock.questions, mock.minutes)}
                 </p>
               )}
             </div>
@@ -422,7 +453,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
           )}
 
           <section className="mt-8">
-            <p className="text-section font-semibold tracking-tight">Subtopic notes</p>
+            <p className="text-section font-semibold tracking-tight">{t.subtopicNotes}</p>
             {/* One card, a row per topic (Rule 5). The description is clamped
                 on a phone only, and always in the HTML. */}
             <ul className="mt-3 divide-y overflow-hidden rounded-card border bg-card">
@@ -441,7 +472,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
                 return (
                   <li key={slug}>
                     <Link
-                      href={`${base}/${slug}`}
+                      href={topicHref(slug)}
                       className="group flex gap-3 px-4 py-3.5 transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:gap-4 sm:px-5 sm:py-4"
                     >
                       <span
@@ -457,7 +488,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
                             {note.title}
                           </h3>
                           <span className="shrink-0 text-caption tabular-nums text-muted-foreground">
-                            <span className="font-semibold text-foreground">{count}</span> {countNoun}
+                            <span className="font-semibold text-foreground">{count}</span> {t.noun(countNoun)}
                           </span>
                         </div>
                         <p className="mt-1 font-serif text-ui leading-relaxed text-muted-foreground line-clamp-2 sm:line-clamp-none">
@@ -488,13 +519,14 @@ export default async function NotesChapterLanding({ chapter }: Props) {
               sheet leads: it is the one a student comes back for. */}
           {(hasRevision || hasWeights) && (
             <section className="mt-8">
-              <p className="text-section font-semibold tracking-tight">Revise</p>
+              <p className="text-section font-semibold tracking-tight">{t.revise}</p>
               <div className="mt-3 divide-y overflow-hidden rounded-card border bg-card">
-                <ChapterRevisionSheet groups={revisionGroups} />
+                <ChapterRevisionSheet groups={revisionGroups} lang={lang} />
                 <ConceptWeightTable
                   groups={conceptWeightGroups}
                   chapterTotalPyqs={chapterTotalPyqs}
                   noun={countNoun}
+                  lang={lang}
                 />
               </div>
             </section>
@@ -509,6 +541,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
               page="chapter"
               variant="next"
               after={nextLink}
+              lang={lang}
             />
           ) : (
             nextLink && <div className="mt-8">{nextLink}</div>
@@ -517,7 +550,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
       </div>
 
       {mock && mockCopy && (
-        <NotesTestBar href={mock.href} examDisplay={mock.examDisplay} line={mockCopy.bar} />
+        <NotesTestBar href={mock.href} examDisplay={mock.examDisplay} line={mockCopy.bar} lang={lang} />
       )}
       <BackToQuestionPill />
     </GuideShell>

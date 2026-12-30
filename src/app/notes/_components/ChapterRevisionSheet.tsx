@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import type { DerivedSummary } from "@/lib/notes/deriveSummary";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import ReferenceTableBlock from "./ReferenceTableBlock";
 
 export type RevisionGroup = {
@@ -17,6 +19,7 @@ export type RevisionGroup = {
 
 type Props = {
   groups: RevisionGroup[];
+  lang?: NotesLang;
 };
 
 /**
@@ -32,7 +35,8 @@ type Props = {
  * Auto-derived via deriveSummary — same source of truth as the per-subtopic
  * SubtopicSummary, so it never drifts.
  */
-export default function ChapterRevisionSheet({ groups }: Props) {
+export default function ChapterRevisionSheet({ groups, lang = "en" }: Props) {
+  const t = notesText(lang);
   const totalFormulas = groups.reduce((a, g) => a + g.summary.formulas.length, 0);
   const totalTraps = groups.reduce((a, g) => a + g.summary.traps.length, 0);
   const totalReferences = groups.reduce(
@@ -47,13 +51,10 @@ export default function ChapterRevisionSheet({ groups }: Props) {
       <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3.5 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-5">
         <div className="flex-1">
           <h2 className="text-body font-semibold">
-            Formula &amp; revision sheet
+            {t.sheetHeading}
           </h2>
           <p className="mt-0.5 text-caption text-muted-foreground">
-            {totalFormulas} formulas
-            {totalReferences > 0 ? ` · ${totalReferences} reference tables` : ""}
-            {" · "}
-            {totalTraps} gotchas · the exam-eve cheat sheet
+            {t.sheetFacts(totalFormulas, totalReferences, totalTraps)}
           </p>
         </div>
         <ChevronRight
@@ -85,7 +86,7 @@ export default function ChapterRevisionSheet({ groups }: Props) {
                 <div className="mt-3">
                   <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-brand-accent">
                     <Sigma className="h-3 w-3" aria-hidden />
-                    Formulas ({g.summary.formulas.length})
+                    {t.formulas(g.summary.formulas.length)}
                   </p>
                   <ul className="space-y-2">
                     {g.summary.formulas.map((f, i) => (
@@ -112,7 +113,7 @@ export default function ChapterRevisionSheet({ groups }: Props) {
                 <div className="mt-3">
                   <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-brand-accent">
                     <TableProperties className="h-3 w-3" aria-hidden />
-                    Reference tables ({g.summary.references.length})
+                    {t.tables(g.summary.references.length)}
                   </p>
                   <div className="space-y-2">
                     {g.summary.references.map((r, i) => (
@@ -128,7 +129,7 @@ export default function ChapterRevisionSheet({ groups }: Props) {
                             {r.conceptName}
                           </a>
                           <span className="text-[10px] uppercase tracking-wide text-muted-foreground/60">
-                            {r.table.rows.length} rows
+                            {t.rows(r.table.rows.length)}
                           </span>
                           <ChevronRight
                             className="ml-auto h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-open:rotate-90"
@@ -136,7 +137,7 @@ export default function ChapterRevisionSheet({ groups }: Props) {
                           />
                         </summary>
                         <div className="border-t p-2">
-                          <ReferenceTableBlock table={r.table} compact />
+                          <ReferenceTableBlock table={r.table} compact lang={lang} />
                         </div>
                       </details>
                     ))}
@@ -148,22 +149,22 @@ export default function ChapterRevisionSheet({ groups }: Props) {
                 <div className="mt-3">
                   <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
                     <AlertTriangle className="h-3 w-3" aria-hidden />
-                    Watch out for ({g.summary.traps.length})
+                    {t.traps(g.summary.traps.length)}
                   </p>
                   <ul className="space-y-1">
-                    {g.summary.traps.map((t, i) => (
+                    {g.summary.traps.map((it, i) => (
                       <li
-                        key={`${t.slug}-${i}`}
+                        key={`${it.slug}-${i}`}
                         className="flex flex-wrap items-baseline gap-x-2 rounded-md border-l-4 border-amber-500/60 bg-amber-50/40 dark:bg-amber-950/20 px-3 py-1 text-sm"
                       >
                         <div className="font-serif text-foreground">
-                          <KatexRenderer text={t.title} />
+                          <KatexRenderer text={it.title} />
                         </div>
                         <a
-                          href={`${g.subtopicHref}#${t.slug}`}
+                          href={`${g.subtopicHref}#${it.slug}`}
                           className="ml-auto text-[11px] text-muted-foreground hover:text-amber-700 dark:hover:text-amber-300 min-w-0 max-w-full text-right"
                         >
-                          → {t.conceptName}
+                          → {it.conceptName}
                         </a>
                       </li>
                     ))}

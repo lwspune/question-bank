@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ClipboardCheck, X } from "lucide-react";
 import { shouldShowTestBar } from "@/lib/notes/testBar";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import { trackFunnel } from "@/lib/analytics/trackFunnel";
 
 /** When this device last saw the bar (ms). Per-device convenience only. */
@@ -37,12 +39,15 @@ export default function NotesTestBar({
   href,
   examDisplay,
   line,
+  lang = "en",
 }: {
   href: string;
   examDisplay: string;
   /** "Sit a real X paper, timed." or the chapter test's line (mockCtaCopy). */
   line: string;
+  lang?: NotesLang;
 }) {
+  const t = notesText(lang);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -80,13 +85,13 @@ export default function NotesTestBar({
   return (
     <div
       role="region"
-      aria-label="Test yourself"
+      aria-label={t.testBarLabel}
       className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 shadow-lg backdrop-blur motion-safe:animate-in motion-safe:slide-in-from-bottom-4"
     >
       <div className="mx-auto flex max-w-3xl items-center gap-3">
         <ClipboardCheck className="h-5 w-5 shrink-0 text-brand-accent" aria-hidden />
         <p className="flex-1 text-sm">
-          <span className="font-medium">Ready to test this?</span>{" "}
+          <span className="font-medium">{t.readyToTest}</span>{" "}
           <span className="text-muted-foreground">{line}</span>
         </p>
         <Link
@@ -95,12 +100,12 @@ export default function NotesTestBar({
           onClick={() => trackFunnel("notes_test_bar_click", { exam: examDisplay })}
           className="shrink-0 rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-brand-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          Start
+          {t.testBarStart}
         </Link>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          aria-label="Close"
+          aria-label={t.close}
           className="shrink-0 rounded p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <X className="h-4 w-4" aria-hidden />

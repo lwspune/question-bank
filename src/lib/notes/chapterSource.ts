@@ -21,6 +21,9 @@
  * (React's own entry file relies on the same thing). Keep that shape:
  * tests/notes-chapter-source.test.ts checks it, and scripts/notes/check-build.ts checks a build.
  *
+ * A chapter in a second language (`lang`, 2026-12-30) follows the same order: its own table
+ * (`notes_chapter_translations`, 0397), its own file (`<chapter>.mr.json`), its own `.ts` source.
+ *
  * No `import "server-only"`: that marker resolves only inside Next's build, and the notes
  * generators (tsx scripts) reach this file through chapterIndex.ts. That browser code never
  * reaches it is checked instead by tests/notes-chapter-source.test.ts.
@@ -29,6 +32,7 @@ import { isBuildPhase } from "@/lib/cache/buildPhase";
 import { contentFileName, createChapterContentReader, NotesContentMissingError, parseChapterContent, type ChapterContent, type ReadText } from "./contentFiles";
 import { readNotesTextFromDb } from "./contentDb";
 import { readContentFile } from "./contentRead";
+import type { NotesLang } from "./translation";
 
 let fileReader = createChapterContentReader((name) => readContentFile("notes", name));
 let dbReadText: ReadText = readNotesTextFromDb;
@@ -36,8 +40,8 @@ let dbReadText: ReadText = readNotesTextFromDb;
 const dbInFlight = new Map<string, Promise<ChapterContent | null>>();
 
 /** The chapter from the database, or null (logged) when it cannot be served from there. */
-function fromDb(subjectRoute: string, chapterSlug: string): Promise<ChapterContent | null> {
-  const name = contentFileName(subjectRoute, chapterSlug);
+function fromDb(subjectRoute: string, chapterSlug: string, lang: NotesLang): Promise<ChapterContent | null> {
+  const name = contentFileName(subjectRoute, chapterSlug, lang);
   const running = dbInFlight.get(name);
   if (running) return running;
   const p = (async () => {
@@ -58,21 +62,25 @@ function fromDb(subjectRoute: string, chapterSlug: string): Promise<ChapterConte
 }
 
 /** One chapter's content. Throws NotesContentMissingError for a chapter with no content. */
-export async function loadChapterContent(subjectRoute: string, chapterSlug: string): Promise<ChapterContent> {
+export async function loadChapterContent(subjectRoute: string, chapterSlug: string, lang: NotesLang = "en"): Promise<ChapterContent> {
   const source = process.env.NOTES_SOURCE;
   if (process.env.NODE_ENV !== "production") {
     if (source !== "files" && source !== "db") {
       const { NOTES_CHAPTER_LOADERS } = await import("./chapterLoaders.generated");
       const load = NOTES_CHAPTER_LOADERS[`${subjectRoute}/${chapterSlug}`];
       if (!load) throw new NotesContentMissingError(contentFileName(subjectRoute, chapterSlug));
-      return load();
+      if (lang === "en") return load();
+      const { loadTranslatedChapter } = await import("./translationSource");
+      const translated = await loadTranslatedChapter(subjectRoute, chapterSlug, lang, await load());
+      if (!translated) throw new NotesContentMissingError(contentFileName(subjectRoute, chapterSlug, lang));
+      return translated;
     }
   }
   if (source !== "files" && !isBuildPhase()) {
-    const fromDatabase = await fromDb(subjectRoute, chapterSlug);
+    const fromDatabase = await fromDb(subjectRoute, chapterSlug, lang);
     if (fromDatabase) return fromDatabase;
   }
-  return fileReader.load(subjectRoute, chapterSlug);
+  return fileReader.load(subjectRoute, chapterSlug, lang);
 }
 
 /** Tests only: forget the chapters read so far (they change the files and the folder). */

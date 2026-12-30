@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
 import { fetchOwnProgressRow, postProgress } from "./progressClient";
 
@@ -17,12 +19,15 @@ export default function CheckpointSelfScore({
   subtopicSlug,
   chapterSlug,
   subjectRoute,
+  lang = "en",
 }: {
   total: number;
   subtopicSlug: string;
   chapterSlug: string;
   subjectRoute: string;
+  lang?: NotesLang;
 }) {
+  const t = notesText(lang);
   const [saved, setSaved] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   // Set by a save in THIS visit, not by a score loaded from before: the
@@ -47,11 +52,11 @@ export default function CheckpointSelfScore({
     setSaved(score);
     try {
       await postProgress({ subtopicSlug, chapterSlug, subjectRoute, checkpoint: { score, total } });
-      toast.success(`Saved — ${score}/${total}`);
+      toast.success(t.savedToast(score, total));
       setJustSaved(true);
     } catch {
       setSaved(prev);
-      toast.error("Couldn't save your score.");
+      toast.error(t.saveFailed);
     } finally {
       setBusy(false);
     }
@@ -60,7 +65,7 @@ export default function CheckpointSelfScore({
   return (
     <div className="mt-5 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-background/60 p-4">
       <p className="text-sm font-medium text-emerald-900 dark:text-emerald-100">
-        How many did you get right?
+        {t.howMany}
       </p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {Array.from({ length: total + 1 }, (_, n) => (
@@ -83,7 +88,7 @@ export default function CheckpointSelfScore({
       </div>
       {saved != null && (
         <p className="mt-2 text-xs text-muted-foreground">
-          Saved: {saved}/{total} — updates your progress.
+          {t.savedLine(saved, total)}
         </p>
       )}
       {justSaved && (

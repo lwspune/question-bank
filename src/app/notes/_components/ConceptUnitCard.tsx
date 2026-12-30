@@ -18,7 +18,8 @@ import NotesDrillButton from "./NotesDrillButton";
 import type { VisualizationSlug } from "@/app/notes/_types";
 import { renderServerDiagram } from "./serverDiagrams.generated";
 import ClientDiagram from "./ClientDiagram.generated";
-import { featuredLeadIn } from "@/lib/notes/countKind";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 
 /**
  * A concept's diagram on a live notes page. Picture-only diagrams are drawn on
@@ -61,6 +62,7 @@ type Props = {
    * report API only knows PYQ Vault's subtopic slugs. Default true.
    */
   showReport?: boolean;
+  lang?: NotesLang;
 };
 
 /**
@@ -81,23 +83,25 @@ export default function ConceptUnitCard({
   backLabel,
   browseKind,
   showReport = true,
+  lang = "en",
 }: Props) {
+  const t = notesText(lang);
   const practiceParts: string[] = [];
-  if (concept.selfCheckExample) practiceParts.push("self-check");
+  if (concept.selfCheckExample) practiceParts.push(t.selfCheck);
   if (concept.practiceSet && concept.practiceSet.length > 0)
-    practiceParts.push(`${concept.practiceSet.length} quick reps`);
+    practiceParts.push(t.quickReps(concept.practiceSet.length));
   const hasPractice = practiceParts.length > 0;
 
   const practiceBlocks = (
     <>
       {concept.selfCheckExample && (
         <div className="mt-4">
-          <SelfCheckCard example={concept.selfCheckExample} conceptSlug={concept.slug} />
+          <SelfCheckCard example={concept.selfCheckExample} conceptSlug={concept.slug} lang={lang} />
         </div>
       )}
       {concept.practiceSet && concept.practiceSet.length > 0 && (
         <div className="mt-4">
-          <PracticeSet problems={concept.practiceSet} conceptSlug={concept.slug} />
+          <PracticeSet problems={concept.practiceSet} conceptSlug={concept.slug} lang={lang} />
         </div>
       )}
     </>
@@ -119,7 +123,7 @@ export default function ConceptUnitCard({
         </span>
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
           <span className="sr-only">
-            Concept {index} of {total}:{" "}
+            {t.conceptOf(index, total)}
           </span>
           {concept.name}
         </h2>
@@ -133,7 +137,7 @@ export default function ConceptUnitCard({
         </div>
 
         <div className="border-l-2 border-brand/40 pl-4">
-          <p className="mb-1 text-xs font-semibold text-brand-accent">Definition</p>
+          <p className="mb-1 text-xs font-semibold text-brand-accent">{t.definition}</p>
           <RichText
             text={concept.definition}
             className="font-serif text-base leading-relaxed text-foreground"
@@ -158,9 +162,9 @@ export default function ConceptUnitCard({
           reference variant gets the flat reference table in its place. */}
       <div className="mt-6">
         {concept.kind === "formula" ? (
-          <WorkedExampleAuthored example={concept.authoredExample} />
+          <WorkedExampleAuthored example={concept.authoredExample} lang={lang} />
         ) : (
-          <ReferenceTableBlock table={concept.table} />
+          <ReferenceTableBlock table={concept.table} lang={lang} />
         )}
       </div>
 
@@ -175,7 +179,7 @@ export default function ConceptUnitCard({
               aria-hidden
             />
             <span className="flex-1 text-sm font-semibold text-violet-800 dark:text-violet-200">
-              Practise this concept
+              {t.practiseConcept}
               <span className="ml-2 text-xs font-normal text-muted-foreground">
                 {practiceParts.join(" · ")}
               </span>
@@ -186,7 +190,7 @@ export default function ConceptUnitCard({
             />
           </summary>
           <div className="px-2 pb-4 sm:px-4">
-            <PracticeGate variant="compact" label="try the self-check + reps">
+            <PracticeGate variant="compact" label={t.practiceGate} lang={lang}>
               {practiceBlocks}
             </PracticeGate>
           </div>
@@ -197,17 +201,17 @@ export default function ConceptUnitCard({
       {pyqExample && (
         <div className="mt-6">
           <p className="mb-2 text-sm text-muted-foreground">
-            {featuredLeadIn(pyqExample.source.kind)}
+            {t.featured(pyqExample.source.kind)}
           </p>
-          <WorkedExampleCard rank={index} example={pyqExample} visualSurface="notes" />
+          <WorkedExampleCard rank={index} example={pyqExample} visualSurface="notes" lang={lang} />
         </div>
       )}
 
       {/* Shortcuts for this concept, just above its traps */}
       {concept.tricks && concept.tricks.length > 0 && (
         <div className="mt-6 space-y-3">
-          {concept.tricks.map((t, i) => (
-            <TrickCallout key={i} title={t.title} body={t.body} />
+          {concept.tricks.map((it, i) => (
+            <TrickCallout key={i} title={it.title} body={it.body} />
           ))}
         </div>
       )}
@@ -215,8 +219,8 @@ export default function ConceptUnitCard({
       {/* Traps specific to this concept */}
       {concept.traps && concept.traps.length > 0 && (
         <div className="mt-6 space-y-3">
-          {concept.traps.map((t, i) => (
-            <TrapCallout key={i} title={t.title} body={t.body} />
+          {concept.traps.map((it, i) => (
+            <TrapCallout key={i} title={it.title} body={it.body} />
           ))}
         </div>
       )}
@@ -236,9 +240,9 @@ export default function ConceptUnitCard({
         {drillQuestionIds.length > 0 && (
           <NotesDrillButton
             link="concept"
-            label={`Drill ${drillQuestionIds.length} more on ${concept.name.toLowerCase()}`}
+            label={t.drillMore(drillQuestionIds.length, concept.name)}
             title={concept.name}
-            description={`${drillQuestionIds.length} more ${drillQuestionIds.length === 1 ? "question" : "questions"} on this idea`}
+            description={t.drillMoreLine(drillQuestionIds.length)}
             source={{ kind: "ids", ids: drillQuestionIds }}
             fullHref={buildBrowseUrl({
               extraIds: drillQuestionIds,

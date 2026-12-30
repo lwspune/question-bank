@@ -6,13 +6,16 @@
  */
 import type { SubtopicNote } from "@/app/notes/_types";
 import { loadChapterContent } from "@/lib/notes/chapterSource";
+import type { NotesLang } from "@/lib/notes/translation";
+import { notesTranslation } from "@/lib/notes/translationIndex";
 import { NOTES_DATA_KEYS } from "./notesData.generated";
 
 const KEYS = new Set(NOTES_DATA_KEYS);
 
-/** A chapter's subtopics by slug, for a "<subjectRoute>/<chapterSlug>" key. Null for an unknown key. */
-export async function loadNotesForKey(key: string): Promise<Record<string, SubtopicNote> | null> {
+/** A chapter's subtopics by slug, for a "<subjectRoute>/<chapterSlug>" key. Null for an unknown key, and for a language the chapter is not written in. */
+export async function loadNotesForKey(key: string, lang: NotesLang = "en"): Promise<Record<string, SubtopicNote> | null> {
   if (!KEYS.has(key)) return null;
   const [subjectRoute, chapterSlug] = key.split("/");
-  return (await loadChapterContent(subjectRoute, chapterSlug)).notes;
+  if (lang !== "en" && !notesTranslation(subjectRoute, chapterSlug, lang)) return null;
+  return (await loadChapterContent(subjectRoute, chapterSlug, lang)).notes;
 }

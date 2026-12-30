@@ -7,6 +7,8 @@ import { Lock, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { practiceGateState } from "@/lib/notes/access";
 import { useSignedIn } from "@/components/auth/useSignedIn";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 
 /**
@@ -28,6 +30,7 @@ export default function PracticeGate({
   variant = "full",
   label = "practice",
   preview,
+  lang = "en",
 }: {
   children: ReactNode;
   variant?: "full" | "compact";
@@ -35,6 +38,7 @@ export default function PracticeGate({
   /** Static, non-interactive look at what sign-in opens, shown blurred behind
    *  the full wall. A dashed empty box read as a placeholder, not a reward. */
   preview?: ReactNode;
+  lang?: NotesLang;
 }) {
   const { signedIn, loading } = useSignedIn();
   const state = practiceGateState({ signedIn, loading });
@@ -54,18 +58,21 @@ export default function PracticeGate({
     );
   }
 
-  return <PracticeSignInWall variant={variant} label={label} preview={preview} />;
+  return <PracticeSignInWall variant={variant} label={label} preview={preview} lang={lang} />;
 }
 
 function PracticeSignInWall({
   variant,
   label,
   preview,
+  lang,
 }: {
   variant: "full" | "compact";
   label: string;
   preview?: ReactNode;
+  lang: NotesLang;
 }) {
+  const t = notesText(lang);
   const pathname = usePathname();
   const next = encodeURIComponent(pathname ?? "/notes");
   const loginHref = `/login?next=${next}`;
@@ -99,14 +106,14 @@ function PracticeSignInWall({
       >
         <Lock className="h-3.5 w-3.5 shrink-0 text-brand-accent" aria-hidden />
         <span className="text-muted-foreground">
-          Sign in to {label} — free, and it tracks your progress.
+          {t.signInCompact(label)}
         </span>
         <Link
           href={loginHref}
           onClick={() => trackFunnel("notes_practice_wall_signin_click", { variant, button: "login" })}
           className="ml-auto font-medium text-brand-accent hover:underline"
         >
-          Sign in
+          {t.signIn}
         </Link>
       </div>
     );
@@ -119,24 +126,22 @@ function PracticeSignInWall({
       </span>
       <div>
         <h2 className="text-lg font-semibold tracking-tight">
-          Sign in to {label}
+          {t.signInTo(label)}
         </h2>
         <p className="mx-auto mt-2 max-w-md font-serif text-sm leading-relaxed text-muted-foreground">
-          The teaching notes are free to read. Create a free account to attempt
-          the mastery checkpoint, save your score, mark the chapter mastered,
-          and pick up where you left off.
+          {t.signInBody}
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Button asChild>
           <Link href={signupHref} onClick={() => trackFunnel("notes_practice_wall_signin_click", { variant, button: "signup" })}>
-            Create a free account
+            {t.signUp}
           </Link>
         </Button>
         <Button asChild variant="outline">
           <Link href={loginHref} onClick={() => trackFunnel("notes_practice_wall_signin_click", { variant, button: "login" })}>
             <LogIn className="h-4 w-4" aria-hidden />
-            Sign in
+            {t.signIn}
           </Link>
         </Button>
       </div>
@@ -146,7 +151,7 @@ function PracticeSignInWall({
   return (
     <section
       ref={ref}
-      aria-label="Sign in to practice"
+      aria-label={t.practiceWall}
       className="relative my-8 overflow-hidden rounded-2xl border bg-card shadow-sm"
     >
       {preview && (
