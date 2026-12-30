@@ -10601,6 +10601,16 @@ import {
   CT_SS_GR_NOTES,
   CT_SS_GR_SLUGS,
 } from "@/app/notes/cbse-10-social-science/gender-religion-and-caste/_data";
+import {
+  CT_SS_PP_CHAPTER,
+  CT_SS_PP_NOTES,
+  CT_SS_PP_SLUGS,
+} from "@/app/notes/cbse-10-social-science/political-parties/_data";
+import {
+  CT_SS_OD_CHAPTER,
+  CT_SS_OD_NOTES,
+  CT_SS_OD_SLUGS,
+} from "@/app/notes/cbse-10-social-science/outcomes-of-democracy/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -34394,6 +34404,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_SS_GR_CHAPTER,
     notes: CT_SS_GR_NOTES,
     slugs: CT_SS_GR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "political-parties",
+    chipLabel: "Political Parties notes",
+    chapter: CT_SS_PP_CHAPTER,
+    notes: CT_SS_PP_NOTES,
+    slugs: CT_SS_PP_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "outcomes-of-democracy",
+    chipLabel: "Outcomes of Democracy notes",
+    chapter: CT_SS_OD_CHAPTER,
+    notes: CT_SS_OD_NOTES,
+    slugs: CT_SS_OD_SLUGS,
   },
 ];
 
