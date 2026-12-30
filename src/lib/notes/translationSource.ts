@@ -23,6 +23,10 @@ const LOADERS: Record<string, () => Promise<ChapterTranslation>> = {
     import("@/app/notes/mpsc-group-b-c-geography/geography-of-maharashtra/_data/mr").then((m) => m.default),
   "mpsc-group-b-c-geography/geography-of-india/mr": () =>
     import("@/app/notes/mpsc-group-b-c-geography/geography-of-india/_data/mr").then((m) => m.default),
+  "mpsc-group-b-c-geography/human-geography/mr": () =>
+    import("@/app/notes/mpsc-group-b-c-geography/human-geography/_data/mr").then((m) => m.default),
+  "mpsc-group-b-c-geography/physical-geography/mr": () =>
+    import("@/app/notes/mpsc-group-b-c-geography/physical-geography/_data/mr").then((m) => m.default),
 };
 
 export const TRANSLATION_LOADER_KEYS = Object.keys(LOADERS);

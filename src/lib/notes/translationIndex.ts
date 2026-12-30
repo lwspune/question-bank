@@ -24,6 +24,8 @@ export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-history", chapterSlug: "post-independence-india", lang: "mr", name: "स्वातंत्र्योत्तर भारत" },
   { subjectRoute: "mpsc-group-b-c-geography", chapterSlug: "geography-of-maharashtra", lang: "mr", name: "महाराष्ट्राचा भूगोल" },
   { subjectRoute: "mpsc-group-b-c-geography", chapterSlug: "geography-of-india", lang: "mr", name: "भारताचा भूगोल" },
+  { subjectRoute: "mpsc-group-b-c-geography", chapterSlug: "human-geography", lang: "mr", name: "मानवी भूगोल" },
+  { subjectRoute: "mpsc-group-b-c-geography", chapterSlug: "physical-geography", lang: "mr", name: "प्राकृतिक भूगोल" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
