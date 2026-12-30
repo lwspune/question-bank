@@ -73,6 +73,8 @@ const ALIASES: Record<string, string> = {
   colour: "color",
   colourful: "colorful",
   behaviour: "behavior",
+  bhasha: "language",
+  vyakaran: "grammar",
   centre: "center",
   fibre: "fiber",
 };
@@ -105,6 +107,30 @@ const FILLER = new Set([
 // "chapter 7": the number is read apart (chapterNumberIn) and looked up in the checked books, never searched as a word.
 const CHAPTER_WORDS = new Set(["chapter", "chapters", "ch", "chap", "lesson", "lessons", "unit"]);
 
+// A subject the student typed in Marathi or Hindi script, read as the English name the bank files it under (2026-12-30).
+const SCRIPT_ALIASES: Record<string, string> = {
+  "मराठी": "marathi",
+  "इंग्रजी": "english",
+  "हिंदी": "hindi",
+  "हिन्दी": "hindi",
+  "भाषा": "language",
+  "व्याकरण": "grammar",
+  "गणित": "mathematics",
+  "विज्ञान": "science",
+  "इतिहास": "history",
+  "भूगोल": "geography",
+  "अर्थशास्त्र": "economics",
+};
+// "Marathi language" and "Marathi grammar" mean the Marathi subject. Dropped only beside a language's name,
+// and only when no chapter has every word, so "Language Comprehension" is still found by its name.
+const LANGUAGE_NAMES = new Set(["marathi", "english", "hindi", "sanskrit", "bengali", "telugu", "malayalam"]);
+const LANGUAGE_NOISE = new Set(["language", "grammar"]);
+
+/** The Marathi or Hindi script words of a name or query: "समास (Compounds)" gives "समास". */
+function scriptWords(s: string): string[] {
+  return s.match(/[\u0900-\u0963\u0970-\u097f]+/g) ?? [];
+}
+
 function rawWords(s: string): string[] {
   return s
     .toLowerCase()
@@ -128,6 +154,11 @@ function words(s: string): string[] {
 /** A name's words as every V search compares them ("II" is "2", "12th" is "12", "maths" is "mathematics"). find_paper shares it. */
 export const searchWords = words;
 
+/** A chapter, subtopic or subject name's words in both scripts. */
+function nameWordsOf(s: string): string[] {
+  return [...words(s), ...scriptWords(s)];
+}
+
 /** The search words of a query, with chapter numbers and filler dropped. */
 function queryWordsOf(s: string): string[] {
   const raw = rawWords(s);
@@ -141,7 +172,23 @@ function queryWordsOf(s: string): string[] {
     if (FILLER.has(w)) continue;
     out.push(normalise(w));
   }
-  return out;
+  // Only the student's words are read as English: a topic "मराठी भाषा दिन" must not answer "Marathi language".
+  return [...out, ...scriptWords(s).map((w) => SCRIPT_ALIASES[w] ?? w)];
+}
+
+/** A script word that names nothing here ("धडा", "द्या") is dropped, so it cannot fail a search the other words win. */
+function dropUnknownScript(pool: readonly ChapterSearchRow[], queryWords: readonly string[]): string[] {
+  const isScript = (w: string) => /[\u0900-\u097f]/.test(w);
+  if (!queryWords.some(isScript)) return [...queryWords];
+  const known = pool.flatMap((r) => [r.chapterName, r.subjectName, ...(r.subtopicNames ?? [])].flatMap(scriptWords));
+  return queryWords.filter((q) => !isScript(q) || hasWord(known, q));
+}
+
+/** "marathi language" without "language", when it is a language's name plus such words; null otherwise. */
+function withoutLanguageNoise(queryWords: readonly string[]): string[] | null {
+  if (!queryWords.some((w) => LANGUAGE_NAMES.has(w))) return null;
+  const rest = queryWords.filter((w) => !LANGUAGE_NOISE.has(w));
+  return rest.length < queryWords.length ? rest : null;
 }
 
 /** A plural of the row word: "lines" is "line", "classes" is "class". */
@@ -211,10 +258,10 @@ function wholeNameAsked(chapterName: string, queryWords: readonly string[]): boo
 function strictSearch(pool: readonly ChapterSearchRow[], queryWords: readonly string[], subject?: string): ChapterHit[] {
   const scored: Scored[] = [];
   for (const row of pool) {
-    const chapterWords = words(row.chapterName);
-    const subjectWords = [...words(row.subjectName), ...(SUBJECT_ALSO[row.subjectName.toLowerCase()] ?? [])];
+    const chapterWords = nameWordsOf(row.chapterName);
+    const subjectWords = [...nameWordsOf(row.subjectName), ...(SUBJECT_ALSO[row.subjectName.toLowerCase()] ?? [])];
     const examText = examWordsOf(row);
-    const subtopics = (row.subtopicNames ?? []).map((name) => ({ name, words: words(name) }));
+    const subtopics = (row.subtopicNames ?? []).map((name) => ({ name, words: nameWordsOf(name) }));
     let score = 0;
     let matched = 0;
     const viaSubtopic: string[] = [];
@@ -281,10 +328,10 @@ function closestSearch(
   const need = Math.ceil(topic.length / 2);
   const found: (Scored & { landed: number })[] = [];
   for (const row of pool) {
-    const chapterWords = words(row.chapterName);
-    const subjectWords = [...words(row.subjectName), ...(SUBJECT_ALSO[row.subjectName.toLowerCase()] ?? [])];
+    const chapterWords = nameWordsOf(row.chapterName);
+    const subjectWords = [...nameWordsOf(row.subjectName), ...(SUBJECT_ALSO[row.subjectName.toLowerCase()] ?? [])];
     const examText = examWordsOf(row);
-    const subtopics = (row.subtopicNames ?? []).map((name) => ({ name, words: words(name) }));
+    const subtopics = (row.subtopicNames ?? []).map((name) => ({ name, words: nameWordsOf(name) }));
     let score = 0;
     let landed = 0;
     let core = false;
@@ -353,15 +400,33 @@ function nameInSentenceSearch(pool: readonly ChapterSearchRow[], queryWords: rea
   return rank(scored, subject);
 }
 
+/**
+ * "Marathi" alone means the Marathi subject: a news topic that mentions Marathi must not come first.
+ * Only inside one exam: across all exams it would pick one exam's subject for no reason (replayed 2026-12-30).
+ * Empty when the words are not one language's name, or the exam has no such subject.
+ */
+function languageSubjectSearch(pool: readonly ChapterSearchRow[], queryWords: readonly string[], subject?: string): ChapterHit[] {
+  if (queryWords.length !== 1 || !LANGUAGE_NAMES.has(queryWords[0])) return [];
+  return strictSearch(pool.filter((r) => words(r.subjectName).includes(queryWords[0])), queryWords, subject);
+}
+
 type SearchResult = { hits: ChapterHit[]; closest?: true; tied?: true };
 
 /** Every word first, then another name for the chapter, then a chapter named in a sentence, then the closest (inside an exam). */
 function searchDetailed(rows: readonly ChapterSearchRow[], input: ChapterSearchInput): SearchResult {
-  const queryWords = queryWordsOf(input.query);
-  if (queryWords.length === 0) return { hits: [] };
   const { pool, inExam } = poolFor(rows, input.exam);
+  const queryWords = dropUnknownScript(pool, queryWordsOf(input.query));
+  if (queryWords.length === 0) return { hits: [] };
+  const named = inExam ? languageSubjectSearch(pool, queryWords, input.subject) : [];
+  if (named.length > 0) return { hits: named };
   const strict = strictSearch(pool, queryWords, input.subject);
   if (strict.length > 0) return { hits: strict };
+  const language = withoutLanguageNoise(queryWords);
+  if (language) {
+    const own = inExam ? languageSubjectSearch(pool, language, input.subject) : [];
+    const hits = own.length > 0 ? own : strictSearch(pool, language, input.subject);
+    if (hits.length > 0) return { hits };
+  }
   const other = otherNameSearch(pool, input.query, input.subject);
   if (other.length > 0) return { hits: other };
   const sentence = nameInSentenceSearch(pool, queryWords, input.subject);
