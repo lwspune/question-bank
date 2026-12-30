@@ -32,7 +32,7 @@ export const MPSCG_AT_WORK_NOTE: SubtopicNote = {
       },
       selfCheckExample: {
         prompt: "A tap fills a tank in 10 hours and a drain empties it in 15 hours. Both are opened on an empty tank. How long until it is full?",
-        steps: ["Net rate = 1/10 − 1/15 = 3/30 − 2/30 = 1/30 a hour.", "The full tank takes 30 hours."],
+        steps: ["Net rate = 1/10 − 1/15 = 3/30 − 2/30 = 1/30 an hour.", "The full tank takes 30 hours."],
         answer: "30 hours",
       },
       practiceSet: [

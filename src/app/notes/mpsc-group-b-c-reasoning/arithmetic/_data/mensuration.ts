@@ -20,7 +20,7 @@ export const MPSCG_AT_MENSURATION_NOTE: SubtopicNote = {
         "- **Sphere:** volume (4/3)πr³. **Cylinder:** πr²h. **Cone:** (1/3)πr²h.\n" +
         "- **Recasting:** number of new solids = volume of the old ÷ volume of one new solid.\n" +
         "- **Tiles:** number = floor area ÷ area of one tile, both in the same unit.\n" +
-        "- **Rectilinear shape** (all corners right angles): its perimeter equals that of the rectangle that encloses it.",
+        "- **Rectilinear shape** (all corners right angles, like an L or a staircase): its perimeter equals that of the rectangle that encloses it. If a side has a notch, like a U, add twice the depth of the notch.",
       authoredExample: {
         prompt: "A garden 50 m by 30 m has a path 5 m wide all around it, outside. What is the area of the path?",
         steps: [
@@ -60,7 +60,7 @@ export const MPSCG_AT_MENSURATION_NOTE: SubtopicNote = {
       definition:
         "1. Draw the right triangle: height up, distance along the ground.\n" +
         "2. **tan(angle) = height ÷ ground distance.**\n" +
-        "3. **Two poles on either side of a road:** write each distance in terms of the common height and add them to the road's width.\n" +
+        "3. **Two poles on either side of a road:** write each distance in terms of the common height and set their sum equal to the road's width.\n" +
         "- **A broken tree:** the standing part, the ground and the fallen part form a right triangle; the fallen part plus the standing part is the whole height. Use Pythagoras.",
       authoredExample: {
         prompt: "From a point 30 m from the foot of a tower, the top is seen at 60°. How tall is the tower?",

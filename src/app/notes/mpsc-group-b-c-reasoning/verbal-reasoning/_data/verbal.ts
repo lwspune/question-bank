@@ -6,7 +6,7 @@ export const MPSCG_VR_VERBAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Crack letter shifts and word codes by comparing what two lines share, trace a relation or a walk on paper, and judge what a statement does and does not prove.",
   whyItMatters:
-    "Twenty-three questions in the bank: twelve are letter, number and word codes, nine test statements, assumptions and conclusions, and two are a relation and a walk.",
+    "Twenty-four questions in the bank: twelve are letter, number and word codes, ten test statements, assumptions and conclusions, and two are a relation and a walk.",
   concepts: [
     {
       kind: "formula" as const,
