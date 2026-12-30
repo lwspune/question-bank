@@ -189,3 +189,23 @@ describe("graderChange: when a test may move to another provider or model", () =
     expect(graderChange(was, { provider: "openai", model: "m-1" }, { ...calm, anyGraded: true, freshAll: true })).toBeNull();
   });
 });
+
+describe("graded in a session (no API)", () => {
+  const s = { anyGraded: true, pending: false, freshAll: false };
+
+  it("is a grader of its own that can never send anything", async () => {
+    const p = providerFor("session");
+    expect(p.batchDiscount).toBeNull();
+    expect(p.submit).toBeUndefined();
+    await expect(p.send(job, settings)).rejects.toThrow(/no API/);
+  });
+
+  it("is not offered as an API provider", () => {
+    expect(PROVIDERS.map((p) => p.name)).not.toContain("session");
+  });
+
+  it("does not mix with an API grader in one test", () => {
+    expect(graderChange({ provider: "session", model: "in session" }, { provider: "anthropic", model: "m" }, s)).toMatch(/graded by session/);
+    expect(graderChange({ provider: "anthropic", model: "m" }, { provider: "session", model: "in session" }, s)).toMatch(/graded by anthropic/);
+  });
+});

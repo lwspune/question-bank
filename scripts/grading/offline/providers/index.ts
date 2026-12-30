@@ -1,6 +1,7 @@
 import { anthropic } from "./anthropic";
 import { deepseek } from "./deepseek";
 import { openai } from "./openai";
+import { session } from "./session";
 import type { Provider } from "./types";
 
 export type { Provider, ProviderName, Settings } from "./types";
@@ -9,6 +10,7 @@ export type { Provider, ProviderName, Settings } from "./types";
 export const PROVIDERS: Provider[] = [anthropic, openai, deepseek];
 
 export function providerFor(name: string): Provider {
+  if (name === session.name) return session;
   const p = PROVIDERS.find((x) => x.name === name);
   if (!p) throw new Error(`Unknown provider "${name}": use one of ${PROVIDERS.map((x) => x.name).join(", ")}.`);
   return p;
