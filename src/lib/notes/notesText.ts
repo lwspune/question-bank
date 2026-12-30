@@ -19,6 +19,8 @@ const en = {
   fromPastPapers: (n: string) => `${n} from past papers`,
   thisChapter: "This chapter",
   chapterOverview: "Chapter overview",
+  /** The phone button that opens the chapter's topics. */
+  topicsButton: "Topics",
   moreForChapter: "More for this chapter",
   pdfButton: "Download PDF",
   pdfPreparing: "Preparing your PDF…",
@@ -152,6 +154,7 @@ const mr: NotesText = {
   fromPastPapers: (n) => `त्यांपैकी ${n} मागील प्रश्नपत्रिकांतील`,
   thisChapter: "हे प्रकरण",
   chapterOverview: "प्रकरणाची ओळख",
+  topicsButton: "घटक",
   moreForChapter: "या प्रकरणासाठी आणखी",
   pdfButton: "PDF डाउनलोड (इंग्रजी)",
   pdfPreparing: "PDF तयार होत आहे…",
