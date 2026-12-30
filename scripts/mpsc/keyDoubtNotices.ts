@@ -85,6 +85,11 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
       "No option is right as printed. The aim of medium-term fiscal reform is to bring debt down to a sustainable level, (a), but every option that contains (a) also contains (b), increasing the fiscal deficit, which is the opposite of the aim. MPSC's key gives option C, only (c).",
       "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. मध्यम मुदतीच्या राजकोषीय सुधारणांचे उद्दिष्ट कर्ज टिकाऊ पातळीवर आणणे, (a), हे आहे; पण (a) असलेल्या प्रत्येक पर्यायात (b), राजकोषीय तूट वाढवणे, हेही आहे, जे या उद्दिष्टाच्या उलट आहे. आयोगाच्या उत्तरतालिकेत पर्याय C, फक्त (c), दिला आहे."
     ),
+    // Added 2026-12-30 (owner OK).
+    49: notice(
+      "Two options can be defended. The rain shadow of the Sahyadri covers the eastern part of Western Maharashtra (C) and also Marathwada (A). MPSC's key gives option C.",
+      "दोन पर्याय समर्थनीय आहेत. सह्याद्रीच्या पर्जन्यछायेच्या प्रदेशात पश्चिम महाराष्ट्राचा पूर्व भाग (C) येतो आणि मराठवाडाही (A) येतो. आयोगाच्या उत्तरतालिकेत पर्याय C दिला आहे."
+    ),
   },
   "2019-c": {
     81: notice(
@@ -95,6 +100,11 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
       "No option is right as printed. Each person gets a different number of melons, so C can never have as many as A: statement (b) is always true, as well as (d). No option gives (b) and (d). MPSC's key gives option D, only (d).",
       "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. प्रत्येकाला वेगवेगळ्या संख्येची कलिंगडे मिळतात, म्हणून C कडे कधीही A इतकी कलिंगडे असू शकत नाहीत: विधान (b) नेहमी सत्य आहे, तसेच (d) सुद्धा. (b) व (d) सांगणारा पर्याय नाही. आयोगाच्या उत्तरतालिकेत पर्याय D, फक्त (d), दिला आहे."
     ),
+    // Added 2026-12-30 (owner OK).
+    86: notice(
+      "Two options are right. The only order that makes one answer of each person true is Vaibhav first, Ajinkya second, Ramesh third. So first (A) and third (C) are both not Ajinkya's rank. MPSC's key gives option A.",
+      "दोन पर्याय बरोबर आहेत. प्रत्येकाचे एकच उत्तर खरे ठरेल असा एकमेव क्रम म्हणजे वैभव प्रथम, अजिंक्य दुसरा, रमेश तिसरा. म्हणून प्रथम (A) आणि तिसरा (C) हे दोन्ही अजिंक्यचे क्रमांक नाहीत. आयोगाच्या उत्तरतालिकेत पर्याय A दिला आहे."
+    ),
   },
   "2020-b": {
     68: notice(
@@ -104,6 +114,15 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
     87: notice(
       "MPSC's key gives option A, only c and d. Statement a also holds: Articles 15(6) and 16(6) give the reservation to economically weaker sections other than the classes already covered (SC, ST and OBC). So option C, a, c and d, fits better.",
       "आयोगाच्या उत्तरतालिकेत पर्याय A, फक्त c आणि d, बरोबर दिला आहे. विधान a सुद्धा बरोबर आहे: कलम 15(6) व 16(6) हे आरक्षण आधीपासून आरक्षण असलेल्या वर्गांव्यतिरिक्त (अनुसूचित जाती, जमाती व इतर मागास वर्ग) आर्थिकदृष्ट्या दुर्बल घटकांना देतात. म्हणून पर्याय C, a, c आणि d, अधिक योग्य ठरतो."
+    ),
+    // Added 2026-12-30 (owner OK).
+    8: notice(
+      "Options C and D name the same man. The Bombay reformer who took up the mill workers' cause in 1875 was Sorabji Shapurji Bengalee. MPSC's key gives option D.",
+      "पर्याय C आणि D मध्ये एकाच व्यक्तीचे नाव आहे. 1875 मध्ये मुंबईच्या गिरणी कामगारांचा प्रश्न हाती घेणारे समाजसुधारक म्हणजे सोराबजी शापूरजी बेंगाली. आयोगाच्या उत्तरतालिकेत पर्याय D दिला आहे."
+    ),
+    43: notice(
+      "MPSC's key gives option A, which leaves out (b). RBI allows payments banks to issue both ATM cards and debit cards, so (b) is as true as (c), and no option gives all four.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय A दिला आहे, ज्यात (ब) नाही. पेमेंट बँकांना एटीएम कार्ड आणि डेबिट कार्ड दोन्ही देण्याची परवानगी रिझर्व्ह बँकेने दिली आहे. म्हणून (क) प्रमाणे (ब) सुद्धा बरोबर आहे, आणि चारही विधाने असलेला पर्याय दिलेला नाही."
     ),
   },
   "2021-b": {
@@ -155,6 +174,11 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
       "MPSC's key gives option D, (a) and (d). Irrigating saline land damages soil structure and builds up salt, and the salt also inhibits plant growth, (b). Since (a), (b) and (d) all hold, no option gives exactly the correct set.",
       "आयोगाच्या उत्तरतालिकेत पर्याय D, (a) आणि (d), बरोबर दिला आहे. क्षारयुक्त जमिनीला पाणी दिल्याने मातीची संरचना बिघडते व क्षार साचतात, आणि क्षारांमुळे वनस्पतींची वाढही खुंटते, (b). (a), (b) व (d) तिन्ही बरोबर असल्याने अचूक संच देणारा पर्याय नाही."
     ),
+    // Added 2026-12-30 (owner OK).
+    45: notice(
+      "MPSC's key gives option B, both statements false. Histories of the period say the opposite: commercial crops spread tenancy and share-cropping, and did little to bring in capitalist farming. On that reading both statements are true: option A.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B, दोन्ही विधाने अयोग्य, दिला आहे. या काळाच्या इतिहासग्रंथांत याच्या उलट मांडणी आढळते: नगदी पिकांमुळे कुळवहिवाट आणि बटईची शेती वाढली, आणि भांडवलदारी शेतीला फारशी चालना मिळाली नाही. त्यानुसार दोन्ही विधाने योग्य ठरतात: पर्याय A."
+    ),
   },
   "2022-c": {
     55: notice(
@@ -178,6 +202,11 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
     49: notice(
       "The question rests on a false premise. The Jnanpith Award for 2021-22 went to Damodar Mauzo, who writes in Konkani, not Marathi; none of the options is a Marathi winner for that year. MPSC's key gives option A, Damodar Mauzo.",
       "हा प्रश्न चुकीच्या गृहीतकावर आधारित आहे. 2021-22 चा ज्ञानपीठ पुरस्कार दामोदर मावजो यांना मिळाला, जे कोकणीत लिहितात, मराठीत नव्हे; त्या वर्षीचा मराठी विजेता कोणताही पर्याय नाही. आयोगाच्या उत्तरतालिकेत पर्याय A, दामोदर मावजो, दिला आहे."
+    ),
+    // Added 2026-12-30 (owner OK).
+    100: notice(
+      "No option is right as printed. In the figure the middle circle overlaps both outer circles, and the outer two do not meet. For Flowers, Fragrant and White (C) all three circles should overlap, because a flower can be both white and fragrant. The words in the other options do not fit the figure either. MPSC's key gives option C.",
+      "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. आकृतीत मधले वर्तुळ बाहेरच्या दोन्ही वर्तुळांना छेदते, पण बाहेरची दोन वर्तुळे एकमेकांना छेदत नाहीत. फुले, सुगंधी, पांढरे (C) यांसाठी तिन्ही वर्तुळे एकमेकांना छेदायला हवीत, कारण फूल पांढरे आणि सुगंधी दोन्ही असू शकते. इतर पर्यायांतील शब्दही आकृतीशी जुळत नाहीत. आयोगाच्या उत्तरतालिकेत पर्याय C दिला आहे."
     ),
   },
   "asp-2011": {
@@ -847,6 +876,46 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
     70: notice(
       "MPSC's key gives option D, all three. The Chernobyl reactors were cooled by water; graphite was the moderator, which slows neutrons. So (c) is wrong and only (a) and (b) are correct: option B.",
       "आयोगाच्या उत्तरतालिकेत पर्याय D, तिन्ही विधाने, बरोबर दिला आहे. चेर्नोबिलच्या अणुभट्ट्या पाण्याने थंड केल्या जात; ग्राफाइट हे न्यूट्रॉनचा वेग कमी करणारे मंदायक होते. म्हणून (c) चूक आहे आणि फक्त (a) व (b) बरोबर आहेत: पर्याय B."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "2015-c-ta": {
+    66: notice(
+      "Two options are right. \"I got up at 5 o'clock every morning\" (B) is correct for a past habit, and \"I get up at 5 o'clock every morning\" (C) is correct for a present habit. MPSC's key gives option C.",
+      "दोन पर्याय बरोबर आहेत. \"I got up at 5 o'clock every morning\" (B) हे भूतकाळातील सवयीसाठी आणि \"I get up at 5 o'clock every morning\" (C) हे वर्तमानकाळातील सवयीसाठी बरोबर आहे. आयोगाच्या उत्तरतालिकेत पर्याय C दिला आहे."
+    ),
+    173: notice(
+      "MPSC's key gives option D, both statements. The Constitution reserves at least one-third of local body seats for women; 50% comes from the laws of some States, not from the country as a whole, so (a) is wrong. Bihar was the first State to give 50%, in 2006, so (b) is right: option B.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय D, दोन्ही विधाने, दिला आहे. संविधानानुसार स्थानिक संस्थांमध्ये महिलांसाठी किमान एक तृतीयांश जागा राखीव आहेत; 50% आरक्षण काही राज्यांच्या कायद्यांनी दिले आहे, संपूर्ण देशाने नाही. म्हणून (अ) चूक आहे. 2006 मध्ये 50% आरक्षण देणारे बिहार हे पहिले राज्य आहे, म्हणून (ब) बरोबर आहे: पर्याय B."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "2015-sti": {
+    52: notice(
+      "No option is right as printed. Norwesters (Kalbaisakhi) in Bengal are thunderstorms with strong winds and rain, not hot winds, so (c) is wrong. Statements (a) and (b) are correct, and no option gives these two together. MPSC's key gives option D, all three.",
+      "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. बंगालमधील कालबैसाखी म्हणजे जोरदार वारा व पावसासह येणारी गडगडाटी वादळे, उष्ण वारे नव्हेत; म्हणून (c) चूक आहे. विधाने (a) व (b) बरोबर आहेत, आणि फक्त ही दोन सांगणारा पर्याय नाही. आयोगाच्या उत्तरतालिकेत पर्याय D, तिन्ही विधाने, दिला आहे."
+    ),
+    53: notice(
+      "MPSC's key gives option C, both statements. The 2013 monsoon brought 106% of the average rainfall and there was no strong El Nino that year, so (b) is wrong. That leaves only (a): option A.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय C, दोन्ही विधाने, दिला आहे. 2013 च्या मान्सूनमध्ये सरासरीच्या 106% पाऊस पडला आणि त्या वर्षी एल निनो प्रबळ नव्हता, म्हणून (b) चूक आहे. त्यामुळे फक्त (a) उरते: पर्याय A."
+    ),
+    77: notice(
+      "All four options are right as printed. Molybdenum, boron, nitrogen and copper are all essential for plant growth. Nitrogen is needed in a large amount and the other three in very small amounts, but the question does not ask about the amount. MPSC's key gives option C, Nitrogen.",
+      "छापलेल्या स्वरूपात चारही पर्याय बरोबर आहेत. मॉलिब्डेनम, बोरॉन, नायट्रोजन आणि तांबे ही सर्व वनस्पतींच्या वाढीसाठी आवश्यक अन्नद्रव्ये आहेत. नायट्रोजन जास्त प्रमाणात आणि इतर तीन अत्यल्प प्रमाणात लागतात, पण प्रश्नात प्रमाण विचारलेले नाही. आयोगाच्या उत्तरतालिकेत पर्याय C, नायट्रोजन, दिला आहे."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "2016-sti": {
+    89: notice(
+      "MPSC's key gives option D, 11. Counting on the map gives 9. From X there are three ways to start: the upper curve, the straight road and the lower curve. Each of them leads to Y in 3 ways without touching a point twice, so there are \\(3 \\times 3 = 9\\) routes: option C.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय D, 11, दिला आहे. नकाशावर मोजल्यास 9 मार्ग मिळतात. X पासून तीन प्रकारे सुरुवात करता येते: वरचा वक्र, सरळ रस्ता आणि खालचा वक्र. प्रत्येकातून कोणत्याही बिंदूला दोनदा स्पर्श न करता 3 प्रकारे Y पर्यंत जाता येते, म्हणून \\(3 \\times 3 = 9\\) मार्ग: पर्याय C."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "2017-c-ta": {
+    32: notice(
+      "No option is right as printed. Sentences (a) and (b) are both correct: \"if\" with the present tense in both parts states what always happens. Sentence (c) is wrong, because \"will\" does not follow \"if\" here. No option gives (a) and (b) together. MPSC's key gives option C, only (b).",
+      "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. वाक्ये (a) व (b) दोन्ही बरोबर आहेत: नेहमी घडणारी गोष्ट सांगताना \"if\" च्या दोन्ही भागांत वर्तमानकाळ येतो. वाक्य (c) चूक आहे, कारण येथे \"if\" नंतर \"will\" येत नाही. (a) व (b) एकत्र असलेला पर्याय नाही. आयोगाच्या उत्तरतालिकेत पर्याय C, फक्त (b), दिला आहे."
     ),
   },
 };

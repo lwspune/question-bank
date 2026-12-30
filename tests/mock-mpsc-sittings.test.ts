@@ -187,7 +187,7 @@ describe("deriveMpscSittings", () => {
     expect(new Set(got.map((s) => s.slug)).size).toBe(PAPERS.length);
     // Measured: 35 cancelled questions across the 14 official keys, plus 31 key-doubt notices (2026-11-03).
     // 2026-12-08: + 19 on the 200-question Group C papers (16 cancelled; notices 2015-c-clerk Q128, Q165, 2015-c-ta Q50).
-    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(123); // 2026-12-07: + notices on 2015-aso Q62, Q72, 2016-sti Q90, Q96, 2017-c-clerk Q32, 2017-c-ta Q40; + 2025-c Q20 and 2026-b Q66 cancelled; 2025-b Q1, Q20, Q87 and 2026-b Q50 notices
+    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(136); // 2026-12-30: + 13 key-doubt notices; 2026-12-07: + notices on 2015-aso Q62, Q72, 2016-sti Q90, Q96, 2017-c-clerk Q32, 2017-c-ta Q40; + 2025-c Q20 and 2026-b Q66 cancelled; 2025-b Q1, Q20, Q87 and 2026-b Q50 notices
     // 2015-2017 papers (2026-12-07): 26 cancelled on their final keys (2015-aso 4, 2015-sti 4, 2016-aso 3,
     // 2016-sti 7, 2016-psi 5, 2017-c-clerk 1, 2017-c-ta 2).
   });

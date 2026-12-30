@@ -2,7 +2,7 @@
 
 Read 2026-11-03, while backfilling worked solutions (SOLUTIONS_BACKFILL_SPEC.md, b44). Two solvers, or one solver and the main session, reached an answer other than MPSC's key, or found no option that holds. Each row was then read again by the main session against the question, the passage and, for facts, a source.
 
-**226 questions (22 added 2026-12-30 from the 121 the solution runs held; 203 found 2026-11-03, plus ssp-2025 Q39 when the final key changed it on 2026-11-04): about 73 defective as printed** (no option right, or two right, or a false premise) **and 130 with a doubtful key.** None has a worked solution: `apply.ts` never writes a solution that disagrees with the key.
+**239 questions (35 added 2026-12-30: 22 from the 121 the solution runs held, 13 from the last Group B & C pass; 203 found 2026-11-03, plus ssp-2025 Q39 when the final key changed it on 2026-11-04): about 73 defective as printed** (no option right, or two right, or a false premise) **and 130 with a doubtful key.** None has a worked solution: `apply.ts` never writes a solution that disagrees with the key.
 
 **Status: SETTLED 2026-11-03, owner: notice + grace on all 203, MPSC's key kept.** Each question's notice is in `keyDoubtNotices.ts` (Prelims) or `../mpsc-mains/keyDoubtNotices.ts` (Mains), written onto the live rows by `apply-notices.ts`, and graced in its whole-paper mock (README, "Key doubts found by the solutions backfill").
 
@@ -43,6 +43,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | 30 | D | the Responsive Co-operation Party is credited to Jayakar, Kelkar and Moonje; Malaviya led the separate Independent Congress Party, so "all four" is doubtful | bafffb5b |
 | 37 | D | a record dates Pringle's Poona posting to 1822, not 1823; statement (A) could not be checked: unsettled | 4352f999 |
 | 70 | C | defective: the aim is to bring debt to a sustainable level (a); every option with (a) also has (b) "increase fiscal deficit", which is wrong | 8b888ed8 |
+| 49 | C | Marathwada (A) also lies in the rain shadow of the Sahyadri: two right options. Added 2026-12-30 | 451191b7 |
 
 ## MPSC-2019-c-Y12
 
@@ -50,6 +51,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 |---|---|---|---|
 | 81 | A | Bordeaux mixture is the standard spray for downy, not powdery, mildew; two solvers give sulphur only (B) | eddee337 |
 | 91 | D | defective: the four get different numbers, so (b) "C never equals A" is always true as well as (d); no option is "(b) and (d)" | 2487289b |
+| 86 | A | the only ranking that fits is Vaibhav, Ajinkya, Ramesh, so First (A) and Third (C) are both not Ajinkya's rank. Added 2026-12-30 | 21fd384c |
 
 ## MPSC-2020-b-A14
 
@@ -57,6 +59,8 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 |---|---|---|---|
 | 68 | B | both reasons are possible causes of teleshopping; no option says both | 3fac08e0 |
 | 87 | A | Articles 15(6) and 16(6) cover sections other than those already covered (SC, ST, OBC), so (a) is also true: "a, c and d" (C) | 2481763a |
+| 8 | D | C and D name the same man, Sorabji Shapurji Bengalee: two right options. Added 2026-12-30 | bf915921 |
+| 43 | A | payments banks may issue ATM and debit cards, so (b) is true as well as (c); no option gives all four. Added 2026-12-30 | 07a67994 |
 
 ## MPSC-2021-b-U14
 
@@ -83,6 +87,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | 48 | D | defective: tourism's share of GDP in 2019 was about 6.8% (WTTC) or about 5% (Tourism Satellite Account); no option matches | 0e957884 |
 | 53 | B | the lack of rural jobs (c) is the reason people migrate (b); two solvers give (b) and (c) | c834f952 |
 | 80 | D | saline irrigation damages soil structure, builds up salt AND inhibits plant growth; no option holds (a), (b) and (d) | d8de5ee6 |
+| 45 | B | commercialisation spread tenancy and share-cropping and did little for capitalist farming: both true (A). Added 2026-12-30 | 5b52880d |
 
 ## MPSC-2022-c-F16
 
@@ -98,6 +103,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 |---|---|---|---|
 | 11 | A | defective: Operation Flood was launched by NDDB in 1970; no option gives 1970 | 65df816d |
 | 49 | A | defective: the 2021-22 Jnanpith went to Damodar Mauzo, who writes in KONKANI, not Marathi; the stem's premise is false | 01fd7b09 |
+| 100 | C | defective: the figure is a chain (outer circles apart); no option's three words fit it. Added 2026-12-30 | fcbfe851 |
 
 ## MPSC-Mains-aso-2012-D01-ASO
 
@@ -635,3 +641,30 @@ Found 2026-11-04 against MPSC's final key (17 Jun 2026). Notice + grace, key kep
 | Q | key | finding | id |
 |---|---|---|---|
 | 70 | D | Chernobyl reactors were cooled by water; graphite was the moderator, so (c) is false: (a) and (b) (B). Added 2026-12-30 | 5e4894cc |
+
+## MPSC-2015-c-ta-Z05
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 66 | C | 'I got up' (past habit) and 'I get up' (present habit) are both correct: two right options. Added 2026-12-30 | 4b338b02 |
+| 173 | D | the Constitution reserves one-third for women, 50% is by State laws, so (a) is false: only (b) (B). Added 2026-12-30 | 5544fd2c |
+
+## MPSC-2015-sti-T07
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 52 | D | Norwesters are thunderstorms, not hot winds, so (c) is wrong; no option gives (a) and (b). Added 2026-12-30 | 1de66dd5 |
+| 53 | C | the 2013 monsoon was 106% of average and there was no strong El Nino, so (b) is false: only (a) (A). Added 2026-12-30 | f118bcc9 |
+| 77 | C | all four are essential elements for plants (nitrogen a macronutrient, the rest micronutrients): four right options. Added 2026-12-30 | d35698d9 |
+
+## MPSC-2016-sti-U08
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 89 | D | the map allows 9 routes (3 starting by the top arc, 3 straight, 3 by the bottom arc): 9 (C). Added 2026-12-30 | 7b5de88a |
+
+## MPSC-2017-c-ta-U09
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 32 | C | (a) and (b) are both correct zero conditionals, (c) is wrong; no option gives (a) and (b). Added 2026-12-30 | 99b1ac11 |

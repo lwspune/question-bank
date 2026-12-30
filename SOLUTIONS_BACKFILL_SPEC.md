@@ -599,7 +599,8 @@ One line per batch: date, exam, written, disputed, skipped.
   238 PUBLIC rows now have no solution, 76 of them cancelled. Stop here
   unless a better source turns up. Every new one that has a Marathi copy
   got its Marathi solution too (77).
-  Waiting for the owner's ruling (notice + grace), checked again before
-  any write: 07a67994, 1de66dd5, 21fd384c, 3b546033, 451191b7, 4b338b02,
-  5544fd2c, 5b52880d, 71da323e, 7b5de88a, 99b1ac11, bf915921, d35698d9,
-  f118bcc9, fcbfe851. Weaker: 635c4170, 66648625, ca1dfd8a.
+  Owner said yes to notice + grace on 15 (2026-12-30). Each was checked
+  again first: 13 written (KEY_DOUBTS.md), 2 left out. 71da323e (the three
+  statements read as alternative debt targets, so key D can stand) and
+  3b546033 (no source found against singing as an aim of Karve's
+  university). Weaker, not asked: 635c4170, 66648625, ca1dfd8a.
