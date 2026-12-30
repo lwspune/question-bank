@@ -41,7 +41,7 @@ export const CA_EXAMS: readonly CaExam[] = [
       mr: "घटना आणि परीक्षा यांमधील महिने. 2023 ते 2026 च्या 10 पूर्व परीक्षांवरून.",
     },
     past: {
-      href: GBC,
+      href: "/questions/mpsc-group-b-c",
       total: 403,
       topics: [
         { label: { en: "National", mr: "राष्ट्रीय" }, count: 106, href: `${GBC}/national-affairs` },
