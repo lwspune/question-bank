@@ -41,6 +41,7 @@ export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-general-science", chapterSlug: "environment", lang: "mr", name: "पर्यावरण" },
   { subjectRoute: "mpsc-group-b-c-reasoning", chapterSlug: "arithmetic", lang: "mr", name: "अंकगणित" },
   { subjectRoute: "mpsc-group-b-c-reasoning", chapterSlug: "logical-reasoning", lang: "mr", name: "तार्किक क्षमता" },
+  { subjectRoute: "mpsc-group-b-c-reasoning", chapterSlug: "non-verbal-reasoning", lang: "mr", name: "अशाब्दिक तर्कक्षमता" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
