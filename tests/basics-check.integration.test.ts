@@ -65,8 +65,8 @@ describe.skipIf(!HAS_ENV)("V's basics check (0398)", () => {
     const res = await typed(req("/api/chat/typed", { message: `vb-${STAMP} ${message}`, conversationId: randomUUID(), question: { id: qs[0], chose: "A", ...question } }));
     return { json: (await res.json()) as Record<string, unknown>, call: askV.mock.calls[0]?.[0] as { turnNote: string; message: string } };
   };
-  const pick = async (b: { questionId: string; step: number }, p: number, surface = "v_basics") =>
-    (await (await answerStep(req("/api/steps/answer", { questionId: b.questionId, step: b.step, pick: p, surface, seconds: 4 }))).json()) as Record<string, unknown>;
+  const pick = async (b: { questionId: string; step: number; right: number }, answer: "right" | "wrong", surface = "v_basics") =>
+    (await (await answerStep(req("/api/steps/answer", { questionId: b.questionId, step: b.step, pick: answer === "right" ? b.right : (b.right + 1) % 3, surface, seconds: 4 }))).json()) as Record<string, unknown>;
   const declined = (daysAgo: number, i: number, action = "no") =>
     admin.from("user_activity").insert({
       user_id: userId,
@@ -145,9 +145,9 @@ describe.skipIf(!HAS_ENV)("V's basics check (0398)", () => {
   });
 
   it("leaves out what was right this week, and offers nothing when three are not left", async () => {
-    await pick((await three())![0], 0);
+    await pick((await three())![0], "right");
     expect((await three())!.map((b) => b.checkId)).toEqual([CHECKS[1], CHECKS[2], CHECKS[3]]);
-    await pick((await three())![0], 0);
+    await pick((await three())![0], "right");
     expect(await three()).toBeNull();
   });
 
@@ -199,8 +199,8 @@ describe.skipIf(!HAS_ENV)("V's basics check (0398)", () => {
 
   it("tells V what was missed, keeps the miss off the Review list, and puts it in Back to basics", async () => {
     const set = (await three())!;
-    expect(await pick(set[0], 1)).toMatchObject({ result: "wrong", review: false });
-    await pick(set[1], 0);
+    expect(await pick(set[0], "wrong")).toMatchObject({ result: "wrong", review: false });
+    await pick(set[1], "right");
     const note = (await loadBasicsNote(admin, userId, new Date()))!;
     expect(note).toContain("Missed: Idea a");
     expect(note).toContain("Right: Idea b");
@@ -216,7 +216,7 @@ describe.skipIf(!HAS_ENV)("V's basics check (0398)", () => {
   it("serves an idea's unanswered questions, and says when they were done today", async () => {
     const page = (await loadBackIdea(admin, { userId, concept: CONCEPTS[0], now: new Date() }))!;
     expect(page.basics.map((b) => b.checkId).sort()).toEqual([CHECKS[0], CHECKS[2]].sort());
-    for (const b of page.basics) await pick(b, 0, "back_basics");
+    for (const b of page.basics) await pick(b, "right", "back_basics");
     expect(await loadBackIdea(admin, { userId, concept: CONCEPTS[0], now: new Date() })).toMatchObject({ basics: [], answeredToday: true });
     expect(await loadBackIdea(admin, { userId, concept: `${TOPIC}/nothing`, now: new Date() })).toBeNull();
   });

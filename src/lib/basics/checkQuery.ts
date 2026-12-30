@@ -4,6 +4,7 @@
  * policy, so every read here is scoped to one user id by the caller's session.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/types/db";
 import { istDayKey } from "@/lib/email/dueNudge";
 import type { StepSet } from "@/lib/steps/core";
 import { keepStepAnswer, loadFreshSteps, loadFreshStepsMany } from "@/lib/steps/service";
@@ -82,7 +83,7 @@ function withSets(refs: readonly CommonBasicRef[], hosts: ReadonlyMap<string, { 
 const JUST_NOW_MS = 15 * 60_000;
 
 /** What V is told of the basics this student was just asked in its window; null when none. */
-export async function loadBasicsNote(db: SupabaseClient, userId: string, now: Date): Promise<string | null> {
+export async function loadBasicsNote(db: SupabaseClient<Database>, userId: string, now: Date): Promise<string | null> {
   const { data, error } = await db
     .from("step_check_answers")
     .select("correct, concept, step_checks(concept_name)")
@@ -92,9 +93,8 @@ export async function loadBasicsNote(db: SupabaseClient, userId: string, now: Da
     .order("created_at", { ascending: false })
     .limit(3);
   if (error) throw new Error(`basics note: ${error.message}`);
-  type Row = { correct: boolean | null; concept: string | null; step_checks: { concept_name: string | null } | null };
   return basicsNote(
-    ((data ?? []) as unknown as Row[]).flatMap((r) => (r.concept ? [{ name: conceptLabel(r.concept, r.step_checks?.concept_name ?? null), correct: r.correct }] : []))
+    (data ?? []).flatMap((r) => (r.concept ? [{ name: conceptLabel(r.concept, r.step_checks?.concept_name ?? null), correct: r.correct }] : []))
   );
 }
 
@@ -130,18 +130,16 @@ type CheckRow = {
   chapters: { name: string; subjects: { name: string; exams: { name: string } | null } | null } | null;
 };
 
-async function loadIdeaChecks(db: SupabaseClient, concepts: readonly string[]): Promise<CheckRow[]> {
+async function loadIdeaChecks(db: SupabaseClient<Database>, concepts: readonly string[]): Promise<CheckRow[]> {
   return readInChunks<CheckRow>([...new Set(concepts)], async (ids, from, to) => {
-    const r = await db
+    return db
       .from("step_checks")
       .select("id, concept, concept_name, chapter_id, chapters(name, subjects(name, exams(name)))")
       .in("concept", ids)
       .is("retired_at", null)
       .order("id")
       .range(from, to);
-    return { data: r.data as unknown as CheckRow[] | null, error: r.error };
-    // A concept key is longer than a uuid, so fewer go in one address.
-  }, { chunk: 60 });
+  }, { chunk: 60 }); // a concept key is longer than a uuid, so fewer go in one address
 }
 
 const nameOf = (r: CheckRow): BackName => ({

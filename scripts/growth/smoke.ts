@@ -525,6 +525,10 @@ async function main() {
         // Read by hand: the card box's shown / reasons / sent and the card's AI replies (2026-12-26).
         line = "by hand: scripts/chat/ask-box-readout.sql";
         break;
+      case "v-basics-check":
+        // Read by hand: the offer's answers, checks finished, and understood after a check against after Not now (2026-12-30).
+        line = "by hand: scripts/chat/basics-check-readout.sql";
+        break;
       case "feature-preview-ask-box":
         // Read by hand: each half's first-time box students and their box use; the popup's steps (2026-12-26).
         line = "by hand: scripts/chat/feature-preview-readout.sql";

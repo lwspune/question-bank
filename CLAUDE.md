@@ -406,7 +406,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 ### 2026-12
 
 - **2026-12-30 (third) — V checks the basics, Back to basics on Home (0398).**
-  - After "How did you get it?": three shared step checks, then the topic to learn. One AI reply, its steps held back by the window; code writes the verdict.
+  - Three shared step checks after "How did you get it?", then the topic to learn. One AI reply, held back by the window.
   - Home's list is read from the picks: off after right on two days.
 - **2026-12-30 (second) — Homework a teacher sets, class links (0396).**
   - Homework is an unlisted `mock_tests` kind; free for the student, no ranking.
