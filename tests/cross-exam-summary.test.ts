@@ -202,6 +202,11 @@ describe("chapterTwinLine", () => {
     expect(show(chapterTwinLine([t("NDA", 0, 21)], 142))).toBe("**21** of the 142 questions here are similar to NDA questions");
   });
 
+  it("one question reads as one: is, was", () => {
+    expect(show(chapterTwinLine([t("NDA", 0, 1)], 72))).toBe("**1** of the 72 questions here is similar to one from NDA");
+    expect(show(chapterTwinLine([t("NDA", 1, 2)], 72))).toBe("**1** of the 72 questions here was asked in NDA · **2** similar");
+  });
+
   it("several exams: each exam's asked count, the student's exam first as tallied", () => {
     expect(show(chapterTwinLine([t("NDA", 51, 3), t("JEE Main", 12, 0), t("CDS", 0, 4)], 142))).toBe(
       "Of the 142 questions here, asked in NDA **51** · JEE Main **12**"

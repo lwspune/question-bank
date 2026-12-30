@@ -269,7 +269,7 @@ export default async function MockInstructions(
             />
           ) : (
             <div className="rounded-lg border border-dashed p-5 text-center">
-              <p className="text-sm text-muted-foreground">Sign in to take this timed mock and save your score.</p>
+              <p className="text-sm text-muted-foreground">Sign in to take this {mock.scope === "sectional" ? "chapter test" : "timed mock"} and save your score.</p>
               <Button asChild variant="brand" className="mt-3">
                 <Link
                   href={`/login?next=${encodeURIComponent(
