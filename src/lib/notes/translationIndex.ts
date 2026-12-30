@@ -36,6 +36,7 @@ export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-economics", chapterSlug: "indian-economy", lang: "mr", name: "भारतीय अर्थव्यवस्था" },
   { subjectRoute: "mpsc-group-b-c-general-science", chapterSlug: "biology", lang: "mr", name: "जीवशास्त्र" },
   { subjectRoute: "mpsc-group-b-c-general-science", chapterSlug: "chemistry", lang: "mr", name: "रसायनशास्त्र" },
+  { subjectRoute: "mpsc-group-b-c-general-science", chapterSlug: "physics", lang: "mr", name: "भौतिकशास्त्र" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
