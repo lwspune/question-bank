@@ -123,7 +123,7 @@ export function graph(alt: string, g: Graph): FigurePicture {
   for (const [x, y, says] of g.dots ?? []) {
     const [px, py] = must(x, y);
     shapes.push(circle(px, py, 7, { fill: 1, step }));
-    if (says) shapes.push(words(px, py - 20 > 8 ? py - 20 : py + 22, says, { bold: true, step }));
+    if (says) shapes.push(words(px, py - 26 > 8 ? py - 26 : py + 26, says, { bold: true, step }));
     step++;
   }
   return figure(alt, foot + 28, ...shapes);
