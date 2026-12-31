@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { balls, clock, columns, figure, grid, line, pie, poly, squares, venn, words } from "@/lib/lessons/figures";
-import { labelsThatDoNotFit, pictureAlt } from "@/lib/lessons/pictures";
+import { areas, balls, clock, columns, figure, grid, level, line, pie, poly, squares, venn, words } from "@/lib/lessons/figures";
+import { equalParts, labelsThatDoNotFit, pictureAlt } from "@/lib/lessons/pictures";
 
 /** Pictures that are not a road or a bar: drawn from shapes that appear one after another. */
 describe("a figure", () => {
@@ -27,6 +27,26 @@ describe("a figure", () => {
   it("lays out squares in rows and columns, and shades those asked for", () => {
     const s = squares({ across: ["1", "2", "3"], down: ["1", "2"], shade: (a, d) => a === d });
     expect(s.shapes.filter((x) => x.type === "poly" && x.fill !== undefined)).toHaveLength(2);
+  });
+  it("stands rectangles side by side, to one scale each way, and to the same scale both ways when shapes matter", () => {
+    const sizes = (p: ReturnType<typeof areas>) => p.shapes.flatMap((s) => (s.type === "poly" ? [[s.at[1][0] - s.at[0][0], Math.abs(s.at[2][1] - s.at[0][1])]] : []));
+    const money = sizes(areas([["A", 12, 2000, "12 months", "2000"], ["B", 6, 4000, "6 months", "4000"]]));
+    expect(money[0][0] / money[1][0]).toBeCloseTo(2);
+    expect(money[0][1] / money[1][1]).toBeCloseTo(0.5);
+    const [square] = sizes(areas([["", 6, 6, "6", "6"], ["", 4, 9, "4", "9"]], "true shape"));
+    expect(square[0]).toBeCloseTo(square[1]);
+    expect(labelsThatDoNotFit(areas([["A", 12, 2000, "12 months", "2000"], ["B", 6, 4000, "6 months", "4000"]]))).toEqual([]);
+  });
+  it("draws the average as a level line at the right height", () => {
+    const p = level([["A", 10], ["B", 30], ["C", 20]]);
+    const tall = p.shapes.flatMap((s) => (s.type === "poly" ? [Math.abs(s.at[0][1] - s.at[2][1])] : []));
+    const line = p.shapes.find((s) => s.type === "line" && s.dashed);
+    expect(line?.type === "line" && 196 - line.at[0][1]).toBeCloseTo(tall[2]);
+    expect(p.shapes.some((s) => s.type === "words" && s.text === "avg 20")).toBe(true);
+    expect(labelsThatDoNotFit(p)).toEqual([]);
+  });
+  it("writes a ratio as rows of equal parts", () => {
+    expect(equalParts(["a", 2, "5"], ["b", 3, "5"]).rows.map((r) => r.parts.map((x) => x.label))).toEqual([["5", "5"], ["5", "5", "5"]]);
   });
   it("draws the balls it is given, by name", () => {
     expect(pictureAlt(balls(["red", 3], ["blue", 2]))).toBe("3 red, 2 blue.");

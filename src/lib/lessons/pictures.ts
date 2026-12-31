@@ -88,6 +88,10 @@ export function bars(...rows: [string, Part[]][]): BarsPicture {
   };
 }
 
+/** A ratio as rows of equal parts: [name, how many parts, what one part is]. */
+export const equalParts = (...rows: [string, number, string][]): BarsPicture =>
+  bars(...rows.map(([name, n, one]): [string, Part[]] => [name, Array.from({ length: n }, (): Part => [1, one])]));
+
 export const withAnswer = <P extends LessonPicture>(picture: P): P => ({ ...picture, withAnswer: true });
 
 /** Whether the slide's picture is on screen once `shown` parts are open. */

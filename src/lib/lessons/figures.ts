@@ -97,6 +97,61 @@ export function columns(...cols: [string, [number, string][]][]): FigurePicture 
   );
 }
 
+/**
+ * Rectangles on one ground line, so an amount that is one thing times another can be seen as an area:
+ * [name, across, up, what the across says, what the up says]. "true shape" keeps one scale both ways, so a square looks square.
+ */
+export function areas(list: [name: string, across: number, up: number, acrossSays: string, upSays: string][], shape?: "true shape"): FigurePicture {
+  const [ground, room] = [180, 150];
+  const before = list.map(([, , , , says]) => says.length * 13 + 12);
+  const free = 552 - before.reduce((a, b) => a + b, 0) - 16 * (list.length - 1);
+  let across = Math.min(free / list.reduce((sum, [, a]) => sum + a, 0), 170 / Math.max(...list.map(([, a]) => a)));
+  let up = room / Math.max(...list.map(([, , u]) => u));
+  if (shape) across = up = Math.min(across, up);
+  let x = 4;
+  return figure(
+    `Rectangles drawn to scale. ${list.map(([name, , , a, u]) => `${name ? `${name}: ` : ""}${a} across, ${u} up.`).join(" ")}`,
+    210,
+    list.flatMap(([name, a, u, aSays, uSays], i) => {
+      const left = x + before[i];
+      const [w, h] = [a * across, u * up];
+      x = left + Math.max(w, aSays.length * 12.5) + 16;
+      return [
+        box(left, ground - h, w, h, { fill: i, step: i + 1 }),
+        words(left - 8, ground - h / 2, uSays, { side: "end", step: i + 1 }),
+        words(left + w / 2, ground + 18, aSays, { step: i + 1 }),
+        name ? words(left + w / 2, ground - h / 2, name, { bold: true, step: i + 1 }) : [],
+      ].flat();
+    }),
+  );
+}
+
+/** Single values as columns, and their average as a dashed level line across them: [name, value]. */
+export function level(values: Counted[], says?: string): FigurePicture {
+  const [ground, room, right] = [196, 160, 446];
+  const mean = values.reduce((sum, [, n]) => sum + n, 0) / values.length;
+  const most = Math.max(...values.map(([, n]) => n));
+  const slot = right / values.length;
+  const width = Math.min(84, slot * 0.76);
+  const high = ground - (mean / most) * room;
+  return figure(
+    `Columns drawn to scale: ${values.map(([name, n]) => `${name ? `${name} ` : ""}${n}`).join(", ")}. A level line marks the average, ${says ?? Number(mean.toFixed(2))}.`,
+    232,
+    values.flatMap(([name, n], i) => {
+      const tall = (n / most) * room;
+      const middle = slot * (i + 0.5);
+      return [
+        { ...box(middle - width / 2, ground - tall, width, tall, { fill: i % 2, step: 1 }), grow: true } as Shape,
+        words(middle, ground - 16, String(n), { step: 1 }),
+        ...(name ? [words(middle, 216, name, { bold: true })] : []),
+      ];
+    }),
+    line([0, ground], [right, ground]),
+    line([0, high], [right, high], { dashed: true, step: 3 }),
+    words(right + 8, high, says ?? `avg ${Number(mean.toFixed(2))}`, { side: "start", bold: true, step: 3 }),
+  );
+}
+
 /** Two overlapping groups: [name, how many are only in it], both, the other, and how many are in neither. */
 export function venn([a, onlyA]: Counted, both: number, [b, onlyB]: Counted, neither?: number, unit = ""): FigurePicture {
   const say = (n: number) => `${n}${unit}`;
