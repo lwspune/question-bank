@@ -55,8 +55,10 @@ export type MotionPicture = Shown & {
 /** A dot on a round track, or a hand of a clock: where it starts and stops, in turns clockwise from the top. */
 export type Turner = { label: string; from: number; to: number; hand?: "hour" | "minute" };
 export type DialPicture = Shown & { kind: "dial"; marks: { at: number; label: string }[]; turners: Turner[] };
-/** `fill` picks one of the three picture colours; `step` is when it comes in (none or 0: there from the start). */
-type Look = { fill?: number; step?: number; dashed?: boolean };
+/** The colour a ball is said to have. */
+export type Paint = "red" | "blue" | "green" | "yellow" | "white" | "black" | "purple" | "pink" | "orange";
+/** `fill` picks one of the three picture colours, or is a real colour by name; `step` is when it comes in (none or 0: there from the start). */
+type Look = { fill?: number | Paint; step?: number; dashed?: boolean };
 export type Shape =
   | ({ type: "poly"; at: [number, number][]; /** Rises from its foot, for a column. */ grow?: boolean } & Look)
   | ({ type: "line"; at: [number, number][] } & Look)
