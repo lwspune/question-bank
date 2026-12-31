@@ -118,16 +118,17 @@ function checked() {
   const only = get("only")?.split(",").map((s) => s.padStart(3, "0"));
   const quiet = process.argv.includes("--quiet");
   const good: (Meta & { next: StoredStepSet })[] = [];
+  // By question, not by slice: with look-NNN.json the numbers do not match.
+  const asks: Record<string, Asks> = Object.assign({}, ...readdirSync(dir).filter((x) => /^asks-\d{3}\.json$/.test(x)).sort().map((x) => read<Record<string, Asks>>(x)));
   let bad = 0, flagged = 0, missing = 0, odd = 0, lateSets = 0;
   for (const f of readdirSync(dir).filter((x) => /^meta-\d{3}\.json$/.test(x)).sort()) {
     const nnn = f.slice(5, 8);
     if (only && !only.includes(nnn)) continue;
-    if (!["drafts", "asks"].some((k) => existsSync(join(dir, `${k}-${nnn}.json`)))) continue;
     const { rows, bank } = read<MetaFile>(f);
+    if (!existsSync(join(dir, `drafts-${nnn}.json`)) && !rows.some((m) => asks[m.id])) continue;
     const maybe = <T,>(name: string) => (existsSync(join(dir, name)) ? read<Record<string, T>>(name) : {});
     const drafts: Drafts = maybe(`drafts-${nnn}.json`);
     const fixes = maybe<Record<string, string>>(`fixes-${nnn}.json`);
-    const asks = maybe<Asks>(`asks-${nnn}.json`);
     const banks = new Map(bank.map((b) => [b.id, b]));
     for (const m of rows) {
       // A set only its checks or single steps were repaired in keeps its other words.
@@ -172,6 +173,28 @@ function late() {
   console.log(`${n} sets with a check maybe answered late`);
 }
 
+/** The drafted sets with a check that points at something unnamed: look-<name>.json, slices of 40, with the NEW steps (RETEXT_ASKS_BRIEF.md). */
+function look() {
+  const banks = new Map(readdirSync(dir).filter((x) => /^meta-\d{3}\.json$/.test(x)).flatMap((x) => read<MetaFile>(x).bank.map((b) => [b.id, b] as const)));
+  const out = checked().flatMap((m) => {
+    const steps = unseenChecks(m.next, banks, [m.ctx.stem, m.ctx.context ?? "", ...m.ctx.options].join(" "));
+    if (!steps.length) return [];
+    return [{
+      id: m.id, look: steps, chapter: m.chapter, context: m.ctx.context ?? undefined, text: m.ctx.stem, options: m.ctx.options,
+      steps: m.next.steps.map((s) => {
+        const c = isSharedRef(s.check) ? banks.get(s.check.use) : s.check;
+        return {
+          text: s.text,
+          ...(c ? { askedBefore: c.question, itsAnswer: c.options[c.right].text, otherOptions: c.options.filter((_, k) => k !== c.right).map((o) => o.text), ...(isSharedRef(s.check) ? { shared: true } : {}) } : {}),
+        };
+      }),
+    }];
+  });
+  let n = 0;
+  for (let i = 0; i < out.length; i += 40) writeFileSync(join(dir, `look-${String(++n).padStart(3, "0")}.json`), JSON.stringify(out.slice(i, i + 40), null, 1));
+  console.log(`${out.length} sets to look at -> ${n} files`);
+}
+
 async function apply() {
   const good = checked();
   if (!process.argv.includes("--apply")) return console.log("dry run: nothing written");
@@ -195,6 +218,6 @@ async function apply() {
 }
 
 const mode = process.argv[2];
-const run = mode === "export" ? exportSets : mode === "check" ? async () => void checked() : mode === "late" ? async () => late() : mode === "apply" ? apply : null;
-if (!run) throw new Error("export | check | late | apply");
+const run = mode === "export" ? exportSets : mode === "check" ? async () => void checked() : mode === "late" ? async () => late() : mode === "look" ? async () => look() : mode === "apply" ? apply : null;
+if (!run) throw new Error("export | check | late | look | apply");
 run().catch((e) => { console.error(e); process.exit(1); });

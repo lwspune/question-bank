@@ -17,8 +17,8 @@ Your job: reword the check's QUESTION so it can be understood on its own.
 Read `generated-papers/steps/<batch>/questions-NNN.json`. Each question has `look`
 (the step numbers whose check to fix), `steps[].askedBefore` (the check's question),
 `itsAnswer` (the right option) and `otherOptions` (the two wrong ones).
-If `drafts-NNN.json` exists there, its steps are the new text: read those as the
-steps, not `old`.
+If the folder has `look-NNN.json` files, read those instead: same fields, with the
+new steps as `text` in place of `old`. Then NNN is the number of the look file.
 
 Write `generated-papers/steps/<batch>/asks-NNN.json`:
 
@@ -48,8 +48,9 @@ is marked `shared`: those cannot be changed).
    "of this", "of it" and the like: the checker refuses it.
 7. You only write questions. Do not change a step.
 
-Check: `npx tsx scripts/steps/retext.ts check --batch=<batch> --only=NNN`
-Nothing may be REFUSED. Fix and run again before the next slice.
+Check: `npx tsx scripts/steps/retext.ts check --batch=<batch> --quiet 2>&1 | grep REFUSED`
+(it checks every file written so far; fix the lines about your questions, leave
+other people's). Nothing of yours may be REFUSED before the next slice.
 
 Report: slices done, how many reworded, how many `{}`, and any check whose answer
 looks WRONG (id, step, why). Nothing else.
