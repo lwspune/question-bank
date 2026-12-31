@@ -35,6 +35,13 @@ Every question was solved from the page image without the key, then compared wit
 A grace question is defective as printed (two right options, no right option, a wrong number). It
 keeps the key's letter, carries a notice above the solution and gives full marks in the mock.
 
+## What is in the bank
+
+644 rows, PUBLIC since 2026-12-31 (650 printed questions, 6 of them in two years): five subjects,
+17 grace questions, 5 mocks (`bitsat-<year>`, MOCKS.md). Notes for every chapter of 5 or more
+questions: `/notes/bitsat-maths` (21), `-physics` (14), `-chemistry` (16), `-english` (3),
+`-reasoning` (8). No daily homework plans yet.
+
 ## Traps
 
 - **Six questions of 2024 are 2025's**: 23, 24, 28, 29, 30 (same numbers) and 104 (2025's 116).

@@ -272,6 +272,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) The text layer drops maths: read the page image. (2) The ExamGOAL logo rides into a section's last figure crop. (3) A KEA two-digit cell ("34") is two accepted answers, "1234" is marks to all, "7" is left out.
 
+## BITSAT (`bitsat`, PUBLIC 2026-12-31)
+
+**Source.** One whole 130-question paper a year, 2022-2026, from ExamGOAL's PDFs, saved by the owner (`C:\Vilas\PYQVault\PYQs\BITSAT\examgoal\`; the site's robots.txt shuts our crawler out, so never fetch it by script). BITS Pilani publishes no paper and no key. Runbook, provenance and every ruling: `scripts/inst/BITSAT.md`.
+
+**Outcome.** 644 rows PUBLIC (650 printed questions, 6 of them in two years), five subjects, 5 mocks, 62 notes chapters. Every question was solved before the printed third-party key was read: 125-127 of 130 agreed a paper, and each difference was settled by hand. 17 questions carry a notice and ride as grace.
+
+**Traps.** (1) The maths is pictures: read the page image. (2) Collegedunia's and CollegeDekho's 31 "shift" PDFs for 2025-26 were read and rejected: 24 of 180 questions are near copies of these papers and many of the rest look written to fill a page. (3) A long reaction or equation in one maths zone runs off a phone: split it at the arrow.
+
 ## JEE Advanced (`jee-advanced`, PUBLIC 2026-12-09)
 
 **Source.** The organising IIT's English papers, `C:\Vilas\PYQVault\PYQs\JEE_Advanced\papers\`; 2025-2026 are answer-key booklets, 2022-2024 plain papers with final keys in `keys\`. **In the bank: 2022-2026, both papers, 510 q**, each solved from the question and held to the final key by the commit (`solutionKeyIssue`). Traps: the PDF text stream can print two answer cells out of page order (2025 P2 Chemistry Q13/Q14); 2025 P2 Physics Q4 is keyed "marks to all" (every option has the wrong sign), stored keyless. Chapters use the JEE Mains names; no Mains chapter fits a van der Waals gas or qualitative analysis, so those sit in Chemical Thermodynamics and Equilibrium. 2022-2024 (312 q, PUBLIC 2026-12-09): the text layer garbles the maths, so they were read from page images; a NAT question the key drops (2023 P2 Q33-34, 2024 P2 Q45) is stored with a derived value and a notice, as grace. Runbook: `scripts/jee-adv/README.md`.
