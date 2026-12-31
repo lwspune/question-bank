@@ -23,9 +23,9 @@ export const CDS_LINES_ANGLES = chapter(
         q("0885ff9b-bdef-4d00-8b3b-2f80758585ff", after(anglesAt([15, "x"], [90, "6x"], [75, "5x"]))),
       ],
       build: [
-        ask("Slide it down", "Two lines are parallel. A third line makes 70° with the first. What does it make with the second?", "70° in the same place, and 110° beside it.", undefined, parallels(70)),
+        ask("Slide it down", "Two lines are parallel. A third line makes 70° with the first. What does it make with the second?", "70° in the same place, and 110° beside it.", undefined, after(parallels(70))),
         idea("Parallel lines", undefined, ["Same place: equal.", "Z shape: equal.", "Inside, same side: add to 180°.", "No angle given at a bend? Draw one more parallel line there."], parallels(70)),
-        q("e1017bb3-440a-4682-a06a-bf81d55499e6", { faster: "The three angles fit on one straight line: 180 − 40 − 55." }),
+        q("e1017bb3-440a-4682-a06a-bf81d55499e6", { faster: "55° moves up to ∠BAC. Then x, 55° and 40° fill one straight line: 180 − 40 − 55." }),
         q("37d6ce71-a054-46bc-8b92-002640eaee9a", { trap: "110° is outside the triangle. Take away the other inside angle, 85°." }),
         ask("Same steps", "Three parallel lines cut one road into 2 km and 4 km. They cut another road too. Its first piece is 3 km. The next?", "6 km. The pieces keep the same ratio.", undefined, after(intercepts([2, "2", "3"], [4, "4", "6"]))),
         idea("Three parallel lines", r`\frac{AB}{BC} = \frac{DE}{EF}`, ["The pieces on one line and the pieces on the other are in the same ratio.", "Parts to whole works too: AB to AC is DE to DF."], intercepts([2, "2", "3"], [4, "4", "6"])),
@@ -33,7 +33,7 @@ export const CDS_LINES_ANGLES = chapter(
       ],
       exam: [
         q("b2c56479-efa7-48a0-bb60-757d679ffe2a", { faster: "Statement 2 is the ratio rule, multiplied across. Both say the same thing." }),
-        q("ea312df4-1b8d-4e00-beb5-5d3a3dae9d25", after(parallels(60)), { trap: "Two lines can make 30° with a third and slope opposite ways. Then they cross." }),
+        q("ea312df4-1b8d-4e00-beb5-5d3a3dae9d25", after(parallels(50)), { trap: "Two lines can make 50° with a third and slope opposite ways. Then they cross." }),
         ask("Count the crossings", "Draw 3 lines so that they cross as often as they can. How many points? And 4 lines?", "3, then 6."),
         idea("Lines that all cross", r`\frac{n(n-1)}{2}`, ["Every pair of lines meets once.", "Each of n lines meets n − 1 others.", "Halve it: each point was counted twice."]),
         q("7ee2d55a-cdcc-4f05-957b-24377338bee4", { trap: r`$8 \times 7 = 56$ counts each point twice.` }),
@@ -41,7 +41,7 @@ export const CDS_LINES_ANGLES = chapter(
         challenge("bfd40cfd-c95b-464d-afef-0a0c810ee5cf"),
       ],
       close: [
-        wrong("Equal is not enough", "Two lines make 30° with a third, so they are parallel", "They must make it on the same side. Otherwise they cross.", parallels(60)),
+        wrong("Equal is not enough", "Two lines make 50° with a third, so they are parallel", "They must make it on the same side. Otherwise they cross.", parallels(50)),
         recap("Straight line 180°, point 360°.", "Parallel: same place equal, inside same side 180°.", "Three parallels: same ratio on every line.", "n lines cross in n(n − 1) ÷ 2 points."),
         ...homework("ed45efde-5c0a-44c9-bf31-00d5e1f4f53e"),
       ],
@@ -54,7 +54,7 @@ export const CDS_LINES_ANGLES = chapter(
         ask("Straight line", "An inside angle is 150°. How much do you turn at that corner?", "30°.", undefined, after(anglesAt([150, "150°"], [30, "30°"]))),
       ],
       basic: [
-        ask("Walk around", "You walk once around a field with 6 equal sides. How much do you turn in all?", "One full turn: 360°.", undefined, outsideAngles(6)),
+        ask("Walk around", "You walk once around a field with 6 equal sides. How much do you turn in all?", "One full turn: 360°.", undefined, after(outsideAngles(6))),
         idea("Outside angles always make 360°", r`\text{outside angle} = \frac{360^\circ}{n}`, ["True for any number of sides.", "Regular: every turn is the same.", "Inside angle = 180° − outside angle.", "Start with the outside angle. It is the easy one."], outsideAngles(6)),
         q("7a97fc18-2fa1-48f1-b717-f214616ac0e5", after(outsideAngles(5)), { trap: r`$\frac{2\pi}{5}$ is the outside angle. Take it from $\pi$.`, faster: r`Outside 72°, so inside 108°, which is $\frac{3\pi}{5}$.` }),
         q("face9e4a-6018-47ad-aabb-f27bc3ccade2", { faster: "360 divides by 4, 5, 6 and 8. All of them work." }),

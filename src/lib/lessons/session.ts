@@ -16,6 +16,8 @@ export function presses(slide: Slide): number {
       return slide.steps.length + 1;
     case "try":
       return slide.working ? 2 : 1;
+    case "check":
+      return 2;
     case "question":
       return 2 + (slide.trap ? 1 : 0) + (slide.faster ? 1 : 0);
     case "mistake":
@@ -71,6 +73,8 @@ export function forwardLabel(slides: FlatSlide[], at: Position): string {
       return at.shown < slide.steps.length ? "Next step" : "Show answer";
     case "try":
       return at.shown === 0 ? "Show answer" : "Show working";
+    case "check":
+      return at.shown === 0 ? "Show answer" : "Show reminder";
     case "question":
       if (at.shown < 2) return at.shown === 0 ? "Show answer" : "Show working";
       return at.shown === 2 && slide.trap ? "Show the trap" : "Show the faster way";

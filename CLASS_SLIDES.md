@@ -17,6 +17,13 @@ exam or subject. Owner's rules, 2026-12-31. "Test" marks a rule a test enforces.
 - Slides open one step at a time. At most four points or steps a slide (test). Simple English, short lines, no dashes.
 - 60 minutes, five stages in order, homework last with its options shown (test).
 
+**Chapter opener** (owner, 2026-12-31): ten minutes before session 1, once a chapter, its own short deck (`sessions/cds-openers.ts`).
+Why it matters (2 min): the chapter in every past paper, drawn and worked out from the paper table by `chapterHistory.ts`, then up to
+four types the paper repeats with the session that teaches each. Say what happened, never what the next paper will ask. Ready for
+it? (8 min): four or five skills from *other* chapters, one easy question each by show of hands, with a one-line reminder and the
+session that teaches it, read before it is named (test: not a session of this chapter). None teaches it: the reminder stands alone. No bank question, and nothing the sessions ask themselves (test). The daily live test compares the
+"in 9 papers" counts with the homework plan. An exam without full past papers (AFCAT) gets only the second part.
+
 ## 2. Start from evidence, in this order
 
 Run the brief for the chapter before writing (section 6). It gives all four.
@@ -70,5 +77,20 @@ Run the brief for the chapter before writing (section 6). It gives all four.
 4. **Check:** lesson tests, the live question test, typecheck, lint, then `page.tsx` + `walk.ts` (every slide, board and phone:
    nothing sideways, no maths errors) and look at the sheets.
 5. **Merge** to local main only after the checks pass, chapter by chapter. Never push without the owner's word.
+
+## 7. A whole subject with agents
+
+Used for CDS Maths (2026-12-31). Agents only when the owner has said so, and as many as the owner said.
+
+1. **Write one or two chapters yourself first.** They are the example every agent copies.
+2. **One writer per group of close chapters**, so its new pictures serve the whole group. The brief: this file, the example
+   chapter, the chapter list with session counts, "keep tool output small". A writer edits only its own session files and its own
+   `<topic>Figures.ts` with a test; never `registry.ts`, git or the database.
+3. **A checker who did not write the chapter** reads it through `scripts/lessons/review.ts` (every slide as text) and works out each
+   answer, trap, faster line and number. For "try a value" it works out every option at that value. It fixes small things and reports.
+4. **The main session** commits each group, looks at every sheet, reads what the checkers changed, and settles every doubtful
+   question itself before it goes on the owner's list: most turn out to be right.
+5. **One heavy job at a time** (typecheck, tests, the slide walk) through a lock: several at once run this laptop out of memory.
+6. The full gate runs once, at the end. The registry lists chapters in teaching order, not in the order they were finished.
 
 A new lesson learnt goes into this file, and into a test when a test can hold it.

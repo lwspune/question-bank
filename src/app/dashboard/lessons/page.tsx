@@ -44,7 +44,7 @@ export default async function LessonsPage() {
                   <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground group-open:rotate-180" aria-hidden />
                 </summary>
                 <ul className="divide-y border-t">
-                  {g.sessions.map((s) => (
+                  {[...(g.opener ? [g.opener] : []), ...g.sessions].map((s) => (
                     <li key={s.slug}>
                       <Link
                         prefetch={false}
@@ -53,7 +53,7 @@ export default async function LessonsPage() {
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block font-semibold">
-                            Session {s.number}: {s.title}
+                            {s.number === 0 ? "Chapter opener" : `Session ${s.number}`}: {s.title}
                           </span>
                           <span className="mt-1 block text-sm text-muted-foreground">{s.goal}</span>
                         </span>

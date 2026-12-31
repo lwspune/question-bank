@@ -254,6 +254,29 @@ export default function LessonSlide({
           </Beside>
         </>
       );
+    case "check":
+      return (
+        <>
+          <Kicker>Quick check: {lowerFirst(slide.skill)}</Kicker>
+          <BlockText text={slide.prompt} />
+          <Beside slide={slide} shown={shown}>
+            {shown > 0 && (
+              <Answer>
+                <KatexRenderer text={slide.answer} />
+              </Answer>
+            )}
+            {shown > 1 && (
+              <div className="mt-[0.7em] rounded-lg bg-muted px-[0.7em] py-[0.4em] text-[0.85em]">
+                <p>
+                  <span className="mr-[0.5em] font-sans font-semibold">Reminder</span>
+                  <KatexRenderer text={slide.reminder} />
+                </p>
+                {slide.more && <p className="mt-[0.4em] font-sans text-[0.75em] text-muted-foreground">Teach it again: {slide.more}</p>}
+              </div>
+            )}
+          </Beside>
+        </>
+      );
     case "question": {
       const q = questions.get(slide.questionId);
       return q ? <Question q={q} slide={slide} shown={shown} supabaseUrl={supabaseUrl} /> : null;

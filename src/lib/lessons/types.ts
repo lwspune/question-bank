@@ -5,7 +5,8 @@
  * so a corrected question is corrected here too.
  */
 export const STAGE_ORDER = ["recall", "basic", "build", "exam", "close"] as const;
-export type StageId = (typeof STAGE_ORDER)[number];
+/** The hour has the first five; a chapter opener has "why" and "ready". */
+export type StageId = (typeof STAGE_ORDER)[number] | "why" | "ready";
 
 export const STAGE_LABEL: Record<StageId, string> = {
   recall: "Recall",
@@ -13,6 +14,8 @@ export const STAGE_LABEL: Record<StageId, string> = {
   build: "Build",
   exam: "Exam level",
   close: "Close",
+  why: "Why it matters",
+  ready: "Ready for it?",
 };
 
 /** One trip along a road from A to B; `back` draws it from B to A. */
@@ -80,6 +83,8 @@ export type Slide =
   /** A short question of our own the class answers aloud or on paper. */
   | { kind: "try"; title: string; prompt: string; answer: string; working?: string; picture?: LessonPicture }
   | ({ kind: "question"; questionId: string; /** For students who finish first. */ challenge?: boolean; picture?: LessonPicture } & QuestionNotes)
+  /** A skill the chapter needs, checked by a show of hands. `more` names the session that teaches it. */
+  | { kind: "check"; skill: string; prompt: string; answer: string; reminder: string; more?: string; picture?: LessonPicture }
   | { kind: "mistake"; title: string; wrong: string; right: string; picture?: LessonPicture }
   | { kind: "recap"; points: string[] }
   | { kind: "homework"; questionIds: string[] };
@@ -91,7 +96,7 @@ export type LessonSession = {
   exam: string;
   subject: string;
   chapter: string;
-  /** Its place in the chapter's teaching order. */
+  /** Its place in the chapter's teaching order; 0 is the chapter opener, before session 1. */
   number: number;
   title: string;
   /** What a student can do after the hour, in one line. */

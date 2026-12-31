@@ -25,7 +25,7 @@ export default function SessionPlan({
     <>
       <header className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          {session.exam} · {session.chapter} · Session {session.number}
+          {session.exam} · {session.chapter} · {session.number === 0 ? "Chapter opener" : `Session ${session.number}`}
         </p>
         <h1 className="text-2xl font-semibold tracking-tight">{session.title}</h1>
         <p>{session.goal}</p>
@@ -37,7 +37,7 @@ export default function SessionPlan({
 
       <section aria-labelledby="plan" className="space-y-3">
         <h2 id="plan" className="text-xl font-semibold">
-          The hour
+          {session.number === 0 ? "The ten minutes" : "The hour"}
         </h2>
         <ol className="divide-y rounded-lg border bg-card">
           {live.stages.map((stage) => (
@@ -58,8 +58,15 @@ export default function SessionPlan({
           In class, use the arrow keys, the space bar or a slide remote. The minutes are a guide: skip or jump to any slide from the
           slide list.
         </p>
+        {session.number === 0 && (
+          <p className="text-sm text-muted-foreground">
+            Run it before session 1, or at the end of the class before. On each quick check, ask for a show of hands. If many are wrong,
+            open the reminder, and teach the session it names again if you need to.
+          </p>
+        )}
       </section>
 
+      {homework.length > 0 && (
       <section aria-labelledby="homework" className="space-y-3">
         <h2 id="homework" className="text-xl font-semibold">
           Homework answers
@@ -80,6 +87,7 @@ export default function SessionPlan({
           })}
         </ol>
       </section>
+      )}
     </>
   );
 }

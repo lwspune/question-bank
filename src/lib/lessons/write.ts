@@ -3,7 +3,7 @@
  * Maths goes between dollars (rupees are written ₹), and every session gets
  * the same hour: recall 5, basic 15, build 15, exam level 20, close 5.
  */
-import type { LessonPicture, LessonSession, QuestionNotes, Slide, StageId } from "./types";
+import type { LessonPicture, LessonSession, QuestionNotes, STAGE_ORDER, Slide } from "./types";
 
 export function maths(text: string): string {
   const parts = text.split("$");
@@ -43,6 +43,16 @@ export const wrong = (title: string, wrongWay: string, right: string, picture?: 
   right: maths(right),
   picture,
 });
+/** `back` is the session that teaches the skill; none when no session does, and the reminder has to be enough. */
+export const check = (skill: string, prompt: string, answer: string, reminder: string, back?: LessonSession, picture?: LessonPicture): CheckSlide => ({
+  kind: "check",
+  skill,
+  prompt: maths(prompt),
+  answer: maths(answer),
+  reminder: maths(reminder),
+  more: back && `${back.exam} ${back.chapter}, session ${back.number}: ${back.title}`,
+  picture,
+});
 type Beside = LessonPicture | QuestionNotes | undefined;
 const beside = (extras: Beside[]) => {
   const picture = extras.find((x): x is LessonPicture => !!x && "kind" in x);
@@ -57,14 +67,36 @@ export const recap = (...points: string[]): Slide => ({ kind: "recap", points: p
 export const homework = (...ids: string[]): Slide[] =>
   Array.from({ length: Math.ceil(ids.length / 3) }, (_, i) => ({ kind: "homework", questionIds: ids.slice(i * 3, i * 3 + 3) }));
 
-const MINUTES: [StageId, number][] = [
+type CheckSlide = Extract<Slide, { kind: "check" }>;
+/** A type of question the papers repeat, and the session that teaches it. `label` is its name in the homework plan. */
+export type Asked = { says: string; papers: number; session: number; label: string };
+
+/** Ten minutes before session 1: why the chapter matters, then what the class needs for it. */
+export function opener([first]: LessonSession[], why: Slide[], checks: CheckSlide[]): LessonSession {
+  return {
+    slug: first.slug.replace(/-1$/, "-opener"),
+    exam: first.exam,
+    subject: first.subject,
+    chapter: first.chapter,
+    number: 0,
+    title: "Before you start",
+    goal: "See how much the paper asks from this chapter, and check what the class needs for it.",
+    stages: [
+      { id: "why", minutes: 2, slides: why },
+      { id: "ready", minutes: 8, slides: [idea("What you need first", undefined, checks.map((c) => c.skill)), ...checks] },
+    ],
+  };
+}
+
+type HourStage = (typeof STAGE_ORDER)[number];
+const MINUTES: [HourStage, number][] = [
   ["recall", 5],
   ["basic", 15],
   ["build", 15],
   ["exam", 20],
   ["close", 5],
 ];
-type Hour = { title: string; goal: string } & Record<StageId, Slide[]>;
+type Hour = { title: string; goal: string } & Record<HourStage, Slide[]>;
 
 export function chapter(
   of: { exam: string; subject: string; chapter: string; slug: string },
