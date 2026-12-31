@@ -1111,13 +1111,13 @@ export type Database = {
           ask_first: boolean
           ask_how_card: boolean
           basics_check: boolean
-          knows_screen: boolean
           check_as_it_goes: boolean
           come_back: string
           explain_enabled: boolean
           feature_previews: boolean
           followup_free: boolean
           id: boolean
+          knows_screen: boolean
           noticed_card: boolean
           per_person_per_hour: number
           photo_enabled: boolean
@@ -1137,13 +1137,13 @@ export type Database = {
           ask_first?: boolean
           ask_how_card?: boolean
           basics_check?: boolean
-          knows_screen?: boolean
           check_as_it_goes?: boolean
           come_back?: string
           explain_enabled?: boolean
           feature_previews?: boolean
           followup_free?: boolean
           id?: boolean
+          knows_screen?: boolean
           noticed_card?: boolean
           per_person_per_hour?: number
           photo_enabled?: boolean
@@ -1162,13 +1162,13 @@ export type Database = {
           ask_first?: boolean
           ask_how_card?: boolean
           basics_check?: boolean
-          knows_screen?: boolean
           check_as_it_goes?: boolean
           come_back?: string
           explain_enabled?: boolean
           feature_previews?: boolean
           followup_free?: boolean
           id?: boolean
+          knows_screen?: boolean
           noticed_card?: boolean
           per_person_per_hour?: number
           photo_enabled?: boolean
