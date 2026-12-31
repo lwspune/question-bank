@@ -54,6 +54,29 @@ export function retextProblems(old: StoredStepSet, texts: readonly string[], ctx
   return out;
 }
 
+const bare = (t: string) => t.toLowerCase().replace(/[td]frac/g, "frac").replace(/\\(?:left|right|[()[\],;:! ])|\s/g, "");
+const words = (t: string) => new Set(t.toLowerCase().replace(/\\[a-z]+/g, " ").match(/\d+(?:\.\d+)?|[a-z]{2,}/g) ?? []);
+
+/**
+ * Steps (from 1) whose check's answer first shows in the step AFTER it. The student answers the check, then
+ * reads this step, so this step must confirm the answer. A hint, not a verdict: a rephrased answer is not seen.
+ */
+export function lateAnswers(old: StoredStepSet, texts: readonly string[], bank: ReadonlyMap<string, SharedCheck>): number[] {
+  const says = (text: string | undefined, answer: string) => {
+    if (text === undefined) return false;
+    if (bare(text).includes(bare(answer))) return true;
+    const want = [...words(answer)];
+    const have = words(text);
+    return want.length > 0 && want.filter((w) => have.has(w)).length / want.length >= 0.6;
+  };
+  return old.steps.flatMap((s, i) => {
+    const c = isSharedRef(s.check) ? bank.get(s.check.use) : s.check;
+    if (!c) return [];
+    const answer = c.options[c.right].text;
+    return !says(texts[i], answer) && says(texts[i + 1], answer) ? [i + 1] : [];
+  });
+}
+
 const numbers = (t: string) => (t.replace(/\{,\}|\\[,;:! ]/g, "").match(/\d+(?:\.\d+)?/g) ?? []).map((n) => String(Number(n)));
 
 /** Numbers in the rewrite that nothing it was written from holds: read these, a slip hides here. */

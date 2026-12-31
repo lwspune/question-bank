@@ -43,6 +43,10 @@ One object, every question of the slice in it:
   it. Same meaning, same numbers and symbols, but in a sentence that reads
   naturally: for "How does a nitro group change the acidity?" with "it increases
   it", write "A nitro group makes phenol more acidic", not "it increases it".
+- **In the SAME step, never the next one.** The student answers the check, then
+  reads this step to see if they were right. "First recall the formula" with the
+  formula in the step after it is wrong. The checker prints `ANSWER LATE?`: fix it,
+  unless your step already says the answer in other words.
 - **Never give a check's answer away early.** `itsAnswer` of a later step must
   not appear, in any form, in an earlier step. This is the rule broken most:
   before writing step 1, look at every later `itsAnswer`.

@@ -1,6 +1,6 @@
 /** Rewording a stored step set (2026-12-31): the texts change, the checks and their places never do. */
 import { describe, expect, it } from "vitest";
-import { newNumbers, retextProblems, retextSet, retextSql } from "../scripts/steps/retext-lib";
+import { lateAnswers, newNumbers, retextProblems, retextSet, retextSql } from "../scripts/steps/retext-lib";
 import type { SharedCheck, StoredStepSet } from "@/lib/steps/core";
 
 const ID = "11111111-1111-4111-8111-111111111111";
@@ -41,6 +41,14 @@ describe("retextProblems", () => {
     expect(retextProblems(old, [GOOD[0], GOOD[1], "The answer is (B)."], ctx).join()).toMatch(/only names/);
     expect(retextProblems(old, ["Energy.", GOOD[1], GOOD[2]], ctx).join()).toMatch(/says nothing/);
   });
+});
+
+describe("lateAnswers", () => {
+  it("names a step whose check is answered only in the step after it", () => {
+    const late = ["We need the formula for kinetic energy.", "\\(K = \\frac{1}{2}mv^2\\). Now square the speed.", "\\(v^2 = 9\\ m^2/s^2\\), so \\(K = 9\\) J."];
+    expect(lateAnswers(old, late, ctx.bank)).toEqual([1, 2]);
+  });
+  it("passes steps that state their own check's answer", () => expect(lateAnswers(old, GOOD, ctx.bank)).toEqual([]));
 });
 
 describe("newNumbers", () => {

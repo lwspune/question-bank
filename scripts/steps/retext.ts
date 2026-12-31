@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { Client } from "pg";
 import { isSharedRef, type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
 import { thinProblem } from "./lib";
-import { newNumbers, retextProblems, retextSet, retextSql, type RetextContext } from "./retext-lib";
+import { lateAnswers, newNumbers, retextProblems, retextSet, retextSql, type RetextContext } from "./retext-lib";
 
 const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const batch = get("batch");
@@ -100,7 +100,7 @@ function checked() {
   const only = get("only")?.split(",").map((s) => s.padStart(3, "0"));
   const quiet = process.argv.includes("--quiet");
   const good: (Meta & { next: StoredStepSet })[] = [];
-  let bad = 0, flagged = 0, missing = 0, odd = 0;
+  let bad = 0, flagged = 0, missing = 0, odd = 0, lateSets = 0;
   for (const f of readdirSync(dir).filter((x) => /^meta-\d{3}\.json$/.test(x)).sort()) {
     const nnn = f.slice(5, 8);
     if (only && !only.includes(nnn)) continue;
@@ -114,13 +114,15 @@ function checked() {
       if (!Array.isArray(d)) { flagged++; console.log(`${nnn} ${m.id.slice(0, 8)} FLAG ${d.flag}`); continue; }
       const why = retextProblems(m.set, d, { ...m.ctx, bank: banks });
       if (why.length) { bad++; console.log(`${nnn} ${m.id.slice(0, 8)} REFUSED ${why.join("; ")}`); continue; }
+      const late = lateAnswers(m.set, d, banks);
+      if (late.length) { lateSets++; console.log(`${nnn} ${m.id.slice(0, 8)} ANSWER LATE? step ${late.join(", ")}`); }
       const checkText = m.set.steps.flatMap((s) => { const c = isSharedRef(s.check) ? banks.get(s.check.use) : s.check; return c ? [c.question, ...c.options.map((o) => o.text)] : []; });
       const fresh = newNumbers(d, [m.ctx.stem, m.ctx.context ?? "", m.ctx.solution, ...m.ctx.options, ...m.set.steps.map((s) => s.text), ...checkText]);
       if (fresh.length) { odd++; if (!quiet) console.log(`${nnn} ${m.id.slice(0, 8)} NEW NUMBERS ${fresh.join(", ")}`); }
       good.push({ ...m, next: retextSet(m.set, d)! });
     }
   }
-  console.log(`${good.length} clean (${odd} with new numbers) · ${bad} refused · ${flagged} flagged · ${missing} missing`);
+  console.log(`${good.length} clean (${odd} with new numbers, ${lateSets} maybe answered late) · ${bad} refused · ${flagged} flagged · ${missing} missing`);
   return good;
 }
 
