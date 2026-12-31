@@ -18,20 +18,62 @@ export const STAGE_LABEL: Record<StageId, string> = {
 /** One trip along a road from A to B; `back` draws it from B to A. */
 export type RoadLeg = {
   label: string;
+  /** Under the arrow. */
+  note?: string;
   /** Where the leg starts and ends, as a share of the road (0 to 1). */
   from: number;
   to: number;
   back?: boolean;
+  /** How long it takes, in any unit: the traveller moves to this scale. */
+  time: number;
+  /** In a race: how long after the others it starts. */
+  wait?: number;
 };
-export type RoadPicture = { start: string; end: string; legs: RoadLeg[]; alt: string };
+type Shown = {
+  /** Opens with the answer, because it shows it. */
+  withAnswer?: boolean;
+};
+/**
+ * A road with an arrow for each trip; `oneRow` puts the parts of one trip end
+ * to end, `race` sends every trip off side by side.
+ */
+export type RoadPicture = Shown & { kind: "road"; start: string; end: string; legs: RoadLeg[]; oneRow?: boolean; race?: boolean };
+export type BarPart = { size: number; label: string; note?: string; /** A stop or a rest. */ idle?: boolean };
+/** Bars to one scale, usually time: the longer part is the part that counts more. */
+export type BarsPicture = Shown & { kind: "bars"; rows: { name: string; parts: BarPart[] }[] };
+/** `size` draws a train, whose back end is at `from` and `to`; without it the mover is a dot. */
+export type Mover = { label: string; from: number; to: number; start: number; end: number; size?: number };
+/** People and trains on parallel tracks, all on one clock. */
+export type MotionPicture = Shown & {
+  kind: "motion";
+  length: number;
+  marks: { at: number; label: string }[];
+  /** A platform or a bridge. */
+  zones: { from: number; to: number; label: string }[];
+  movers: Mover[];
+};
+/** A dot on a round track, or a hand of a clock: where it starts and stops, in turns clockwise from the top. */
+export type Turner = { label: string; from: number; to: number; hand?: "hour" | "minute" };
+export type DialPicture = Shown & { kind: "dial"; marks: { at: number; label: string }[]; turners: Turner[] };
+/** `fill` picks one of the three picture colours; `step` is when it comes in (none or 0: there from the start). */
+type Look = { fill?: number; step?: number; dashed?: boolean };
+export type Shape =
+  | ({ type: "poly"; at: [number, number][]; /** Rises from its foot, for a column. */ grow?: boolean } & Look)
+  | ({ type: "line"; at: [number, number][] } & Look)
+  | ({ type: "circle"; x: number; y: number; r: number } & Look)
+  | ({ type: "sector"; x: number; y: number; r: number; from: number; to: number } & Look)
+  | { type: "words"; x: number; y: number; text: string; side?: "start" | "middle" | "end"; bold?: boolean; step?: number };
+/** Any other drawing, placed by its numbers: a shape, a chart, a table of dice. `alt` says it in words. */
+export type FigurePicture = Shown & { kind: "figure"; alt: string; height: number; shapes: Shape[] };
+export type LessonPicture = RoadPicture | BarsPicture | MotionPicture | DialPicture | FigurePicture;
 
 export type Slide =
-  | { kind: "idea"; title: string; formula?: string; points: string[]; picture?: RoadPicture }
-  | { kind: "worked"; title: string; prompt: string; steps: string[]; answer: string; picture?: RoadPicture }
+  | { kind: "idea"; title: string; formula?: string; points: string[]; picture?: LessonPicture }
+  | { kind: "worked"; title: string; prompt: string; steps: string[]; answer: string; picture?: LessonPicture }
   /** A short question of our own the class answers aloud or on paper. */
-  | { kind: "try"; title: string; prompt: string; answer: string; working?: string }
-  | { kind: "question"; questionId: string; /** For students who finish first. */ challenge?: boolean }
-  | { kind: "mistake"; title: string; wrong: string; right: string }
+  | { kind: "try"; title: string; prompt: string; answer: string; working?: string; picture?: LessonPicture }
+  | { kind: "question"; questionId: string; /** For students who finish first. */ challenge?: boolean; picture?: LessonPicture }
+  | { kind: "mistake"; title: string; wrong: string; right: string; picture?: LessonPicture }
   | { kind: "recap"; points: string[] }
   | { kind: "homework"; questionIds: string[] };
 

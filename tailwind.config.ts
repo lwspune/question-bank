@@ -90,6 +90,8 @@ const config: Config = {
           "50%": { transform: "scale(1.25)" },
         },
         // The small charts on the student's tabs (2026-11-10): a bar grows in once.
+        "lesson-appear": { from: { opacity: "0" }, to: { opacity: "1" } },
+        "lesson-rise": { from: { transform: "scaleY(0)" }, to: { transform: "scaleY(1)" } },
         "grow-x": {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
@@ -116,6 +118,11 @@ const config: Config = {
         "count-pulse": "count-pulse 320ms ease-out",
         "fade-in-up": "fade-in-up 360ms ease-out both",
         "grow-x": "grow-x 600ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        // Class slides' time bars; each bar sets its own length and start.
+        "lesson-fill": "grow-x 1s linear both",
+        // Class slides' figures: a shape comes in, a column rises.
+        "lesson-appear": "lesson-appear 0.5s ease-out both",
+        "lesson-rise": "lesson-rise 0.6s ease-out both",
         "learn-slide-in": "learn-slide-in 0.25s ease-out",
         "learn-rise": "learn-rise 0.35s ease-out both",
         "learn-pop": "learn-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both",

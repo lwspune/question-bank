@@ -183,6 +183,20 @@ describe.each(LESSON_SESSIONS.map((s) => [s.slug, s] as const))("session %s", (_
 });
 
 describe("the list", () => {
+  it("uses no question twice in a chapter", () => {
+    for (const { chapter, sessions } of sessionsByChapter()) {
+      const used = sessions.flatMap((s) => flattenSession(s)).flatMap(({ slide }) => (slide.kind === "question" ? [slide.questionId] : slide.kind === "homework" ? slide.questionIds : []));
+      expect(used.filter((id, i) => used.indexOf(id) !== i), chapter).toEqual([]);
+    }
+  });
+  it("has the average speed class after the first one", () => {
+    expect(findSession("afcat-speed-time-distance-2")?.title).toBe("Average speed");
+  });
+
+  it("has late and early third", () => {
+    expect(findSession("afcat-speed-time-distance-3")?.title).toBe("Late and early");
+  });
+
   it("has unique slugs and finds a session by its slug", () => {
     const slugs = LESSON_SESSIONS.map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -190,10 +204,10 @@ describe("the list", () => {
     expect(findSession("nope")).toBeNull();
   });
 
-  it("groups by chapter in teaching order", () => {
+  it("groups by chapter in teaching order, numbered 1, 2, 3 with no gap", () => {
     for (const g of sessionsByChapter()) {
       const n = g.sessions.map((s) => s.number);
-      expect(n).toEqual([...n].sort((a, b) => a - b));
+      expect(n).toEqual(n.map((_, i) => i + 1));
     }
   });
 });

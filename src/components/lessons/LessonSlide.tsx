@@ -5,8 +5,9 @@ import KatexRenderer from "@/components/math/KatexRenderer";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
 import type { PresentableQuestion } from "@/lib/present/viewModel";
+import { pictureOpen } from "@/lib/lessons/pictures";
 import type { Slide } from "@/lib/lessons/types";
-import RoadPicture from "./RoadPicture";
+import LessonPicture from "./LessonPicture";
 
 export type LessonQuestion = PresentableQuestion & {
   /** "AFCAT 2019" for a past question, null for practice. */
@@ -20,6 +21,28 @@ const Title = ({ children }: { children: ReactNode }) => (
 const Kicker = ({ children }: { children: ReactNode }) => (
   <p className="mb-[0.6em] font-sans text-[0.6em] font-semibold text-muted-foreground">{children}</p>
 );
+
+/**
+ * The slide's picture: beside its text on a board, so nothing scrolls away, and
+ * under the question on a phone. The space is kept from the start, so an
+ * answer's picture does not move the words when it opens.
+ */
+function Beside({ slide, shown, children }: { slide: Slide; shown: number; children: ReactNode }) {
+  if (!("picture" in slide) || !slide.picture) return <>{children}</>;
+  return (
+    <div className="lg:grid lg:grid-cols-[11fr_9fr] lg:items-start lg:gap-[1em]">
+      <div className={cn("min-w-0 lg:order-2", slide.picture.withAnswer && "max-lg:hidden")}>
+        {pictureOpen(slide, shown) && <LessonPicture picture={slide.picture} />}
+      </div>
+      <div className="min-w-0">{children}</div>
+      {slide.picture.withAnswer && pictureOpen(slide, shown) && (
+        <div className="lg:hidden">
+          <LessonPicture picture={slide.picture} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** What a tap opened: always headed by the word, never by colour alone. */
 function Answer({ children }: { children: ReactNode }) {
@@ -48,19 +71,19 @@ function Points({ points, shown }: { points: string[]; shown: number }) {
 
 function Question({
   q,
+  slide,
   shown,
-  challenge,
   supabaseUrl,
 }: {
   q: LessonQuestion;
+  slide: Extract<Slide, { kind: "question" }>;
   shown: number;
-  challenge?: boolean;
   supabaseUrl: string;
 }) {
   const kind = q.past ? `Past question, ${q.past}` : "Practice question";
   return (
     <>
-      <Kicker>{challenge ? `${kind}. For those who finish first` : kind}</Kicker>
+      <Kicker>{slide.challenge ? `${kind}. For those who finish first` : kind}</Kicker>
       {q.context && (
         <div className="mb-[0.6em] text-[0.82em] text-muted-foreground">
           <BlockText text={q.context} />
@@ -75,34 +98,45 @@ function Question({
           className="mt-[0.5em] max-h-[30vh] w-auto max-w-full rounded border bg-white"
         />
       )}
-      <ul className="mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2">
-        {q.options.map((o) => {
-          const right = shown > 0 && o.label === q.answer?.correctLabel;
-          return (
-            <li
-              key={o.label}
-              className={cn(
-                "flex items-start gap-[0.4em] rounded-md px-[0.4em] py-[0.15em]",
-                right && "bg-result-right/10"
-              )}
-            >
-              <span className="shrink-0 font-sans font-semibold">({o.label.toLowerCase()})</span>
-              <span className="min-w-0">
-                <KatexRenderer text={o.text} />
-              </span>
-              {right && <Check className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-result-right" aria-label="Right answer" />}
-            </li>
-          );
-        })}
-      </ul>
+      <Beside slide={slide} shown={shown}>
+        <ul className="mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2">
+          {q.options.map((o) => {
+            const right = shown > 0 && o.label === q.answer?.correctLabel;
+            return (
+              <li
+                key={o.label}
+                className={cn(
+                  "flex items-start gap-[0.4em] rounded-md px-[0.4em] py-[0.15em]",
+                  right && "bg-result-right/10"
+                )}
+              >
+                <span className="shrink-0 font-sans font-semibold">({o.label.toLowerCase()})</span>
+                <span className="min-w-0">
+                  <KatexRenderer text={o.text} />
+                </span>
+                {right && <Check className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-result-right" aria-label="Right answer" />}
+              </li>
+            );
+          })}
+        </ul>
+      </Beside>
       {shown > 1 && q.answer?.solution && (
         <div className="mt-[0.8em] border-t pt-[0.6em] text-[0.85em]">
           <Kicker>Working</Kicker>
-          <BlockText text={q.answer.solution} solution />
+          {/* A long working in two columns, so the board does not scroll. */}
+          <div className={cn(longWorking(q.answer.solution) && "lg:columns-2 lg:gap-[1.6em]")}>
+            <BlockText text={q.answer.solution} solution />
+          </div>
         </div>
       )}
     </>
   );
+}
+
+/** Four lines or more. A table is never split between columns. */
+function longWorking(solution: string): boolean {
+  const lines = solution.split("\n").filter((l) => l.trim());
+  return lines.length >= 4 && !lines.some((l) => l.trim().startsWith("|"));
 }
 
 /** One slide with its first `shown` parts open. Sizes are in em: the deck sets one text size for the room. */
@@ -130,8 +164,9 @@ export default function LessonSlide({
               <KatexRenderer text={`\\(\\displaystyle ${slide.formula}\\)`} />
             </div>
           )}
-          <Points points={slide.points} shown={shown} />
-          {slide.picture && <RoadPicture road={slide.picture} />}
+          <Beside slide={slide} shown={shown}>
+            <Points points={slide.points} shown={shown} />
+          </Beside>
         </>
       );
     case "worked":
@@ -139,25 +174,23 @@ export default function LessonSlide({
         <>
           <Kicker>Worked example: {slide.title.toLowerCase()}</Kicker>
           <BlockText text={slide.prompt} />
-          {/* Beside the steps on a board, so the question stays on screen while they open. */}
-          <div className={cn(slide.picture && "lg:grid lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-[1.5em]")}>
-          {slide.picture && <div className="lg:order-2"><RoadPicture road={slide.picture} /></div>}
-          <ol className="mt-[0.7em] space-y-[0.5em]" aria-live="polite">
-            {slide.steps.slice(0, shown).map((step, i) => (
-              <li key={step} className="flex gap-[0.6em]">
-                <span className="w-[1.1em] shrink-0 font-sans font-semibold text-muted-foreground">{i + 1}.</span>
-                <span className="min-w-0">
-                  <KatexRenderer text={step} />
-                </span>
-              </li>
-            ))}
-          </ol>
-          </div>
-          {shown > slide.steps.length && (
-            <Answer>
-              <KatexRenderer text={slide.answer} />
-            </Answer>
-          )}
+          <Beside slide={slide} shown={shown}>
+            <ol className="mt-[0.7em] space-y-[0.5em]" aria-live="polite">
+              {slide.steps.slice(0, shown).map((step, i) => (
+                <li key={step} className="flex gap-[0.6em]">
+                  <span className="w-[1.1em] shrink-0 font-sans font-semibold text-muted-foreground">{i + 1}.</span>
+                  <span className="min-w-0">
+                    <KatexRenderer text={step} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {shown > slide.steps.length && (
+              <Answer>
+                <KatexRenderer text={slide.answer} />
+              </Answer>
+            )}
+          </Beside>
         </>
       );
     case "try":
@@ -165,21 +198,23 @@ export default function LessonSlide({
         <>
           <Kicker>Your turn: {slide.title.toLowerCase()}</Kicker>
           <BlockText text={slide.prompt} />
-          {shown > 0 && (
-            <Answer>
-              <KatexRenderer text={slide.answer} />
-            </Answer>
-          )}
-          {shown > 1 && slide.working && (
-            <div className="mt-[0.7em] text-[0.85em]">
-              <KatexRenderer text={slide.working} />
-            </div>
-          )}
+          <Beside slide={slide} shown={shown}>
+            {shown > 0 && (
+              <Answer>
+                <KatexRenderer text={slide.answer} />
+              </Answer>
+            )}
+            {shown > 1 && slide.working && (
+              <div className="mt-[0.7em] text-[0.85em]">
+                <KatexRenderer text={slide.working} />
+              </div>
+            )}
+          </Beside>
         </>
       );
     case "question": {
       const q = questions.get(slide.questionId);
-      return q ? <Question q={q} shown={shown} challenge={slide.challenge} supabaseUrl={supabaseUrl} /> : null;
+      return q ? <Question q={q} slide={slide} shown={shown} supabaseUrl={supabaseUrl} /> : null;
     }
     case "mistake":
       return (
@@ -198,6 +233,7 @@ export default function LessonSlide({
               <KatexRenderer text={slide.right} />
             </p>
           )}
+          {slide.picture && pictureOpen(slide, shown) && <LessonPicture picture={slide.picture} />}
         </>
       );
     case "recap":
