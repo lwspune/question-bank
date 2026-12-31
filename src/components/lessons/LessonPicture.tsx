@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
-import { DIAL_WORDS, LABEL_SIZE, PICTURE_WIDTH, PLAY_SECONDS, ROAD_LEFT, ROAD_RIGHT, barScale, barTiming, drives, moverTiming, pictureAlt, type Drive } from "@/lib/lessons/pictures";
-import type { BarsPicture, DialPicture, LessonPicture as Picture, MotionPicture, RoadPicture } from "@/lib/lessons/types";
+import { DIAL_WORDS, LABEL_SIZE, PICTURE_WIDTH, PLAY_SECONDS, ROAD_LEFT, ROAD_RIGHT, barScale, barTiming, drives, moverTiming, pictureAlt, shapeDelay, type Drive } from "@/lib/lessons/pictures";
+import type { BarsPicture, DialPicture, FigurePicture, LessonPicture as Picture, MotionPicture, RoadPicture, Shape } from "@/lib/lessons/types";
 import { cn } from "@/lib/utils";
 
 const TEXT = { textAnchor: "middle", fontSize: LABEL_SIZE, fill: "currentColor" } as const;
@@ -29,6 +29,7 @@ export default function LessonPicture({ picture }: { picture: Picture }) {
         {picture.kind === "road" && <Road picture={picture} />}
         {picture.kind === "motion" && <Motion picture={picture} />}
         {picture.kind === "dial" && <Dial picture={picture} />}
+        {picture.kind === "figure" && <Figure picture={picture} />}
       </svg>
       <button
         type="button"
@@ -44,7 +45,7 @@ export default function LessonPicture({ picture }: { picture: Picture }) {
   );
 }
 
-const heightOf = (p: Picture) => (p.kind === "bars" ? barsHeight(p) : p.kind === "road" ? roadHeight(p) : p.kind === "dial" ? DIAL : motionHeight(p));
+const heightOf = (p: Picture) => (p.kind === "bars" ? barsHeight(p) : p.kind === "road" ? roadHeight(p) : p.kind === "dial" ? DIAL : p.kind === "figure" ? p.height : motionHeight(p));
 
 const ROW = 74;
 const roadHeight = (p: RoadPicture) => (p.oneRow ? 56 + ROW + (p.legs.some((l) => l.note) ? 20 : 0) : 56 + p.legs.length * ROW);
@@ -288,4 +289,51 @@ function Dial({ picture: p }: { picture: DialPicture }) {
       })}
     </>
   );
+}
+
+const SHADES = ["fill-brand/30", "fill-result-seen/30", "fill-foreground/20"];
+
+/** Shapes come in by step, so the class sees the picture built in the order it is explained. */
+function Figure({ picture: p }: { picture: FigurePicture }) {
+  return (
+    <>
+      {p.shapes.map((s, i) => {
+        const grows = s.type === "poly" && s.grow;
+        const foot = grows ? { transformBox: "fill-box", transformOrigin: "bottom" } as const : {};
+        return (
+          <g
+            key={i}
+            style={s.step ? { ...foot, animationDelay: `${shapeDelay(p, s.step)}s` } : undefined}
+            className={cn(s.step && (grows ? "motion-safe:animate-lesson-rise" : "motion-safe:animate-lesson-appear"))}
+          >
+            <Drawn shape={s} />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+function Drawn({ shape: s }: { shape: Shape }) {
+  if (s.type === "words") {
+    return (
+      <text {...TEXT} textAnchor={s.side ?? "middle"} fontWeight={s.bold ? 600 : undefined} x={s.x} y={s.y + 8}>
+        {s.text}
+      </text>
+    );
+  }
+  const look = {
+    className: s.fill === undefined ? "fill-none" : SHADES[s.fill % SHADES.length],
+    stroke: "currentColor",
+    strokeOpacity: 0.7,
+    strokeWidth: 2.5,
+    strokeLinejoin: "round",
+    strokeDasharray: s.dashed ? "7 6" : undefined,
+  } as const;
+  if (s.type === "circle") return <circle cx={s.x} cy={s.y} r={s.r} {...look} />;
+  if (s.type === "poly") return <polygon points={s.at.map((q) => q.join()).join(" ")} {...look} />;
+  if (s.type === "line") return <polyline points={s.at.map((q) => q.join()).join(" ")} {...look} />;
+  if (s.to - s.from >= 1) return <circle cx={s.x} cy={s.y} r={s.r} {...look} />;
+  const rim = (turn: number) => `${s.x + s.r * Math.sin(2 * Math.PI * turn)} ${s.y - s.r * Math.cos(2 * Math.PI * turn)}`;
+  return <path d={`M ${s.x} ${s.y} L ${rim(s.from)} A ${s.r} ${s.r} 0 ${s.to - s.from > 0.5 ? 1 : 0} 1 ${rim(s.to)} Z`} {...look} />;
 }

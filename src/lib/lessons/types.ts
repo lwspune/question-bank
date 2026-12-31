@@ -55,7 +55,17 @@ export type MotionPicture = Shown & {
 /** A dot on a round track, or a hand of a clock: where it starts and stops, in turns clockwise from the top. */
 export type Turner = { label: string; from: number; to: number; hand?: "hour" | "minute" };
 export type DialPicture = Shown & { kind: "dial"; marks: { at: number; label: string }[]; turners: Turner[] };
-export type LessonPicture = RoadPicture | BarsPicture | MotionPicture | DialPicture;
+/** `fill` picks one of the three picture colours; `step` is when it comes in (none or 0: there from the start). */
+type Look = { fill?: number; step?: number; dashed?: boolean };
+export type Shape =
+  | ({ type: "poly"; at: [number, number][]; /** Rises from its foot, for a column. */ grow?: boolean } & Look)
+  | ({ type: "line"; at: [number, number][] } & Look)
+  | ({ type: "circle"; x: number; y: number; r: number } & Look)
+  | ({ type: "sector"; x: number; y: number; r: number; from: number; to: number } & Look)
+  | { type: "words"; x: number; y: number; text: string; side?: "start" | "middle" | "end"; bold?: boolean; step?: number };
+/** Any other drawing, placed by its numbers: a shape, a chart, a table of dice. `alt` says it in words. */
+export type FigurePicture = Shown & { kind: "figure"; alt: string; height: number; shapes: Shape[] };
+export type LessonPicture = RoadPicture | BarsPicture | MotionPicture | DialPicture | FigurePicture;
 
 export type Slide =
   | { kind: "idea"; title: string; formula?: string; points: string[]; picture?: LessonPicture }

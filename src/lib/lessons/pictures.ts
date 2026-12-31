@@ -1,5 +1,5 @@
 /** The pictures on class slides: short builders for the session files, and what the deck asks of them. */
-import type { BarPart, BarsPicture, DialPicture, LessonPicture, MotionPicture, RoadPicture, Slide } from "./types";
+import type { BarPart, BarsPicture, DialPicture, FigurePicture, LessonPicture, MotionPicture, RoadPicture, Slide } from "./types";
 
 /** The drawing's own units (the SVG viewBox), so a label's fit can be checked without a browser. */
 export const PICTURE_WIDTH = 560;
@@ -140,7 +140,31 @@ export function barTiming(p: BarsPicture, row: number, part: number): { delay: n
   return { delay: parts.slice(0, part).reduce((sum, x) => sum + x.size, 0) * perUnit, duration: parts[part].size * perUnit };
 }
 
+/** When a shape comes in, in seconds: the last one with half a second to spare. */
+export function shapeDelay(p: FigurePicture, step: number): number {
+  const last = Math.max(1, ...p.shapes.map((s) => s.step ?? 0));
+  return 0.4 + ((PLAY_SECONDS - 0.5) * (step - 1)) / last;
+}
+
+/** Words that leave the picture or sit on words before them. */
+function crowdedWords(p: FigurePicture): string[] {
+  const placed = p.shapes.flatMap((s) => {
+    if (s.type !== "words") return [];
+    const width = s.text.length * CHAR;
+    const left = s.side === "start" ? s.x : s.side === "end" ? s.x - width : s.x - width / 2;
+    return [{ text: s.text, left, right: left + width, y: s.y }];
+  });
+  return placed
+    .filter((w, i) => {
+      // A short label is judged by its letters, not by the allowance for wide ones.
+      const out = w.left < -4 || w.right > PICTURE_WIDTH + 4 || w.y < 10 || w.y > p.height - 8;
+      return out || placed.slice(0, i).some((o) => Math.abs(o.y - w.y) < 22 && o.left < w.right - 4 && w.left < o.right - 4);
+    })
+    .map((w) => w.text);
+}
+
 export function labelsThatDoNotFit(p: LessonPicture): string[] {
+  if (p.kind === "figure") return crowdedWords(p);
   // A dial's words stand beside it, on lines of their own.
   if (p.kind === "dial") return p.turners.map((t) => t.label).filter((t) => t.length * CHAR > PICTURE_WIDTH - DIAL_WORDS - 24);
   if (p.kind === "motion") {
@@ -160,6 +184,7 @@ export function labelsThatDoNotFit(p: LessonPicture): string[] {
 const said = (x: { label: string; note?: string }) => (x.note ? `${x.label} (${x.note})` : x.label);
 
 export function pictureAlt(p: LessonPicture): string {
+  if (p.kind === "figure") return p.alt;
   if (p.kind === "bars") {
     return `Bars drawn to scale. ${p.rows.map((r) => `${r.name ? `${r.name}: ` : ""}${r.parts.map(said).join(", ")}.`).join(" ")}`;
   }
