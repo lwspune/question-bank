@@ -5,13 +5,16 @@
  *   npx tsx scripts/solution-figures/recrop-ncert.ts            # measure every image, write the report, change nothing
  *   npx tsx scripts/solution-figures/recrop-ncert.ts --apply    # replace the ones the watermark crossed
  *   ... --only="<label part>" [--reviewed] [--keep-old]          # just the labels containing it; --reviewed also
- *       replaces a MISMATCH (someone has looked at new/ against live/); --keep-old leaves the old files in storage
+ *       replaces a MISMATCH, or a scrap of the mark too small to count (someone has looked at new/ against live/); --keep-old leaves the old files in storage
  *
- * Three records name a figure's page and box, and are read here as they are:
+ * Four records name a figure's page and box, and are read here as they are:
  *   - scripts/ncert/data/<chapter>.*fig.json       stem figures (questions.image_url)
  *   - scripts/ncert/data/<chapter>.solution-images.json with page + bbox   (solution_image_url)
  *   - scripts/cbse-12-pyq/data/draw-figures.json   NCERT Biology book figures under board answers
  *     (marking-scheme crops are CBSE's own pages and carry no NCERT watermark: skipped)
+ *
+ *   - scripts/figures-fix/manifest/*.json          stem figures attached by question id (added 2026-12-31:
+ *     left out of the first run, so about 50 stayed marked on the live site)
  *
  * For each live image: re-crop it the OLD way (watermark kept) and compare with
  * the live file, then the NEW way and compare with the old. recrop.ts decides:
@@ -29,18 +32,19 @@ import { uploadImage, deleteImage } from "../../src/lib/storage/images";
 import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import { CHAPTERS, SOURCE_ROOT, EXAM_ID_CBSE_12 } from "../ncert/config";
 import { decideRecrop } from "./recrop";
+import { manifestJobs, type FigureManifest, type Part } from "./manifestJobs";
 
 const LWS_ORG = "5d528776-1263-4d77-bc12-f2836fd6073f";
 const NCERT_DATA = join(__dirname, "..", "ncert", "data");
 const BIO_DATA = join(__dirname, "..", "cbse-12-pyq", "data");
 const BIO_BOOKS = join(SOURCE_ROOT, "12th", "Biology");
+const FIX_DATA = join(__dirname, "..", "figures-fix", "manifest");
 const OUT = join(__dirname, "out", "recrop-ncert");
 const PUBLIC_PREFIX = "/storage/v1/object/public/question-images/";
 
-type Part = { page: number; bbox: number[]; mask?: number[][] };
 type Job = {
   key: string; label: string; field: "image_url" | "solution_image_url"; pdf: string; parts: Part[];
-  find: { examId: string; sourceFile: string; qn: string } | { examId: string; hash: string };
+  find: { examId: string; sourceFile: string; qn: string } | { examId: string; hash: string } | { id: string };
 };
 
 function ncertJobs(): Job[] {
@@ -89,6 +93,13 @@ function bioJobs(): Job[] {
   return jobs;
 }
 
+/** The figures-fix lane names a question by id (figures-fix/attach.ts). */
+function fixJobs(): Job[] {
+  return readdirSync(FIX_DATA).filter((f) => f.endsWith(".json")).flatMap((f) =>
+    manifestJobs(JSON.parse(readFileSync(join(FIX_DATA, f), "utf8")) as FigureManifest)
+      .map(({ id, ...j }) => ({ ...j, field: "image_url" as const, find: { id } })));
+}
+
 async function main() {
   const apply = process.argv.includes("--apply");
   const only = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length);
@@ -100,11 +111,13 @@ async function main() {
   const db = createClient(base, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
   mkdirSync(join(OUT, "live"), { recursive: true });
 
-  const jobs = [...ncertJobs(), ...bioJobs()].filter((j) => !only || j.label.includes(only));
+  const jobs = [...ncertJobs(), ...bioJobs(), ...fixJobs()].filter((j) => !only || j.label.includes(only));
   const rows = new Map<string, { id: string; value: string }[]>();
   for (const j of jobs) {
-    let q = db.from("questions").select(`id, ${j.field}`).eq("exam_id", j.find.examId);
-    q = "hash" in j.find ? q.eq("content_hash", j.find.hash) : q.eq("source_file", j.find.sourceFile).eq("question_number", j.find.qn);
+    let q = db.from("questions").select(`id, ${j.field}`);
+    if ("id" in j.find) q = q.eq("id", j.find.id);
+    else if ("hash" in j.find) q = q.eq("exam_id", j.find.examId).eq("content_hash", j.find.hash);
+    else q = q.eq("exam_id", j.find.examId).eq("source_file", j.find.sourceFile).eq("question_number", j.find.qn);
     const { data, error } = await q;
     if (error) throw new Error(`${j.label}: ${error.message}`);
     rows.set(j.key, ((data ?? []) as unknown as Record<string, string>[]).filter((r) => r[j.field]).map((r) => ({ id: r.id, value: r[j.field] })));
@@ -140,7 +153,7 @@ async function main() {
     const d = decideRecrop(m);
     tally[d] = (tally[d] ?? 0) + 1;
     if (d === "mismatch") report.push(`MISMATCH (${m.liveVsOld})  ${l.job.label}`);
-    if (d === "replace" || (d === "mismatch" && reviewed)) toReplace.push({ ...l, newPng: m.new });
+    if (d === "replace" || (reviewed && (d === "mismatch" || (d === "clean" && m.oldVsNew > 0)))) toReplace.push({ ...l, newPng: m.new });
   }
   writeFileSync(join(OUT, "metrics.json"), JSON.stringify(Object.fromEntries(live.map((l) => [l.job.label, { ...metrics[l.job.key], decision: decideRecrop(metrics[l.job.key]) }])), null, 1));
   writeFileSync(join(OUT, "report.txt"), report.join("\n") + "\n");

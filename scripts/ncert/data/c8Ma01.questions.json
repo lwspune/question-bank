@@ -1,0 +1,766 @@
+[
+  {
+    "ref": "IT p.1 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors and the Locker Puzzle",
+    "difficulty": "HARD",
+    "context": "There are 100 closed lockers and 100 people numbered 1 to 100. Person 1 opens every locker. Person 2 toggles every 2nd locker (closes it if it is open, opens it if it is closed). Person 3 toggles every 3rd locker, Person 4 toggles every 4th locker, and this goes on until all 100 people have had their turn. In the end, only some lockers remain open.",
+    "stem": "Before the process begins, Khoisnam realises that he already knows which lockers will be open at the end. How did he figure out the answer?",
+    "solution": "The idea: count how many times each locker is toggled.\nPerson \\(p\\) touches a locker only when \\(p\\) is a factor of the locker number. So the number of toggles equals the number of factors.\nA locker starts closed. It ends open only if it is toggled an odd number of times.\nFactors come in pairs, like \\(1 \\times 6\\) and \\(2 \\times 3\\). So most numbers have an even number of factors.\nA square number has one factor that pairs with itself, like \\(3 \\times 3 = 9\\). So it has an odd number of factors.\n**Answer:** He knew that only the lockers with square numbers would be open."
+  },
+  {
+    "ref": "IT p.2 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors and the Locker Puzzle",
+    "difficulty": "EASY",
+    "stem": "Does every number have an even number of factors?",
+    "solution": "The idea: factors usually come in pairs, but a pair can repeat one number.\n1 has only one factor, which is 1.\n4 has the factors 1, 2 and 4, because \\(2 \\times 2 = 4\\). That is three factors.\n9 has the factors 1, 3 and 9. That is three factors.\n**Answer:** No. Numbers such as 1, 4 and 9 have an odd number of factors."
+  },
+  {
+    "ref": "IT p.2 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors and the Locker Puzzle",
+    "difficulty": "MODERATE",
+    "context": "In \\(4 = 2 \\times 2\\) and \\(9 = 3 \\times 3\\), the two numbers in a factor pair are the same, so 4 and 9 have an odd number of factors.",
+    "stem": "Can you use this insight to find more numbers with an odd number of factors?",
+    "solution": "The idea: when the two numbers in a factor pair are the same, that factor is counted only once.\nThis happens when a number is some number multiplied by itself.\n\\(4 \\times 4 = 16\\), \\(5 \\times 5 = 25\\), \\(6 \\times 6 = 36\\), \\(7 \\times 7 = 49\\).\n**Answer:** All square numbers, such as 16, 25, 36 and 49, have an odd number of factors."
+  },
+  {
+    "ref": "IT p.2 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors and the Locker Puzzle",
+    "difficulty": "EASY",
+    "stem": "Does 36 have an odd number of factors?",
+    "solution": "The idea: list the factor pairs.\n\\(1 \\times 36,\\ 2 \\times 18,\\ 3 \\times 12,\\ 4 \\times 9,\\ 6 \\times 6\\).\nThe first four pairs give 8 different factors. The pair \\(6 \\times 6\\) gives only 1 more.\n**Answer:** Yes. 36 has 9 factors: 1, 2, 3, 4, 6, 9, 12, 18 and 36."
+  },
+  {
+    "ref": "IT p.3 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors and the Locker Puzzle",
+    "difficulty": "EASY",
+    "context": "There are 100 closed lockers and 100 people numbered 1 to 100. Person 1 opens every locker. Person 2 toggles every 2nd locker (closes it if it is open, opens it if it is closed). Person 3 toggles every 3rd locker, Person 4 toggles every 4th locker, and this goes on until all 100 people have had their turn.",
+    "stem": "Write the locker numbers that remain open.",
+    "solution": "The idea: only lockers with square numbers are toggled an odd number of times.\nThe squares up to 100 are \\(1^2, 2^2, \\ldots, 10^2\\).\n**Answer:** 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100."
+  },
+  {
+    "ref": "IT p.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors and the Locker Puzzle",
+    "difficulty": "MODERATE",
+    "context": "There are 100 closed lockers and 100 people numbered 1 to 100. Person 1 opens every locker. Person 2 toggles every 2nd locker (closes it if it is open, opens it if it is closed). Person 3 toggles every 3rd locker, Person 4 toggles every 4th locker, and this goes on until all 100 people have had their turn. The passcode consists of the first five locker numbers that were touched exactly twice.",
+    "stem": "Which are these five lockers?",
+    "solution": "The idea: a locker is touched once for each of its factors.\nA locker touched exactly twice has exactly two factors, so its number is prime.\nThe first five primes are 2, 3, 5, 7 and 11.\n**Answer:** Lockers 2, 3, 5, 7 and 11."
+  },
+  {
+    "ref": "IT p.3 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "Why are the numbers, 1, 4, 9, 16, …, called squares?",
+    "solution": "The idea: think of the area of a square.\nA square of side 1 unit has area \\(1 \\times 1 = 1\\) sq unit. A square of side 2 units has area \\(2 \\times 2 = 4\\) sq units.\nA square of side 3 units has area 9 sq units, and a square of side 4 units has area 16 sq units.\n**Answer:** These numbers are the areas of squares with whole number sides."
+  },
+  {
+    "ref": "IT p.3 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "Can we have a square of sidelength \\(\\frac{3}{5}\\) or 2.5 units?",
+    "solution": "The idea: the side of a square can be any length.\nArea with side \\(\\frac{3}{5}\\): \\(\\frac{3}{5} \\times \\frac{3}{5} = \\frac{9}{25}\\) sq units.\nArea with side 2.5: \\(2.5 \\times 2.5 = 6.25\\) sq units.\n**Answer:** Yes. Their areas are \\(\\frac{9}{25}\\) sq units and 6.25 sq units."
+  },
+  {
+    "ref": "IT p.4 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "Find the squares of the first 30 natural numbers and fill in the table.",
+    "solution": "The idea: multiply each number by itself.\n| Number | Square | Number | Square | Number | Square |\n|---|---|---|---|---|---|\n| 1 | 1 | 11 | 121 | 21 | 441 |\n| 2 | 4 | 12 | 144 | 22 | 484 |\n| 3 | 9 | 13 | 169 | 23 | 529 |\n| 4 | 16 | 14 | 196 | 24 | 576 |\n| 5 | 25 | 15 | 225 | 25 | 625 |\n| 6 | 36 | 16 | 256 | 26 | 676 |\n| 7 | 49 | 17 | 289 | 27 | 729 |\n| 8 | 64 | 18 | 324 | 28 | 784 |\n| 9 | 81 | 19 | 361 | 29 | 841 |\n| 10 | 100 | 20 | 400 | 30 | 900 |\n**Answer:** The completed table is shown above."
+  },
+  {
+    "ref": "IT p.4 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "stem": "Look at the squares of the first 30 natural numbers. What patterns do you notice? Share your observations and make conjectures.",
+    "solution": "The idea: look at the last digits, at odd and even, and at the gaps between squares.\nSquares end only in 0, 1, 4, 5, 6 or 9.\nThe square of an even number is even. The square of an odd number is odd.\nThe gaps between one square and the next are 3, 5, 7, 9 and so on, the odd numbers.\n**Answer:** A good conjecture is that no square ends in 2, 3, 7 or 8. You may notice other true patterns too."
+  },
+  {
+    "ref": "IT p.4 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "What are the digits in the units places of the squares of the first 30 natural numbers?",
+    "solution": "The idea: the last digit of a square comes from the last digit of the number.\n\\(0^2\\) to \\(9^2\\) end in 0, 1, 4, 9, 6, 5, 6, 9, 4, 1.\n**Answer:** Only 0, 1, 4, 5, 6 and 9. No square ends in 2, 3, 7 or 8."
+  },
+  {
+    "ref": "IT p.4 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "If a number ends in 0, 1, 4, 5, 6 or 9, is it always a square?",
+    "solution": "The idea: one example that fails is enough.\n16 and 36 end in 6 and are squares.\n26 also ends in 6, but \\(5^2 = 25\\) and \\(6^2 = 36\\), so 26 is not a square.\n**Answer:** No. The last digit can show that a number is not a square, but it cannot prove that it is one."
+  },
+  {
+    "ref": "IT p.4 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "Write 5 numbers such that you can determine by looking at their units digit that they are not squares.",
+    "solution": "The idea: no square ends in 2, 3, 7 or 8.\nPick any numbers ending in these digits.\n**Answer:** 12, 23, 37, 48 and 52. Many other choices are also correct."
+  },
+  {
+    "ref": "IT p.4 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "stem": "The squares \\(1^2, 9^2, 11^2, 19^2, 21^2\\) and \\(29^2\\) all have 1 in their units place. Write the next two squares.",
+    "solution": "The idea: a square ends in 1 when the number ends in 1 or 9.\nAfter 29, the next such numbers are 31 and 39.\n\\(31^2 = 961\\)\n\\(39^2 = 1521\\)\n**Answer:** \\(31^2 = 961\\) and \\(39^2 = 1521\\)."
+  },
+  {
+    "ref": "IT p.5 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "context": "Some square numbers ending in 6 are \\(16 = 4^2\\), \\(36 = 6^2\\), \\(196 = 14^2\\), \\(256 = 16^2\\), \\(576 = 24^2\\) and \\(676 = 26^2\\).",
+    "stem": "Which of the following numbers have the digit 6 in the units place?\n(i) \\(38^2\\)  (ii) \\(34^2\\)  (iii) \\(46^2\\)  (iv) \\(56^2\\)  (v) \\(74^2\\)  (vi) \\(82^2\\)",
+    "solution": "The idea: a square ends in 6 when the number ends in 4 or 6.\n34 ends in 4, 46 ends in 6, 56 ends in 6 and 74 ends in 4.\n38 ends in 8 and 82 ends in 2, so their squares end in 4.\n**Answer:** (ii), (iii), (iv) and (v)."
+  },
+  {
+    "ref": "IT p.5 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "If a number contains 3 zeros at the end, how many zeros will its square have at the end?",
+    "solution": "The idea: squaring a number doubles the zeros at its end.\nFor example, \\(1000^2 = 1000 \\times 1000 = 1000000\\).\n\\(3 \\times 2 = 6\\)\n**Answer:** 6 zeros."
+  },
+  {
+    "ref": "IT p.5 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "context": "\\(10^2 = 100\\), \\(20^2 = 400\\), \\(40^2 = 1600\\), \\(100^2 = 10000\\), \\(200^2 = 40000\\), \\(700^2 = 490000\\), \\(900^2 = 810000\\).",
+    "stem": "What do you notice about the number of zeros at the end of a number and the number of zeros at the end of its square? Will this always happen? Can we say that squares can only have an even number of zeros at the end?",
+    "solution": "The idea: split the number into a part with no end zero and a power of 10.\nThe square has twice as many zeros as the number: \\(20^2 = 400\\) and \\(700^2 = 490000\\).\nIf a number ends in \\(k\\) zeros, it is \\(m \\times 10^k\\), where \\(m\\) does not end in 0.\nIts square is \\(m^2 \\times 10^{2k}\\). Here \\(m^2\\) does not end in 0.\n**Answer:** The zeros always double. So yes, a square can only have an even number of zeros at the end."
+  },
+  {
+    "ref": "IT p.5 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "What can you say about the parity of a number and its square?",
+    "solution": "The idea: parity means whether a number is odd or even.\nEven times even is even, for example \\(6^2 = 36\\).\nOdd times odd is odd, for example \\(7^2 = 49\\).\n**Answer:** A number and its square always have the same parity."
+  },
+  {
+    "ref": "IT p.5 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "EASY",
+    "stem": "Let us explore the differences between consecutive squares. What do you notice?",
+    "solution": "The idea: subtract each square from the next one.\n\\(4 - 1 = 3\\), \\(9 - 4 = 5\\), \\(16 - 9 = 7\\), \\(25 - 16 = 9\\).\nThe next one is \\(36 - 25 = 11\\).\n**Answer:** The differences are the consecutive odd numbers 3, 5, 7, 9, 11 and so on."
+  },
+  {
+    "ref": "IT p.6 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "MODERATE",
+    "context": "The sum of the first \\(n\\) odd numbers is \\(n^2\\). For example, \\(1 + 3 + 5 = 9 = 3^2\\).",
+    "stem": "Using the pattern above, find \\(36^2\\), given that \\(35^2 = 1225\\).",
+    "solution": "The idea: \\(35^2\\) is the sum of the first 35 odd numbers. To get \\(36^2\\), add the 36th odd number.\n36th odd number \\(= 2 \\times 36 - 1 = 71\\)\n\\(36^2 = 1225 + 71 = 1296\\)\n**Answer:** \\(36^2 = 1296\\)."
+  },
+  {
+    "ref": "IT p.6 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "EASY",
+    "stem": "How do we find the 36th odd number?",
+    "solution": "The idea: each odd number is 1 less than an even number.\nThe 1st, 2nd and 3rd odd numbers are 1, 3 and 5. Each is twice its position, minus 1.\n\\(2 \\times 36 - 1 = 71\\)\n**Answer:** The 36th odd number is 71."
+  },
+  {
+    "ref": "IT p.6 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "EASY",
+    "stem": "What is the \\(n\\)th odd number?",
+    "solution": "The idea: compare the odd numbers with the even numbers.\nThe \\(n\\)th even number is \\(2n\\). The \\(n\\)th odd number is 1 less than it.\nCheck: for \\(n = 3\\), \\(2 \\times 3 - 1 = 5\\).\n**Answer:** \\(2n - 1\\)."
+  },
+  {
+    "ref": "IT p.7 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "MODERATE",
+    "stem": "Find how many numbers lie between two consecutive perfect squares. Do you notice a pattern?",
+    "solution": "The idea: count the numbers strictly between the two squares.\nBetween 1 and 4 there are 2 numbers. Between 4 and 9 there are 4. Between 9 and 16 there are 6.\nFor \\(n^2\\) and \\((n+1)^2\\), the difference is \\(2n + 1\\). So the count in between is \\(2n\\).\n**Answer:** There are \\(2n\\) numbers between \\(n^2\\) and \\((n+1)^2\\)."
+  },
+  {
+    "ref": "IT p.7 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "stem": "How many square numbers are there between 1 and 100? How many are between 101 and 200? Enter the number of squares in each block of 100 from 1 to 1000. What is the largest square less than 1000?",
+    "solution": "The idea: list the squares that fall in each block.\nIn the block 1 to 100 the squares are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100. In 101 to 200 they are 121, 144, 169 and 196.\n| Block | Number of squares |\n|---|---|\n| 1 to 100 | 10 |\n| 101 to 200 | 4 |\n| 201 to 300 | 3 |\n| 301 to 400 | 3 |\n| 401 to 500 | 2 |\n| 501 to 600 | 2 |\n| 601 to 700 | 2 |\n| 701 to 800 | 2 |\n| 801 to 900 | 2 |\n| 901 to 1000 | 1 |\n**Answer:** 10 squares from 1 to 100 (8 if 1 and 100 are not counted) and 4 from 101 to 200. The largest square less than 1000 is \\(961 = 31^2\\)."
+  },
+  {
+    "ref": "IT p.7 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "MODERATE",
+    "context": "The figure shows \\(1 + 3 = 4 = 2^2\\), \\(3 + 6 = 9 = 3^2\\) and \\(6 + 10 = 16 = 4^2\\).",
+    "stem": "Can you see any relation between triangular numbers and square numbers? Extend the pattern shown and draw the next term.",
+    "solution": "The idea: the triangular numbers are 1, 3, 6, 10, 15 and so on. Add two that are next to each other.\n\\(1 + 3 = 4 = 2^2\\), \\(3 + 6 = 9 = 3^2\\), \\(6 + 10 = 16 = 4^2\\).\nSo two consecutive triangular numbers add up to a square.\nNext term: \\(10 + 15 = 25 = 5^2\\).\nTo draw it, make 5 rows of 5 dots. Draw a staircase line so that 10 dots lie above it on the right and 15 dots lie on the other side.\n**Answer:** The next term is \\(10 + 15 = 25 = 5^2\\)."
+  },
+  {
+    "ref": "IT p.7 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "EASY",
+    "stem": "The area of a square is 49 sq. cm. What is the length of its side?",
+    "solution": "The idea: area of a square = side \\(\\times\\) side.\nWe need a number whose square is 49.\n\\(7 \\times 7 = 49\\)\n**Answer:** The side is 7 cm."
+  },
+  {
+    "ref": "IT p.8 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "EASY",
+    "stem": "What is the square root of 64?",
+    "solution": "The idea: find the numbers whose square is 64.\n\\(8^2 = 64\\)\n\\((-8)^2 = 64\\)\n**Answer:** The square roots of 64 are 8 and \\(-8\\). The positive square root is \\(\\sqrt{64} = 8\\)."
+  },
+  {
+    "ref": "IT p.8 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "MODERATE",
+    "stem": "Given a number, such as 576 or 327, how do we find out if it is a perfect square? If it is a perfect square, how can we find its square root?",
+    "solution": "The idea: check the last digit first, then use prime factors.\n327 ends in 7. No square ends in 7, so 327 is not a perfect square.\n\\(576 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 3\\)\nAll the prime factors can be paired, so 576 is a perfect square.\nTake one factor from each pair: \\(2 \\times 2 \\times 2 \\times 3 = 24\\).\n**Answer:** 327 is not a square. 576 is a square and \\(\\sqrt{576} = 24\\)."
+  },
+  {
+    "ref": "IT p.8 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "MODERATE",
+    "stem": "Can we find the square root of 729 by successively subtracting odd numbers starting from 1?",
+    "solution": "The idea: count how many odd numbers must be subtracted to reach 0.\n\\(729 - 1 = 728,\\ 728 - 3 = 725,\\ 725 - 5 = 720\\), and so on.\nWe reach 0 after subtracting 53, which is the 27th odd number.\n**Answer:** Yes, \\(\\sqrt{729} = 27\\). But the method takes a long time."
+  },
+  {
+    "ref": "IT p.9 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "EASY",
+    "stem": "Is 324 a perfect square?",
+    "solution": "The idea: a number is a perfect square if its prime factors can be put in pairs.\n\\(324 = 2 \\times 2 \\times 3 \\times 3 \\times 3 \\times 3\\)\n\\(324 = (2 \\times 2) \\times (3 \\times 3) \\times (3 \\times 3)\\)\n\\(\\sqrt{324} = 2 \\times 3 \\times 3 = 18\\)\n**Answer:** Yes, \\(324 = 18^2\\)."
+  },
+  {
+    "ref": "IT p.9 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "EASY",
+    "stem": "Is 156 a perfect square?",
+    "solution": "The idea: every prime factor must have a partner.\n\\(156 = 2 \\times 2 \\times 3 \\times 13\\)\nThe factors 3 and 13 have no partners.\n**Answer:** No, 156 is not a perfect square."
+  },
+  {
+    "ref": "IT p.9 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "MODERATE",
+    "stem": "Find whether 1156 and 2800 are perfect squares using prime factorisation.",
+    "solution": "The idea: pair up the prime factors.\n\\(1156 = 2 \\times 2 \\times 17 \\times 17\\). All factors are paired, so \\(1156 = 34^2\\).\n\\(2800 = 2 \\times 2 \\times 2 \\times 2 \\times 5 \\times 5 \\times 7\\). The factor 7 has no partner.\n**Answer:** 1156 is a perfect square and 2800 is not."
+  },
+  {
+    "ref": "Eg 1 (p.9)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "MODERATE",
+    "stem": "Estimate and find \\(\\sqrt{1936}\\).",
+    "solution": "The idea: trap the root between known squares, then use the last digit.\n\\(40^2 = 1600\\) and \\(50^2 = 2500\\), so the root is between 40 and 50.\n1936 ends in 6, so the root ends in 4 or 6.\n\\(45^2 = 2025\\), which is more than 1936. So the root is below 45.\nThe only choice is 44. Check: \\(44 \\times 44 = 1936\\).\n**Answer:** \\(\\sqrt{1936} = 44\\)."
+  },
+  {
+    "ref": "Eg 2 (p.10)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "MODERATE",
+    "stem": "Aribam says 250. Bijou cannot give its square root because 250 is not a perfect square. Find a whole number that is close to the square root of 250.",
+    "solution": "The idea: find the two squares on either side of 250.\n\\(15^2 = 225\\) and \\(16^2 = 256\\).\nSo \\(\\sqrt{250}\\) is between 15 and 16.\n256 is much closer to 250 than 225 is.\n**Answer:** \\(\\sqrt{250}\\) is a little less than 16, so it is about 16."
+  },
+  {
+    "ref": "Eg 3 (p.10)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "MODERATE",
+    "stem": "Akhil has a square piece of cloth of area \\(125 \\text{ cm}^2\\). He wants to know if he can cut out a square handkerchief of side 15 cm. If not, he wants to know the maximum size handkerchief that can be cut out from this piece of cloth with an integer side length.",
+    "solution": "The idea: compare areas.\nA handkerchief of side 15 cm needs \\(15 \\times 15 = 225 \\text{ cm}^2\\). This is more than \\(125 \\text{ cm}^2\\), so it cannot be cut.\n\\(11^2 = 121\\) and \\(12^2 = 144\\).\n121 fits inside 125, but 144 does not.\n**Answer:** No. The largest handkerchief has side 11 cm."
+  },
+  {
+    "ref": "FiO 1.1 Q1",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "Square Roots",
+    "difficulty": "EASY",
+    "stem": "Which of the following numbers are not perfect squares?",
+    "options": [
+      {
+        "label": "A",
+        "text": "2032"
+      },
+      {
+        "label": "B",
+        "text": "2048"
+      },
+      {
+        "label": "C",
+        "text": "1027"
+      },
+      {
+        "label": "D",
+        "text": "1089"
+      }
+    ],
+    "answer": "A, B, C",
+    "solution": "The idea: check the last digit, then check the rest.\n2032 ends in 2, 2048 ends in 8 and 1027 ends in 7. No square ends in these digits.\n\\(1089 = 33 \\times 33\\), so it is a square.\n**Answer:** 2032, 2048 and 1027 are not perfect squares."
+  },
+  {
+    "ref": "FiO 1.1 Q2",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "Which one among \\(64^2, 108^2, 292^2, 36^2\\) has last digit 4?",
+    "options": [
+      {
+        "label": "A",
+        "text": "\\(64^2\\)"
+      },
+      {
+        "label": "B",
+        "text": "\\(108^2\\)"
+      },
+      {
+        "label": "C",
+        "text": "\\(292^2\\)"
+      },
+      {
+        "label": "D",
+        "text": "\\(36^2\\)"
+      }
+    ],
+    "answer": "B, C",
+    "solution": "The idea: the last digit of a square depends only on the last digit of the number.\n\\(64^2\\) ends in 6, because \\(4^2 = 16\\).\n\\(108^2\\) ends in 4, because \\(8^2 = 64\\).\n\\(292^2\\) ends in 4, because \\(2^2 = 4\\).\n\\(36^2\\) ends in 6, because \\(6^2 = 36\\).\nThe question says \"which one\", but two of these end in 4.\n**Answer:** Both \\(108^2\\) and \\(292^2\\)."
+  },
+  {
+    "ref": "FiO 1.1 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "MODERATE",
+    "stem": "Given \\(125^2 = 15625\\), what is the value of \\(126^2\\)?\n(i) \\(15625 + 126\\)  (ii) \\(15625 + 26^2\\)  (iii) \\(15625 + 253\\)  (iv) \\(15625 + 251\\)  (v) \\(15625 + 51^2\\)",
+    "solution": "The idea: to go from \\(125^2\\) to \\(126^2\\), add the 126th odd number.\n126th odd number \\(= 2 \\times 126 - 1 = 251\\)\n\\(126^2 = 15625 + 251 = 15876\\)\n**Answer:** (iv) \\(15625 + 251\\)."
+  },
+  {
+    "ref": "FiO 1.1 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "EASY",
+    "stem": "Find the length of the side of a square whose area is \\(441 \\text{ m}^2\\).",
+    "solution": "The idea: the side is the square root of the area.\n\\(441 = 3 \\times 3 \\times 7 \\times 7\\)\n\\(\\sqrt{441} = 3 \\times 7 = 21\\)\n**Answer:** The side is 21 m."
+  },
+  {
+    "ref": "FiO 1.1 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "HARD",
+    "stem": "Find the smallest square number that is divisible by each of the following numbers: 4, 9, and 10.",
+    "solution": "The idea: take the LCM, then pair up its prime factors.\nLCM of 4, 9 and 10 is \\(180 = 2 \\times 2 \\times 3 \\times 3 \\times 5\\).\nThe factor 5 has no partner. So multiply by 5.\n\\(180 \\times 5 = 900 = 30^2\\)\n**Answer:** 900."
+  },
+  {
+    "ref": "FiO 1.1 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "HARD",
+    "stem": "Find the smallest number by which 9408 must be multiplied so that the product is a perfect square. Find the square root of the product.",
+    "solution": "The idea: find the prime factor that has no partner.\n\\(9408 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 7 \\times 7\\)\nOnly 3 has no partner. So multiply by 3.\n\\(9408 \\times 3 = 28224\\)\n\\(\\sqrt{28224} = 2 \\times 2 \\times 2 \\times 3 \\times 7 = 168\\)\n**Answer:** Multiply by 3. The square root of the product is 168."
+  },
+  {
+    "ref": "FiO 1.1 Q7 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "MODERATE",
+    "context": "How many numbers lie between the squares of the following numbers?",
+    "setLabel": "FiO 1.1 Q7",
+    "stem": "16 and 17",
+    "solution": "The idea: there are \\(2n\\) numbers between \\(n^2\\) and \\((n+1)^2\\).\nHere \\(n = 16\\).\n\\(2 \\times 16 = 32\\)\nCheck: \\(17^2 - 16^2 - 1 = 289 - 256 - 1 = 32\\).\n**Answer:** 32 numbers."
+  },
+  {
+    "ref": "FiO 1.1 Q7 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares, Odd Numbers and Triangular Numbers",
+    "difficulty": "MODERATE",
+    "context": "How many numbers lie between the squares of the following numbers?",
+    "setLabel": "FiO 1.1 Q7",
+    "stem": "99 and 100",
+    "solution": "The idea: there are \\(2n\\) numbers between \\(n^2\\) and \\((n+1)^2\\).\nHere \\(n = 99\\).\n\\(2 \\times 99 = 198\\)\nCheck: \\(100^2 - 99^2 - 1 = 10000 - 9801 - 1 = 198\\).\n**Answer:** 198 numbers."
+  },
+  {
+    "ref": "FiO 1.1 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "HARD",
+    "stem": "In the following pattern, fill in the missing numbers:\n\\(1^2 + 2^2 + 2^2 = 3^2\\)\n\\(2^2 + 3^2 + 6^2 = 7^2\\)\n\\(3^2 + 4^2 + 12^2 = 13^2\\)\n\\(4^2 + 5^2 + 20^2 = (\\_\\_)^2\\)\n\\(9^2 + 10^2 + (\\_\\_)^2 = (\\_\\_)^2\\)",
+    "solution": "The idea: the first two numbers are consecutive. The third is their product. The answer is 1 more than the third.\nFor 4 and 5: the third number is \\(4 \\times 5 = 20\\), so the answer is \\(21\\).\nCheck: \\(16 + 25 + 400 = 441 = 21^2\\).\nFor 9 and 10: the third number is \\(9 \\times 10 = 90\\), so the answer is \\(91\\).\nCheck: \\(81 + 100 + 8100 = 8281 = 91^2\\).\n**Answer:** \\(4^2 + 5^2 + 20^2 = 21^2\\) and \\(9^2 + 10^2 + 90^2 = 91^2\\)."
+  },
+  {
+    "ref": "FiO 1.1 Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "MODERATE",
+    "stem": "How many tiny squares are there in the following picture? Write the prime factorisation of the number of tiny squares.",
+    "solution": "The idea: count the blocks, then the tiny squares in one block.\nThere are 9 rows of blocks with 9 blocks in each row. So there are \\(9 \\times 9 = 81\\) blocks.\nEach block, straight or tilted, has \\(5 \\times 5 = 25\\) tiny squares.\nTotal \\(= 81 \\times 25 = 2025\\)\n\\(2025 = 3 \\times 3 \\times 3 \\times 3 \\times 5 \\times 5\\)\n**Answer:** 2025 tiny squares, and \\(2025 = 3^4 \\times 5^2 = 45^2\\)."
+  },
+  {
+    "ref": "IT p.11 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "How many cubes of side 1 cm make a cube of side 2 cm?",
+    "solution": "The idea: count the small cubes layer by layer.\nOne layer has \\(2 \\times 2 = 4\\) cubes.\nThere are 2 layers, so \\(4 \\times 2 = 8\\).\n**Answer:** 8 cubes."
+  },
+  {
+    "ref": "IT p.11 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "How many cubes of side 1 cm will make a cube of side 3 cm?",
+    "solution": "The idea: count the small cubes layer by layer.\nOne layer has \\(3 \\times 3 = 9\\) cubes.\nThere are 3 layers, so \\(9 \\times 3 = 27\\).\n**Answer:** 27 cubes."
+  },
+  {
+    "ref": "IT p.12 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "The numbers 1, 8, 27, ... are called perfect cubes. Can you see why they are named so?",
+    "solution": "The idea: think of building a solid cube from unit cubes.\nA cube of side 1 uses \\(1 \\times 1 \\times 1 = 1\\) unit cube.\nA cube of side 2 uses \\(2 \\times 2 \\times 2 = 8\\), and a cube of side 3 uses \\(3 \\times 3 \\times 3 = 27\\).\n**Answer:** Each of these is the number of unit cubes needed to make a solid cube."
+  },
+  {
+    "ref": "IT p.12 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "Is 9 a cube?",
+    "solution": "The idea: see which cubes are near 9.\n\\(2^3 = 8\\) and \\(3^3 = 27\\).\n9 lies between them, and no whole number lies between 2 and 3.\n**Answer:** No, 9 is not a perfect cube."
+  },
+  {
+    "ref": "IT p.12 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "Can you estimate the number of unit cubes in a cube with an edge length of 4 units?",
+    "solution": "The idea: count one layer, then count the layers.\nOne layer has \\(4 \\times 4 = 16\\) unit cubes.\nThere are 4 layers.\n\\(16 \\times 4 = 64\\)\n**Answer:** 64 unit cubes."
+  },
+  {
+    "ref": "IT p.12 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "stem": "Complete the table below.\n| Number | Cube | Number | Cube |\n|---|---|---|---|\n| 1 | 1 | 11 | 1331 |\n| 2 | 8 | 12 |  |\n| 3 | 27 | 13 | 2197 |\n| 4 | 64 | 14 | 2744 |\n| 5 | 125 | 15 |  |\n| 6 |  | 16 |  |\n| 7 |  | 17 | 4913 |\n| 8 |  | 18 | 5832 |\n| 9 |  | 19 | 6859 |\n| 10 |  | 20 |  |",
+    "solution": "The idea: multiply the number by itself three times.\n| Number | Cube | Number | Cube |\n|---|---|---|---|\n| 1 | 1 | 11 | 1331 |\n| 2 | 8 | 12 | 1728 |\n| 3 | 27 | 13 | 2197 |\n| 4 | 64 | 14 | 2744 |\n| 5 | 125 | 15 | 3375 |\n| 6 | 216 | 16 | 4096 |\n| 7 | 343 | 17 | 4913 |\n| 8 | 512 | 18 | 5832 |\n| 9 | 729 | 19 | 6859 |\n| 10 | 1000 | 20 | 8000 |\n**Answer:** The missing cubes are 216, 343, 512, 729, 1000, 1728, 3375, 4096 and 8000."
+  },
+  {
+    "ref": "IT p.12 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "stem": "What patterns do you notice in the table of cubes of the numbers 1 to 20?",
+    "solution": "The idea: look at odd and even, and at the last digits.\nThe cube of an even number is even. The cube of an odd number is odd.\nNumbers ending in 0, 1, 4, 5, 6 or 9 have cubes ending in the same digit.\nThe last digits 2 and 8 swap: \\(2^3 = 8\\) and \\(8^3 = 512\\).\nThe last digits 3 and 7 also swap: \\(3^3 = 27\\) and \\(7^3 = 343\\).\n**Answer:** The last digit of a cube follows from the last digit of the number, and parity stays the same."
+  },
+  {
+    "ref": "IT p.12 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "stem": "We know that 0, 1, 4, 5, 6, 9 are the only last digits possible for squares. What are the possible last digits of cubes?",
+    "solution": "The idea: cube each digit from 0 to 9 and see how it ends.\n\\(0, 1, 8, 27, 64, 125, 216, 343, 512, 729\\) end in \\(0, 1, 8, 7, 4, 5, 6, 3, 2, 9\\).\n**Answer:** A cube can end in any digit from 0 to 9."
+  },
+  {
+    "ref": "IT p.13 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "stem": "Similar to squares, can you find the number of cubes with 1 digit, 2 digits, and 3 digits? What do you observe?",
+    "solution": "The idea: list the cubes of natural numbers by their number of digits.\n1 digit: 1, 8. That is 2 cubes.\n2 digits: 27, 64. That is 2 cubes.\n3 digits: 125, 216, 343, 512, 729. That is 5 cubes.\n**Answer:** 2, 2 and 5. Cubes grow fast, so there are far fewer cubes than squares of each size (there are 3, 6 and 22 squares)."
+  },
+  {
+    "ref": "IT p.13 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "HARD",
+    "stem": "Can a cube end with exactly two zeroes (00)? Explain.",
+    "solution": "The idea: each zero at the end of a number becomes three zeros in its cube.\n\\(10^3 = 1000\\) and \\(200^3 = 8000000\\).\nA zero at the end comes from a factor \\(10 = 2 \\times 5\\). In a cube, each prime factor appears 3, 6, 9, ... times.\nSo the number of zeros at the end is 0, 3, 6, 9 and so on.\n**Answer:** No. A cube cannot end in exactly two zeros."
+  },
+  {
+    "ref": "IT p.13 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "HARD",
+    "context": "A taxicab number can be written as the sum of two cubes in two different ways.",
+    "stem": "The next two taxicab numbers after 1729 are 4104 and 13832. Find the two ways in which each of these can be expressed as the sum of two positive cubes.",
+    "solution": "The idea: subtract cubes from the number one by one and see if a cube is left.\n\\(4104 = 2^3 + 16^3 = 8 + 4096\\)\n\\(4104 = 9^3 + 15^3 = 729 + 3375\\)\n\\(13832 = 2^3 + 24^3 = 8 + 13824\\)\n\\(13832 = 18^3 + 20^3 = 5832 + 8000\\)\n**Answer:** \\(4104 = 2^3 + 16^3 = 9^3 + 15^3\\) and \\(13832 = 2^3 + 24^3 = 18^3 + 20^3\\)."
+  },
+  {
+    "ref": "IT p.14 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "context": "\\(1 = 1^3\\), \\(3 + 5 = 2^3\\), \\(7 + 9 + 11 = 3^3\\), \\(13 + 15 + 17 + 19 = 4^3\\) and so on. The sum given below is a later line of this pattern.",
+    "stem": "Can you tell what the sum 91 + 93 + 95 + 97 + 99 + 101 + 103 + 105 + 107 + 109 is without doing the calculation?",
+    "solution": "The idea: in the pattern, a group of \\(n\\) odd numbers adds up to \\(n^3\\).\n\\(1 = 1^3\\), \\(3 + 5 = 2^3\\), \\(7 + 9 + 11 = 3^3\\).\nThe given sum has 10 odd numbers, so it is the 10th group.\n**Answer:** \\(10^3 = 1000\\)."
+  },
+  {
+    "ref": "IT p.14 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Roots",
+    "difficulty": "EASY",
+    "stem": "Let us check if 3375 is a perfect cube.",
+    "solution": "The idea: the prime factors of a cube can be put in groups of three.\n\\(3375 = 3 \\times 3 \\times 3 \\times 5 \\times 5 \\times 5\\)\n\\(3375 = 3^3 \\times 5^3 = (3 \\times 5)^3 = 15^3\\)\n**Answer:** Yes, 3375 is a perfect cube and \\(\\sqrt[3]{3375} = 15\\)."
+  },
+  {
+    "ref": "IT p.14 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Roots",
+    "difficulty": "EASY",
+    "stem": "Is 500 a perfect cube?",
+    "solution": "The idea: every prime factor must appear in groups of three.\n\\(500 = 2 \\times 2 \\times 5 \\times 5 \\times 5\\)\nThe three 5s form a group, but there are only two 2s.\n**Answer:** No, 500 is not a perfect cube."
+  },
+  {
+    "ref": "IT p.15 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Roots",
+    "difficulty": "EASY",
+    "context": "Find the cube roots of these numbers.",
+    "setLabel": "IT p.15 Q1",
+    "stem": "\\(\\sqrt[3]{64}\\)",
+    "solution": "The idea: group the prime factors in threes and take one from each group.\n\\(64 = 2^3 \\times 2^3\\)\nCheck: \\(4 \\times 4 \\times 4 = 64\\).\n**Answer:** \\(\\sqrt[3]{64} = 4\\)."
+  },
+  {
+    "ref": "IT p.15 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Roots",
+    "difficulty": "EASY",
+    "context": "Find the cube roots of these numbers.",
+    "setLabel": "IT p.15 Q1",
+    "stem": "\\(\\sqrt[3]{512}\\)",
+    "solution": "The idea: group the prime factors in threes and take one from each group.\n\\(512 = 2^3 \\times 2^3 \\times 2^3\\)\nCheck: \\(8 \\times 8 \\times 8 = 512\\).\n**Answer:** \\(\\sqrt[3]{512} = 8\\)."
+  },
+  {
+    "ref": "IT p.15 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Roots",
+    "difficulty": "EASY",
+    "context": "Find the cube roots of these numbers.",
+    "setLabel": "IT p.15 Q1",
+    "stem": "\\(\\sqrt[3]{729}\\)",
+    "solution": "The idea: group the prime factors in threes and take one from each group.\n\\(729 = 3^3 \\times 3^3\\)\nCheck: \\(9 \\times 9 \\times 9 = 729\\).\n**Answer:** \\(\\sqrt[3]{729} = 9\\)."
+  },
+  {
+    "ref": "IT p.15 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "context": "For perfect squares 1, 4, 9, 16, 25, 36, the differences are 3, 5, 7, 9, 11 (Level 1) and then 2, 2, 2, 2 (Level 2).",
+    "stem": "Compute successive differences over levels for perfect cubes until all the differences at a level are the same. What do you notice?",
+    "solution": "The idea: subtract each number from the next, then do the same with the answers.\nCubes: 1, 8, 27, 64, 125, 216\nLevel 1: 7, 19, 37, 61, 91\nLevel 2: 12, 18, 24, 30\nLevel 3: 6, 6, 6\n**Answer:** The differences become the same, 6, at Level 3. For squares this happened at Level 2."
+  },
+  {
+    "ref": "IT p.16 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Roots",
+    "difficulty": "EASY",
+    "stem": "Why is the word 'root' (the root of a plant) used for the mathematical operation √ (square root, cube root, etc.)?",
+    "solution": "The idea: the word comes from ancient India.\nIn Sanskrit, the word mula means the root of a plant. It also means the basis, cause or origin of something.\nSo varga-mula, the origin of a square, was used for square root, and ghana-mula for cube root.\n**Answer:** A root is where something begins, just as a square grows from its side. Arabic and Latin later used their own words for a plant root in the same way."
+  },
+  {
+    "ref": "FiO 1.2 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Roots",
+    "difficulty": "MODERATE",
+    "stem": "Find the cube roots of 27000 and 10648.",
+    "solution": "The idea: group the prime factors in threes.\n\\(27000 = 2^3 \\times 3^3 \\times 5^3\\), so \\(\\sqrt[3]{27000} = 2 \\times 3 \\times 5 = 30\\).\n\\(10648 = 2^3 \\times 11^3\\), so \\(\\sqrt[3]{10648} = 2 \\times 11 = 22\\).\n**Answer:** 30 and 22."
+  },
+  {
+    "ref": "FiO 1.2 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Roots",
+    "difficulty": "MODERATE",
+    "stem": "What number will you multiply by 1323 to make it a cube number?",
+    "solution": "The idea: complete every group of three in the prime factors.\n\\(1323 = 3 \\times 3 \\times 3 \\times 7 \\times 7\\)\nThe 3s make a group. The 7s need one more 7.\n\\(1323 \\times 7 = 9261 = 21^3\\)\n**Answer:** 7."
+  },
+  {
+    "ref": "FiO 1.2 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "context": "State true or false. Explain your reasoning.",
+    "setLabel": "FiO 1.2 Q3",
+    "stem": "The cube of any odd number is even.",
+    "solution": "The idea: check the statement with cubes.\nOdd times odd is odd, so odd \\(\\times\\) odd \\(\\times\\) odd is also odd.\nFor example, \\(3^3 = 27\\).\n**Answer:** False."
+  },
+  {
+    "ref": "FiO 1.2 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "EASY",
+    "context": "State true or false. Explain your reasoning.",
+    "setLabel": "FiO 1.2 Q3",
+    "stem": "There is no perfect cube that ends with 8.",
+    "solution": "The idea: check the statement with cubes.\nOne example is enough to show this is wrong.\n\\(2^3 = 8\\) and \\(12^3 = 1728\\) both end in 8.\n**Answer:** False."
+  },
+  {
+    "ref": "FiO 1.2 Q3 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "context": "State true or false. Explain your reasoning.",
+    "setLabel": "FiO 1.2 Q3",
+    "stem": "The cube of a 2-digit number may be a 3-digit number.",
+    "solution": "The idea: check the statement with cubes.\nThe smallest 2-digit number is 10.\n\\(10^3 = 1000\\), which already has 4 digits.\nBigger numbers have bigger cubes.\n**Answer:** False."
+  },
+  {
+    "ref": "FiO 1.2 Q3 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "context": "State true or false. Explain your reasoning.",
+    "setLabel": "FiO 1.2 Q3",
+    "stem": "The cube of a 2-digit number may have seven or more digits.",
+    "solution": "The idea: check the statement with cubes.\nThe largest 2-digit number is 99.\n\\(99^3 = 970299\\), which has 6 digits.\nSmaller numbers have smaller cubes.\n**Answer:** False."
+  },
+  {
+    "ref": "FiO 1.2 Q3 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "HARD",
+    "context": "State true or false. Explain your reasoning.",
+    "setLabel": "FiO 1.2 Q3",
+    "stem": "Cube numbers have an odd number of factors.",
+    "solution": "The idea: check the statement with cubes.\nTest a small cube.\n8 has the factors 1, 2, 4 and 8. That is 4 factors, an even number.\nOnly a cube that is also a square, such as 64, has an odd number of factors.\n**Answer:** False."
+  },
+  {
+    "ref": "FiO 1.2 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Cube Roots",
+    "difficulty": "HARD",
+    "stem": "You are told that 1331 is a perfect cube. Can you guess without factorisation what its cube root is? Similarly, guess the cube roots of 4913, 12167, and 32768.",
+    "solution": "The idea: the last digit of the cube gives the last digit of the root. The thousands give the tens digit.\n1331: it ends in 1, so the root ends in 1. The part before the last three digits is 1, and \\(1^3 = 1\\). The root is 11.\n4913: it ends in 3, so the root ends in 7. The first part is 4, between \\(1^3\\) and \\(2^3\\). The root is 17.\n12167: it ends in 7, so the root ends in 3. The first part is 12, between \\(2^3\\) and \\(3^3\\). The root is 23.\n32768: it ends in 8, so the root ends in 2. The first part is 32, between \\(3^3\\) and \\(4^3\\). The root is 32.\n**Answer:** 11, 17, 23 and 32."
+  },
+  {
+    "ref": "FiO 1.2 Q5",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "Cube Numbers and Their Patterns",
+    "difficulty": "MODERATE",
+    "stem": "Which of the following is the greatest? Explain your reasoning.",
+    "options": [
+      {
+        "label": "A",
+        "text": "\\(67^3 - 66^3\\)"
+      },
+      {
+        "label": "B",
+        "text": "\\(43^3 - 42^3\\)"
+      },
+      {
+        "label": "C",
+        "text": "\\(67^2 - 66^2\\)"
+      },
+      {
+        "label": "D",
+        "text": "\\(43^2 - 42^2\\)"
+      }
+    ],
+    "answer": "A",
+    "solution": "The idea: gaps between cubes are much bigger than gaps between squares, and they grow as the numbers grow.\n\\(67^3 - 66^3 = 300763 - 287496 = 13267\\)\n\\(43^3 - 42^3 = 79507 - 74088 = 5419\\)\n\\(67^2 - 66^2 = 67 + 66 = 133\\)\n\\(43^2 - 42^2 = 43 + 42 = 85\\)\n**Answer:** \\(67^3 - 66^3\\) is the greatest."
+  },
+  {
+    "ref": "PT Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "HARD",
+    "context": "The numbers 3, 6, 10, 15, 1 are arranged so that each pair of adjacent numbers adds up to a square: 3 + 6 = 9, 6 + 10 = 16, 10 + 15 = 25, 15 + 1 = 16.",
+    "stem": "Try arranging the numbers 1 to 17 (without repetition) in a row so that the sum of every adjacent pair of numbers is a square. Can you arrange them in more than one way? If not, can you explain why?",
+    "solution": "The idea: list the partners of each number, that is, the numbers that add with it to make 4, 9, 16 or 25.\n16 has only one partner, 9. Also 17 has only one partner, 8. So 16 and 17 must be at the two ends.\nStart from 16 and keep choosing partners. Wherever there is a choice, only one choice lets every number be used.\n**Answer:** 16, 9, 7, 2, 14, 11, 5, 4, 12, 13, 3, 6, 10, 15, 1, 8, 17. This is the only way, apart from writing it in reverse order."
+  },
+  {
+    "ref": "PT Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Square Numbers and Their Patterns",
+    "difficulty": "HARD",
+    "stem": "Can you arrange the numbers from 1 to 32 (without repetition) in a circle so that the sum of every adjacent pair of numbers is a square?",
+    "solution": "The idea: each number needs two partners, one on each side. Start with the numbers that have very few partners.\nWrite those forced pairs first, then join the pieces into one ring.\n**Answer:** Yes. Going round the circle: 1, 8, 28, 21, 4, 32, 17, 19, 30, 6, 3, 13, 12, 24, 25, 11, 5, 31, 18, 7, 29, 20, 16, 9, 27, 22, 14, 2, 23, 26, 10, 15, and then back to 1."
+  }
+]

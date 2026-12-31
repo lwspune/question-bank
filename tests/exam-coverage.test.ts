@@ -71,6 +71,13 @@ describe("examCoverageGroups", () => {
     ]);
   });
 
+  it("writes four or more classes in a row as a range", () => {
+    const board = (stds: NonNullable<ExamEntry["std"]>[]) =>
+      examCoverageGroups(stds.map((std) => entry({ slug: `x${std}`, board: "CBSE", std })));
+    expect(board([12, 9, 10, 11])).toEqual(["CBSE Classes 9 to 12"]);
+    expect(board([6, 7, 9, 10])).toEqual(["CBSE Classes 6, 7, 9 and 10"]);
+  });
+
   it("leaves out an exam with no public content", () => {
     const groups = examCoverageGroups([
       entry({ slug: "isc", board: "CISCE", std: 12, noPublicContent: true }),
@@ -85,6 +92,6 @@ describe("examCoverageGroups", () => {
     for (const g of groups) expect(g.trim().length).toBeGreaterThan(0);
     expect(groups).toContain("CISCE Classes 10 and 12");
     expect(groups).toContain("IPMAT (Indore, Rohtak, Jammu)");
-    expect(groups).toContain("CBSE Classes 10, 11 and 12");
+    expect(groups).toContain("CBSE Classes 6 to 12");
   });
 });

@@ -1,0 +1,1158 @@
+[
+  {
+    "ref": "IT p.47 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "EASY",
+    "stem": "Sameeksha is building her new house. The main room of the house is 12 ft by 16 ft. She feels that the room would look nice if the floor is covered with square tiles of the same size. She also wants to use as few tiles as possible, and for the length of the tile to be a whole number of feet. What size tiles should she buy?",
+    "solution": "The idea: the side of the tile must divide both 12 and 16 exactly. Fewer tiles means a bigger tile.\nFactors of 12: 1, 2, 3, 4, 6, 12.\nFactors of 16: 1, 2, 4, 8, 16.\nCommon factors: 1, 2, 4. The greatest is 4.\n**Answer:** She should buy square tiles of side 4 ft."
+  },
+  {
+    "ref": "IT p.47 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "EASY",
+    "context": "A room is 12 ft by 16 ft. Sameeksha wants to cover its floor with square tiles of the same size, using as few tiles as possible. The side of a tile is a whole number of feet.",
+    "stem": "The square tiles can have sides 1 ft, 2 ft or 4 ft. She should use the largest sized square tile. Can you explain why?",
+    "solution": "The idea: each tile covers some area of the floor. A bigger tile covers more, so fewer are needed.\nThe floor area is \\(12 \\times 16 = 192\\) square feet.\nWith 1 ft tiles: \\(192 \\div 1 = 192\\) tiles.\nWith 2 ft tiles: \\(192 \\div 4 = 48\\) tiles.\nWith 4 ft tiles: \\(192 \\div 16 = 12\\) tiles.\n**Answer:** The largest tile, of side 4 ft, needs the fewest tiles, and she wants as few tiles as possible."
+  },
+  {
+    "ref": "IT p.48 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "EASY",
+    "context": "A room is 12 ft by 16 ft. Sameeksha covers its floor with the largest possible square tiles, which have side 4 ft.",
+    "stem": "How many tiles of this size should she purchase?",
+    "solution": "Along the 16 ft length: \\(16 \\div 4 = 4\\) tiles.\nAlong the 12 ft breadth: \\(12 \\div 4 = 3\\) tiles.\nTotal: \\(4 \\times 3 = 12\\) tiles.\n**Answer:** She should purchase 12 tiles."
+  },
+  {
+    "ref": "IT p.48 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "HARD",
+    "context": "A room is 12 ft by 16 ft. It is to be covered with square tiles of the same size, using as few tiles as possible. With whole-number sides, the best tile has side 4 ft.",
+    "stem": "What if Sameeksha did not insist on the length of the tile to be a whole number of feet and the length could be a fractional number of feet? Would the answer change?",
+    "solution": "The idea: a whole number of tiles must fit along each side.\nLet the tile side be \\(s\\) feet. Then \\(16 \\div s\\) and \\(12 \\div s\\) must both be whole numbers.\nTheir difference, \\(4 \\div s\\), is then also a whole number.\nIt is not 0, so it is at least 1. This means \\(s\\) cannot be more than 4.\nA side of 4 ft already works.\n**Answer:** No. The largest tile still has side 4 ft, even if fractions are allowed."
+  },
+  {
+    "ref": "IT p.48 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "MODERATE",
+    "stem": "Lekhana purchases rice from two farms and sells it in the market. She bought 84 kg of rice from one farm and 108 kg from the other farm. She wants the rice to be packed in bags, so each bag has rice from only one farm and all bags have the same weight that is a whole number of kg. If she wants to use as few bags as possible, what should the weight of each bag be?",
+    "solution": "The idea: the bag weight must divide both 84 and 108. The heaviest such bag gives the fewest bags.\nFactors of 84: 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84.\nFactors of 108: 1, 2, 3, 4, 6, 9, 12, 18, 27, 36, 54, 108.\nCommon factors: 1, 2, 3, 4, 6, 12.\nThe greatest is 12. Then she needs \\(84 \\div 12 = 7\\) bags and \\(108 \\div 12 = 9\\) bags, 16 in all.\n**Answer:** Each bag should weigh 12 kg."
+  },
+  {
+    "ref": "IT p.48 Q4 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "EASY",
+    "context": "In the 'Jump Jackpot' game, treasures are kept on two numbers. Jumpy starts from 0 and jumps in steps of one fixed size. Find the longest jump size with which Jumpy can land on both numbers.",
+    "setLabel": "IT p.48 Q4",
+    "stem": "14 and 30",
+    "solution": "The idea: the jump size must be a factor of both numbers.\nFactors of 14: 1, 2, 7, 14.\nFactors of 30: 1, 2, 3, 5, 6, 10, 15, 30.\nCommon factors: 1, 2. The greatest is 2.\n**Answer:** The longest jump size is 2."
+  },
+  {
+    "ref": "IT p.48 Q4 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "EASY",
+    "context": "In the 'Jump Jackpot' game, treasures are kept on two numbers. Jumpy starts from 0 and jumps in steps of one fixed size. Find the longest jump size with which Jumpy can land on both numbers.",
+    "setLabel": "IT p.48 Q4",
+    "stem": "7 and 11",
+    "solution": "The idea: the jump size must be a factor of both numbers.\nFactors of 7: 1, 7.\nFactors of 11: 1, 11.\nCommon factors: 1. The greatest is 1.\n**Answer:** The longest jump size is 1."
+  },
+  {
+    "ref": "IT p.48 Q4 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "EASY",
+    "context": "In the 'Jump Jackpot' game, treasures are kept on two numbers. Jumpy starts from 0 and jumps in steps of one fixed size. Find the longest jump size with which Jumpy can land on both numbers.",
+    "setLabel": "IT p.48 Q4",
+    "stem": "30 and 50",
+    "solution": "The idea: the jump size must be a factor of both numbers.\nFactors of 30: 1, 2, 3, 5, 6, 10, 15, 30.\nFactors of 50: 1, 2, 5, 10, 25, 50.\nCommon factors: 1, 2, 5, 10. The greatest is 10.\n**Answer:** The longest jump size is 10."
+  },
+  {
+    "ref": "IT p.48 Q4 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "EASY",
+    "context": "In the 'Jump Jackpot' game, treasures are kept on two numbers. Jumpy starts from 0 and jumps in steps of one fixed size. Find the longest jump size with which Jumpy can land on both numbers.",
+    "setLabel": "IT p.48 Q4",
+    "stem": "28 and 42",
+    "solution": "The idea: the jump size must be a factor of both numbers.\nFactors of 28: 1, 2, 4, 7, 14, 28.\nFactors of 42: 1, 2, 3, 6, 7, 14, 21, 42.\nCommon factors: 1, 2, 7, 14. The greatest is 14.\n**Answer:** The longest jump size is 14."
+  },
+  {
+    "ref": "IT p.48 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "MODERATE",
+    "context": "In the 'Jump Jackpot' game, treasures are kept on two numbers. Jumpy starts from 0 and jumps in steps of one fixed size. He wants to land on both numbers.",
+    "stem": "Is the longest jump size for the numbers the same as their HCF? Explain why it is so.",
+    "solution": "The HCF of two numbers is the highest of their common factors.\nJumpy starts at 0, so he lands only on multiples of the jump size.\nTo land on both numbers, both must be multiples of the jump size. So the jump size is a common factor.\nThe longest jump is therefore the highest common factor.\n**Answer:** Yes, the longest jump size is the HCF."
+  },
+  {
+    "ref": "IT p.49 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prime Factorisation",
+    "difficulty": "EASY",
+    "stem": "The number 90 can be factorised as \\(3 \\times 30\\) or \\(2 \\times 45\\) or in a few other different ways. Will these all lead to the same prime factors?",
+    "solution": "Break each one down until only primes are left.\n\\(3 \\times 30 = 3 \\times 2 \\times 15 = 3 \\times 2 \\times 3 \\times 5\\).\n\\(2 \\times 45 = 2 \\times 3 \\times 15 = 2 \\times 3 \\times 3 \\times 5\\).\nBoth have one 2, two 3s and one 5. Only the order is different.\n**Answer:** Yes, every way gives the same prime factors, \\(2 \\times 3 \\times 3 \\times 5\\)."
+  },
+  {
+    "ref": "IT p.49 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prime Factorisation",
+    "difficulty": "EASY",
+    "stem": "Can you see what is happening in the figures?",
+    "solution": "Each circled number is the product of the number to its left and the number below it.\nIn the first figure, \\(105 = 3 \\times 35\\) and \\(35 = 5 \\times 7\\).\nIn the second figure, \\(30 = 2 \\times 15\\) and \\(15 = 3 \\times 5\\).\nEach time, one prime factor is taken out. We stop when the number at the bottom is prime.\n**Answer:** The figures find the prime factorisation: \\(105 = 3 \\times 5 \\times 7\\) and \\(30 = 2 \\times 3 \\times 5\\)."
+  },
+  {
+    "ref": "IT p.50 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "In each figure, a circled number is the product of the number to its left and the number below it.",
+    "stem": "Can you write the prime factorisation of 105 and 30 using these two figures?",
+    "solution": "Collect the primes along the left, and the prime at the bottom.\nFor 105: 3 and 5 on the left, 7 at the bottom.\nFor 30: 2 and 3 on the left, 5 at the bottom.\n**Answer:** \\(105 = 3 \\times 5 \\times 7\\) and \\(30 = 2 \\times 3 \\times 5\\)."
+  },
+  {
+    "ref": "IT p.50 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "Find the prime factorisation of 1200 using the division method.",
+    "solution": "Divide by a prime again and again until the quotient is a prime.\n\\(1200 \\div 2 = 600\\)\n\\(600 \\div 2 = 300\\)\n\\(300 \\div 2 = 150\\)\n\\(150 \\div 2 = 75\\)\n\\(75 \\div 3 = 25\\)\n\\(25 \\div 5 = 5\\), which is prime.\n**Answer:** \\(1200 = 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 5 \\times 5\\)."
+  },
+  {
+    "ref": "IT p.50 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prime Factorisation",
+    "difficulty": "EASY",
+    "stem": "To find the prime factorisation of 1200, which calculation is easier to carry out: the division method, or breaking it up as \\(1200 = 40 \\times 30 = 5 \\times 8 \\times 5 \\times 6 = \\ldots\\)?",
+    "solution": "In the division method we take out one prime at each step, so nothing gets missed.\nIn the other way we must keep track of many composite factors, such as 8 and 6, and break each of them again.\n**Answer:** The division method is easier and safer. (For a small or friendly number, some may find splitting into factors quicker.)"
+  },
+  {
+    "ref": "IT p.50 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "The prime factorisation of 840 is \\(2 \\times 2 \\times 2 \\times 3 \\times 5 \\times 7\\).",
+    "stem": "Is \\(2 \\times 2 \\times 7 = 28\\) a factor of 840? If yes, what should it be multiplied by to get 840?",
+    "solution": "The idea: a part of the prime factorisation gives a factor. The primes left over give its partner.\nRearrange: \\(840 = (2 \\times 2 \\times 7) \\times (2 \\times 3 \\times 5)\\).\nSo \\(840 = 28 \\times 30\\).\n**Answer:** Yes, 28 is a factor of 840. It should be multiplied by 30."
+  },
+  {
+    "ref": "IT p.51 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "The prime factorisation of 840 is \\(2 \\times 2 \\times 2 \\times 3 \\times 5 \\times 7\\).",
+    "stem": "Is \\(2 \\times 7 = 14\\) a factor of 840? Why or why not?",
+    "solution": "One 2 and one 7 are both present in the factorisation of 840.\n\\(840 = (2 \\times 7) \\times (2 \\times 2 \\times 3 \\times 5) = 14 \\times 60\\).\n**Answer:** Yes, 14 is a factor of 840."
+  },
+  {
+    "ref": "IT p.51 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "The prime factorisation of 840 is \\(2 \\times 2 \\times 2 \\times 3 \\times 5 \\times 7\\).",
+    "stem": "Is \\(2 \\times 2 \\times 2\\) a factor of 840? Why or why not?",
+    "solution": "The factorisation of 840 has three 2s.\n\\(840 = (2 \\times 2 \\times 2) \\times (3 \\times 5 \\times 7) = 8 \\times 105\\).\n**Answer:** Yes, \\(2 \\times 2 \\times 2 = 8\\) is a factor of 840."
+  },
+  {
+    "ref": "IT p.51 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "The prime factorisation of 840 is \\(2 \\times 2 \\times 2 \\times 3 \\times 5 \\times 7\\).",
+    "stem": "Is \\(3 \\times 3 \\times 3\\) a factor of 840? Why or why not?",
+    "solution": "\\(3 \\times 3 \\times 3\\) needs three 3s.\nThe factorisation of 840 has only one 3.\n**Answer:** No, 27 is not a factor of 840."
+  },
+  {
+    "ref": "IT p.51 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "Find the factors of 225 using prime factorisation.",
+    "solution": "First, \\(225 = 3 \\times 3 \\times 5 \\times 5\\). Every part of this product is a factor.\nOne prime: 3, 5.\nTwo primes: \\(3 \\times 3 = 9\\), \\(3 \\times 5 = 15\\), \\(5 \\times 5 = 25\\).\nThree primes: \\(3 \\times 3 \\times 5 = 45\\), \\(3 \\times 5 \\times 5 = 75\\).\nFour primes: \\(3 \\times 3 \\times 5 \\times 5 = 225\\).\nAlso, 1 is a factor.\n**Answer:** The factors are 1, 3, 5, 9, 15, 25, 45, 75, 225."
+  },
+  {
+    "ref": "IT p.51 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "EASY",
+    "stem": "Check that all the factors of 225 occur in this list: 1, 3, 5, 9, 15, 25, 45, 75, 225.",
+    "solution": "Factors come in pairs whose product is 225.\n\\(1 \\times 225\\), \\(3 \\times 75\\), \\(5 \\times 45\\), \\(9 \\times 25\\), \\(15 \\times 15\\).\nWe only need to test up to 15, since \\(15 \\times 15 = 225\\). No other number up to 15 divides 225.\nThe pairs give exactly the nine numbers in the list.\n**Answer:** Yes, all the factors of 225 are in the list."
+  },
+  {
+    "ref": "FiO 3.1 Q1 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "List all the factors of the following number.",
+    "setLabel": "FiO 3.1 Q1",
+    "stem": "90",
+    "solution": "Start with the prime factorisation. Every part of it, and 1, is a factor.\n\\(90 = 2 \\times 3 \\times 3 \\times 5\\)\nWrite the factors in pairs so that none is missed:\n\\(1 \\times 90\\), \\(2 \\times 45\\), \\(3 \\times 30\\), \\(5 \\times 18\\), \\(6 \\times 15\\), \\(9 \\times 10\\)\n**Answer:** 1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90 (12 factors)."
+  },
+  {
+    "ref": "FiO 3.1 Q1 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "List all the factors of the following number.",
+    "setLabel": "FiO 3.1 Q1",
+    "stem": "105",
+    "solution": "Start with the prime factorisation. Every part of it, and 1, is a factor.\n\\(105 = 3 \\times 5 \\times 7\\)\nWrite the factors in pairs so that none is missed:\n\\(1 \\times 105\\), \\(3 \\times 35\\), \\(5 \\times 21\\), \\(7 \\times 15\\)\n**Answer:** 1, 3, 5, 7, 15, 21, 35, 105 (8 factors)."
+  },
+  {
+    "ref": "FiO 3.1 Q1 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "List all the factors of the following number.",
+    "setLabel": "FiO 3.1 Q1",
+    "stem": "132",
+    "solution": "Start with the prime factorisation. Every part of it, and 1, is a factor.\n\\(132 = 2 \\times 2 \\times 3 \\times 11\\)\nWrite the factors in pairs so that none is missed:\n\\(1 \\times 132\\), \\(2 \\times 66\\), \\(3 \\times 44\\), \\(4 \\times 33\\), \\(6 \\times 22\\), \\(11 \\times 12\\)\n**Answer:** 1, 2, 3, 4, 6, 11, 12, 22, 33, 44, 66, 132 (12 factors)."
+  },
+  {
+    "ref": "FiO 3.1 Q1 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "MODERATE",
+    "context": "List all the factors of the following number.",
+    "setLabel": "FiO 3.1 Q1",
+    "stem": "360 (this number has 24 factors)",
+    "solution": "Start with the prime factorisation. Every part of it, and 1, is a factor.\n\\(360 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5\\)\nWrite the factors in pairs so that none is missed:\n\\(1 \\times 360\\), \\(2 \\times 180\\), \\(3 \\times 120\\), \\(4 \\times 90\\), \\(5 \\times 72\\), \\(6 \\times 60\\), \\(8 \\times 45\\), \\(9 \\times 40\\), \\(10 \\times 36\\), \\(12 \\times 30\\), \\(15 \\times 24\\), \\(18 \\times 20\\)\n**Answer:** 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360 (24 factors)."
+  },
+  {
+    "ref": "FiO 3.1 Q1 (e)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Factors from Prime Factorisation",
+    "difficulty": "MODERATE",
+    "context": "List all the factors of the following number.",
+    "setLabel": "FiO 3.1 Q1",
+    "stem": "840 (this number has 32 factors)",
+    "solution": "Start with the prime factorisation. Every part of it, and 1, is a factor.\n\\(840 = 2 \\times 2 \\times 2 \\times 3 \\times 5 \\times 7\\)\nWrite the factors in pairs so that none is missed:\n\\(1 \\times 840\\), \\(2 \\times 420\\), \\(3 \\times 280\\), \\(4 \\times 210\\), \\(5 \\times 168\\), \\(6 \\times 140\\), \\(7 \\times 120\\), \\(8 \\times 105\\), \\(10 \\times 84\\), \\(12 \\times 70\\), \\(14 \\times 60\\), \\(15 \\times 56\\), \\(20 \\times 42\\), \\(21 \\times 40\\), \\(24 \\times 35\\), \\(28 \\times 30\\)\n**Answer:** 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 15, 20, 21, 24, 28, 30, 35, 40, 42, 56, 60, 70, 84, 105, 120, 140, 168, 210, 280, 420, 840 (32 factors)."
+  },
+  {
+    "ref": "IT p.51 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "Anshu claims \"The larger a number is, the longer its prime factorisation will be\". What do you think of Anshu's claim?",
+    "solution": "One example where it fails is enough to show a claim is false.\n\\(96 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3\\) has 6 prime factors.\n\\(121 = 11 \\times 11\\) has only 2 prime factors.\n121 is larger than 96, but its prime factorisation is shorter.\n**Answer:** The claim is not true."
+  },
+  {
+    "ref": "Eg 1 (p.52)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "stem": "Find the common factors, and the HCF of 45 and 75.",
+    "solution": "A common factor must be a part of both prime factorisations.\n\\(45 = 3 \\times 3 \\times 5\\)\n\\(75 = 3 \\times 5 \\times 5\\)\nParts found in both: 3, 5 and \\(3 \\times 5 = 15\\). Also, 1 is always a common factor.\n**Answer:** Common factors: 1, 3, 5, 15. HCF = 15."
+  },
+  {
+    "ref": "Eg 2 (p.52)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "Find the common factors, and the HCF of 112 and 84.",
+    "solution": "A common factor must be a part of both prime factorisations.\n\\(112 = 2 \\times 2 \\times 2 \\times 2 \\times 7\\)\n\\(84 = 2 \\times 2 \\times 3 \\times 7\\)\nParts found in both: 2, 7, \\(2 \\times 2 = 4\\), \\(2 \\times 7 = 14\\), \\(2 \\times 2 \\times 7 = 28\\). Also 1.\n**Answer:** Common factors: 1, 2, 4, 7, 14, 28. HCF = 28."
+  },
+  {
+    "ref": "Eg 3 (p.53)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "stem": "Find the common factors and the HCF of 96 and 275.",
+    "solution": "\\(96 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3\\)\n\\(275 = 5 \\times 5 \\times 11\\)\nNo prime appears in both.\n**Answer:** The only common factor is 1, so HCF = 1."
+  },
+  {
+    "ref": "FiO 3.2 Q1 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Find the common factors and the HCF of the following numbers.",
+    "setLabel": "FiO 3.2 Q1",
+    "stem": "50, 60",
+    "solution": "Write both numbers as products of primes and pick what they share.\n\\(50 = 2 \\times 5 \\times 5\\)\n\\(60 = 2 \\times 2 \\times 3 \\times 5\\)\nThe primes found in both give \\(2 \\times 5 = 10\\).\n**Answer:** Common factors: 1, 2, 5, 10. HCF = 10."
+  },
+  {
+    "ref": "FiO 3.2 Q1 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "context": "Find the common factors and the HCF of the following numbers.",
+    "setLabel": "FiO 3.2 Q1",
+    "stem": "140, 275",
+    "solution": "Write both numbers as products of primes and pick what they share.\n\\(140 = 2 \\times 2 \\times 5 \\times 7\\)\n\\(275 = 5 \\times 5 \\times 11\\)\nThe primes found in both give \\(5 = 5\\).\n**Answer:** Common factors: 1, 5. HCF = 5."
+  },
+  {
+    "ref": "FiO 3.2 Q1 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Find the common factors and the HCF of the following numbers.",
+    "setLabel": "FiO 3.2 Q1",
+    "stem": "77, 725",
+    "solution": "Write both numbers as products of primes and pick what they share.\n\\(77 = 7 \\times 11\\)\n\\(725 = 5 \\times 5 \\times 29\\)\nNo prime appears in both.\n**Answer:** The only common factor is 1. HCF = 1."
+  },
+  {
+    "ref": "FiO 3.2 Q1 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "context": "Find the common factors and the HCF of the following numbers.",
+    "setLabel": "FiO 3.2 Q1",
+    "stem": "370, 592",
+    "solution": "Write both numbers as products of primes and pick what they share.\n\\(370 = 2 \\times 5 \\times 37\\)\n\\(592 = 2 \\times 2 \\times 2 \\times 2 \\times 37\\)\nThe primes found in both give \\(2 \\times 37 = 74\\).\n**Answer:** Common factors: 1, 2, 37, 74. HCF = 74."
+  },
+  {
+    "ref": "FiO 3.2 Q1 (e)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Find the common factors and the HCF of the following numbers.",
+    "setLabel": "FiO 3.2 Q1",
+    "stem": "81, 243",
+    "solution": "Write both numbers as products of primes and pick what they share.\n\\(81 = 3 \\times 3 \\times 3 \\times 3\\)\n\\(243 = 3 \\times 3 \\times 3 \\times 3 \\times 3\\)\nThe primes found in both give \\(3 \\times 3 \\times 3 \\times 3 = 81\\).\n**Answer:** Common factors: 1, 3, 9, 27, 81. HCF = 81."
+  },
+  {
+    "ref": "IT p.53 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "How do we directly find the HCF without listing all the factors?",
+    "solution": "Write the prime factorisation of each number.\nPick the primes that appear in all the numbers.\nTake each such prime the smallest number of times it appears in any one factorisation.\nMultiply these primes.\nFor example, \\(30 = 2 \\times 3 \\times 5\\) and \\(72 = 2 \\times 2 \\times 2 \\times 3 \\times 3\\) give HCF \\(= 2 \\times 3 = 6\\).\n**Answer:** Multiply the common primes, each taken the minimum number of times it occurs."
+  },
+  {
+    "ref": "Eg 4 (p.53)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "stem": "Find the HCF of 30 and 72.",
+    "solution": "\\(30 = 2 \\times 3 \\times 5\\)\n\\(72 = 2 \\times 2 \\times 2 \\times 3 \\times 3\\)\nThe primes in both are 2 and 3.\n30 has only one 2 and only one 3, so take one of each.\n**Answer:** HCF \\(= 2 \\times 3 = 6\\)."
+  },
+  {
+    "ref": "Eg 5 (p.54)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "Find the HCF of 225 and 750.",
+    "solution": "\\(225 = 3 \\times 3 \\times 5 \\times 5\\)\n\\(750 = 2 \\times 3 \\times 5 \\times 5 \\times 5\\)\nThe common primes are 3 and 5.\nThe fewest 3s is one (in 750). The fewest 5s is two (in 225).\n**Answer:** HCF \\(= 3 \\times 5 \\times 5 = 75\\)."
+  },
+  {
+    "ref": "FiO 3.3 Q1 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Find the HCF of the following numbers.",
+    "setLabel": "FiO 3.3 Q1",
+    "stem": "24, 180",
+    "solution": "Take the common primes, each the fewest number of times it occurs.\n\\(24 = 2 \\times 2 \\times 2 \\times 3\\)\n\\(180 = 2 \\times 2 \\times 3 \\times 3 \\times 5\\)\nCommon part: \\(2 \\times 2 \\times 3\\)\n**Answer:** HCF = 12."
+  },
+  {
+    "ref": "FiO 3.3 Q1 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "context": "Find the HCF of the following numbers.",
+    "setLabel": "FiO 3.3 Q1",
+    "stem": "42, 75, 24",
+    "solution": "Take the common primes, each the fewest number of times it occurs.\n\\(42 = 2 \\times 3 \\times 7\\)\n\\(75 = 3 \\times 5 \\times 5\\)\n\\(24 = 2 \\times 2 \\times 2 \\times 3\\)\nCommon part: \\(3\\)\n**Answer:** HCF = 3."
+  },
+  {
+    "ref": "FiO 3.3 Q1 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Find the HCF of the following numbers.",
+    "setLabel": "FiO 3.3 Q1",
+    "stem": "240, 378",
+    "solution": "Take the common primes, each the fewest number of times it occurs.\n\\(240 = 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 5\\)\n\\(378 = 2 \\times 3 \\times 3 \\times 3 \\times 7\\)\nCommon part: \\(2 \\times 3\\)\n**Answer:** HCF = 6."
+  },
+  {
+    "ref": "FiO 3.3 Q1 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Find the HCF of the following numbers.",
+    "setLabel": "FiO 3.3 Q1",
+    "stem": "400, 2500",
+    "solution": "Take the common primes, each the fewest number of times it occurs.\n\\(400 = 2 \\times 2 \\times 2 \\times 2 \\times 5 \\times 5\\)\n\\(2500 = 2 \\times 2 \\times 5 \\times 5 \\times 5 \\times 5\\)\nCommon part: \\(2 \\times 2 \\times 5 \\times 5\\)\n**Answer:** HCF = 100."
+  },
+  {
+    "ref": "FiO 3.3 Q1 (e)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Find the HCF of the following numbers.",
+    "setLabel": "FiO 3.3 Q1",
+    "stem": "300, 800",
+    "solution": "Take the common primes, each the fewest number of times it occurs.\n\\(300 = 2 \\times 2 \\times 3 \\times 5 \\times 5\\)\n\\(800 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 5 \\times 5\\)\nCommon part: \\(2 \\times 2 \\times 5 \\times 5\\)\n**Answer:** HCF = 100."
+  },
+  {
+    "ref": "FiO 3.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "Consider the numbers 72 and 144. Suppose they are factorised into composite numbers as: \\(72 = 6 \\times 12\\) and \\(144 = 8 \\times 18\\). Seeing this, can one say that these two numbers have no common factor other than 1? Why not?",
+    "solution": "The factors 6, 12, 8 and 18 are composite, so they still have primes hidden inside them.\n\\(72 = 2 \\times 2 \\times 2 \\times 3 \\times 3\\)\n\\(144 = 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 3\\)\nThe two share many primes. In fact \\(144 = 2 \\times 72\\), so the HCF is 72.\n**Answer:** No. Different composite factors can still share primes. We must compare prime factorisations."
+  },
+  {
+    "ref": "IT p.55 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "stem": "Anshu and Guna make torans out of strips of cloth. Multiple strips are placed one next to another to make a toran. Anshu uses strips of length 6 cm and Guna uses strips of length 8 cm. If both have to make torans of the same length, what is the smallest possible length, the torans could be?",
+    "solution": "The length must be a multiple of 6 and also a multiple of 8.\nMultiples of 6: 6, 12, 18, 24, 30, 36, 42, 48, ...\nMultiples of 8: 8, 16, 24, 32, 40, 48, ...\nThe smallest number in both lists is 24.\n**Answer:** 24 cm (4 strips for Anshu and 3 for Guna)."
+  },
+  {
+    "ref": "IT p.55 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "What about the largest common multiple of 6 and 8? Does such a number exist?",
+    "solution": "The common multiples of 6 and 8 are 24, 48, 72, 96, ...\nAdding 24 to any common multiple gives a bigger common multiple.\nSo the list never ends.\n**Answer:** No, there is no largest common multiple."
+  },
+  {
+    "ref": "IT p.55 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "A sweet shop gives out free gajak to school children on Mondays. Today is a Monday and Kabamai enjoyed eating the gajak. But she visits the sweet shop once every 10 days. When is the next time she would be able to get free gajak from Sweet shop? (Answer in number of days.)",
+    "solution": "Free gajak is given after 7, 14, 21, ... days (Mondays).\nKabamai visits after 10, 20, 30, ... days.\nWe need the first number in both lists, that is, the LCM of 7 and 10.\n\\(7\\) and \\(10\\) share no factor, so the LCM is \\(7 \\times 10 = 70\\).\n**Answer:** After 70 days."
+  },
+  {
+    "ref": "IT p.56 Q1 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "context": "In the 'Idli-Vada' game, two numbers are chosen. Players call out 'idli' at multiples of one number, 'vada' at multiples of the other, and 'idli-vada' at common multiples. Find the first number for which 'idli-vada' will be called out.",
+    "setLabel": "IT p.56 Q1",
+    "stem": "4 and 6",
+    "solution": "The first 'idli-vada' is at the smallest common multiple.\n\\(4 = 2 \\times 2\\)\n\\(6 = 2 \\times 3\\)\nThe smallest product containing both is \\(2 \\times 2 \\times 3 = 12\\).\n**Answer:** 12"
+  },
+  {
+    "ref": "IT p.56 Q1 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "context": "In the 'Idli-Vada' game, two numbers are chosen. Players call out 'idli' at multiples of one number, 'vada' at multiples of the other, and 'idli-vada' at common multiples. Find the first number for which 'idli-vada' will be called out.",
+    "setLabel": "IT p.56 Q1",
+    "stem": "7 and 11",
+    "solution": "The first 'idli-vada' is at the smallest common multiple.\n\\(7 = 7\\)\n\\(11 = 11\\)\nThe smallest product containing both is \\(7 \\times 11 = 77\\).\n**Answer:** 77"
+  },
+  {
+    "ref": "IT p.56 Q1 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "context": "In the 'Idli-Vada' game, two numbers are chosen. Players call out 'idli' at multiples of one number, 'vada' at multiples of the other, and 'idli-vada' at common multiples. Find the first number for which 'idli-vada' will be called out.",
+    "setLabel": "IT p.56 Q1",
+    "stem": "14 and 30",
+    "solution": "The first 'idli-vada' is at the smallest common multiple.\n\\(14 = 2 \\times 7\\)\n\\(30 = 2 \\times 3 \\times 5\\)\nThe smallest product containing both is \\(2 \\times 3 \\times 5 \\times 7 = 210\\).\n**Answer:** 210"
+  },
+  {
+    "ref": "IT p.56 Q1 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "context": "In the 'Idli-Vada' game, two numbers are chosen. Players call out 'idli' at multiples of one number, 'vada' at multiples of the other, and 'idli-vada' at common multiples. Find the first number for which 'idli-vada' will be called out.",
+    "setLabel": "IT p.56 Q1",
+    "stem": "15 and 55",
+    "solution": "The first 'idli-vada' is at the smallest common multiple.\n\\(15 = 3 \\times 5\\)\n\\(55 = 5 \\times 11\\)\nThe smallest product containing both is \\(3 \\times 5 \\times 11 = 165\\).\n**Answer:** 165"
+  },
+  {
+    "ref": "IT p.56 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "context": "In this game, two numbers are chosen. Players count 1, 2, 3, ... and call 'idli-vada' at a number that is a multiple of both.",
+    "stem": "In the 'Idli-Vada' game, is the first number for which 'idli-vada' is called always the LCM of the two numbers? Explain.",
+    "solution": "'Idli-vada' is called at a number that is a multiple of both chosen numbers, that is, a common multiple.\nPlayers count upwards, so the first such number is the smallest common multiple.\nThe smallest common multiple is the LCM.\n**Answer:** Yes, it is always the LCM."
+  },
+  {
+    "ref": "IT p.56 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "How do we find the LCM of two numbers using their prime factors?",
+    "solution": "Write the prime factorisation of both numbers.\nList every prime that appears in either one.\nTake each prime the largest number of times it appears in any one factorisation.\nMultiply them.\nFor example, \\(14 = 2 \\times 7\\) and \\(35 = 5 \\times 7\\) give LCM \\(= 2 \\times 5 \\times 7 = 70\\).\n**Answer:** Multiply all the primes, each taken the maximum number of times it occurs."
+  },
+  {
+    "ref": "IT p.57 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "context": "\\(36 = 2 \\times 2 \\times 3 \\times 3\\) and \\(648 = 36 \\times 18 = (2 \\times 2 \\times 3 \\times 3) \\times (2 \\times 3 \\times 3)\\).",
+    "stem": "What do you observe about the prime factors of 36 and of its multiple 648? Will this happen with every multiple?",
+    "solution": "All the prime factors of 36 (two 2s and two 3s) are inside the factorisation of 648, along with some more primes.\nA multiple of 36 is \\(36 \\times\\) some number.\nSo its factorisation is the factorisation of 36 together with the primes of that number.\n**Answer:** Yes. The factorisation of every multiple contains all the prime factors of the number."
+  },
+  {
+    "ref": "Eg 6 (p.57)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "stem": "Find the LCM of 14 and 35.",
+    "solution": "\\(14 = 2 \\times 7\\)\n\\(35 = 5 \\times 7\\)\nThe LCM must contain \\(2 \\times 7\\) and also \\(5 \\times 7\\).\nThe smallest such product is \\(2 \\times 5 \\times 7 = 70\\).\n**Answer:** LCM = 70."
+  },
+  {
+    "ref": "IT p.57 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "stem": "Is \\(2 \\times 3 \\times 5 \\times 7\\) also a common multiple of 14 and 35?",
+    "solution": "\\(14 = 2 \\times 7\\) and \\(35 = 5 \\times 7\\).\nThe product contains \\(2 \\times 7\\) and \\(5 \\times 7\\).\nIts value is 210, and \\(210 = 14 \\times 15 = 35 \\times 6\\).\n**Answer:** Yes, it is a common multiple, though not the lowest."
+  },
+  {
+    "ref": "Eg 7 (p.57)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "Find the LCM of 96 and 360.",
+    "solution": "\\(96 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3\\)\n\\(360 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5\\)\nTake each prime the most times it appears:\nfive 2s (from 96), two 3s (from 360), one 5 (from 360).\n**Answer:** LCM \\(= 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5 = 1440\\)."
+  },
+  {
+    "ref": "IT p.58 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "context": "\\(96 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3\\) and \\(360 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5\\).",
+    "stem": "To find the LCM of 96 and 360, we take five 2s. Choosing more than five 2s will give a common multiple, but it will not be the lowest. Are you able to see why?",
+    "solution": "96 needs five 2s and 360 needs three 2s. Five 2s are enough for both.\nWith a sixth 2, the number is still a multiple of both.\nBut it is twice as big as the number with five 2s.\nFor example, with six 2s we get 2880, which is \\(2 \\times 1440\\).\n**Answer:** The extra 2 is not needed by either number, so it only makes the common multiple bigger."
+  },
+  {
+    "ref": "FiO 3.4 Q1 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "context": "Find the LCM of the following numbers.",
+    "setLabel": "FiO 3.4 Q1",
+    "stem": "30, 72",
+    "solution": "Take each prime the most times it occurs in any one number.\n\\(30 = 2 \\times 3 \\times 5\\)\n\\(72 = 2 \\times 2 \\times 2 \\times 3 \\times 3\\)\nLCM \\(= 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5\\)\n**Answer:** LCM = 360."
+  },
+  {
+    "ref": "FiO 3.4 Q1 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "context": "Find the LCM of the following numbers.",
+    "setLabel": "FiO 3.4 Q1",
+    "stem": "36, 54",
+    "solution": "Take each prime the most times it occurs in any one number.\n\\(36 = 2 \\times 2 \\times 3 \\times 3\\)\n\\(54 = 2 \\times 3 \\times 3 \\times 3\\)\nLCM \\(= 2 \\times 2 \\times 3 \\times 3 \\times 3\\)\n**Answer:** LCM = 108."
+  },
+  {
+    "ref": "FiO 3.4 Q1 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "context": "Find the LCM of the following numbers.",
+    "setLabel": "FiO 3.4 Q1",
+    "stem": "105, 195, 65",
+    "solution": "Take each prime the most times it occurs in any one number.\n\\(105 = 3 \\times 5 \\times 7\\)\n\\(195 = 3 \\times 5 \\times 13\\)\n\\(65 = 5 \\times 13\\)\nLCM \\(= 3 \\times 5 \\times 7 \\times 13\\)\n**Answer:** LCM = 1365."
+  },
+  {
+    "ref": "FiO 3.4 Q1 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "context": "Find the LCM of the following numbers.",
+    "setLabel": "FiO 3.4 Q1",
+    "stem": "222, 370",
+    "solution": "Take each prime the most times it occurs in any one number.\n\\(222 = 2 \\times 3 \\times 37\\)\n\\(370 = 2 \\times 5 \\times 37\\)\nLCM \\(= 2 \\times 3 \\times 5 \\times 37\\)\n**Answer:** LCM = 1110."
+  },
+  {
+    "ref": "IT p.58 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "The HCF of 6 and 18 is 6, which is one of the two given numbers.",
+    "stem": "Find more such number pairs where the HCF is one of the two numbers. How can we describe such pairs of numbers?",
+    "solution": "Try some pairs.\n5 and 20: HCF = 5.\n7 and 42: HCF = 7.\n12 and 36: HCF = 12.\nIn each pair, the smaller number divides the bigger one.\n**Answer:** The HCF is one of the two numbers when one number is a factor of the other (so the other is its multiple)."
+  },
+  {
+    "ref": "IT p.59 Q1 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "For number pairs where one of the two numbers is their HCF:",
+    "setLabel": "IT p.59 Q1",
+    "stem": "If \\(m\\) is a number, what could be the other number?",
+    "solution": "One number must be a factor of the other.\nThe other number can be a multiple of \\(m\\), such as \\(2m\\), \\(3m\\) or \\(5m\\). Then the HCF is \\(m\\).\n(It could also be a factor of \\(m\\). Then the HCF is that other number.)\n**Answer:** Any multiple of \\(m\\), for example \\(2m\\)."
+  },
+  {
+    "ref": "IT p.59 Q1 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "For number pairs where one of the two numbers is their HCF:",
+    "setLabel": "IT p.59 Q1",
+    "stem": "If \\(7k\\) is a number, what could be the other number?",
+    "solution": "One number must be a factor of the other.\nThe other number can be a multiple of \\(7k\\), such as \\(14k\\) or \\(21k\\). Then the HCF is \\(7k\\).\nIt could also be a factor of \\(7k\\), such as 7 or \\(k\\). Then the HCF is that other number.\n**Answer:** For example \\(14k\\) (any multiple or factor of \\(7k\\))."
+  },
+  {
+    "ref": "FiO 3.5 Q1 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "Make a general statement about the HCF for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q1",
+    "stem": "Two consecutive even numbers",
+    "solution": "Examples: HCF of 4 and 6 is 2. HCF of 10 and 12 is 2. HCF of 20 and 22 is 2.\nBoth numbers are even, so 2 is a common factor.\nAny common factor must also divide their difference, which is 2.\n**Answer:** The HCF of two consecutive even numbers is 2."
+  },
+  {
+    "ref": "FiO 3.5 Q1 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "Make a general statement about the HCF for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q1",
+    "stem": "Two consecutive odd numbers",
+    "solution": "Examples: HCF of 3 and 5 is 1. HCF of 9 and 11 is 1. HCF of 25 and 27 is 1.\nAny common factor must divide their difference, which is 2.\nSo it can only be 1 or 2. An odd number is not divisible by 2.\n**Answer:** The HCF of two consecutive odd numbers is 1."
+  },
+  {
+    "ref": "FiO 3.5 Q1 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "Make a general statement about the HCF for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q1",
+    "stem": "Two even numbers",
+    "solution": "Examples: HCF of 4 and 8 is 4. HCF of 6 and 10 is 2. HCF of 12 and 18 is 6.\nBoth numbers have 2 as a prime factor, so 2 is a common factor.\nThe HCF contains this 2, so it is even.\n**Answer:** The HCF of two even numbers is an even number (at least 2)."
+  },
+  {
+    "ref": "FiO 3.5 Q1 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "EASY",
+    "context": "Make a general statement about the HCF for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q1",
+    "stem": "Two consecutive numbers",
+    "solution": "Examples: HCF of 4 and 5 is 1. HCF of 14 and 15 is 1.\nAny common factor must divide their difference, which is 1.\n**Answer:** The HCF of two consecutive numbers is 1."
+  },
+  {
+    "ref": "FiO 3.5 Q1 (e)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "EASY",
+    "context": "Make a general statement about the HCF for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q1",
+    "stem": "Two co-prime numbers",
+    "solution": "Co-prime numbers have no common factor other than 1. For example, 8 and 15.\n**Answer:** The HCF of two co-prime numbers is 1."
+  },
+  {
+    "ref": "FiO 3.5 Q2 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "EASY",
+    "context": "The LCM of 3 and 24 is 24 (it is one of the two given numbers).",
+    "setLabel": "FiO 3.5 Q2",
+    "stem": "Find more such number pairs where the LCM is one of the two numbers.",
+    "solution": "Pick a number and pair it with one of its multiples.\n4 and 12: LCM = 12.\n5 and 30: LCM = 30.\n8 and 16: LCM = 16.\n**Answer:** For example (4, 12), (5, 30) and (8, 16). Many other pairs also work."
+  },
+  {
+    "ref": "FiO 3.5 Q2 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "The LCM of 3 and 24 is 24 (it is one of the two given numbers).",
+    "setLabel": "FiO 3.5 Q2",
+    "stem": "Make a general statement about such numbers. Describe such number pairs using algebra.",
+    "solution": "The LCM is the bigger number when the bigger number is a multiple of the smaller one.\nThen the bigger number is a multiple of both.\nNo smaller number can be a multiple of the bigger one.\n**Answer:** For the pair \\(n\\) and \\(k \\times n\\), where \\(k\\) is a positive whole number, the LCM is \\(k \\times n\\)."
+  },
+  {
+    "ref": "FiO 3.5 Q3 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "Make a general statement about the LCM for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q3",
+    "stem": "Two multiples of 3",
+    "solution": "Examples: LCM of 6 and 9 is 18. LCM of 12 and 15 is 60.\nBoth numbers contain the prime 3.\nThe LCM contains every prime of both numbers, so it contains 3.\n**Answer:** The LCM of two multiples of 3 is also a multiple of 3."
+  },
+  {
+    "ref": "FiO 3.5 Q3 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "HARD",
+    "context": "Make a general statement about the LCM for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q3",
+    "stem": "Two consecutive even numbers",
+    "solution": "Examples: LCM of 4 and 6 is 12, and \\(4 \\times 6 = 24\\). LCM of 8 and 10 is 40, and \\(8 \\times 10 = 80\\).\nThe HCF of two consecutive even numbers is 2.\nThe shared 2 is counted only once in the LCM.\n**Answer:** The LCM of two consecutive even numbers is half their product."
+  },
+  {
+    "ref": "FiO 3.5 Q3 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "Make a general statement about the LCM for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q3",
+    "stem": "Two consecutive numbers",
+    "solution": "Examples: LCM of 4 and 5 is 20. LCM of 8 and 9 is 72.\nConsecutive numbers share no prime factor.\nSo the LCM must contain all the primes of both.\n**Answer:** The LCM of two consecutive numbers is their product."
+  },
+  {
+    "ref": "FiO 3.5 Q3 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "context": "Make a general statement about the LCM for the following pairs of numbers, and explain why it holds.",
+    "setLabel": "FiO 3.5 Q3",
+    "stem": "Two co-prime numbers",
+    "solution": "Examples: LCM of 4 and 9 is 36. LCM of 8 and 15 is 120.\nCo-prime numbers share no prime factor.\nSo the LCM must contain all the primes of both.\n**Answer:** The LCM of two co-prime numbers is their product."
+  },
+  {
+    "ref": "IT p.59 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "stem": "What happens to the HCF of two numbers if both numbers are doubled? Take some pairs of numbers and explore. Are you able to see why the HCF will also double?",
+    "solution": "Try some pairs.\n12 and 18 have HCF 6. 24 and 36 have HCF 12.\n270 and 50 have HCF 10. 540 and 100 have HCF 20.\nDoubling gives each number one extra prime factor 2.\nThis 2 is common to both, so it joins the common part.\n**Answer:** The HCF also doubles."
+  },
+  {
+    "ref": "IT p.60 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "Consider the following two multiples of 14: \\(14 \\times 6\\), \\(14 \\times 9\\). What is their HCF?",
+    "solution": "14 is a common factor, but 6 and 9 also share a factor.\n\\(14 \\times 6 = 2 \\times 7 \\times 2 \\times 3\\)\n\\(14 \\times 9 = 2 \\times 7 \\times 3 \\times 3\\)\nThe common part is \\(2 \\times 7 \\times 3\\).\n**Answer:** HCF \\(= 14 \\times 3 = 42\\)."
+  },
+  {
+    "ref": "IT p.60 Q2 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "context": "Both numbers below are multiples of the same number. Find their HCF.",
+    "setLabel": "IT p.60 Q2",
+    "stem": "\\(18 \\times 10\\), \\(18 \\times 15\\)",
+    "solution": "18 is common to both. Then check what else 10 and 15 share.\n10 and 15 also share the factor 5.\n**Answer:** HCF = \\(18 \\times 5 = 90\\)."
+  },
+  {
+    "ref": "IT p.60 Q2 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Both numbers below are multiples of the same number. Find their HCF.",
+    "setLabel": "IT p.60 Q2",
+    "stem": "\\(10 \\times 38\\), \\(10 \\times 21\\)",
+    "solution": "10 is common to both. Then check what else 38 and 21 share.\n38 and 21 share no factor other than 1.\n**Answer:** HCF = 10."
+  },
+  {
+    "ref": "IT p.60 Q2 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Both numbers below are multiples of the same number. Find their HCF.",
+    "setLabel": "IT p.60 Q2",
+    "stem": "\\(5 \\times 13\\), \\(5 \\times 20\\)",
+    "solution": "5 is common to both. Then check what else 13 and 20 share.\n13 and 20 share no factor other than 1.\n**Answer:** HCF = 5."
+  },
+  {
+    "ref": "IT p.60 Q2 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "context": "Both numbers below are multiples of the same number. Find their HCF.",
+    "setLabel": "IT p.60 Q2",
+    "stem": "\\(12 \\times 16\\), \\(12 \\times 20\\)",
+    "solution": "12 is common to both. Then check what else 16 and 20 share.\n16 and 20 also share the factor 4.\n**Answer:** HCF = \\(12 \\times 4 = 48\\)."
+  },
+  {
+    "ref": "IT p.60 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "stem": "In which of these cases is the HCF the same as the common multiplier: (a) \\(18 \\times 10\\), \\(18 \\times 15\\) (b) \\(10 \\times 38\\), \\(10 \\times 21\\) (c) \\(5 \\times 13\\), \\(5 \\times 20\\) (d) \\(12 \\times 16\\), \\(12 \\times 20\\)? When does this happen?",
+    "solution": "Find each HCF.\n(a) HCF is 90, but the multiplier is 18.\n(b) HCF is 10, the same as the multiplier.\n(c) HCF is 5, the same as the multiplier.\n(d) HCF is 48, but the multiplier is 12.\nIn (b) and (c), the other factors (38 and 21, 13 and 20) are co-prime.\n**Answer:** Cases (b) and (c). It happens when the two other factors have no common factor except 1."
+  },
+  {
+    "ref": "IT p.60 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "MODERATE",
+    "stem": "See the procedure shown in the figure. Can you explain how it has been carried out?",
+    "solution": "Both numbers are divided by the same prime at each step.\n\\(84 \\div 2 = 42\\) and \\(180 \\div 2 = 90\\).\n\\(42 \\div 2 = 21\\) and \\(90 \\div 2 = 45\\).\n\\(21 \\div 3 = 7\\) and \\(45 \\div 3 = 15\\).\n7 and 15 have no common prime factor, so we stop.\n**Answer:** Divide both numbers by a common prime again and again, writing the two quotients below, until no common prime is left."
+  },
+  {
+    "ref": "IT p.61 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "EASY",
+    "context": "In the figure, 84 and 180 are divided by common primes until the two quotients have no common prime factor.",
+    "stem": "How do we use this procedure to find the HCF of 84 and 180? Explore.",
+    "solution": "The primes on the left divide both numbers.\nThe numbers left at the bottom, 7 and 15, have no common factor.\nSo the HCF is the product of the primes on the left.\n**Answer:** HCF \\(= 2 \\times 2 \\times 3 = 12\\)."
+  },
+  {
+    "ref": "IT p.61 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "EASY",
+    "stem": "Find the HCF in the following cases: 300 and 150; 630 and 770.",
+    "solution": "Multiply the primes on the left of each ladder.\nFor 300 and 150: the primes are 2, 5, 5, 3.\nHCF \\(= 2 \\times 5 \\times 5 \\times 3 = 150\\).\nFor 630 and 770: the primes are 2, 5, 7.\nHCF \\(= 2 \\times 5 \\times 7 = 70\\).\n**Answer:** 150 and 70."
+  },
+  {
+    "ref": "IT p.61 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "HARD",
+    "context": "In each figure, two numbers are divided by common primes until the quotients have no common factor.",
+    "stem": "The LCM is found by multiplying the primes on the left and the two numbers at the bottom: LCM of 300 and 150 \\(= 2 \\times 5 \\times 5 \\times 3 \\times 2 \\times 1\\), and LCM of 630 and 770 \\(= 2 \\times 5 \\times 7 \\times 9 \\times 11\\). Why are these the LCMs?",
+    "solution": "The primes on the left are common to both numbers.\nThe bottom numbers are what remains of each number.\nLeft primes \\(\\times\\) first bottom number gives the first number. So the product contains the first number.\nIn the same way it contains the second number, so it is a common multiple.\nThe bottom numbers share no factor, so nothing is repeated that can be removed. So it is the smallest.\n**Answer:** The product contains both numbers, with the common primes counted only once: 300 and 6930."
+  },
+  {
+    "ref": "IT p.62 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "MODERATE",
+    "context": "For 630 and 770, Anshu first divides both by 10 to get 63 and 77, then divides by 7 to get 9 and 11. He says the HCF is \\(10 \\times 7 = 70\\) and the LCM is \\(10 \\times 7 \\times 9 \\times 11 = 6930\\).",
+    "stem": "Can you see why this works?",
+    "solution": "A big common factor such as 10 or 50 is just several common primes taken together.\nDividing by 10 is the same as dividing by 2 and then by 5.\nSo the product of the numbers on the left is still the HCF.\nThe left numbers times the bottom numbers is still the LCM.\n**Answer:** Dividing by a larger common factor does several prime steps at once, so the HCF and LCM do not change."
+  },
+  {
+    "ref": "IT p.62 Q2 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "EASY",
+    "context": "Divide both numbers by any common factor you can spot, not only primes. Find the HCF and LCM of this pair.",
+    "setLabel": "IT p.62 Q2",
+    "stem": "90 and 150",
+    "solution": "Divide by 10: we get 9 and 15.\nDivide by 3: we get 3 and 5. These have no common factor.\nHCF \\(= 10 \\times 3 = 30\\)\nLCM \\(= 10 \\times 3 \\times 3 \\times 5 = 450\\)\n**Answer:** HCF = 30, LCM = 450."
+  },
+  {
+    "ref": "IT p.62 Q2 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "EASY",
+    "context": "Divide both numbers by any common factor you can spot, not only primes. Find the HCF and LCM of this pair.",
+    "setLabel": "IT p.62 Q2",
+    "stem": "84 and 132",
+    "solution": "Divide by 4: we get 21 and 33.\nDivide by 3: we get 7 and 11. These have no common factor.\nHCF \\(= 4 \\times 3 = 12\\)\nLCM \\(= 4 \\times 3 \\times 7 \\times 11 = 924\\)\n**Answer:** HCF = 12, LCM = 924."
+  },
+  {
+    "ref": "IT p.62 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "EASY",
+    "stem": "Which is greater: the LCM of two numbers or their product?",
+    "solution": "Try some pairs.\n4 and 6: LCM 12, product 24. The product is greater.\n3 and 5: LCM 15, product 15. They are equal.\n**Answer:** The product is greater than or equal to the LCM. They are equal when the two numbers are co-prime."
+  },
+  {
+    "ref": "IT p.62 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "MODERATE",
+    "stem": "Why is the LCM of two numbers never greater than the product of the numbers?",
+    "solution": "The product of two numbers is a multiple of the first number.\nIt is also a multiple of the second number.\nSo the product is a common multiple.\nThe LCM is the lowest common multiple, so it cannot be bigger than any common multiple.\n**Answer:** Because the product is itself a common multiple, the LCM is never greater than it."
+  },
+  {
+    "ref": "IT p.62 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "EASY",
+    "stem": "Consider the numbers 105 and 95. Find their LCM.",
+    "solution": "\\(105 = 3 \\times 5 \\times 7\\)\n\\(95 = 5 \\times 19\\)\nTake each prime the most times it appears.\n**Answer:** LCM \\(= 3 \\times 5 \\times 7 \\times 19 = 1995\\)."
+  },
+  {
+    "ref": "IT p.62 Q6 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "MODERATE",
+    "context": "Explore whether the LCM is a factor of the product of these two numbers. If yes, identify the number that the LCM should be multiplied by to get the product.",
+    "setLabel": "IT p.62 Q6",
+    "stem": "45, 105",
+    "solution": "\\(45 = 3 \\times 3 \\times 5\\)\n\\(105 = 3 \\times 5 \\times 7\\)\nLCM \\(= 3 \\times 3 \\times 5 \\times 7 = 315\\)\nProduct \\(= 45 \\times 105 = 4725\\)\n\\(4725 \\div 315 = 15\\)\n**Answer:** Yes. The LCM must be multiplied by 15, which is the HCF of the two numbers."
+  },
+  {
+    "ref": "IT p.62 Q6 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "MODERATE",
+    "context": "Explore whether the LCM is a factor of the product of these two numbers. If yes, identify the number that the LCM should be multiplied by to get the product.",
+    "setLabel": "IT p.62 Q6",
+    "stem": "275, 352",
+    "solution": "\\(275 = 5 \\times 5 \\times 11\\)\n\\(352 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 11\\)\nLCM \\(= 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 5 \\times 5 \\times 11 = 8800\\)\nProduct \\(= 275 \\times 352 = 96800\\)\n\\(96800 \\div 8800 = 11\\)\n**Answer:** Yes. The LCM must be multiplied by 11, which is the HCF of the two numbers."
+  },
+  {
+    "ref": "IT p.62 Q6 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "MODERATE",
+    "context": "Explore whether the LCM is a factor of the product of these two numbers. If yes, identify the number that the LCM should be multiplied by to get the product.",
+    "setLabel": "IT p.62 Q6",
+    "stem": "222, 370",
+    "solution": "\\(222 = 2 \\times 3 \\times 37\\)\n\\(370 = 2 \\times 5 \\times 37\\)\nLCM \\(= 2 \\times 3 \\times 5 \\times 37 = 1110\\)\nProduct \\(= 222 \\times 370 = 82140\\)\n\\(82140 \\div 1110 = 74\\)\n**Answer:** Yes. The LCM must be multiplied by 74, which is the HCF of the two numbers."
+  },
+  {
+    "ref": "IT p.63 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "HARD",
+    "stem": "Why does HCF \\(\\times\\) LCM equal the product of the two numbers? Can you give an explanation or proof?",
+    "solution": "Split the prime factors of the two numbers into two kinds: shared by both, and belonging to only one.\nThe HCF takes one copy of each shared prime.\nThe LCM takes the other copy of each shared prime, along with all the unshared primes.\nSo HCF \\(\\times\\) LCM uses every prime of both numbers exactly once.\nThe product of the two numbers also uses every prime of both exactly once.\nFor example, \\(12 = 2 \\times 2 \\times 3\\) and \\(18 = 2 \\times 3 \\times 3\\): HCF 6, LCM 36, and \\(6 \\times 36 = 216 = 12 \\times 18\\).\n**Answer:** Both sides are made of exactly the same prime factors, so they are equal."
+  },
+  {
+    "ref": "IT p.63 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "HARD",
+    "stem": "Explore whether the property HCF \\(\\times\\) LCM = product of the numbers holds when 3 numbers are considered.",
+    "solution": "One example where it fails is enough.\nTake 2, 4 and 6.\nHCF = 2 and LCM = 12, so HCF \\(\\times\\) LCM \\(= 24\\).\nProduct \\(= 2 \\times 4 \\times 6 = 48\\).\n24 is not equal to 48. (It may still hold for some sets, such as 3, 5 and 7.)\n**Answer:** No, the property does not hold in general for 3 numbers."
+  },
+  {
+    "ref": "FiO 3.6 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "context": "Stars are placed in two rows, one star below another.\nRow 1 repeats: yellow, green, orange, blue, pink, grey, ...\nRow 2 repeats: green, orange, yellow, blue, ...",
+    "stem": "In the two rows of stars, colours repeat as shown. When will the blue stars meet next?",
+    "solution": "In the first row, blue is at places 4, 10, 16, 22, ... (every 6th star).\nIn the second row, blue is at places 4, 8, 12, 16, ... (every 4th star).\nThey are together at the 4th place now.\nThey meet again after LCM of 6 and 4, which is 12 more stars.\n\\(4 + 12 = 16\\).\n**Answer:** The blue stars meet next at the 16th place."
+  },
+  {
+    "ref": "FiO 3.6 Q2 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "setLabel": "FiO 3.6 Q2",
+    "stem": "Is \\(5 \\times 7 \\times 11 \\times 11\\) a multiple of \\(5 \\times 7 \\times 7 \\times 11 \\times 2\\)?",
+    "solution": "A multiple must contain all the prime factors of the number.\nThe second number has two 7s and one 2.\nThe first number has only one 7 and no 2.\n**Answer:** No, it is not a multiple."
+  },
+  {
+    "ref": "FiO 3.6 Q2 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "General Statements about HCF and LCM",
+    "difficulty": "MODERATE",
+    "setLabel": "FiO 3.6 Q2",
+    "stem": "Is \\(5 \\times 7 \\times 11 \\times 11\\) a factor of \\(5 \\times 7 \\times 7 \\times 11 \\times 2\\)?",
+    "solution": "All the prime factors of a factor must be found in the number.\nThe first number has two 11s.\nThe second number has only one 11.\n**Answer:** No, it is not a factor."
+  },
+  {
+    "ref": "FiO 3.6 Q3 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "MODERATE",
+    "context": "Find the HCF and LCM of the following (state your answers in the form of prime factorisations).",
+    "setLabel": "FiO 3.6 Q3",
+    "stem": "\\(3 \\times 3 \\times 5 \\times 7 \\times 7\\) and \\(12 \\times 7 \\times 11\\)",
+    "solution": "First break 12 into primes: \\(12 \\times 7 \\times 11 = 2 \\times 2 \\times 3 \\times 7 \\times 11\\).\nHCF takes the common primes: one 3 and one 7.\nLCM takes each prime the most times: two 2s, two 3s, one 5, two 7s, one 11.\n**Answer:** HCF \\(= 3 \\times 7\\). LCM \\(= 2 \\times 2 \\times 3 \\times 3 \\times 5 \\times 7 \\times 7 \\times 11\\)."
+  },
+  {
+    "ref": "FiO 3.6 Q3 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "HCF by Prime Factorisation",
+    "difficulty": "EASY",
+    "context": "Find the HCF and LCM of the following (state your answers in the form of prime factorisations).",
+    "setLabel": "FiO 3.6 Q3",
+    "stem": "45 and 36",
+    "solution": "\\(45 = 3 \\times 3 \\times 5\\)\n\\(36 = 2 \\times 2 \\times 3 \\times 3\\)\nHCF takes the common primes. LCM takes each prime the most times.\n**Answer:** HCF \\(= 3 \\times 3\\). LCM \\(= 2 \\times 2 \\times 3 \\times 3 \\times 5\\)."
+  },
+  {
+    "ref": "FiO 3.6 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Division Method and the HCF-LCM Property",
+    "difficulty": "MODERATE",
+    "stem": "Find two numbers whose HCF is 1 and LCM is 66.",
+    "solution": "When the HCF is 1, the product of the numbers equals the LCM.\nSo we need two co-prime numbers whose product is 66.\n\\(66 = 2 \\times 3 \\times 11\\)\nPossible pairs: (1, 66), (2, 33), (3, 22), (6, 11).\n**Answer:** For example, 6 and 11. The pairs 1 and 66, 2 and 33, 3 and 22 also work."
+  },
+  {
+    "ref": "FiO 3.6 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "A cowherd took all his cows to graze in the fields. The cows came to a crossing with 3 gates. An equal number of cows passed through each gate. Later at another crossing with 5 gates again an equal number of cows passed through each gate. The same happened at the third crossing with 7 gates. If the cowherd had less than 200 cows, how many cows did he have? (Based on the folklore mathematics from Karnataka.)",
+    "solution": "The number of cows is divisible by 3, 5 and 7.\n3, 5 and 7 are primes, so their LCM is \\(3 \\times 5 \\times 7 = 105\\).\nThe multiples of 105 are 105, 210, ...\nOnly 105 is less than 200.\n**Answer:** He had 105 cows."
+  },
+  {
+    "ref": "FiO 3.6 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "MODERATE",
+    "stem": "The length, width, and height of a box are 12 cm, 18 cm, and 36 cm respectively. Which of the following sized cubes can be packed in this box without leaving gaps?\n(a) 9 cm (b) 6 cm (c) 4 cm (d) 3 cm (e) 2 cm",
+    "solution": "The side of the cube must divide 12, 18 and 36 exactly.\nThe HCF of 12, 18 and 36 is 6.\nSo the side must be a factor of 6: that is 1, 2, 3 or 6.\n9 cm does not divide 12. 4 cm does not divide 18.\n**Answer:** (b) 6 cm, (d) 3 cm and (e) 2 cm."
+  },
+  {
+    "ref": "FiO 3.6 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Factors and HCF",
+    "difficulty": "EASY",
+    "stem": "Among the numbers below, which is the largest number that perfectly divides both 306 and 36?\n(a) 36 (b) 612 (c) 18 (d) 3 (e) 2 (f) 360",
+    "solution": "We need the HCF of 306 and 36.\n\\(306 = 2 \\times 3 \\times 3 \\times 17\\)\n\\(36 = 2 \\times 2 \\times 3 \\times 3\\)\nHCF \\(= 2 \\times 3 \\times 3 = 18\\).\n**Answer:** (c) 18."
+  },
+  {
+    "ref": "FiO 3.6 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "HARD",
+    "stem": "Find the smallest number that is divisible by 3, 4, 5 and 7, but leaves a remainder of 10 when divided by 11.",
+    "solution": "A number divisible by 3, 4, 5 and 7 is a multiple of their LCM.\nLCM \\(= 3 \\times 4 \\times 5 \\times 7 = 420\\).\nCheck the multiples of 420 and find the remainder on dividing by 11.\n420 leaves 2.\n840 leaves 4.\n1260 leaves 6.\n1680 leaves 8.\n2100 leaves 10.\n**Answer:** 2100."
+  },
+  {
+    "ref": "FiO 3.6 Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "Children are playing 'Fire in the Mountain'. When the number 6 was called out, no one got out. When the number 9 was called out, no one got out. But when the number 10 was called out, some people got out. How many children could have been playing initially?\n(a) 72 (b) 90 (c) 45 (d) 3 (e) 36 (f) None of these",
+    "solution": "In this game the children make groups of the number called. Those left without a group are out.\nNo one got out for 6 and 9, so the number is a multiple of both.\nLCM of 6 and 9 is 18, so the number is a multiple of 18.\nSome got out for 10, so the number is not a multiple of 10.\n72 and 36 are multiples of 18 but not of 10.\n90 is a multiple of 10. 45 and 3 are not multiples of 18.\n**Answer:** (a) 72 and (e) 36."
+  },
+  {
+    "ref": "FiO 3.6 Q10",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "Tick the correct statement(s). The LCM of two different prime numbers (\\(m\\), \\(n\\)) can be:\n(a) Less than both numbers\n(b) In between the two numbers\n(c) Greater than both numbers\n(d) Less than \\(m \\times n\\)\n(e) Greater than \\(m \\times n\\)",
+    "solution": "Two different primes share no factor, so their LCM is exactly \\(m \\times n\\).\nPrimes are at least 2, so \\(m \\times n\\) is greater than both \\(m\\) and \\(n\\).\nIt cannot be less than or greater than \\(m \\times n\\).\nFor example, the LCM of 3 and 5 is 15.\n**Answer:** Only (c)."
+  },
+  {
+    "ref": "FiO 3.6 Q11",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "A dog is chasing a rabbit that has a head start of 150 feet. It jumps 9 feet every time the rabbit jumps 7 feet. In how many leaps does the dog catch up with the rabbit?",
+    "solution": "With each leap, the dog gets closer by \\(9 - 7 = 2\\) feet.\nIt has to close a gap of 150 feet.\n\\(150 \\div 2 = 75\\).\nCheck: the dog covers \\(75 \\times 9 = 675\\) feet. The rabbit is at \\(150 + 75 \\times 7 = 675\\) feet.\n**Answer:** 75 leaps."
+  },
+  {
+    "ref": "FiO 3.6 Q12",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "MODERATE",
+    "stem": "What is the smallest number that is a multiple of 1, 2, 3, 4, 5, 6, 8, 9, 10?",
+    "solution": "We need the LCM. Take each prime the most times it occurs in any one of these numbers.\nThree 2s (from 8), two 3s (from 9), one 5.\n\\(2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5 = 360\\).\n**Answer:** 360."
+  },
+  {
+    "ref": "FiO 3.6 Q13",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Common Multiples and LCM",
+    "difficulty": "HARD",
+    "stem": "Here is a problem posed by the ancient Indian Mathematician Mahaviracharya (850 C.E.). Add together \\(\\frac{8}{15}\\), \\(\\frac{1}{20}\\), \\(\\frac{7}{36}\\), \\(\\frac{11}{63}\\) and \\(\\frac{1}{21}\\). What do you get? How can we find this sum efficiently?",
+    "solution": "Use the LCM of the denominators as the common denominator. It keeps the numbers small.\n\\(15 = 3 \\times 5\\), \\(20 = 2 \\times 2 \\times 5\\), \\(36 = 2 \\times 2 \\times 3 \\times 3\\), \\(63 = 3 \\times 3 \\times 7\\), \\(21 = 3 \\times 7\\).\nLCM \\(= 2 \\times 2 \\times 3 \\times 3 \\times 5 \\times 7 = 1260\\).\nThe fractions become \\(\\frac{672}{1260}\\), \\(\\frac{63}{1260}\\), \\(\\frac{245}{1260}\\), \\(\\frac{220}{1260}\\) and \\(\\frac{60}{1260}\\).\n\\(672 + 63 + 245 + 220 + 60 = 1260\\).\n**Answer:** The sum is \\(\\frac{1260}{1260} = 1\\). Using the LCM is the efficient way."
+  },
+  {
+    "ref": "IT p.65 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prime Factorisation",
+    "difficulty": "MODERATE",
+    "stem": "The largest prime found so far has 4,10,24,320 digits. If I start writing this number, how long could it take me?",
+    "solution": "Suppose you write 1 digit every second without stopping.\nThe time needed is 4,10,24,320 seconds.\nOne day has \\(24 \\times 60 \\times 60 = 86400\\) seconds.\n\\(41024320 \\div 86400\\) is about 475.\n**Answer:** About 475 days, writing day and night. With breaks or a different speed, the time will change."
+  },
+  {
+    "ref": "IT p.66 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prime Factorisation",
+    "difficulty": "HARD",
+    "stem": "Mystery Colours! The picture shows circle designs for the numbers from 1 to 100. Try to decode the colour scheme for each number. Extending this scheme, colour the designs for the numbers 101 to 110.",
+    "solution": "Look at the prime factorisation of each number.\nThe ring has one equal part for each prime factor, counting repeats.\n2 is green, 3 is pink, 5 is orange and 7 is blue.\nA prime from 11 onwards is red. In a composite number, that prime is written below the ring.\n1 has no prime factor, so its ring is grey.\n**Answer:**\n101 is prime: a full red ring\n102 = \\(2 \\times 3 \\times 17\\): green, pink, red (marked 17)\n103 is prime: a full red ring\n104 = \\(2 \\times 2 \\times 2 \\times 13\\): green, green, green, red (marked 13)\n105 = \\(3 \\times 5 \\times 7\\): pink, orange, blue\n106 = \\(2 \\times 53\\): green, red (marked 53)\n107 is prime: a full red ring\n108 = \\(2 \\times 2 \\times 3 \\times 3 \\times 3\\): green, green, pink, pink, pink\n109 is prime: a full red ring\n110 = \\(2 \\times 5 \\times 11\\): green, orange, red (marked 11)"
+  }
+]

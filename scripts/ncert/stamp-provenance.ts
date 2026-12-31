@@ -46,7 +46,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { DATA, questionsJsonPath, requireChapter, type Chapter } from "./config";
-import { requiredStampRefs, type CrossCheckRow } from "./provenance";
+import { DERIVED_MODEL_MIDDLE, requiredStampRefs, type CrossCheckRow } from "./provenance";
 
 function loadEnv() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -58,7 +58,8 @@ export function chapterStampTargets(id: string, ch: Chapter): { refs: string[]; 
     const qPath = questionsJsonPath(id);
     if (!existsSync(qPath)) throw new Error(`no merged transcription at ${qPath} — run merge.ts first`);
     const all: { ref: string }[] = JSON.parse(readFileSync(qPath, "utf8"));
-    return requiredStampRefs({ hasAnswerKey: false, questionRefs: all.map((r) => r.ref), crosscheck: null });
+    const out = requiredStampRefs({ hasAnswerKey: false, questionRefs: all.map((r) => r.ref), crosscheck: null });
+    return /^c[6-9][MS]/.test(id) ? { ...out, model: DERIVED_MODEL_MIDDLE } : out;
   }
   const path = join(DATA, `${id}.crosscheck.json`);
   const crosscheck: CrossCheckRow[] | null = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;

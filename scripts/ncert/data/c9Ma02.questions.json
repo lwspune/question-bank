@@ -1,0 +1,1003 @@
+[
+  {
+    "ref": "Eg 1 (p.16)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "stem": "Raju went to a shop where there were sealed boxes of different colours on sale. The shop owner told him that the red boxes have 4 pens each and the blue boxes have 5 pencils each. Now, if Raju bought \\(x\\) red boxes and \\(y\\) blue boxes, how can he quickly figure out the total quantity of pens and pencils? Also, if he got 3 extra pens free, how many pens and pencils did he get altogether?",
+    "solution": "Multiply the number of boxes by the number of items in each box.\nPens in \\(x\\) red boxes \\(= 4x\\).\nPencils in \\(y\\) blue boxes \\(= 5y\\).\nSo the pens and pencils bought are \\(4x + 5y\\).\nWith 3 free pens, the total is \\(4x + 5y + 3\\).\n\n**Answer:** \\(4x + 5y\\) without the free pens, and \\(4x + 5y + 3\\) altogether."
+  },
+  {
+    "ref": "Eg 2 (p.16)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "MODERATE",
+    "stem": "A rectangular garden of length \\(l\\) metres and width \\(w\\) metres has to be fenced and decorated. A wire fence is to be laid along the length costing ₹100 per metre and a wooden fence is to be built along the width costing ₹80 per metre. Special seeds have to be sown throughout the garden which will cost ₹50 per square metre. What will be the total cost incurred?",
+    "solution": "Fencing depends on the sides. Seeds depend on the area.\nThe two lengths together are \\(2l\\) m, so wire fencing costs \\(2l \\times 100 = 200l\\).\nThe two widths together are \\(2w\\) m, so wooden fencing costs \\(2w \\times 80 = 160w\\).\nThe area is \\(lw\\) square metres, so seeds cost \\(50lw\\).\n\n**Answer:** Total cost \\(=\\) ₹\\((200l + 160w + 50lw)\\)."
+  },
+  {
+    "ref": "Eg 3 (p.17)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "MODERATE",
+    "stem": "A wire of length 20 cm is bent in different ways to form rectangles. For example, we can have a rectangle with length 7 cm and width 3 cm. We can also have one of length 5.5 cm and width 4.5 cm. (Think of a few more ways of forming such rectangles.) Can you write an expression for the area of such rectangles?",
+    "solution": "The wire is the perimeter, so length \\(+\\) width is half of 20 cm, which is 10 cm.\nMore such rectangles are 6 cm by 4 cm and 8 cm by 2 cm.\nIf the length is \\(x\\) cm, the width is \\((10 - x)\\) cm.\nArea \\(=\\) length \\(\\times\\) width \\(= x(10 - x) = 10x - x^2\\).\n\n**Answer:** The area is \\((10x - x^2)\\ \\text{cm}^2\\)."
+  },
+  {
+    "ref": "IT p.17 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "context": "The total cost, in rupees, of fencing and sowing a rectangular garden of length \\(l\\) m and width \\(w\\) m is \\(200l + 160w + 50lw\\).",
+    "stem": "Can you identify the terms, variables and coefficients of this algebraic expression?",
+    "solution": "Terms are the parts joined by plus signs. A coefficient is the number multiplying a term.\nTerms: \\(200l\\), \\(160w\\) and \\(50lw\\).\nVariables: \\(l\\) and \\(w\\).\nCoefficients: 200 (of \\(l\\)), 160 (of \\(w\\)) and 50 (of \\(lw\\)).\n\n**Answer:** Terms \\(200l, 160w, 50lw\\); variables \\(l, w\\); coefficients \\(200, 160, 50\\)."
+  },
+  {
+    "ref": "IT p.17 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "MODERATE",
+    "context": "The total cost, in rupees, of fencing and sowing a rectangular garden of length \\(l\\) m and width \\(w\\) m is \\(200l + 160w + 50lw\\).",
+    "stem": "How is it different from the algebraic expression \\(4x + 5y + 3\\)?",
+    "solution": "Compare the terms of \\(200l + 160w + 50lw\\) and \\(4x + 5y + 3\\).\nBoth use two variables and have three terms.\n\\(200l + 160w + 50lw\\) has a term \\(50lw\\) in which two variables are multiplied. So its degree is 2.\nIn \\(4x + 5y + 3\\), no term multiplies two variables. Its degree is 1.\n\\(4x + 5y + 3\\) has a constant term, 3. The cost expression has none.\n\n**Answer:** The cost expression has a product term \\(lw\\) and no constant term, while \\(4x + 5y + 3\\) has no product term and has the constant 3."
+  },
+  {
+    "ref": "IT p.17 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "context": "A wire of length 20 cm is bent to form a rectangle of length \\(x\\) cm. The area of the rectangle, in square cm, is \\(x(10 - x)\\) or \\(10x - x^2\\).",
+    "stem": "Can you identify the terms, variables and coefficients of this algebraic expression?",
+    "solution": "Write the expression as \\(10x - x^2\\).\nTerms: \\(10x\\) and \\(-x^2\\).\nVariable: \\(x\\).\nCoefficients: 10 (of \\(x\\)) and \\(-1\\) (of \\(x^2\\)).\n\n**Answer:** Terms \\(10x, -x^2\\); variable \\(x\\); coefficients \\(10, -1\\)."
+  },
+  {
+    "ref": "IT p.17 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "MODERATE",
+    "stem": "Can you point out any similarity or difference between the algebraic expressions \\(4x + 5y + 3\\) and \\(10x - x^2\\)?",
+    "solution": "Look at the variables, the terms and the highest power.\nSimilarity: both are algebraic expressions made of terms with numbers and variables.\nDifference 1: \\(4x + 5y + 3\\) has two variables, but \\(10x - x^2\\) has only one.\nDifference 2: the highest power in \\(4x + 5y + 3\\) is 1, but in \\(10x - x^2\\) it is 2.\nDifference 3: \\(4x + 5y + 3\\) has three terms and a constant. \\(10x - x^2\\) has two terms and no constant.\n\n**Answer:** Both are algebraic expressions, but the first has two variables and degree 1, while the second has one variable and degree 2."
+  },
+  {
+    "ref": "ES 2.1 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "context": "Find the degree of the following polynomial.",
+    "setLabel": "ES 2.1 Q1",
+    "stem": "\\(2x^2 - 5x + 3\\)",
+    "solution": "The degree is the highest power of the variable.\nThe highest power of \\(x\\) is 2.\n\n**Answer:** Degree \\(= 2\\)"
+  },
+  {
+    "ref": "ES 2.1 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "context": "Find the degree of the following polynomial.",
+    "setLabel": "ES 2.1 Q1",
+    "stem": "\\(y^3 + 2y - 1\\)",
+    "solution": "The degree is the highest power of the variable.\nThe highest power of \\(y\\) is 3.\n\n**Answer:** Degree \\(= 3\\)"
+  },
+  {
+    "ref": "ES 2.1 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "context": "Find the degree of the following polynomial.",
+    "setLabel": "ES 2.1 Q1",
+    "stem": "\\(-9\\)",
+    "solution": "The degree is the highest power of the variable.\nA constant can be written as \\(-9x^0\\), so the power of the variable is 0.\n\n**Answer:** Degree \\(= 0\\)"
+  },
+  {
+    "ref": "ES 2.1 Q1 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "context": "Find the degree of the following polynomial.",
+    "setLabel": "ES 2.1 Q1",
+    "stem": "\\(4z - 3\\)",
+    "solution": "The degree is the highest power of the variable.\nThe highest power of \\(z\\) is 1.\n\n**Answer:** Degree \\(= 1\\)"
+  },
+  {
+    "ref": "ES 2.1 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "stem": "Write polynomials of degrees 1, 2 and 3.",
+    "solution": "The highest power of the variable must be 1, 2 and 3 in turn.\nDegree 1: \\(2x + 5\\)\nDegree 2: \\(x^2 - 3x + 1\\)\nDegree 3: \\(4x^3 + x - 7\\)\nMany other polynomials are also correct.\n\n**Answer:** \\(2x + 5\\), \\(x^2 - 3x + 1\\) and \\(4x^3 + x - 7\\)."
+  },
+  {
+    "ref": "ES 2.1 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "stem": "What are the coefficients of \\(x^2\\) and \\(x^3\\) in the polynomial \\(x^4 - 3x^3 + 6x^2 - 2x + 7\\)?",
+    "solution": "A coefficient is the number, with its sign, that multiplies the power.\nThe term with \\(x^2\\) is \\(6x^2\\).\nThe term with \\(x^3\\) is \\(-3x^3\\).\n\n**Answer:** Coefficient of \\(x^2\\) is 6 and coefficient of \\(x^3\\) is \\(-3\\)."
+  },
+  {
+    "ref": "ES 2.1 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "stem": "What is the coefficient of \\(z\\) in the polynomial \\(4z^3 + 5z^2 - 11\\)?",
+    "solution": "Look for a term with \\(z\\) to the power 1.\nThe polynomial has no such term. It can be written as \\(4z^3 + 5z^2 + 0z - 11\\).\n\n**Answer:** The coefficient of \\(z\\) is 0."
+  },
+  {
+    "ref": "ES 2.1 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "stem": "What is the constant term of the polynomial \\(9x^3 + 5x^2 - 8x - 10\\)?",
+    "solution": "The constant term is the term without a variable. Keep its sign.\n\n**Answer:** The constant term is \\(-10\\)."
+  },
+  {
+    "ref": "Eg 6 (p.20)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "EASY",
+    "stem": "The sum of two numbers is 64. One of the numbers is 10 more than the other. What are the two numbers?",
+    "solution": "Name the smaller number and write an equation.\nLet the smaller number be \\(x\\). The larger number is \\(x + 10\\).\n\\(x + (x + 10) = 64\\)\n\\(2x = 54\\), so \\(x = 27\\).\nCheck: \\(27 + 37 = 64\\).\n\n**Answer:** The numbers are 27 and 37."
+  },
+  {
+    "ref": "IT p.19 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "stem": "Find the perimeter of squares with sides 1 cm, 1.5 cm, 2 cm, 2.5 cm and 3 cm. What will happen to the perimeters if the sides increase by 0.5 cm?",
+    "solution": "The perimeter of a square of side \\(x\\) is \\(4x\\).\n\n| Side (cm) | 1 | 1.5 | 2 | 2.5 | 3 |\n|---|---|---|---|---|---|\n| Perimeter (cm) | 4 | 6 | 8 | 10 | 12 |\n\nEach time the side grows by 0.5 cm, the perimeter grows by \\(4 \\times 0.5 = 2\\) cm.\n\n**Answer:** The perimeters are 4, 6, 8, 10 and 12 cm. Each increase of 0.5 cm in the side adds 2 cm to the perimeter."
+  },
+  {
+    "ref": "IT p.19 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "EASY",
+    "stem": "A chess club charges a joining fee of ₹200 plus ₹50 for every match played. If a player paid ₹750, how many matches did he play?",
+    "solution": "For \\(m\\) matches the amount is \\(200 + 50m\\).\n\\(200 + 50m = 750\\)\n\\(50m = 550\\)\n\\(m = 11\\)\n\n**Answer:** He played 11 matches."
+  },
+  {
+    "ref": "IT p.20 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "MODERATE",
+    "stem": "A wire of length 20 cm is bent to form a rectangle of length \\(x\\) cm, so its area \\(10x - x^2\\) (in square cm) is a function of \\(x\\). Can you interpret this as an input-output process? What value does the expression take when \\(x = 6\\) cm?",
+    "solution": "Yes. The length \\(x\\) is the input and the area \\(10x - x^2\\) is the output. Each input gives one output.\nPut \\(x = 6\\):\n\\(10 \\times 6 - 6^2 = 60 - 36 = 24\\)\nCheck: the rectangle is 6 cm by 4 cm, and \\(6 \\times 4 = 24\\).\n\n**Answer:** It is an input-output process. When \\(x = 6\\) cm, the value is \\(24\\ \\text{cm}^2\\)."
+  },
+  {
+    "ref": "ES 2.2 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "Find the value of the linear polynomial \\(5x - 3\\) if:",
+    "setLabel": "ES 2.2 Q1",
+    "stem": "\\(x = 0\\)",
+    "solution": "Put the value of \\(x\\) in the polynomial.\n\\(5 \\times 0 - 3 = 0 - 3 = -3\\)\n\n**Answer:** \\(-3\\)"
+  },
+  {
+    "ref": "ES 2.2 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "Find the value of the linear polynomial \\(5x - 3\\) if:",
+    "setLabel": "ES 2.2 Q1",
+    "stem": "\\(x = -1\\)",
+    "solution": "Put the value of \\(x\\) in the polynomial.\n\\(5 \\times (-1) - 3 = -5 - 3 = -8\\)\n\n**Answer:** \\(-8\\)"
+  },
+  {
+    "ref": "ES 2.2 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "Find the value of the linear polynomial \\(5x - 3\\) if:",
+    "setLabel": "ES 2.2 Q1",
+    "stem": "\\(x = 2\\)",
+    "solution": "Put the value of \\(x\\) in the polynomial.\n\\(5 \\times 2 - 3 = 10 - 3 = 7\\)\n\n**Answer:** \\(7\\)"
+  },
+  {
+    "ref": "ES 2.2 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "Find the value of the quadratic polynomial \\(7s^2 - 4s + 6\\) if:",
+    "setLabel": "ES 2.2 Q2",
+    "stem": "\\(s = 0\\)",
+    "solution": "Put the value of \\(s\\) in the polynomial. Work out the square first.\n\\(7 \\times 0^2 - 4 \\times 0 + 6\\)\n\\(= 0 + 0 + 6\\)\n\\(= 6\\)\n\n**Answer:** \\(6\\)"
+  },
+  {
+    "ref": "ES 2.2 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "Find the value of the quadratic polynomial \\(7s^2 - 4s + 6\\) if:",
+    "setLabel": "ES 2.2 Q2",
+    "stem": "\\(s = -3\\)",
+    "solution": "Put the value of \\(s\\) in the polynomial. Work out the square first.\n\\(7 \\times (-3)^2 - 4 \\times (-3) + 6\\)\n\\(= 63 + 12 + 6\\)\n\\(= 81\\)\n\n**Answer:** \\(81\\)"
+  },
+  {
+    "ref": "ES 2.2 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "Find the value of the quadratic polynomial \\(7s^2 - 4s + 6\\) if:",
+    "setLabel": "ES 2.2 Q2",
+    "stem": "\\(s = 4\\)",
+    "solution": "Put the value of \\(s\\) in the polynomial. Work out the square first.\n\\(7 \\times 4^2 - 4 \\times 4 + 6\\)\n\\(= 112 - 16 + 6\\)\n\\(= 102\\)\n\n**Answer:** \\(102\\)"
+  },
+  {
+    "ref": "ES 2.2 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "The present age of Salil’s mother is three times Salil’s present age. After 5 years, their ages will add up to 70 years. Find their present ages.",
+    "solution": "Both of them grow 5 years older.\nLet Salil's age be \\(x\\) years. His mother's age is \\(3x\\) years.\nAfter 5 years: \\((x + 5) + (3x + 5) = 70\\)\n\\(4x + 10 = 70\\)\n\\(4x = 60\\), so \\(x = 15\\).\nCheck: \\(20 + 50 = 70\\).\n\n**Answer:** Salil is 15 years old and his mother is 45 years old."
+  },
+  {
+    "ref": "ES 2.2 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "The difference between two positive integers is 63. The ratio of the two integers is 2:5. Find the two integers.",
+    "solution": "A ratio of 2 : 5 means the numbers are \\(2x\\) and \\(5x\\).\n\\(5x - 2x = 63\\)\n\\(3x = 63\\), so \\(x = 21\\).\nThe numbers are \\(2 \\times 21 = 42\\) and \\(5 \\times 21 = 105\\).\nCheck: \\(105 - 42 = 63\\).\n\n**Answer:** 42 and 105."
+  },
+  {
+    "ref": "ES 2.2 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "Ruby has 3 times as many two-rupee coins as she has five rupee-coins. If she has a total ₹88, how many coins does she have of each type?",
+    "solution": "Value of coins \\(=\\) number of coins \\(\\times\\) value of one coin.\nLet the number of five-rupee coins be \\(x\\). The number of two-rupee coins is \\(3x\\).\n\\(5x + 2 \\times 3x = 88\\)\n\\(11x = 88\\), so \\(x = 8\\).\nCheck: \\(8 \\times 5 + 24 \\times 2 = 40 + 48 = 88\\).\n\n**Answer:** 8 five-rupee coins and 24 two-rupee coins."
+  },
+  {
+    "ref": "ES 2.2 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "EASY",
+    "stem": "A farmer cuts a 300 feet fence into two pieces of different sizes. The longer piece is four times as long as the shorter piece. How long are the two pieces?",
+    "solution": "Let the shorter piece be \\(x\\) feet. The longer piece is \\(4x\\) feet.\n\\(x + 4x = 300\\)\n\\(5x = 300\\), so \\(x = 60\\).\nCheck: \\(60 + 240 = 300\\).\n\n**Answer:** The pieces are 60 feet and 240 feet long."
+  },
+  {
+    "ref": "ES 2.2 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "If the length of a rectangle is three more than twice its width and its perimeter is 24 cm, what are the dimensions of the rectangle?",
+    "solution": "Perimeter \\(= 2 \\times\\) (length \\(+\\) width).\nLet the width be \\(x\\) cm. The length is \\((2x + 3)\\) cm.\n\\(2(x + 2x + 3) = 24\\)\n\\(3x + 3 = 12\\)\n\\(x = 3\\), so the length is \\(9\\) cm.\nCheck: \\(2 \\times (9 + 3) = 24\\).\n\n**Answer:** Length 9 cm and width 3 cm."
+  },
+  {
+    "ref": "Eg 7 (p.22)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "EASY",
+    "stem": "Bela has ₹100 for pocket money. She spends ₹5 every day. After how many days will she be left with ₹40?",
+    "solution": "Each day the money goes down by ₹5.\nAfter \\(n\\) days she has \\(100 - 5n\\) rupees.\n\\(100 - 5n = 40\\)\n\\(5n = 60\\), so \\(n = 12\\).\n\n**Answer:** After 12 days."
+  },
+  {
+    "ref": "Eg 8 (p.23)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "MODERATE",
+    "stem": "An auto-rikshaw fare starts at ₹25 and remains the same for the initial 2 km. Then it increases by ₹15 per km. What will be the fare for a travel of 10 km?",
+    "solution": "Only the distance after the first 2 km costs extra.\nExtra distance \\(= 10 - 2 = 8\\) km.\nFare \\(= 25 + 15 \\times 8 = 25 + 120 = 145\\).\n\n**Answer:** ₹145"
+  },
+  {
+    "ref": "IT p.22 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "context": "Square tiles make a growing pattern. Stages 1 to 4 of the pattern are shown below.",
+    "stem": "Predict the number of squares in the next three stages of the pattern and write the sequence of numbers up to Stage 7 of the pattern.",
+    "solution": "Count the squares: Stages 1 to 4 have 1, 3, 5 and 7 squares.\nEach stage has 2 more squares than the one before.\nSo Stage 5 has 9, Stage 6 has 11 and Stage 7 has 13 squares.\n\n**Answer:** 9, 11 and 13. The sequence is 1, 3, 5, 7, 9, 11, 13."
+  },
+  {
+    "ref": "IT p.22 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "MODERATE",
+    "stem": "In a growing pattern of square tiles, Stage \\(n\\) has \\(2n - 1\\) tiles. Using this expression, can you find out how many tiles will be there in the 15th stage and the 26th stage of the pattern? Also, which stage will contain 21 tiles and 47 tiles?",
+    "solution": "Put the stage number for \\(n\\) to get tiles. Make an equation to get the stage.\n15th stage: \\(2 \\times 15 - 1 = 29\\) tiles.\n26th stage: \\(2 \\times 26 - 1 = 51\\) tiles.\n21 tiles: \\(2n - 1 = 21\\), so \\(2n = 22\\) and \\(n = 11\\).\n47 tiles: \\(2n - 1 = 47\\), so \\(2n = 48\\) and \\(n = 24\\).\n\n**Answer:** 29 tiles and 51 tiles. Stage 11 has 21 tiles and Stage 24 has 47 tiles."
+  },
+  {
+    "ref": "IT p.23 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "stem": "Bela has ₹100 for pocket money. She spends ₹5 every day. What amount will be left on the 15th day? How many days will it take for the entire amount to be spent?",
+    "solution": "The amount left after \\(n\\) days is \\(100 - 5n\\).\nOn the 15th day: \\(100 - 5 \\times 15 = 25\\).\nAll money is spent when \\(100 - 5n = 0\\), so \\(n = 20\\).\n\n**Answer:** ₹25 is left on the 15th day. The whole amount is spent in 20 days."
+  },
+  {
+    "ref": "IT p.23 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "MODERATE",
+    "stem": "An auto-rikshaw fare starts at ₹25 and remains the same for the initial 2 km. Then it increases by ₹15 per km. For how many km will the fare be ₹130?",
+    "solution": "For \\(n\\) km, where \\(n \\ge 2\\), the fare is \\(25 + 15(n - 2) = 15n - 5\\).\n\\(15n - 5 = 130\\)\n\\(15n = 135\\), so \\(n = 9\\).\nCheck: \\(25 + 15 \\times 7 = 130\\).\n\n**Answer:** 9 km"
+  },
+  {
+    "ref": "ES 2.3 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "MODERATE",
+    "stem": "A student has ₹500 in her savings bank account. She gets ₹150 every month as pocket money. How much money will she have at the end of every month from the second month onwards? Find a linear expression to represent the amount she will have in the \\(n^{\\text{th}}\\) month.",
+    "solution": "She starts with ₹500 and adds ₹150 each month. We take it that she spends nothing.\nAt the end of the first month she has \\(500 + 150 = 650\\) rupees.\nFrom the second month onwards:\n\n| Month | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|\n| Amount (₹) | 800 | 950 | 1100 | 1250 |\n\nEach month the amount grows by ₹150.\n\n**Answer:** ₹800, ₹950, ₹1100, ₹1250 and so on. In the \\(n^{\\text{th}}\\) month she has ₹\\((500 + 150n)\\)."
+  },
+  {
+    "ref": "ES 2.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "MODERATE",
+    "stem": "A rally starts with 120 members. Each hour, 9 members drop out of the group. How many members will remain after 1, 2, 3, … hours? Find a linear expression to represent the number of members at the end of the \\(n^{\\text{th}}\\) hour.",
+    "solution": "Take away 9 for every hour.\nAfter 1 hour: \\(120 - 9 = 111\\)\nAfter 2 hours: \\(120 - 18 = 102\\)\nAfter 3 hours: \\(120 - 27 = 93\\)\nAfter \\(n\\) hours: \\(120 - 9n\\)\nThis works as long as the number is not negative, that is up to 13 hours.\n\n**Answer:** 111, 102, 93, … members. At the end of the \\(n^{\\text{th}}\\) hour there are \\(120 - 9n\\) members."
+  },
+  {
+    "ref": "ES 2.3 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "stem": "Suppose the length of a rectangle is 13 cm. Find the area if the breadth is (i) 12 cm, (ii) 10 cm, (iii) 8 cm. Find the linear pattern representing the area of the rectangle.",
+    "solution": "Area \\(=\\) length \\(\\times\\) breadth.\n(i) \\(13 \\times 12 = 156\\ \\text{cm}^2\\)\n(ii) \\(13 \\times 10 = 130\\ \\text{cm}^2\\)\n(iii) \\(13 \\times 8 = 104\\ \\text{cm}^2\\)\nWhen the breadth drops by 2 cm, the area drops by \\(26\\ \\text{cm}^2\\) each time.\n\n**Answer:** 156, 130 and 104 square cm. For breadth \\(b\\) cm the area is \\(13b\\ \\text{cm}^2\\)."
+  },
+  {
+    "ref": "ES 2.3 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "stem": "Suppose the length of a rectangular box is 7 cm and breadth is 11 cm. Find the volume if the height is (i) 5 cm, (ii) 9 cm, (iii) 13 cm. Find the linear pattern representing the volume of the rectangular box.",
+    "solution": "Volume \\(=\\) length \\(\\times\\) breadth \\(\\times\\) height \\(= 7 \\times 11 \\times h = 77h\\).\n(i) \\(77 \\times 5 = 385\\ \\text{cm}^3\\)\n(ii) \\(77 \\times 9 = 693\\ \\text{cm}^3\\)\n(iii) \\(77 \\times 13 = 1001\\ \\text{cm}^3\\)\nWhen the height grows by 4 cm, the volume grows by \\(308\\ \\text{cm}^3\\) each time.\n\n**Answer:** 385, 693 and 1001 cubic cm. For height \\(h\\) cm the volume is \\(77h\\ \\text{cm}^3\\)."
+  },
+  {
+    "ref": "ES 2.3 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "stem": "Sarita is reading a book of 500 pages. She reads 20 pages every day. How many pages will be left after 15 days? Express this as a linear pattern.",
+    "solution": "Pages left \\(=\\) total pages \\(-\\) pages read.\nAfter 1 day 480 pages are left, after 2 days 460, after 3 days 440.\nAfter \\(n\\) days, pages left \\(= 500 - 20n\\).\nAfter 15 days: \\(500 - 20 \\times 15 = 200\\).\n\n**Answer:** 200 pages are left. The pattern is \\(500 - 20n\\)."
+  },
+  {
+    "ref": "Eg 9 (p.24)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "stem": "The cost of a journey is given by the linear function \\(C(d) = 100 + 60d\\), where \\(C\\) indicates total cost in rupees and \\(d\\) the distance travelled in km. Make a table of values for \\(d\\) varying from 0 to 10 km and show how the cost increases for every km.",
+    "solution": "Put each value of \\(d\\) in \\(100 + 60d\\).\n\n| Distance d (km) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Cost C (₹) | 100 | 160 | 220 | 280 | 340 | 400 | 460 | 520 | 580 | 640 | 700 |\n\nThe cost goes up by ₹60 for every extra km.\n\n**Answer:** The cost grows from ₹100 to ₹700, rising by ₹60 per km. This is linear growth."
+  },
+  {
+    "ref": "IT p.24 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "stem": "The cost of a journey is \\(C(d) = 100 + 60d\\) rupees for a distance of \\(d\\) km. What is the cost for travelling 15 km? For how many kilometres will the cost of the journey be ₹700?",
+    "solution": "Cost for 15 km: \\(C(15) = 100 + 60 \\times 15 = 1000\\).\nFor a cost of ₹700: \\(100 + 60d = 700\\)\n\\(60d = 600\\), so \\(d = 10\\).\n\n**Answer:** ₹1000 for 15 km. The cost is ₹700 for 10 km."
+  },
+  {
+    "ref": "IT p.25 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "stem": "The height of water in a cylindrical tank is 3 m at the start of summer. The height \\(h\\) m at the end of \\(t\\) months is given by \\(h(t) = 3 - 0.5t\\). What will be the height of the water at the end of 5 months?",
+    "solution": "Put \\(t = 5\\).\n\\(h(5) = 3 - 0.5 \\times 5 = 3 - 2.5 = 0.5\\)\n\n**Answer:** 0.5 m"
+  },
+  {
+    "ref": "ES 2.4 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "context": "Suppose a plant has height 1.75 feet and it grows by 0.5 feet each month.",
+    "setLabel": "ES 2.4 Q1",
+    "stem": "Find the height after 7 months.",
+    "solution": "The plant gains 0.5 feet every month.\nHeight \\(= 1.75 + 0.5 \\times 7 = 1.75 + 3.5 = 5.25\\)\n\n**Answer:** 5.25 feet"
+  },
+  {
+    "ref": "ES 2.4 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "context": "Suppose a plant has height 1.75 feet and it grows by 0.5 feet each month.",
+    "setLabel": "ES 2.4 Q1",
+    "stem": "Make a table of values for \\(t\\) varying from 0 to 10 months and show how the height, \\(h\\), increases every month.",
+    "solution": "Add 0.5 feet for each month.\n\n| Month t | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Height h (feet) | 1.75 | 2.25 | 2.75 | 3.25 | 3.75 | 4.25 | 4.75 | 5.25 | 5.75 | 6.25 | 6.75 |\n\n**Answer:** The height goes from 1.75 feet to 6.75 feet, rising by 0.5 feet every month."
+  },
+  {
+    "ref": "ES 2.4 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "MODERATE",
+    "context": "Suppose a plant has height 1.75 feet and it grows by 0.5 feet each month.",
+    "setLabel": "ES 2.4 Q1",
+    "stem": "Find an expression that relates \\(h\\) and \\(t\\), and explain why it represents linear growth.",
+    "solution": "The start is 1.75 feet and 0.5 feet is added for each month.\n\\(h = 1.75 + 0.5t\\)\nWhen \\(t\\) goes up by 1, \\(h\\) always goes up by the same amount, 0.5.\n\n**Answer:** \\(h = 1.75 + 0.5t\\). It is linear growth because the height rises by a fixed 0.5 feet every month."
+  },
+  {
+    "ref": "ES 2.4 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "context": "A mobile phone is bought for ₹10,000. Its value decreases by ₹800 every year.",
+    "setLabel": "ES 2.4 Q2",
+    "stem": "Find the value of the phone after 3 years.",
+    "solution": "The value falls by ₹800 each year.\nValue \\(= 10000 - 800 \\times 3 = 10000 - 2400 = 7600\\)\n\n**Answer:** ₹7600"
+  },
+  {
+    "ref": "ES 2.4 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "context": "A mobile phone is bought for ₹10,000. Its value decreases by ₹800 every year.",
+    "setLabel": "ES 2.4 Q2",
+    "stem": "Make a table of values for \\(t\\) varying from 0 to 8 years and show how the value of the phone, \\(v\\), depreciates with time.",
+    "solution": "Take away ₹800 for each year.\n\n| Year t | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|---|\n| Value v (₹) | 10000 | 9200 | 8400 | 7600 | 6800 | 6000 | 5200 | 4400 | 3600 |\n\n**Answer:** The value falls from ₹10,000 to ₹3600 in 8 years, by ₹800 every year."
+  },
+  {
+    "ref": "ES 2.4 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "MODERATE",
+    "context": "A mobile phone is bought for ₹10,000. Its value decreases by ₹800 every year.",
+    "setLabel": "ES 2.4 Q2",
+    "stem": "Find an expression that relates \\(v\\) and \\(t\\), and explain why it represents linear decay.",
+    "solution": "The start is ₹10,000 and ₹800 is taken away for each year.\n\\(v = 10000 - 800t\\)\nWhen \\(t\\) goes up by 1, \\(v\\) always goes down by the same amount, 800.\n\n**Answer:** \\(v = 10000 - 800t\\). It is linear decay because the value falls by a fixed ₹800 every year."
+  },
+  {
+    "ref": "ES 2.4 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "context": "The initial population of a village is 750. Every year, 50 people move from a nearby city to the village.",
+    "setLabel": "ES 2.4 Q3",
+    "stem": "Find the population of the village after 6 years.",
+    "solution": "50 people are added each year.\nPopulation \\(= 750 + 50 \\times 6 = 750 + 300 = 1050\\)\n\n**Answer:** 1050 people"
+  },
+  {
+    "ref": "ES 2.4 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "context": "The initial population of a village is 750. Every year, 50 people move from a nearby city to the village.",
+    "setLabel": "ES 2.4 Q3",
+    "stem": "Make a table of values for \\(t\\) varying from 0 to 10 years and show how the population, \\(P\\), increases every year.",
+    "solution": "Add 50 for each year.\n\n| Year t | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Population P | 750 | 800 | 850 | 900 | 950 | 1000 | 1050 | 1100 | 1150 | 1200 | 1250 |\n\n**Answer:** The population rises from 750 to 1250 in 10 years, by 50 every year."
+  },
+  {
+    "ref": "ES 2.4 Q3 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "MODERATE",
+    "context": "The initial population of a village is 750. Every year, 50 people move from a nearby city to the village.",
+    "setLabel": "ES 2.4 Q3",
+    "stem": "Find an expression that relates \\(P\\) and \\(t\\), and explain why it represents linear growth.",
+    "solution": "The start is 750 and 50 is added for each year.\n\\(P = 750 + 50t\\)\nWhen \\(t\\) goes up by 1, \\(P\\) always goes up by 50.\n\n**Answer:** \\(P = 750 + 50t\\). It is linear growth because the population rises by a fixed 50 every year."
+  },
+  {
+    "ref": "ES 2.4 Q4 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "MODERATE",
+    "context": "A telecom company charges ₹600 for a certain recharge scheme. This prepaid balance is reduced by ₹15 each day after the recharge.",
+    "setLabel": "ES 2.4 Q4",
+    "stem": "Write an equation that models the remaining balance \\(b(x)\\) after using the scheme for \\(x\\) days. Explain why it represents linear decay.",
+    "solution": "The start is ₹600 and ₹15 is taken away each day.\n\\(b(x) = 600 - 15x\\)\nWhen \\(x\\) goes up by 1, the balance always goes down by 15.\n\n**Answer:** \\(b(x) = 600 - 15x\\). It is linear decay because the balance falls by a fixed ₹15 every day."
+  },
+  {
+    "ref": "ES 2.4 Q4 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "context": "A telecom company charges ₹600 for a certain recharge scheme. This prepaid balance is reduced by ₹15 each day after the recharge.",
+    "setLabel": "ES 2.4 Q4",
+    "stem": "After how many days will the balance run out?",
+    "solution": "The balance after \\(x\\) days is \\(600 - 15x\\). It runs out when this is 0.\n\\(600 - 15x = 0\\)\n\\(15x = 600\\), so \\(x = 40\\).\n\n**Answer:** After 40 days"
+  },
+  {
+    "ref": "ES 2.4 Q4 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Growth and Decay",
+    "difficulty": "EASY",
+    "context": "A telecom company charges ₹600 for a certain recharge scheme. This prepaid balance is reduced by ₹15 each day after the recharge.",
+    "setLabel": "ES 2.4 Q4",
+    "stem": "Make a table of values for \\(x\\) varying from 1 to 10 days and show how the balance \\(b(x)\\), reduces with time.",
+    "solution": "Use \\(b(x) = 600 - 15x\\).\n\n| Day x | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Balance b(x) (₹) | 585 | 570 | 555 | 540 | 525 | 510 | 495 | 480 | 465 | 450 |\n\n**Answer:** The balance falls from ₹585 on day 1 to ₹450 on day 10, by ₹15 every day."
+  },
+  {
+    "ref": "Eg 11 (p.26)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Finding Linear Relationships",
+    "difficulty": "MODERATE",
+    "stem": "A telecom company charges a fixed monthly fee and an additional cost per GB of the internet data used. A student observes that when she used 10 GB, her bill was ₹350. When she used 20 GB, her bill was ₹550. If the monthly bill \\(y\\) depends on the amount of data used, \\(x\\) (in GB), according to the relation \\(y = ax + b\\), find the values of \\(a\\) and \\(b\\).",
+    "solution": "Each bill gives one equation.\n\\(350 = 10a + b\\)\n\\(550 = 20a + b\\)\nSubtract the first from the second: \\(10a = 200\\), so \\(a = 20\\).\nThen \\(b = 350 - 200 = 150\\).\nCheck: \\(20 \\times 20 + 150 = 550\\).\n\n**Answer:** \\(a = 20\\), \\(b = 150\\), so \\(y = 20x + 150\\)."
+  },
+  {
+    "ref": "IT p.27 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Linear Relationships",
+    "difficulty": "EASY",
+    "stem": "A telecom bill of \\(y\\) rupees for \\(x\\) GB of internet data is given by \\(y = 20x + 150\\). Can you guess what the numbers 20 and 150 in this equation represent?",
+    "solution": "When \\(x = 0\\), the bill is \\(y = 150\\). So 150 is paid even if no data is used.\nWhen \\(x\\) goes up by 1, \\(y\\) goes up by 20.\n\n**Answer:** 150 is the fixed monthly fee in rupees, and 20 is the cost in rupees of each GB used."
+  },
+  {
+    "ref": "ES 2.5 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Linear Relationships",
+    "difficulty": "MODERATE",
+    "stem": "A learning platform charges a fixed monthly fee and an additional cost per digital learning module accessed. A student observes that when she accessed 10 modules, her bill was ₹400. When she accessed 14 modules, her bill was ₹500. If the monthly bill \\(y\\) depends on the number of modules accessed, \\(x\\), according to the relation \\(y = ax + b\\), find the values of \\(a\\) and \\(b\\).",
+    "solution": "Each bill gives one equation.\n\\(400 = 10a + b\\)\n\\(500 = 14a + b\\)\nSubtract: \\(4a = 100\\), so \\(a = 25\\).\nThen \\(b = 400 - 10 \\times 25 = 150\\).\nCheck: \\(14 \\times 25 + 150 = 500\\).\n\n**Answer:** \\(a = 25\\), \\(b = 150\\)"
+  },
+  {
+    "ref": "ES 2.5 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Linear Relationships",
+    "difficulty": "MODERATE",
+    "stem": "A gym charges a fixed monthly fee and an additional cost per hour for using the badminton court. A student using the gym observed that when she used the badminton court for 10 hours, her bill was ₹800. When she used it for 15 hours, her bill was ₹1100. If the monthly bill \\(y\\) depends on the hours of the use of the badminton court, \\(x\\), according to the relation \\(y = ax + b\\), find the values of \\(a\\) and \\(b\\).",
+    "solution": "Each bill gives one equation.\n\\(800 = 10a + b\\)\n\\(1100 = 15a + b\\)\nSubtract: \\(5a = 300\\), so \\(a = 60\\).\nThen \\(b = 800 - 10 \\times 60 = 200\\).\nCheck: \\(15 \\times 60 + 200 = 1100\\).\n\n**Answer:** \\(a = 60\\), \\(b = 200\\)"
+  },
+  {
+    "ref": "ES 2.5 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Linear Relationships",
+    "difficulty": "HARD",
+    "stem": "Consider the relationship between temperature measured in degrees Celsius (°C) and degrees Fahrenheit (°F), which is given by °C \\(= a\\) °F \\(+ b\\). Find \\(a\\) and \\(b\\), given that ice melts at 0 degrees Celsius and 32 degrees Fahrenheit, and water boils at 100 degrees Celsius and 212 degrees Fahrenheit.\n(Hint: When °C \\(= 0\\), °F \\(= 32\\) and when °C \\(= 100\\), °F \\(= 212\\). Use this information to find \\(a\\) and \\(b\\), and thus, the linear relationship between °C and °F.)",
+    "solution": "Each known temperature gives one equation.\n\\(0 = 32a + b\\)\n\\(100 = 212a + b\\)\nSubtract: \\(180a = 100\\), so \\(a = \\dfrac{5}{9}\\).\nThen \\(b = -32a = -\\dfrac{160}{9}\\).\nCheck: \\(212 \\times \\dfrac{5}{9} - \\dfrac{160}{9} = \\dfrac{900}{9} = 100\\).\n\n**Answer:** \\(a = \\dfrac{5}{9}\\), \\(b = -\\dfrac{160}{9}\\), so °C \\(= \\dfrac{5}{9}\\)(°F \\(- 32\\))."
+  },
+  {
+    "ref": "Eg 12 (p.28)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "EASY",
+    "stem": "Let us plot the points \\((-1, -3)\\), \\((0, 0)\\), \\((1, 3)\\), \\((3, 9)\\), \\((4, 12)\\) in the coordinate plane on a graph paper. Join the points \\((-1, -3)\\) and \\((4, 12)\\) using a ruler. Doing so, observe that all five points lie on a straight line. Can you guess the equation of this line by looking at the relationship between the \\(x\\) and \\(y\\) coordinates of each point?",
+    "solution": "Compare \\(y\\) with \\(x\\) at each point.\n\\(-3 = 3 \\times (-1)\\), \\(0 = 3 \\times 0\\), \\(3 = 3 \\times 1\\), \\(9 = 3 \\times 3\\), \\(12 = 3 \\times 4\\).\nEach time \\(y\\) is three times \\(x\\).\n\n**Answer:** \\(y = 3x\\)"
+  },
+  {
+    "ref": "Eg 13 (p.29)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "EASY",
+    "stem": "Let us plot the points \\((-3, 6)\\), \\((-2, 4)\\), \\((0, 0)\\), \\((1, -2)\\), \\((2, -4)\\), \\((3, -6)\\) in the coordinate plane on a graph paper. Join the points \\((-3, 6)\\) and \\((3, -6)\\) using a ruler. Doing so, observe that all the points lie on a straight line. Can you guess the equation of this line by looking at the relationship between the \\(x\\) and \\(y\\) coordinates of each point?",
+    "solution": "Compare \\(y\\) with \\(x\\) at each point.\n\\(6 = -2 \\times (-3)\\), \\(4 = -2 \\times (-2)\\), \\(-2 = -2 \\times 1\\), \\(-4 = -2 \\times 2\\), \\(-6 = -2 \\times 3\\).\nEach time \\(y\\) is \\(-2\\) times \\(x\\).\nThe point \\((0, 0)\\) also fits.\n\n**Answer:** \\(y = -2x\\)"
+  },
+  {
+    "ref": "Eg 14 (p.29)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "Draw the graphs of \\(y = \\frac{1}{2}x\\), \\(y = x\\), \\(y = 2x\\) by selecting suitable points on these lines.",
+    "solution": "Two points fix a straight line. All three pass through \\((0, 0)\\).\nFor \\(y = \\frac{1}{2}x\\): take \\((0, 0)\\) and \\((4, 2)\\).\nFor \\(y = x\\): take \\((0, 0)\\) and \\((3, 3)\\).\nFor \\(y = 2x\\): take \\((0, 0)\\) and \\((2, 4)\\).\nPlot each pair on the same axes, join them with a ruler and extend both ways.\n\n**Answer:** All three lines pass through the origin and rise to the right. \\(y = 2x\\) is the steepest and \\(y = \\frac{1}{2}x\\) is the least steep."
+  },
+  {
+    "ref": "Eg 15 (p.31)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "Draw the graphs of \\(y = -\\frac{1}{3}x\\), \\(y = -x\\), \\(y = -3x\\) by selecting suitable points on these lines.",
+    "solution": "Two points fix a straight line. All three pass through \\((0, 0)\\).\nFor \\(y = -\\frac{1}{3}x\\): take \\((0, 0)\\) and \\((3, -1)\\).\nFor \\(y = -x\\): take \\((0, 0)\\) and \\((3, -3)\\).\nFor \\(y = -3x\\): take \\((0, 0)\\) and \\((1, -3)\\).\nPlot each pair on the same axes, join them with a ruler and extend both ways.\n\n**Answer:** All three lines pass through the origin and fall to the right. \\(y = -3x\\) is the steepest and \\(y = -\\frac{1}{3}x\\) is the least steep."
+  },
+  {
+    "ref": "Eg 16 (p.33)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "Draw the graphs of \\(y = 2x - 1\\), \\(y = 2x + 1\\), \\(y = 2x + 5\\), first individually and then on the same axes.",
+    "solution": "Find two points on each line.\nFor \\(y = 2x - 1\\): \\((0, -1)\\) and \\((2, 3)\\).\nFor \\(y = 2x + 1\\): \\((0, 1)\\) and \\((2, 5)\\).\nFor \\(y = 2x + 5\\): \\((0, 5)\\) and \\((-2, 1)\\).\nPlot each pair, join them with a ruler and extend both ways. Then draw all three on one set of axes.\n\n**Answer:** The three lines are parallel. Each has slope 2, and they cut the \\(y\\)-axis at \\(-1\\), \\(1\\) and \\(5\\)."
+  },
+  {
+    "ref": "IT p.28 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "EASY",
+    "stem": "Identify other points on the line \\(y = 2x + 1\\) by completing the following table.\n\n| x | 1 | 2 | 5 | 7 | 9 | 12 | 20 |\n|---|---|---|---|---|---|---|---|\n| y | 3 |  |  | 15 |  |  |  |",
+    "solution": "Put each value of \\(x\\) in \\(y = 2x + 1\\).\n\n| x | 1 | 2 | 5 | 7 | 9 | 12 | 20 |\n|---|---|---|---|---|---|---|---|\n| y | 3 | 5 | 11 | 15 | 19 | 25 | 41 |\n\n**Answer:** The missing values of \\(y\\) are 5, 11, 19, 25 and 41."
+  },
+  {
+    "ref": "IT p.33 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "HARD",
+    "stem": "The lines \\(y = -\\frac{1}{3}x\\), \\(y = -x\\) and \\(y = -3x\\) are drawn on the same axes. Does this help you to conclude anything about the linear equation \\(y = -ax\\), \\(a > 0\\), as \\(a\\) varies? What will happen when \\(a > 1\\) and when \\(a < 1\\)?",
+    "solution": "Compare the three lines. They have \\(a = \\frac{1}{3}\\), 1 and 3.\nEvery line \\(y = -ax\\) passes through the origin, because \\(x = 0\\) gives \\(y = 0\\).\nEvery such line falls from left to right, because \\(y\\) decreases as \\(x\\) increases.\nA bigger value of \\(a\\) makes the line fall faster.\nWhen \\(a > 1\\), the line is steeper than \\(y = -x\\) and lies closer to the \\(y\\)-axis.\nWhen \\(a < 1\\), the line is flatter than \\(y = -x\\) and lies closer to the \\(x\\)-axis.\n\n**Answer:** All lines pass through the origin and slope downward. They are steeper than \\(y = -x\\) when \\(a > 1\\) and flatter when \\(a < 1\\)."
+  },
+  {
+    "ref": "IT p.33 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "Differentiate between the graphs of the equations \\(y = 3x + 1\\) and \\(y = -3x + 1\\).",
+    "solution": "Compare the slope and the \\(y\\)-intercept.\n\n| | \\(y = 3x + 1\\) | \\(y = -3x + 1\\) |\n|---|---|---|\n| Slope | \\(3\\) | \\(-3\\) |\n| As \\(x\\) increases | line goes up | line goes down |\n| Another point | \\((1, 4)\\) | \\((1, -2)\\) |\n| \\(y\\)-intercept | \\(1\\) | \\(1\\) |\n\n**Answer:** Both cut the \\(y\\)-axis at \\((0, 1)\\) and are equally steep, but \\(y = 3x + 1\\) rises while \\(y = -3x + 1\\) falls."
+  },
+  {
+    "ref": "IT p.35 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "The graphs of \\(y = 2x - 1\\), \\(y = 2x + 1\\) and \\(y = 2x + 5\\) are drawn on the same axes. Does this help you to conclude anything about the linear equation \\(y = ax + b\\) when \\(a\\) is fixed but \\(b\\) varies?",
+    "solution": "Here \\(a = 2\\) for every line and \\(b\\) is \\(-1\\), 1 and 5.\nAll three lines are equally steep, so they never meet.\nEach line cuts the \\(y\\)-axis at \\((0, b)\\).\nChanging \\(b\\) only shifts the line up or down.\n\n**Answer:** When \\(a\\) is fixed and \\(b\\) varies, the lines are parallel to each other and cut the \\(y\\)-axis at different points \\((0, b)\\)."
+  },
+  {
+    "ref": "ES 2.6 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Draw the graphs of the following set of lines on the same axes. Reflect on the role of ‘\\(a\\)’ and ‘\\(b\\)’ in \\(y = ax + b\\).",
+    "setLabel": "ES 2.6 Q1",
+    "stem": "\\(y = 4x\\), \\(y = 2x\\), \\(y = x\\)",
+    "solution": "Take \\((0, 0)\\) and one more point for each line.\n\\(y = 4x\\): \\((1, 4)\\). \\(y = 2x\\): \\((1, 2)\\). \\(y = x\\): \\((1, 1)\\).\nJoin each point to the origin with a ruler and extend both ways.\nHere \\(b = 0\\), so all lines pass through the origin.\n\n**Answer:** \\(a\\) is the slope: the bigger it is, the steeper the line, so \\(y = 4x\\) is steepest. \\(b = 0\\) makes every line pass through the origin."
+  },
+  {
+    "ref": "ES 2.6 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Draw the graphs of the following set of lines on the same axes. Reflect on the role of ‘\\(a\\)’ and ‘\\(b\\)’ in \\(y = ax + b\\).",
+    "setLabel": "ES 2.6 Q1",
+    "stem": "\\(y = -6x\\), \\(y = -3x\\), \\(y = -x\\)",
+    "solution": "Take \\((0, 0)\\) and one more point for each line.\n\\(y = -6x\\): \\((1, -6)\\). \\(y = -3x\\): \\((1, -3)\\). \\(y = -x\\): \\((1, -1)\\).\nJoin each point to the origin with a ruler and extend both ways.\n\n**Answer:** A negative \\(a\\) makes the lines fall from left to right. The bigger the size of \\(a\\), the steeper the line, so \\(y = -6x\\) is steepest. \\(b = 0\\), so all pass through the origin."
+  },
+  {
+    "ref": "ES 2.6 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Draw the graphs of the following set of lines on the same axes. Reflect on the role of ‘\\(a\\)’ and ‘\\(b\\)’ in \\(y = ax + b\\).",
+    "setLabel": "ES 2.6 Q1",
+    "stem": "\\(y = 5x\\), \\(y = -5x\\)",
+    "solution": "Take \\((0, 0)\\) and one more point for each line.\n\\(y = 5x\\): \\((1, 5)\\). \\(y = -5x\\): \\((1, -5)\\).\nJoin each point to the origin with a ruler and extend both ways.\n\n**Answer:** Both pass through the origin and are equally steep. \\(y = 5x\\) rises and \\(y = -5x\\) falls, so they are mirror images of each other in the \\(y\\)-axis."
+  },
+  {
+    "ref": "ES 2.6 Q1 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Draw the graphs of the following set of lines on the same axes. Reflect on the role of ‘\\(a\\)’ and ‘\\(b\\)’ in \\(y = ax + b\\).",
+    "setLabel": "ES 2.6 Q1",
+    "stem": "\\(y = 3x - 1\\), \\(y = 3x\\), \\(y = 3x + 1\\)",
+    "solution": "Take two points on each line.\n\\(y = 3x - 1\\): \\((0, -1)\\), \\((1, 2)\\).\n\\(y = 3x\\): \\((0, 0)\\), \\((1, 3)\\).\n\\(y = 3x + 1\\): \\((0, 1)\\), \\((1, 4)\\).\nJoin each pair with a ruler and extend both ways.\n\n**Answer:** The lines are parallel because \\(a = 3\\) for all. \\(b\\) is where each line cuts the \\(y\\)-axis: \\(-1\\), \\(0\\) and \\(1\\)."
+  },
+  {
+    "ref": "ES 2.6 Q1 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "HARD",
+    "context": "Draw the graphs of the following set of lines on the same axes. Reflect on the role of ‘\\(a\\)’ and ‘\\(b\\)’ in \\(y = ax + b\\).",
+    "setLabel": "ES 2.6 Q1",
+    "stem": "\\(y = -2x - 3\\), \\(y = -2x\\), \\(y = 2x + 3\\)",
+    "solution": "Take two points on each line.\n\\(y = -2x - 3\\): \\((0, -3)\\), \\((-2, 1)\\).\n\\(y = -2x\\): \\((0, 0)\\), \\((1, -2)\\).\n\\(y = 2x + 3\\): \\((0, 3)\\), \\((1, 5)\\).\nJoin each pair with a ruler and extend both ways.\n\n**Answer:** \\(y = -2x - 3\\) and \\(y = -2x\\) are parallel (\\(a = -2\\)) and cut the \\(y\\)-axis at \\(-3\\) and \\(0\\). \\(y = 2x + 3\\) has \\(a = 2\\), so it rises and crosses both of them. It cuts the \\(y\\)-axis at 3."
+  },
+  {
+    "ref": "EoC Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Terms, Coefficients and Degree",
+    "difficulty": "EASY",
+    "stem": "Write a polynomial of degree 3 in the variable \\(x\\), in which the coefficient of the \\(x^2\\) term is \\(-7\\).",
+    "solution": "The highest power must be 3, and the \\(x^2\\) term must be \\(-7x^2\\).\nOne such polynomial is \\(x^3 - 7x^2 + 2x + 5\\).\nAny other first and last terms also work, as long as the \\(x^3\\) coefficient is not 0.\n\n**Answer:** \\(x^3 - 7x^2 + 2x + 5\\)"
+  },
+  {
+    "ref": "EoC Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "Find the value of the polynomial at the indicated value of the variable.",
+    "setLabel": "EoC Q2",
+    "stem": "\\(5x^2 - 3x + 7\\) if \\(x = 1\\)",
+    "solution": "Put \\(x = 1\\).\n\\(5 \\times 1^2 - 3 \\times 1 + 7 = 5 - 3 + 7 = 9\\)\n\n**Answer:** \\(9\\)"
+  },
+  {
+    "ref": "EoC Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "Find the value of the polynomial at the indicated value of the variable.",
+    "setLabel": "EoC Q2",
+    "stem": "\\(4t^3 - t^2 + 6\\) if \\(t = a\\)",
+    "solution": "Put \\(a\\) in place of \\(t\\).\n\\(4a^3 - a^2 + 6\\)\nThe terms have different powers, so they cannot be added further.\n\n**Answer:** \\(4a^3 - a^2 + 6\\)"
+  },
+  {
+    "ref": "EoC Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "If we multiply a number by \\(\\frac{5}{2}\\) and add \\(\\frac{2}{3}\\) to the product, we get \\(\\frac{-7}{12}\\). Find the number.",
+    "solution": "Let the number be \\(x\\).\n\\(\\dfrac{5}{2}x + \\dfrac{2}{3} = -\\dfrac{7}{12}\\)\n\\(\\dfrac{5}{2}x = -\\dfrac{7}{12} - \\dfrac{8}{12} = -\\dfrac{15}{12} = -\\dfrac{5}{4}\\)\n\\(x = -\\dfrac{5}{4} \\times \\dfrac{2}{5} = -\\dfrac{1}{2}\\)\n\n**Answer:** \\(-\\dfrac{1}{2}\\)"
+  },
+  {
+    "ref": "EoC Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "A positive number is 5 times another number. If 21 is added to both the numbers, then one of the new numbers becomes twice the other new number. What are the numbers?",
+    "solution": "Let the smaller number be \\(x\\). The other is \\(5x\\).\nAfter adding 21 they are \\(x + 21\\) and \\(5x + 21\\).\nThe bigger one is twice the smaller: \\(5x + 21 = 2(x + 21)\\)\n\\(5x + 21 = 2x + 42\\)\n\\(3x = 21\\), so \\(x = 7\\).\nCheck: \\(35 + 21 = 56\\) and \\(7 + 21 = 28\\).\n\n**Answer:** The numbers are 7 and 35."
+  },
+  {
+    "ref": "EoC Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "stem": "If you have ₹800 and you save ₹250 every month, find the amount you have after (i) 6 months (ii) 2 years. Express this as a linear pattern.",
+    "solution": "After \\(n\\) months the amount is \\(800 + 250n\\) rupees.\n(i) \\(n = 6\\): \\(800 + 1500 = 2300\\)\n(ii) 2 years \\(= 24\\) months: \\(800 + 6000 = 6800\\)\n\n**Answer:** (i) ₹2300 (ii) ₹6800. The linear pattern is \\(800 + 250n\\): ₹1050, ₹1300, ₹1550 and so on."
+  },
+  {
+    "ref": "EoC Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "HARD",
+    "stem": "The digits of a two-digit number differ by 3. If the digits are interchanged, and the resulting number is added to the original number, we get 143. Find both the numbers.",
+    "solution": "Write a two-digit number as \\(10 \\times\\) tens digit \\(+\\) units digit.\nLet the smaller digit be \\(x\\). The other digit is \\(x + 3\\).\nThe two numbers are \\(10(x + 3) + x\\) and \\(10x + (x + 3)\\).\nTheir sum is \\(22x + 33\\).\n\\(22x + 33 = 143\\)\n\\(22x = 110\\), so \\(x = 5\\). The digits are 5 and 8.\nCheck: \\(85 + 58 = 143\\).\n\n**Answer:** The numbers are 85 and 58."
+  },
+  {
+    "ref": "EoC Q7 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Draw the graph of the following equation, and identify its slope and \\(y\\)-intercept. Also, find the coordinates of the point where the line cuts the \\(y\\)-axis.",
+    "setLabel": "EoC Q7",
+    "stem": "\\(y = -3x + 4\\)",
+    "solution": "The form \\(y = ax + b\\) has slope \\(a\\) and \\(y\\)-intercept \\(b\\).\nTo draw it, plot \\((0, 4)\\) and \\((2, -2)\\), join them and extend both ways.\n\n**Answer:** Slope \\(= -3\\), \\(y\\)-intercept \\(= 4\\), cuts the \\(y\\)-axis at \\((0, 4)\\)."
+  },
+  {
+    "ref": "EoC Q7 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Draw the graph of the following equation, and identify its slope and \\(y\\)-intercept. Also, find the coordinates of the point where the line cuts the \\(y\\)-axis.",
+    "setLabel": "EoC Q7",
+    "stem": "\\(2y = 4x + 7\\)",
+    "solution": "Divide by 2: \\(y = 2x + \\dfrac{7}{2}\\).\nThe form \\(y = ax + b\\) has slope \\(a\\) and \\(y\\)-intercept \\(b\\).\nTo draw it, plot \\((0, \\dfrac{7}{2})\\) and \\(\\left(1, \\dfrac{11}{2}\\right)\\), join them and extend both ways.\n\n**Answer:** Slope \\(= 2\\), \\(y\\)-intercept \\(= \\dfrac{7}{2}\\), cuts the \\(y\\)-axis at \\((0, \\dfrac{7}{2})\\)."
+  },
+  {
+    "ref": "EoC Q7 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Draw the graph of the following equation, and identify its slope and \\(y\\)-intercept. Also, find the coordinates of the point where the line cuts the \\(y\\)-axis.",
+    "setLabel": "EoC Q7",
+    "stem": "\\(5y = 6x - 10\\)",
+    "solution": "Divide by 5: \\(y = \\dfrac{6}{5}x - 2\\).\nThe form \\(y = ax + b\\) has slope \\(a\\) and \\(y\\)-intercept \\(b\\).\nTo draw it, plot \\((0, -2)\\) and \\((5, 4)\\), join them and extend both ways.\n\n**Answer:** Slope \\(= \\dfrac{6}{5}\\), \\(y\\)-intercept \\(= -2\\), cuts the \\(y\\)-axis at \\((0, -2)\\)."
+  },
+  {
+    "ref": "EoC Q7 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Draw the graph of the following equation, and identify its slope and \\(y\\)-intercept. Also, find the coordinates of the point where the line cuts the \\(y\\)-axis.",
+    "setLabel": "EoC Q7",
+    "stem": "\\(3y = 6x - 11\\)",
+    "solution": "Divide by 3: \\(y = 2x - \\dfrac{11}{3}\\).\nThe form \\(y = ax + b\\) has slope \\(a\\) and \\(y\\)-intercept \\(b\\).\nTo draw it, plot \\((0, -\\dfrac{11}{3})\\) and \\(\\left(1, -\\dfrac{5}{3}\\right)\\), join them and extend both ways.\n\n**Answer:** Slope \\(= 2\\), \\(y\\)-intercept \\(= -\\dfrac{11}{3}\\), cuts the \\(y\\)-axis at \\((0, -\\dfrac{11}{3})\\)."
+  },
+  {
+    "ref": "EoC Q7 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "Consider the lines \\(y = -3x + 4\\), \\(2y = 4x + 7\\), \\(5y = 6x - 10\\) and \\(3y = 6x - 11\\).",
+    "setLabel": "EoC Q7",
+    "stem": "Are any of the lines parallel?",
+    "solution": "Lines are parallel when their slopes are equal and their \\(y\\)-intercepts are different.\nThe slopes are \\(-3\\), \\(2\\), \\(\\dfrac{6}{5}\\) and \\(2\\).\n\\(2y = 4x + 7\\) and \\(3y = 6x - 11\\) both have slope 2.\nTheir \\(y\\)-intercepts, \\(\\dfrac{7}{2}\\) and \\(-\\dfrac{11}{3}\\), are different.\n\n**Answer:** Yes. \\(2y = 4x + 7\\) and \\(3y = 6x - 11\\) are parallel."
+  },
+  {
+    "ref": "EoC Q8 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Value of a Polynomial",
+    "difficulty": "EASY",
+    "context": "If the temperature of a liquid can be measured in Kelvin units as \\(x\\) K and in Fahrenheit units as \\(y\\) °F, the relation between the two systems of measurement of temperature is given by the linear equation \\(y = \\frac{9}{5}(x - 273) + 32\\).",
+    "setLabel": "EoC Q8",
+    "stem": "Find the temperature of the liquid in Fahrenheit if the temperature of the liquid is 313 K.",
+    "solution": "Put \\(x = 313\\).\n\\(y = \\dfrac{9}{5}(313 - 273) + 32 = \\dfrac{9}{5} \\times 40 + 32 = 72 + 32 = 104\\)\n\n**Answer:** 104 °F"
+  },
+  {
+    "ref": "EoC Q8 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Forming and Solving Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "If the temperature of a liquid can be measured in Kelvin units as \\(x\\) K and in Fahrenheit units as \\(y\\) °F, the relation between the two systems of measurement of temperature is given by the linear equation \\(y = \\frac{9}{5}(x - 273) + 32\\).",
+    "setLabel": "EoC Q8",
+    "stem": "If the temperature is 158 °F, then find the temperature in Kelvin.",
+    "solution": "Put \\(y = 158\\) and solve for \\(x\\).\n\\(158 = \\dfrac{9}{5}(x - 273) + 32\\)\n\\(126 = \\dfrac{9}{5}(x - 273)\\)\n\\(x - 273 = 126 \\times \\dfrac{5}{9} = 70\\)\n\\(x = 343\\)\n\n**Answer:** 343 K"
+  },
+  {
+    "ref": "EoC Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "stem": "The work done by a body on the application of a constant force is the product of the constant force and the distance travelled by the body in the direction of the force. Express this in the form of a linear equation in two variables (work \\(w\\) and distance \\(d\\)), and draw its graph by taking the constant force as 3 units. What is the work done when the distance travelled is 2 units? Verify it by plotting it on the graph.",
+    "solution": "Work \\(=\\) force \\(\\times\\) distance, and the force is 3 units.\nSo \\(w = 3d\\).\nTo draw the graph, put \\(d\\) on the horizontal axis and \\(w\\) on the vertical axis.\nPlot \\((0, 0)\\), \\((1, 3)\\) and \\((3, 9)\\) and join them. Distance cannot be negative, so draw the line from the origin onwards.\nWhen \\(d = 2\\): \\(w = 3 \\times 2 = 6\\).\nOn the graph, go up from \\(d = 2\\) to the line. You reach the point \\((2, 6)\\).\n\n**Answer:** \\(w = 3d\\). The work done for a distance of 2 units is 6 units."
+  },
+  {
+    "ref": "EoC Q10 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Linear Relationships",
+    "difficulty": "MODERATE",
+    "context": "The graph of a linear polynomial \\(p(x)\\) passes through the points \\((1, 5)\\) and \\((3, 11)\\).",
+    "setLabel": "EoC Q10",
+    "stem": "Find the polynomial \\(p(x)\\).",
+    "solution": "Let \\(p(x) = ax + b\\).\nFrom \\((1, 5)\\): \\(a + b = 5\\)\nFrom \\((3, 11)\\): \\(3a + b = 11\\)\nSubtract: \\(2a = 6\\), so \\(a = 3\\) and \\(b = 2\\).\n\n**Answer:** \\(p(x) = 3x + 2\\)"
+  },
+  {
+    "ref": "EoC Q10 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "The graph of a linear polynomial \\(p(x)\\) passes through the points \\((1, 5)\\) and \\((3, 11)\\).",
+    "setLabel": "EoC Q10",
+    "stem": "Find the coordinates where the graph of \\(p(x)\\) cuts the axes.",
+    "solution": "First find the polynomial. The slope is \\(\\dfrac{11 - 5}{3 - 1} = 3\\), and \\(5 = 3 \\times 1 + 2\\). So \\(p(x) = 3x + 2\\).\nOn the \\(y\\)-axis, \\(x = 0\\): \\(y = 2\\).\nOn the \\(x\\)-axis, \\(y = 0\\): \\(3x + 2 = 0\\), so \\(x = -\\dfrac{2}{3}\\).\n\n**Answer:** It cuts the \\(y\\)-axis at \\((0, 2)\\) and the \\(x\\)-axis at \\(\\left(-\\dfrac{2}{3}, 0\\right)\\)."
+  },
+  {
+    "ref": "EoC Q10 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "MODERATE",
+    "context": "The graph of a linear polynomial \\(p(x)\\) passes through the points \\((1, 5)\\) and \\((3, 11)\\).",
+    "setLabel": "EoC Q10",
+    "stem": "Draw the graph of \\(p(x)\\) and verify your answers.",
+    "solution": "The line through \\((1, 5)\\) and \\((3, 11)\\) has \\(p(x) = 3x + 2\\).\nPlot \\((1, 5)\\) and \\((3, 11)\\), join them with a ruler and extend both ways.\nThe line crosses the \\(y\\)-axis at 2.\nIt crosses the \\(x\\)-axis between \\(-1\\) and 0, two thirds of the way from 0 towards \\(-1\\).\nCheck by putting values: \\(p(0) = 2\\) and \\(p\\left(-\\dfrac{2}{3}\\right) = -2 + 2 = 0\\).\n\n**Answer:** The graph meets the axes at \\((0, 2)\\) and \\(\\left(-\\dfrac{2}{3}, 0\\right)\\), which matches the calculation."
+  },
+  {
+    "ref": "EoC Q11",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Linear Relationships",
+    "difficulty": "HARD",
+    "stem": "Let \\(p(x) = ax + b\\) and \\(q(x) = cx + d\\) be two linear polynomials such that:\n(i) \\(p(0) = 5\\).\n(ii) The polynomial \\(p(x) - q(x)\\) cuts the \\(x\\)-axis at \\((3, 0)\\).\n(iii) The sum \\(p(x) + q(x)\\) is equal to \\(6x + 4\\) for all real \\(x\\).\nFind the polynomials \\(p(x)\\) and \\(q(x)\\).",
+    "solution": "Use the conditions one at a time.\n\\(p(0) = 5\\) gives \\(b = 5\\).\n\\(p(x) + q(x) = (a + c)x + (b + d) = 6x + 4\\), so \\(a + c = 6\\) and \\(b + d = 4\\). Hence \\(d = -1\\).\n\\(p(x) - q(x) = (a - c)x + (b - d) = (a - c)x + 6\\).\nIt is 0 at \\(x = 3\\): \\(3(a - c) + 6 = 0\\), so \\(a - c = -2\\).\nFrom \\(a + c = 6\\) and \\(a - c = -2\\): \\(a = 2\\) and \\(c = 4\\).\n\n**Answer:** \\(p(x) = 2x + 5\\) and \\(q(x) = 4x - 1\\)"
+  },
+  {
+    "ref": "EoC Q12 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "context": "A growing pattern of hexagons is made using matchsticks. A new hexagon gets added at every stage which shares a side with the last hexagon of the previous stage. The first three stages are shown below.",
+    "setLabel": "EoC Q12",
+    "stem": "Draw the next two stages of the pattern. How many matchsticks will be required at these stages?",
+    "solution": "Stage 1 uses 6 sticks. A new hexagon shares one side, so it needs only 5 more sticks.\nTo draw Stage 4, add one hexagon on the lower right side of the last hexagon of Stage 3.\nTo draw Stage 5, add one more on the upper right side of that new hexagon.\nStage 4: \\(16 + 5 = 21\\). Stage 5: \\(21 + 5 = 26\\).\n\n**Answer:** 21 matchsticks for Stage 4 and 26 for Stage 5."
+  },
+  {
+    "ref": "EoC Q12 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "context": "A growing pattern of hexagons is made using matchsticks. A new hexagon gets added at every stage which shares a side with the last hexagon of the previous stage. The first three stages are shown below.",
+    "setLabel": "EoC Q12",
+    "stem": "Complete the following table.\n\n| Stage number | 1 | 2 | 3 | 4 | 5 | … | n |\n|---|---|---|---|---|---|---|---|\n| Number of matchsticks |  |  |  |  |  |  |  |",
+    "solution": "Each new stage needs 5 more matchsticks than the one before.\n\n| Stage number | 1 | 2 | 3 | 4 | 5 | … | n |\n|---|---|---|---|---|---|---|---|\n| Number of matchsticks | 6 | 11 | 16 | 21 | 26 | … | 5n + 1 |\n\n**Answer:** 6, 11, 16, 21, 26 and, for Stage \\(n\\), \\(5n + 1\\)."
+  },
+  {
+    "ref": "EoC Q12 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "MODERATE",
+    "context": "A growing pattern of hexagons is made using matchsticks. A new hexagon gets added at every stage which shares a side with the last hexagon of the previous stage. The first three stages are shown below.",
+    "setLabel": "EoC Q12",
+    "stem": "Find a rule to determine the number of matchsticks required for the \\(n^{\\text{th}}\\) stage.",
+    "solution": "Stage 1 has 6 sticks, and each later stage adds 5.\nSticks at Stage \\(n = 6 + 5(n - 1) = 5n + 1\\).\nCheck: \\(n = 3\\) gives 16.\n\n**Answer:** \\(5n + 1\\)"
+  },
+  {
+    "ref": "EoC Q12 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "EASY",
+    "context": "A growing pattern of hexagons is made using matchsticks. A new hexagon gets added at every stage which shares a side with the last hexagon of the previous stage. The first three stages are shown below.",
+    "setLabel": "EoC Q12",
+    "stem": "How many matchsticks will be required for the 15th stage of the pattern?",
+    "solution": "Stage 1 has 6 sticks and each later stage adds 5, so Stage \\(n\\) has \\(5n + 1\\) sticks.\n\\(5 \\times 15 + 1 = 76\\)\n\n**Answer:** 76 matchsticks"
+  },
+  {
+    "ref": "EoC Q12 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Linear Patterns",
+    "difficulty": "MODERATE",
+    "context": "A growing pattern of hexagons is made using matchsticks. A new hexagon gets added at every stage which shares a side with the last hexagon of the previous stage. The first three stages are shown below.",
+    "setLabel": "EoC Q12",
+    "stem": "Can 200 matchsticks form a stage in this pattern? Justify your answer.",
+    "solution": "Stage \\(n\\) has \\(5n + 1\\) sticks. The stage number must be a whole number.\n\\(5n + 1 = 200\\)\n\\(5n = 199\\)\n\\(n = 39.8\\)\nThis is not a whole number. Stage 39 uses 196 sticks and Stage 40 uses 201.\n\n**Answer:** No, 200 matchsticks cannot form a stage."
+  },
+  {
+    "ref": "EoC Q13",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Linear Relationships",
+    "difficulty": "HARD",
+    "stem": "Let \\(p(x) = ax + b\\) and \\(q(x) = cx + d\\) be two linear polynomials such that:\n(i) The graph of \\(p(x)\\) passes through the points \\((2, 3)\\) and \\((6, 11)\\).\n(ii) The graph of \\(q(x)\\) passes through the point \\((4, -1)\\).\n(iii) The graph of \\(q(x)\\) is parallel to the graph of \\(p(x)\\).\nFind the polynomials \\(p(x)\\) and \\(q(x)\\). Also, find the coordinates of the point where these lines meet the \\(x\\)-axis.",
+    "solution": "Parallel lines have the same slope.\nSlope of \\(p\\): \\(a = \\dfrac{11 - 3}{6 - 2} = 2\\).\nFrom \\((2, 3)\\): \\(3 = 4 + b\\), so \\(b = -1\\). So \\(p(x) = 2x - 1\\).\n\\(q\\) is parallel, so \\(c = 2\\).\nFrom \\((4, -1)\\): \\(-1 = 8 + d\\), so \\(d = -9\\). So \\(q(x) = 2x - 9\\).\nOn the \\(x\\)-axis the value is 0.\n\\(2x - 1 = 0\\) gives \\(x = \\dfrac{1}{2}\\).\n\\(2x - 9 = 0\\) gives \\(x = \\dfrac{9}{2}\\).\n\n**Answer:** \\(p(x) = 2x - 1\\), \\(q(x) = 2x - 9\\). They meet the \\(x\\)-axis at \\(\\left(\\dfrac{1}{2}, 0\\right)\\) and \\(\\left(\\dfrac{9}{2}, 0\\right)\\)."
+  },
+  {
+    "ref": "EoC Q14",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Graphs of Linear Equations",
+    "difficulty": "HARD",
+    "stem": "What do all linear functions of the form \\(f(x) = ax + a\\), \\(a > 0\\), have in common?",
+    "solution": "Take \\(a\\) out as a common factor: \\(f(x) = a(x + 1)\\).\nWhen \\(x = -1\\), \\(f(x) = 0\\) for every value of \\(a\\).\nSo every such line passes through \\((-1, 0)\\).\nAlso, the slope is \\(a > 0\\), so each line rises from left to right.\nThe \\(y\\)-intercept is also \\(a\\), so it equals the slope.\n\n**Answer:** All of them pass through the point \\((-1, 0)\\). They all rise from left to right, and each has slope equal to its \\(y\\)-intercept."
+  }
+]

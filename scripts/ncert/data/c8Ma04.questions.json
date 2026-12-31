@@ -1,0 +1,789 @@
+[
+  {
+    "ref": "IT p.82 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Their Angle Sum",
+    "difficulty": "EASY",
+    "context": "Observe the figures.",
+    "stem": "Figs. (i), (ii), and (iii) are quadrilaterals, and the others are not. Why?",
+    "solution": "A quadrilateral is a closed figure made of exactly four straight line segments.\n(i), (ii) and (iii) are each closed and have four straight sides. In (iii) one corner points inwards, but it still has four straight sides.\n(iv) has a curved side.\n(v) has curved sides too.\n**Answer:** Only (i), (ii) and (iii) are closed figures made of four straight sides."
+  },
+  {
+    "ref": "IT p.83 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "MODERATE",
+    "stem": "A carpenter needs to put together two thin strips of wood so that when a thread is passed through their endpoints, it forms a rectangle. She already has one 8 cm long strip. What should be the length of the other strip? Where should they both be joined?",
+    "solution": "The two strips are the diagonals of the shape made by the thread.\nThe diagonals of a rectangle are equal. So the other strip must also be 8 cm long.\nThe diagonals of a rectangle cut each other in half. So the strips must be joined at their midpoints, 4 cm from each end.\nThe angle between the strips can be anything. A different angle only gives a rectangle of a different shape.\n**Answer:** The other strip should be 8 cm long, and the two strips should be joined at their midpoints."
+  },
+  {
+    "ref": "IT p.85 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "MODERATE",
+    "context": "\\(ABCD\\) is a rectangle. Its diagonals \\(AC\\) and \\(BD\\) meet at \\(O\\).",
+    "stem": "Can the following equalities be used to establish that \\(\\triangle AOD \\cong \\triangle COB\\)?\n\\(AO = CO\\) (proved above)\n\\(\\angle AOB = \\angle COD\\) (vertically opposite angles)\n\\(AD = CB\\)",
+    "solution": "The idea: for congruence, the equal parts must belong to the two triangles being compared.\nThe two triangles are \\(AOD\\) and \\(COB\\).\n\\(\\angle AOB\\) and \\(\\angle COD\\) are not angles of these triangles. So that equality cannot be used.\nThe angles of these triangles at \\(O\\) are \\(\\angle AOD\\) and \\(\\angle COB\\). Even if we use them, we would have two sides and an angle that is not between those sides. That is not a congruence condition.\nA correct way is \\(AO = CO\\), \\(\\angle AOD = \\angle COB\\), \\(OD = OB\\), which is SAS.\n**Answer:** No, these three equalities cannot be used."
+  },
+  {
+    "ref": "IT p.85 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "MODERATE",
+    "context": "In the figure, the diagonals of \\(ABCD\\) are equal in length and bisect each other at \\(O\\). \\(\\angle AOB = 60^\\circ\\).",
+    "stem": "Can you find all the remaining angles?",
+    "solution": "The idea: use the straight line at \\(O\\), then the isosceles triangles.\n\\(\\angle BOC = 180^\\circ - 60^\\circ = 120^\\circ\\).\nVertically opposite angles are equal, so \\(\\angle COD = 60^\\circ\\) and \\(\\angle DOA = 120^\\circ\\).\nIn \\(\\triangle AOB\\), \\(OA = OB\\). So \\(\\angle OAB = \\angle OBA = (180^\\circ - 60^\\circ) \\div 2 = 60^\\circ\\).\nIn \\(\\triangle AOD\\), \\(OA = OD\\). So \\(\\angle OAD = \\angle ODA = (180^\\circ - 120^\\circ) \\div 2 = 30^\\circ\\).\nIn the same way, \\(\\angle OCD = \\angle ODC = 60^\\circ\\) and \\(\\angle OBC = \\angle OCB = 30^\\circ\\).\n**Answer:** At \\(O\\): \\(60^\\circ, 120^\\circ, 60^\\circ, 120^\\circ\\). Each corner is split into \\(60^\\circ\\) and \\(30^\\circ\\), so each corner angle is \\(90^\\circ\\)."
+  },
+  {
+    "ref": "IT p.86 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "MODERATE",
+    "context": "In the figure, the diagonals of \\(ABCD\\) are equal, bisect each other at \\(O\\), and \\(\\angle AOB = 60^\\circ\\). Each corner of \\(ABCD\\) is split by a diagonal into angles of \\(60^\\circ\\) and \\(30^\\circ\\).",
+    "stem": "Can we now identify what type of quadrilateral \\(ABCD\\) is? What can we say about its sides?",
+    "solution": "Each corner angle is \\(30^\\circ + 60^\\circ = 90^\\circ\\).\n\\(\\triangle AOB \\cong \\triangle COD\\) by SAS: \\(OA = OC\\), \\(OB = OD\\) and the angles at \\(O\\) are vertically opposite. So \\(AB = CD\\).\n\\(\\triangle AOD \\cong \\triangle COB\\) by SAS in the same way. So \\(AD = CB\\).\n**Answer:** \\(ABCD\\) is a rectangle, and its opposite sides are equal."
+  },
+  {
+    "ref": "IT p.86 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "HARD",
+    "context": "In the figure, the diagonals of \\(ABCD\\) are equal and bisect each other at \\(O\\). Take one of the angles between the diagonals as \\(x\\).",
+    "stem": "Will \\(ABCD\\) remain a rectangle if the angles between the diagonals are changed? Can we generalise this?",
+    "solution": "The idea: call the angle \\(x\\) and find the corner angles.\nThe four angles at \\(O\\) are \\(x\\), \\(180^\\circ - x\\), \\(x\\) and \\(180^\\circ - x\\).\nIn \\(\\triangle AOB\\), the two base angles are equal. Call each \\(a\\). Then \\(2a + x = 180^\\circ\\), so \\(a = 90^\\circ - \\dfrac{x}{2}\\).\nIn \\(\\triangle AOD\\), call each base angle \\(b\\). Then \\(2b + 180^\\circ - x = 180^\\circ\\), so \\(b = \\dfrac{x}{2}\\).\nEach corner angle is \\(a + b = 90^\\circ - \\dfrac{x}{2} + \\dfrac{x}{2} = 90^\\circ\\).\nThe opposite sides are equal because \\(\\triangle AOB \\cong \\triangle COD\\) and \\(\\triangle AOD \\cong \\triangle COB\\).\n**Answer:** Yes. Whatever the angle between them, diagonals that are equal and bisect each other always give a rectangle."
+  },
+  {
+    "ref": "IT p.89 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "MODERATE",
+    "stem": "In the earlier definition, we stated that a rectangle has (a) opposite sides of equal length, and (b) all angles equal to \\(90^\\circ\\). Would we be wrong if we just define a rectangle as a quadrilateral in which all the angles are \\(90^\\circ\\)?",
+    "solution": "No, we would not be wrong. Equal opposite sides come for free.\nTake \\(ABCD\\) with all angles \\(90^\\circ\\) and join \\(BD\\).\n\\(\\angle ABD + \\angle DBC = 90^\\circ\\).\nIn \\(\\triangle BCD\\), \\(\\angle DBC + \\angle BDC = 90^\\circ\\). So \\(\\angle ABD = \\angle BDC\\).\nAlso \\(\\angle BAD = \\angle DCB = 90^\\circ\\), and \\(BD\\) is common.\nSo \\(\\triangle BAD \\cong \\triangle DCB\\) by AAS. Then \\(AD = CB\\) and \\(AB = CD\\).\n**Answer:** No. A quadrilateral with all angles \\(90^\\circ\\) always has equal opposite sides, so that one condition is enough."
+  },
+  {
+    "ref": "IT p.90 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "MODERATE",
+    "context": "\\(ABCD\\) is a quadrilateral with all angles \\(90^\\circ\\), and \\(BD\\) is joined.",
+    "stem": "Is it wrong to write \\(\\triangle BAD \\cong \\triangle CDB\\)? Why?",
+    "solution": "The idea: the order of the letters shows which vertex matches which.\nThe correct match is \\(B \\leftrightarrow D\\), \\(A \\leftrightarrow C\\), \\(D \\leftrightarrow B\\), written \\(\\triangle BAD \\cong \\triangle DCB\\).\nWriting \\(\\triangle BAD \\cong \\triangle CDB\\) matches \\(A\\) with \\(D\\). But the right angle of the second triangle is at \\(C\\), not at \\(D\\).\nIt would also claim \\(BA = CD\\), \\(AD = DB\\) and \\(BD = CB\\). The last two are false, since a diagonal is longer than a side.\n**Answer:** Yes, it is wrong, because the vertices are not written in matching order."
+  },
+  {
+    "ref": "IT p.90 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "EASY",
+    "context": "In rectangle \\(ABCD\\), \\(AB\\) is a transversal to \\(AD\\) and \\(BC\\), and \\(\\angle A + \\angle B = 180^\\circ\\). So \\(AD \\parallel BC\\).",
+    "stem": "Can you similarly show that \\(AB\\) is parallel to \\(DC\\) \\((AB \\parallel DC)\\)?",
+    "solution": "Take \\(AD\\) as a transversal to the lines \\(AB\\) and \\(DC\\).\nThe angles on the same side of it are \\(\\angle A\\) and \\(\\angle D\\).\n\\(\\angle A + \\angle D = 90^\\circ + 90^\\circ = 180^\\circ\\).\nWhen these angles add up to \\(180^\\circ\\), the two lines are parallel.\n**Answer:** \\(AB \\parallel DC\\)."
+  },
+  {
+    "ref": "IT p.90 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "EASY",
+    "stem": "In the quadrilaterals shown, are there any non-rectangles?",
+    "solution": "A quadrilateral with all four angles equal to \\(90^\\circ\\) is a rectangle.\nEach of (i), (ii), (iii) and (iv) has four right angles. Turning a figure does not change its shape.\n(iv) also has all sides 4 cm, so it is a square. A square is a special rectangle.\n**Answer:** No. All four are rectangles."
+  },
+  {
+    "ref": "IT p.92 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "MODERATE",
+    "context": "A carpenter joins two thin strips of wood so that a thread passed through their endpoints forms a quadrilateral. One strip is 8 cm long.",
+    "stem": "Let us consider the Carpenter's Problem again. If the wooden strips have to be placed such that the thread passing through their endpoints forms a square, what must be done?",
+    "solution": "The strips are the diagonals.\nFor a rectangle they must be equal and joined at their midpoints.\nFor a square the four sides must also be equal. This happens when the strips cross at \\(90^\\circ\\): the four small right triangles are then congruent by SAS.\nSo take two 8 cm strips, join them at their midpoints and set them at right angles.\n**Answer:** The strips must be equal, bisect each other and be perpendicular to each other."
+  },
+  {
+    "ref": "IT p.93 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "MODERATE",
+    "context": "The diagonals of a square are equal and bisect each other at right angles.",
+    "stem": "Using this fact, construct a square with a diagonal of length 8 cm.",
+    "solution": "The diagonals of the square are equal and bisect each other at right angles.\n1. Draw \\(AC = 8 \\text{ cm}\\).\n2. With centres \\(A\\) and \\(C\\) and a radius more than 4 cm, draw arcs above and below \\(AC\\). Join the points where they cross. This line is the perpendicular bisector of \\(AC\\). It meets \\(AC\\) at \\(O\\).\n3. On this line mark \\(B\\) and \\(D\\) on opposite sides of \\(O\\), with \\(OB = OD = 4 \\text{ cm}\\).\n4. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\n**Answer:** \\(ABCD\\) is the required square."
+  },
+  {
+    "ref": "IT p.93 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "EASY",
+    "context": "In the figure, \\(ABCD\\) is a square and \\(AC\\) is a diagonal.",
+    "stem": "What are the measures of \\(\\angle 1\\), \\(\\angle 2\\), \\(\\angle 3\\), and \\(\\angle 4\\)?",
+    "solution": "In \\(\\triangle ADC\\): \\(\\angle 1 + \\angle 3 + 90^\\circ = 180^\\circ\\).\n\\(AD = DC\\), so \\(\\angle 1 = \\angle 3 = 45^\\circ\\).\nIn \\(\\triangle ABC\\): \\(AB = BC\\), so \\(\\angle 2 = \\angle 4 = (180^\\circ - 90^\\circ) \\div 2 = 45^\\circ\\).\n**Answer:** \\(\\angle 1 = \\angle 2 = \\angle 3 = \\angle 4 = 45^\\circ\\). The diagonal of a square cuts its corner angles in half."
+  },
+  {
+    "ref": "FiO 4.1 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "EASY",
+    "context": "Find all the other angles inside the rectangle shown.",
+    "setLabel": "FiO 4.1 Q1",
+    "stem": "Rectangle \\(ABCD\\) with \\(\\angle CAB = 30^\\circ\\).",
+    "solution": "The diagonals of a rectangle are equal and bisect each other. So the four parts from the centre \\(O\\) are equal, and the four small triangles are isosceles.\nIn \\(\\triangle AOB\\): \\(\\angle OBA = \\angle OAB = 30^\\circ\\), so \\(\\angle AOB = 180^\\circ - 60^\\circ = 120^\\circ\\).\n\\(\\angle COD = 120^\\circ\\) (vertically opposite) and \\(\\angle AOD = \\angle BOC = 180^\\circ - 120^\\circ = 60^\\circ\\).\nEach corner is \\(90^\\circ\\), so \\(\\angle OAD = 90^\\circ - 30^\\circ = 60^\\circ\\).\n**Answer:** \\(\\angle ABD = \\angle ACD = \\angle BDC = 30^\\circ\\). \\(\\angle CAD = \\angle ADB = \\angle DBC = \\angle ACB = 60^\\circ\\). At the centre: \\(120^\\circ, 60^\\circ, 120^\\circ, 60^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.1 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "EASY",
+    "context": "Find all the other angles inside the rectangle shown.",
+    "setLabel": "FiO 4.1 Q1",
+    "stem": "Rectangle \\(PQRS\\) in which the angle between the diagonals, facing side \\(QR\\), is \\(110^\\circ\\).",
+    "solution": "Let the diagonals meet at \\(O\\). They are equal and bisect each other, so \\(OP = OQ = OR = OS\\).\n\\(\\angle QOR = 110^\\circ\\), so \\(\\angle POS = 110^\\circ\\) and \\(\\angle POQ = \\angle ROS = 70^\\circ\\).\nIn \\(\\triangle QOR\\): each base angle is \\((180^\\circ - 110^\\circ) \\div 2 = 35^\\circ\\).\nIn \\(\\triangle POQ\\): each base angle is \\((180^\\circ - 70^\\circ) \\div 2 = 55^\\circ\\).\nCheck: \\(35^\\circ + 55^\\circ = 90^\\circ\\).\n**Answer:** \\(\\angle OQR = \\angle ORQ = \\angle OPS = \\angle OSP = 35^\\circ\\). \\(\\angle OQP = \\angle OPQ = \\angle ORS = \\angle OSR = 55^\\circ\\). At the centre: \\(110^\\circ, 70^\\circ, 110^\\circ, 70^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.1 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "EASY",
+    "context": "Draw a quadrilateral whose diagonals have equal lengths of 8 cm that bisect each other, and intersect at an angle of:",
+    "setLabel": "FiO 4.1 Q2",
+    "stem": "\\(30^\\circ\\)",
+    "solution": "Diagonals that are equal and bisect each other give a rectangle.\n1. Draw \\(AC = 8 \\text{ cm}\\) and mark its midpoint \\(O\\).\n2. Through \\(O\\) draw a line making an angle of \\(30^\\circ\\) with \\(AC\\).\n3. On it mark \\(B\\) and \\(D\\) on opposite sides of \\(O\\), with \\(OB = OD = 4 \\text{ cm}\\).\n4. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\n**Answer:** \\(ABCD\\) is a rectangle, with sides about 2.1 cm and 7.7 cm."
+  },
+  {
+    "ref": "FiO 4.1 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "EASY",
+    "context": "Draw a quadrilateral whose diagonals have equal lengths of 8 cm that bisect each other, and intersect at an angle of:",
+    "setLabel": "FiO 4.1 Q2",
+    "stem": "\\(40^\\circ\\)",
+    "solution": "Diagonals that are equal and bisect each other give a rectangle.\n1. Draw \\(AC = 8 \\text{ cm}\\) and mark its midpoint \\(O\\).\n2. Through \\(O\\) draw a line making an angle of \\(40^\\circ\\) with \\(AC\\).\n3. On it mark \\(B\\) and \\(D\\) on opposite sides of \\(O\\), with \\(OB = OD = 4 \\text{ cm}\\).\n4. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\n**Answer:** \\(ABCD\\) is a rectangle, with sides about 2.7 cm and 7.5 cm."
+  },
+  {
+    "ref": "FiO 4.1 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "EASY",
+    "context": "Draw a quadrilateral whose diagonals have equal lengths of 8 cm that bisect each other, and intersect at an angle of:",
+    "setLabel": "FiO 4.1 Q2",
+    "stem": "\\(90^\\circ\\)",
+    "solution": "Diagonals that are equal and bisect each other give a rectangle.\n1. Draw \\(AC = 8 \\text{ cm}\\) and mark its midpoint \\(O\\).\n2. Through \\(O\\) draw a line making an angle of \\(90^\\circ\\) with \\(AC\\).\n3. On it mark \\(B\\) and \\(D\\) on opposite sides of \\(O\\), with \\(OB = OD = 4 \\text{ cm}\\).\n4. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\nThe diagonals are also perpendicular here, so all four sides are equal.\n**Answer:** \\(ABCD\\) is a square, with each side about 5.7 cm."
+  },
+  {
+    "ref": "FiO 4.1 Q2 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "MODERATE",
+    "context": "Draw a quadrilateral whose diagonals have equal lengths of 8 cm that bisect each other, and intersect at an angle of:",
+    "setLabel": "FiO 4.1 Q2",
+    "stem": "\\(140^\\circ\\)",
+    "solution": "Diagonals that are equal and bisect each other give a rectangle.\n1. Draw \\(AC = 8 \\text{ cm}\\) and mark its midpoint \\(O\\).\n2. Through \\(O\\) draw a line making an angle of \\(140^\\circ\\) with \\(AC\\).\n3. On it mark \\(B\\) and \\(D\\) on opposite sides of \\(O\\), with \\(OB = OD = 4 \\text{ cm}\\).\n4. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\nAn angle of \\(140^\\circ\\) on one side of a diagonal leaves \\(40^\\circ\\) on the other side.\n**Answer:** \\(ABCD\\) is a rectangle, with sides about 7.5 cm and 2.7 cm. It is the same shape as the one for \\(40^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.1 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "MODERATE",
+    "context": "The figure shows the circle and its two diameters.",
+    "stem": "Consider a circle with centre \\(O\\). Line segments \\(PL\\) and \\(AM\\) are two perpendicular diameters of the circle. What is the figure \\(APML\\)? Reason and/or experiment to figure this out.",
+    "solution": "\\(PL\\) and \\(AM\\) are the diagonals of \\(APML\\).\nBoth are diameters, so they are equal.\nBoth pass through \\(O\\), the midpoint of each, so they bisect each other.\nThey are perpendicular.\nDiagonals that are equal and bisect each other at right angles give a square.\n**Answer:** \\(APML\\) is a square."
+  },
+  {
+    "ref": "FiO 4.1 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "HARD",
+    "stem": "We have seen how to get \\(90^\\circ\\) using paper folding. Now, suppose we do not have any paper but two sticks of equal length, and a thread. How do we make an exact \\(90^\\circ\\) using these?",
+    "solution": "The idea: equal diagonals that bisect each other give a rectangle, and every corner of a rectangle is \\(90^\\circ\\).\n1. Find the midpoint of each stick. A piece of thread as long as the stick, folded in two, gives this length.\n2. Place one stick across the other so that their midpoints touch. Any angle between them will do.\n3. Pass the thread tightly around the four ends.\nThe thread makes a rectangle.\n**Answer:** Each corner of the thread shape is an exact \\(90^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.1 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "We saw that one of the properties of a rectangle is that its opposite sides are parallel. Can this be chosen as a definition of a rectangle? In other words, is every quadrilateral that has opposite sides parallel and equal, a rectangle?",
+    "solution": "To be a rectangle, all angles must be \\(90^\\circ\\).\nWe can draw a slanted shape with adjacent sides 4 cm and 5 cm and an angle of \\(30^\\circ\\) between them, and complete it with parallel lines.\nIts opposite sides are parallel and equal, but its angles are \\(30^\\circ\\) and \\(150^\\circ\\).\nSuch a shape is a parallelogram.\n**Answer:** No. This cannot be the definition of a rectangle, because many parallelograms are not rectangles."
+  },
+  {
+    "ref": "IT p.94 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Their Angle Sum",
+    "difficulty": "EASY",
+    "stem": "Is it possible to construct a quadrilateral with three angles equal to \\(90^\\circ\\) and the fourth angle not equal to \\(90^\\circ\\)? But why not?",
+    "solution": "The angles of any quadrilateral add up to \\(360^\\circ\\), because a diagonal cuts it into two triangles of \\(180^\\circ\\) each.\nThree right angles give \\(3 \\times 90^\\circ = 270^\\circ\\).\nSo the fourth angle is \\(360^\\circ - 270^\\circ = 90^\\circ\\).\n**Answer:** No, it is not possible. The fourth angle is forced to be \\(90^\\circ\\)."
+  },
+  {
+    "ref": "IT p.95 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "EASY",
+    "stem": "Are there quadrilaterals that have parallel opposite sides that are not rectangles?",
+    "solution": "Draw two parallel lines. Cross them with two other parallel lines that are slanted.\nThe four lines enclose a quadrilateral whose opposite sides are parallel.\nIts angles are not \\(90^\\circ\\), so it is not a rectangle.\n**Answer:** Yes. Such quadrilaterals are parallelograms that are not rectangles."
+  },
+  {
+    "ref": "IT p.95 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "Construct a quadrilateral with parallel opposite sides that is not a rectangle, by recalling how parallel lines can be constructed using a ruler and a set-square, or a compass and a ruler.",
+    "solution": "With a ruler and a set square:\n1. Draw a line.\n2. Keep one edge of the set square on the line and place the ruler along another edge. Hold the ruler still, slide the set square and draw a second line. It is parallel to the first.\n3. Draw a slanted line cutting both lines, at an angle that is not \\(90^\\circ\\).\n4. In the same way, slide the set square to draw a line parallel to the slanted line.\n5. Name the four crossing points \\(A\\), \\(B\\), \\(C\\), \\(D\\).\n**Answer:** \\(ABCD\\) has both pairs of opposite sides parallel and is not a rectangle."
+  },
+  {
+    "ref": "IT p.96 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "EASY",
+    "stem": "Is a rectangle a parallelogram?",
+    "solution": "A parallelogram is a quadrilateral whose opposite sides are parallel.\nThe opposite sides of a rectangle are parallel.\n**Answer:** Yes. A rectangle is a special parallelogram with all angles \\(90^\\circ\\)."
+  },
+  {
+    "ref": "IT p.96 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "EASY",
+    "stem": "Draw a parallelogram with adjacent sides of lengths 4 cm and 5 cm, and an angle of \\(30^\\circ\\) between them.",
+    "solution": "1. Draw \\(AB = 4 \\text{ cm}\\).\n2. At \\(A\\), draw a ray making \\(30^\\circ\\) with \\(AB\\). Mark \\(D\\) on it with \\(AD = 5 \\text{ cm}\\).\n3. Through \\(D\\), draw a line parallel to \\(AB\\).\n4. Through \\(B\\), draw a line parallel to \\(AD\\).\n5. Name the point where these two lines meet \\(C\\).\n**Answer:** \\(ABCD\\) is the required parallelogram."
+  },
+  {
+    "ref": "IT p.96 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "EASY",
+    "context": "In the figure, \\(ABCD\\) is a parallelogram with \\(AB = 4 \\text{ cm}\\), \\(AD = 5 \\text{ cm}\\) and \\(\\angle A = 30^\\circ\\).",
+    "stem": "What are the remaining angles of the parallelogram? What are the lengths of the remaining sides?",
+    "solution": "In a parallelogram, two angles next to each other add up to \\(180^\\circ\\).\n\\(\\angle B = 180^\\circ - 30^\\circ = 150^\\circ\\).\n\\(\\angle D = 180^\\circ - 30^\\circ = 150^\\circ\\).\n\\(\\angle C = 180^\\circ - 150^\\circ = 30^\\circ\\).\nOpposite sides of a parallelogram are equal.\n**Answer:** \\(\\angle B = \\angle D = 150^\\circ\\), \\(\\angle C = 30^\\circ\\), \\(CD = 4 \\text{ cm}\\) and \\(BC = 5 \\text{ cm}\\)."
+  },
+  {
+    "ref": "IT p.98 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "\\(ABCD\\) is a parallelogram and the diagonal \\(BD\\) is joined.",
+    "stem": "Is it wrong to write \\(\\triangle ABD \\cong \\triangle CBD\\)? Why?",
+    "solution": "The order of the letters shows which vertex matches which.\nThe correct statement is \\(\\triangle ABD \\cong \\triangle CDB\\): \\(A\\) matches \\(C\\), \\(B\\) matches \\(D\\), \\(D\\) matches \\(B\\).\nWriting \\(\\triangle ABD \\cong \\triangle CBD\\) matches \\(B\\) with \\(B\\). It would claim \\(AB = CB\\) and \\(AD = CD\\).\nIn a general parallelogram, neighbouring sides need not be equal.\n**Answer:** Yes, it is wrong in general, because the vertices are not in matching order. It is true only in special cases such as a rhombus."
+  },
+  {
+    "ref": "IT p.98 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "EASY",
+    "stem": "Are the diagonals of a parallelogram always equal?",
+    "solution": "Draw a parallelogram with sides 4 cm and 5 cm and an angle of \\(30^\\circ\\).\nOne diagonal joins the two \\(150^\\circ\\) corners. It is short.\nThe other joins the two \\(30^\\circ\\) corners. It is much longer.\nThe diagonals are equal only when the parallelogram is a rectangle.\n**Answer:** No, they need not be equal."
+  },
+  {
+    "ref": "IT p.99 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "\\(EASY\\) is a parallelogram. Its diagonals \\(AY\\) and \\(ES\\) meet at \\(O\\).",
+    "stem": "Is it wrong to write \\(\\triangle AOE \\cong \\triangle SOY\\)? Why?",
+    "solution": "The correct statement is \\(\\triangle AOE \\cong \\triangle YOS\\): \\(A\\) matches \\(Y\\) and \\(E\\) matches \\(S\\).\nWriting \\(\\triangle AOE \\cong \\triangle SOY\\) matches \\(A\\) with \\(S\\) and \\(E\\) with \\(Y\\).\nIt would claim \\(OA = OS\\) and \\(OE = OY\\). That means the two diagonals have equal halves, which is not true in general.\n**Answer:** Yes, it is wrong in general, because the vertices are not in matching order. It holds only in special cases, such as a rectangle."
+  },
+  {
+    "ref": "IT p.99 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "EASY",
+    "stem": "Do the diagonals of a parallelogram intersect at a particular angle?",
+    "solution": "In a parallelogram the diagonals always bisect each other.\nThe angle between them changes with the side lengths and the corner angles.\nFor example, in a square it is \\(90^\\circ\\), but in a long, thin rectangle it is not.\n**Answer:** No. There is no fixed angle between the diagonals of a parallelogram."
+  },
+  {
+    "ref": "IT p.99 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "EASY",
+    "stem": "Are squares the only quadrilaterals that have equal sidelengths?",
+    "solution": "Draw two equal sides that are not at right angles.\nTake the same length in a compass and cut arcs from their two free ends. Join the crossing point to both ends.\nAll four sides are equal, but the angles are not \\(90^\\circ\\).\n**Answer:** No. A rhombus also has all sides equal."
+  },
+  {
+    "ref": "IT p.99 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "MODERATE",
+    "context": "Two equal sides \\(AB\\) and \\(AD\\) are drawn with \\(\\angle DAB = 50^\\circ\\).",
+    "stem": "Can we complete this quadrilateral so that all its sides are of the same length?",
+    "solution": "Yes. We need a point \\(C\\) that is as far from \\(B\\) and from \\(D\\) as \\(AB\\) is long.\n1. Open the compass to the length \\(AB\\).\n2. With centre \\(B\\), draw an arc.\n3. With centre \\(D\\) and the same radius, draw an arc cutting the first one. Name the point \\(C\\).\n4. Join \\(BC\\) and \\(DC\\).\n**Answer:** \\(ABCD\\) has all four sides equal. It is a rhombus with \\(\\angle A = 50^\\circ\\)."
+  },
+  {
+    "ref": "IT p.100 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "EASY",
+    "context": "In the figure, \\(ABCD\\) is a rhombus with \\(\\angle A = 50^\\circ\\).",
+    "stem": "What are the other angles of the rhombus \\(ABCD\\)?",
+    "solution": "Join \\(BD\\). In \\(\\triangle ADB\\), \\(AB = AD\\), so the two base angles are equal. Call each \\(a\\).\n\\(a + a + 50^\\circ = 180^\\circ\\), so \\(a = 65^\\circ\\).\n\\(\\triangle CBD\\) has the same three sides, so its angles are \\(50^\\circ, 65^\\circ, 65^\\circ\\).\n\\(\\angle B = \\angle D = 65^\\circ + 65^\\circ = 130^\\circ\\).\n**Answer:** \\(\\angle B = 130^\\circ\\), \\(\\angle C = 50^\\circ\\), \\(\\angle D = 130^\\circ\\)."
+  },
+  {
+    "ref": "IT p.100 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "EASY",
+    "context": "In the figure, \\(GAME\\) is a rhombus and \\(AE\\) is a diagonal.",
+    "stem": "It can be seen that \\(\\triangle GAE \\cong \\triangle MAE\\). How?",
+    "solution": "Compare the sides of the two triangles.\n\\(GA = MA\\), since all sides of a rhombus are equal.\n\\(GE = ME\\), for the same reason.\n\\(AE\\) is common to both.\n**Answer:** \\(\\triangle GAE \\cong \\triangle MAE\\) by the SSS condition."
+  },
+  {
+    "ref": "IT p.101 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "So a rhombus is a parallelogram, and a rectangle is also a parallelogram. How can this be represented using a Venn diagram?",
+    "solution": "1. Draw a large oval and name it Parallelogram.\n2. Inside it draw a smaller oval named Rectangle.\n3. Inside the large oval draw another oval named Rhombus.\n4. Make the Rectangle and Rhombus ovals overlap, because a square is both.\n**Answer:** Two overlapping ovals, Rectangle and Rhombus, both lying inside the Parallelogram oval."
+  },
+  {
+    "ref": "IT p.101 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "EASY",
+    "context": "In a Venn diagram, the Rectangle and Rhombus ovals overlap, and both lie inside the Parallelogram oval.",
+    "stem": "Where will the set of squares occur in this diagram?",
+    "solution": "A square has all angles \\(90^\\circ\\), so it is a rectangle.\nA square has all sides equal, so it is a rhombus.\nSo a square must lie inside both ovals.\n**Answer:** The squares are in the overlap of the Rectangle and Rhombus ovals."
+  },
+  {
+    "ref": "IT p.101 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "EASY",
+    "stem": "Are the diagonals of a rhombus equal?",
+    "solution": "Take a rhombus with a corner angle of \\(50^\\circ\\).\nOne diagonal faces the \\(50^\\circ\\) angle and the other faces the \\(130^\\circ\\) angle.\nThe one facing the bigger angle is longer.\nThe diagonals are equal only when the rhombus is a square.\n**Answer:** No, not in general."
+  },
+  {
+    "ref": "IT p.102 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "EASY",
+    "context": "In the figure, the diagonals of the rhombus \\(GAME\\) meet at \\(O\\).",
+    "stem": "In the rhombus \\(GAME\\), we have \\(\\triangle GEO \\cong \\triangle MEO\\). Why?",
+    "solution": "Compare the sides of the two triangles.\n\\(GE = ME\\), since all sides of a rhombus are equal.\n\\(GO = MO\\), since the diagonals of a rhombus (a parallelogram) bisect each other.\n\\(EO\\) is common.\n**Answer:** The triangles are congruent by the SSS condition."
+  },
+  {
+    "ref": "FiO 4.2 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "EASY",
+    "context": "Find the remaining angles in the quadrilateral shown.",
+    "setLabel": "FiO 4.2 Q1",
+    "stem": "Quadrilateral \\(PEAR\\) with \\(PE \\parallel RA\\), \\(PR \\parallel EA\\) and \\(\\angle P = 40^\\circ\\).",
+    "solution": "Both pairs of opposite sides are parallel, so \\(PEAR\\) is a parallelogram.\nNeighbouring angles add up to \\(180^\\circ\\): \\(\\angle E = \\angle R = 180^\\circ - 40^\\circ = 140^\\circ\\).\nOpposite angles are equal: \\(\\angle A = \\angle P = 40^\\circ\\).\n**Answer:** \\(\\angle E = 140^\\circ\\), \\(\\angle A = 40^\\circ\\), \\(\\angle R = 140^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.2 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "EASY",
+    "context": "Find the remaining angles in the quadrilateral shown.",
+    "setLabel": "FiO 4.2 Q1",
+    "stem": "Quadrilateral \\(PQRS\\) with \\(PQ \\parallel SR\\), \\(PS \\parallel QR\\) and \\(\\angle P = 110^\\circ\\).",
+    "solution": "\\(PQRS\\) is a parallelogram.\nNeighbouring angles add up to \\(180^\\circ\\): \\(\\angle Q = \\angle S = 180^\\circ - 110^\\circ = 70^\\circ\\).\nOpposite angles are equal: \\(\\angle R = \\angle P = 110^\\circ\\).\n**Answer:** \\(\\angle Q = 70^\\circ\\), \\(\\angle R = 110^\\circ\\), \\(\\angle S = 70^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.2 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "MODERATE",
+    "context": "Find the remaining angles in the quadrilateral shown.",
+    "setLabel": "FiO 4.2 Q1",
+    "stem": "Quadrilateral \\(UVWX\\) with all sides equal, diagonal \\(XV\\) and \\(\\angle XVU = 30^\\circ\\).",
+    "solution": "All sides are equal, so \\(UVWX\\) is a rhombus.\nIn \\(\\triangle XUV\\), \\(UX = UV\\). So \\(\\angle UXV = \\angle XVU = 30^\\circ\\) and \\(\\angle U = 180^\\circ - 60^\\circ = 120^\\circ\\).\nA diagonal of a rhombus bisects its angles. So \\(\\angle V = 2 \\times 30^\\circ = 60^\\circ\\).\nOpposite angles are equal.\n**Answer:** \\(\\angle U = \\angle W = 120^\\circ\\) and \\(\\angle V = \\angle X = 60^\\circ\\). The diagonal splits \\(\\angle V\\) and \\(\\angle X\\) into \\(30^\\circ\\) and \\(30^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.2 Q1 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "MODERATE",
+    "context": "Find the remaining angles in the quadrilateral shown.",
+    "setLabel": "FiO 4.2 Q1",
+    "stem": "Quadrilateral \\(AEIO\\) with all sides equal, diagonal \\(OE\\) and \\(\\angle AEO = 20^\\circ\\).",
+    "solution": "All sides are equal, so \\(AEIO\\) is a rhombus.\nIn \\(\\triangle OAE\\), \\(AO = AE\\). So \\(\\angle AOE = 20^\\circ\\) and \\(\\angle A = 180^\\circ - 40^\\circ = 140^\\circ\\).\nThe diagonal bisects the angles at \\(E\\) and \\(O\\). So \\(\\angle E = \\angle O = 2 \\times 20^\\circ = 40^\\circ\\).\nOpposite angles are equal, so \\(\\angle I = \\angle A\\).\n**Answer:** \\(\\angle A = \\angle I = 140^\\circ\\) and \\(\\angle E = \\angle O = 40^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.2 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "Using the diagonal properties, construct a parallelogram whose diagonals are of lengths 7 cm and 5 cm, and intersect at an angle of \\(140^\\circ\\).",
+    "solution": "The diagonals of a parallelogram bisect each other. So the halves are 3.5 cm and 2.5 cm.\n1. Draw \\(AC = 7 \\text{ cm}\\) and mark its midpoint \\(O\\).\n2. At \\(O\\), draw a line making \\(140^\\circ\\) with \\(OC\\).\n3. On it mark \\(B\\) and \\(D\\) on opposite sides of \\(O\\), with \\(OB = OD = 2.5 \\text{ cm}\\).\n4. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\n**Answer:** \\(ABCD\\) is the required parallelogram."
+  },
+  {
+    "ref": "FiO 4.2 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "MODERATE",
+    "stem": "Using the diagonal properties, construct a rhombus whose diagonals are of lengths 4 cm and 5 cm.",
+    "solution": "The diagonals of a rhombus bisect each other at right angles.\n1. Draw \\(AC = 5 \\text{ cm}\\).\n2. Using a compass, draw the perpendicular bisector of \\(AC\\). It meets \\(AC\\) at \\(O\\).\n3. On it mark \\(B\\) and \\(D\\) on opposite sides of \\(O\\), with \\(OB = OD = 2 \\text{ cm}\\).\n4. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\n**Answer:** \\(ABCD\\) is the required rhombus. Each side is about 3.2 cm."
+  },
+  {
+    "ref": "GA Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "EASY",
+    "context": "On a dot grid, two rubber bands are placed perpendicular to each other, forming diagonals of equal length that cross at their middle points. Their ends are joined.",
+    "stem": "What is the quadrilateral that you get? Justify your answer.",
+    "solution": "The two bands are the diagonals.\nThey are equal in length.\nThey bisect each other.\nThey are perpendicular.\nDiagonals like these give equal sides and four right angles.\n**Answer:** The quadrilateral is a square."
+  },
+  {
+    "ref": "GA Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "MODERATE",
+    "context": "On a dot grid, two rubber bands are placed perpendicular to each other, forming diagonals of equal length that cross at their middle points. Their ends are joined.",
+    "stem": "Extend one of the diagonals on both sides by 2 cm. What quadrilateral will you get now? Justify your answer.",
+    "solution": "Both ends move out by the same 2 cm, so the diagonals still bisect each other.\nThey are still perpendicular.\nThey are no longer equal, so it is not a square.\nThe four small right triangles are congruent by SAS, so all four sides are equal.\n**Answer:** The quadrilateral is a rhombus."
+  },
+  {
+    "ref": "JT Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "EASY",
+    "stem": "Take two cardboard cutouts of an equilateral triangle of sidelength 8 cm. Can you join them to get a quadrilateral? What type of a quadrilateral is this? Justify your answer.",
+    "solution": "Join the two triangles along one side, so that the sides match.\nThe joined side becomes a diagonal. The other four sides are the outer sides of the quadrilateral.\nEach outer side is 8 cm.\nThe angles are \\(60^\\circ\\), \\(120^\\circ\\), \\(60^\\circ\\) and \\(120^\\circ\\), so it is not a square.\n**Answer:** Yes. It is a rhombus, because all four sides are equal."
+  },
+  {
+    "ref": "JT Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "HARD",
+    "context": "The figure shows two of the ways of joining them.",
+    "stem": "Take two cardboard cutouts of an isosceles triangle with sidelengths 8 cm, 8 cm, and 6 cm. What are the different ways they can be joined to get a quadrilateral? What quadrilaterals are these? Justify your answers.",
+    "solution": "Join the triangles along sides of the same length. There are three different results.\n1. Join along the 6 cm sides (first way). All four outer sides are 8 cm, so it is a **rhombus**.\n2. Join along an 8 cm side, turning one triangle half way round (second way). The opposite sides are 6, 6 and 8, 8, so it is a **parallelogram**.\n3. Join along an 8 cm side, flipping one triangle over. The outer sides are 8 and 8 next to each other, and 6 and 6 next to each other, so it is a **kite**.\n**Answer:** A rhombus, a parallelogram and a kite."
+  },
+  {
+    "ref": "JT Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "HARD",
+    "stem": "Take two cardboard cutouts of a scalene triangle with sides 6 cm, 9 cm, and 12 cm. What are the different ways they can be joined to get a quadrilateral? Identify the quadrilaterals, and justify your answer.",
+    "solution": "Join the triangles along sides of the same length: the 6 cm, 9 cm or 12 cm sides. For each, one triangle can be turned half way round or flipped over.\nTurned: opposite sides are equal, so we get a **parallelogram**. This gives three parallelograms, with sides 9 and 12, sides 6 and 12, and sides 6 and 9.\nFlipped: the equal sides are next to each other, so we get a **kite**. This gives three kites.\nJoined along 12 cm: sides 6, 6, 9, 9.\nJoined along 9 cm: sides 6, 6, 12, 12.\nJoined along 6 cm: sides 9, 9, 12, 12.\nThe triangle has one angle bigger than \\(90^\\circ\\), between the 6 cm and 9 cm sides. So the kites joined along 9 cm and 6 cm have one corner pointing inwards.\n**Answer:** Six quadrilaterals: three parallelograms and three kites (two of the kites have an inward corner)."
+  },
+  {
+    "ref": "IT p.105 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "In the figure, \\(ABCD\\) is a kite with \\(AB = BC\\) and \\(CD = DA\\). Its diagonals meet at \\(O\\). Show that the diagonal \\(BD\\):",
+    "setLabel": "IT p.105 Q1",
+    "stem": "bisects \\(\\angle ABC\\) and \\(\\angle ADC\\).",
+    "solution": "Compare \\(\\triangle ABD\\) and \\(\\triangle CBD\\).\n\\(AB = CB\\) (given).\n\\(AD = CD\\) (given).\n\\(BD\\) is common.\nSo \\(\\triangle ABD \\cong \\triangle CBD\\) by SSS.\nMatching angles are equal: \\(\\angle ABD = \\angle CBD\\) and \\(\\angle ADB = \\angle CDB\\).\n**Answer:** \\(BD\\) bisects both \\(\\angle ABC\\) and \\(\\angle ADC\\)."
+  },
+  {
+    "ref": "IT p.105 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "In the figure, \\(ABCD\\) is a kite with \\(AB = BC\\) and \\(CD = DA\\). Its diagonals meet at \\(O\\). Show that the diagonal \\(BD\\):",
+    "setLabel": "IT p.105 Q1",
+    "stem": "bisects the diagonal \\(AC\\), that is, \\(AO = OC\\), and is perpendicular to it.",
+    "solution": "First, \\(\\triangle ABD \\cong \\triangle CBD\\) by SSS, so \\(\\angle ABO = \\angle CBO\\).\nNow compare \\(\\triangle AOB\\) and \\(\\triangle COB\\).\n\\(AB = CB\\), \\(\\angle ABO = \\angle CBO\\), and \\(BO\\) is common.\nSo \\(\\triangle AOB \\cong \\triangle COB\\) by SAS.\nThen \\(AO = CO\\) and \\(\\angle AOB = \\angle COB\\).\nThese two angles lie on the straight line \\(AC\\), so they add up to \\(180^\\circ\\). Each is \\(90^\\circ\\).\n**Answer:** \\(BD\\) bisects \\(AC\\) at right angles."
+  },
+  {
+    "ref": "IT p.106 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "EASY",
+    "context": "\\(PQRS\\) is a trapezium with \\(PQ \\parallel SR\\). The base angles \\(\\angle S\\) and \\(\\angle R\\) have been measured.",
+    "stem": "Can you find the remaining angles without measuring them?",
+    "solution": "\\(PQ \\parallel SR\\), and \\(PS\\) cuts both lines. So \\(\\angle S + \\angle P = 180^\\circ\\).\n\\(QR\\) also cuts both lines. So \\(\\angle R + \\angle Q = 180^\\circ\\).\n**Answer:** Yes. \\(\\angle P = 180^\\circ - \\angle S\\) and \\(\\angle Q = 180^\\circ - \\angle R\\)."
+  },
+  {
+    "ref": "IT p.106 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "stem": "How do we construct an isosceles trapezium?",
+    "solution": "An isosceles trapezium has one pair of parallel sides and the other two sides equal.\n1. Draw a side \\(UV\\).\n2. Draw a line parallel to \\(UV\\).\n3. Choose a length that is more than the gap between the two lines. With this radius and centre \\(U\\), cut the parallel line at \\(X\\).\n4. With the same radius and centre \\(V\\), cut the parallel line at \\(W\\). Choose the cuts so that the two slant sides lean towards each other.\n5. Join \\(UX\\) and \\(VW\\).\n**Answer:** \\(UVWX\\) is an isosceles trapezium with \\(UX = VW\\)."
+  },
+  {
+    "ref": "IT p.106 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "EASY",
+    "context": "In the figure, \\(UVWX\\) is an isosceles trapezium with \\(XW \\parallel UV\\) and \\(UX = VW\\). \\(XY\\) and \\(WZ\\) are perpendicular to \\(UV\\).",
+    "stem": "What type of quadrilateral is \\(XWZY\\)?",
+    "solution": "\\(XY\\) and \\(WZ\\) are perpendicular to \\(UV\\), so \\(\\angle XYZ = \\angle WZY = 90^\\circ\\).\n\\(XW \\parallel UV\\), so the angles on the same side of a transversal add up to \\(180^\\circ\\).\n\\(\\angle YXW = 180^\\circ - 90^\\circ = 90^\\circ\\) and \\(\\angle ZWX = 90^\\circ\\).\nAll four angles are \\(90^\\circ\\).\n**Answer:** \\(XWZY\\) is a rectangle."
+  },
+  {
+    "ref": "IT p.107 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "In the figure, \\(UVWX\\) is an isosceles trapezium with \\(XW \\parallel UV\\) and \\(UX = VW\\). \\(XY\\) and \\(WZ\\) are perpendicular to \\(UV\\).",
+    "stem": "It can be shown that \\(\\triangle UXY \\cong \\triangle VWZ\\). How?",
+    "solution": "\\(XWZY\\) is a rectangle, so \\(XY = WZ\\).\n\\(UX = VW\\) (given).\n\\(\\angle UYX = \\angle VZW = 90^\\circ\\).\nThese are right triangles with equal hypotenuses and one equal side.\n**Answer:** \\(\\triangle UXY \\cong \\triangle VWZ\\) by the RHS condition. So \\(\\angle U = \\angle V\\)."
+  },
+  {
+    "ref": "FiO 4.3 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "EASY",
+    "stem": "Find all the sides and the angles of the quadrilateral obtained by joining two equilateral triangles with sides 4 cm.",
+    "solution": "Join the triangles along one side. That side becomes a diagonal.\nThe four outer sides are sides of the triangles, so each is 4 cm.\nAt the two ends of the joined side, two \\(60^\\circ\\) angles come together: \\(60^\\circ + 60^\\circ = 120^\\circ\\).\nThe other two corners stay \\(60^\\circ\\).\n**Answer:** A rhombus with each side 4 cm and angles \\(60^\\circ, 120^\\circ, 60^\\circ, 120^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "stem": "Construct a kite whose diagonals are of lengths 6 cm and 8 cm.",
+    "solution": "In a kite, one diagonal cuts the other in half at right angles.\n1. Draw \\(BD = 8 \\text{ cm}\\).\n2. Mark \\(O\\) on it with \\(DO = 2 \\text{ cm}\\).\n3. Draw a line through \\(O\\) perpendicular to \\(BD\\).\n4. On it mark \\(A\\) and \\(C\\) on opposite sides of \\(O\\), with \\(OA = OC = 3 \\text{ cm}\\).\n5. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\nThe sides are about \\(AD = DC = 3.6 \\text{ cm}\\) and \\(AB = BC = 6.7 \\text{ cm}\\).\n**Answer:** \\(ABCD\\) is a kite with diagonals 6 cm and 8 cm. Other positions of \\(O\\) give other correct kites (at the midpoint of \\(BD\\) it is a rhombus)."
+  },
+  {
+    "ref": "FiO 4.3 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "Arrows mark parallel sides and small strokes mark equal sides.",
+    "stem": "Find the remaining angles in the trapeziums shown.",
+    "solution": "In a trapezium, the two angles on the same slant side add up to \\(180^\\circ\\).\n**Left trapezium:**\nAngle above the \\(135^\\circ\\) corner \\(= 180^\\circ - 135^\\circ = 45^\\circ\\).\nAngle above the \\(105^\\circ\\) corner \\(= 180^\\circ - 105^\\circ = 75^\\circ\\).\n**Right trapezium:**\nIts two slant sides are equal, so it is an isosceles trapezium. The two angles on the same parallel side are equal.\nThe other angle on the side with \\(100^\\circ\\) is also \\(100^\\circ\\).\nThe two angles on the opposite parallel side are \\(180^\\circ - 100^\\circ = 80^\\circ\\) each.\n**Answer:** Left: \\(45^\\circ\\) and \\(75^\\circ\\). Right: \\(100^\\circ\\), \\(80^\\circ\\) and \\(80^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.3 Q4 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "Draw a Venn diagram showing the set of parallelograms, kites, rhombuses, rectangles, and squares. Then, answer the following question.",
+    "setLabel": "FiO 4.3 Q4",
+    "stem": "What is the quadrilateral that is both a kite and a parallelogram?",
+    "solution": "**The Venn diagram:** draw a large Parallelogram oval with Rectangle and Rhombus ovals inside it, overlapping in the squares. Draw a Kite oval that meets the Parallelogram oval exactly in the Rhombus oval.\nA kite has two pairs of equal sides next to each other. A parallelogram has equal opposite sides.\nIf both are true, all four sides are equal.\n**Answer:** A rhombus."
+  },
+  {
+    "ref": "FiO 4.3 Q4 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "Draw a Venn diagram showing the set of parallelograms, kites, rhombuses, rectangles, and squares. Then, answer the following question.",
+    "setLabel": "FiO 4.3 Q4",
+    "stem": "Can there be a quadrilateral that is both a kite and a rectangle?",
+    "solution": "A rectangle has equal opposite sides. A kite has equal neighbouring sides.\nBoth together make all four sides equal, with all angles \\(90^\\circ\\).\nIn the Venn diagram this is where the Kite and Rectangle ovals overlap.\n**Answer:** Yes, a square."
+  },
+  {
+    "ref": "FiO 4.3 Q4 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "Draw a Venn diagram showing the set of parallelograms, kites, rhombuses, rectangles, and squares. Then, answer the following question.",
+    "setLabel": "FiO 4.3 Q4",
+    "stem": "Is every kite a rhombus? If not, what is the correct relationship between these two types of quadrilaterals?",
+    "solution": "A kite needs only two pairs of equal neighbouring sides. For example, sides 6, 6, 9, 9 make a kite that is not a rhombus.\nA rhombus has all four sides equal, so it always has these two pairs.\n**Answer:** No. Every rhombus is a kite, but not every kite is a rhombus."
+  },
+  {
+    "ref": "FiO 4.3 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "MODERATE",
+    "context": "In the figure, \\(O\\) lies on the side \\(AI\\), \\(\\angle ORI = 30^\\circ\\) and \\(PR = RS = 5 \\text{ cm}\\).",
+    "stem": "If \\(PAIR\\) and \\(RODS\\) are two rectangles, find \\(\\angle IOD\\).",
+    "solution": "In \\(\\triangle RIO\\), \\(\\angle I = 90^\\circ\\) (corner of rectangle \\(PAIR\\)) and \\(\\angle ORI = 30^\\circ\\).\nSo \\(\\angle ROI = 180^\\circ - 90^\\circ - 30^\\circ = 60^\\circ\\).\n\\(\\angle ROD = 90^\\circ\\) (corner of rectangle \\(RODS\\)).\n\\(\\angle IOD = \\angle ROD - \\angle ROI = 90^\\circ - 60^\\circ = 30^\\circ\\).\n**Answer:** \\(\\angle IOD = 30^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.3 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "MODERATE",
+    "stem": "Construct a square with diagonal 6 cm without using a protractor.",
+    "solution": "The diagonals of a square are equal and bisect each other at right angles.\n1. Draw \\(AC = 6 \\text{ cm}\\).\n2. With centres \\(A\\) and \\(C\\) and a radius more than 3 cm, draw arcs above and below \\(AC\\). Join the crossing points. This line cuts \\(AC\\) at its midpoint \\(O\\) at \\(90^\\circ\\).\n3. With centre \\(O\\) and radius 3 cm, cut this line at \\(B\\) and \\(D\\).\n4. Join \\(AB\\), \\(BC\\), \\(CD\\) and \\(DA\\).\n**Answer:** \\(ABCD\\) is a square with diagonal 6 cm."
+  },
+  {
+    "ref": "FiO 4.3 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "HARD",
+    "context": "In Figure (a), \\(CASE\\) is a square and \\(U\\), \\(V\\), \\(W\\), \\(X\\) are the midpoints of its sides. Figure (b) shows another square inside a square.",
+    "stem": "\\(CASE\\) is a square. The points \\(U\\), \\(V\\), \\(W\\) and \\(X\\) are the midpoints of the sides of the square. What type of quadrilateral is \\(UVWX\\)? Find this by using geometric reasoning, as well as by construction and measurement. Find other ways of constructing a square within a square such that the vertices of the inner square lie on the sides of the outer square, as shown in Figure (b).",
+    "solution": "**Reasoning:** each corner triangle, such as \\(UCV\\), has two sides equal to half the side of the square, with a \\(90^\\circ\\) angle between them.\nSo the four corner triangles are congruent by SAS. Hence \\(UV = VW = WX = XU\\).\nEach corner triangle is isosceles and right angled, so its other angles are \\(45^\\circ\\).\nAt \\(U\\), on the straight line \\(CA\\): \\(\\angle VUX = 180^\\circ - 45^\\circ - 45^\\circ = 90^\\circ\\). The same holds at \\(V\\), \\(W\\) and \\(X\\).\n**Measurement:** drawing it shows four equal sides and four angles of \\(90^\\circ\\).\n**Other ways:** go round the outer square and mark a point on each side at the same distance from the corner just passed. Join the four points. Any distance less than the side works.\n**Answer:** \\(UVWX\\) is a square. Marking equal distances on the four sides, going round in one direction, always gives an inner square."
+  },
+  {
+    "ref": "FiO 4.3 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "MODERATE",
+    "stem": "If a quadrilateral has four equal sides and one angle of \\(90^\\circ\\), will it be a square? Find the answer using geometric reasoning as well as by construction and measurement.",
+    "solution": "Four equal sides make it a rhombus.\nIn a rhombus, opposite angles are equal, so the angle opposite the \\(90^\\circ\\) angle is also \\(90^\\circ\\).\nNeighbouring angles add up to \\(180^\\circ\\), so the other two angles are \\(180^\\circ - 90^\\circ = 90^\\circ\\) each.\n**Construction:** draw two 5 cm sides at \\(90^\\circ\\). With radius 5 cm, cut arcs from their free ends to get the fourth corner. Measuring shows every angle is \\(90^\\circ\\).\n**Answer:** Yes, it is a square."
+  },
+  {
+    "ref": "FiO 4.3 Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "What type of a quadrilateral is one in which the opposite sides are equal? Justify your answer.",
+    "solution": "Let \\(ABCD\\) have \\(AB = CD\\) and \\(BC = DA\\). Join \\(AC\\).\nIn \\(\\triangle ABC\\) and \\(\\triangle CDA\\): \\(AB = CD\\), \\(BC = DA\\), and \\(AC\\) is common.\nSo \\(\\triangle ABC \\cong \\triangle CDA\\) by SSS.\nThen \\(\\angle BAC = \\angle DCA\\). These are alternate angles, so \\(AB \\parallel DC\\).\nAlso \\(\\angle BCA = \\angle DAC\\), so \\(BC \\parallel AD\\).\n**Answer:** It is a parallelogram."
+  },
+  {
+    "ref": "FiO 4.3 Q10",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Their Angle Sum",
+    "difficulty": "MODERATE",
+    "context": "In quadrilateral \\(ABCD\\), the corner \\(D\\) points inwards, as shown.",
+    "stem": "Will the sum of the angles in a quadrilateral such as the one shown also be \\(360^\\circ\\)? Find the answer using geometric reasoning as well as by constructing this figure and measuring.",
+    "solution": "Join \\(BD\\). It lies inside the figure and cuts it into two triangles, \\(ABD\\) and \\(CBD\\).\nThe angles of each triangle add up to \\(180^\\circ\\).\nTogether the angles of the two triangles make up \\(\\angle A\\), \\(\\angle B\\), \\(\\angle C\\) and the angle at \\(D\\) inside the figure, which is more than \\(180^\\circ\\).\nSo the sum is \\(180^\\circ + 180^\\circ = 360^\\circ\\).\n**Construction:** draw such a shape and measure. At \\(D\\), measure the smaller angle outside the figure and subtract it from \\(360^\\circ\\). The four angles again total \\(360^\\circ\\).\n**Answer:** Yes, the sum is \\(360^\\circ\\)."
+  },
+  {
+    "ref": "FiO 4.3 Q11 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "EASY",
+    "context": "State whether the following statement is true or false. Justify your answer.",
+    "setLabel": "FiO 4.3 Q11",
+    "stem": "A quadrilateral whose diagonals are equal and bisect each other must be a square.",
+    "solution": "**False.**\nSuch a quadrilateral is always a rectangle.\nIt is a square only if the diagonals are also perpendicular.\nFor example, a rectangle with sides 3 cm and 4 cm has equal diagonals that bisect each other, but it is not a square."
+  },
+  {
+    "ref": "FiO 4.3 Q11 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Their Angle Sum",
+    "difficulty": "EASY",
+    "context": "State whether the following statement is true or false. Justify your answer.",
+    "setLabel": "FiO 4.3 Q11",
+    "stem": "A quadrilateral having three right angles must be a rectangle.",
+    "solution": "**True.**\nThe four angles add up to \\(360^\\circ\\).\nThe fourth angle is \\(360^\\circ - 270^\\circ = 90^\\circ\\).\nWith all angles \\(90^\\circ\\), it is a rectangle."
+  },
+  {
+    "ref": "FiO 4.3 Q11 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "State whether the following statement is true or false. Justify your answer.",
+    "setLabel": "FiO 4.3 Q11",
+    "stem": "A quadrilateral whose diagonals bisect each other must be a parallelogram.",
+    "solution": "**True.**\nLet the diagonals \\(AC\\) and \\(BD\\) bisect each other at \\(O\\).\n\\(\\triangle AOB \\cong \\triangle COD\\) by SAS, so \\(\\angle OAB = \\angle OCD\\). These are alternate angles, so \\(AB \\parallel CD\\).\nIn the same way, \\(\\triangle AOD \\cong \\triangle COB\\) gives \\(AD \\parallel BC\\)."
+  },
+  {
+    "ref": "FiO 4.3 Q11 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "MODERATE",
+    "context": "State whether the following statement is true or false. Justify your answer.",
+    "setLabel": "FiO 4.3 Q11",
+    "stem": "A quadrilateral whose diagonals are perpendicular to each other must be a rhombus.",
+    "solution": "**False.**\nA kite that is not a rhombus also has perpendicular diagonals.\nThe diagonals of a rhombus must also bisect each other."
+  },
+  {
+    "ref": "FiO 4.3 Q11 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "State whether the following statement is true or false. Justify your answer.",
+    "setLabel": "FiO 4.3 Q11",
+    "stem": "A quadrilateral in which the opposite angles are equal must be a parallelogram.",
+    "solution": "**True.**\nLet \\(\\angle A = \\angle C = x\\) and \\(\\angle B = \\angle D = y\\).\n\\(2x + 2y = 360^\\circ\\), so \\(x + y = 180^\\circ\\).\nSo \\(\\angle A + \\angle B = 180^\\circ\\), which gives \\(AD \\parallel BC\\).\nAlso \\(\\angle A + \\angle D = 180^\\circ\\), which gives \\(AB \\parallel DC\\)."
+  },
+  {
+    "ref": "FiO 4.3 Q11 (vi)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rectangles and Their Diagonals",
+    "difficulty": "EASY",
+    "context": "State whether the following statement is true or false. Justify your answer.",
+    "setLabel": "FiO 4.3 Q11",
+    "stem": "A quadrilateral in which all the angles are equal is a rectangle.",
+    "solution": "**True.**\nThe four equal angles add up to \\(360^\\circ\\).\nSo each is \\(360^\\circ \\div 4 = 90^\\circ\\).\nA quadrilateral with all angles \\(90^\\circ\\) is a rectangle."
+  },
+  {
+    "ref": "FiO 4.3 Q11 (vii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kites and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "State whether the following statement is true or false. Justify your answer.",
+    "setLabel": "FiO 4.3 Q11",
+    "stem": "Isosceles trapeziums are parallelograms.",
+    "solution": "**False.**\nA parallelogram has both pairs of opposite sides parallel.\nIn a general isosceles trapezium only one pair is parallel. The two equal sides lean towards each other.\n(A rectangle is a special case that is both, but this is not true of every isosceles trapezium.)"
+  },
+  {
+    "ref": "WQ Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "EASY",
+    "context": "A sheet of paper is folded into half, and then once more into a quarter. A triangular crease is made at the corner of the quarter that is at the middle of the sheet. The figure shows the opened sheet.",
+    "stem": "Open the sheet. What is the shape formed by the creases?",
+    "solution": "The one straight crease appears in all four quarters of the sheet.\nSo the four pieces of crease are equal in length and join into a closed shape with four equal sides.\nIts diagonals lie along the two fold lines, so they are perpendicular and bisect each other.\n**Answer:** A rhombus (a square if the crease cuts equal lengths on both folds)."
+  },
+  {
+    "ref": "WQ Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombuses",
+    "difficulty": "MODERATE",
+    "context": "A sheet of paper is folded into half, and then once more into a quarter. A triangular crease is made at the corner of the quarter that is at the middle of the sheet. Opening the sheet gives creases as in the figure.",
+    "stem": "How would you fold the quarter paper to get the kinds of creases shown in the figure?",
+    "solution": "The picture shows rhombuses one inside another, with parallel sides.\nFold the sheet into a quarter and keep track of the corner that is at the middle of the sheet.\nMake a small triangular crease at that corner.\nThen make more creases at the same corner, each a little farther out and parallel to the first one.\n**Answer:** Make several parallel triangular creases at the middle corner, then open the sheet."
+  },
+  {
+    "ref": "WQ Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Squares",
+    "difficulty": "MODERATE",
+    "context": "A sheet of paper is folded into half, and then once more into a quarter. A triangular crease is made at the corner of the quarter that is at the middle of the sheet.",
+    "stem": "How would you fold the quarter paper such that a square is formed?",
+    "solution": "The two fold lines become the diagonals of the shape.\nFor a square the diagonals must be equal.\nSo on the quarter sheet, mark points at the same distance from the middle corner along both folded edges, say 3 cm.\nFold along the line joining these two points. This crease makes \\(45^\\circ\\) with each folded edge.\n**Answer:** Crease the corner so that it cuts equal lengths on both folded edges, then open the sheet."
+  }
+]

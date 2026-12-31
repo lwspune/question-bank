@@ -85,7 +85,7 @@ async function main() {
       .select("id, options!inner(is_correct)")
       .eq("exam_id", ch.examId)
       .eq("source_file", ch.sourceFile)
-      .eq("question_format", "mcq")
+      .in("question_format", ["mcq", "msq"])
       .eq("options.is_correct", true);
     if (mErr) throw new Error(`mcq lookup failed: ${mErr.message}`);
     const ids = (mcqIds ?? []).map((r) => (r as { id: string }).id);

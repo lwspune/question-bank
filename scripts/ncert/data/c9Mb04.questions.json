@@ -1,0 +1,806 @@
+[
+  {
+    "ref": "IT p.51 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tiling the Plane",
+    "difficulty": "MODERATE",
+    "stem": "Can we use any given quadrilateral to tile the plane? If not, which quadrilaterals can be used and which cannot?",
+    "solution": "The idea: the four angles of every quadrilateral add up to \\(360^\\circ\\), which is exactly one full turn.\nGive a copy of the quadrilateral a half turn about the midpoint of one side. It fits along that side with no gap.\nKeep doing this on every side.\nAt each corner point, the four different angles come together, so they fill \\(360^\\circ\\).\nEqual sides always meet, so the copies fit exactly.\nThis works for convex and non-convex quadrilaterals.\n**Answer:** Yes. Every quadrilateral, of any shape, can tile the plane."
+  },
+  {
+    "ref": "IT p.52 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "MODERATE",
+    "stem": "Informally, a quadrilateral is a figure with four straight sides, as in the first figure ABCD. But consider the other six figures: the five plane figures NOPE, SILY, DART, CUTS, OPENS and the non-planar BENT. Should we call all these quadrilaterals? If you answer 'no' for any of them, how will you define a quadrilateral so that such a figure is excluded?",
+    "solution": "**Answer:** No. Only ABCD and DART are usual quadrilaterals.\n\n| Figure | Quadrilateral? | Reason |\n|---|---|---|\n| NOPE | No | E, P and O are on one line, so it looks like a triangle |\n| SILY | No | S, L and Y are on one line, and two sides overlap |\n| DART | Yes | It has a dent at D, but the sides meet only at corners |\n| CUTS | Usually no | Two of its sides cross each other |\n| OPENS | No | It is not closed and has five corner points |\n| BENT | No | Its four points are not in one plane |\n\nSo take four different points A, B, C, D in one plane, with no three on a line. Join AB, BC, CD and DA.\nThe figure is a quadrilateral if the sides meet only at the corners."
+  },
+  {
+    "ref": "IT p.53 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "EASY",
+    "context": "A triangle ABC is made of the points on the segments AB, BC and CA, provided A, B and C are not on one line.",
+    "stem": "Can we similarly define a quadrilateral ABCD?",
+    "solution": "**Answer:** Yes, but we need more care than for a triangle.\nLet A, B, C, D be four different points in one plane, with no three of them on a line.\nThe segments AB, BC, CD and DA form quadrilateral ABCD if every point on them, other than A, B, C and D, lies on exactly one of these segments.\nThe last condition stops two sides from crossing each other."
+  },
+  {
+    "ref": "IT p.53 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "MODERATE",
+    "context": "CUTS is a figure made of the four segments CU, UT, TS and SC, in which two of the segments cross each other.",
+    "stem": "Can you come up with a definition that rules out self-intersecting quadrilaterals like CUTS?",
+    "solution": "In a figure like CUTS, two sides cross. The crossing point lies on two sides at once.\n**Answer:** Require that every point of the figure, other than the four corners, lies on exactly one side."
+  },
+  {
+    "ref": "IT p.53 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "MODERATE",
+    "context": "OPENS is an open figure made of the four segments OP, PE, EN and NS. The points O and S are not joined.",
+    "stem": "Can you see how to rule out figures like OPENS?",
+    "solution": "OPENS has five points O, P, E, N, S, and its two ends O and S are not joined.\n**Answer:** Ask for exactly four points A, B, C, D, and for exactly the four segments AB, BC, CD and DA.\nThe last segment DA joins back to the first point, so the figure is closed."
+  },
+  {
+    "ref": "IT p.54 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "MODERATE",
+    "stem": "Quadrilateral ABCD can also be denoted as BCDA, CDAB, DABC, DCBA, ADCB, BADC or CBAD but not by any other sequence of vertices. Why?",
+    "solution": "The idea: the name must list the corners in the order we meet them while walking round the figure.\nThe sides of ABCD are AB, BC, CD and DA.\nWe may start at any of the 4 corners and walk in either of 2 directions. That gives \\(4 \\times 2 = 8\\) names.\nA name like ACBD would say that AC and BD are sides. They are diagonals, so it is a different figure.\n**Answer:** Only these 8 orders keep the same four sides."
+  },
+  {
+    "ref": "IT p.55 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "EASY",
+    "stem": "4-gons that do not fit your mental image of a quadrilateral may look strange. Do we really need to care about, e.g., self-intersecting 4-gons?",
+    "solution": "**Answer:** Yes, because they occur in real life.\nA 4-bar linkage is a machine made of four bars joined at their ends.\nSome ends are fixed and the others are free to turn.\nAs it moves, the bars can form convex, non-convex and self-intersecting shapes.\nSo engineers have to take all these shapes into account."
+  },
+  {
+    "ref": "ES 12.1 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "EASY",
+    "context": "Let ABCD be a quadrilateral.",
+    "setLabel": "ES 12.1 Q1",
+    "stem": "List all sides of ABCD adjacent to side AB. List all sides opposite to AB.",
+    "solution": "Adjacent sides share an end point. Opposite sides do not.\nBC shares the point B with AB. DA shares the point A with AB.\nCD shares no point with AB.\n**Answer:** Adjacent to AB: BC and DA. Opposite to AB: CD."
+  },
+  {
+    "ref": "ES 12.1 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "EASY",
+    "context": "Let ABCD be a quadrilateral.",
+    "setLabel": "ES 12.1 Q1",
+    "stem": "List all angles of ABCD adjacent to \\(\\angle A\\). List all angles opposite to \\(\\angle A\\).",
+    "solution": "Adjacent angles are at the two ends of one side.\nB and D are each joined to A by a side. C is not.\n**Answer:** Adjacent to \\(\\angle A\\): \\(\\angle B\\) and \\(\\angle D\\). Opposite to \\(\\angle A\\): \\(\\angle C\\)."
+  },
+  {
+    "ref": "ES 12.1 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "EASY",
+    "context": "Let ABCD be a quadrilateral.",
+    "setLabel": "ES 12.1 Q1",
+    "stem": "Define a pair of opposite sides and a pair of opposite angles without using the names of the vertices.",
+    "solution": "**Answer:**\nTwo sides of a quadrilateral are opposite sides if they have no end point in common.\nTwo angles of a quadrilateral are opposite angles if their vertices are not joined by a side."
+  },
+  {
+    "ref": "ES 12.1 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "HARD",
+    "stem": "You have used internal angles of quadrilaterals, but they too require an exact definition, just like how we gave one for a quadrilateral. Precisely define the internal angle of a quadrilateral at a given vertex. Your answer should work for a non-convex quadrilateral too. (Hint: use the opposite vertex as well.)",
+    "solution": "The idea: at a dent, the inside of the figure is on the bigger side of the angle. The opposite vertex helps us find the dent.\nTake quadrilateral ABCD and the vertex A. The opposite vertex is C.\nThe sides AB and AD make an angle \\(\\angle BAD\\) that is less than \\(180^\\circ\\).\nA is a dent exactly when A lies inside the triangle BCD.\n**Answer:** If A lies inside triangle BCD, the internal angle at A is \\(360^\\circ - \\angle BAD\\). Otherwise it is \\(\\angle BAD\\).\nThe same rule works at B, C and D."
+  },
+  {
+    "ref": "ES 12.1 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "HARD",
+    "stem": "In a quadrilateral ABCD, suppose \\(AB \\parallel DC\\). Can ABCD be non-convex? What if we instead assume \\(AB = CD\\)? What if we instead assume \\(\\angle A = \\angle C\\)?",
+    "solution": "**Case 1:** \\(AB \\parallel DC\\).\nAD is a transversal, so \\(\\angle A + \\angle D = 180^\\circ\\). So both are less than \\(180^\\circ\\).\nBC is a transversal, so \\(\\angle B + \\angle C = 180^\\circ\\). So both are less than \\(180^\\circ\\).\nNo angle can be more than \\(180^\\circ\\). So ABCD cannot be non-convex.\n**Case 2:** \\(AB = CD\\).\nIt can be non-convex. Take a triangle ABC with a right angle at A, \\(AB = 5\\) cm and \\(AC = 10\\) cm.\nChoose D inside the triangle, 1 cm from the side AC, with \\(CD = 5\\) cm.\nThen \\(CD = AB\\) and there is a dent at D.\n**Case 3:** \\(\\angle A = \\angle C\\).\nIt can be non-convex. Take an arrowhead shape, symmetric about the line BD, with the dent at D.\nThe two side corners A and C are mirror images, so \\(\\angle A = \\angle C\\).\n**Answer:** No for parallel sides. Yes for equal sides. Yes for equal opposite angles."
+  },
+  {
+    "ref": "ES 12.1 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "HARD",
+    "stem": "Consider three non-collinear points A, B, C and draw the lines AB, BC, CA. For every possible location of point D in the plane outside these lines, decide if ABCD is self-intersecting, non-convex, or convex. (Hint: the three lines divide the plane into 7 regions.)",
+    "solution": "Draw triangle ABC and extend its sides. There are 7 regions.\nIn quadrilateral ABCD, the point D is joined to C and to A.\n\n| Where D lies | ABCD is |\n|---|---|\n| Inside triangle ABC | non-convex, with the dent at D |\n| Across side CA only (opposite B) | convex |\n| Across side AB only (opposite C) | self-intersecting, CD crosses AB |\n| Across side BC only (opposite A) | self-intersecting, DA crosses BC |\n| In the corner region beyond vertex A | non-convex, with the dent at A |\n| In the corner region beyond vertex B | non-convex, with the dent at B |\n| In the corner region beyond vertex C | non-convex, with the dent at C |\n\n**Answer:** Convex in 1 region, self-intersecting in 2 regions and non-convex in 4 regions."
+  },
+  {
+    "ref": "ES 12.1 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "MODERATE",
+    "stem": "Can a quadrilateral be both self-intersecting and non-planar?",
+    "solution": "In a self-intersecting quadrilateral, two opposite sides cross at a point.\nTwo lines that cross lie in one plane.\nThat plane contains both sides, so it contains all four end points A, B, C and D.\nSo the quadrilateral is planar.\n**Answer:** No. A self-intersecting quadrilateral is always planar."
+  },
+  {
+    "ref": "IT p.59 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tests for Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "Theorem 3: if the opposite angles of a quadrilateral are equal, then it is a parallelogram.",
+    "stem": "The angles of a quadrilateral add up to \\(360^\\circ\\). Therefore, if the opposite angles are equal, what can we say about adjacent angles? Is the converse of your answer true? Conclude that Theorem 3 can also be stated as follows. \"If each pair of adjacent angles in a quadrilateral ABCD ... then ABCD is a parallelogram.\" Fill in the blank.",
+    "solution": "Let \\(\\angle A = \\angle C = x\\) and \\(\\angle B = \\angle D = y\\).\nThen \\(2x + 2y = 360^\\circ\\), so \\(x + y = 180^\\circ\\).\nSo each pair of adjacent angles adds up to \\(180^\\circ\\).\nConverse: suppose \\(\\angle A + \\angle B = 180^\\circ\\) and \\(\\angle B + \\angle C = 180^\\circ\\). Then \\(\\angle A = \\angle C\\).\nIn the same way \\(\\angle B = \\angle D\\). So the converse is true.\n**Answer:** \"If each pair of adjacent angles in a quadrilateral ABCD **adds up to** \\(180^\\circ\\), then ABCD is a parallelogram.\""
+  },
+  {
+    "ref": "IT p.59 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tests for Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "In a quadrilateral ABCD, \\(AB \\parallel DC\\) and \\(AB = DC\\). We want to prove that ABCD is a parallelogram.",
+    "stem": "Let E be the intersection point of the diagonals AC and BD. Why must the diagonals intersect?",
+    "solution": "Since \\(AB \\parallel DC\\), we get \\(\\angle A + \\angle D = 180^\\circ\\) and \\(\\angle B + \\angle C = 180^\\circ\\).\nSo every angle of ABCD is less than \\(180^\\circ\\). This means ABCD is convex.\n**Answer:** The diagonals of a convex quadrilateral always cross each other, so AC and BD meet at a point."
+  },
+  {
+    "ref": "ES 12.2 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "EASY",
+    "context": "True or false?",
+    "setLabel": "ES 12.2 Q1",
+    "stem": "A parallelogram with a right angle is a rectangle.",
+    "solution": "Adjacent angles of a parallelogram add up to \\(180^\\circ\\). So the angles next to the right angle are \\(90^\\circ\\).\nOpposite angles are equal, so the fourth angle is also \\(90^\\circ\\).\n**Answer:** True."
+  },
+  {
+    "ref": "ES 12.2 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "EASY",
+    "context": "True or false?",
+    "setLabel": "ES 12.2 Q1",
+    "stem": "A rhombus with perpendicular diagonals is a square.",
+    "solution": "The diagonals of every rhombus are perpendicular.\nA rhombus with angles \\(60^\\circ\\) and \\(120^\\circ\\) has perpendicular diagonals but is not a square.\n**Answer:** False."
+  },
+  {
+    "ref": "ES 12.2 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "EASY",
+    "context": "True or false?",
+    "setLabel": "ES 12.2 Q1",
+    "stem": "If the diagonals of a parallelogram are equal, then it is a rectangle.",
+    "solution": "In parallelogram ABCD, let \\(AC = BD\\). Also \\(AD = BC\\) and AB is common.\nSo \\(\\triangle DAB \\cong \\triangle CBA\\) by SSS. So \\(\\angle A = \\angle B\\).\nBut \\(\\angle A + \\angle B = 180^\\circ\\), so each is \\(90^\\circ\\).\n**Answer:** True."
+  },
+  {
+    "ref": "ES 12.2 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "MODERATE",
+    "stem": "The diagonal AC of a parallelogram ABCD bisects \\(\\angle A\\). Show that it also bisects \\(\\angle C\\) and that ABCD is a rhombus.",
+    "solution": "Given: \\(\\angle DAC = \\angle BAC\\).\n\\(AB \\parallel DC\\), so \\(\\angle BAC = \\angle DCA\\) (alternate angles).\n\\(AD \\parallel BC\\), so \\(\\angle DAC = \\angle BCA\\) (alternate angles).\nSo \\(\\angle DCA = \\angle BCA\\). Hence AC bisects \\(\\angle C\\).\nAlso \\(\\angle DAC = \\angle DCA\\), so in triangle ADC we get \\(AD = DC\\).\nOpposite sides of a parallelogram are equal, so \\(AB = DC\\) and \\(BC = AD\\).\n**Answer:** All four sides are equal, so ABCD is a rhombus."
+  },
+  {
+    "ref": "ES 12.2 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "HARD",
+    "context": "The following questions examine converses of true properties. Answer them with Yes or No. If your answer is No, what extra condition can you add so that the answer becomes Yes?",
+    "setLabel": "ES 12.2 Q3",
+    "stem": "If the diagonals of a quadrilateral ABCD bisect its angles, must ABCD be a rhombus?",
+    "solution": "AC bisects \\(\\angle A\\) and \\(\\angle C\\). So \\(\\triangle ABC \\cong \\triangle ADC\\) by ASA.\nThis gives \\(AB = AD\\) and \\(CB = CD\\).\nBD bisects \\(\\angle B\\) and \\(\\angle D\\). So \\(\\triangle ABD \\cong \\triangle CBD\\) by ASA.\nThis gives \\(AB = CB\\).\nAll four sides are equal.\n**Answer:** Yes. ABCD must be a rhombus. (Here both diagonals must bisect the angles at both their ends.)"
+  },
+  {
+    "ref": "ES 12.2 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "MODERATE",
+    "context": "The following questions examine converses of true properties. Answer them with Yes or No. If your answer is No, what extra condition can you add so that the answer becomes Yes?",
+    "setLabel": "ES 12.2 Q3",
+    "stem": "If the diagonals of a quadrilateral ABCD bisect each other at right angles, must ABCD be a rhombus?",
+    "solution": "The diagonals bisect each other, so ABCD is a parallelogram.\nLet them meet at O. Then \\(\\triangle AOB \\cong \\triangle AOD\\) by SAS, since \\(BO = DO\\), AO is common and both angles are \\(90^\\circ\\).\nSo \\(AB = AD\\). A parallelogram with two adjacent sides equal has all sides equal.\n**Answer:** Yes. ABCD must be a rhombus."
+  },
+  {
+    "ref": "ES 12.2 Q3 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "MODERATE",
+    "context": "The following questions examine converses of true properties. Answer them with Yes or No. If your answer is No, what extra condition can you add so that the answer becomes Yes?",
+    "setLabel": "ES 12.2 Q3",
+    "stem": "If the diagonals of a quadrilateral ABCD are of equal length, must ABCD be a rectangle? (In the ancient Indian study of quadrilaterals, equality of diagonals was considered significant. Quadrilaterals were first classified according to whether their diagonals were equal or not, before considering equality of sides.)",
+    "solution": "A trapezium with equal non-parallel sides has equal diagonals, but it is not a rectangle.\nExtra condition: the diagonals also bisect each other.\nThen ABCD is a parallelogram with equal diagonals, and such a parallelogram is a rectangle.\n**Answer:** No. It becomes Yes if the diagonals also bisect each other."
+  },
+  {
+    "ref": "ES 12.2 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "HARD",
+    "stem": "Let ABCD be a parallelogram with \\(AB \\ne BC\\). Show that the pairwise intersection points of the four angle bisectors form the vertices of a rectangle (see the figure). Why did we assume \\(AB \\ne BC\\)?",
+    "solution": "Let the bisectors of \\(\\angle A\\) and \\(\\angle B\\) meet at P.\nAdjacent angles of a parallelogram give \\(\\angle A + \\angle B = 180^\\circ\\).\nSo \\(\\angle PAB + \\angle PBA = \\frac{1}{2}(\\angle A + \\angle B) = 90^\\circ\\).\nIn triangle APB this gives \\(\\angle APB = 90^\\circ\\).\nIn the same way, the other three triangles made by two bisectors at the ends of a side have a right angle.\nAt S and Q the angle of PQRS is vertically opposite to such a right angle. At R it is the right angle itself.\nSo PQRS has four right angles.\n**Answer:** PQRS is a rectangle.\nIf \\(AB = BC\\), then ABCD is a rhombus. Its diagonals are the angle bisectors. All four bisectors pass through one point, so no rectangle is formed."
+  },
+  {
+    "ref": "IT p.65 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "context": "Theorem 7: the line drawn through the midpoint of one side of a triangle and parallel to another side bisects the third side. In triangle ABC, P is on AB and Q is on AC.",
+    "stem": "In Grade 10, we will generalise Theorem 7 by dropping the condition that P is the midpoint of AB and assuming only that \\(PQ \\parallel BC\\). Can you guess the conclusion in this case? (Hint: the name of the more general theorem includes the word proportionality.)",
+    "solution": "When P is the midpoint, \\(AP : PB = 1 : 1\\) and \\(AQ : QC = 1 : 1\\).\nSo the natural guess is that the two ratios stay equal for any position of P.\n**Answer:** If \\(PQ \\parallel BC\\), then \\(\\dfrac{AP}{PB} = \\dfrac{AQ}{QC}\\). The line divides the two sides in the same ratio."
+  },
+  {
+    "ref": "IT p.66 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Medians and the Centroid",
+    "difficulty": "HARD",
+    "context": "In triangle ABC, P is the midpoint of AB and Q is the midpoint of AC. The medians CP and BQ meet at M, and line AM meets BC at X.",
+    "stem": "Give another proof of the Centroid Theorem using a clever construction that we will describe only partly and ask you to complete. Once again let M be the intersection point of the two medians CP and BQ. We want to show that the intersection point of line AM with side BC is the midpoint of BC. For this, extend AM up to a carefully chosen point S such that BSCM becomes a parallelogram. (Hint: To arrange \\(MC \\parallel BS\\), first note that PM and MC are along the same line. Now where should M be on segment AS? Does your placement of S also prove \\(MB \\parallel CS\\)?)",
+    "solution": "Choose S on line AM, beyond M, so that \\(MS = AM\\). Then M is the midpoint of AS.\nIn triangle ABS, P is the midpoint of AB and M is the midpoint of AS.\nBy the Midpoint Theorem, \\(PM \\parallel BS\\). So \\(MC \\parallel BS\\).\nIn triangle ACS, Q is the midpoint of AC and M is the midpoint of AS.\nSo \\(QM \\parallel CS\\), that is, \\(MB \\parallel CS\\).\nSo BSCM is a parallelogram. Its diagonals BC and MS bisect each other at X.\n**Answer:** X is the midpoint of BC, so the third median also passes through M.\nAlso \\(MX = \\frac{1}{2}MS = \\frac{1}{2}AM\\), so \\(AM : MX = 2 : 1\\)."
+  },
+  {
+    "ref": "ES 12.3 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "stem": "If P, Q, R are the midpoints of sides AB, AC, BC respectively of \\(\\triangle ABC\\), show that \\(\\triangle PQR\\) is congruent to \\(\\triangle QPA\\) and to two other triangles which you should identify.",
+    "solution": "By the Midpoint Theorem, \\(PQ = \\frac{1}{2}BC\\), \\(QR = \\frac{1}{2}AB\\) and \\(PR = \\frac{1}{2}AC\\).\nSo in \\(\\triangle PQR\\) and \\(\\triangle QPA\\): \\(PQ = QP\\), \\(QR = PA\\) and \\(RP = AQ\\).\nSo \\(\\triangle PQR \\cong \\triangle QPA\\) by SSS.\nIn the same way, SSS gives \\(\\triangle PQR \\cong \\triangle RBP\\) and \\(\\triangle PQR \\cong \\triangle CRQ\\).\n**Answer:** The other two triangles are RBP and CRQ. All four small triangles are congruent."
+  },
+  {
+    "ref": "ES 12.3 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "context": "P, Q, R are the midpoints of sides AB, AC, BC of \\(\\triangle ABC\\).",
+    "stem": "Suppose someone erases \\(\\triangle ABC\\), leaving only \\(\\triangle PQR\\) on the paper. Can you reconstruct \\(\\triangle ABC\\) from \\(\\triangle PQR\\)?",
+    "solution": "By the Midpoint Theorem, each side of ABC is parallel to a side of PQR.\nThrough P draw a line parallel to QR. This is the line AB.\nThrough Q draw a line parallel to PR. This is the line AC.\nThrough R draw a line parallel to PQ. This is the line BC.\n**Answer:** Yes. The three lines meet in pairs at A, B and C."
+  },
+  {
+    "ref": "ES 12.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "stem": "In \\(\\triangle ABC\\), let M and N be midpoints of AB and AC respectively. Let D be any point on BC. Show that MN bisects AD.",
+    "solution": "M and N are midpoints, so \\(MN \\parallel BC\\) by the Midpoint Theorem.\nLet MN cut AD at E. Then \\(ME \\parallel BD\\).\nIn \\(\\triangle ABD\\), the line through the midpoint M of AB, parallel to BD, bisects AD (converse of the Midpoint Theorem).\n**Answer:** \\(AE = ED\\), so MN bisects AD."
+  },
+  {
+    "ref": "ES 12.3 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "stem": "In a quadrilateral ABCD, suppose \\(AB \\parallel DC\\) and \\(AB \\ne CD\\). Suppose G and H are the midpoints of AC and BD respectively. Prove that \\(GH \\parallel AB\\). (Why did we assume \\(AB \\ne CD\\)?)",
+    "solution": "Let K be the midpoint of AD.\nIn \\(\\triangle ADC\\), K and G are midpoints, so \\(KG \\parallel DC\\).\nIn \\(\\triangle ABD\\), K and H are midpoints, so \\(KH \\parallel AB\\).\nSince \\(AB \\parallel DC\\), both KG and KH are parallel to AB and pass through K.\nOnly one line through K is parallel to AB. So K, H and G are on one line.\n**Answer:** \\(GH \\parallel AB\\).\nIf \\(AB = CD\\), then ABCD is a parallelogram. Its diagonals bisect each other, so G and H are the same point and there is no segment GH."
+  },
+  {
+    "ref": "ES 12.3 Q4 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "EASY",
+    "context": "Suppose the midpoints of sides AB, BC, CD and DA of a quadrilateral ABCD are P, Q, R and S respectively.",
+    "setLabel": "ES 12.3 Q4",
+    "stem": "Show that PR and QS bisect each other.",
+    "solution": "By the Midpoint Theorem for Quadrilaterals, PQRS is a parallelogram.\nPR and QS are the diagonals of this parallelogram.\n**Answer:** The diagonals of a parallelogram bisect each other, so PR and QS bisect each other."
+  },
+  {
+    "ref": "ES 12.3 Q4 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "HARD",
+    "context": "Suppose the midpoints of sides AB, BC, CD and DA of a quadrilateral ABCD are P, Q, R and S respectively.",
+    "setLabel": "ES 12.3 Q4",
+    "stem": "Show that if \\(AC = BD\\), then PR and QS are perpendicular. Is the converse true?",
+    "solution": "By the Midpoint Theorem, \\(PQ = \\frac{1}{2}AC\\) and \\(QR = \\frac{1}{2}BD\\).\nIf \\(AC = BD\\), then \\(PQ = QR\\). A parallelogram with adjacent sides equal is a rhombus.\nThe diagonals of a rhombus are perpendicular, so \\(PR \\perp QS\\).\nConverse: if \\(PR \\perp QS\\), the parallelogram PQRS has perpendicular diagonals, so it is a rhombus.\nThen \\(PQ = QR\\), so \\(AC = BD\\).\n**Answer:** PR and QS are perpendicular, and the converse is also true."
+  },
+  {
+    "ref": "ES 12.3 Q5 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "HARD",
+    "context": "Suppose PQRS is the Varignon parallelogram of ABCD, that is, P, Q, R, S are the midpoints of AB, BC, CD, DA.",
+    "setLabel": "ES 12.3 Q5",
+    "stem": "Copy only PQRS on another paper. Show how you will recreate a congruent copy \\(A'B'C'D'\\) of ABCD from PQRS. (Hint: How will you place vertex \\(A'\\)? How will you place \\(B'\\), \\(C'\\) and \\(D'\\)?)",
+    "solution": "Measure SA and PA on the original figure.\nStep 1: With centre S and radius SA, and centre P and radius PA, draw arcs. Mark \\(A'\\) where they cut, on the same side as A.\nStep 2: Join \\(A'P\\) and extend it to \\(B'\\) with \\(PB' = PA'\\).\nStep 3: Join \\(B'Q\\) and extend it to \\(C'\\) with \\(QC' = QB'\\).\nStep 4: Join \\(C'R\\) and extend it to \\(D'\\) with \\(RD' = RC'\\).\nStep 5: Join \\(D'A'\\).\n**Answer:** \\(A'B'C'D'\\) has P, Q, R, S as the midpoints of its sides and is a copy of ABCD."
+  },
+  {
+    "ref": "ES 12.3 Q5 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "HARD",
+    "context": "PQRS is the Varignon parallelogram of ABCD (P, Q, R, S are the midpoints of AB, BC, CD, DA). Only PQRS is copied. A quadrilateral \\(A'B'C'D'\\) is built from it like this: \\(A'\\) is placed so that \\(SA' = SA\\) and \\(PA' = PA\\), on the same side as A. Then \\(A'P\\) is extended to \\(B'\\) with \\(PB' = PA'\\), \\(B'Q\\) to \\(C'\\) with \\(QC' = QB'\\), \\(C'R\\) to \\(D'\\) with \\(RD' = RC'\\), and \\(D'\\) is joined to \\(A'\\).",
+    "setLabel": "ES 12.3 Q5",
+    "stem": "There are multiple ways to construct \\(A'B'C'D'\\) in (i). Justify why the quadrilateral \\(A'B'C'D'\\) you constructed is congruent to ABCD. You may need to show why S is collinear with the points \\(A'\\) and \\(D'\\) that you constructed, and similarly for P, Q and R. (Hint: Use congruence of triangles, for example \\(\\triangle SDR \\cong \\triangle SD'R\\).)",
+    "solution": "P, Q and R are midpoints of \\(A'B'\\), \\(B'C'\\) and \\(C'D'\\) by construction. So only S needs checking.\nLet S' be the midpoint of \\(D'A'\\). Then PQRS' is a parallelogram (Midpoint Theorem for Quadrilaterals).\nPQRS is also a parallelogram with the same three corners P, Q, R. So S' is the same point as S.\nSo S lies on \\(D'A'\\) and is its midpoint.\nNow \\(\\triangle SPA' \\cong \\triangle SPA\\) by SSS. So the angles at P agree.\nThen \\(\\triangle PQB' \\cong \\triangle PQB\\) by SAS, since \\(PB' = PB\\), PQ is common and the angles at P are equal.\nIn the same way, \\(\\triangle QRC' \\cong \\triangle QRC\\) and \\(\\triangle RSD' \\cong \\triangle RSD\\).\nSo all sides and all angles of \\(A'B'C'D'\\) match those of ABCD.\n**Answer:** \\(A'B'C'D'\\) is congruent to ABCD."
+  },
+  {
+    "ref": "ES 12.3 Q5 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "HARD",
+    "context": "Suppose PQRS is the Varignon parallelogram of ABCD, that is, P, Q, R, S are the midpoints of AB, BC, CD, DA.",
+    "setLabel": "ES 12.3 Q5",
+    "stem": "Show that if PQRS is a square, then AC and BD are perpendicular and equal. Prove the converse.",
+    "solution": "By the Midpoint Theorem, \\(PQ \\parallel AC\\) with \\(PQ = \\frac{1}{2}AC\\), and \\(QR \\parallel BD\\) with \\(QR = \\frac{1}{2}BD\\).\nIf PQRS is a square, then \\(PQ = QR\\), so \\(AC = BD\\).\nAlso \\(PQ \\perp QR\\). Since AC and BD are parallel to these, \\(AC \\perp BD\\).\nConverse: let \\(AC = BD\\) and \\(AC \\perp BD\\).\nThen \\(PQ = QR\\) and \\(PQ \\perp QR\\).\nPQRS is a parallelogram with two adjacent sides equal and a right angle.\n**Answer:** PQRS is a square exactly when AC and BD are equal and perpendicular."
+  },
+  {
+    "ref": "IT p.70 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tiling the Plane",
+    "difficulty": "MODERATE",
+    "context": "SOME is an irregular quadrilateral. Its four angles are labelled 1, 2, 3 and 4.",
+    "stem": "Suppose we have a tiling of the plane. Consider any vertex. As we go around this vertex and consider the angles made by consecutive lines, the total of these angles must be \\(360^\\circ\\). This suggests an idea. What if we take 4 copies of SOME and fit them together around a common point so that each angle is used once as we go around?",
+    "solution": "The four angles of a quadrilateral add up to \\(360^\\circ\\).\nSo if the 4 copies bring the angles 1, 2, 3 and 4 to one point, they fill the full turn exactly.\nThere is no gap and no overlap at that point.\nTo make the sides match, turn each next copy by \\(180^\\circ\\) about the midpoint of the shared side.\n**Answer:** The 4 copies fit perfectly around the point, and this can be repeated at every vertex to tile the plane."
+  },
+  {
+    "ref": "ES 12.4 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tiling the Plane",
+    "difficulty": "MODERATE",
+    "stem": "Justify why the plane cannot be tiled with a regular pentagon. (Hint: around any vertex of a tiling, the angles must total \\(360^\\circ\\).) (There are many ways to tile the plane using a suitable irregular pentagon. The most recent method was found in 2015.)",
+    "solution": "The angles of a pentagon add up to \\(540^\\circ\\). So each angle of a regular pentagon is \\(540^\\circ \\div 5 = 108^\\circ\\).\nAt a point where only corners meet, we need a whole number of \\(108^\\circ\\) angles to make \\(360^\\circ\\).\n\\(3 \\times 108^\\circ = 324^\\circ\\) leaves a gap, and \\(4 \\times 108^\\circ = 432^\\circ\\) overlaps.\nIf a corner touches the side of another tile, the corners must make \\(180^\\circ\\). \\(180 \\div 108\\) is not a whole number either.\n**Answer:** Regular pentagons cannot fit around a point, so they cannot tile the plane."
+  },
+  {
+    "ref": "ES 12.4 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tiling the Plane",
+    "difficulty": "MODERATE",
+    "stem": "Draw a non-convex 4-gon DART. Show how we can tile the plane with copies of DART. Both methods that we discussed earlier will work. Which do you prefer?",
+    "solution": "Draw an arrowhead DART with its dent at one corner.\n**Method 1 (half turns):** Mark the midpoint of one side. Turn a copy of DART by \\(180^\\circ\\) about this point. The copy fits along that side.\nRepeat this on every side of every new copy.\nAt each meeting point, the four different angles of DART come together and add to \\(360^\\circ\\).\n**Method 2 (grid):** Join the midpoints of DART to get its Varignon parallelogram. Draw a grid of this parallelogram and place copies of DART on it, as we do for a convex quadrilateral.\n**Answer:** Both methods tile the plane. I prefer the half turn method, because we only need to turn one cut-out again and again."
+  },
+  {
+    "ref": "EoC Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tiling the Plane",
+    "difficulty": "EASY",
+    "stem": "Using a fact about parallelograms, show how to tile the plane using any given triangle. (Hint: Can you use the parallelogram tiling in the introduction?)",
+    "solution": "Take triangle ABC. Turn a copy of it by \\(180^\\circ\\) about the midpoint of side BC.\nThe diagonals of the new four-sided figure bisect each other, so the two triangles together form a parallelogram.\nAny parallelogram tiles the plane: use two sets of equally spaced parallel lines.\n**Answer:** Tile the plane with this parallelogram, then cut every parallelogram along the same diagonal. The plane is now tiled with copies of the triangle."
+  },
+  {
+    "ref": "EoC Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "stem": "Mark the midpoint of the line drawn on the paper (see the figure), given that the horizontal lines are equally spaced. Justify your answer.",
+    "solution": "Call the ends of the slanting line A (upper end) and B (lower end).\nThe ends are 4 gaps apart, so the middle horizontal line is 2 gaps below A.\nMark the point M where this middle line cuts AB.\nJustify: draw a vertical line from A down to the line through B. It meets that line at C.\nThe middle horizontal line cuts AC at its midpoint and is parallel to CB.\nBy the converse of the Midpoint Theorem, it also bisects AB.\n**Answer:** The midpoint is where the line that is 2 gaps below A crosses AB."
+  },
+  {
+    "ref": "EoC Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Angle Sums, Diagonals and Side Lengths",
+    "difficulty": "HARD",
+    "stem": "You know that the sum of angles of a quadrilateral is \\(360^\\circ\\), even for a non-convex quadrilateral. (Recall the proof.) Now consider a self-intersecting quadrilateral ABCD, where AB and CD intersect at point E. Show that \\(\\angle A + \\angle B + \\angle C + \\angle D < 360^\\circ\\). Can you construct ABCD such that \\(\\angle A + \\angle B + \\angle C + \\angle D = 2^\\circ\\)?",
+    "solution": "The figure splits into two triangles, AED and BEC.\nIn \\(\\triangle AED\\): \\(\\angle A + \\angle D = 180^\\circ - \\angle AED\\).\nIn \\(\\triangle BEC\\): \\(\\angle B + \\angle C = 180^\\circ - \\angle BEC\\).\n\\(\\angle AED = \\angle BEC\\) (vertically opposite). Call it \\(x\\).\nSo the sum is \\(360^\\circ - 2x\\), which is less than \\(360^\\circ\\).\nFor a sum of \\(2^\\circ\\) we need \\(360 - 2x = 2\\), so \\(x = 179^\\circ\\).\nDraw two lines crossing at E so that \\(\\angle AED = 179^\\circ\\). Take \\(EA = EB = EC = ED = 5\\) cm, with A and B on opposite sides of E on one line, and C and D on opposite sides of E on the other.\n**Answer:** Each of the four angles is then \\(0.5^\\circ\\), and their sum is \\(2^\\circ\\)."
+  },
+  {
+    "ref": "EoC Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tests for Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "In a parallelogram ABCD, two points P and Q are taken on diagonal BD such that \\(DP = BQ\\) (see the figure). Show that APCQ is a parallelogram.",
+    "solution": "Let the diagonals AC and BD meet at O.\nThe diagonals of a parallelogram bisect each other, so \\(OA = OC\\) and \\(OB = OD\\).\n\\(OP = OD - DP\\) and \\(OQ = OB - BQ\\).\nSince \\(OD = OB\\) and \\(DP = BQ\\), we get \\(OP = OQ\\).\nSo the diagonals AC and PQ of APCQ bisect each other.\n**Answer:** APCQ is a parallelogram."
+  },
+  {
+    "ref": "EoC Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "context": "The cutout is a triangle ABC with a right angle at B.",
+    "stem": "A right-triangle shaped cutout of a paper is folded such that point A touches point B (see the figure). Show that the crease line can be used to find the midpoint of not only AB but also that of AC.",
+    "solution": "Folding A onto B makes the crease the perpendicular bisector of AB.\nSo the crease cuts AB at its midpoint M, and it is perpendicular to AB.\nBC is also perpendicular to AB, since the angle at B is \\(90^\\circ\\).\nSo the crease is parallel to BC.\nA line through the midpoint of AB, parallel to BC, bisects AC (converse of the Midpoint Theorem).\n**Answer:** The crease cuts AB and AC at their midpoints."
+  },
+  {
+    "ref": "EoC Q6 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Medians and the Centroid",
+    "difficulty": "HARD",
+    "context": "Draw medians AP, BQ and CR of \\(\\triangle ABC\\), meeting in a common point M.",
+    "setLabel": "EoC Q6",
+    "stem": "Cut along each median to get 6 triangles. Show with justification how to assemble the 6 pieces into 3 congruent triangles! (Hint: Align \\(\\triangle MPB\\) and \\(\\triangle MPC\\) along equal sides PB and PC, matching P with itself and B with C.) Prove that you get a triangle. What are its side lengths?",
+    "solution": "Turn \\(\\triangle MPC\\) by \\(180^\\circ\\) about P. Then C goes to B, P stays, and M goes to a point M'.\n\\(\\angle MPB + \\angle MPC = 180^\\circ\\), so M, P and M' are on one straight line.\nSo the two pieces make one triangle MBM'.\nIts sides are: \\(MB = \\frac{2}{3}BQ\\) (the centroid divides a median \\(2:1\\)), \\(BM' = CM = \\frac{2}{3}CR\\) and \\(MM' = 2MP = \\frac{2}{3}AP\\).\nDo the same with the two pieces on side CA and the two on side AB.\nEach new triangle has sides equal to two thirds of the three medians.\n**Answer:** The three triangles are congruent (SSS), with sides \\(\\frac{2}{3}AP\\), \\(\\frac{2}{3}BQ\\) and \\(\\frac{2}{3}CR\\)."
+  },
+  {
+    "ref": "EoC Q6 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Medians and the Centroid",
+    "difficulty": "HARD",
+    "context": "AP, BQ and CR are the medians of \\(\\triangle ABC\\), meeting at M. In step (i), \\(\\triangle MPC\\) is turned by \\(180^\\circ\\) about P (M goes to M'), giving triangle BMM'. The other two pairs of pieces give two triangles congruent to it, each with sides \\(\\frac{2}{3}\\) of the medians of ABC.",
+    "setLabel": "EoC Q6",
+    "stem": "Repeat the procedure with each of the 3 assembled triangles you got in (i). Show that each of the resulting 9 triangles has sides \\(\\dfrac{AB}{3}\\), \\(\\dfrac{BC}{3}\\) and \\(\\dfrac{AC}{3}\\).",
+    "solution": "Take the triangle BMM'. By (i), the new pieces have sides equal to \\(\\frac{2}{3}\\) of its medians. So we find its medians.\n1) P is the midpoint of MM', so BP is a median: \\(BP = \\frac{1}{2}BC\\).\n2) The diagonals MM' and BC of BMCM' bisect each other, so BMCM' is a parallelogram. Let N be the midpoint of BM'. Then BN is parallel and equal to \\(\\frac{1}{2}CM = RM\\). So BNMR is a parallelogram, and \\(MN = BR = \\frac{1}{2}AB\\).\n3) Let L be the midpoint of BM. Since \\(BM = 2MQ\\), we get \\(LQ = BM = CM'\\), and \\(LQ \\parallel CM'\\). So LQCM' is a parallelogram and \\(M'L = CQ = \\frac{1}{2}AC\\).\nSo the medians of BMM' are half of BC, AB and AC.\nTwo thirds of these are \\(\\dfrac{BC}{3}\\), \\(\\dfrac{AB}{3}\\) and \\(\\dfrac{AC}{3}\\).\n**Answer:** The same holds for all three triangles, so each of the 9 triangles has sides \\(\\dfrac{AB}{3}\\), \\(\\dfrac{BC}{3}\\), \\(\\dfrac{AC}{3}\\)."
+  },
+  {
+    "ref": "EoC Q6 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Medians and the Centroid",
+    "difficulty": "HARD",
+    "setLabel": "EoC Q6",
+    "stem": "Naturally, we can next ask about the possibility of cutting a triangle and reassembling it into 2 congruent triangles. Can you solve this now? (Hint: Use median AP in \\(\\triangle ABC\\) and then a median of \\(\\triangle APB\\).)",
+    "solution": "Cut \\(\\triangle ABC\\) along the median AP. One piece is \\(\\triangle APC\\).\nIn \\(\\triangle APB\\), let R be the midpoint of AB. Cut along the median PR.\nTurn the piece PRB by \\(180^\\circ\\) about R. Then B goes to A, and P goes to P'.\nP, R and P' are on one line, so the two pieces form \\(\\triangle APP'\\).\nIts sides are: AP, \\(AP' = BP = PC\\), and \\(PP' = 2PR = AC\\) (Midpoint Theorem).\n**Answer:** \\(\\triangle APP' \\cong \\triangle PAC\\) by SSS. So 3 pieces give 2 congruent triangles."
+  },
+  {
+    "ref": "EoC Q7 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "context": "In a quadrilateral ABCD, suppose \\(AB \\parallel DC\\). Such an ABCD is called a trapezium. Let E be the midpoint of AD. A line drawn through E intersects side BC at F.",
+    "setLabel": "EoC Q7",
+    "stem": "If \\(EF \\parallel AB\\), then show that F is the midpoint of BC. Conclude that \\(EF = \\dfrac{AB + CD}{2}\\).",
+    "solution": "Join BD. Let it cut EF at G.\nIn \\(\\triangle ABD\\), \\(EG \\parallel AB\\) and E is the midpoint of AD. So G is the midpoint of BD and \\(EG = \\frac{1}{2}AB\\).\nIn \\(\\triangle BCD\\), \\(GF \\parallel DC\\) and G is the midpoint of BD. So F is the midpoint of BC and \\(GF = \\frac{1}{2}CD\\).\n\\(EF = EG + GF\\).\n**Answer:** F is the midpoint of BC and \\(EF = \\dfrac{AB + CD}{2}\\)."
+  },
+  {
+    "ref": "EoC Q7 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "context": "In a quadrilateral ABCD, suppose \\(AB \\parallel DC\\). Such an ABCD is called a trapezium. Let E be the midpoint of AD. A line drawn through E intersects side BC at F.",
+    "setLabel": "EoC Q7",
+    "stem": "If F is the midpoint of BC, then show that \\(EF \\parallel AB\\). There are at least two ways to solve this. Do it directly by using the midpoint M of BD and showing that EM and FM are the same lines. Or use (i) along with the same idea used in the second proof of the converse of the Midpoint Theorem. Which way do you think is simpler?",
+    "solution": "**First way:** Let M be the midpoint of BD.\nIn \\(\\triangle ABD\\), \\(EM \\parallel AB\\). In \\(\\triangle BCD\\), \\(MF \\parallel DC\\), and so \\(MF \\parallel AB\\).\nOnly one line through M is parallel to AB. So E, M, F are on one line, and \\(EF \\parallel AB\\).\n**Second way:** Draw the line through E parallel to AB. By (i), it meets BC at its midpoint, which is F.\nSo that line is EF, and \\(EF \\parallel AB\\).\n**Answer:** \\(EF \\parallel AB\\). The second way is simpler, as it uses (i) and needs no new point."
+  },
+  {
+    "ref": "EoC Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tests for Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "The diagonals AC and BD of a parallelogram ABCD intersect at O. A line through O meets AB and CD at points P and Q respectively. Show that O is the midpoint of PQ. (Multiple proofs are possible. Which is the simplest?)",
+    "solution": "In \\(\\triangle AOP\\) and \\(\\triangle COQ\\):\n\\(AO = CO\\), since the diagonals bisect each other.\n\\(\\angle AOP = \\angle COQ\\) (vertically opposite).\n\\(\\angle OAP = \\angle OCQ\\) (alternate angles, \\(AB \\parallel CD\\)).\nSo \\(\\triangle AOP \\cong \\triangle COQ\\) by ASA.\n**Answer:** \\(OP = OQ\\), so O is the midpoint of PQ. This congruence is the simplest proof."
+  },
+  {
+    "ref": "EoC Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "stem": "ABCD is a trapezium with parallel sides \\(AD = 3\\) cm and \\(BC = 5\\) cm. E and F are the midpoints of the non-parallel sides. Find the ratio of the areas of the 4-gons AEFD and EBCF.",
+    "solution": "The line joining the midpoints of the non-parallel sides is parallel to AD and BC.\n\\(EF = \\dfrac{3 + 5}{2} = 4\\) cm.\nE is the midpoint of AB, so both small trapeziums have the same height \\(h\\).\nArea of AEFD \\(= \\frac{1}{2}(3 + 4)h = \\frac{7h}{2}\\).\nArea of EBCF \\(= \\frac{1}{2}(4 + 5)h = \\frac{9h}{2}\\).\n**Answer:** The ratio is \\(7 : 9\\)."
+  },
+  {
+    "ref": "EoC Q10 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "HARD",
+    "context": "Consider 4 points A, B, C, D in the plane with no three collinear. Some answers may require you to consider different cases, depending on how the points are positioned in the plane.",
+    "setLabel": "EoC Q10",
+    "stem": "How many different quadrilaterals do they form if the quadrilateral is allowed to be self-intersecting or non-convex?",
+    "solution": "A quadrilateral is fixed by which pairs of points are its two diagonals.\nThe 4 points can be split into two pairs in 3 ways: (AB, CD), (AC, BD) and (AD, BC).\nThese give the quadrilaterals ACBD, ABCD and ABDC.\n**Answer:** 3 different quadrilaterals."
+  },
+  {
+    "ref": "EoC Q10 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Quadrilaterals and Convexity",
+    "difficulty": "HARD",
+    "context": "Consider 4 points A, B, C, D in the plane with no three collinear. Some answers may require you to consider different cases, depending on how the points are positioned in the plane.",
+    "setLabel": "EoC Q10",
+    "stem": "How many of these quadrilaterals are self-intersecting? How many are convex?",
+    "solution": "There are two cases.\n**Case 1:** The four points are the corners of a convex shape (none is inside the triangle of the other three).\nGoing round the outside gives 1 convex quadrilateral. The other 2 cross themselves.\n**Case 2:** One point lies inside the triangle formed by the other three.\nNo two of the joins can cross. All 3 quadrilaterals are non-convex.\n\n| Position of points | Self-intersecting | Convex | Non-convex |\n|---|---|---|---|\n| None inside the others' triangle | 2 | 1 | 0 |\n| One inside the others' triangle | 0 | 0 | 3 |\n\n**Answer:** Either 2 self-intersecting and 1 convex, or none self-intersecting and none convex."
+  },
+  {
+    "ref": "EoC Q11 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "context": "Suppose P is a point on side AB of \\(\\triangle ABC\\) and the line through P parallel to BC meets AC in point Q. Assume \\(AP = 1\\) and \\(AQ = \\sqrt{5}\\).",
+    "setLabel": "EoC Q11",
+    "stem": "If \\(PB = 2\\), find QC. (Hint: See the dotted line.)",
+    "solution": "Let M be the midpoint of PB. Then \\(AP = PM = MB = 1\\).\nDraw lines through M parallel to BC. It meets AC at N. This is the dotted line.\nP is the midpoint of AM and \\(PQ \\parallel MN\\), so Q is the midpoint of AN: \\(QN = AQ = \\sqrt{5}\\).\nIn the trapezium PQCB, M is the midpoint of PB and \\(MN \\parallel BC\\), so N is the midpoint of QC.\nSo \\(NC = QN = \\sqrt{5}\\).\n**Answer:** \\(QC = 2\\sqrt{5}\\)."
+  },
+  {
+    "ref": "EoC Q11 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "context": "Suppose P is a point on side AB of \\(\\triangle ABC\\) and the line through P parallel to BC meets AC in point Q. Assume \\(AP = 1\\) and \\(AQ = \\sqrt{5}\\).",
+    "setLabel": "EoC Q11",
+    "stem": "If \\(PB = \\dfrac{1}{3}\\), find QC. (Hint: See the dotted lines.)",
+    "solution": "Cut AP into 3 equal parts, each \\(\\frac{1}{3}\\). Then AB has 4 equal parts, each \\(\\frac{1}{3}\\).\nDraw lines through the cut points parallel to BC (the dotted lines).\nEqual parts on AB give equal parts on AC. This is because in each trapezium, the parallel line through the midpoint of one slant side bisects the other (Exercise 7).\nSo AC is cut into 4 equal parts. AQ is 3 of them and QC is 1 of them.\n**Answer:** \\(QC = \\dfrac{AQ}{3} = \\dfrac{\\sqrt{5}}{3}\\)."
+  },
+  {
+    "ref": "EoC Q11 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "context": "Suppose P is a point on side AB of \\(\\triangle ABC\\) and the line through P parallel to BC meets AC in point Q. Assume \\(AP = 1\\) and \\(AQ = \\sqrt{5}\\).",
+    "setLabel": "EoC Q11",
+    "stem": "If \\(PB = \\dfrac{2}{3}\\), find QC. (Hint: Divide both PB and AP suitably.)",
+    "solution": "Cut AB into parts of length \\(\\frac{1}{3}\\). AP has 3 parts and PB has 2 parts.\nLines through the cut points parallel to BC cut AC into equal parts too.\nSo AQ is 3 equal parts and QC is 2 such parts.\n**Answer:** \\(QC = \\dfrac{2}{3}AQ = \\dfrac{2\\sqrt{5}}{3}\\)."
+  },
+  {
+    "ref": "EoC Q11 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "context": "Suppose P is a point on side AB of \\(\\triangle ABC\\) and the line through P parallel to BC meets AC in point Q.",
+    "setLabel": "EoC Q11",
+    "stem": "Show that if \\(\\dfrac{AP}{PB}\\) is a rational number, then \\(\\dfrac{AP}{PB} = \\dfrac{AQ}{QC}\\). (In Grade 10, you will prove this equality without assuming \\(\\dfrac{AP}{PB}\\) is rational. That will require a new idea.)",
+    "solution": "Since the ratio is rational, \\(\\dfrac{AP}{PB} = \\dfrac{m}{n}\\) for some whole numbers \\(m\\) and \\(n\\).\nSo AB can be cut into \\(m + n\\) equal parts, with P after the first \\(m\\) parts.\nDraw lines parallel to BC through all the cut points.\nTake any two neighbouring strips. The middle line passes through the midpoint of one slant side, so it bisects the other side too (a triangle or trapezium midpoint result).\nSo parallel lines that cut equal parts on AB also cut equal parts on AC.\nSo AC is cut into \\(m + n\\) equal parts, and Q is after the first \\(m\\) parts.\n**Answer:** \\(\\dfrac{AQ}{QC} = \\dfrac{m}{n} = \\dfrac{AP}{PB}\\)."
+  },
+  {
+    "ref": "EoC Q12 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tests for Parallelograms",
+    "difficulty": "HARD",
+    "setLabel": "EoC Q12",
+    "stem": "Suppose ABCD is a parallelogram and M, N are midpoints of AB and CD respectively. Show that segments DM and BN trisect segment AC.",
+    "solution": "\\(MB \\parallel DN\\) and \\(MB = \\frac{1}{2}AB = \\frac{1}{2}CD = DN\\). So MBND is a parallelogram and \\(DM \\parallel BN\\).\nLet DM cut AC at X and BN cut AC at Y.\nIn \\(\\triangle ABY\\), M is the midpoint of AB and \\(MX \\parallel BY\\). So \\(AX = XY\\).\nIn \\(\\triangle CDX\\), N is the midpoint of CD and \\(NY \\parallel DX\\). So \\(CY = YX\\).\n**Answer:** \\(AX = XY = YC\\), so DM and BN trisect AC."
+  },
+  {
+    "ref": "EoC Q12 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Medians and the Centroid",
+    "difficulty": "HARD",
+    "context": "Known results: (i) if ABCD is a parallelogram and M, N are the midpoints of AB and CD, then DM and BN cut diagonal AC into three equal parts. Exercise 11: if a line parallel to side BC of \\(\\triangle ABC\\) meets AB at P and AC at Q, then \\(\\dfrac{AP}{PB} = \\dfrac{AQ}{QC}\\). Centroid Theorem: the medians of a triangle meet at a point dividing each median in the ratio \\(2 : 1\\) from the vertex.",
+    "setLabel": "EoC Q12",
+    "stem": "Use part (i) to find a procedure to trisect any given segment PQ. Find two other ways to trisect PQ, one using Exercise 11 above and a third using the Centroid Theorem.",
+    "solution": "**Way 1 (parallelogram):** Draw any parallelogram PBQD with PQ as a diagonal. Let M be the midpoint of PB and N the midpoint of QD. Join DM and BN. They cut PQ into 3 equal parts.\n**Way 2 (parallel lines):** Draw a ray from P. Mark 3 equal steps on it, ending at points 1, 2, 3. Join point 3 to Q. Draw lines through points 1 and 2 parallel to this join. They cut PQ into 3 equal parts.\n**Way 3 (centroid):** Draw any segment ST with Q as its midpoint. Then PQ is a median of \\(\\triangle PST\\). Draw another median, from S to the midpoint of PT. It cuts PQ at G with \\(PG : GQ = 2 : 1\\). The midpoint of PG is the other trisection point.\n**Answer:** Each method divides PQ into three equal parts."
+  },
+  {
+    "ref": "EoC Q13 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "MODERATE",
+    "context": "Theorem 9: the midpoints P, Q, R, S of the sides AB, BC, CD, DA of a quadrilateral ABCD form a parallelogram. It is proved by applying the Midpoint Theorem to triangles ABC and ADC. It appears to stay true when ABCD is non-convex or self-intersecting.",
+    "setLabel": "EoC Q13",
+    "stem": "Can you explain why this is so? See the geometric reasoning in the text.",
+    "solution": "In triangle ABC, \\(PQ \\parallel AC\\) and \\(PQ = \\frac{1}{2}AC\\).\nIn triangle ADC, \\(SR \\parallel AC\\) and \\(SR = \\frac{1}{2}AC\\).\nSo PQ and SR are equal and parallel.\nThis uses only the triangles ABC and ADC. It never needs the quadrilateral to be convex.\n**Answer:** PQRS is a parallelogram even when ABCD is non-convex or crosses itself."
+  },
+  {
+    "ref": "EoC Q13 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "HARD",
+    "context": "Theorem 9: the midpoints P, Q, R, S of the sides AB, BC, CD, DA of a quadrilateral ABCD form a parallelogram. It is proved by applying the Midpoint Theorem to triangles ABC and ADC. It appears to stay true when ABCD is non-convex or self-intersecting.",
+    "setLabel": "EoC Q13",
+    "stem": "There is one exception: in a very special case the Varignon parallelogram becomes a single segment. When will this happen?",
+    "solution": "\\(PQ \\parallel AC\\) and \\(QR \\parallel BD\\).\nThe four points fall on one line when PQ and QR are along the same line, that is, when \\(AC \\parallel BD\\).\nThis can happen only for a self-intersecting quadrilateral.\nExample: A(0, 0), B(0, 1), C(2, 0), D(2, 1). Here AC and BD are both horizontal, and P, Q, R, S all have height \\(\\frac{1}{2}\\).\n**Answer:** It happens when the diagonals AC and BD are parallel."
+  },
+  {
+    "ref": "EoC Q13 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "HARD",
+    "context": "Theorem 9: the midpoints P, Q, R, S of the sides AB, BC, CD, DA of a quadrilateral ABCD form a parallelogram. It is proved by applying the Midpoint Theorem to triangles ABC and ADC. It appears to stay true when ABCD is non-convex or self-intersecting.",
+    "setLabel": "EoC Q13",
+    "stem": "Does your reasoning apply even when ABCD is non-planar?",
+    "solution": "Triangle ABC lies in a plane, so \\(PQ \\parallel AC\\) and \\(PQ = \\frac{1}{2}AC\\).\nTriangle ADC also lies in a plane, so \\(SR \\parallel AC\\) and \\(SR = \\frac{1}{2}AC\\).\nSo PQ and SR are parallel and equal. Two parallel lines lie in one plane, so P, Q, R, S are in one plane.\n**Answer:** Yes. PQRS is a flat parallelogram even when ABCD is non-planar."
+  },
+  {
+    "ref": "EoC Q14",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoints of Quadrilaterals",
+    "difficulty": "HARD",
+    "stem": "Let P, Q, R, S be four points on sides AB, BC, CD and DA respectively of a quadrilateral ABCD. Suppose PQRS is a parallelogram. Must P, Q, R and S be midpoints of the respective sides? This can be considered a possible converse question to Theorem 9.",
+    "solution": "Take a square ABCD of side 3 cm.\nMark P, Q, R, S so that \\(AP = BQ = CR = DS = 1\\) cm.\nThe four corner triangles are congruent by SAS, so \\(PQ = QR = RS = SP\\).\nSo PQRS is a parallelogram (in fact a square).\nBut P is not the midpoint of AB.\n**Answer:** No. PQRS can be a parallelogram without the points being midpoints."
+  },
+  {
+    "ref": "EoC Q15 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "context": "In \\(\\triangle ABC\\), P is the midpoint of AB and Q is the midpoint of AC.",
+    "setLabel": "EoC Q15",
+    "stem": "Complete the following proof of the Midpoint Theorem. Extend segment PQ beyond Q until point S. By how much should we extend PQ? It would be good to be able to prove that \\(\\triangle APQ \\cong \\triangle CSQ\\). (Why?) Use this as a guide to specify the location of S and then complete this proof.",
+    "solution": "Extend PQ to S so that \\(QS = PQ\\).\nWe have \\(AQ = CQ\\), \\(\\angle AQP = \\angle CQS\\) (vertically opposite) and \\(PQ = SQ\\).\nSo \\(\\triangle APQ \\cong \\triangle CSQ\\) by SAS. This congruence moves AP to CS.\nSo \\(CS = AP = PB\\), and \\(\\angle APQ = \\angle CSQ\\), so \\(CS \\parallel AB\\).\nSo PBCS has one pair of opposite sides equal and parallel. It is a parallelogram.\nThen \\(PS \\parallel BC\\) and \\(PS = BC\\).\n**Answer:** \\(PQ \\parallel BC\\) and \\(PQ = \\frac{1}{2}PS = \\frac{1}{2}BC\\)."
+  },
+  {
+    "ref": "EoC Q15 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "context": "Theorem 7: In \\(\\triangle ABC\\), P is the midpoint of AB and the line through P parallel to BC meets AC at Q. Then Q is the midpoint of AC.",
+    "setLabel": "EoC Q15",
+    "stem": "Give a similar proof of the converse of the Midpoint Theorem (Theorem 7). Start by extending PQ up to a suitable point S.",
+    "solution": "Extend PQ to S so that \\(PS = BC\\).\n\\(PS \\parallel BC\\) and \\(PS = BC\\), so PBCS is a parallelogram.\nSo \\(CS = BP = PA\\) and \\(CS \\parallel AB\\).\nIn \\(\\triangle APQ\\) and \\(\\triangle CSQ\\): \\(AP = CS\\), \\(\\angle PAQ = \\angle SCQ\\) and \\(\\angle APQ = \\angle CSQ\\) (alternate angles).\nSo \\(\\triangle APQ \\cong \\triangle CSQ\\) by ASA.\n**Answer:** \\(AQ = QC\\), so Q is the midpoint of AC. Also \\(PQ = QS = \\frac{1}{2}BC\\)."
+  },
+  {
+    "ref": "EoC Q16",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Rhombus, Rectangle and Square",
+    "difficulty": "HARD",
+    "stem": "Review all the properties of a rhombus/rectangle/square that you proved in Grade 8. Formulate a converse of each. Decide if the converse is true. There are many possibilities here!",
+    "solution": "Each converse starts from the property and asks what the quadrilateral must be.\n\n| Property | Converse | True? |\n|---|---|---|\n| A rhombus has all sides equal | Four equal sides make a rhombus | True |\n| Diagonals of a rhombus bisect each other at right angles | Such a quadrilateral is a rhombus | True |\n| Diagonals of a rhombus are perpendicular | Such a quadrilateral is a rhombus | False, a kite also has this |\n| Diagonals of a rhombus bisect its angles | Such a quadrilateral is a rhombus | True |\n| A rectangle has all angles \\(90^\\circ\\) | Such a quadrilateral is a rectangle | True |\n| Diagonals of a rectangle are equal | Such a quadrilateral is a rectangle | False, some trapeziums have this |\n| Diagonals of a rectangle are equal and bisect each other | Such a quadrilateral is a rectangle | True |\n| A square has all sides equal | Such a quadrilateral is a square | False, it may be a rhombus |\n| A square has all angles \\(90^\\circ\\) | Such a quadrilateral is a square | False, it may be a rectangle |\n| Diagonals of a square are equal and bisect each other at right angles | Such a quadrilateral is a square | True |\n\n**Answer:** A converse is true when the property is strong enough to fix the shape. Other choices of properties are also fine."
+  },
+  {
+    "ref": "EoC Q17",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Angle Sums, Diagonals and Side Lengths",
+    "difficulty": "HARD",
+    "stem": "Show that the sum of angles of a non-planar quadrilateral is always less than \\(360^\\circ\\). Can you find a non-planar quadrilateral ABCD for which \\(\\angle A + \\angle B + \\angle C + \\angle D = 2^\\circ\\)? (Hint: Think of a diagonal, say AC, as a hinge around which triangles ABC and ADC can rotate. What happens to each angle of ABCD as you do this rotation?)",
+    "solution": "The angles at B and D belong to the triangles ABC and ADC. They do not change when we turn about the hinge AC.\nOpen the two triangles flat, on opposite sides of AC. Then the angle at A would be \\(\\angle DAC + \\angle CAB\\).\nFold them up. B and D come closer, so BD gets shorter.\nIn triangle ABD the sides AB and AD stay the same, so a shorter BD means a smaller angle at A.\nSo \\(\\angle DAB < \\angle DAC + \\angle CAB\\). The same is true at C.\nSo the sum is less than the angle sum of the two triangles, which is \\(180^\\circ + 180^\\circ = 360^\\circ\\).\nFor the second part, take a rhombus with sides 5 cm and \\(\\angle B = \\angle D = 0.5^\\circ\\). Fold it about AC.\nFlat, the sum is \\(360^\\circ\\). Fully folded, D falls on B and the sum is \\(0.5^\\circ + 0.5^\\circ = 1^\\circ\\).\nThe sum changes smoothly while folding, so at some position it is exactly \\(2^\\circ\\).\n**Answer:** The sum is always less than \\(360^\\circ\\), and a sum of \\(2^\\circ\\) is possible."
+  },
+  {
+    "ref": "EoC Q18 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tiling the Plane",
+    "difficulty": "HARD",
+    "context": "A quadrilateral SOME is slid along its diagonal EO by the length EO, so every vertex moves the same distance in the same direction: E to \\(E'\\) (which is O), S to \\(S'\\), O to \\(O'\\) and M to \\(M'\\) (see the figure).",
+    "setLabel": "EoC Q18",
+    "stem": "Prove the exact match of SOME with \\(S'O'M'E'\\) using four parallelograms.",
+    "solution": "Each of SS', OO', MM' and EE' is equal and parallel to EO.\nSo ESS'E', SOO'S', OMM'O' and MEE'M' each have a pair of opposite sides equal and parallel. All four are parallelograms.\nTheir other sides are equal and parallel too: \\(ES = E'S'\\), \\(SO = S'O'\\), \\(OM = O'M'\\) and \\(ME = M'E'\\).\nEach side of SOME is parallel to the matching side of \\(S'O'M'E'\\), so the matching angles are equal.\n**Answer:** All four sides and all four angles match, so sliding SOME along EO puts it exactly on \\(S'O'M'E'\\)."
+  },
+  {
+    "ref": "EoC Q18 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tiling the Plane",
+    "difficulty": "HARD",
+    "context": "A copy of a quadrilateral SOME can be slid along its diagonal EO by the length EO, so that E lands on the old position of O. In the same way it can be slid along its diagonal SM.",
+    "setLabel": "EoC Q18",
+    "stem": "Follow the described procedure along each diagonal of the starting coloured 4-gon in both directions to get 4 new 4-gons. Using these 4 copies, repeat the procedure 4 more times to place 4 new copies, resulting in a 3 by 3 grid of 9 copies. These 9 copies meet each other only at vertices and once again the blank spaces among them also form 4-gons congruent to SOME!",
+    "solution": "Step 1: Slide SOME along EO, forwards and backwards, by the length EO.\nStep 2: Slide SOME along SM, forwards and backwards, by the length SM. Now there are 4 new copies.\nStep 3: From these copies, slide again to fill the 4 corners. This gives a 3 by 3 grid of 9 copies.\nNeighbouring copies touch only at vertices, because a copy shifted by one diagonal shares just one corner with the first.\nEach blank space is bounded by four sides of the nearby copies. These sides match SO, OM, ME and ES, turned by \\(180^\\circ\\).\n**Answer:** The blank spaces are copies of SOME turned by \\(180^\\circ\\), so the whole pattern tiles the plane."
+  },
+  {
+    "ref": "EoC Q19 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Angle Sums, Diagonals and Side Lengths",
+    "difficulty": "MODERATE",
+    "context": "Is there a 4-gon with given side lengths?",
+    "setLabel": "EoC Q19",
+    "stem": "Recall the following fact about triangles and check it by construction. For given positive numbers \\(a, b, c\\), is there a triangle whose sides have these lengths? The answer is Yes exactly when the sum of any two numbers is greater than the third. If we arrange the numbers in increasing order (suppose \\(a \\le b \\le c\\)), then this amounts to requiring \\(a + b > c\\). (Hint: Start by drawing a segment of length c.)",
+    "solution": "Draw a segment XY of length \\(c\\).\nWith centre X draw a circle of radius \\(a\\). With centre Y draw a circle of radius \\(b\\).\nA point where the circles cross is the third corner of the triangle.\nIf \\(a + b > c\\), the circles cross, so the triangle exists.\nIf \\(a + b = c\\), the circles only touch on XY, so we get a flat line.\nIf \\(a + b < c\\), the circles do not meet.\n**Answer:** A triangle exists exactly when \\(a + b > c\\)."
+  },
+  {
+    "ref": "EoC Q19 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Angle Sums, Diagonals and Side Lengths",
+    "difficulty": "HARD",
+    "context": "Is there a 4-gon with given side lengths?",
+    "setLabel": "EoC Q19",
+    "stem": "Suppose a 4-gon has 2, 5, 11 as three side lengths. Can the length of the fourth side be 100? Can it be 10? Can it be 1? What are the possible lengths of the fourth side?",
+    "solution": "The idea: a side is a straight path, so it must be shorter than the path along the other three sides.\nFor 100: \\(100 > 2 + 5 + 11 = 18\\). Not possible.\nFor 10: \\(11 < 2 + 5 + 10 = 17\\) and \\(10 < 18\\). Possible.\nFor 1: \\(11 > 2 + 5 + 1 = 8\\). Not possible.\nLet the fourth side be \\(x\\). We need \\(x < 18\\) and \\(11 < 7 + x\\), so \\(x > 4\\).\n**Answer:** 100 no, 10 yes, 1 no. The fourth side can be any length with \\(4 < x < 18\\)."
+  },
+  {
+    "ref": "EoC Q19 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Angle Sums, Diagonals and Side Lengths",
+    "difficulty": "HARD",
+    "context": "Is there a 4-gon with given side lengths?",
+    "setLabel": "EoC Q19",
+    "stem": "For given positive numbers \\(a, b, c, d\\), how will you decide if there is a 4-gon whose sides have these lengths?",
+    "solution": "Arrange the numbers so that \\(d\\) is the largest.\nThe side of length \\(d\\) must be shorter than the other three put together.\nIf \\(a + b + c > d\\), we can pick a length \\(e\\) for a diagonal and build two triangles on it, one with sides \\(a, b, e\\) and the other with sides \\(c, d, e\\).\nIf \\(a + b + c \\le d\\), the other sides cannot close up the figure.\n**Answer:** A 4-gon exists exactly when the largest side is less than the sum of the other three."
+  },
+  {
+    "ref": "EoC Q20 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Angle Sums, Diagonals and Side Lengths",
+    "difficulty": "MODERATE",
+    "context": "Counting diagonals of a polygon.",
+    "setLabel": "EoC Q20",
+    "stem": "How should we define a diagonal of an n-gon? How many diagonals does an n-gon have? Make a table for small values of n. A 3-gon has no diagonals. A 4-gon has 2. How many diagonals does a 5-gon have? A 6-gon? Try to find a pattern and guess the answers for \\(n = 7\\) and \\(n = 8\\). Check your guesses by systematic counting.",
+    "solution": "A diagonal is a segment joining two vertices that are not next to each other.\nFrom each vertex we can draw \\(n - 3\\) diagonals. Each diagonal is counted twice.\n\n| n | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|\n| Diagonals | 0 | 2 | 5 | 9 | 14 | 20 |\n\nThe differences are 2, 3, 4, 5, 6.\n**Answer:** A 5-gon has 5, a 6-gon 9, a 7-gon 14 and an 8-gon 20 diagonals."
+  },
+  {
+    "ref": "EoC Q20 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Angle Sums, Diagonals and Side Lengths",
+    "difficulty": "HARD",
+    "context": "A diagonal of an n-gon joins two vertices that are not next to each other. A 3-gon has 0, a 4-gon 2, a 5-gon 5 and a 6-gon 9 diagonals.",
+    "setLabel": "EoC Q20",
+    "stem": "Can you guess a formula for the number of diagonals? How many diagonals get added when we increase the number of sides by 1? Can you now justify why the formula you guessed is true for all n?",
+    "solution": "**Formula:** \\(\\dfrac{n(n - 3)}{2}\\).\nGoing from \\(n\\) sides to \\(n + 1\\) sides adds one new vertex.\nThe new vertex has \\(n - 2\\) diagonals, and one old side becomes a diagonal. So \\(n - 1\\) diagonals are added.\nWhy it is true: each of the \\(n\\) vertices joins to \\(n - 3\\) vertices by diagonals, which counts \\(n(n - 3)\\) ends.\nEach diagonal has two ends.\n**Answer:** Number of diagonals \\(= \\dfrac{n(n - 3)}{2}\\), and \\(n - 1\\) are added when one side is added."
+  },
+  {
+    "ref": "EoC Q21",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Angle Sums, Diagonals and Side Lengths",
+    "difficulty": "HARD",
+    "stem": "Sum of angles of a polygon. What is the sum of angles of a (planar non-self-intersecting) n-gon? We know that the answer is \\(180^\\circ\\) for \\(n = 3\\) and \\(360^\\circ\\) for \\(n = 4\\). Find the next few values. Then find a formula in terms of n and prove it.",
+    "solution": "Cut the polygon into triangles by diagonals that do not cross.\nA 5-gon gives 3 triangles, so \\(540^\\circ\\). A 6-gon gives 4, so \\(720^\\circ\\). A 7-gon gives 5, so \\(900^\\circ\\).\n**Proof:** Every polygon has a diagonal lying inside it. It cuts the n-gon into two smaller polygons, with \\(p\\) and \\(q\\) sides, where \\(p + q = n + 2\\).\nKeep cutting until only triangles remain. If the smaller ones give \\(p - 2\\) and \\(q - 2\\) triangles, the n-gon gives \\(p + q - 4 = n - 2\\) triangles.\nThe angles of the triangles together make up the angles of the polygon.\n**Answer:** The sum of the angles of an n-gon is \\((n - 2) \\times 180^\\circ\\)."
+  },
+  {
+    "ref": "EoC Q22 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "context": "Multiple converses to a theorem. The Midpoint Theorem starts with triangle ABC and points P and Q on sides AB and AC. It has two assumptions: (P MID) P is the midpoint of AB, and (Q MID) Q is the midpoint of AC. It has two conclusions: (PRLL) \\(PQ \\parallel BC\\), and (HALF) \\(PQ = \\dfrac{BC}{2}\\).",
+    "setLabel": "EoC Q22",
+    "stem": "A natural converse of the Midpoint Theorem would be: \"If (PRLL) and (HALF) are true, then (P MID) and (Q MID) are true.\" Write out this statement fully. Experiment and see that it seems true! Prove the statement. (Hint: Try to run a proof of the Midpoint Theorem backwards.)",
+    "solution": "**Statement:** In triangle ABC, let P be on AB and Q on AC. If \\(PQ \\parallel BC\\) and \\(PQ = \\frac{1}{2}BC\\), then P is the midpoint of AB and Q is the midpoint of AC.\n**Proof:** Through C draw a line parallel to AB. Let it meet line PQ at R.\nBCRP has both pairs of opposite sides parallel, so it is a parallelogram.\nSo \\(PR = BC\\) and \\(CR = BP\\).\nThen \\(QR = PR - PQ = \\frac{1}{2}BC = PQ\\).\n\\(\\angle AQP = \\angle CQR\\) and \\(\\angle APQ = \\angle CRQ\\) (alternate angles). So \\(\\triangle APQ \\cong \\triangle CRQ\\) by ASA.\n**Answer:** \\(AQ = CQ\\) and \\(AP = CR = BP\\), so P and Q are midpoints."
+  },
+  {
+    "ref": "EoC Q22 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "MODERATE",
+    "context": "Multiple converses to a theorem. The Midpoint Theorem starts with triangle ABC and points P and Q on sides AB and AC. It has two assumptions: (P MID) P is the midpoint of AB, and (Q MID) Q is the midpoint of AC. It has two conclusions: (PRLL) \\(PQ \\parallel BC\\), and (HALF) \\(PQ = \\dfrac{BC}{2}\\).",
+    "setLabel": "EoC Q22",
+    "stem": "To see Theorem 7 as a converse of the Midpoint Theorem, we first write the Midpoint Theorem as follows: \"Suppose P is the midpoint of side AB of \\(\\triangle ABC\\) and Q is a point on side AC. If Q is the midpoint of AC then \\(PQ \\parallel BC\\).\" (Also \\(PQ = \\dfrac{BC}{2}\\), but let us set that aside for now.) Write the converse of the second sentence in quotes by keeping the first sentence the same. Verify that Theorem 7 is what you get! (And \\(PQ = \\dfrac{BC}{2}\\) also follows.) Now write Theorem 7 in terms of the four named conditions.",
+    "solution": "**Converse:** Suppose P is the midpoint of side AB of \\(\\triangle ABC\\) and Q is a point on side AC. If \\(PQ \\parallel BC\\), then Q is the midpoint of AC.\nThis says that the line through the midpoint of one side, parallel to another side, bisects the third side. That is Theorem 7.\n**Answer:** If (P MID) and (PRLL), then (Q MID). Also (HALF) follows."
+  },
+  {
+    "ref": "EoC Q22 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Midpoint Theorem and Its Converse",
+    "difficulty": "HARD",
+    "context": "Multiple converses to a theorem. The Midpoint Theorem starts with triangle ABC and points P and Q on sides AB and AC. It has two assumptions: (P MID) P is the midpoint of AB, and (Q MID) Q is the midpoint of AC. It has two conclusions: (PRLL) \\(PQ \\parallel BC\\), and (HALF) \\(PQ = \\dfrac{BC}{2}\\).",
+    "setLabel": "EoC Q22",
+    "stem": "The discussion so far suggests that it is reasonable to take two of the four listed statements as assumptions and ask if the other two are true. Verify that only one such combination remains to be examined. \"If (P MID) and (HALF) are true, then can we conclude (Q MID) and/or (PRLL)?\" Write this out in words. This is a precise version of question (1) stated before Theorem 7. Can you answer it?",
+    "solution": "There are 6 pairs of the four statements:\n(P MID, Q MID) is the Midpoint Theorem.\n(PRLL, HALF) was proved in (i).\n(P MID, PRLL) is Theorem 7. (Q MID, PRLL) is the same with the two sides exchanged.\n(P MID, HALF) and (Q MID, HALF) are one case with the sides exchanged. So only one case is left.\n**In words:** If P is the midpoint of AB, Q is on AC and \\(PQ = \\frac{1}{2}BC\\), must Q be the midpoint of AC, and must \\(PQ \\parallel BC\\)?\n**Counter example:** Take A(0, 0), B(4, 6), C(6, 0). Then P is (2, 3). Take Q as (1, 0).\n\\(PQ = \\sqrt{1 + 9} = \\sqrt{10}\\) and \\(BC = \\sqrt{4 + 36} = 2\\sqrt{10}\\). So \\(PQ = \\frac{1}{2}BC\\).\nBut \\(AQ = 1\\) and \\(QC = 5\\).\n**Answer:** No. Neither (Q MID) nor (PRLL) has to be true."
+  },
+  {
+    "ref": "EoC Q23",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tiling the Plane",
+    "difficulty": "HARD",
+    "stem": "Validity of tiling methods. Show using reasoning that each of the three tiling methods we saw produces a tiling of the plane using the given 4-gon. You have to prove that when we place new copies using any of the three procedures, the entire plane is covered with no gaps and no overlaps. First, think carefully about what it means to prove this. Then find a proof for each procedure.",
+    "solution": "To prove a tiling, we must show that every point (except on edges) lies in exactly one copy.\n**Same pattern:** All three methods place (a) shifts of SOME by whole steps along the diagonals EO and SM, and (b) half turns of these copies.\nMethod 1 turns about the midpoint of each side. Two half turns make one shift along a diagonal. Method 2 (grid) and Method 3 (sliding) place the same copies.\n**No edge is left open:** Across every side of a copy there is exactly one other copy, its half turn about the midpoint of that side.\nSo when we move across a side, we leave one copy and enter one copy. The number of copies covering a point is the same everywhere. Call it \\(k\\).\n**Find k by area:** The pattern repeats in cells shaped by the two diagonals. One such cell has area twice the area of SOME. Each cell's share of the pattern is one shifted copy and one half turned copy, also twice the area.\nSo \\(k = 1\\).\n**Answer:** Each of the three methods covers the whole plane with no gaps and no overlaps."
+  },
+  {
+    "ref": "EoC Q24",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Medians and the Centroid",
+    "difficulty": "HARD",
+    "context": "In a square, each vertex is joined to the midpoint of one of the sides, as shown in the figure.",
+    "stem": "What fraction of the square is shaded?",
+    "solution": "Let the square be ABCD with side \\(s\\). Each vertex is joined to the midpoint of a side (as in the figure).\nTurning the figure by \\(90^\\circ\\) about the centre gives the same figure, so the shaded shape is a square. Let its side be \\(t\\).\nTake the line from A to the midpoint K of DC. The two other lines cross it at W (near A) and Z (near K). Here \\(WZ = t\\).\nLet L be the midpoint of AD. The line LW is part of another line of the figure, and it is parallel to DZ.\nSo in triangle ADZ, W is the midpoint of AZ (converse of the Midpoint Theorem). So \\(AW = WZ = t\\).\nTurning the figure shows that the matching short piece from C is also \\(t\\). Call it CY.\nIn triangle DCY, K is the midpoint of DC and \\(KZ \\parallel CY\\). So \\(ZK = \\frac{1}{2}CY = \\frac{1}{2}t\\).\nSo \\(AK = t + t + \\frac{1}{2}t = \\frac{5}{2}t\\).\nBy Pythagoras, \\(AK^2 = s^2 + \\left(\\frac{s}{2}\\right)^2 = \\frac{5}{4}s^2\\).\nSo \\(\\frac{25}{4}t^2 = \\frac{5}{4}s^2\\), which gives \\(t^2 = \\frac{s^2}{5}\\).\n**Answer:** \\(\\frac{1}{5}\\) of the square is shaded."
+  }
+]

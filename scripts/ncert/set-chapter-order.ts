@@ -47,14 +47,14 @@ async function main() {
   if (cErr) throw new Error(cErr.message);
 
   const plan: { id: string; name: string; from: number | null; to: number }[] = [];
-  for (const c of wanted.sort((a, b) => a.chapterNo! - b.chapterNo!)) {
+  for (const c of wanted.sort((a, b) => (a.orderNo ?? a.chapterNo!) - (b.orderNo ?? b.chapterNo!))) {
     const hits = (rows ?? []).filter((r) => r.name === c.chapterName);
     if (hits.length === 0) {
       console.log(`  - Ch.${c.chapterNo} ${c.chapterName}: not committed yet, skipped`);
       continue;
     }
     if (hits.length > 1) throw new Error(`"${c.chapterName}" matches ${hits.length} chapters under this subject`);
-    plan.push({ id: hits[0].id, name: c.chapterName, from: hits[0].order_index, to: c.chapterNo! - 1 });
+    plan.push({ id: hits[0].id, name: c.chapterName, from: hits[0].order_index, to: (c.orderNo ?? c.chapterNo!) - 1 });
   }
   for (const p of plan) console.log(`  ${p.from === p.to ? " " : "*"} [${p.to}] ${p.name}  (was ${p.from})`);
 
