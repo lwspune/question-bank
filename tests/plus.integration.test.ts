@@ -9,6 +9,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { solutionHash } from "@/lib/chat/boardAnswer";
 import { mustSignIn, SIGN_IN_TEST_TIMEOUT_MS } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
+import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 
 const session = vi.hoisted(() => ({ user: null as { id: string; email: string } | null }));
 vi.mock("@/lib/auth", () => ({ getSessionUser: async () => session.user }));
@@ -56,7 +57,7 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const made = await admin.auth.admin.createUser({ email, password: `Pw-${STAMP}-plus`, email_confirm: true });
     if (made.error) throw new Error(made.error.message);
     session.user = { id: made.data.user!.id, email };
-    const org = await admin.from("questions").select("org_id").eq("visibility", "PUBLIC").order("created_at").limit(1).single();
+    const org = await admin.from("questions").select("org_id").eq("visibility", "PUBLIC").like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`).limit(1).single();
     const exam = await admin.from("exams").select("id").eq("name", "NDA").single();
     const subject = await admin.from("subjects").select("id").eq("exam_id", exam.data!.id).eq("name", "Mathematics").single();
     const ch = await admin.from("chapters").insert({ subject_id: subject.data!.id, name: `Plus ${STAMP}` }).select("id").single();

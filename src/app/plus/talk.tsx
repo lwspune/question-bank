@@ -17,8 +17,9 @@ type Line = SeenTurn & { thumb?: string };
 /** What was said, and whether it is settled: V+ said so, or there are no replies left. */
 export function useTalk(first: SeenTurn[]) {
   const [turns, setTurns] = useState<Line[]>(first);
+  const [busy, setBusy] = useState(false);
   const last = turns.at(-1) ?? null;
-  return { turns, last, over: last !== null && (last.done || turns.length >= TURNS_MAX), add: (t: Line) => setTurns((all) => [...all, t]) };
+  return { turns, last, busy, setBusy, over: last !== null && (last.done || turns.length >= TURNS_MAX), add: (t: Line) => setTurns((all) => [...all, t]) };
 }
 
 export function TalkPart({
@@ -41,7 +42,7 @@ export function TalkPart({
   const file = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [shot, setShot] = useState<Shot | null>(null);
-  const [busy, setBusy] = useState(false);
+  const { busy, setBusy } = talk;
   const count = talk.turns.length;
   const shown = useRef(count);
   useEffect(() => {

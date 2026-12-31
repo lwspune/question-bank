@@ -99,7 +99,7 @@ export function TaughtPart({ state }: { state: TalkState }) {
         </VLine>
       )}
       <div className={CHOICES}>
-        <button type="button" disabled={busy || loading} onClick={() => void go()} className={asking && canAsk ? OUTLINED : FILLED}>
+        <button type="button" disabled={busy || loading || talk.busy} onClick={() => void go()} className={asking && canAsk ? OUTLINED : FILLED}>
           {(busy || loading) && <Spin />}
           Got it, let me try one
         </button>
@@ -125,25 +125,29 @@ function useClock(key: unknown) {
 export function CheckPart({ check }: { check: StepCheck }) {
   const { loading, on } = useOn();
   const [picked, setPicked] = useState<number | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [waiting, setWaiting] = useState(false);
   const secs = useClock(check.checkId);
-  const save = async (p: number) => {
-    const ok = await send({ action: "check", checkId: check.checkId, pick: p < 0 ? null : p, seconds: secs() });
-    setSaved(ok !== null);
-    return ok !== null;
-  };
+  const saving = useRef<Promise<boolean> | null>(null);
+  const save = (p: number) => (saving.current = send({ action: "check", checkId: check.checkId, pick: p < 0 ? null : p, seconds: secs() }).then((ok) => ok !== null));
   const pick = (p: number) => {
     if (picked !== null) return;
     setPicked(p);
     void save(p);
+  };
+  // "Go on" waits for the save already running: a second one would be refused. Only a failed one is sent again.
+  const next = async (p: number) => {
+    setWaiting(true);
+    const ok = (await saving.current) || (await save(p));
+    setWaiting(false);
+    if (ok) on();
   };
   return (
     <div className="space-y-4">
       <VCheckCard check={{ ...check, after: 1 }} picked={picked} onPick={pick} label="Quick question" rightLine="Right." review={false} roomy />
       {picked !== null && (
         <div className={CHOICES}>
-          <button type="button" disabled={loading} onClick={() => void (saved ? on() : save(picked).then((ok) => ok && on()))} className={FILLED}>
-            {loading && <Spin />}
+          <button type="button" disabled={loading || waiting} onClick={() => void next(picked)} className={FILLED}>
+            {(loading || waiting) && <Spin />}
             Go on
           </button>
         </div>
@@ -352,7 +356,7 @@ function HowPart({ questionId, state, onDone }: { questionId: string; state: Tal
       )}
       <div className={CHOICES}>
         {kind ? (
-          <button type="button" disabled={busy !== null} onClick={() => void say(kind)} className={canTalk && !talk.over ? PLAIN : FILLED}>
+          <button type="button" disabled={busy !== null || talk.busy} onClick={() => void say(kind)} className={canTalk && !talk.over ? PLAIN : FILLED}>
             {busy && <Spin />}
             Show me the solution
           </button>
@@ -379,7 +383,7 @@ function HowPart({ questionId, state, onDone }: { questionId: string; state: Tal
             ))}
           </>
         ) : (
-          <button type="button" onClick={() => setReasons(true)} className={PLAIN}>
+          <button type="button" disabled={talk.busy} onClick={() => setReasons(true)} className={PLAIN}>
             I have no working to show
           </button>
         )}

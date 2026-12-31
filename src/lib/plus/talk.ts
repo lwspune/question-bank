@@ -160,12 +160,12 @@ type QuestionRow = {
 
 async function questionFacts(admin: SupabaseClient, m: Member, id: string, picked: string[]): Promise<Facts> {
   const [q, how] = await Promise.all([
-    admin.from("questions").select("text, context, solution, image_url, options(label, text, is_correct), exams(name), subjects(name), chapters(name)").eq("id", id).single(),
+    admin.from("questions").select("text, context, solution, image_url, options(label, text, is_correct), exams(name), subjects(name), chapters(name)").eq("id", id).single().overrideTypes<QuestionRow, { merge: false }>(),
     admin.from("v_plus_events").select("reason").eq("user_id", m.userId).eq("kind", "how").order("id", { ascending: false }).limit(10),
   ]);
   if (q.error) throw new Error(`v+ question: ${q.error.message}`);
   if (how.error) throw new Error(`v+ reasons: ${how.error.message}`);
-  const r = q.data as unknown as QuestionRow;
+  const r = q.data;
   const options = [...r.options].sort((a, b) => a.label.localeCompare(b.label)).map((o) => ({ label: o.label, text: o.text }));
   const right = r.options.find((o) => o.is_correct);
   return {
@@ -185,10 +185,10 @@ async function questionFacts(admin: SupabaseClient, m: Member, id: string, picke
 }
 
 async function ideaFacts(admin: SupabaseClient, m: Member, idea: string, chapterId: string): Promise<Facts> {
-  const [note, ch] = await Promise.all([getIdeaNote(idea), admin.from("chapters").select("name, subjects(name, exams(name))").eq("id", chapterId).single()]);
+  const [note, ch] = await Promise.all([getIdeaNote(idea), admin.from("chapters").select("name, subjects(name, exams(name))").eq("id", chapterId).single().overrideTypes<{ name: string; subjects: { name: string; exams: { name: string } } }, { merge: false }>()]);
   if (!note) throw new Error(`v+ note: none for ${idea}`);
   if (ch.error) throw new Error(`v+ chapter: ${ch.error.message}`);
-  const c = ch.data as unknown as { name: string; subjects: { name: string; exams: { name: string } } };
+  const c = ch.data;
   return { moment: "teach", exam: c.subjects.exams.name, subject: c.subjects.name, chapter: c.name.trim(), question: null, options: [], key: null, picked: [], solution: null, idea: { name: note.name, note: noteText(note) }, pattern: null, figure: null };
 }
 
