@@ -7,6 +7,8 @@ import {
   summarise,
   formatSummary,
   hourIncludePatterns,
+  scriptName,
+  MIN_SCRIPT_REQUESTS,
 } from "../scripts/aws/request-log-summary.mjs";
 
 /**
@@ -213,6 +215,72 @@ describe("summarise + formatSummary", () => {
   it("says plainly when no log files were found", () => {
     const md = formatSummary(summarise([]), { files: 0, mb: 0, firstHour: "-", lastHour: "-", hours: 24 });
     expect(md).toMatch(/No log files/);
+  });
+});
+
+// Owner 2026-12-31: "Scripts and tools" went from 2.3k to 37k server page loads a day in nine days. The
+// group's name says nothing about who sends them, and one could be an AI service that brings students.
+describe("scripts and tools, by name", () => {
+  const meta = { files: 1, mb: 1, firstHour: "a", lastHour: "b", hours: 24 };
+  const many = (n: number, l: Line) => Array.from({ length: n }, () => line(l));
+
+  it("counts each script's server requests, server time and the part of the site it opens most", () => {
+    const s = summarise(
+      parseLogText(
+        file(
+          ...many(3, { path: "/questions/jee-mains/maths/sets", ua: "python-requests/2.32", taken: 0.5 }),
+          line({ path: "/notes/nda", ua: "python-requests/2.32", taken: 0.5 }),
+          line({ path: "/notes/nda", ua: "python-requests/2.32", result: "Hit" }),
+          line({ path: "/", ua: "curl/8.5.0" }),
+          line({ path: "/notes" }),
+          line({ path: "/notes", ua: "Mozilla/5.0; compatible; GPTBot/1.2" }),
+        ),
+      ),
+    );
+    expect(s.scripts).toEqual([
+      { name: "python-requests/2.32", reached: 4, seconds: 2, topSection: "/questions/jee-mains", topSectionReached: 3 },
+      { name: "curl/8.5.0", reached: 1, seconds: 0.12, topSection: "/", topSectionReached: 1 },
+    ]);
+  });
+
+  it("prints names at the floor and only counts the rest, so no one-off name is published", () => {
+    const md = formatSummary(
+      summarise(
+        parseLogText(
+          file(
+            ...many(MIN_SCRIPT_REQUESTS, { path: "/browse", ua: "node-fetch/3" }),
+            ...many(MIN_SCRIPT_REQUESTS - 1, { path: "/browse", ua: "curl/private-tool" }),
+          ),
+        ),
+      ),
+      meta,
+    );
+    expect(md).toContain("node-fetch/3");
+    expect(md).not.toContain("private-tool");
+    expect(md).toContain(`${MIN_SCRIPT_REQUESTS - 1} requests under other names, not shown.`);
+  });
+
+  it("says when a script sent no name", () => {
+    expect(scriptName("-")).toBe("(no name sent)");
+    expect(scriptName("")).toBe("(no name sent)");
+  });
+
+  it("masks an email, an IP and a link's query, and cannot break the table", () => {
+    const n = scriptName("curl/8 (me@school.in; 203.0.113.9; 2001:db8:85a3::8a2e:370:7334; https://a.in/x?key=abc) | `b`\n<img>");
+    for (const bad of ["me@school.in", "203.0.113.9", "2001:db8", "key=abc", "|", "`", "\n", "<"]) expect(n).not.toContain(bad);
+    expect(n).toContain("curl/8");
+  });
+
+  it("keeps a browser version, which has the shape of an IP address", () => {
+    expect(scriptName("Mozilla/5.0 HeadlessChrome/131.0.0.0 Safari/537.36")).toContain("HeadlessChrome/131.0.0.0");
+  });
+
+  it("cuts a very long name", () => {
+    expect(scriptName("curl/" + "x".repeat(500)).length).toBeLessThanOrEqual(160);
+  });
+
+  it("prints no script table when none reached the server", () => {
+    expect(formatSummary(summarise(parseLogText(file(line({ path: "/notes" })))), meta)).not.toContain("Scripts and tools, by name");
   });
 });
 
