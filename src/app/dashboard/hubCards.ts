@@ -177,6 +177,8 @@ export const HUB_SECTIONS: readonly HubSection[] = [
         "Reported and hidden messages to check, unanswered doubts, mutes, team posts and each circle's daily question."),
       card("/dashboard/classes", Phone, "superadmin", "Class leads",
         "Who asked for a call about offline classes in Pune: course, city and mobile, Pune first."),
+      card("/dashboard/plus", Gem, "superadmin", "V+ students",
+        "Who has V+, what it believes about each of them idea by idea, and why."),
       card("/dashboard/tutor", HandHelping, "superadmin", "Tutor interest",
         "The closed 1:1 tutoring check: who wanted tutoring or would teach, online or offline, by city."),
       card("/dashboard/quizzes", ListChecks, "superadmin", "Daily quizzes",

@@ -1,0 +1,349 @@
+/**
+ * V+'s reads and writes (0402). `admin` is the service role: the V+ tables have
+ * no read policy, so every call is scoped to one user id, the caller's session.
+ */
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { logActivity } from "@/lib/activity/service";
+import { gradeDrillAnswer } from "@/lib/drill/query";
+import type { StepCheck } from "@/lib/steps/core";
+import { loadFreshStepsMany } from "@/lib/steps/service";
+import { readIdea, type Evidence, type IdeaReading } from "./ideas";
+import { dueBack, marksAPaper, pickIdea, type IdeaCard } from "./pick";
+import {
+  CHECKS,
+  NEEDS_TEACHING,
+  TRY_QUESTIONS,
+  gapOf,
+  nextStep,
+  questionStep,
+  type PlusCheck,
+  type PlusEvent,
+  type PlusLesson,
+  type Reason,
+  type Step,
+} from "./session";
+
+export type Member = { userId: string; examId: string; subjects: string[] };
+export type CatalogIdea = { idea: string; name: string | null; chapterId: string; chapter: string; subject: string; pyq: number; usable: number };
+export type Catalog = { papers: Record<string, number>; ideas: CatalogIdea[] };
+export type IdeaRow = CatalogIdea & { reading: IdeaReading; card: IdeaCard; evidence: Evidence[] };
+
+/** A lesson left open longer than this is dropped: what it was made from has moved on. */
+export const OPEN_DAYS = 3;
+
+/** Who has V+. Null also when the table is not there yet, so the page is simply not found. */
+export async function loadMember(admin: SupabaseClient, userId: string): Promise<Member | null> {
+  const { data, error } = await admin.from("v_plus_members").select("exam_id, subjects").eq("user_id", userId).eq("active", true).maybeSingle();
+  if (error) {
+    console.error("v+ member", error.message);
+    return null;
+  }
+  return data ? { userId, examId: data.exam_id as string, subjects: data.subjects as string[] } : null;
+}
+
+export async function loadCatalog(admin: SupabaseClient, examId: string): Promise<Catalog> {
+  const { data, error } = await admin.rpc("get_v_plus_catalog", { p_exam: examId });
+  if (error) throw new Error(`v+ catalog: ${error.message}`);
+  const catalog = data as Catalog;
+  // Some chapters are stored with a space at the end.
+  return { ...catalog, ideas: catalog.ideas.map((i) => ({ ...i, chapter: i.chapter.trim() })) };
+}
+
+type History = { answers: { idea: string; questionId: string; at: string; correct: boolean | null }[]; checks: { idea: string; at: string; correct: boolean | null }[] };
+
+/** Everything V+ believes about this student, idea by idea, in the subjects they sit. */
+export async function loadBelief(admin: SupabaseClient, m: Member, catalog: Catalog, now: Date): Promise<IdeaRow[]> {
+  const [history, lessons] = await Promise.all([
+    admin.rpc("get_v_plus_history", { p_user: m.userId, p_exam: m.examId }),
+    admin.from("v_plus_lessons").select("idea, gap, planned_at, finished_at").eq("user_id", m.userId).not("planned_at", "is", null).order("planned_at", { ascending: false }).limit(1000),
+  ]);
+  if (history.error) throw new Error(`v+ history: ${history.error.message}`);
+  if (lessons.error) throw new Error(`v+ lessons: ${lessons.error.message}`);
+  const evidence = new Map<string, Evidence[]>();
+  const add = (idea: string, e: Evidence) => evidence.set(idea, [...(evidence.get(idea) ?? []), e]);
+  const { answers, checks } = history.data as History;
+  for (const a of answers) add(a.idea, { kind: "question", questionId: a.questionId, at: a.at, correct: a.correct });
+  for (const c of checks) add(c.idea, { kind: "check", at: c.at, correct: c.correct });
+  // The idea it opened for and the gap it taught: both were worked on, so neither is proved that day and both come back.
+  const taught = new Map<string, string[]>();
+  for (const l of lessons.data as { idea: string; gap: string | null; planned_at: string; finished_at: string | null }[]) {
+    for (const idea of new Set([l.idea, l.gap ?? l.idea])) taught.set(idea, [...(taught.get(idea) ?? []), l.finished_at ?? l.planned_at]);
+  }
+  return catalog.ideas
+    .filter((i) => m.subjects.includes(i.subject))
+    .map((i) => {
+      const own = evidence.get(i.idea) ?? [];
+      const reading = readIdea(own, now, taught.get(i.idea));
+      const met = new Set(own.flatMap((e) => (e.kind === "question" ? [e.questionId] : [])));
+      const card: IdeaCard = {
+        idea: i.idea,
+        chapterId: i.chapterId,
+        marks: marksAPaper({ subject: i.subject, questions: i.pyq, papers: catalog.papers[i.subject] ?? 0 }),
+        freshLeft: i.usable - met.size,
+        state: reading.state,
+        lastRight: reading.lastRight,
+        lastAt: reading.lastAt,
+        taughtAt: taught.get(i.idea)?.[0] ?? null,
+      };
+      return { ...i, reading, card, evidence: own };
+    });
+}
+
+type LessonRow = {
+  id: string;
+  chapter_id: string;
+  idea: string;
+  recall: PlusLesson["recall"];
+  checks: PlusCheck[];
+  planned_at: string | null;
+  gap: string | null;
+  questions: string[];
+  taught_at: string | null;
+  started_at: string;
+  finished_at: string | null;
+};
+const COLUMNS = "id, chapter_id, idea, recall, checks, planned_at, gap, questions, taught_at, started_at, finished_at";
+const toLesson = (r: LessonRow): PlusLesson => ({
+  id: r.id,
+  chapterId: r.chapter_id,
+  idea: r.idea,
+  recall: r.recall,
+  checks: r.checks,
+  planned: r.planned_at !== null,
+  gap: r.gap,
+  questions: r.questions,
+  taughtAt: r.taught_at,
+  startedAt: r.started_at,
+  finishedAt: r.finished_at,
+});
+
+export type LoggedEvent = PlusEvent & { at: string; seconds: number | null; note: string | null };
+
+export async function loadEvents(admin: SupabaseClient, lessonIds: readonly string[]): Promise<Map<string, LoggedEvent[]>> {
+  const out = new Map<string, LoggedEvent[]>();
+  if (lessonIds.length === 0) return out;
+  const { data, error } = await admin.from("v_plus_events").select("lesson_id, kind, ref, label, correct, reason, note, seconds, created_at").in("lesson_id", [...lessonIds]).order("id").limit(1000);
+  if (error) throw new Error(`v+ events: ${error.message}`);
+  for (const r of data as (PlusEvent & { lesson_id: string; created_at: string; seconds: number | null; note: string | null })[]) {
+    const e = { kind: r.kind, ref: r.ref, label: r.label, correct: r.correct, reason: r.reason, at: r.created_at, seconds: r.seconds, note: r.note };
+    out.set(r.lesson_id, [...(out.get(r.lesson_id) ?? []), e]);
+  }
+  return out;
+}
+
+export async function loadOpenLesson(admin: SupabaseClient, userId: string, now: Date): Promise<PlusLesson | null> {
+  const { data, error } = await admin.from("v_plus_lessons").select(COLUMNS).eq("user_id", userId).is("finished_at", null).is("dropped_at", null).maybeSingle();
+  if (error) throw new Error(`v+ open lesson: ${error.message}`);
+  const l = data ? toLesson(data as LessonRow) : null;
+  return l && now.getTime() - Date.parse(l.startedAt) <= OPEN_DAYS * 86_400_000 ? l : null;
+}
+
+export async function loadLastLessons(admin: SupabaseClient, userId: string, limit: number): Promise<PlusLesson[]> {
+  const { data, error } = await admin.from("v_plus_lessons").select(COLUMNS).eq("user_id", userId).not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(limit);
+  if (error) throw new Error(`v+ last lessons: ${error.message}`);
+  return (data as LessonRow[]).map(toLesson);
+}
+
+type Fresh = { question_id: string; idea: string; difficulty: string };
+const EASE: Record<string, number> = { EASY: 0, MODERATE: 1, HARD: 2 };
+
+/** Questions never met on each idea, easier first. */
+async function loadFresh(admin: SupabaseClient, m: Member, ideas: readonly string[]): Promise<Map<string, string[]>> {
+  if (ideas.length === 0) return new Map();
+  const { data, error } = await admin.rpc("get_v_plus_fresh", { p_user: m.userId, p_exam: m.examId, p_ideas: [...new Set(ideas)] });
+  if (error) throw new Error(`v+ questions: ${error.message}`);
+  const rows = (data as Fresh[]).map((r, i) => ({ ...r, i })).sort((a, b) => (EASE[a.difficulty] ?? 1) - (EASE[b.difficulty] ?? 1) || a.i - b.i);
+  const out = new Map<string, string[]>();
+  for (const r of rows) out.set(r.idea, [...(out.get(r.idea) ?? []), r.question_id]);
+  return out;
+}
+
+/** The quick questions behind the idea: what the questions the student missed on it rest on, one an idea, in the order they are used. */
+async function loadChecks(admin: SupabaseClient, m: Member, idea: string): Promise<PlusCheck[]> {
+  const { data, error } = await admin.rpc("get_v_plus_hosts", { p_user: m.userId, p_exam: m.examId, p_idea: idea });
+  if (error) throw new Error(`v+ quick questions: ${error.message}`);
+  const ids = (data as { question_id: string }[]).map((r) => r.question_id);
+  const hosts = await loadFreshStepsMany(admin, ids);
+  const out: PlusCheck[] = [];
+  for (const id of ids) {
+    hosts.get(id)?.set.steps.forEach((s, step) => {
+      const c = s.check;
+      if (out.length < CHECKS && c?.checkId && c.concept && !out.some((o) => o.idea === c.concept)) out.push({ checkId: c.checkId, questionId: id, step, idea: c.concept });
+    });
+  }
+  return out;
+}
+
+export type Today = { idea: IdeaRow | null; back: IdeaRow[] };
+
+export function todayOf(rows: readonly IdeaRow[], now: Date): Today {
+  const cards = rows.map((r) => r.card);
+  const at = (c: IdeaCard) => rows.find((r) => r.card === c)!;
+  const back = dueBack(cards, now);
+  const pick = pickIdea(cards.filter((c) => !back.includes(c)), now) ?? back[0] ?? null;
+  return { idea: pick ? at(pick) : null, back: back.filter((c) => c !== pick).map(at) };
+}
+
+/** Starts today's lesson; one left open is dropped. Null when there is nothing to teach. */
+export async function startLesson(admin: SupabaseClient, m: Member, rows: readonly IdeaRow[], now: Date): Promise<PlusLesson | null> {
+  const { idea, back } = todayOf(rows, now);
+  if (!idea) return null;
+  const [fresh, checks] = await Promise.all([loadFresh(admin, m, back.map((b) => b.idea)), loadChecks(admin, m, idea.idea)]);
+  const recall = back.flatMap((b) => {
+    const [first] = fresh.get(b.idea) ?? [];
+    return first ? [{ questionId: first, idea: b.idea }] : [];
+  });
+  const drop = await admin.from("v_plus_lessons").update({ dropped_at: now.toISOString() }).eq("user_id", m.userId).is("finished_at", null).is("dropped_at", null);
+  if (drop.error) throw new Error(`v+ drop: ${drop.error.message}`);
+  const { data, error } = await admin
+    .from("v_plus_lessons")
+    .insert({ user_id: m.userId, chapter_id: idea.chapterId, idea: idea.idea, recall, checks, started_at: now.toISOString() })
+    .select(COLUMNS)
+    .single();
+  // Two taps at once: the one-open index refuses the second, and the first one's lesson is the lesson.
+  if (error?.code === "23505") return loadOpenLesson(admin, m.userId, now);
+  if (error) throw new Error(`v+ start: ${error.message}`);
+  return toLesson(data as LessonRow);
+}
+
+export type PlusNow = { lesson: PlusLesson; events: LoggedEvent[]; step: Step; /** The quick question to ask, on a check step. */ card: StepCheck | null };
+
+/**
+ * The lesson as it stands. Questions withdrawn since it was made, and quick
+ * questions whose solution was corrected, are passed over. Two things are
+ * written here, each once: the plan, and the end.
+ */
+export async function lessonNow(admin: SupabaseClient, m: Member, start: PlusLesson, now: Date): Promise<PlusNow> {
+  let lesson = start;
+  const events = (await loadEvents(admin, [lesson.id])).get(lesson.id) ?? [];
+  let step = nextStep(await usable(admin, lesson, events), events);
+  let card: StepCheck | null = null;
+  if (step.step === "check") {
+    const waiting = lesson.checks.filter((c) => !events.some((e) => e.kind === "check" && e.ref === c.checkId));
+    const hosts = await loadFreshStepsMany(admin, waiting.map((c) => c.questionId));
+    const cards = waiting.flatMap((c) => {
+      const got = hosts.get(c.questionId)?.set.steps[c.step]?.check;
+      return got?.checkId === c.checkId ? [got] : [];
+    });
+    card = cards[0] ?? null;
+    step = card ? { step: "check", at: lesson.checks.findIndex((c) => c.checkId === card!.checkId) } : { step: "plan" };
+  }
+  if (step.step === "plan") {
+    lesson = await plan(admin, m, lesson, events, now);
+    step = nextStep(await usable(admin, lesson, events), events);
+  }
+  if (step.step === "end" && !lesson.finishedAt) lesson = await update(admin, lesson, { finished_at: now.toISOString() }, "finished_at");
+  return { lesson, events, step, card };
+}
+
+async function usable(admin: SupabaseClient, l: PlusLesson, events: readonly PlusEvent[]): Promise<PlusLesson> {
+  const waiting = [...l.recall.map((r) => r.questionId), ...l.questions].filter((id) => !events.some((e) => e.ref === id));
+  if (waiting.length === 0) return l;
+  const { data, error } = await admin.from("questions").select("id").in("id", waiting).eq("visibility", "PUBLIC").is("cancelled_note", null);
+  if (error) throw new Error(`v+ usable: ${error.message}`);
+  const ok = new Set((data as { id: string }[]).map((r) => r.id));
+  const keep = (id: string) => ok.has(id) || !waiting.includes(id);
+  return { ...l, recall: l.recall.filter((r) => keep(r.questionId)), questions: l.questions.filter(keep) };
+}
+
+async function plan(admin: SupabaseClient, m: Member, l: PlusLesson, events: readonly PlusEvent[], now: Date): Promise<PlusLesson> {
+  const gap = gapOf(l, events);
+  // An idea that did not stay takes the lesson over.
+  const target = l.recall.some((r) => r.idea === gap) ? gap! : l.idea;
+  const fresh = await loadFresh(admin, m, gap ? [gap, target] : [target]);
+  const used = new Set(l.recall.map((r) => r.questionId));
+  const on = (idea: string) => (fresh.get(idea) ?? []).filter((id) => !used.has(id));
+  // One on the gap by itself, then the idea that rests on it.
+  const questions = [...new Set([...(gap && gap !== target ? on(gap).slice(0, 1) : []), ...on(target), ...(gap ? on(gap) : [])])].slice(0, TRY_QUESTIONS);
+  return update(admin, l, { planned_at: now.toISOString(), gap, questions }, "planned_at");
+}
+
+/** Writes once: when another tab got there first, its row is the lesson. */
+async function update(admin: SupabaseClient, l: PlusLesson, patch: Record<string, unknown>, empty: "planned_at" | "finished_at" | "taught_at" | "gap"): Promise<PlusLesson> {
+  const { data, error } = await admin.from("v_plus_lessons").update(patch).eq("id", l.id).is(empty, null).select(COLUMNS).maybeSingle();
+  if (error) throw new Error(`v+ update: ${error.message}`);
+  if (data) return toLesson(data as LessonRow);
+  const again = await admin.from("v_plus_lessons").select(COLUMNS).eq("id", l.id).single();
+  if (again.error) throw new Error(`v+ reread: ${again.error.message}`);
+  return toLesson(again.data as LessonRow);
+}
+
+async function addEvent(admin: SupabaseClient, m: Member, l: PlusLesson, e: Partial<LoggedEvent> & Pick<PlusEvent, "kind" | "ref">): Promise<void> {
+  const { error } = await admin.from("v_plus_events").insert({
+    lesson_id: l.id,
+    user_id: m.userId,
+    kind: e.kind,
+    ref: e.ref,
+    label: e.label ?? null,
+    correct: e.correct ?? null,
+    reason: e.reason ?? null,
+    note: e.note || null,
+    seconds: e.seconds ?? null,
+  });
+  // A double tap: the first one stands.
+  if (error && error.code !== "23505") throw new Error(`v+ event: ${error.message}`);
+}
+
+/** The lesson's current question, or null when `questionId` is not it. */
+function current(state: PlusNow, questionId: string): boolean {
+  return (state.step.step === "try" || state.step.step === "recall") && state.step.questionId === questionId;
+}
+
+export type Shown = { correctLabel: string | null; solution: string | null; solutionImageUrl: string | null; solutionVisual: unknown };
+export type PickResult =
+  | { status: "right"; firstTry: boolean; shown: Shown }
+  /** One more try; the hint when the question has one. */
+  | { status: "again"; hint: string | null }
+  /** The second wrong try. The answer is kept back until they say how they got there. */
+  | { status: "how" };
+
+export async function answerQuestion(admin: SupabaseClient, m: Member, l: PlusLesson, i: { questionId: string; label: string; seconds: number | null }, now: Date): Promise<PickResult | null> {
+  const [state, verdict, hint] = await Promise.all([
+    lessonNow(admin, m, l, now),
+    gradeDrillAnswer(admin, i.questionId, i.label),
+    admin.from("questions").select("hint").eq("id", i.questionId).maybeSingle(),
+  ]);
+  if (!verdict || !current(state, i.questionId)) return null;
+  const at = questionStep(i.questionId, state.events);
+  if (at.status !== "open" || at.struck.includes(i.label)) return null;
+  const saved = addEvent(admin, m, l, { kind: "pick", ref: i.questionId, label: i.label, correct: verdict.correct, seconds: i.seconds });
+  const second = at.struck.length > 0;
+  // The first wrong try goes to their mistakes as anywhere else on the site. A
+  // right one after it is not a recovery (answer_correct would retire the
+  // question from Fix your mistakes): it is practice, marked as a second try.
+  if (verdict.correct || !second) {
+    await Promise.all([saved, logActivity(admin, m.userId, {
+      kind: verdict.correct ? "question_practiced" : "answer_wrong",
+      refId: i.questionId,
+      refKind: "question",
+      metadata: { surface: "plus", chose: i.label, ...(verdict.correct ? { correct: true } : {}), ...(second ? { try: 2 } : {}) },
+    })]);
+  }
+  await saved;
+  if (verdict.correct) return { status: "right", firstTry: !second, shown: shownOf(verdict) };
+  if (second) return { status: "how" };
+  return { status: "again", hint: (hint.data as { hint: string | null } | null)?.hint ?? null };
+}
+
+const shownOf = (v: Shown): Shown => ({ correctLabel: v.correctLabel, solution: v.solution, solutionImageUrl: v.solutionImageUrl, solutionVisual: v.solutionVisual });
+
+/** How they got there, after the second wrong try. Saying the idea is not there opens it, when V+ had thought nothing was missing. */
+export async function sayHow(admin: SupabaseClient, m: Member, l: PlusLesson, i: { questionId: string; reason: Reason; note: string | null }, now: Date): Promise<Shown | null> {
+  const [state, verdict] = await Promise.all([lessonNow(admin, m, l, now), gradeDrillAnswer(admin, i.questionId, "")]);
+  if (!verdict || !current(state, i.questionId) || questionStep(i.questionId, state.events).status !== "how") return null;
+  await addEvent(admin, m, l, { kind: "how", ref: i.questionId, reason: i.reason, note: i.note });
+  if (state.lesson.planned && state.lesson.gap === null && NEEDS_TEACHING.includes(i.reason)) await update(admin, l, { gap: l.idea }, "gap");
+  return shownOf(verdict);
+}
+
+/** A quick question's answer; null = skipped. Graded here, not by the browser. */
+export async function answerCheck(admin: SupabaseClient, m: Member, l: PlusLesson, i: { checkId: string; pick: number | null; seconds: number | null }, now: Date): Promise<boolean> {
+  const state = await lessonNow(admin, m, l, now);
+  if (state.step.step !== "check" || state.card?.checkId !== i.checkId) return false;
+  await addEvent(admin, m, l, { kind: "check", ref: i.checkId, correct: i.pick === null ? null : i.pick === state.card.right, seconds: i.seconds });
+  return true;
+}
+
+export async function markTaught(admin: SupabaseClient, l: PlusLesson, now: Date): Promise<void> {
+  if (l.gap) await update(admin, l, { taught_at: now.toISOString() }, "taught_at");
+}
