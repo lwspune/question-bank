@@ -1,0 +1,249 @@
+/**
+ * V+ (migration 0402) against the test database: what it reads, who may read
+ * it, and a whole lesson through its route. Fixture rows are made and removed here.
+ */
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { randomUUID } from "node:crypto";
+import { NextRequest } from "next/server";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { solutionHash } from "@/lib/chat/boardAnswer";
+import { testRunId } from "./helpers/runId";
+
+const session = vi.hoisted(() => ({ user: null as { id: string; email: string } | null }));
+vi.mock("@/lib/auth", () => ({ getSessionUser: async () => session.user }));
+vi.mock("next/cache", async (orig) => ({ ...(await orig<typeof import("next/cache")>()), unstable_cache: <T,>(fn: T) => fn }));
+
+import { POST } from "@/app/api/plus/route";
+import { lessonNow, loadBelief, loadCatalog, loadLastLessons, loadMember, loadOpenLesson, type Member } from "@/lib/plus/query";
+import { lessonEnd } from "@/lib/plus/session";
+
+const HAS_ENV = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
+const STAMP = testRunId();
+const TOPIC = `plus-topic-${STAMP}`;
+const idea = (k: string) => `${TOPIC}/${k}`;
+const CHECKS = { base: randomUUID(), main: randomUUID() };
+const DAY = 86_400_000;
+
+describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
+  let admin: SupabaseClient;
+  let member: Member;
+  let chapterId = "";
+  let email = "";
+  const q: Record<string, string> = {};
+  // main1 is missed below; the rest are new. main and base are ideas, `use` the quick questions its steps ask.
+  const MADE: { key: string; idea: "main" | "base"; use?: ("base" | "main")[]; hidden?: boolean }[] = [
+    { key: "main1", idea: "main", use: ["base", "main"] },
+    { key: "main2", idea: "main" },
+    { key: "main3", idea: "main" },
+    { key: "main4", idea: "main" },
+    { key: "main5", idea: "main" },
+    { key: "base1", idea: "base" },
+    { key: "base2", idea: "base" },
+    { key: "base3", idea: "base" },
+    { key: "gone", idea: "main", hidden: true },
+  ];
+
+  beforeAll(async () => {
+    admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
+    email = `plus_${STAMP}@test.local`;
+    const made = await admin.auth.admin.createUser({ email, password: `Pw-${STAMP}-plus`, email_confirm: true });
+    if (made.error) throw new Error(made.error.message);
+    session.user = { id: made.data.user!.id, email };
+    const org = await admin.from("questions").select("org_id").eq("visibility", "PUBLIC").order("created_at").limit(1).single();
+    const exam = await admin.from("exams").select("id").eq("name", "NDA").single();
+    const subject = await admin.from("subjects").select("id").eq("exam_id", exam.data!.id).eq("name", "Mathematics").single();
+    const ch = await admin.from("chapters").insert({ subject_id: subject.data!.id, name: `Plus ${STAMP}` }).select("id").single();
+    if (ch.error) throw new Error(ch.error.message);
+    chapterId = ch.data.id as string;
+    member = { userId: session.user.id, examId: exam.data!.id as string, subjects: ["Mathematics"] };
+    const must = async (p: PromiseLike<{ error: { message: string } | null }>) => {
+      const { error } = await p;
+      if (error) throw new Error(error.message);
+    };
+    await must(
+      admin.from("step_checks").insert(
+        (["base", "main"] as const).map((k) => ({
+          id: CHECKS[k],
+          chapter_id: chapterId,
+          kind: "formula",
+          concept: idea(k),
+          concept_name: `The ${k} idea`,
+          question: `Which is the ${k} formula?`,
+          options: [{ text: "right", why: null }, { text: "wrong", why: "It is not." }, { text: "worse", why: "It is not." }],
+          right_option: 0,
+        }))
+      )
+    );
+    for (const m of MADE) {
+      const solution = `Solution ${m.key} ${STAMP}`;
+      const row = await admin
+        .from("questions")
+        .insert({
+          org_id: org.data!.org_id,
+          created_by: session.user.id,
+          exam_id: member.examId,
+          subject_id: subject.data!.id,
+          chapter_id: chapterId,
+          text: `Plus question ${m.key} ${STAMP}`,
+          solution,
+          hint: `Think about what ${m.key} is asking you to find.`,
+          difficulty: "EASY",
+          visibility: m.hidden ? "PRIVATE" : "PUBLIC",
+          pyq_year: 1990,
+          pyq_note: `plus ${STAMP}`,
+          content_hash: `plus-${STAMP}-${m.key}`,
+        })
+        .select("id")
+        .single();
+      if (row.error) throw new Error(row.error.message);
+      q[m.key] = row.data.id as string;
+      await must(admin.from("options").insert(["A", "B", "C", "D"].map((label) => ({ question_id: q[m.key], label, text: `Option ${label}`, is_correct: label === "A" }))));
+      await must(admin.from("question_concept_tags").insert({ question_id: q[m.key], subtopic_slug: TOPIC, concept_slug: m.idea }));
+      if (m.use) {
+        const steps = [...m.use.map((k) => ({ text: "Do this.", check: { use: CHECKS[k] } })), ...Array.from({ length: 3 }, () => ({ text: "Then this.", check: null }))];
+        await must(admin.from("question_steps").insert({ question_id: q[m.key], steps: { steps }, solution_hash: solutionHash(solution), checks: m.use.length }));
+      }
+    }
+    const at = new Date(Date.now() - 3 * DAY);
+    await must(
+      admin.from("user_activity").insert([
+        { user_id: member.userId, kind: "answer_wrong", ref_id: q.main1, ref_kind: "question", metadata: { surface: "bank", chose: "B" }, created_at: at.toISOString() },
+        { user_id: member.userId, kind: "answer_correct", ref_id: q.main1, ref_kind: "question", metadata: { surface: "bank", chose: "A" }, created_at: new Date(at.getTime() + 20_000).toISOString() },
+      ])
+    );
+  }, 90_000);
+
+  afterAll(async () => {
+    if (!admin) return;
+    const ids = Object.values(q);
+    if (member) await admin.from("v_plus_lessons").delete().eq("user_id", member.userId);
+    if (ids.length) {
+      for (const t of ["question_steps", "question_concept_tags", "options"]) await admin.from(t).delete().in("question_id", ids);
+      await admin.from("questions").delete().in("id", ids);
+    }
+    await admin.from("step_checks").delete().in("id", Object.values(CHECKS));
+    if (chapterId) await admin.from("chapters").delete().eq("id", chapterId);
+    if (member) {
+      await admin.from("rate_limits").delete().eq("bucket", `v-plus:${member.userId}`);
+      await admin.from("user_activity").delete().eq("user_id", member.userId);
+      await admin.auth.admin.deleteUser(member.userId);
+    }
+  });
+
+  const post = async (body: Record<string, unknown>) => {
+    const res = await POST(new NextRequest("http://localhost:3000/api/plus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
+    return { status: res.status, body: await res.json() };
+  };
+  // Only this chapter's ideas, so the shared test bank cannot move the picks.
+  const belief = async () => {
+    const catalog = await loadCatalog(admin, member.examId);
+    return loadBelief(admin, member, { ...catalog, ideas: catalog.ideas.filter((i) => i.chapterId === chapterId) }, new Date());
+  };
+  const now = async () => lessonNow(admin, member, (await loadOpenLesson(admin, member.userId, new Date()))!, new Date());
+
+  it("is not found for anyone who is not a member", async () => {
+    expect((await post({ action: "start" })).status).toBe(404);
+    expect(await loadMember(admin, member.userId)).toBeNull();
+    const add = await admin.from("v_plus_members").insert({ user_id: member.userId, exam_id: member.examId, subjects: member.subjects });
+    expect(add.error).toBeNull();
+    expect(await loadMember(admin, member.userId)).toEqual(member);
+  });
+
+  it("keeps its tables and reads from the public and from the student", async () => {
+    const make = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
+    const signed = make();
+    expect((await signed.auth.signInWithPassword({ email, password: `Pw-${STAMP}-plus` })).error).toBeNull();
+    for (const c of [make(), signed]) {
+      for (const t of ["v_plus_members", "v_plus_lessons", "v_plus_events"]) expect((await c.from(t).select("*").limit(1)).error).not.toBeNull();
+      expect((await c.rpc("get_v_plus_history", { p_user: member.userId, p_exam: member.examId })).error).not.toBeNull();
+      expect((await c.rpc("get_v_plus_fresh", { p_user: member.userId, p_exam: member.examId, p_ideas: [] })).error).not.toBeNull();
+    }
+  });
+
+  it("reads the student's own answers into a belief", async () => {
+    const rows = await belief();
+    const main = rows.find((r) => r.idea === idea("main"))!;
+    expect(main).toMatchObject({ name: "The main idea", pyq: 5, usable: 5 });
+    expect(main.reading).toMatchObject({ state: "guessed", quickRetries: 1, firstTry: { right: 0, total: 1 } });
+    expect(main.card.freshLeft).toBe(4);
+    expect(rows.find((r) => r.idea === idea("base"))!.reading.state).toBe("unseen");
+  });
+
+  it("goes through a lesson: finds the gap, teaches it alone, stops the second wrong try, and brings it back", async () => {
+    // The route picks over the whole exam; start on this chapter's ideas alone.
+    const { startLesson } = await import("@/lib/plus/query");
+    const started = (await startLesson(admin, member, await belief(), new Date()))!;
+    expect(started.idea).toBe(idea("main"));
+    expect(started.checks.map((c) => c.idea)).toEqual([idea("base"), idea("main")]);
+
+    // Find: the first quick question wrong, so the second is never asked.
+    let s = await now();
+    expect(s.step).toEqual({ step: "check", at: 0 });
+    expect((await post({ action: "check", checkId: CHECKS.main, pick: 0 })).status).toBe(409);
+    expect((await post({ action: "check", checkId: CHECKS.base, pick: (s.card!.right + 1) % 3, seconds: 5 })).status).toBe(200);
+    s = await now();
+    expect(s.step).toEqual({ step: "teach", idea: idea("base") });
+    expect(s.lesson.questions).toHaveLength(3);
+    const byId = Object.fromEntries(Object.entries(q).map(([k, id]) => [id, k]));
+    expect(s.lesson.questions.map((id) => byId[id].slice(0, 4))).toEqual(["base", "main", "main"]);
+    expect(s.lesson.questions).not.toContain(q.main1);
+    expect(s.lesson.questions).not.toContain(q.gone);
+
+    // Nothing can be answered before the idea is read.
+    const [one, two, three] = s.lesson.questions;
+    expect((await post({ action: "pick", questionId: one, label: "A" })).status).toBe(409);
+    expect((await post({ action: "taught" })).status).toBe(200);
+
+    // Two wrong tries: a hint after the first, then it stops. The key is in neither reply.
+    const first = await post({ action: "pick", questionId: one, label: "B", seconds: 9.6 });
+    expect(first.body).toEqual({ ok: true, result: { status: "again", hint: expect.stringContaining("Think about") } });
+    expect((await post({ action: "pick", questionId: one, label: "B" })).status).toBe(409);
+    expect((await post({ action: "pick", questionId: one, label: "C", seconds: 2 })).body).toEqual({ ok: true, result: { status: "how" } });
+    expect((await post({ action: "pick", questionId: one, label: "A" })).status).toBe(409);
+    expect((await post({ action: "how", questionId: one, reason: "nonsense" })).status).toBe(400);
+    const how = await post({ action: "how", questionId: one, reason: "formula", note: "mixed two formulas" });
+    expect(how.body.shown).toMatchObject({ correctLabel: "A", solution: expect.stringContaining("Solution") });
+
+    // Two right first time end it.
+    expect((await now()).step).toEqual({ step: "try", questionId: two, at: 1 });
+    expect((await post({ action: "pick", questionId: two, label: "A" })).body.result).toMatchObject({ status: "right", firstTry: true, shown: { correctLabel: "A" } });
+    expect((await post({ action: "pick", questionId: three, label: "A" })).body.result.status).toBe("right");
+    const end = await now();
+    expect(end.step).toEqual({ step: "end" });
+    expect(lessonEnd(end.lesson, end.events)).toEqual({ right: 2, total: 3, stayed: [], slipped: [], gap: idea("base") });
+    expect(end.events[1]).toMatchObject({ kind: "pick", label: "B", seconds: 10 });
+    expect(await loadOpenLesson(admin, member.userId, new Date())).toBeNull();
+    expect((await loadLastLessons(admin, member.userId, 5)).map((l) => l.id)).toEqual([started.id]);
+
+    // One miss was logged for the site, not two, and none of it as a recovery.
+    const log = await admin.from("user_activity").select("kind, ref_id").eq("user_id", member.userId).eq("metadata->>surface", "plus");
+    expect((log.data ?? []).map((r) => `${r.kind} ${byId[r.ref_id].slice(0, 4)}`).sort()).toEqual(["answer_wrong base", "question_practiced main", "question_practiced main"]);
+    // The main idea: missed three days ago, then two new ones right first time today.
+    const rows = await belief();
+    expect(rows.find((r) => r.idea === idea("main"))!.reading.state).toBe("knows");
+    const base = rows.find((r) => r.idea === idea("base"))!;
+    expect(base.reading.state).toBe("shaky");
+    expect(base.card.taughtAt).not.toBeNull();
+  }, 90_000);
+
+  it("asks the taught idea first on the next day", async () => {
+    // Move the lesson and its answers back a day.
+    const back = (iso: string) => new Date(Date.parse(iso) - DAY).toISOString();
+    const [l] = await loadLastLessons(admin, member.userId, 1);
+    await admin.from("v_plus_lessons").update({ finished_at: back(l.finishedAt!) }).eq("id", l.id);
+    const { todayOf, startLesson } = await import("@/lib/plus/query");
+    const rows = await belief();
+    const today = todayOf(rows, new Date());
+    expect([today.idea?.idea, ...today.back.map((b) => b.idea)]).toEqual([idea("base")]);
+    const again = (await startLesson(admin, member, rows, new Date()))!;
+    expect(again.idea).toBe(idea("base"));
+  });
+
+  it("says no to a signed-out visitor and to a body it cannot read", async () => {
+    expect((await post({ action: "pick", questionId: "nope", label: "A" })).status).toBe(400);
+    const user = session.user;
+    session.user = null;
+    expect((await post({ action: "start" })).status).toBe(401);
+    session.user = user;
+  });
+});

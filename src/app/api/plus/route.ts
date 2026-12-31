@@ -1,0 +1,77 @@
+/**
+ * POST /api/plus: V+ (0402, src/lib/plus), for its members only.
+ *
+ *   { action: "start" }                                   today's lesson, picked by the server
+ *   { action: "pick", questionId, label, seconds }        one try; the key is held back until the question is closed
+ *   { action: "how", questionId, reason, note? }          after the second wrong try; answers with the solution
+ *   { action: "check", checkId, pick | null, seconds }    a quick question (null = skipped)
+ *   { action: "taught" }                                  the idea has been read
+ *
+ * Every action works on the caller's own open lesson, and only on the step it
+ * has reached.
+ */
+import { NextResponse, type NextRequest } from "next/server";
+import { z } from "zod";
+import { getSessionUser } from "@/lib/auth";
+import { answerCheck, answerQuestion, loadMember, loadOpenLesson, markTaught, sayHow, startLesson } from "@/lib/plus/query";
+import { getBelief } from "@/lib/plus/service";
+import { REASONS, type Reason } from "@/lib/plus/session";
+import { checkAndIncrement } from "@/lib/rate-limit";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+
+const NO_STORE = { "Cache-Control": "no-store" };
+/** An hour: far above real use. */
+const LIMIT = 300;
+const seconds = z.number().finite().min(0).max(1e6).transform((s) => Math.min(3600, Math.round(s))).nullable().default(null);
+const Body = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("start") }),
+  z.object({ action: z.literal("pick"), questionId: z.uuid(), label: z.string().regex(/^[A-F]$/), seconds }),
+  z.object({ action: z.literal("how"), questionId: z.uuid(), reason: z.enum(Object.keys(REASONS) as [Reason, ...Reason[]]), note: z.string().trim().max(500).nullable().default(null) }),
+  z.object({ action: z.literal("check"), checkId: z.uuid(), pick: z.number().int().min(0).max(2).nullable(), seconds }),
+  z.object({ action: z.literal("taught") }),
+]);
+
+const ok = (body: Record<string, unknown> = {}) => NextResponse.json({ ok: true, ...body }, { headers: NO_STORE });
+const fail = (error: string, status: number) => NextResponse.json({ ok: false, error }, { status, headers: NO_STORE });
+/** The lesson moved on in another tab. */
+const MOVED = "This lesson has moved on. Please open it again.";
+
+export async function POST(request: NextRequest) {
+  try {
+    const user = await getSessionUser();
+    if (!user) return fail("Please sign in.", 401);
+    const body = Body.safeParse(await request.json().catch(() => null));
+    if (!body.success) return fail("Invalid request.", 400);
+    const admin = createSupabaseAdminClient();
+    const now = new Date();
+    const b = body.data;
+    // Reads that need no other read go together: a tap waits for each round trip.
+    const [member, rl, lesson] = await Promise.all([
+      loadMember(admin, user.id),
+      checkAndIncrement(admin, `v-plus:${user.id}`, { limit: LIMIT, windowMs: 60 * 60 * 1000 }),
+      b.action === "start" ? null : loadOpenLesson(admin, user.id, now),
+    ]);
+    if (!member) return fail("Not found.", 404);
+    if (!rl.ok) return fail("Too many requests. Please try again in a little while.", 429);
+
+    if (b.action === "start") {
+      const made = await startLesson(admin, member, await getBelief(member, now), now);
+      return made ? ok() : fail("There is nothing to work on right now.", 409);
+    }
+    if (!lesson) return fail(MOVED, 409);
+    if (b.action === "taught") {
+      await markTaught(admin, lesson, now);
+      return ok();
+    }
+    if (b.action === "check") return (await answerCheck(admin, member, lesson, b, now)) ? ok() : fail(MOVED, 409);
+    if (b.action === "pick") {
+      const result = await answerQuestion(admin, member, lesson, b, now);
+      return result ? ok({ result }) : fail(MOVED, 409);
+    }
+    const shown = await sayHow(admin, member, lesson, b, now);
+    return shown ? ok({ shown }) : fail(MOVED, 409);
+  } catch (err) {
+    console.error("v+ route error", err);
+    return fail("Something went wrong.", 500);
+  }
+}
