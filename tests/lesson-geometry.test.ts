@@ -60,7 +60,7 @@ describe("class slide geometry", () => {
     const next = p.shapes.find((s) => s.type === "line" && s.at[1][1] === 26 && Math.abs(spread(s.at, 0) / spread(s.at, 1) - 1 / Math.sqrt(3)) < 0.01);
     if (label?.type !== "words" || next?.type !== "line") throw new Error("not drawn");
     const [[x, ground]] = next.at;
-    expect(label.at[0] + 20).toBeLessThan(x + (ground - label.at[1]) / Math.sqrt(3));
+    expect(label.x + 20).toBeLessThan(x + (ground - label.y) / Math.sqrt(3));
   });
   it("draws classes without gaps and reads the median at half the total", () => {
     const h = histogram([0, 10, 20, 30], [4, 10, 6], { polygon: true, mark: 1 });
