@@ -438,6 +438,16 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   about the card while it is on (`NOTICED_V_FACT`). Switch `noticed_card`,
   experiment `v-noticed`. No new AI spend: step 1 of the owner's
   "no dollars" tutor plan.
+- **V knows what is on the screen, and never assumes (owner, 2026-12-31).** The
+  tab remembers the question last answered. Opening V within 3 minutes of an
+  answer adds one button, "Ask about the question I just answered"; V opens as
+  before otherwise. "Why did I get it wrong?" is explained for that question,
+  with Not this question under it; an unclear message gets "Is this what you
+  are trying to look for?" once per question; anything else is just answered.
+  The button, the question and the lists use no message. On a notes topic page
+  V knows the topic, and reads its text only when asked about it. The rules are
+  code, not AI (`lib/chat/onScreen.ts`). Switch `knows_screen` (0400),
+  experiment `v-knows-screen`, readout `scripts/chat/knows-screen-readout.sql`.
 - **Parked:** withdrawn UPSC questions (V says the pick "is marked wrong"; 10
   such questions; re-raise only when the owner does); the mock result page
   being wider than a phone.

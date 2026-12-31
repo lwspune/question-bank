@@ -6,7 +6,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Camera, Check, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Camera, Check, CircleHelp, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
 import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
@@ -99,6 +99,19 @@ import VStepReply from "./VStepReply";
 import VCheckCard from "./VCheckCard";
 import VReplyChoices from "./VReplyChoices";
 import VBasicsCheck, { type BasicsTurn } from "./VBasicsCheck";
+import {
+  SCREEN_COPY,
+  justAnswered,
+  parseRecentPicks,
+  readLastAnswer,
+  readPageQuestion,
+  recentPickLine,
+  screenPlan,
+  screenQuestion,
+  type LastAnswer,
+  type RecentPick,
+  type ScreenState,
+} from "@/lib/chat/onScreen";
 import { BASICS_BUTTONS, offerAnswer, parseBasicsSet, splitHeld, verdictOf } from "@/lib/basics/check";
 import { saveBasicPick } from "@/lib/basics/savePick";
 import VPlanCard from "./VPlanCard";
@@ -257,6 +270,12 @@ type ChatTurn = HistoryTurn & {
    * kept: a reply from history shows whole.
    */
   basics?: BasicsTurn & { questionId: string; then?: AskVDetail };
+  /** V knows the question just answered (0400, lib/chat/onScreen): "Is this what you are trying to look for?". Never kept. */
+  screenAsk?: AskVDetail & { notes?: undefined };
+  /** "Which one do you mean?": their last few questions. Never kept. */
+  screenPick?: RecentPick[];
+  /** V read this question into what they typed: "Not this question" goes under the reply. Never kept. */
+  screenRead?: string;
   /**
    * "Try it first" (2026-12-15, lib/chat/tryFirst.ts): the offer V's window makes on an Ask V tap, before
    * anything is sent, with the tap it is about. On a transient turn: it goes when a button is tapped.
@@ -628,6 +647,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       setTurns(stored.turns);
       setUnread(stored.unread);
       lastAtRef.current = stored.lastAt;
+      questionAtRef.current = stored.lastAt;
     } else {
       setConversationId(newConversationId());
       lastAtRef.current = Date.now();
@@ -696,6 +716,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   const focusTurnRef = useRef<number | null>(null);
   // The questions offered "Try it first" this chat session (2026-12-15): a second tap explains at once.
   const offeredRef = useRef<{ session: string | null; keys: Set<string> }>({ session: null, keys: new Set() });
+  // V knows what is on the screen (0400, lib/chat/onScreen): when this chat was last about a question, and the
+  // questions the student said they do not mean.
+  const questionAtRef = useRef(0);
+  const notMeantRef = useRef<Set<string>>(new Set());
+  /** The answer V offers to talk about, with its first line, while V is open. */
+  const [justDone, setJustDone] = useState<{ last: LastAnswer; stem: string } | null>(null);
+  /** Goes up with every opening and every message sent, so a slow read never adds the button after either. */
+  const justDoneRef = useRef(0);
   function scrollList() {
     const i = focusTurnRef.current;
     const el = i === null ? null : listRef.current?.querySelector(`[data-turn="${i}"]`);
@@ -827,6 +855,107 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     } finally {
       setDayLoading(false);
     }
+  }
+
+  function screenState(): ScreenState {
+    return {
+      last: readLastAnswer(),
+      pageQuestion: readPageQuestion(),
+      path: pathname,
+      now: Date.now(),
+      chatAt: turnsRef.current.length > 0 ? lastAtRef.current : 0,
+      questionAt: questionAtRef.current,
+      dismissed: notMeantRef.current,
+    };
+  }
+
+  /** On opening V: the question just answered, offered as one small button. No free answer, no message used. */
+  async function offerJustAnswered() {
+    const turn = ++justDoneRef.current;
+    setJustDone(null);
+    if (!signedIn || !(await readVFeatures()).screen) return;
+    const last = justAnswered(screenState());
+    if (!last) return;
+    try {
+      const res = await fetch(`/api/chat/question?id=${last.id}`);
+      if (!res.ok) return;
+      const { question } = (await res.json()) as { question?: { text?: unknown } };
+      if (typeof question?.text !== "string" || turn !== justDoneRef.current) return;
+      setJustDone({ last, stem: quoteSnippet(question.text) });
+      sendActivity({ kind: "surface_viewed", surface: "v_screen", action: "shown", questionId: last.id });
+    } catch {
+      // Offline: V opens as it always did.
+    }
+  }
+
+  // On opening, or once the sign-in is known when V was tapped before the page had read it.
+  useEffect(() => {
+    if (open && signedIn && mode === "chat") void offerJustAnswered();
+    // Each opening asks once: the page's own changes while V is open must not bring the button back.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, signedIn]);
+
+  function tapJustAnswered() {
+    if (!justDone || sending) return;
+    const { last } = justDone;
+    sendActivity({ kind: "surface_viewed", surface: "v_screen", action: "tap", questionId: last.id });
+    const d: AskVDetail = { questionId: last.id, chose: last.chose };
+    setAsked(d);
+    void askTyped(tapMessage(d), d);
+  }
+
+  /** "Is this what you are trying to look for?": the student's answer. Only Yes sends anything to V. */
+  function screenAskChoice(d: AskVDetail & { notes?: undefined }, choice: "yes" | "different" | "other") {
+    if (sending) return;
+    sendActivity({ kind: "surface_viewed", surface: "v_screen", action: choice, questionId: d.questionId });
+    if (choice === "yes") {
+      setAsked(d);
+      void askTyped(tapMessage(d), d, { label: SCREEN_COPY.yes });
+    } else if (choice === "different") {
+      void pickAnother(d.questionId, SCREEN_COPY.different);
+    } else {
+      addTurn({ role: "user", text: SCREEN_COPY.other, transient: true });
+      addTurn({ role: "assistant", avatar: "talk", text: SCREEN_COPY.tellMe, transient: true });
+      inputRef.current?.focus();
+    }
+  }
+
+  /** Not this question, or A different question: their last few, to pick from. */
+  async function pickAnother(notId: string, said: string) {
+    notMeantRef.current.add(notId);
+    setAsked(null);
+    addTurn({ role: "user", text: said, transient: true });
+    setSending(true);
+    let list: RecentPick[] = [];
+    try {
+      const res = await fetch("/api/chat/recent", { cache: "no-store" });
+      if (res.ok) list = parseRecentPicks(((await res.json()) as { questions?: unknown }).questions).filter((q) => q.id !== notId);
+    } catch {
+      // Nothing to list: V asks them to type it.
+    } finally {
+      setSending(false);
+    }
+    addTurn(
+      list.length > 0
+        ? { role: "assistant", avatar: "talk", text: SCREEN_COPY.which, transient: true, screenPick: list }
+        : { role: "assistant", avatar: "talk", text: SCREEN_COPY.typeIt, transient: true }
+    );
+    if (list.length === 0) inputRef.current?.focus();
+  }
+
+  function screenPicked(p: RecentPick | null, from: string) {
+    if (sending) return;
+    sendActivity({ kind: "surface_viewed", surface: "v_screen", action: p ? "picked" : "none", questionId: p?.id ?? from });
+    if (!p) {
+      addTurn({ role: "user", text: SCREEN_COPY.none, transient: true });
+      addTurn({ role: "assistant", avatar: "talk", text: SCREEN_COPY.typeIt, transient: true });
+      inputRef.current?.focus();
+      return;
+    }
+    notMeantRef.current.delete(p.id);
+    const d: AskVDetail = { questionId: p.id, chose: p.chose };
+    setAsked(d);
+    void askTyped(tapMessage(d), d);
   }
 
   function openChat() {
@@ -982,6 +1111,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   /** A message from the student or V. A reply that lands with the window shut is announced. */
   function addTurn(turn: ChatTurn) {
     if (!turn.transient) lastAtRef.current = Date.now();
+    // The chat is about this question now, not the one last answered on the page (lib/chat/onScreen).
+    if (turn.role === "user" ? turn.asked || turn.photo : turn.explained || turn.card || turn.learnTry) questionAtRef.current = Date.now();
+    if (turn.role === "user") {
+      justDoneRef.current += 1;
+      setJustDone(null);
+    }
     setTurns((t) => [...t, turn]);
     if (turn.role === "assistant" && !turn.transient && !openRef.current) {
       setUnread((u) => u + 1);
@@ -1730,6 +1865,31 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         )
       );
     }
+    // V knows what is on the screen (0400, lib/chat/onScreen): a typed message about their mistake or "this
+    // question" goes with that question; an unclear one is asked about first, once a question; the rest is left alone.
+    let screenRead: string | null = null;
+    let screen: { id: string; chose: string | null } | null = null;
+    if (override === undefined && about === undefined && !replyingTo && !workingFor && signedIn && features.screen) {
+      const now = screenState();
+      const plan = screenPlan(text, now);
+      const askKey = plan ? `screen:${plan.questionId}` : "";
+      if (plan?.kind === "ask" && !offeredKeys().has(askKey)) {
+        offeredKeys().add(askKey);
+        setDraft("");
+        addTurn({ role: "user", text, transient: true });
+        addTurn({ role: "assistant", avatar: "talk", text: SCREEN_COPY.ask, transient: true, screenAsk: { questionId: plan.questionId, chose: plan.chose } });
+        sendActivity({ kind: "surface_viewed", surface: "v_screen", action: "ask", questionId: plan.questionId });
+        return;
+      }
+      if (plan?.kind === "explain") {
+        about = { questionId: plan.questionId, chose: plan.chose };
+        setAsked(about);
+        screenRead = plan.questionId;
+        sendActivity({ kind: "surface_viewed", surface: "v_screen", action: "typed", questionId: plan.questionId });
+      } else {
+        screen = screenQuestion(now);
+      }
+    }
     focusTurnRef.current = null;
     const { id: sessionId, fresh } = currentSessionId();
     // A new session drops the old tapped question and reply; a button send never carries a reply.
@@ -1778,6 +1938,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           ...(replyTo ? { replyTo: replyTo.id } : {}),
           ...(replyTo?.step ? { replyStep: replyTo.step } : {}),
           ...(opts.photoId ? { photoId: opts.photoId } : {}),
+          ...(screen && !question && !working ? { screen } : {}),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -1918,6 +2079,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               ...(typeof data.boardQuestionId === "string" ? { boardQuestionId: data.boardQuestionId } : {}),
               ...(opts.hintFor ? { hintFor: opts.hintFor } : {}),
               ...(opts.sameSlip ? { slipNote: true } : {}),
+              ...(screenRead ? { screenRead } : {}),
               ...(basicsSet && working
                 ? { basics: { set: basicsSet, state: "offer" as const, at: 0, picks: [], saved: true, questionId: working.questionId } }
                 : {}),
@@ -2170,6 +2332,13 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       />
                     </div>
                   )}
+                  {t.role === "assistant" && t.screenAsk && (
+                    <VAskedCard
+                      asked={{ questionId: t.screenAsk.questionId, chose: t.screenAsk.chose }}
+                      heading={t.screenAsk.chose ? "You answered this just now" : "You opened this just now"}
+                      onLoaded={() => followRef.current.on && scrollList()}
+                    />
+                  )}
                   {holding || (held && !shownText) ? null : t.source === "board" ? (
                     <div className={`${V_BUBBLE} w-fit max-w-full`}>
                       <VBoardAnswer text={t.text} marks={t.boardMarks} />
@@ -2403,6 +2572,48 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       </button>
                     </VReplyChoices>
                   )}
+                  {/* V knows what is on the screen (0400, lib/chat/onScreen). */}
+                  {t.screenAsk && choicesOpen(turns, i) && (
+                    <VReplyChoices
+                      label={SCREEN_COPY.ask}
+                      choices={(["yes", "different", "other"] as const).map((k) => ({ key: k, text: SCREEN_COPY[k], onTap: () => screenAskChoice(t.screenAsk!, k), disabled: sending }))}
+                    />
+                  )}
+                  {t.screenRead && !t.reveal && choicesOpen(turns, i) && (
+                    <VReplyChoices
+                      label="Is this the question you meant?"
+                      choices={[
+                        {
+                          key: "not",
+                          text: SCREEN_COPY.notThis,
+                          onTap: () => {
+                            sendActivity({ kind: "surface_viewed", surface: "v_screen", action: "not_this", questionId: t.screenRead! });
+                            void pickAnother(t.screenRead!, SCREEN_COPY.notThis);
+                          },
+                          disabled: sending,
+                        },
+                      ]}
+                    />
+                  )}
+                  {t.screenPick && choicesOpen(turns, i) && (
+                    <VReplyChoices
+                      label={SCREEN_COPY.which}
+                      choices={[
+                        ...t.screenPick.map((p) => ({
+                          key: p.id,
+                          text: (
+                            <>
+                              <span className="line-clamp-2">{p.stem}</span>
+                              <span className="block text-xs font-normal text-muted-foreground">{recentPickLine(p, Date.now())}</span>
+                            </>
+                          ),
+                          onTap: () => screenPicked(p, p.id),
+                          disabled: sending,
+                        })),
+                        { key: "none", text: SCREEN_COPY.none, onTap: () => screenPicked(null, t.screenPick![0].id), disabled: sending },
+                      ]}
+                    />
+                  )}
                   {t.hintFor && !t.hintTaken && !t.reveal && i === lastReplyAt && (
                     <VReplyChoices
                       label="After the hint"
@@ -2566,6 +2777,24 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
 
           <div className="shrink-0 border-t border-border/70 bg-card shadow-[0_-12px_28px_-20px_rgb(15_29_74/0.35)]">
           <div className="relative">
+            {/* The question just answered (0400): one small button, offered, never assumed. */}
+            {justDone && !sending && (
+              <div className="px-3 pt-3">
+                <button
+                  type="button"
+                  onClick={tapJustAnswered}
+                  className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-brand-accent/40 bg-brand-accent/[0.06] px-3 py-2 text-left transition-colors hover:border-brand-accent/60 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <CircleHelp className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-brand-accent">{SCREEN_COPY.button}</span>
+                    <span className="line-clamp-1 text-xs text-muted-foreground">
+                      <MathText text={justDone.stem} />
+                    </span>
+                  </span>
+                </button>
+              </div>
+            )}
             {/* A chapter lesson's own buttons stand in for these while it is the latest reply (2026-11-21). */}
             {!lessonOpen && (
             <div className="flex flex-wrap gap-2 px-3 pb-1 pt-3">

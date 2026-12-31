@@ -27,6 +27,7 @@ import { CREATOR_V_FACT } from "@/lib/creators/apply";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
 import { BASICS_V_FACT } from "@/lib/basics/plan";
 import { BASICS_CHECK_V_FACT } from "@/lib/basics/check";
+import { SCREEN_V_FACT, screenLine } from "./onScreen";
 import { DIAGNOSE_V_FACT } from "@/lib/diagnose/pilots";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
@@ -529,6 +530,8 @@ export type ChatFacts = {
   stepByStep?: boolean;
   /** V's basics check and Back to basics (chat_settings.basics_check, 0398, lib/basics/check). */
   basicsCheck?: boolean;
+  /** V knows what is on the screen (chat_settings.knows_screen, 0400, lib/chat/onScreen). */
+  knowsScreen?: boolean;
   /** The checks switch is on (chat_settings.check_as_it_goes, 0373): rule 7 says how V writes one, for every student
    *  (one cache); a reply without a check says so after the cache mark (buildSystemTail checksOff). */
   checks?: boolean;
@@ -731,7 +734,7 @@ PASSES ON SALE
 ${planBlock}${passRulesBlock}
 
 WHERE THINGS ARE
-${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.comeBack ? `\n${COMEBACK_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}${facts.basicsCheck && facts.site !== "intl" ? `\n${BASICS_CHECK_V_FACT}` : ""}
+${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.comeBack ? `\n${COMEBACK_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}${facts.basicsCheck && facts.site !== "intl" ? `\n${BASICS_CHECK_V_FACT}` : ""}${facts.knowsScreen ? `\n${SCREEN_V_FACT}` : ""}
 
 STRATEGY GUIDES
 ${guideBlock}
@@ -853,6 +856,10 @@ export function buildSystemTail(who: {
   earlierLinks?: readonly string[];
   /** Today's date in India (lib/chat/examDates.ts istTodayLine), 2026-12-21: V cannot see a clock. */
   today?: string | null;
+  /** The question last on their screen, sent with a message that names none (0400, lib/chat/onScreen). */
+  screen?: { id: string; chose: string | null } | null;
+  /** The notes topic their page shows (0400, notesItem.ts notesPageBrief). */
+  pageNotes?: string | null;
   /** The check rule is in the cached part but this reply gets no check (lib/chat/checkLine checkPromptParts). */
   checksOff?: boolean;
 }): string {
@@ -879,7 +886,9 @@ export function buildSystemTail(who: {
     // 2026-11-08: "My earlier reply did not match it, please disregard it" (rule 12 alone did not hold it).
     parts.push("Your earlier replies were about other questions and were right for them: do not mention, correct or take them back.");
   }
-  if (who.page) parts.push(`The student is on the page ${who.page} (you cannot see what is on it).`);
+  if (who.screen && !who.question && !who.notesBrief) parts.push(screenLine(who.screen));
+  if (who.page) parts.push(`The student is on the page ${who.page}${who.pageNotes ? "." : " (you cannot see what is on it)."}`);
+  if (who.pageNotes) parts.push(who.pageNotes);
   const info = who.pageInfo;
   if (info?.chapterName) {
     parts.push(

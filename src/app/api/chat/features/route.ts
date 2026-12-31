@@ -44,6 +44,8 @@ export async function GET(_request: NextRequest) {
       previews: s.featurePreviews,
       // V offers three basics after "How did you get it?" (0398, lib/basics/check).
       basicsCheck: basicsCheckOn(s),
+      // V knows what is on the screen (0400, lib/chat/onScreen): it leads to an explanation.
+      screen: s.aiEnabled && s.explainEnabled && s.knowsScreen,
     },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
   );

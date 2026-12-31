@@ -8,6 +8,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { queryQuestionsByIds } from "@/lib/questions/query";
+import { displayStem } from "@/lib/questionPages/slug";
 import { setBookmark } from "@/lib/bookmarks/service";
 import { SaveLimitReached } from "@/lib/bookmarks/limit";
 import { logActivity } from "@/lib/activity/service";
@@ -50,8 +51,8 @@ export async function loadRecentQuestions(
   const acts: RecentActivity[] = ((data ?? []) as { ref_id: string | null; kind: RecentActivity["kind"]; metadata: unknown; created_at: string }[])
     .filter((r) => r.ref_id)
     .map((r) => {
-      const correct = (r.metadata as { correct?: unknown } | null)?.correct;
-      return { questionId: r.ref_id!, kind: r.kind, at: r.created_at, ...(typeof correct === "boolean" ? { correct } : {}) };
+      const { correct, chose } = (r.metadata ?? {}) as { correct?: unknown; chose?: unknown };
+      return { questionId: r.ref_id!, kind: r.kind, at: r.created_at, ...(typeof correct === "boolean" ? { correct } : {}), ...(typeof chose === "string" && /^[A-E]$/.test(chose) ? { chose } : {}) };
     });
   const list = recentQuestionList(acts);
   if (list.length === 0) return [];
@@ -59,7 +60,7 @@ export async function loadRecentQuestions(
   const byId = new Map(rows.map((r) => [r.id, r]));
   return list.flatMap((q) => {
     const r = byId.get(q.id);
-    return r ? [{ ...q, snippet: snippetOf(r.text), where: [r.exam?.name, r.chapter?.name].filter(Boolean).join(", ") }] : [];
+    return r ? [{ ...q, snippet: snippetOf(r.text), stem: snippetOf(displayStem(r.text)), where: [r.exam?.name, r.chapter?.name].filter(Boolean).join(", ") }] : [];
   });
 }
 

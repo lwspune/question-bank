@@ -1111,6 +1111,7 @@ export type Database = {
           ask_first: boolean
           ask_how_card: boolean
           basics_check: boolean
+          knows_screen: boolean
           check_as_it_goes: boolean
           come_back: string
           explain_enabled: boolean
@@ -1136,6 +1137,7 @@ export type Database = {
           ask_first?: boolean
           ask_how_card?: boolean
           basics_check?: boolean
+          knows_screen?: boolean
           check_as_it_goes?: boolean
           come_back?: string
           explain_enabled?: boolean
@@ -1160,6 +1162,7 @@ export type Database = {
           ask_first?: boolean
           ask_how_card?: boolean
           basics_check?: boolean
+          knows_screen?: boolean
           check_as_it_goes?: boolean
           come_back?: string
           explain_enabled?: boolean

@@ -169,6 +169,7 @@ describe("EXPERIMENTS", () => {
       "v-follow-up-loop",
       "v-gift",
       "v-intl",
+      "v-knows-screen",
       "v-learn-first",
       "v-next-question",
       "v-noticed",
