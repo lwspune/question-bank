@@ -12,7 +12,7 @@ import { queryQuestionsByIds } from "@/lib/questions/query";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-describe.skipIf(!url || !key)("class sessions vs the live bank", () => {
+describe.skipIf(!url || !key)("class sessions vs the live bank", { timeout: 30_000 }, () => {
   it.each(LESSON_SESSIONS.map((s) => [s.slug, s] as const))("%s", async (_slug, s) => {
     const ids = bankQuestionIds(s);
     // The anon key: exactly what is PUBLIC.
