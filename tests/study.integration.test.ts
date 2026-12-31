@@ -353,7 +353,7 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
       await answer(l.fixId!, true, "answer_correct");
       await expect(page()).rejects.toThrow("REDIRECT /study?done=1");
       const end = await page({ done: "1" });
-      expect(end).toContain("You can now do questions on Idea 0.");
+      expect(end).toContain("You can now do questions on this: Idea 0.");
       expect(end).toContain("2 of 3 right");
       expect(end).toContain("5 of 5 right");
       expect(end).toContain("Fixed");
@@ -366,7 +366,7 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
       await admin.from("user_activity").delete().eq("user_id", userId).eq("ref_id", q.plain);
       await admin.from("v_lessons").update({ finished_at: yesterday, recall_id: q.plain }).eq("user_id", userId);
       const html = await page({ recall: "1" });
-      expect(html).toContain("Last time we did Idea 0.");
+      expect(html).toContain("From our last lesson: Idea 0.");
       expect(html).toContain("Study question plain");
       await answer(q.plain, true);
       await expect(page({ recall: "1" })).rejects.toThrow("REDIRECT /study");

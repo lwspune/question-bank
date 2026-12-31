@@ -15,6 +15,15 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-31 (fourth) — Study with V: a short lesson led by V. Branch `feat/study-with-v`, migration 0401.**
+
+- **What it is.** `/study`: Check (quick questions), Learn (our notes on the ideas missed), Practise (new questions, those ideas first), Fix (one old mistake), then one question on a later day. 20 or 10 minutes, for a chapter with 3 or more mistakes waiting. JEE Main, NDA, MHT-CET, CBSE 12 and HSC 12 only: the exams with quick checks.
+- **No AI call in the lesson.** Everything is stored content chosen by code, so it costs nothing and uses no V messages. A typed doubt and "Explain it another way" go to V and use a message as usual. Practice counts toward the daily free questions, and the lesson is shortened when few are left.
+- **The place is derived, not stored.** `v_lessons` keeps only what was picked. Where the student is comes from their saved answers, which is why stopping and carrying on works on another phone.
+- **Claims are earned.** "You can now do questions on this" needs the last two graded questions on that idea right. The later question is only ever on the idea it names; none is promised when none is left.
+- **On Home it takes the place of Start next**, only when there is a lesson, and shows one thing: the open lesson, then the later question, then a new lesson.
+- **Deploy order.** `readChatSettings` selects `study_lesson`, so 0401 goes to production before the deploy (as 0400 did).
+
 **2026-12-31 (third) — V knows the question on the student's screen. Branch `feat/v-knows-question`, migration 0400.**
 
 - **Why.** Students answer a question, open V and type "why did I get it wrong?". V was told the page's address and nothing else, so it could not know which question. In the 28 days before, 3,376 students got a question wrong and 1.3% of wrong answers were asked about in V within an hour.

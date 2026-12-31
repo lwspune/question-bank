@@ -448,6 +448,14 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   V knows the topic, and reads its text only when asked about it. The rules are
   code, not AI (`lib/chat/onScreen.ts`). Switch `knows_screen` (0400),
   experiment `v-knows-screen`, readout `scripts/chat/knows-screen-readout.sql`.
+- **Study with V (owner, 2026-12-31).** A lesson of 20 or 10 minutes at
+  `/study` on a chapter where mistakes are waiting: Check, Learn, Practise, Fix,
+  and one question on a later day. Offered on Home and by a button in V. The
+  lesson itself makes no AI call and uses no message; a typed doubt does. V
+  says a student can do something only after they got it right twice in
+  practice. Rules in `lib/study/core.ts`; switch `study_lesson` (0401, needs
+  Step by step on), experiment `study-with-v`, readout
+  `scripts/chat/study-readout.sql`.
 - **Parked:** withdrawn UPSC questions (V says the pick "is marked wrong"; 10
   such questions; re-raise only when the owner does); the mock result page
   being wider than a phone.

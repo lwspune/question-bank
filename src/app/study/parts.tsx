@@ -1,7 +1,8 @@
 "use client";
 
 /** What a student taps in each part of a lesson (LessonShell holds the frame, page.tsx picks the part). */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -29,7 +30,7 @@ async function post(body: Record<string, unknown>): Promise<string | null> {
 }
 
 /** The plan's two ways in. */
-export function StartButtons({ chapterId, minutes }: { chapterId: string; minutes: Minutes }) {
+export function StartButtons({ chapterId, minutes, children }: { chapterId: string; minutes: Minutes; children?: ReactNode }) {
   const router = useRouter();
   const [busy, setBusy] = useState<"start" | "practice" | null>(null);
   const go = async (practice: boolean) => {
@@ -54,6 +55,7 @@ export function StartButtons({ chapterId, minutes }: { chapterId: string; minute
         {busy === "practice" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
         I know the basics, go to practice
       </button>
+      {children}
     </div>
   );
 }
@@ -105,6 +107,7 @@ export function CheckPart({ basics, done, total }: { basics: Basic[]; done: numb
         label={`Question ${done + at + 1} of ${total}`}
         rightLine="Right."
         review={false}
+        roomy
       />
       {picked !== null && (
         <div className={CHOICES}>
@@ -162,7 +165,10 @@ export function QuestionsPart({
 }) {
   const { answered, next } = useLesson();
   return (
-    <DrillRunner questions={questions} dueTotal={0} supabaseUrl={supabaseUrl} place={place} lastLabel="Go on" onAnswered={answered} onFinish={next} />
+    // The runner keeps room for its bar below it; here the page does, under the ask box.
+    <div className="!-mb-20">
+      <DrillRunner questions={questions} dueTotal={0} supabaseUrl={supabaseUrl} place={place} lastLabel="Go on" onAnswered={answered} onFinish={next} />
+    </div>
   );
 }
 
@@ -176,14 +182,28 @@ export function RecallPart({ question, idea, supabaseUrl }: { question: ServedQu
     box.current?.focus({ preventScroll: true });
   }, [right]);
   if (right === null) {
-    return <DrillRunner questions={[question]} dueTotal={0} supabaseUrl={supabaseUrl} lastLabel="Done" onFinish={(o) => setRight(o.correct)} />;
+    return (
+      <div className="space-y-4">
+        <VLine>
+          <p>{idea ? `From our last lesson: ${idea}.` : "From our last lesson."} One quick question, to see if it stayed.</p>
+        </VLine>
+        <div className="!-mb-20">
+          <DrillRunner questions={[question]} dueTotal={0} supabaseUrl={supabaseUrl} lastLabel="Done" onFinish={(o) => setRight(o.correct)} />
+        </div>
+        <div className={CHOICES}>
+          <Link href="/me" prefetch={false} className={PLAIN}>
+            Not now
+          </Link>
+        </div>
+      </div>
+    );
   }
   return (
     <div ref={box} tabIndex={-1} className="space-y-4 outline-none">
       <VLine>
         <p>
           <span className="font-semibold">{right ? "You still remember it." : "This one slipped, and that is normal."}</span>{" "}
-          {right ? (idea ? `${idea} has stayed with you.` : "What you learnt has stayed with you.") : "I have kept it with your mistakes, so it comes back."}
+          {right ? (idea ? `It has stayed with you: ${idea}.` : "What you learnt has stayed with you.") : "I have kept it with your mistakes, so it comes back."}
         </p>
       </VLine>
       {/* Full loads: Home and the next lesson are read again with this answer. */}
