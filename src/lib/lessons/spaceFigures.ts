@@ -12,7 +12,8 @@ type XY = [number, number];
 export type Side = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 type Look = { side?: Side; step?: number; dashed?: boolean; fill?: number };
 export type Item =
-  | ({ t: "arrow" | "seg"; a: Pt; b: Pt; says?: string } & Look)
+  | ({ t: "arrow"; a: Pt; b: Pt; says?: string } & Look)
+  | ({ t: "seg"; a: Pt; b: Pt; says?: string } & Look)
   | ({ t: "dot"; at: Pt; says?: string } & Look)
   | ({ t: "face"; pts: Pt[]; says?: string } & Look)
   | ({ t: "ball"; at: Pt; r: number; says?: string } & Look)
