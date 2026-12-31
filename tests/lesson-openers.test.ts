@@ -42,6 +42,16 @@ describe("a chapter's past papers", () => {
       "First 5 of these 12 papers: about 20 each. Last 5: about 20 each.",
     ]);
   });
+  it("counts a rare chapter in all, where an average would say nothing", () => {
+    const rare = chapterHistory([...rows, { chapter: "Rare", counts: [0, 0, 1, 0, 1, 0, 0, 3, 1, 0, 0, 1] }], papers, "Rare");
+    expect(rare.average).toBe(0.6);
+    expect(historyPoints(rare)).toEqual([
+      "7 questions in 12 papers. Each paper has 100.",
+      "3rd of 3 chapters by number of questions.",
+      "Usually 0 to 1 questions. The fewest was 0, the most 3.",
+      "First 5 of these papers: 2 in all. Last 5: 5 in all.",
+    ]);
+  });
   it("draws one bar a paper to one scale, with labels that fit", () => {
     const p = historyChart(up);
     const tall = p.shapes.flatMap((s) => (s.type === "poly" ? [s.at[2][1] - s.at[0][1]] : []));
@@ -78,13 +88,15 @@ describe.each(LESSON_OPENERS.map((o) => [o.slug, o] as const))("opener %s", (_sl
     expect(sessionsByChapter().find((g) => g.opener === o)?.sessions.length).toBeGreaterThan(0);
     expect(findSession(o.slug)).toBe(o);
   });
-  it("checks four or five skills, each on the list and each with a reminder", () => {
+  it("checks four or five skills, each with a reminder, most with a session to go back to", () => {
     expect(checks.length).toBeGreaterThanOrEqual(4);
     expect(checks.length).toBeLessThanOrEqual(5);
     for (const c of checks) {
       expect(c.reminder.length).toBeLessThanOrEqual(150);
-      expect(c.more).toBeTruthy();
+      // A skill from the chapter itself is not one it needs first.
+      expect(c.more ?? "").not.toContain(`${o.exam} ${o.chapter},`);
     }
+    expect(checks.filter((c) => c.more).length).toBeGreaterThanOrEqual(2);
   });
   it("uses no bank question, so nothing in the hour is spoiled", () => {
     expect(bankQuestionIds(o)).toEqual([]);
@@ -103,6 +115,10 @@ describe.each(LESSON_OPENERS.map((o) => [o.slug, o] as const))("opener %s", (_sl
     const text = JSON.stringify(slides);
     expect(text.split("\\\\(").length).toBe(text.split("\\\\)").length);
   });
+});
+
+it("opens every CDS chapter", () => {
+  expect(sessionsByChapter().filter((g) => g.exam === "CDS" && !g.opener).map((g) => g.chapter)).toEqual([]);
 });
 
 describe("the CDS paper table", () => {

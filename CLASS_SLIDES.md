@@ -21,7 +21,7 @@ exam or subject. Owner's rules, 2026-12-31. "Test" marks a rule a test enforces.
 Why it matters (2 min): the chapter in every past paper, drawn and worked out from the paper table by `chapterHistory.ts`, then up to
 four types the paper repeats with the session that teaches each. Say what happened, never what the next paper will ask. Ready for
 it? (8 min): four or five skills from *other* chapters, one easy question each by show of hands, with a one-line reminder and the
-session that teaches it (test). No bank question, and nothing the sessions ask themselves (test). The daily live test compares the
+session that teaches it, read before it is named (test: not a session of this chapter). None teaches it: the reminder stands alone. No bank question, and nothing the sessions ask themselves (test). The daily live test compares the
 "in 9 papers" counts with the homework plan. An exam without full past papers (AFCAT) gets only the second part.
 
 ## 2. Start from evidence, in this order

@@ -43,14 +43,14 @@ export const wrong = (title: string, wrongWay: string, right: string, picture?: 
   right: maths(right),
   picture,
 });
-/** `back` is the session that teaches the skill. */
-export const check = (skill: string, prompt: string, answer: string, reminder: string, back: LessonSession, picture?: LessonPicture): CheckSlide => ({
+/** `back` is the session that teaches the skill; none when no session does, and the reminder has to be enough. */
+export const check = (skill: string, prompt: string, answer: string, reminder: string, back?: LessonSession, picture?: LessonPicture): CheckSlide => ({
   kind: "check",
   skill,
   prompt: maths(prompt),
   answer: maths(answer),
   reminder: maths(reminder),
-  more: `${back.exam} ${back.chapter}, session ${back.number}: ${back.title}`,
+  more: back && `${back.exam} ${back.chapter}, session ${back.number}: ${back.title}`,
   picture,
 });
 type Beside = LessonPicture | QuestionNotes | undefined;

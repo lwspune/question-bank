@@ -10,14 +10,17 @@ export type ChapterHistory = {
   counts: number[];
   years: number[];
   papers: number;
+  total: number;
   average: number;
+  /** Two a paper or fewer: rounded averages would say nothing, so it counts in all. */
+  rare: boolean;
   rank: number;
   of: number;
   /** Without the two lowest and the two highest papers. */
   usual: [number, number];
   fewest: number;
   most: number;
-  /** Average of the first five papers, and of the last five. */
+  /** Average of the first five papers, and of the last five; in all, for a rare chapter. */
   first: number;
   last: number;
 };
@@ -30,20 +33,24 @@ export function chapterHistory(rows: readonly Row[], papers: readonly Paper[], c
   const row = rows.find((r) => r.chapter === chapter);
   if (!row) throw new Error(`No past papers for "${chapter}"`);
   const { counts } = row;
+  const rare = sum(counts) <= 2 * counts.length;
+  const five = rare ? sum : mean;
   const sorted = [...counts].sort((a, b) => a - b);
   return {
     chapter,
     counts,
     years: papers.map((p) => p.year),
     papers: papers.length,
-    average: mean(counts),
+    total: sum(counts),
+    average: rare ? Math.round((sum(counts) / counts.length) * 10) / 10 : mean(counts),
+    rare,
     rank: 1 + rows.filter((r) => sum(r.counts) > sum(counts)).length,
     of: rows.length,
     usual: [sorted[2], sorted[sorted.length - 3]],
     fewest: sorted[0],
     most: sorted[sorted.length - 1],
-    first: mean(counts.slice(0, 5)),
-    last: mean(counts.slice(-5)),
+    first: five(counts.slice(0, 5)),
+    last: five(counts.slice(-5)),
   };
 }
 
@@ -56,12 +63,14 @@ const place = (n: number) => {
 export function historyPoints(h: ChapterHistory): string[] {
   const [low, high] = h.usual;
   return [
-    `About ${h.average} of the 100 questions in a paper.`,
+    h.rare ? `${h.total} questions in ${h.papers} papers. Each paper has 100.` : `About ${h.average} of the 100 questions in a paper.`,
     h.rank === 1 ? `The most asked of ${h.of} chapters.` : `${place(h.rank)} of ${h.of} chapters by number of questions.`,
     h.fewest === h.most
       ? `${h.most} questions in every paper.`
       : `Usually ${low === high ? low : `${low} to ${high}`} questions. The fewest was ${h.fewest}, the most ${h.most}.`,
-    `First 5 of these ${h.papers} papers: about ${h.first} each. Last 5: about ${h.last} each.`,
+    h.rare
+      ? `First 5 of these papers: ${h.first} in all. Last 5: ${h.last} in all.`
+      : `First 5 of these ${h.papers} papers: about ${h.first} each. Last 5: about ${h.last} each.`,
   ];
 }
 
