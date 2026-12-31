@@ -60,13 +60,14 @@ describe("matrix pictures", () => {
     fits(turns(40, 2, ["θ", "2θ"]));
   });
   it("stands planes on edge: one line shared, a triangle, or parallel", () => {
-    for (const kind of ["share a line", "triangle", "two parallel", "all parallel"] as const) {
+    for (const kind of ["share a line", "triangle", "two parallel", "all parallel", "two the same"] as const) {
       const p = planes(kind);
       expect(all(p, "line")).toHaveLength(3);
       fits(p);
     }
     expect(all(planes("share a line"), "circle")).toHaveLength(1);
     expect(all(planes("triangle"), "circle")).toHaveLength(0);
+    expect(said(planes("two the same"))).toContain("same plane");
   });
   it("writes matrices and signs in one row, a mark where asked", () => {
     const p = written("a matrix and its transpose", { m: [[1, 2], [3, 4]], mark: (r, c) => (r < c ? 0 : r > c ? 1 : undefined) }, "flip", { m: [[1, 3], [2, 4]], mark: (r, c) => (r < c ? 1 : r > c ? 0 : undefined) });

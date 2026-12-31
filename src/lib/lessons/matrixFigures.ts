@@ -174,12 +174,13 @@ export function turns(degrees: number, times: number, says = ["A", "A²", "A³",
 }
 
 /** Three planes seen along their edges, so that each one is a line. */
-export function planes(kind: "share a line" | "triangle" | "two parallel" | "all parallel"): FigurePicture {
+export function planes(kind: "share a line" | "triangle" | "two parallel" | "all parallel" | "two the same"): FigurePicture {
   const lines: Record<typeof kind, [Point, Point][]> = {
     "share a line": [[[90, 20], [270, 150]], [[90, 150], [270, 20]], [[70, 85], [290, 85]]],
     triangle: [[[80, 140], [230, 10]], [[130, 10], [280, 140]], [[70, 120], [290, 120]]],
     "two parallel": [[[70, 50], [290, 50]], [[70, 120], [290, 120]], [[110, 15], [250, 155]]],
     "all parallel": [[[70, 30], [290, 30]], [[70, 85], [290, 85]], [[70, 140], [290, 140]]],
+    "two the same": [[[70, 50], [290, 50]], [[70, 56], [290, 56]], [[70, 130], [290, 130]]],
   };
   const infinite = kind === "share a line";
   return figure(
@@ -187,7 +188,8 @@ export function planes(kind: "share a line" | "triangle" | "two parallel" | "all
     170,
     lines[kind].map(([a, b], i) => line(a, b, { step: i + 1 })),
     infinite ? circle(180, 85, 8, { fill: 1, step: 4 }) : [],
-    words(320, 70, infinite ? "one shared line" : "no point is", { side: "start", bold: true, step: 4 }),
-    words(320, 102, infinite ? "endless answers" : "on all three", { side: "start", bold: true, step: 4 }),
+    kind === "two the same" ? words(320, 53, "same plane", { side: "start", step: 2 }) : [],
+    words(320, kind === "two the same" ? 100 : 70, infinite ? "one shared line" : "no point is", { side: "start", bold: true, step: 4 }),
+    words(320, kind === "two the same" ? 132 : 102, infinite ? "endless answers" : "on all three", { side: "start", bold: true, step: 4 }),
   );
 }
