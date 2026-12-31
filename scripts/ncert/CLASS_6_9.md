@@ -178,3 +178,12 @@ numbered question against your refs: each is a row or is in `skipped`.
 
 Report in under 200 words: rows (mcq / written / solved), figures, skipped with reasons in
 groups, anything printed wrong, anything you are not sure is right (name the refs).
+
+## 7. Learned on the first run (2026-12-31)
+
+- A WHOLE ref used as a prefix (`IT p.66 Q1`) takes NO space at its end: with one it matches nothing, and the row falls into the wrong section while every check passes.
+- Two questions in one book with the same words need their own `context`: the bank refuses the second.
+- Name an MCQ option by its letter A to D in the answer, never the book's (i) to (iv).
+- No backslash before a quote mark in the JSON text itself.
+- Seed the exam AND all three subjects before the first load (`seed-exam.ts`, `seed-subject.ts`).
+- Load at most three chapters at once; the loader is safe to run again.
