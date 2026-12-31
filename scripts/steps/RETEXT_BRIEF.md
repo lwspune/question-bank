@@ -110,3 +110,8 @@ its right answer. Keep what is good in the old words, and make every step with
 a check state `itsAnswer` (worked or explained, not only repeated). The checker
 prints `ANSWER NOT SAID?`: fix it, unless the step says the answer in other
 words. No step may stop in the middle of a sentence for the next one to finish.
+
+A check may use only what the question or an EARLIER step says. If it asks "What
+is this integral?" or speaks of "that ion" or "that boiling point", the step just
+before it must show the integral (written out, unsolved) or name the thing. If the
+check stands before step 1 and points at something the question does not say, flag it.

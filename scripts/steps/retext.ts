@@ -10,6 +10,8 @@
  *         --ends: sets thin only in their last step ("The answer is (C)."), slices of 75, one string each (RETEXT_ENDS_BRIEF.md).
  *         --all: every other thin set, also where the empty step has a check (whole rewrite, slices of 25).
  *         --unsaid: sets where a step never says the answer of the check the student has just done (whole rewrite);
+ *         --asks: sets with a check that speaks of something unnamed ("Its molar mass is"), slices of 40; the worker writes
+ *         asks-NNN.json {id: {"2": "The molar mass of glucose is"}} and, if a step must change, fixes-NNN.json (RETEXT_ASKS_BRIEF.md);
  *         --skip=a,b leaves out the sets those batches already rewrote.
  * check   every rule on drafts-NNN.json, and numbers that came from nowhere (read those).
  * apply   writes the clean drafts in one transaction, only over the very set each was made from.
@@ -19,7 +21,7 @@ import { join } from "node:path";
 import { Client } from "pg";
 import { isSharedRef, type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
 import { thinProblem } from "./lib";
-import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, unsaidAnswers, type RetextContext } from "./retext-lib";
+import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, unsaidAnswers, unseenChecks, type Asks, type RetextContext } from "./retext-lib";
 
 const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const batch = get("batch");
@@ -43,11 +45,12 @@ async function exportSets() {
   const ends = process.argv.includes("--ends");
   const all = process.argv.includes("--all");
   const unsaid = process.argv.includes("--unsaid");
+  const asks = process.argv.includes("--asks");
   const done = new Set((get("skip")?.split(",") ?? []).flatMap((b) => {
     const from = join(dir, "..", b);
     return readdirSync(from).filter((x) => /^meta-\d{3}\.json$/.test(x)).flatMap((x) => (JSON.parse(readFileSync(join(from, x), "utf8")) as MetaFile).rows.map((m) => m.id));
   }));
-  const size = ends ? 75 : 25;
+  const size = ends ? 75 : asks ? 40 : 25;
   if (existsSync(dir)) throw new Error(`${dir} exists: pick a new --batch`);
   const db = await open();
   const { rows } = await db.query(
@@ -63,7 +66,7 @@ async function exportSets() {
        or exists (select 1 from jsonb_array_elements(steps -> 'steps') with ordinality x(v, o)
                    where o < jsonb_array_length(steps -> 'steps') and length(v ->> 'text') < 30 and coalesce(v -> 'check', 'null'::jsonb) = 'null'::jsonb)
      order by subject, chapter, id`,
-    [exam, ends || all || unsaid]
+    [exam, ends || all || unsaid || asks]
   );
   // With a full last step in place, is anything else wrong? Then it needs the whole rewrite, not only an ending.
   const onlyEnd = (set: StoredStepSet, solution: string) =>
@@ -74,7 +77,7 @@ async function exportSets() {
   const bank = new Map<string, SharedCheck>(
     bankRows.map((b) => [b.id, { id: b.id, kind: b.kind, concept: b.concept, conceptName: b.concept_name, question: b.question, options: b.options, right: b.right_option }])
   );
-  const picked = rows.filter((r) => !done.has(r.id) && (unsaid ? unsaidAnswers(r.steps, (r.steps as StoredStepSet).steps.map((s) => s.text), bank).length > 0 : thin(r)));
+  const picked = rows.filter((r) => !done.has(r.id) && (asks ? unseenChecks(r.steps, bank).length > 0 : unsaid ? unsaidAnswers(r.steps, (r.steps as StoredStepSet).steps.map((s) => s.text), bank).length > 0 : thin(r)));
   mkdirSync(dir, { recursive: true });
   let n = 0;
   for (let i = 0; i < picked.length; i += size) {
@@ -93,13 +96,13 @@ async function exportSets() {
         },
       });
       return {
-        id: r.id, chapter: r.chapter, context: r.context ?? undefined, text: r.text,
+        id: r.id, chapter: r.chapter, ...(asks ? { look: unseenChecks(r.steps, bank) } : {}), context: r.context ?? undefined, text: r.text,
         options: key ? r.options.map((o: { label: string; text: string }) => `(${o.label}) ${o.text}`) : undefined,
         answer: key ? `(${key.label}) ${key.text}` : num !== null ? `${num}` : undefined,
         solution: ends ? undefined : r.solution,
         steps: (r.steps as StoredStepSet).steps.map((s) => {
           const c = isSharedRef(s.check) ? bank.get(s.check.use) : s.check;
-          return { old: s.text, ...(c ? { askedBefore: c.question, itsAnswer: c.options[c.right].text } : {}) };
+          return { old: s.text, ...(c ? { askedBefore: c.question, itsAnswer: c.options[c.right].text, ...(asks ? { otherOptions: c.options.filter((_, k) => k !== c.right).map((o) => o.text), ...(isSharedRef(s.check) ? { shared: true } : {}) } : {}) } : {}) };
         }),
       };
     });
@@ -119,26 +122,32 @@ function checked() {
   for (const f of readdirSync(dir).filter((x) => /^meta-\d{3}\.json$/.test(x)).sort()) {
     const nnn = f.slice(5, 8);
     if (only && !only.includes(nnn)) continue;
-    if (!existsSync(join(dir, `drafts-${nnn}.json`))) continue;
+    if (!["drafts", "asks"].some((k) => existsSync(join(dir, `${k}-${nnn}.json`)))) continue;
     const { rows, bank } = read<MetaFile>(f);
-    const drafts = read<Drafts>(`drafts-${nnn}.json`);
-    const fixes = existsSync(join(dir, `fixes-${nnn}.json`)) ? read<Record<string, Record<string, string>>>(`fixes-${nnn}.json`) : {};
+    const maybe = <T,>(name: string) => (existsSync(join(dir, name)) ? read<Record<string, T>>(name) : {});
+    const drafts: Drafts = maybe(`drafts-${nnn}.json`);
+    const fixes = maybe<Record<string, string>>(`fixes-${nnn}.json`);
+    const asks = maybe<Asks>(`asks-${nnn}.json`);
     const banks = new Map(bank.map((b) => [b.id, b]));
     for (const m of rows) {
-      const d = drafts[m.id];
+      // A set only its checks or single steps were repaired in keeps its other words.
+      const d = drafts[m.id] ?? (asks[m.id] || fixes[m.id] ? m.set.steps.map((s) => s.text) : undefined);
       if (!d) { missing++; console.log(`${nnn} ${m.id.slice(0, 8)} MISSING`); continue; }
       if (!Array.isArray(d) && typeof d !== "string") { flagged++; console.log(`${nnn} ${m.id.slice(0, 8)} FLAG ${d.flag}`); continue; }
       const texts = fixedTexts(draftTexts(m.set, d), fixes[m.id]);
-      const why = retextProblems(m.set, texts, { ...m.ctx, bank: banks });
+      const why = retextProblems(m.set, texts, { ...m.ctx, bank: banks }, asks[m.id]);
       if (why.length) { bad++; console.log(`${nnn} ${m.id.slice(0, 8)} REFUSED ${why.join("; ")}`); continue; }
       const late = lateAnswers(m.set, texts, banks);
       if (late.length) { lateSets++; console.log(`${nnn} ${m.id.slice(0, 8)} ANSWER LATE? step ${late.join(", ")}`); }
       const silent = unsaidAnswers(m.set, texts, banks).filter((k) => !late.includes(k));
       if (silent.length && !quiet) console.log(`${nnn} ${m.id.slice(0, 8)} ANSWER NOT SAID? step ${silent.join(", ")}`);
+      const next = retextSet(m.set, texts, asks[m.id])!;
+      const unseen = unseenChecks(next, banks);
+      if (unseen.length && !quiet) console.log(`${nnn} ${m.id.slice(0, 8)} CHECK POINTS BACK? step ${unseen.join(", ")}`);
       const checkText = m.set.steps.flatMap((s) => { const c = isSharedRef(s.check) ? banks.get(s.check.use) : s.check; return c ? [c.question, ...c.options.map((o) => o.text)] : []; });
       const fresh = newNumbers(texts, [m.ctx.stem, m.ctx.context ?? "", m.ctx.solution, ...m.ctx.options, ...m.set.steps.map((s) => s.text), ...checkText]);
       if (fresh.length) { odd++; if (!quiet) console.log(`${nnn} ${m.id.slice(0, 8)} NEW NUMBERS ${fresh.join(", ")}`); }
-      good.push({ ...m, next: retextSet(m.set, texts)! });
+      good.push({ ...m, next });
     }
   }
   console.log(`${good.length} clean (${odd} with new numbers, ${lateSets} maybe answered late) · ${bad} refused · ${flagged} flagged · ${missing} missing`);

@@ -1,6 +1,6 @@
 /** Rewording a stored step set (2026-12-31): the texts change, the checks and their places never do. */
 import { describe, expect, it } from "vitest";
-import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, unsaidAnswers } from "../scripts/steps/retext-lib";
+import { draftTexts, fixedTexts, lateAnswers, pointsBack, unseenChecks, newNumbers, retextProblems, retextSet, retextSql, unsaidAnswers } from "../scripts/steps/retext-lib";
 import type { SharedCheck, StoredStepSet } from "@/lib/steps/core";
 
 const ID = "11111111-1111-4111-8111-111111111111";
@@ -84,4 +84,28 @@ describe("unsaidAnswers", () => {
     expect(unsaidAnswers(old, ["Use the formula.", "Square the speed.", "So \\(K = 9\\) J."], ctx.bank)).toEqual([1, 2]);
   });
   it("passes steps that state their own check's answer", () => expect(unsaidAnswers(old, GOOD, ctx.bank)).toEqual([]));
+});
+
+describe("pointsBack", () => {
+  it.each(["Its molar mass is", "So it is", "This equals", "What does that give?", "What is this integral?", "Under those conditions the C-Cl bond", "What colour is that dianion?", "Which two?", "That is", "And that number is", "Here it must equal"])("%s needs something before it", (q) => expect(pointsBack(q)).toBe(true));
+  it.each([
+    "What is \\(v^2\\)?", "Kinetic energy?", "Vitamins that must be taken regularly are", "A species that accepts a proton acts as a",
+    "Which carbocation forms when HCl adds?", "What is the slope of the tangent?", "Itaconic acid has", "A sugar keeps its ring when",
+  ])("%s stands on its own", (q) => expect(pointsBack(q)).toBe(false));
+});
+
+describe("rewording a check's question", () => {
+  const set: StoredStepSet = { steps: [old.steps[0], { ...old.steps[1], check: { ...own, question: "Its square is" } }, old.steps[2]] };
+  it("names the checks that point at something", () => expect(unseenChecks(set, ctx.bank)).toEqual([2]));
+  it("changes the question alone, and keeps the options", () => {
+    const next = retextSet(set, GOOD, { "2": "The square of the speed is" })!;
+    expect(next.steps[1].check).toEqual({ ...own, question: "The square of the speed is" });
+    expect(unseenChecks(next, ctx.bank)).toEqual([]);
+    expect(retextProblems(set, GOOD, ctx, { "2": "The square of the speed is" })).toEqual([]);
+  });
+  it("refuses a shared check, a step without one, and a question that gives its answer", () => {
+    expect(retextProblems(set, GOOD, ctx, { "1": "Kinetic energy is" }).join()).toMatch(/step 1.*shared/);
+    expect(retextProblems(set, GOOD, ctx, { "3": "What?" }).join()).toMatch(/step 3.*no check/);
+    expect(retextProblems(set, GOOD, ctx, { "2": "\\(v^2 = 9\\ m^2/s^2\\), so v squared is" }).join()).toMatch(/gives its answer/);
+  });
 });

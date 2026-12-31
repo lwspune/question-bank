@@ -19,11 +19,31 @@ export type RetextContext = {
   bank: Map<string, SharedCheck>;
 };
 
+/** New questions for checks, by step number from 1. Only the question changes: options, their order and the answer stay. */
+export type Asks = Readonly<Record<string, string>>;
+
 /** The stored set with new words, or null when the number of steps differs. */
-export function retextSet(old: StoredStepSet, texts: readonly string[]): StoredStepSet | null {
+export function retextSet(old: StoredStepSet, texts: readonly string[], asks: Asks = {}): StoredStepSet | null {
   if (texts.length !== old.steps.length) return null;
-  return { steps: old.steps.map((s, i) => ({ text: texts[i], check: s.check })) };
+  return {
+    steps: old.steps.map((s, i) => {
+      const question = asks[String(i + 1)];
+      return { text: texts[i], check: question !== undefined && s.check && !isSharedRef(s.check) ? { ...s.check, question } : s.check };
+    }),
+  };
 }
+
+const askProblems = (old: StoredStepSet, asks: Asks): string[] =>
+  Object.entries(asks).flatMap(([n, q]) => {
+    const c = old.steps[Number(n) - 1]?.check;
+    if (!c) return [`step ${n}: no check to reword`];
+    if (isSharedRef(c)) return [`step ${n}: a shared check, other questions use it`];
+    const out = solutionProblems(q);
+    if (bare(q).includes(bare(c.options[c.right].text))) out.push("the question gives its answer");
+    if (pointsBack(q)) out.push("still points at something unnamed");
+    if (/[–—]/.test(q) || hasMethodNote(q)) out.push("a dash or a method note");
+    return out.map((why) => `step ${n} question: ${why}`);
+  });
 
 /** A draft is every step, or (export --ends) one string: the new last step, the others kept word for word. */
 export function draftTexts(old: StoredStepSet, draft: readonly string[] | string): string[] {
@@ -50,10 +70,10 @@ const draftCheck = (c: StepCheck) => ({
 });
 
 /** Every rule the rewrite breaks: the lane's own (buildStepSet), the text rules and the thin rule. */
-export function retextProblems(old: StoredStepSet, texts: readonly string[], ctx: RetextContext): string[] {
-  const set = retextSet(old, texts);
+export function retextProblems(old: StoredStepSet, texts: readonly string[], ctx: RetextContext, asks: Asks = {}): string[] {
+  const set = retextSet(old, texts, asks);
   if (!set) return [`needs exactly ${old.steps.length} steps, has ${texts.length}`];
-  const out: string[] = [];
+  const out: string[] = askProblems(old, asks);
   const built = buildStepSet(
     { id: "", steps: set.steps.map((s) => ({ text: s.text, ...(s.check ? { check: isSharedRef(s.check) ? s.check : draftCheck(s.check) } : {}) })) },
     { ...ctx, concepts: new Map([[ANY, ANY]]) }
@@ -97,6 +117,24 @@ export function unsaidAnswers(old: StoredStepSet, texts: readonly string[], bank
 /** The unsaid ones whose answer shows in the step AFTER, one step too late. */
 export function lateAnswers(old: StoredStepSet, texts: readonly string[], bank: ReadonlyMap<string, SharedCheck>): number[] {
   return unsaidAnswers(old, texts, bank).filter((n) => says(texts[n], answerOf(old.steps[n - 1].check, bank) ?? ""));
+}
+
+const LEAD = "(?:(?:so|then|and|but|now|here|also|thus|hence|next)\\s+)*";
+const POINTS = [
+  new RegExp(`^${LEAD}(?:this|that|these|those|it|its|they|their|them|there)\\b`, "i"),
+  /\b(?:is|are|was|does|do|did|to|of|in|on|at|for|from|with|under|by|as|than|after|before) (?:this|that|these|those|it|them)\b/i,
+  /^(?:which|what) (?:one|two|three|vertex|value|point|side|case|is it|are they)\?$/i,
+];
+
+/** Does a check's question speak of something it does not name ("Its molar mass is")? A hint: the step before may name it. */
+export const pointsBack = (question: string): boolean => POINTS.some((p) => p.test(question.trim()));
+
+/** Steps (from 1) whose check points at something unnamed. */
+export function unseenChecks(set: StoredStepSet, bank: ReadonlyMap<string, SharedCheck>): number[] {
+  return set.steps.flatMap((s, i) => {
+    const c = isSharedRef(s.check) ? bank.get(s.check.use) : s.check;
+    return c && pointsBack(c.question) ? [i + 1] : [];
+  });
 }
 
 const numbers = (t: string) => (t.replace(/\{,\}|\\[,;:! ]/g, "").match(/\d+(?:\.\d+)?/g) ?? []).map((n) => String(Number(n)));
