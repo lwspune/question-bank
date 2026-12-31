@@ -1,0 +1,681 @@
+[
+ {
+  "ref": "IT p.137 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "EASY",
+  "context": "An eye shape is made of an upper arc and a lower arc that both join two points X and Y. The lower arc is drawn with centre A, above the line XY. The upper arc is drawn with centre B, below XY. For a symmetrical eye, \\(AX = AY = BX = BY\\).",
+  "stem": "How do we find such A and B? Use this to construct an eye.",
+  "solution": "The idea: both arcs of the eye must have the same radius, so A and B must be equally far from X and Y.\nDraw the line XY.\nWith X as centre draw arcs above and below XY.\nWith Y as centre and the same radius, draw arcs that cut the first two.\nThe arcs meet at A above XY and at B below XY.\nWith A as centre and radius AX, draw the lower arc from X to Y.\nWith B as centre and the same radius, draw the upper arc from X to Y.\nAdd a dot in the middle for the pupil.\n**Answer:** A and B are the points where equal arcs from X and Y cross, one above XY and one below it."
+ },
+ {
+  "ref": "IT p.137 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "EASY",
+  "context": "XY is a line segment. A is a point above XY and B is a point below XY, with \\(AX = AY = BX = BY\\).",
+  "stem": "Join A and B with a line. Where does AB intersect XY, and what is the angle formed between them?",
+  "solution": "Draw the line AB and call the point where it crosses XY as O.\nMeasure OX and OY. They are equal, so O is the midpoint of XY.\nMeasure the angle at O. It is \\(90^\\circ\\).\n**Answer:** AB cuts XY at its midpoint, at an angle of \\(90^\\circ\\). So AB is the perpendicular bisector of XY."
+ },
+ {
+  "ref": "IT p.139 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "MODERATE",
+  "context": "A symmetrical eye on a line XY is drawn with two arcs of equal radius from X to Y. Eyes can be narrow and flat, or round and wide open.",
+  "stem": "How do we get eyes of different shapes on the same line XY? Try!",
+  "solution": "The idea: the shape of the eye depends on where the centres of the two arcs are.\nChoose two other points C and D, one above XY and one below, with \\(CX = CY = DX = DY\\).\nWith C as centre and radius CX, draw one arc from X to Y. With D as centre, draw the other.\nCentres far from XY give flat, narrow eyes.\nCentres close to XY give round, wide open eyes.\n**Answer:** Take other pairs of centres that are equally far from X and Y, nearer to XY or farther from it."
+ },
+ {
+  "ref": "IT p.139 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "MODERATE",
+  "context": "A and B are on opposite sides of XY with \\(AX = AY = BX = BY\\), so AB is the perpendicular bisector of XY. C and D are two other points, one above and one below XY, with \\(CX = CY = DX = DY\\).",
+  "stem": "Will C and D lie on the perpendicular bisector AB?",
+  "solution": "**Answer:** Yes, C and D lie on the line AB.\nC and D are each at the same distance from X and Y.\nJoining two such points, one above and one below XY, gives the perpendicular bisector of XY. So CD is the perpendicular bisector.\nXY has only one perpendicular bisector, and that is the line AB.\nSo the line CD is the same as the line AB."
+ },
+ {
+  "ref": "IT p.139 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "MODERATE",
+  "stem": "Justify the following statement: Any point that has the same distance from X and Y lies on the perpendicular bisector of XY.",
+  "solution": "Let P be a point with \\(PX = PY\\), and let O be the midpoint of XY. Join PO.\nIn \\(\\triangle POX\\) and \\(\\triangle POY\\):\n\\(PX = PY\\) (given)\n\\(OX = OY\\) (O is the midpoint)\nPO is common.\nSo \\(\\triangle POX \\cong \\triangle POY\\) by SSS.\nSo \\(\\angle POX = \\angle POY\\). These two angles make a straight angle, so each is \\(90^\\circ\\).\n**Answer:** PO passes through the midpoint of XY at \\(90^\\circ\\), so P lies on the perpendicular bisector of XY."
+ },
+ {
+  "ref": "IT p.139 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "EASY",
+  "stem": "Given a line segment XY, how do we draw its perpendicular bisector using only an unmarked ruler and a compass?",
+  "solution": "The idea: find two points that are each equally far from X and Y.\n1. Open the compass to more than half of XY.\n2. From X and then from Y, draw long arcs above XY. Name the point where they meet as A.\n3. With the same radius, from X and then from Y, draw arcs below XY. Name the point where they meet as B.\n4. Join A and B with the ruler.\n**Answer:** The line AB is the perpendicular bisector of XY."
+ },
+ {
+  "ref": "FiO 6.1 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "MODERATE",
+  "stem": "When constructing the perpendicular bisector, is it necessary to have the same radius for the arcs above and below XY? Explore this through construction, and then justify your answer.\n[Hint 1: Any point that is of the same distance from X and Y lies on the perpendicular bisector.\nHint 2: We can draw the whole line if any two of its points are known.]",
+  "solution": "**Answer:** No, it is not necessary.\nDraw the arcs above XY with one radius. They meet at A, and \\(AX = AY\\).\nDraw the arcs below XY with a different radius. They meet at B, and \\(BX = BY\\).\nSo both A and B are equally far from X and Y. Each of them lies on the perpendicular bisector.\nTwo points fix a line, so AB is still the perpendicular bisector."
+ },
+ {
+  "ref": "FiO 6.1 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "MODERATE",
+  "stem": "Is it necessary to construct the pairs of arcs above and below XY? Instead, can we construct both the pairs of arcs on the same side of XY? Explore this through construction, and then justify your answer.",
+  "solution": "**Answer:** It is not necessary. Both pairs can be on the same side.\nFrom X and Y draw equal arcs above XY. They meet at A.\nNow take a different radius. From X and Y draw equal arcs above XY again. They meet at B.\nA and B are both equally far from X and Y, so both lie on the perpendicular bisector.\nJoin A and B and extend the line until it crosses XY.\nThe two radii must be different. With the same radius, A and B would be the same point."
+ },
+ {
+  "ref": "FiO 6.1 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "MODERATE",
+  "stem": "While constructing one pair of intersecting arcs, is it necessary that we use the same radii for both of them? Explore this through construction, and then justify your answer.",
+  "solution": "**Answer:** Yes, the two arcs of one pair must have the same radius.\nWe need the meeting point A to satisfy \\(AX = AY\\).\nThe arc from X fixes the length AX. The arc from Y fixes the length AY.\nIf the radii are different, then AX and AY are not equal.\nSo A is not on the perpendicular bisector, and a line drawn through it will not be the perpendicular bisector."
+ },
+ {
+  "ref": "FiO 6.1 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "MODERATE",
+  "stem": "Recreate the design in the figure using only a ruler and compass.",
+  "solution": "The idea: the design is four equal eye shapes that meet at one point, at right angles to each other.\n1. Draw a line. At a point O on it, construct a perpendicular line.\n2. With O as centre, cut all four arms at the same distance. Call the points P, Q, R and S.\n3. For the petal OP, draw the perpendicular bisector of OP.\n4. Mark two points on it at equal distances from OP, one on each side.\n5. With each of these points as centre, draw an arc from O to P.\n6. Repeat for OQ, OR and OS with the same radius.\n**Answer:** Four equal petals along two perpendicular lines give the design."
+ },
+ {
+  "ref": "IT p.141 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "EASY",
+  "stem": "Can we extend the method of constructing the perpendicular bisector to construct a \\(90^\\circ\\) angle at any point on a line? Draw a line and mark a point O on it. Construct a \\(90^\\circ\\) angle at point O.",
+  "solution": "**Answer:** Yes.\n1. With O as centre, draw arcs of the same radius cutting the line on both sides of O. Name the points X and Y.\n2. Now O is the midpoint of XY.\n3. With a bigger radius, draw arcs from X and from Y above the line. They meet at A.\n4. Join OA.\nOA is part of the perpendicular bisector of XY, so \\(\\angle AOY = 90^\\circ\\)."
+ },
+ {
+  "ref": "IT p.141 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "EASY",
+  "context": "A line is drawn and a point O is marked on it. A \\(90^\\circ\\) angle is to be constructed at O.",
+  "stem": "Find a segment of this line for which O is the midpoint.",
+  "solution": "Extend the line on both sides of O if needed.\nOpen the compass to any length. With O as centre, cut the line on one side at X and on the other side at Y.\nBoth are the same distance from O, so \\(OX = OY\\).\n**Answer:** The segment XY has O as its midpoint."
+ },
+ {
+  "ref": "IT p.141 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "EASY",
+  "context": "O is a point on a line, and X and Y are marked on the line so that O is the midpoint of XY.",
+  "stem": "In this case, do we need to draw two pairs of intersecting arcs to get the perpendicular bisector of XY?",
+  "solution": "**Answer:** No, one pair of arcs is enough.\nA line is fixed by two points.\nWe already have one point of the perpendicular bisector, which is O.\nOne pair of equal arcs from X and Y gives a second point A. Joining OA gives the line."
+ },
+ {
+  "ref": "FiO 6.2 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "MODERATE",
+  "context": "XY is a segment drawn on the ground, with a peg at X and at Y. A rope has loops at its two ends and its midpoint is marked. The loops are put on the pegs. The midpoint is pulled above XY until both parts are tight, and that point is marked A. It is then pulled below XY in the same way, and that point is marked B.",
+  "stem": "Justify why AB is the perpendicular bisector of XY.",
+  "solution": "The loops of the rope are fixed at X and Y, and A is where the pulled midpoint of the rope reaches.\nThe two parts of the rope on either side of the midpoint are equal. So \\(AX = AY\\).\nThe same rope is used below XY. So \\(BX = BY\\), and these are also equal to AX.\nA and B are each equally far from X and Y, so both lie on the perpendicular bisector of XY.\n**Answer:** A line is fixed by two points, so AB is the perpendicular bisector of XY."
+ },
+ {
+  "ref": "FiO 6.2 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "MODERATE",
+  "stem": "Can you think of different methods to construct a \\(90^\\circ\\) angle at a given point on a line using a rope?",
+  "solution": "Let O be the given point. Use the rope to mark X and Y on the line at the same distance from O.\n**Method 1:** Fix the two looped ends of a longer rope at X and Y. Pull its midpoint tight to a point A. Join OA.\n**Method 2:** Fix one end of the rope at X and draw an arc with it. Fix it at Y and draw an arc of the same length. Join O to the point where the arcs meet.\nIn both methods \\(AX = AY\\) and \\(OX = OY\\), so OA is the perpendicular bisector of XY.\n**Answer:** \\(\\angle AOY = 90^\\circ\\)."
+ },
+ {
+  "ref": "IT p.143 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "EASY",
+  "context": "A flower design has 8 equal petals. Its supporting lines are 4 straight lines through one point, which make 8 equal angles around that point.",
+  "stem": "What is the angle between two adjacent lines?",
+  "solution": "The 4 lines through one point give 8 arms, so there are 8 equal angles around the point.\nAll the angles around a point add up to \\(360^\\circ\\).\n\\(360^\\circ \\div 8 = 45^\\circ\\)\n**Answer:** \\(45^\\circ\\)"
+ },
+ {
+  "ref": "IT p.143 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "EASY",
+  "stem": "How do we construct a \\(45^\\circ\\) angle using only a ruler and a compass?",
+  "solution": "The idea: \\(45^\\circ\\) is half of \\(90^\\circ\\).\nFirst construct a \\(90^\\circ\\) angle at a point O.\nThen bisect it, that is, divide it into two equal angles.\nTo bisect, mark A and B on the two arms with \\(OA = OB\\). Draw equal arcs from A and B to meet at C. Join OC.\n**Answer:** Construct \\(90^\\circ\\) and bisect it. Each part is \\(45^\\circ\\)."
+ },
+ {
+  "ref": "IT p.144 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "MODERATE",
+  "context": "\\(\\angle XOY\\) is to be bisected. In the figure, A is on OY and B is on OX, and the triangles OBC and OAC must be congruent.",
+  "stem": "How do we construct these congruent triangles, given the angle?",
+  "solution": "The idea: if all three sides match, the two triangles are congruent (SSS).\n1. With O as centre, mark A on OY and B on OX with \\(OA = OB\\).\n2. With A as centre and then B as centre, draw arcs of the same radius. They meet at C.\n3. Join OC.\nIn \\(\\triangle OAC\\) and \\(\\triangle OBC\\): \\(OA = OB\\), \\(AC = BC\\) and OC is common.\n**Answer:** \\(\\triangle OAC \\cong \\triangle OBC\\), so \\(\\angle AOC = \\angle BOC\\) and OC bisects the angle."
+ },
+ {
+  "ref": "FiO 6.3 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "EASY",
+  "stem": "Construct at least 4 different angles. Draw their bisectors.",
+  "solution": "Draw four angles of different sizes, for example two acute, one right and one obtuse. Do this for each:\n1. With the vertex O as centre, draw arcs cutting both arms at A and B, so \\(OA = OB\\).\n2. With A and B as centres, draw arcs of the same radius. Let them meet at C.\n3. Join OC. This is the bisector.\n**Answer:** To check, measure the two parts with a protractor. They should be equal."
+ },
+ {
+  "ref": "FiO 6.3 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "MODERATE",
+  "stem": "Construct the 8-petalled figure shown.",
+  "solution": "The idea: the petals lie along 8 lines that are \\(45^\\circ\\) apart.\n1. Draw a line and construct a perpendicular to it at a point O.\n2. Bisect the right angles. This gives 8 arms, each \\(45^\\circ\\) from the next.\n3. With O as centre and one radius, mark a point on every arm.\n4. For each arm OP, draw the perpendicular bisector of OP and mark one centre on each side of OP, at the same distance each time.\n5. From these two centres draw arcs from O to P.\n**Answer:** The 8 equal petals make the figure."
+ },
+ {
+  "ref": "FiO 6.3 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "HARD",
+  "context": "To bisect \\(\\angle AOB\\), points A and B are marked on its arms with \\(OA = OB\\). Arcs of equal radius from A and B are then made to meet at C.",
+  "stem": "In Step 2 of angle bisection, if arcs of equal radius are drawn on the other side, as shown in the figure, will the line OC still be an angle bisector? Explore this through construction, and then justify your answer.",
+  "solution": "**Answer:** Yes, the line CO extended into the angle still bisects \\(\\angle AOB\\).\nIn \\(\\triangle OAC\\) and \\(\\triangle OBC\\): \\(OA = OB\\), \\(AC = BC\\) and OC is common.\nSo they are congruent by SSS, and \\(\\angle AOC = \\angle BOC\\).\nLet D be a point on the line CO, inside \\(\\angle AOB\\).\n\\(\\angle AOD = 180^\\circ - \\angle AOC\\) and \\(\\angle BOD = 180^\\circ - \\angle BOC\\).\nSo \\(\\angle AOD = \\angle BOD\\).\nThe arcs must not meet exactly at O, because then there is no second point to draw the line."
+ },
+ {
+  "ref": "FiO 6.3 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "HARD",
+  "stem": "What are the other angles that can be constructed using angle bisection? Can you construct a \\(65.5^\\circ\\) angle?",
+  "solution": "Bisect \\(90^\\circ\\) again and again: \\(45^\\circ, 22.5^\\circ, 11.25^\\circ\\) and so on.\nThese can be placed side by side to make more angles, such as \\(45^\\circ + 22.5^\\circ = 67.5^\\circ\\) or \\(90^\\circ + 45^\\circ = 135^\\circ\\).\nOnce \\(60^\\circ\\) can be made, we also get \\(30^\\circ, 15^\\circ, 7.5^\\circ\\) and so on.\nAll these angles are whole numbers of parts, where one part is \\(15^\\circ\\) halved some number of times.\n\\(65.5^\\circ\\) can never be written like this.\n**Answer:** We get halves, quarters and so on of known angles, and their sums. \\(65.5^\\circ\\) cannot be constructed exactly this way. We can only get close to it."
+ },
+ {
+  "ref": "FiO 6.3 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Right Angles and Angle Bisectors",
+  "difficulty": "MODERATE",
+  "stem": "Come up with a method to construct the angle bisector using a rope.",
+  "solution": "Let the angle have its vertex at O.\n1. Take a length of rope. Using it from O, mark A on one arm and B on the other, so \\(OA = OB\\).\n2. Take another rope with loops at its ends and mark its midpoint.\n3. Put the loops on pegs at A and B.\n4. Pull the midpoint tight, away from O, and mark that point C.\n5. Stretch a rope from O through C.\nHere \\(OA = OB\\), \\(AC = BC\\) and OC is common, so \\(\\triangle OAC \\cong \\triangle OBC\\).\n**Answer:** OC is the bisector of the angle."
+ },
+ {
+  "ref": "FiO 6.3 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "HARD",
+  "stem": "Construct the following figure. How do we construct the petals so that they are of the maximum possible size within a given square?",
+  "solution": "The idea: each side of the square is the diameter of a semicircle drawn inside the square. Where two semicircles overlap, we get a petal.\n1. Construct a square.\n2. Draw the perpendicular bisector of each side to find its midpoint.\n3. With each midpoint as centre and radius half the side, draw a semicircle inside the square.\nAll four semicircles pass through the centre of the square, so the four petals meet there.\n**Answer:** The petals are largest when each arc has radius equal to half the side of the square."
+ },
+ {
+  "ref": "IT p.145 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Copying Angles and Parallel Lines",
+  "difficulty": "MODERATE",
+  "stem": "Draw an angle. Create a copy of this angle using only a ruler and compass.",
+  "solution": "Let the angle be at A. Draw a new line starting at X.\n1. With A as centre, draw an arc cutting the two arms at B and C.\n2. With X as centre and the same radius, draw an arc cutting the new line at Z.\n3. Measure the length BC with the compass.\n4. With Z as centre and radius BC, cut the arc at Y.\n5. Join XY.\n\\(AB = XY\\), \\(AC = XZ\\) and \\(BC = YZ\\), so \\(\\triangle ABC \\cong \\triangle XYZ\\) by SSS.\n**Answer:** \\(\\angle X = \\angle A\\)."
+ },
+ {
+  "ref": "FiO 6.4 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Copying Angles and Parallel Lines",
+  "difficulty": "EASY",
+  "stem": "Construct at least 4 different angles in different orientations without taking any measurement. Make a copy of all these angles.",
+  "solution": "Draw four angles of different sizes, opening in different directions. For each one:\n1. Draw an arc from its vertex, cutting both arms at B and C.\n2. Draw a new ray and an arc of the same radius from its end. It cuts the ray at Z.\n3. From Z, cut this arc with radius BC at Y.\n4. Join the end of the ray to Y.\n**Answer:** Each new angle is equal to the old one, by SSS congruence. You can check by tracing."
+ },
+ {
+  "ref": "FiO 6.4 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Copying Angles and Parallel Lines",
+  "difficulty": "HARD",
+  "stem": "Construct the figure shown.",
+  "solution": "The idea: one unit, made of two equal arms and an arc, repeats. It points down three times and up twice.\n1. Draw one unit: an angle with two equal arms, and an arc with the same radius joining their ends.\n2. Copy this angle with a ruler and compass wherever the next unit goes, using an arm it shares with the unit before it.\n3. Cut every arm to the same length with the compass.\n4. Draw each arc with its centre at the point where the two arms of that unit meet.\n5. Shade the three units whose arcs are on top.\n**Answer:** Three shaded units and two plain units, each sharing a side with its neighbour, make the figure."
+ },
+ {
+  "ref": "IT p.147 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Copying Angles and Parallel Lines",
+  "difficulty": "MODERATE",
+  "context": "We have constructed parallel lines before with a ruler and a set square, by making equal corresponding angles. Here \\(m\\) is a given line.",
+  "stem": "How do we use the idea of equal corresponding angles to draw a line parallel to line \\(m\\), using a ruler and a compass?",
+  "solution": "The idea: if a line crosses two lines and the corresponding angles are equal, the two lines are parallel.\n1. Draw a line \\(l\\) crossing \\(m\\) at A.\n2. Choose a point B on \\(l\\).\n3. At B, copy the angle that \\(l\\) makes with \\(m\\) at A, on the same side.\n4. Draw the line \\(n\\) through B along the new arm.\n**Answer:** The corresponding angles are equal, so \\(n\\) is parallel to \\(m\\)."
+ },
+ {
+  "ref": "FiO 6.5 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Copying Angles and Parallel Lines",
+  "difficulty": "EASY",
+  "stem": "Construct 4 pairs of parallel lines in different orientations.",
+  "solution": "Draw four lines: one flat, one upright and two slanting in different directions. For each line \\(m\\):\n1. Draw a line \\(l\\) crossing it at A.\n2. Mark a point B on \\(l\\).\n3. Copy the angle at A to the point B.\n4. Draw the new line through B.\n**Answer:** Each new line is parallel to its \\(m\\), because the corresponding angles are equal."
+ },
+ {
+  "ref": "FiO 6.5 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "HARD",
+  "context": "The figure is a star made of rhombuses, with outer points S, T, U, V, W, X, Y and Z.",
+  "stem": "Construct the following figure.",
+  "solution": "The idea: the figure is 8 equal rhombuses around one point O, each with a \\(45^\\circ\\) angle at O.\n1. Draw two perpendicular lines through O and bisect the right angles. This gives 8 arms.\n2. With O as centre, mark A, B, C, D, E, F, G and H on the arms at the same distance.\n3. Through A draw a line parallel to OB, and through B a line parallel to OA. They meet at T.\n4. Do the same for each next pair of points to get U, V, W, X, Y, Z and S.\n5. Join O to each outer point.\n6. Shade one triangle in every rhombus, as shown.\n**Answer:** The 8 rhombuses together make the star."
+ },
+ {
+  "ref": "IT p.149 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "MODERATE",
+  "context": "The arch in the figure is made of three arcs. The lines AB, BC, CD and AD are its support lines.",
+  "stem": "Construct this arch shape on a piece of paper.",
+  "solution": "The idea: draw the support lines first, then an arc on each of AB, BC and CD.\n1. Draw AD.\n2. Construct equal angles at A and D.\n3. Mark B and C on the new arms with \\(AB = CD\\). Join BC.\n4. Find the midpoint of BC. With it as centre and radius half of BC, draw the top arc.\n5. Draw the perpendicular bisector of AB. Choose a centre on it and draw the arc from A to B.\n6. Draw the arc from C to D in the same way with the same radius.\n**Answer:** The three arcs from A to D form the arch."
+ },
+ {
+  "ref": "IT p.149 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "MODERATE",
+  "context": "An arch shape needs the support lines AD (the base), AB and CD (the slanting sides) and BC (the top).",
+  "stem": "For symmetry, we should have \\(AB = CD\\) and \\(\\angle BAD = \\angle CDA\\). How would you construct these support lines?",
+  "solution": "1. Draw the line segment AD.\n2. At A, draw an angle above AD.\n3. Copy this angle to D, on the same side of AD, opening towards A.\n4. With the same radius on the compass, mark B on the arm from A and C on the arm from D.\n5. Join BC.\n**Answer:** Then \\(\\angle BAD = \\angle CDA\\) and \\(AB = CD\\), so the support lines are symmetrical."
+ },
+ {
+  "ref": "IT p.150 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "MODERATE",
+  "stem": "How do we construct this shape? What supporting lines will you use to draw this arch?",
+  "solution": "The idea: each side of the arch is a wavy curve made of two arcs, like the letter S.\nThe supporting lines are two line segments of equal length that meet at the top of the arch.\nMark the midpoint of each segment.\nOn one half of a segment draw an arc bulging outwards. On the other half draw an arc bulging inwards.\nDo the same on the other segment as a mirror image.\n**Answer:** Use two equal line segments meeting at the top, and draw two arcs on each, one on each half."
+ },
+ {
+  "ref": "FiO 6.6 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "HARD",
+  "context": "The figure shows two support lines of equal length meeting at the top. The midpoint of each is marked.",
+  "stem": "Use the support lines in the figure to construct a pointed arch. Make different arches, by changing the radius of the arcs.",
+  "solution": "Each support line has two halves. Draw one arc on each half.\n1. Draw the perpendicular bisector of the lower half of one support line.\n2. Choose a centre on it, on the inner side of the arch. Draw the arc joining the two ends of that half, bulging outwards.\n3. Draw the perpendicular bisector of the upper half. Choose a centre on the outer side of the arch, at the same radius. Draw the arc bulging inwards.\n4. Repeat on the other support line as a mirror image.\n**Answer:** A small radius gives deeply curved arches. A large radius gives flatter arches, close to the straight lines."
+ },
+ {
+  "ref": "IT p.151 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "EASY",
+  "stem": "Can we break a regular hexagon into smaller pieces that can be constructed?",
+  "solution": "**Answer:** Yes, into 6 equilateral triangles.\nJoin each pair of opposite corners. The three lines meet at the centre O.\nThis cuts the hexagon into 6 equal triangles with all sides equal.\nWe already know how to construct an equilateral triangle, so we can build the hexagon from them."
+ },
+ {
+  "ref": "IT p.151 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "MODERATE",
+  "stem": "Can six congruent equilateral triangles be placed together as in the figure? If yes, will it result in a regular hexagon?",
+  "solution": "Each angle of an equilateral triangle is \\(60^\\circ\\).\nSix of them at one point make \\(6 \\times 60^\\circ = 360^\\circ\\). So they fit with no gap and no overlap.\nThe six outer sides are all equal.\nEach angle of the outer shape is made of two triangle angles: \\(60^\\circ + 60^\\circ = 120^\\circ\\).\n**Answer:** Yes. The result has 6 equal sides and 6 equal angles, so it is a regular hexagon."
+ },
+ {
+  "ref": "IT p.152 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "MODERATE",
+  "stem": "Consider this figure. Will the \\(70^\\circ\\) angle fit into the gap? What is the gap angle \\(\\angle AOI\\)?",
+  "solution": "All the angles around the point O add up to \\(360^\\circ\\).\n\\(40^\\circ + 60^\\circ + 50^\\circ + 30^\\circ + 40^\\circ + 90^\\circ = 310^\\circ\\)\n\\(\\angle AOI = 360^\\circ - 310^\\circ = 50^\\circ\\)\n\\(70^\\circ\\) is more than \\(50^\\circ\\).\n**Answer:** \\(\\angle AOI = 50^\\circ\\), so the \\(70^\\circ\\) angle will not fit. It would overlap."
+ },
+ {
+  "ref": "IT p.152 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "MODERATE",
+  "context": "Six congruent equilateral triangles are placed around a point O to make the hexagon ABCDEF.",
+  "stem": "Can you explain why AOD, BOE and COF are straight lines?",
+  "solution": "Each angle at O is an angle of an equilateral triangle, so it is \\(60^\\circ\\).\n\\(\\angle AOD = \\angle AOB + \\angle BOC + \\angle COD = 60^\\circ + 60^\\circ + 60^\\circ = 180^\\circ\\)\nIn the same way \\(\\angle BOE = 180^\\circ\\) and \\(\\angle COF = 180^\\circ\\).\n**Answer:** Each of them is a straight angle, so AOD, BOE and COF are straight lines."
+ },
+ {
+  "ref": "IT p.152 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "MODERATE",
+  "stem": "Construct a regular hexagon with a sidelength 4 cm using a ruler and a compass.",
+  "solution": "The idea: a regular hexagon is made of 6 equilateral triangles.\n1. Set the compass to 4 cm and draw a circle with centre O.\n2. Mark a point A on the circle.\n3. With the same radius, cut the circle from A at B, then from B at C, and so on up to F.\n4. Join A, B, C, D, E, F and back to A.\nEach triangle such as OAB has all sides 4 cm.\n**Answer:** ABCDEF is a regular hexagon of side 4 cm."
+ },
+ {
+  "ref": "IT p.152 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "EASY",
+  "stem": "How do we construct a \\(120^\\circ\\) angle using a ruler and a compass?",
+  "solution": "The idea: \\(120^\\circ\\) and \\(60^\\circ\\) together make a straight angle.\n1. Draw a line and mark a point A on it.\n2. Construct a \\(60^\\circ\\) angle at A.\n3. The angle on the other side of the new arm is \\(180^\\circ - 60^\\circ = 120^\\circ\\).\n**Answer:** Construct \\(60^\\circ\\) on a straight line. The angle beside it is \\(120^\\circ\\)."
+ },
+ {
+  "ref": "IT p.153 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "EASY",
+  "stem": "How do we construct a \\(60^\\circ\\) angle?",
+  "solution": "The idea: every angle of an equilateral triangle is \\(60^\\circ\\).\nSuppose we need the angle at point A on a segment AX.\n1. With A as centre and any radius, draw an arc cutting AX at B.\n2. With B as centre and the same radius, cut the first arc at C.\n3. Join AC.\n**Answer:** \\(\\angle CAX = 60^\\circ\\)."
+ },
+ {
+  "ref": "IT p.153 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "MODERATE",
+  "context": "An arc with centre A cuts the segment AX at B. An arc of the same radius with centre B cuts the first arc at C.",
+  "stem": "Why is \\(\\angle CAX = 60^\\circ\\)? Is there an equilateral triangle here?",
+  "solution": "B and C are on the arc with centre A, so \\(AB = AC\\).\nC is on the arc with centre B and the same radius, so \\(BC = AB\\).\nSo \\(AB = BC = CA\\).\n**Answer:** Yes, \\(\\triangle ABC\\) is equilateral (join BC). So each of its angles is \\(60^\\circ\\), and \\(\\angle CAX = 60^\\circ\\)."
+ },
+ {
+  "ref": "IT p.153 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "MODERATE",
+  "stem": "Construct a regular hexagon of sidelength 5 cm.",
+  "solution": "The idea: every angle of a regular hexagon is \\(120^\\circ\\).\n1. Draw AB = 5 cm.\n2. At B, construct a \\(120^\\circ\\) angle (the angle beside a \\(60^\\circ\\) angle) and mark C with BC = 5 cm.\n3. At C, make another \\(120^\\circ\\) angle and mark D with CD = 5 cm.\n4. Go on to get E and F.\n5. Join F to A.\n**Answer:** ABCDEF is a regular hexagon of side 5 cm. Check that FA is also 5 cm."
+ },
+ {
+  "ref": "IT p.154 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "EASY",
+  "stem": "How will you construct \\(30^\\circ\\) and \\(15^\\circ\\) angles?",
+  "solution": "First construct a \\(60^\\circ\\) angle.\nBisect it. Each part is \\(60^\\circ \\div 2 = 30^\\circ\\).\nNow bisect one \\(30^\\circ\\) angle. Each part is \\(30^\\circ \\div 2 = 15^\\circ\\).\n**Answer:** Bisect \\(60^\\circ\\) to get \\(30^\\circ\\), and bisect \\(30^\\circ\\) to get \\(15^\\circ\\)."
+ },
+ {
+  "ref": "IT p.154 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "HARD",
+  "stem": "Construct the following 6-pointed star. Note that it has a rotational symmetry.",
+  "solution": "The idea: the star is a regular hexagon with an equilateral triangle on each side.\n1. Construct a regular hexagon GHIJKL.\n2. On each side, construct an equilateral triangle pointing outwards, using arcs with radius equal to the side.\n3. Erase the sides of the hexagon.\nAnother way: extend every side of the hexagon until the lines meet.\n**Answer:** The six outer points and the hexagon corners give the 6-pointed star."
+ },
+ {
+  "ref": "IT p.154 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "HARD",
+  "context": "In the star in the figure, GHIJKL is a regular hexagon and the sides of the star are straight lines.",
+  "stem": "Are the six triangles forming the 6 points of the star, \\(\\triangle AGH, \\triangle BHI, \\triangle CIJ, \\triangle DJK, \\triangle ELK, \\triangle FLG\\), equilateral? Why?\n[Hint: Find the angles.]",
+  "solution": "GHIJKL is a regular hexagon, so each of its angles is \\(120^\\circ\\).\nLook at \\(\\triangle AGH\\). Its angle at G lies next to the hexagon angle on a straight line.\nSo it is \\(180^\\circ - 120^\\circ = 60^\\circ\\).\nIts angle at H is also \\(60^\\circ\\).\nThe third angle is \\(180^\\circ - 60^\\circ - 60^\\circ = 60^\\circ\\).\n**Answer:** Yes. All angles are \\(60^\\circ\\), so each of the six triangles is equilateral. This needs the inner hexagon to be regular."
+ },
+ {
+  "ref": "FiO 6.7 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "MODERATE",
+  "context": "Construct the following figure.",
+  "setLabel": "FiO 6.7 Q1",
+  "stem": "An inflexed arc, shown in the figure.",
+  "solution": "The figure has two upright sides and two quarter circles that curve inwards and meet at the top.\n1. Draw the base length and construct perpendiculars at both ends. Mark equal heights on them, at P on the left and Q on the right.\n2. Join PQ and find its midpoint M.\n3. Extend both upright sides above P and Q by the length PM. Call the new ends R and S.\n4. With R as centre and radius PM, draw the arc from P up to the point above M.\n5. With S as centre and the same radius, draw the arc from Q to the same point.\n**Answer:** The two arcs and two sides make the inflexed arc."
+ },
+ {
+  "ref": "FiO 6.7 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "HARD",
+  "context": "Construct the following figure.",
+  "setLabel": "FiO 6.7 Q1",
+  "stem": "Six petals around a circle, as shown. The fun part about this figure is that it can also be constructed using only a compass! Can you do it?",
+  "solution": "The idea: the six petals are equal arcs with their centres spaced evenly on the circle. Only a compass is needed.\n1. Draw a circle.\n2. Without changing the radius, step off 6 points round it.\n3. Now set the compass to a little more than half that radius. Adjust it until the arcs from two neighbouring points cross exactly on the circle.\n4. With each of the 6 points as centre, draw the arc outside the circle, from one crossing to the next.\n**Answer:** The six equal outer arcs make the flower, using only a compass."
+ },
+ {
+  "ref": "FiO 6.7 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "60 Degree Angles and Regular Hexagons",
+  "difficulty": "EASY",
+  "context": "Construct the following figure.",
+  "setLabel": "FiO 6.7 Q1",
+  "stem": "A regular hexagon inside a circle, as shown.",
+  "solution": "1. Draw a circle.\n2. Keep the compass at the same radius. Start at any point on the circle and step off 6 points round it.\n3. Join the points in order with a ruler.\n**Answer:** The 6 equal chords form a regular hexagon inside the circle."
+ },
+ {
+  "ref": "FiO 6.7 Q1 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "MODERATE",
+  "context": "Construct the following figure.",
+  "setLabel": "FiO 6.7 Q1",
+  "stem": "Six equal circles in a ring, as shown.",
+  "solution": "The idea: the centres of the six circles are the corners of a regular hexagon.\n1. Draw a circle lightly and step off 6 points on it with the same radius.\n2. Bisect one side of the hexagon to find half its length.\n3. With each of the 6 points as centre and half the side as radius, draw a circle.\n4. Erase the guide lines.\n**Answer:** Each circle just touches its two neighbours."
+ },
+ {
+  "ref": "FiO 6.7 Q1 (e)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "HARD",
+  "context": "Construct the following figure.",
+  "setLabel": "FiO 6.7 Q1",
+  "stem": "A hexagon pattern made of small triangles, as shown.",
+  "solution": "The idea: the big hexagon is made of 24 small equilateral triangles, each split into 3 parts from its centre.\n1. Construct a regular hexagon.\n2. Join its opposite corners to get 6 large equilateral triangles.\n3. Find the midpoint of every side of these triangles and join the midpoints. Each large triangle becomes 4 small ones.\n4. In each small triangle, draw the bisectors of two angles to find its centre.\n5. Join the centre to all 3 corners.\n**Answer:** Doing this in all 24 small triangles gives the pattern."
+ },
+ {
+  "ref": "FiO 6.7 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "MODERATE",
+  "stem": "Optical Illusion: Do you notice anything interesting about the following figure? How does this happen? Recreate this in your notebook.",
+  "solution": "**What we notice:** We seem to see a white triangle lying on top of the figure, though its sides are not drawn.\n**Why:** The cuts in the three black circles and the gaps between the V shapes line up in straight lines. Our brain joins them and completes a shape.\n**To recreate it:**\n1. Lightly draw an equilateral triangle, and a second one turned upside down over it.\n2. At each corner of one triangle, draw a small circle and shade all of it except the part inside the triangle.\n3. At each corner of the other, darken only a short part of each side to make a V.\n4. Erase everything else."
+ },
+ {
+  "ref": "FiO 6.7 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arches, Stars and Designs",
+  "difficulty": "HARD",
+  "stem": "Construct this figure.\n[Hint: Find the angles in this figure.]",
+  "solution": "The figure is a regular hexagon with a 6-pointed star inside it. Each point of the star is a corner of the hexagon.\nEach tip of the star has an angle of \\(60^\\circ\\).\n1. Construct a regular hexagon using a circle.\n2. Join every other corner. This gives two equilateral triangles that overlap.\n3. Erase the parts of these two triangles that lie inside the small hexagon in the middle.\n**Answer:** The outline left is the star inside the hexagon."
+ },
+ {
+  "ref": "FiO 6.7 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular Bisector",
+  "difficulty": "HARD",
+  "stem": "Draw a line \\(l\\) and mark a point P anywhere outside the line. Construct a perpendicular to the given line \\(l\\) through P.\n[Hint: Find a line segment on \\(l\\) whose perpendicular bisector passes through P.]",
+  "solution": "The idea: if P is equally far from two points X and Y on \\(l\\), then P lies on the perpendicular bisector of XY.\n1. With P as centre, draw an arc that cuts \\(l\\) at two points X and Y. So \\(PX = PY\\).\n2. With X and then Y as centres, draw arcs of the same radius on the other side of \\(l\\). They meet at Q.\n3. Join PQ.\n**Answer:** PQ is the perpendicular to \\(l\\) through P."
+ },
+ {
+  "ref": "IT p.157 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "EASY",
+  "context": "A \\(4 \\times 6\\) grid has 4 rows and 6 columns of unit squares. A \\(2 \\times 1\\) tile may be turned and used either way.",
+  "stem": "Can a \\(4 \\times 6\\) grid be tiled using multiple copies of \\(2 \\times 1\\) tiles?",
+  "solution": "**Answer:** Yes.\nThe grid has \\(4 \\times 6 = 24\\) unit squares, so we need \\(24 \\div 2 = 12\\) tiles.\nOne easy way: each row has 6 squares, so put 3 flat tiles in every row. That is \\(4 \\times 3 = 12\\) tiles.\nOther tilings are possible too."
+ },
+ {
+  "ref": "IT p.157 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "EASY",
+  "context": "A \\(4 \\times 7\\) grid has 4 rows and 7 columns of unit squares. The tiles may be turned.",
+  "stem": "Can a \\(4 \\times 7\\) grid be tiled using \\(2 \\times 1\\) tiles?",
+  "solution": "**Answer:** Yes.\nThe grid has 4 rows, which is an even number.\nSo each column of 4 squares can be covered by 2 upright tiles.\nThere are 7 columns, so we use \\(7 \\times 2 = 14\\) tiles. They cover \\(14 \\times 2 = 28\\) squares, which is the whole grid."
+ },
+ {
+  "ref": "IT p.157 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "context": "A \\(5 \\times 7\\) grid has 5 rows and 7 columns of unit squares.",
+  "stem": "What about a \\(5 \\times 7\\) grid? Can it be tiled using \\(2 \\times 1\\) tiles?",
+  "solution": "**Answer:** No.\nThe grid has \\(5 \\times 7 = 35\\) unit squares.\nEach tile covers exactly 2 unit squares.\nSo any number of tiles covers an even number of squares.\n35 is odd, so one square is always left over, or a tile sticks out."
+ },
+ {
+  "ref": "IT p.158 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "EASY",
+  "stem": "Is an \\(m \\times n\\) grid tileable with \\(2 \\times 1\\) tiles, if both \\(m\\) and \\(n\\) are even? If yes, come up with a general strategy to tile it.",
+  "solution": "**Answer:** Yes.\nThere are \\(m\\) rows, and \\(m\\) is even.\nSo cover each column with upright tiles. Each column takes \\(\\frac{m}{2}\\) tiles.\nDo this for all \\(n\\) columns.\nFlat tiles along the rows also work, because \\(n\\) is even too."
+ },
+ {
+  "ref": "IT p.158 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "stem": "Is an \\(m \\times n\\) grid tileable with \\(2 \\times 1\\) tiles, if one of \\(m\\) and \\(n\\) is even and the other is odd? If yes, come up with a general strategy to tile it.",
+  "solution": "**Answer:** Yes.\nLay the tiles along the side that is even.\nIf the number of rows \\(m\\) is even, cover each column with \\(\\frac{m}{2}\\) upright tiles.\nIf the number of columns \\(n\\) is even, cover each row with \\(\\frac{n}{2}\\) flat tiles."
+ },
+ {
+  "ref": "IT p.158 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "stem": "Is an \\(m \\times n\\) grid tileable with \\(2 \\times 1\\) tiles, if both \\(m\\) and \\(n\\) are odd? Give reasons.",
+  "solution": "**Answer:** No.\nThe grid has \\(m \\times n\\) unit squares.\nThe product of two odd numbers is odd.\nEach tile covers 2 squares, so tiles can only cover an even number of squares."
+ },
+ {
+  "ref": "IT p.158 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "stem": "Here is a \\(5 \\times 3\\) grid, with a unit square removed. Now, it has an even number of unit squares. Is it tileable with \\(2 \\times 1\\) tiles?",
+  "solution": "**Answer:** Yes. A corner square is missing, and 14 squares are left, so 7 tiles are needed.\nIn the top row, 2 squares are left. Cover them with 1 flat tile.\nThe other 4 rows form a \\(4 \\times 3\\) grid.\nCover each of its 3 columns with 2 upright tiles, which is 6 tiles.\nTotal: \\(1 + 6 = 7\\) tiles."
+ },
+ {
+  "ref": "IT p.158 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "context": "The region in the figure is a grid of 5 rows and 3 columns with one unit square missing.",
+  "stem": "Is the following region tileable with \\(2 \\times 1\\) tiles?",
+  "solution": "**Answer:** Yes. It has 14 squares, and 7 tiles cover it.\nTop row: one flat tile on the left two squares.\nRight column: one upright tile on the squares of rows 1 and 2.\nLeft column: one upright tile on the squares of rows 2 and 3.\nRow 3: one flat tile on the other two squares.\nRows 4 and 5: three upright tiles, one in each column."
+ },
+ {
+  "ref": "IT p.159 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "HARD",
+  "context": "The region in the figure is a grid of 5 rows and 3 columns with one unit square missing.",
+  "stem": "What about this one? Is it tileable with \\(2 \\times 1\\) tiles?",
+  "solution": "**Answer:** No.\nColour the squares black and white like a chessboard, starting with white at the top left corner.\nThe region then has 8 white squares and 6 black squares.\nEvery \\(2 \\times 1\\) tile covers one white and one black square.\nSo tiles always cover equal numbers of each colour, but here the numbers are not equal."
+ },
+ {
+  "ref": "IT p.159 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "HARD",
+  "context": "A \\(5 \\times 3\\) grid (5 rows, 3 columns) has the middle square of its top row removed.",
+  "stem": "Were you able to tile this? How can we be sure that this is not tileable? Can you find another unit square that, when removed from a \\(5 \\times 3\\) grid, makes it non-tileable?",
+  "solution": "Colour the \\(5 \\times 3\\) grid like a chessboard with white corners. There are 8 white and 7 black squares.\nThe missing square here is black, so 8 white and 6 black squares are left.\nEach tile covers one of each colour, so 8 and 6 can never be covered.\nRemoving any other black square gives the same result.\n**Answer:** It cannot be tiled. Removing, for example, the left square of the second row also makes the grid non-tileable."
+ },
+ {
+  "ref": "IT p.159 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "context": "A region is a \\(5 \\times 3\\) grid with the middle square of the top row removed. A copy of it is coloured black and white so that neighbouring squares have different colours. The tiles for the coloured copy are \\(2 \\times 1\\) tiles with one black and one white square, and each colour must sit on the same colour.",
+  "stem": "If the plain grid is tileable, is the black-and-white grid tileable?",
+  "solution": "**Answer:** Yes.\nTake any tiling of the plain grid.\nEvery tile covers two neighbouring squares, and in the coloured grid these are one black and one white.\nSo we can put a black and white tile in the same place, turned so that the colours match."
+ },
+ {
+  "ref": "IT p.159 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "context": "A region is a \\(5 \\times 3\\) grid with the middle square of the top row removed. A copy of it is coloured black and white so that neighbouring squares have different colours. The tiles for the coloured copy are \\(2 \\times 1\\) tiles with one black and one white square, and each colour must sit on the same colour.",
+  "stem": "If the black-and-white grid is tileable, is the plain grid tileable?",
+  "solution": "**Answer:** Yes.\nTake any tiling of the black and white grid.\nKeep every tile where it is and forget the colours.\nThe same places then give a tiling of the plain grid, because the two regions have the same shape."
+ },
+ {
+  "ref": "IT p.160 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "context": "The tiles are \\(2 \\times 1\\) tiles with one black and one white square. Each colour of a tile must sit on the same colour of the region.",
+  "stem": "Is the black-and-white region in the figure tileable?",
+  "solution": "Count the colours: there are 8 white squares and 6 black squares.\nEach tile covers 1 white and 1 black square.\nSo a tiled region must have equal numbers of both.\n**Answer:** No, it can never be tiled with these tiles."
+ },
+ {
+  "ref": "FiO 6.9 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "context": "The figure shows a region to be tiled and the L-shaped tile of 3 unit squares. The tile may be turned.",
+  "stem": "Is the following tiling possible?",
+  "solution": "**Answer:** Yes, with 4 tiles.\nThe region has 12 squares and each tile has 3, so we need \\(12 \\div 3 = 4\\) tiles.\nName a square by (row, column), counting rows from the top and columns from the left.\nTile 1: (1,1), (1,2), (2,1).\nTile 2: (2,2), (3,2), (3,3).\nTile 3: (3,1), (4,1), (4,2).\nTile 4: (3,4), (4,3), (4,4).\nThe region is just the tile made twice as big."
+ },
+ {
+  "ref": "FiO 6.9 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "HARD",
+  "context": "The figure shows a region to be tiled and a \\(2 \\times 1\\) tile. The tile may be turned.",
+  "stem": "Is the following tiling possible?",
+  "solution": "**Answer:** No.\nThe region is an \\(8 \\times 8\\) grid with two opposite corners removed. It has \\(64 - 2 = 62\\) squares.\nColour it like a chessboard. The two removed corners have the same colour.\nSo 30 squares of that colour and 32 of the other colour are left.\nEach \\(2 \\times 1\\) tile covers one square of each colour.\n30 and 32 are not equal, so the region cannot be tiled."
+ },
+ {
+  "ref": "IT p.160 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "EASY",
+  "context": "Tiling means covering a region with shapes without gaps or overlaps.",
+  "stem": "Can you think of a shape whose copies can tile the entire plane?",
+  "solution": "**Answer:** A square.\nEqual squares can be placed side by side in rows and columns, as far as we like.\nThere are no gaps and no overlaps, because 4 corners of \\(90^\\circ\\) meet at each point and make \\(360^\\circ\\).\nOther shapes, such as rectangles, work too."
+ },
+ {
+  "ref": "IT p.161 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Tiling",
+  "difficulty": "MODERATE",
+  "stem": "Are there other regular polygons, apart from the square, that can tile the plane? What about equilateral triangles?",
+  "solution": "**Answer:** Yes. Equilateral triangles and regular hexagons can also tile the plane.\nAn equilateral triangle has angles of \\(60^\\circ\\), and \\(6 \\times 60^\\circ = 360^\\circ\\). So 6 triangles fit around a point.\nA regular hexagon has angles of \\(120^\\circ\\), and \\(3 \\times 120^\\circ = 360^\\circ\\). So 3 hexagons fit around a point."
+ }
+]
