@@ -22,9 +22,11 @@ import { AFCAT_STATISTICS } from "./sessions/afcat-statistics";
 import { AFCAT_AREA } from "./sessions/afcat-area";
 import { AFCAT_VOLUME } from "./sessions/afcat-volume";
 import { AFCAT_HEIGHTS } from "./sessions/afcat-heights";
+import { CDS_NUMBER_SYSTEM } from "./sessions/cds-number-system";
+import { CDS_LINES_ANGLES } from "./sessions/cds-lines-angles";
 
 /** Every class session, in teaching order within its chapter. */
-export const LESSON_SESSIONS: readonly LessonSession[] = [AFCAT_SPEED_1, AFCAT_SPEED_2, AFCAT_SPEED_3, ...AFCAT_SPEED_REST, ...AFCAT_PERCENTAGE, ...AFCAT_RATIO, ...AFCAT_AVERAGE, ...AFCAT_PROFIT_LOSS, ...AFCAT_INTEREST, ...AFCAT_TIME_WORK, ...AFCAT_MIXTURE, ...AFCAT_NUMBER_SYSTEM, ...AFCAT_LCM_HCF, ...AFCAT_DECIMALS, ...AFCAT_SQUARES, ...AFCAT_INDICES, ...AFCAT_CLOCK, ...AFCAT_PROBABILITY, ...AFCAT_SEQUENCE, ...AFCAT_STATISTICS, ...AFCAT_AREA, ...AFCAT_VOLUME, ...AFCAT_HEIGHTS];
+export const LESSON_SESSIONS: readonly LessonSession[] = [AFCAT_SPEED_1, AFCAT_SPEED_2, AFCAT_SPEED_3, ...AFCAT_SPEED_REST, ...AFCAT_PERCENTAGE, ...AFCAT_RATIO, ...AFCAT_AVERAGE, ...AFCAT_PROFIT_LOSS, ...AFCAT_INTEREST, ...AFCAT_TIME_WORK, ...AFCAT_MIXTURE, ...AFCAT_NUMBER_SYSTEM, ...AFCAT_LCM_HCF, ...AFCAT_DECIMALS, ...AFCAT_SQUARES, ...AFCAT_INDICES, ...AFCAT_CLOCK, ...AFCAT_PROBABILITY, ...AFCAT_SEQUENCE, ...AFCAT_STATISTICS, ...AFCAT_AREA, ...AFCAT_VOLUME, ...AFCAT_HEIGHTS, ...CDS_NUMBER_SYSTEM, ...CDS_LINES_ANGLES];
 
 export function findSession(slug: string): LessonSession | null {
   return LESSON_SESSIONS.find((s) => s.slug === slug) ?? null;

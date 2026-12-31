@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { createClient } from "@supabase/supabase-js";
-import { LESSON_SESSIONS } from "@/lib/lessons/registry";
+import { LESSON_SESSIONS, sessionsByChapter } from "@/lib/lessons/registry";
 import { bankQuestionIds } from "@/lib/lessons/session";
 import { queryQuestionsByIds } from "@/lib/questions/query";
 
@@ -22,6 +22,23 @@ describe.skipIf(!url || !key)("class sessions vs the live bank", () => {
       expect(r.chapter.name, r.id).toBe(s.chapter);
       expect(r.options.filter((o) => o.isCorrect), r.id).toHaveLength(1);
       expect(r.solution, r.id).toBeTruthy();
+      // CLASS_SLIDES.md section 4: a question the bank marks as misprinted stays off the screen.
+      if (s.exam !== "AFCAT") expect(r.solution, r.id).not.toMatch(/^\s*\*\*Note:?\*\*/);
     }
+  });
+
+  // CLASS_SLIDES.md section 2: a type the paper keeps asking is never left out of a chapter.
+  it.each(sessionsByChapter().filter((c) => c.exam !== "AFCAT").map((c) => [c.chapter, c] as const))("%s teaches every type asked in 3 or more papers", async (_name, c) => {
+    const db = createClient(url!, key!);
+    const { data, error } = await db
+      .from("homework_plan_groups")
+      .select("label, sittings, homework_plans!inner(exams!inner(name)), homework_plan_group_questions!inner(question_id, questions!inner(chapters!inner(name)))")
+      .eq("homework_plans.exams.name", c.exam)
+      .eq("homework_plan_group_questions.questions.chapters.name", c.chapter);
+    expect(error).toBeNull();
+    const used = new Set(c.sessions.flatMap(bankQuestionIds));
+    const asked = (data as unknown as { label: string; sittings: string[]; homework_plan_group_questions: { question_id: string }[] }[]).filter((g) => g.sittings.length >= 3);
+    expect(asked.length).toBeGreaterThan(0);
+    expect(asked.filter((g) => !g.homework_plan_group_questions.some((x) => used.has(x.question_id))).map((g) => g.label)).toEqual([]);
   });
 });
