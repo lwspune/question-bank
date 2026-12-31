@@ -1,0 +1,707 @@
+[
+ {
+  "ref": "IT p.124 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "MODERATE",
+  "context": "Think of a cuboid as a large number of thin rectangular pieces (length \\(l\\), width \\(w\\)) stacked on top of each other, like a pack of playing cards.",
+  "stem": "Try to work out for yourself why this model explains the formula for the volume of a cuboid, i.e., volume = area of base \\(\\times\\) height.",
+  "solution": "The idea: a cuboid can be built by stacking many thin flat rectangles, one on top of another.\nEach thin piece has the same length \\(l\\) and width \\(w\\), so each covers the same area \\(l \\times w\\). This is the area of the base.\nA piece of very small thickness has volume equal to its area \\(\\times\\) its thickness.\nAdding all the pieces, the area stays the same and the thicknesses add up to the height \\(h\\).\n**Answer:** Volume = (area of base) \\(\\times\\) height \\(= lwh\\)."
+ },
+ {
+  "ref": "IT p.124 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "EASY",
+  "stem": "Write the formula for the surface area and the volume of a cube.",
+  "solution": "A cube is a cuboid with length, width and height all equal. Call the side \\(a\\).\nIt has 6 square faces, each of area \\(a^2\\).\nIts volume is \\(a \\times a \\times a\\).\n**Answer:** Total surface area \\(= 6a^2\\) and volume \\(= a^3\\)."
+ },
+ {
+  "ref": "Eg 1 (p.125)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "MODERATE",
+  "stem": "Two solid objects are made from the same material: Cube A has side 6 cm and Cuboid B has dimensions 9 cm \\(\\times\\) 6 cm \\(\\times\\) 4 cm. Compare their volumes and surface areas and determine which object has a greater surface area. How is this useful in a real-life situation?",
+  "solution": "The idea: find the volume and the surface area of each, then compare.\nCube A: volume \\(= 6^3 = 216\\ \\text{cm}^3\\). Surface area \\(= 6 \\times 6^2 = 216\\ \\text{cm}^2\\).\nCuboid B: volume \\(= 9 \\times 6 \\times 4 = 216\\ \\text{cm}^3\\).\nSurface area \\(= 2(9 \\times 6 + 6 \\times 4 + 4 \\times 9) = 2 \\times 114 = 228\\ \\text{cm}^2\\).\nThe volumes are equal, but the cuboid has more surface area.\nThis helps in packaging: a cube shaped box holds the same amount with less material. A shape with more surface also gains or loses heat faster.\n**Answer:** Both have volume \\(216\\ \\text{cm}^3\\). Cuboid B has the greater surface area, \\(228\\ \\text{cm}^2\\) against \\(216\\ \\text{cm}^2\\)."
+ },
+ {
+  "ref": "ES 14.1 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "EASY",
+  "stem": "The volume of a cube is 64 cm\\(^3\\). What is its total surface area?",
+  "solution": "The side of the cube is the cube root of its volume.\n\\(a^3 = 64\\), so \\(a = 4\\ \\text{cm}\\).\nTotal surface area \\(= 6a^2 = 6 \\times 16 = 96\\ \\text{cm}^2\\).\n**Answer:** \\(96\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.1 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "EASY",
+  "stem": "How many small cubes with side 20 cm can be packed tight in a cubical box with side 2 m?",
+  "solution": "Use the same unit: \\(2\\ \\text{m} = 200\\ \\text{cm}\\).\nAlong one edge we can fit \\(200 \\div 20 = 10\\) small cubes.\nIn the whole box we can fit \\(10 \\times 10 \\times 10 = 1000\\) cubes.\n**Answer:** 1000 cubes"
+ },
+ {
+  "ref": "ES 14.1 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "EASY",
+  "stem": "The dimensions of a godown are 40 m \\(\\times\\) 25 m \\(\\times\\) 10 m. If it is filled with cuboidal boxes, each of dimensions 2 m \\(\\times\\) 1.25 m \\(\\times\\) 1 m, then find the number of boxes.",
+  "solution": "Divide the volume of the godown by the volume of one box. The boxes fit exactly, because each side of the godown is a whole number of box sides.\nVolume of godown \\(= 40 \\times 25 \\times 10 = 10000\\ \\text{m}^3\\).\nVolume of one box \\(= 2 \\times 1.25 \\times 1 = 2.5\\ \\text{m}^3\\).\nNumber of boxes \\(= 10000 \\div 2.5 = 4000\\).\n**Answer:** 4000 boxes"
+ },
+ {
+  "ref": "ES 14.1 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "MODERATE",
+  "stem": "Two cubes each of volume 125 cm\\(^3\\) are joined end to end. Find the surface area of the resulting cuboid.",
+  "solution": "Each cube has side \\(a\\) with \\(a^3 = 125\\), so \\(a = 5\\ \\text{cm}\\).\nJoined end to end, the cuboid has length \\(10\\ \\text{cm}\\), width \\(5\\ \\text{cm}\\) and height \\(5\\ \\text{cm}\\).\nSurface area \\(= 2(10 \\times 5 + 5 \\times 5 + 5 \\times 10) = 2 \\times 125 = 250\\ \\text{cm}^2\\).\n**Answer:** \\(250\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.1 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "MODERATE",
+  "stem": "A cube of side 4 cm is cut into cubes of side 1 cm. What is the ratio of the surface areas of the original cube and all the cut-out cubes? (Note that there is no change in volume but a big change in the surface area. This property has major consequences in the biological world.)",
+  "solution": "Surface area of the big cube \\(= 6 \\times 4^2 = 96\\ \\text{cm}^2\\).\nNumber of small cubes \\(= 4^3 = 64\\).\nSurface area of all small cubes \\(= 64 \\times 6 \\times 1^2 = 384\\ \\text{cm}^2\\).\nRatio \\(= 96 : 384 = 1 : 4\\).\n**Answer:** \\(1 : 4\\)"
+ },
+ {
+  "ref": "ES 14.1 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "HARD",
+  "stem": "The surface areas of the three faces of a cuboid that meet at one of the corners of the cuboid are 6 cm\\(^2\\), 15 cm\\(^2\\), and 10 cm\\(^2\\) respectively. What is the volume of the cuboid?",
+  "solution": "Let the sides be \\(l, w, h\\). Then \\(lw = 6\\), \\(wh = 15\\) and \\(hl = 10\\).\nMultiply all three: \\((lwh)^2 = 6 \\times 15 \\times 10 = 900\\).\nSo \\(lwh = \\sqrt{900} = 30\\).\nCheck: \\(l = 2\\), \\(w = 3\\), \\(h = 5\\) gives faces 6, 15 and 10.\n**Answer:** \\(30\\ \\text{cm}^3\\)"
+ },
+ {
+  "ref": "ES 14.1 Q7 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "EASY",
+  "context": "A cube of side 5 cm is painted on all its faces and then sliced into 1 cm\\(^3\\) cubes. How many of these 1 cm\\(^3\\) cubes have the following?",
+  "setLabel": "ES 14.1 Q7",
+  "stem": "exactly three faces painted?",
+  "solution": "Only the corner cubes touch three painted faces.\nA cube has 8 corners.\n**Answer:** 8"
+ },
+ {
+  "ref": "ES 14.1 Q7 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "MODERATE",
+  "context": "A cube of side 5 cm is painted on all its faces and then sliced into 1 cm\\(^3\\) cubes. How many of these 1 cm\\(^3\\) cubes have the following?",
+  "setLabel": "ES 14.1 Q7",
+  "stem": "exactly two faces painted?",
+  "solution": "These are the cubes along an edge, but not at the corners.\nEach edge has \\(5 - 2 = 3\\) such cubes. A cube has 12 edges.\n\\(12 \\times 3 = 36\\).\n**Answer:** 36"
+ },
+ {
+  "ref": "ES 14.1 Q7 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "MODERATE",
+  "context": "A cube of side 5 cm is painted on all its faces and then sliced into 1 cm\\(^3\\) cubes. How many of these 1 cm\\(^3\\) cubes have the following?",
+  "setLabel": "ES 14.1 Q7",
+  "stem": "exactly one face painted?",
+  "solution": "These are the middle cubes of each face.\nEach face has \\(3 \\times 3 = 9\\) such cubes. A cube has 6 faces.\n\\(6 \\times 9 = 54\\).\n**Answer:** 54"
+ },
+ {
+  "ref": "ES 14.1 Q7 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "MODERATE",
+  "context": "A cube of side 5 cm is painted on all its faces and then sliced into 1 cm\\(^3\\) cubes. How many of these 1 cm\\(^3\\) cubes have the following?",
+  "setLabel": "ES 14.1 Q7",
+  "stem": "no face painted?",
+  "solution": "These cubes are fully inside. They form a smaller cube of side \\(5 - 2 = 3\\) cm.\n\\(3^3 = 27\\).\nCheck: \\(8 + 36 + 54 + 27 = 125 = 5^3\\).\n**Answer:** 27"
+ },
+ {
+  "ref": "ES 14.1 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "HARD",
+  "stem": "Find a cuboid with edges whose lengths are integers (in cm), given that it has a total surface area of exactly 100 cm\\(^2\\).\n(i) Is there more than one such cuboid?\n(ii) Can you find them all?\n(iii) Show that you have found them all.",
+  "solution": "Let the edges be \\(a \\le b \\le c\\). Then \\(2(ab + bc + ca) = 100\\), so \\(ab + bc + ca = 50\\).\nThis can be rewritten as \\((a + b)(a + c) = 50 + a^2\\).\nSince \\(a\\) is the smallest edge, \\(3a^2 \\le 50\\). So \\(a\\) can only be 1, 2, 3 or 4. Also \\(a + b\\) and \\(a + c\\) must be at least \\(2a\\).\n\\(a = 1\\): the product is \\(51 = 3 \\times 17\\). So \\(b = 2\\), \\(c = 16\\).\n\\(a = 2\\): the product is \\(54 = 6 \\times 9\\) (other factor pairs use a number below 4). So \\(b = 4\\), \\(c = 7\\).\n\\(a = 3\\): the product is \\(59\\), a prime number. No answer.\n\\(a = 4\\): the product is \\(66\\). Both factors must be at least 8, and no factor pair of 66 allows this. No answer.\nCheck: \\(2(1 \\times 2 + 2 \\times 16 + 16 \\times 1) = 100\\) and \\(2(2 \\times 4 + 4 \\times 7 + 7 \\times 2) = 100\\).\n**Answer:** (i) Yes. (ii) There are exactly two: \\(1 \\times 2 \\times 16\\) and \\(2 \\times 4 \\times 7\\) (in cm). (iii) The cases above cover every possible smallest edge."
+ },
+ {
+  "ref": "IT p.126 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "MODERATE",
+  "stem": "Suppose a swimming pool is being built in your school. Two choices are available for the dimensions of the pool: (A) 8 ft (depth) \\(\\times\\) 50 ft \\(\\times\\) 20 ft and (B) 6 ft (depth) \\(\\times\\) 100 ft \\(\\times\\) 15 ft. Which option would be suitable/appropriate for your school? Why? What parameters/aspects did you consider to make the choice? [1 cubic foot \\(\\approx\\) 28.3 litres]",
+  "solution": "The idea: compare depth, length, floor area and the water needed.\nPool A: volume \\(= 8 \\times 50 \\times 20 = 8000\\ \\text{ft}^3 \\approx 226400\\) litres. Water surface \\(= 1000\\ \\text{ft}^2\\).\nPool B: volume \\(= 6 \\times 100 \\times 15 = 9000\\ \\text{ft}^3 \\approx 254700\\) litres. Water surface \\(= 1500\\ \\text{ft}^2\\).\nFor school children, safety matters most. A depth of 6 ft is safer than 8 ft.\nThe 100 ft length is better for swimming practice, and the bigger surface lets more students swim at once.\nB needs about 28300 litres more water and more land.\n**Answer:** B is the better choice if the school has a 100 ft long space. A needs less water and land, but it is deeper and riskier. Even 6 ft is deep for small children, so lifeguards and a shallow area are needed."
+ },
+ {
+  "ref": "IT p.127 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "EASY",
+  "context": "The figure shows two different types of cylinders, A and B. The dashed line in each joins the centres of the two circular ends.",
+  "stem": "What is different in each of these cylinders?",
+  "solution": "Both cylinders have two equal circular ends. The difference is in the axis, the line joining the centres of the two ends.\nIn cylinder A the axis is perpendicular to the base. It is a right circular cylinder.\nIn cylinder B the axis is slanted to the base. It is an oblique circular cylinder.\n**Answer:** A is a right cylinder (upright axis) and B is an oblique cylinder (slanted axis)."
+ },
+ {
+  "ref": "Eg 2 (p.129)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "EASY",
+  "stem": "Savitri had to make a model of a cylindrical kaleidoscope for her science project. She wanted to use chart paper to make the curved surface of the kaleidoscope. What would be the area of chart paper required by her, if she wanted to make a kaleidoscope of length 25 cm with a 3.5 cm radius? You may take \\(\\pi = \\dfrac{22}{7}\\).",
+  "solution": "The chart paper covers only the curved surface.\nHere \\(r = 3.5\\ \\text{cm}\\) and \\(h = 25\\ \\text{cm}\\).\nCurved surface area \\(= 2\\pi rh = 2 \\times \\dfrac{22}{7} \\times 3.5 \\times 25 = 550\\ \\text{cm}^2\\).\n**Answer:** \\(550\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.2 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "MODERATE",
+  "stem": "Two cylinders, A and B, are given. The radius of cylinder B is twice that of cylinder A, and the height of cylinder B is half that of cylinder A. Find the ratio of the curved surface area of A to the curved surface area of B. Also find the ratio of the volume of A to the volume of B.",
+  "solution": "Let cylinder A have radius \\(r\\) and height \\(h\\). Then B has radius \\(2r\\) and height \\(\\dfrac{h}{2}\\).\nCSA of A \\(= 2\\pi rh\\). CSA of B \\(= 2\\pi (2r) \\dfrac{h}{2} = 2\\pi rh\\).\nVolume of A \\(= \\pi r^2 h\\). Volume of B \\(= \\pi (2r)^2 \\dfrac{h}{2} = 2\\pi r^2 h\\).\n**Answer:** Curved surface areas are in the ratio \\(1 : 1\\). Volumes are in the ratio \\(1 : 2\\)."
+ },
+ {
+  "ref": "ES 14.2 Q2 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "MODERATE",
+  "context": "The radii of two cylinders are in the ratio 2:3, and their heights are in the ratio 3:2.",
+  "setLabel": "ES 14.2 Q2",
+  "stem": "Find the ratio of their volumes.",
+  "solution": "Let the radii be \\(2r\\) and \\(3r\\), and the heights \\(3h\\) and \\(2h\\).\nVolume ratio \\(= \\pi (2r)^2 (3h) : \\pi (3r)^2 (2h)\\)\n\\(= 12 : 18 = 2 : 3\\).\n**Answer:** \\(2 : 3\\)"
+ },
+ {
+  "ref": "ES 14.2 Q2 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "EASY",
+  "context": "The radii of two cylinders are in the ratio 2:3, and their heights are in the ratio 3:2.",
+  "setLabel": "ES 14.2 Q2",
+  "stem": "Find the ratio of their curved surface areas.",
+  "solution": "Let the radii be \\(2r\\) and \\(3r\\), and the heights \\(3h\\) and \\(2h\\).\nCurved surface area ratio \\(= 2\\pi (2r)(3h) : 2\\pi (3r)(2h)\\)\n\\(= 6 : 6 = 1 : 1\\).\n**Answer:** \\(1 : 1\\)"
+ },
+ {
+  "ref": "ES 14.2 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "MODERATE",
+  "stem": "The edge of a cube measures \\(r\\) cm. The largest possible right circular cylinder is cut out of the cube. What do you think is the volume of the cylinder (in cm\\(^3\\))?",
+  "solution": "The largest cylinder has its circle touching all four sides of a face, and it is as tall as the cube.\nSo its diameter is \\(r\\), its radius is \\(\\dfrac{r}{2}\\) and its height is \\(r\\).\nVolume \\(= \\pi \\left(\\dfrac{r}{2}\\right)^2 r = \\dfrac{\\pi r^3}{4}\\).\n**Answer:** \\(\\dfrac{\\pi r^3}{4}\\ \\text{cm}^3\\)"
+ },
+ {
+  "ref": "ES 14.2 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "HARD",
+  "stem": "The radius of the base of a cylinder is increased by 10%. At the same time, the height of the cylinder is decreased by \\(x\\)%. Given that the volume of the cylinder remains unchanged, find the value of \\(x\\).",
+  "solution": "New radius \\(= 1.1r\\). New height \\(= h\\left(1 - \\dfrac{x}{100}\\right)\\).\nThe volume does not change:\n\\(\\pi (1.1r)^2 h \\left(1 - \\dfrac{x}{100}\\right) = \\pi r^2 h\\)\n\\(1.21 \\left(1 - \\dfrac{x}{100}\\right) = 1\\)\n\\(1 - \\dfrac{x}{100} = \\dfrac{100}{121}\\)\n\\(\\dfrac{x}{100} = \\dfrac{21}{121}\\)\n**Answer:** \\(x = \\dfrac{2100}{121} \\approx 17.36\\)"
+ },
+ {
+  "ref": "ES 14.2 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "MODERATE",
+  "stem": "A solid metallic cube of side 12 cm is melted and recast into solid cylindrical rods, each having radius 2 cm and height 12 cm. Find:\n(i) the volume of the cube,\n(ii) the volume of one cylindrical rod,\n(iii) the approximate number of complete cylindrical rods that can be formed. \\(\\left(\\pi \\approx \\dfrac{22}{7}\\right)\\)",
+  "solution": "(i) Volume of the cube \\(= 12^3 = 1728\\ \\text{cm}^3\\).\n(ii) Volume of one rod \\(= \\pi r^2 h = \\dfrac{22}{7} \\times 4 \\times 12 = \\dfrac{1056}{7} \\approx 150.86\\ \\text{cm}^3\\).\n(iii) \\(1728 \\div \\dfrac{1056}{7} = \\dfrac{1728 \\times 7}{1056} \\approx 11.45\\).\nOnly complete rods count.\n**Answer:** (i) \\(1728\\ \\text{cm}^3\\) (ii) about \\(150.86\\ \\text{cm}^3\\) (iii) 11 rods"
+ },
+ {
+  "ref": "Eg 3 (p.133)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "MODERATE",
+  "stem": "A right triangle ABC with sides 5 cm, 12 cm and 13 cm is rotated through \\(360^\\circ\\) about the side with length 12 cm. Find the volume of the solid so obtained.",
+  "solution": "Since \\(5^2 + 12^2 = 169 = 13^2\\), the sides 5 cm and 12 cm are at right angles.\nRotating about the 12 cm side gives a cone with height \\(h = 12\\ \\text{cm}\\) and radius \\(r = 5\\ \\text{cm}\\).\nVolume \\(= \\dfrac{1}{3}\\pi r^2 h = \\dfrac{1}{3} \\times \\pi \\times 25 \\times 12 = 100\\pi\\ \\text{cm}^3\\).\n**Answer:** \\(100\\pi\\ \\text{cm}^3\\)"
+ },
+ {
+  "ref": "ES 14.3 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "EASY",
+  "context": "For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "stem": "Find the total surface area of a cone, if its slant height is 21 m and diameter of its base is 24 m.",
+  "solution": "Radius \\(r = 24 \\div 2 = 12\\ \\text{m}\\) and slant height \\(l = 21\\ \\text{m}\\).\nTotal surface area \\(= \\pi r(l + r) = \\dfrac{22}{7} \\times 12 \\times 33\\)\n\\(= \\dfrac{8712}{7} \\approx 1244.57\\ \\text{m}^2\\).\n**Answer:** About \\(1244.57\\ \\text{m}^2\\) (with \\(\\pi = 3.14\\) it is \\(1243.44\\ \\text{m}^2\\))"
+ },
+ {
+  "ref": "ES 14.3 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "EASY",
+  "context": "For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "stem": "Find the curved surface area of a right circular cone whose slant height is 10 cm and base radius is 7 cm.",
+  "solution": "Curved surface area \\(= \\pi rl = \\dfrac{22}{7} \\times 7 \\times 10 = 220\\ \\text{cm}^2\\).\n**Answer:** \\(220\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.3 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "MODERATE",
+  "context": "For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "stem": "The height of a cone is 16 cm, and its base radius is 12 cm. Find the curved surface area and the total surface area of the cone.",
+  "solution": "First find the slant height: \\(l = \\sqrt{r^2 + h^2} = \\sqrt{144 + 256} = 20\\ \\text{cm}\\).\nCurved surface area \\(= \\pi rl = 3.14 \\times 12 \\times 20 = 753.6\\ \\text{cm}^2\\).\nTotal surface area \\(= \\pi r(l + r) = 3.14 \\times 12 \\times 32 = 1205.76\\ \\text{cm}^2\\).\n**Answer:** Curved \\(753.6\\ \\text{cm}^2\\), total \\(1205.76\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.3 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "MODERATE",
+  "context": "For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "stem": "A cone has a height of 15 cm. If its volume is 1570 cm\\(^3\\), find the radius of the base.",
+  "solution": "Use \\(V = \\dfrac{1}{3}\\pi r^2 h\\) with \\(\\pi = 3.14\\).\n\\(1570 = \\dfrac{1}{3} \\times 3.14 \\times r^2 \\times 15 = 15.7 r^2\\)\n\\(r^2 = 100\\), so \\(r = 10\\).\n**Answer:** The radius is \\(10\\ \\text{cm}\\)."
+ },
+ {
+  "ref": "ES 14.3 Q5 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "EASY",
+  "context": "The curved surface area of a cone is 308 cm\\(^2\\) and its slant height is 14 cm. For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "setLabel": "ES 14.3 Q5",
+  "stem": "Find the radius of the base.",
+  "solution": "\\(\\pi rl = 308\\)\n\\(\\dfrac{22}{7} \\times r \\times 14 = 308\\)\n\\(44r = 308\\), so \\(r = 7\\).\n**Answer:** \\(7\\ \\text{cm}\\)"
+ },
+ {
+  "ref": "ES 14.3 Q5 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "MODERATE",
+  "context": "The curved surface area of a cone is 308 cm\\(^2\\) and its slant height is 14 cm. For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "setLabel": "ES 14.3 Q5",
+  "stem": "Find the total surface area of the cone.",
+  "solution": "From \\(\\pi rl = 308\\) with \\(l = 14\\), the base radius is \\(r = 7\\ \\text{cm}\\).\nArea of the base \\(= \\pi r^2 = \\dfrac{22}{7} \\times 49 = 154\\ \\text{cm}^2\\).\nTotal surface area \\(= 308 + 154 = 462\\ \\text{cm}^2\\).\n**Answer:** \\(462\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.3 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "MODERATE",
+  "context": "For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "stem": "A joker’s cap is in the form of a right circular cone of base radius 7 cm and height 24 cm. Find the area of the sheet required to make 10 such caps.",
+  "solution": "A cap has no base, so we need only the curved surface.\nSlant height \\(l = \\sqrt{7^2 + 24^2} = \\sqrt{625} = 25\\ \\text{cm}\\).\nOne cap: \\(\\pi rl = \\dfrac{22}{7} \\times 7 \\times 25 = 550\\ \\text{cm}^2\\).\nTen caps: \\(10 \\times 550 = 5500\\ \\text{cm}^2\\).\n**Answer:** \\(5500\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.3 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "HARD",
+  "context": "For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "stem": "What length of tarpaulin 3 m wide is required to make a conical tent of height 8 m and base radius 6 m? Assume that the extra length of material that is required for stitching margins and wastage in cutting is 20 cm.",
+  "solution": "The tarpaulin covers the curved surface of the tent.\nSlant height \\(l = \\sqrt{8^2 + 6^2} = 10\\ \\text{m}\\).\nCurved surface area \\(= \\pi rl = 3.14 \\times 6 \\times 10 = 188.4\\ \\text{m}^2\\).\nLength of tarpaulin \\(= \\text{area} \\div \\text{width} = 188.4 \\div 3 = 62.8\\ \\text{m}\\).\nAdd \\(20\\ \\text{cm} = 0.2\\ \\text{m}\\): \\(62.8 + 0.2 = 63\\ \\text{m}\\).\n**Answer:** \\(63\\ \\text{m}\\)"
+ },
+ {
+  "ref": "ES 14.3 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "MODERATE",
+  "context": "For \\(\\pi\\), use one of the following approximations: \\(\\pi \\approx \\dfrac{22}{7}\\) or \\(\\pi \\approx 3.14\\).",
+  "stem": "A right triangle with sides 6 cm, 8 cm and 10 cm is rotated through \\(360^\\circ\\) about the side of 8 cm. Find the volume and the curved surface area of the solid so formed.",
+  "solution": "Turning about the 8 cm side gives a cone with height \\(h = 8\\ \\text{cm}\\), radius \\(r = 6\\ \\text{cm}\\) and slant height \\(l = 10\\ \\text{cm}\\).\nVolume \\(= \\dfrac{1}{3}\\pi r^2 h = \\dfrac{1}{3} \\times 3.14 \\times 36 \\times 8 = 301.44\\ \\text{cm}^3\\).\nCurved surface area \\(= \\pi rl = 3.14 \\times 6 \\times 10 = 188.4\\ \\text{cm}^2\\).\n**Answer:** Volume \\(301.44\\ \\text{cm}^3\\) \\((96\\pi)\\), curved surface area \\(188.4\\ \\text{cm}^2\\) \\((60\\pi)\\)"
+ },
+ {
+  "ref": "ES 14.3 Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "HARD",
+  "stem": "Suppose you have a cup in the shape of a right circular cone. Fill it with water to half the depth of the cone. What fraction of the volume of the cup is occupied by the water?",
+  "solution": "The cup is held with its tip down, so the water forms a smaller cone.\nIts height is half that of the cup, \\(\\dfrac{h}{2}\\). By similar triangles, its radius is also half, \\(\\dfrac{r}{2}\\).\nVolume of water \\(= \\dfrac{1}{3}\\pi \\left(\\dfrac{r}{2}\\right)^2 \\dfrac{h}{2} = \\dfrac{1}{8} \\times \\dfrac{1}{3}\\pi r^2 h\\).\n**Answer:** The water fills \\(\\dfrac{1}{8}\\) of the cup."
+ },
+ {
+  "ref": "Eg 4 (p.140)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "EASY",
+  "stem": "A hemispherical bowl has a radius of 3.5 cm. What would be the volume of water it would contain?",
+  "solution": "The water fills a hemisphere, whose volume is \\(\\dfrac{2}{3}\\pi r^3\\).\n\\(= \\dfrac{2}{3} \\times \\dfrac{22}{7} \\times 3.5 \\times 3.5 \\times 3.5\\)\n\\(\\approx 89.8\\ \\text{cm}^3\\).\n**Answer:** About \\(89.8\\ \\text{cm}^3\\)"
+ },
+ {
+  "ref": "ES 14.4 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "EASY",
+  "stem": "A ball bearing has a radius of 0.7 cm. Find its surface area.",
+  "solution": "Surface area of a sphere \\(= 4\\pi r^2\\).\n\\(= 4 \\times \\dfrac{22}{7} \\times 0.7 \\times 0.7 = 6.16\\ \\text{cm}^2\\).\n**Answer:** \\(6.16\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.4 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "HARD",
+  "stem": "Two solid spheres made of the same metal have weights 5920 g and 740 g. Determine the radius of the larger sphere, if the diameter of the smaller one is 5 cm.",
+  "solution": "For the same metal, weight is proportional to volume.\n\\(\\dfrac{\\text{larger volume}}{\\text{smaller volume}} = \\dfrac{5920}{740} = 8\\).\nVolume is proportional to \\(r^3\\), so \\(\\left(\\dfrac{R}{r}\\right)^3 = 8\\) and \\(\\dfrac{R}{r} = 2\\).\nThe smaller radius is \\(r = 2.5\\ \\text{cm}\\), so \\(R = 5\\ \\text{cm}\\).\n**Answer:** \\(5\\ \\text{cm}\\)"
+ },
+ {
+  "ref": "ES 14.4 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "EASY",
+  "stem": "The diameter of the moon is approximately one fourth the diameter of the earth. Given that the moon and earth are both roughly spherical, find the ratio of their surface areas.",
+  "solution": "If the earth has radius \\(R\\), the moon has radius \\(\\dfrac{R}{4}\\).\nSurface area of moon : surface area of earth \\(= 4\\pi \\left(\\dfrac{R}{4}\\right)^2 : 4\\pi R^2 = \\dfrac{1}{16} : 1\\).\n**Answer:** Moon to earth \\(= 1 : 16\\)"
+ },
+ {
+  "ref": "ES 14.4 Q4 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "EASY",
+  "context": "Consider a hemisphere of radius 21 cm.",
+  "setLabel": "ES 14.4 Q4",
+  "stem": "Find the curved surface area of the hemisphere.",
+  "solution": "Curved surface area \\(= 2\\pi r^2 = 2 \\times \\dfrac{22}{7} \\times 21 \\times 21 = 2772\\ \\text{cm}^2\\).\n**Answer:** \\(2772\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.4 Q4 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "EASY",
+  "context": "Consider a hemisphere of radius 21 cm.",
+  "setLabel": "ES 14.4 Q4",
+  "stem": "Find the total surface area of the hemisphere.",
+  "solution": "The total includes the flat circular base.\nTotal surface area \\(= 3\\pi r^2 = 3 \\times \\dfrac{22}{7} \\times 21 \\times 21 = 4158\\ \\text{cm}^2\\).\n**Answer:** \\(4158\\ \\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 14.4 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "MODERATE",
+  "stem": "Metal spheres, each of radius 2 cm, are packed into a rectangular box of internal dimensions 16 cm \\(\\times\\) 8 cm \\(\\times\\) 8 cm. When 16 spheres are packed, the box is filled with preservative liquid. Find the volume of this liquid. Round your answer to the nearest integer.",
+  "solution": "The liquid fills the space left over by the spheres.\nVolume of the box \\(= 16 \\times 8 \\times 8 = 1024\\ \\text{cm}^3\\).\nVolume of 16 spheres \\(= 16 \\times \\dfrac{4}{3} \\times \\pi \\times 2^3 = \\dfrac{512\\pi}{3} \\approx 536.17\\ \\text{cm}^3\\).\nLiquid \\(= 1024 - 536.17 = 487.83\\ \\text{cm}^3\\).\n**Answer:** About \\(488\\ \\text{cm}^3\\)"
+ },
+ {
+  "ref": "ES 14.4 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "MODERATE",
+  "stem": "The radius of a sphere is increased by 10%. Show that the volume increases by approximately 33.1%.",
+  "solution": "Let the radius be \\(r\\). The new radius is \\(1.1r\\).\nOld volume \\(V = \\dfrac{4}{3}\\pi r^3\\).\nNew volume \\(= \\dfrac{4}{3}\\pi (1.1r)^3 = 1.331 \\times \\dfrac{4}{3}\\pi r^3 = 1.331V\\).\nIncrease \\(= 1.331V - V = 0.331V\\).\n**Answer:** The volume increases by \\(33.1\\%\\)."
+ },
+ {
+  "ref": "ES 14.4 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "HARD",
+  "stem": "The radius of a sphere is increased by \\(x\\)%. The volume of the sphere increases by 72.8%. Find the value of \\(x\\).",
+  "solution": "The new radius is \\(r\\left(1 + \\dfrac{x}{100}\\right)\\).\nVolume depends on the cube of the radius, so\n\\(\\left(1 + \\dfrac{x}{100}\\right)^3 = 1.728\\).\nSince \\(1.2^3 = 1.728\\), \\(1 + \\dfrac{x}{100} = 1.2\\).\n**Answer:** \\(x = 20\\)"
+ },
+ {
+  "ref": "ES 14.4 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "MODERATE",
+  "stem": "The hemispherical dome of a building needs to be painted. If the circumference of the base of the dome is 35.2 m, find the cost of painting it, given the cost of painting is ₹10 per 100 cm\\(^2\\).",
+  "solution": "Only the curved surface of the dome is painted.\n\\(2\\pi r = 35.2\\), so \\(r = \\dfrac{35.2 \\times 7}{44} = 5.6\\ \\text{m}\\).\nCurved surface area \\(= 2\\pi r^2 = 2 \\times \\dfrac{22}{7} \\times 5.6 \\times 5.6 = 197.12\\ \\text{m}^2\\).\n\\(1\\ \\text{m}^2 = 10000\\ \\text{cm}^2\\), so the area is \\(1971200\\ \\text{cm}^2\\).\nCost \\(= \\dfrac{1971200}{100} \\times 10 = ₹197120\\).\n**Answer:** ₹1,97,120"
+ },
+ {
+  "ref": "Eg 5 (p.141)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "stem": "Lallan’s golgappa (a small hollow ball made of wheat) stall has a cylindrical vessel with pani (spiced water) in it. The vessel is of radius 10 cm and it has pani up to a height of 50 cm. Estimate the number of golgappas he can serve assuming all golgappas are spheres. Before calculating, make a guess.",
+  "solution": "The idea: number of golgappas \\(= \\dfrac{\\text{total pani}}{\\text{pani in one golgappa}}\\).\nPani in the vessel \\(= \\pi r^2 h = \\pi \\times 10 \\times 10 \\times 50 = 5000\\pi\\ \\text{cm}^3\\).\nAssume one golgappa has radius \\(1.5\\ \\text{cm}\\). Its volume is \\(\\dfrac{4}{3}\\pi (1.5)^3 \\approx 14.14\\ \\text{cm}^3\\).\nAssume it is filled 60% with pani: \\(0.6 \\times 14.14 \\approx 8.5\\ \\text{cm}^3\\).\nNumber \\(= \\dfrac{5000\\pi}{8.5} \\approx 1848\\).\nOther sensible assumptions give other answers. For example, radius \\(1.75\\ \\text{cm}\\) filled 80% gives about 870.\n**Answer:** About 1850 golgappas"
+ },
+ {
+  "ref": "Eg 6 (p.142)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "stem": "Anirban saw a few tennis balls lying around. He wondered, “How many tennis balls can fit in an empty classroom?”. The classroom is of dimensions 30 ft \\(\\times\\) 30 ft \\(\\times\\) 15 ft. Estimate how many tennis balls of radius 3 cm fit in this classroom. Before calculating, make a guess.",
+  "solution": "The idea: count how many balls fit along each side of the room.\nTake \\(1\\ \\text{ft} \\approx 30\\ \\text{cm}\\). The room is about \\(900\\ \\text{cm} \\times 900\\ \\text{cm} \\times 450\\ \\text{cm}\\).\nThe diameter of a ball is \\(6\\ \\text{cm}\\).\nBalls along the length \\(= 900 \\div 6 = 150\\). Along the width there are also 150. Along the height \\(450 \\div 6 = 75\\).\nTotal \\(= 150 \\times 150 \\times 75 = 1687500\\).\nThis is for balls stacked straight above one another. A closer packing would fit more.\n**Answer:** About 17 lakh tennis balls (16,87,500)"
+ },
+ {
+  "ref": "EoC Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "EASY",
+  "stem": "Estimate how many scoops of ice cream can be obtained from a cuboidal container of dimensions 10 cm \\(\\times\\) 15 cm \\(\\times\\) 20 cm.",
+  "solution": "Volume of the container \\(= 10 \\times 15 \\times 20 = 3000\\ \\text{cm}^3\\).\nAssume a scoop is a ball of radius \\(3\\ \\text{cm}\\).\nVolume of one scoop \\(= \\dfrac{4}{3} \\times 3.14 \\times 3^3 \\approx 113\\ \\text{cm}^3\\).\nNumber of scoops \\(= 3000 \\div 113 \\approx 26\\).\n**Answer:** About 26 scoops (a different scoop size gives a different number)"
+ },
+ {
+  "ref": "EoC Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "EASY",
+  "stem": "A cube of integer side length \\(a\\) is made of unit cubes. Write an expression giving the number of unit cubes to be added to make a cube of side length \\(a + 1\\).",
+  "solution": "The old cube has \\(a^3\\) unit cubes. The new cube has \\((a + 1)^3\\).\nCubes to add \\(= (a + 1)^3 - a^3\\)\n\\(= a^3 + 3a^2 + 3a + 1 - a^3\\)\n\\(= 3a^2 + 3a + 1\\).\n**Answer:** \\(3a^2 + 3a + 1\\)"
+ },
+ {
+  "ref": "EoC Q3 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "context": "Make a guess first, then estimate.",
+  "setLabel": "EoC Q3",
+  "stem": "Could a person drink enough water in a lifetime to fill an entire room the size of your classroom?",
+  "solution": "Assume a person drinks 3 litres a day for 80 years.\nWater drunk \\(= 3 \\times 365 \\times 80 = 87600\\) litres, which is about \\(88\\ \\text{m}^3\\).\nAssume a classroom is \\(8\\ \\text{m} \\times 6\\ \\text{m} \\times 3\\ \\text{m} = 144\\ \\text{m}^3\\).\n\\(88 < 144\\).\n**Answer:** No. A lifetime of drinking would fill only about 60% of such a classroom. A very small room could be filled."
+ },
+ {
+  "ref": "EoC Q3 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "context": "Make a guess first, then estimate.",
+  "setLabel": "EoC Q3",
+  "stem": "Estimate the number of bricks used to build the walls of your classroom.",
+  "solution": "Assume the classroom is \\(8\\ \\text{m} \\times 6\\ \\text{m}\\) and \\(3\\ \\text{m}\\) high, with walls \\(20\\ \\text{cm}\\) thick.\nArea of the four walls \\(= 2(8 + 6) \\times 3 = 84\\ \\text{m}^2\\). Take away about \\(14\\ \\text{m}^2\\) for doors and windows. This leaves \\(70\\ \\text{m}^2\\).\nVolume of wall \\(= 70 \\times 0.2 = 14\\ \\text{m}^3\\).\nAssume a brick with mortar takes up \\(20\\ \\text{cm} \\times 10\\ \\text{cm} \\times 10\\ \\text{cm} = 0.002\\ \\text{m}^3\\).\nNumber of bricks \\(= 14 \\div 0.002 = 7000\\).\n**Answer:** About 7000 bricks (your own room may give a different number)"
+ },
+ {
+  "ref": "EoC Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "EASY",
+  "stem": "You are given two options: (A) one chocolate cube of side 50 mm, (B) hundred chocolate cubes of side 10 mm. Which option gives you more chocolate?",
+  "solution": "Compare the volumes.\nA: \\(50^3 = 125000\\ \\text{mm}^3\\).\nB: \\(100 \\times 10^3 = 100000\\ \\text{mm}^3\\).\n**Answer:** Option A gives more chocolate, by \\(25000\\ \\text{mm}^3\\)."
+ },
+ {
+  "ref": "EoC Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "stem": "If all the people in the world are crowded together in one location, how much area would it cover?",
+  "solution": "Assume there are about 800 crore (8 billion) people.\nAssume 4 people can stand in \\(1\\ \\text{m}^2\\).\nArea \\(= 8{,}000{,}000{,}000 \\div 4 = 2{,}000{,}000{,}000\\ \\text{m}^2\\).\n\\(1\\ \\text{km}^2 = 1{,}000{,}000\\ \\text{m}^2\\), so this is \\(2000\\ \\text{km}^2\\).\n**Answer:** About \\(2000\\ \\text{km}^2\\), roughly a square 45 km on each side"
+ },
+ {
+  "ref": "EoC Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "EASY",
+  "stem": "A school provides milk to its students in cylindrical glasses, each with a diameter of 7 cm. If each glass is filled with milk to a height of 12 cm, how many litres of milk are needed to serve 1600 students? Use 1000 cm\\(^3\\) = 1 litre.",
+  "solution": "Radius \\(= 3.5\\ \\text{cm}\\).\nMilk in one glass \\(= \\pi r^2 h = \\dfrac{22}{7} \\times 3.5 \\times 3.5 \\times 12 = 462\\ \\text{cm}^3\\).\nFor 1600 students: \\(462 \\times 1600 = 739200\\ \\text{cm}^3\\).\n\\(739200 \\div 1000 = 739.2\\) litres.\n**Answer:** \\(739.2\\) litres"
+ },
+ {
+  "ref": "EoC Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cones",
+  "difficulty": "MODERATE",
+  "stem": "The surface area of a sphere of radius 5 cm is five times the area of the curved surface of a cone of radius 4 cm. Find the height and the volume of the cone.",
+  "solution": "Surface area of the sphere \\(= 4\\pi \\times 5^2 = 100\\pi\\).\nCurved surface area of the cone \\(= \\pi \\times 4 \\times l\\).\n\\(100\\pi = 5 \\times 4\\pi l\\), so \\(l = 5\\ \\text{cm}\\).\nHeight \\(h = \\sqrt{l^2 - r^2} = \\sqrt{25 - 16} = 3\\ \\text{cm}\\).\nVolume \\(= \\dfrac{1}{3}\\pi \\times 4^2 \\times 3 = 16\\pi \\approx 50.27\\ \\text{cm}^3\\).\n**Answer:** Height \\(3\\ \\text{cm}\\), volume \\(16\\pi\\ \\text{cm}^3\\) (about \\(50.27\\ \\text{cm}^3\\))"
+ },
+ {
+  "ref": "EoC Q8 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "MODERATE",
+  "context": "Take Earth to be a perfect sphere with radius 6370 km, Jupiter a perfect sphere with radius 69,900 km, and the Sun a perfect sphere with radius 6,95,700 km. (A calculator can be used.) Compute approximately:",
+  "setLabel": "EoC Q8",
+  "stem": "the ratio of the volume of Jupiter to the volume of the Earth;",
+  "solution": "The volume of a sphere depends on the cube of its radius, so \\(\\dfrac{4}{3}\\pi\\) cancels.\nRatio \\(= \\left(\\dfrac{69900}{6370}\\right)^3 \\approx (10.97)^3 \\approx 1321\\).\n**Answer:** About \\(1321 : 1\\)"
+ },
+ {
+  "ref": "EoC Q8 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "MODERATE",
+  "context": "Take Earth to be a perfect sphere with radius 6370 km, Jupiter a perfect sphere with radius 69,900 km, and the Sun a perfect sphere with radius 6,95,700 km. (A calculator can be used.) Compute approximately:",
+  "setLabel": "EoC Q8",
+  "stem": "the ratio of the volume of the Sun to the volume of the Earth.",
+  "solution": "The volume of a sphere depends on the cube of its radius.\nRatio \\(= \\left(\\dfrac{695700}{6370}\\right)^3 \\approx (109.21)^3 \\approx 1303000\\).\n**Answer:** About \\(13\\) lakh \\(: 1\\) (about \\(1.3\\) million times)"
+ },
+ {
+  "ref": "EoC Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "MODERATE",
+  "stem": "Show that the volume of a sphere is equal to \\(\\dfrac{2}{3}\\) of the volume of the smallest cylinder which encloses it.",
+  "solution": "Let the sphere have radius \\(r\\).\nThe smallest cylinder around it has radius \\(r\\) and height \\(2r\\).\nVolume of the cylinder \\(= \\pi r^2 \\times 2r = 2\\pi r^3\\).\nVolume of the sphere \\(= \\dfrac{4}{3}\\pi r^3\\).\n\\(\\dfrac{\\frac{4}{3}\\pi r^3}{2\\pi r^3} = \\dfrac{2}{3}\\).\n**Answer:** The volume of the sphere is \\(\\dfrac{2}{3}\\) of the volume of the cylinder."
+ },
+ {
+  "ref": "EoC Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "HARD",
+  "stem": "Suppose the Earth is perfectly spherical. A string is wrapped tightly around the equator of the Earth. Another string, 1 metre longer, is placed around the Earth so that it forms a larger circle, staying the same distance above the ground everywhere. How high above the ground is the second string?\nRepeat this for: (i) the Moon (ii) Jupiter (iii) a volleyball. Are you surprised by the three answers? Why or why not?",
+  "solution": "Let the radius of the Earth be \\(R\\) metres. The first string has length \\(2\\pi R\\).\nThe second string has length \\(2\\pi R + 1\\), so its radius is \\(\\dfrac{2\\pi R + 1}{2\\pi} = R + \\dfrac{1}{2\\pi}\\).\nHeight above the ground \\(= \\dfrac{1}{2\\pi}\\ \\text{m} \\approx 0.159\\ \\text{m}\\).\nThe radius \\(R\\) cancels out, so the size of the ball does not matter.\n(i) Moon: about \\(15.9\\ \\text{cm}\\). (ii) Jupiter: about \\(15.9\\ \\text{cm}\\). (iii) Volleyball: about \\(15.9\\ \\text{cm}\\).\nIt may seem surprising, but it is correct: circumference grows in direct proportion to radius, so 1 m more length always adds the same amount to the radius.\n**Answer:** About \\(15.9\\ \\text{cm}\\) in every case"
+ },
+ {
+  "ref": "EoC Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Pyramids",
+  "difficulty": "HARD",
+  "stem": "We have a cylinder with a base radius of \\(r\\) cm and height \\(h\\) cm. A square pyramid is fitted inside it. The square base of the pyramid lies on the base of the cylinder, its corners on the boundary of the cylinder. The apex of the pyramid lies on the top of the cylinder. Find the ratio of the volume of this pyramid to the volume of the cylinder.",
+  "solution": "The square has its corners on a circle of radius \\(r\\), so its diagonal is \\(2r\\).\nArea of a square \\(= \\dfrac{(\\text{diagonal})^2}{2} = \\dfrac{4r^2}{2} = 2r^2\\).\nThe height of the pyramid is \\(h\\).\nVolume of the pyramid \\(= \\dfrac{1}{3} \\times 2r^2 \\times h = \\dfrac{2r^2h}{3}\\).\nVolume of the cylinder \\(= \\pi r^2 h\\).\nRatio \\(= \\dfrac{2r^2h}{3} : \\pi r^2 h = 2 : 3\\pi\\).\n**Answer:** \\(2 : 3\\pi\\)"
+ },
+ {
+  "ref": "EoC Q12 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "EASY",
+  "setLabel": "EoC Q12",
+  "stem": "What is the change in volume when the length of a cuboid with dimensions \\(l\\), \\(w\\), \\(h\\) is increased by 1 unit?\n(a) 1 cubic unit\n(b) \\((lwh + 1)\\) cubic unit\n(c) \\(wh\\) cubic units\n(d) \\(lw\\) cubic units\n(e) \\(lh\\) cubic units",
+  "solution": "Old volume \\(= lwh\\). New volume \\(= (l + 1)wh = lwh + wh\\).\nChange \\(= wh\\).\n**Answer:** (c) \\(wh\\) cubic units"
+ },
+ {
+  "ref": "EoC Q12 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cylinders",
+  "difficulty": "MODERATE",
+  "setLabel": "EoC Q12",
+  "stem": "What is the change in volume when the radius of a cylinder with dimensions \\(r\\), \\(h\\) is increased by 1 unit?\n(a) 1 cubic unit\n(b) \\(\\pi r^2 h\\) cubic units\n(c) \\(\\pi r^2\\) cubic units\n(d) \\(2\\pi rh + 2\\pi h\\) cubic units\n(e) \\(2\\pi rh + \\pi h\\) cubic units",
+  "solution": "New volume \\(= \\pi (r + 1)^2 h = \\pi r^2 h + 2\\pi rh + \\pi h\\).\nChange \\(= 2\\pi rh + \\pi h\\).\n**Answer:** (e) \\(2\\pi rh + \\pi h\\) cubic units"
+ },
+ {
+  "ref": "EoC Q12 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "HARD",
+  "setLabel": "EoC Q12",
+  "stem": "What is the change in volume when the radius of a sphere is decreased by 1 unit?",
+  "solution": "Let the radius be \\(r\\) (at least 1).\nChange \\(= \\dfrac{4}{3}\\pi r^3 - \\dfrac{4}{3}\\pi (r - 1)^3\\)\n\\(= \\dfrac{4}{3}\\pi \\left[r^3 - (r^3 - 3r^2 + 3r - 1)\\right]\\)\n\\(= \\dfrac{4}{3}\\pi (3r^2 - 3r + 1)\\).\n**Answer:** The volume decreases by \\(\\dfrac{4}{3}\\pi (3r^2 - 3r + 1)\\) cubic units."
+ },
+ {
+  "ref": "EoC Q13",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "HARD",
+  "stem": "Given a cube with volume \\(V\\), express its total surface area \\(S\\) in terms of \\(V\\).",
+  "solution": "Let the side be \\(a\\). Then \\(V = a^3\\), so \\(a = \\sqrt[3]{V} = V^{1/3}\\).\n\\(S = 6a^2 = 6V^{2/3}\\).\nCheck: \\(V = 8\\) gives \\(a = 2\\) and \\(S = 24\\).\n**Answer:** \\(S = 6V^{2/3}\\)"
+ },
+ {
+  "ref": "EoC Q14",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "HARD",
+  "stem": "Given a cube with total surface area \\(S\\), express its volume \\(V\\) in terms of \\(S\\).",
+  "solution": "Let the side be \\(a\\). Then \\(S = 6a^2\\), so \\(a = \\sqrt{\\dfrac{S}{6}}\\).\n\\(V = a^3 = \\left(\\dfrac{S}{6}\\right)^{3/2}\\).\nCheck: \\(S = 24\\) gives \\(a = 2\\) and \\(V = 8\\).\n**Answer:** \\(V = \\left(\\dfrac{S}{6}\\right)^{3/2}\\)"
+ },
+ {
+  "ref": "EoC Q15",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "MODERATE",
+  "stem": "A cylindrical glass of height 25 cm and radius 4 cm has water up to a height of 16 cm. A crow wants to drink water from this glass. The water must be at a height of 20 cm for the crow to reach it. There are some marbles lying around. How many marbles of radius 1 cm should the crow drop into the glass to make the water reach the required height?",
+  "solution": "The marbles must take up the same space as the water rise of \\(20 - 16 = 4\\ \\text{cm}\\).\nVolume needed \\(= \\pi \\times 4^2 \\times 4 = 64\\pi\\ \\text{cm}^3\\).\nVolume of one marble \\(= \\dfrac{4}{3}\\pi \\times 1^3 = \\dfrac{4\\pi}{3}\\ \\text{cm}^3\\).\nNumber of marbles \\(= 64\\pi \\div \\dfrac{4\\pi}{3} = 48\\).\n**Answer:** 48 marbles"
+ },
+ {
+  "ref": "EoC Q16",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "stem": "Find the volume of ink in a new ball point pen. Take the necessary measurements and make approximations, as needed.",
+  "solution": "The ink sits in a thin tube, which is a cylinder.\nTake typical measurements: inner radius \\(1\\ \\text{mm} = 0.1\\ \\text{cm}\\), length of ink \\(10\\ \\text{cm}\\).\nVolume \\(= \\pi r^2 h = 3.14 \\times 0.1 \\times 0.1 \\times 10 \\approx 0.31\\ \\text{cm}^3\\).\n**Answer:** About \\(0.3\\ \\text{cm}^3\\), that is 0.3 ml (measure your own pen to check)"
+ },
+ {
+  "ref": "EoC Q17 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "stem": "A ball of chapati dough of radius 6 cm is prepared. Estimate how many chapatis can be made from it?",
+  "solution": "Volume of dough \\(= \\dfrac{4}{3}\\pi \\times 6^3 = 288\\pi\\ \\text{cm}^3\\).\nAssume a chapati is a flat circle of radius \\(8\\ \\text{cm}\\) and thickness \\(0.2\\ \\text{cm}\\).\nVolume of one chapati \\(= \\pi \\times 8^2 \\times 0.2 = 12.8\\pi\\ \\text{cm}^3\\).\nNumber \\(= 288\\pi \\div 12.8\\pi = 22.5\\).\n**Answer:** About 22 chapatis (bigger or thicker chapatis give fewer)"
+ },
+ {
+  "ref": "EoC Q18 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "context": "Sheela is looking at her Class 9 Mathematics textbook (Part 2). Make a guess first, then estimate.",
+  "setLabel": "EoC Q18",
+  "stem": "If all the pages of this textbook were laid out side-by-side on the floor would they cover the entire classroom floor?",
+  "solution": "Assume the book has about 100 sheets (200 pages), each \\(21\\ \\text{cm} \\times 28\\ \\text{cm}\\).\nArea of one sheet \\(\\approx 0.06\\ \\text{m}^2\\).\n100 sheets cover about \\(6\\ \\text{m}^2\\). Even if all 200 pages were shown separately, they would cover about \\(12\\ \\text{m}^2\\).\nA classroom floor of \\(8\\ \\text{m} \\times 6\\ \\text{m}\\) is \\(48\\ \\text{m}^2\\).\n**Answer:** No, the pages cover only a small part of the floor."
+ },
+ {
+  "ref": "EoC Q18 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "MODERATE",
+  "context": "Sheela is looking at her Class 9 Mathematics textbook (Part 2). Make a guess first, then estimate.",
+  "setLabel": "EoC Q18",
+  "stem": "What is the maximum number of textbooks that can fit in an empty storeroom of dimensions 15 ft \\(\\times\\) 20 ft \\(\\times\\) 30 ft?",
+  "solution": "Take \\(1\\ \\text{ft} \\approx 30\\ \\text{cm}\\). The room is \\(450\\ \\text{cm} \\times 600\\ \\text{cm} \\times 900\\ \\text{cm}\\).\nAssume a book is \\(28\\ \\text{cm} \\times 21\\ \\text{cm} \\times 1\\ \\text{cm}\\).\nPlace the 28 cm side along 450 cm: 16 books. Place the 21 cm side along 600 cm: 28 books. Stack along 900 cm: 900 books.\nTotal \\(= 16 \\times 28 \\times 900 = 403200\\).\n**Answer:** About 4 lakh books"
+ },
+ {
+  "ref": "EoC Q19",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Guesstimates",
+  "difficulty": "HARD",
+  "stem": "If the entire human population decided to climb into one giant cube, how long would the side have to be?",
+  "solution": "Assume there are about 800 crore (8 billion) people.\nAssume each person needs a box of \\(0.5\\ \\text{m} \\times 0.3\\ \\text{m} \\times 1.7\\ \\text{m} \\approx 0.25\\ \\text{m}^3\\).\nTotal volume \\(\\approx 8 \\times 10^9 \\times 0.25 = 2 \\times 10^9\\ \\text{m}^3\\).\nSide \\(= \\sqrt[3]{2 \\times 10^9} \\approx 1260\\ \\text{m}\\).\n**Answer:** About \\(1.3\\ \\text{km}\\)"
+ },
+ {
+  "ref": "EoC Q20 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "HARD",
+  "context": "The Earth’s surface has an estimated volume of 1.38 billion km\\(^3\\) of water. Suppose the Earth is a perfect sphere and all this water forms a uniform layer completely covering the Earth’s surface, like a thin water bubble. Estimate the thickness of this water layer. The Earth’s radius is ~6371 km.",
+  "setLabel": "EoC Q20",
+  "stem": "Write an expression that gives the thickness of this water layer.",
+  "solution": "Let the thickness be \\(t\\) km. The water fills the space between a sphere of radius \\(6371 + t\\) and a sphere of radius \\(6371\\).\n\\(\\dfrac{4}{3}\\pi (6371 + t)^3 - \\dfrac{4}{3}\\pi (6371)^3 = 1.38 \\times 10^9\\)\nSo \\((6371 + t)^3 = 6371^3 + \\dfrac{3 \\times 1.38 \\times 10^9}{4\\pi}\\).\n**Answer:** \\(t = \\sqrt[3]{6371^3 + \\dfrac{3 \\times 1.38 \\times 10^9}{4\\pi}} - 6371\\) km"
+ },
+ {
+  "ref": "EoC Q20 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Spheres and Hemispheres",
+  "difficulty": "HARD",
+  "context": "The Earth’s surface has an estimated volume of 1.38 billion km\\(^3\\) of water. Suppose the Earth is a perfect sphere and all this water forms a uniform layer completely covering the Earth’s surface, like a thin water bubble. Estimate the thickness of this water layer. The Earth’s radius is ~6371 km.",
+  "setLabel": "EoC Q20",
+  "stem": "Simplify the expression for the thickness of this water layer using a calculator.",
+  "solution": "The expression is \\(t = \\sqrt[3]{6371^3 + \\dfrac{3 \\times 1.38 \\times 10^9}{4\\pi}} - 6371\\).\nUsing a calculator gives \\(t \\approx 2.70\\) km.\nQuick check: the water volume divided by the surface area is \\(\\dfrac{1.38 \\times 10^9}{4\\pi \\times 6371^2} \\approx 2.71\\) km.\n**Answer:** The layer is about \\(2.7\\) km thick."
+ },
+ {
+  "ref": "EoC Q21",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cuboids and Cubes",
+  "difficulty": "HARD",
+  "stem": "Give the dimension of a cuboid whose volume is halved when its surface area is doubled.",
+  "solution": "The idea: we want one cuboid, then a second with twice the surface area and half the volume. A flat, thin shape has a large surface and a small volume.\nTake a cuboid \\(8 \\times 14 \\times 14\\) (in cm).\nVolume \\(= 1568\\ \\text{cm}^3\\). Surface area \\(= 2(8 \\times 14 + 14 \\times 14 + 14 \\times 8) = 840\\ \\text{cm}^2\\).\nChange it to \\(1 \\times 28 \\times 28\\).\nVolume \\(= 784\\ \\text{cm}^3\\), which is half. Surface area \\(= 2(28 + 784 + 28) = 1680\\ \\text{cm}^2\\), which is double.\nOther answers are possible.\n**Answer:** A cuboid of \\(8\\ \\text{cm} \\times 14\\ \\text{cm} \\times 14\\ \\text{cm}\\) changed to \\(1\\ \\text{cm} \\times 28\\ \\text{cm} \\times 28\\ \\text{cm}\\)"
+ }
+]
