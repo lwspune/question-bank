@@ -271,7 +271,7 @@ export default function LessonSlide({
                   <span className="mr-[0.5em] font-sans font-semibold">Reminder</span>
                   <KatexRenderer text={slide.reminder} />
                 </p>
-                <p className="mt-[0.4em] font-sans text-[0.75em] text-muted-foreground">Teach it again: {slide.more}</p>
+                {slide.more && <p className="mt-[0.4em] font-sans text-[0.75em] text-muted-foreground">Teach it again: {slide.more}</p>}
               </div>
             )}
           </Beside>

@@ -84,7 +84,7 @@ export type Slide =
   | { kind: "try"; title: string; prompt: string; answer: string; working?: string; picture?: LessonPicture }
   | ({ kind: "question"; questionId: string; /** For students who finish first. */ challenge?: boolean; picture?: LessonPicture } & QuestionNotes)
   /** A skill the chapter needs, checked by a show of hands. `more` names the session that teaches it. */
-  | { kind: "check"; skill: string; prompt: string; answer: string; reminder: string; more: string; picture?: LessonPicture }
+  | { kind: "check"; skill: string; prompt: string; answer: string; reminder: string; more?: string; picture?: LessonPicture }
   | { kind: "mistake"; title: string; wrong: string; right: string; picture?: LessonPicture }
   | { kind: "recap"; points: string[] }
   | { kind: "homework"; questionIds: string[] };
