@@ -53,3 +53,12 @@ npx tsx --env-file=.env.local scripts/inst/seed.ts bitsat/2026 --apply      # on
 npx tsx --env-file=.env.local scripts/inst/commit.ts bitsat/2026 --apply    # PRIVATE, newest year first
 npx tsx --env-file=.env.local scripts/mocks/build.ts --paper=bitsat --apply
 ```
+
+## Sources left out: the "memory-based" shift PDFs
+
+31 PDFs that call themselves BITSAT 2025 and 2026 shift papers (14 sets, 180 questions, 6 to 22 a
+set) were read on 2026-12-31 and **none was used**. 24 of the 180 repeat, nearly word for word,
+questions of the 2022-2025 papers above under a 2026 shift's name, and most of the others are
+one-line textbook questions ("the angle between two lines in 3D can be found using: dot product")
+that read like nothing in the five papers. Nothing in them shows they were asked in BITSAT, so
+calling them past-year questions would be false. Do not ingest them later without better evidence.
