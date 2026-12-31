@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import AppHeader from "@/components/AppHeader";
+import BlockText from "@/components/math/BlockText";
 import BackToDashboard from "@/app/dashboard/BackToDashboard";
 import { getSessionSuperadmin } from "@/lib/auth";
 import type { IdeaState } from "@/lib/plus/ideas";
@@ -7,8 +8,11 @@ import { worth } from "@/lib/plus/pick";
 import { loadEvents, loadLastLessons, loadMember, todayOf, type IdeaRow } from "@/lib/plus/query";
 import { nameOf } from "@/lib/plus/names";
 import { getBelief } from "@/lib/plus/service";
-import { REASONS, lessonEnd } from "@/lib/plus/session";
+import { REASONS, lessonEnd, type Reason } from "@/lib/plus/session";
+import { loadTurns, loadUsage, type TurnRow } from "@/lib/plus/talk";
+import { MONTH_USD, TURNS_A_DAY, kindWords, mistakeCounts } from "@/lib/plus/tutor";
 import { STATE_LABEL, weekly } from "@/lib/plus/words";
+import { PHOTO_BUCKET } from "@/lib/chat/photo";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +34,18 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
   if (!member) notFound();
   const now = new Date();
   const [rows, lessons, user] = await Promise.all([getBelief(member, now), loadLastLessons(admin, userId, 10), admin.auth.admin.getUserById(userId)]);
-  const events = await loadEvents(admin, lessons.map((l) => l.id));
+  const ids = lessons.map((l) => l.id);
+  const [events, turns, usage, said] = await Promise.all([
+    loadEvents(admin, ids),
+    // Before 0403 is applied there is nothing to show.
+    loadTurns(admin, ids).catch(() => [] as TurnRow[]),
+    loadUsage(admin, userId, now).catch(() => null),
+    admin.from("v_plus_events").select("reason").eq("user_id", userId).eq("kind", "how").order("id", { ascending: false }).limit(50),
+  ]);
+  const kinds = mistakeCounts((said.data ?? []).map((r) => r.reason as Reason));
+  const paths = turns.flatMap((t) => (t.storagePath ? [t.storagePath] : []));
+  const signed = paths.length > 0 ? ((await admin.storage.from(PHOTO_BUCKET).createSignedUrls(paths, 3600)).data ?? []) : [];
+  const photoOf = new Map(signed.map((x) => [x.path, x.signedUrl ?? undefined]));
   const met = rows.filter((r) => r.reading.state !== "unseen");
   // A lesson can teach an idea outside the exam's own list, so its ideas are named too.
   const named = new Set([...met.map((r) => r.idea), ...lessons.flatMap((l) => [l.idea, ...(l.gap ? [l.gap] : []), ...l.checks.map((c) => c.idea)])]);
@@ -87,6 +102,17 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
         </section>
 
         <section className="space-y-2">
+          <h2 className="text-base font-semibold">What goes wrong</h2>
+          <p className="text-sm">
+            {kinds.length > 0 ? `Behind their last ${kinds.reduce((n, k) => n + k.n, 0)} questions missed twice: ${kinds.map((k) => `${kindWords(k.kind)} ${k.n}`).join(", ")}.` : "No question missed twice yet."}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Reading their working with AI is {member.live ? "on" : "off"} for this student.
+            {usage && ` ${usage.today} of ${TURNS_A_DAY} replies used today. All V+ students this month: $${usage.monthUsd.toFixed(2)} of $${MONTH_USD}.`}
+          </p>
+        </section>
+
+        <section className="space-y-2">
           <h2 className="text-base font-semibold">What it would take up next</h2>
           <p className="text-sm text-muted-foreground">
             Marks in a paper, times the chance of losing them, times the chance one lesson fixes it, for each minute it takes. Today: {today.idea ? await nameOf(today.idea) : "nothing"}.
@@ -124,6 +150,23 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
                     </li>
                   ))}
                 </ol>
+                {turns.filter((t) => t.lessonId === l.id).map((t) => (
+                  <div key={t.id} className="mt-3 space-y-1 border-l-2 pl-3">
+                    <p className="text-muted-foreground">
+                      {when(t.at)}, {t.moment === "how" ? "their working" : "while reading the note"}, ${t.costUsd.toFixed(3)}
+                    </p>
+                    {photoOf.has(t.storagePath) && (
+                      <a href={photoOf.get(t.storagePath)} target="_blank" rel="noreferrer" className="font-medium text-brand-accent underline underline-offset-4">
+                        Open the photo
+                      </a>
+                    )}
+                    {t.said && <p className="whitespace-pre-wrap">They wrote: {t.said}</p>}
+                    {t.reply?.read && <div className="text-muted-foreground">Read as: <BlockText text={t.reply.read} /></div>}
+                    {t.reply?.wrongLine && <div>Wrong line: <BlockText text={t.reply.wrongLine} /></div>}
+                    {t.reply ? <div>V+ said: <BlockText text={t.reply.say} /></div> : <p>No reply: {t.error ?? "still waiting"}</p>}
+                    {t.held && <div>Held back, it gave the answer away: <BlockText text={t.held} /></div>}
+                  </div>
+                ))}
               </details>
             );
           })}

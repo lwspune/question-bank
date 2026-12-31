@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Check, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
-import { CHOICES, FILLED, OUTLINED } from "@/app/study/styles";
+import { CHOICES, FILLED, OUTLINED, PLAIN } from "@/app/study/styles";
 import VLine from "@/app/study/VLine";
 import VCheckCard from "@/components/chat/VCheckCard";
 import BlockText from "@/components/math/BlockText";
@@ -14,10 +14,12 @@ import SolutionViews from "@/components/visuals/SolutionViews";
 import type { ServedQuestion } from "@/lib/drill/service";
 import type { PickResult, Shown } from "@/lib/plus/query";
 import { REASONS, type Reason } from "@/lib/plus/session";
+import type { TalkState } from "@/lib/plus/talk";
 import { PLUS_PATH, afterHow } from "@/lib/plus/words";
 import type { StepCheck } from "@/lib/steps/core";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
+import { TalkPart, useTalk } from "./talk";
 
 async function send<T>(body: Record<string, unknown>): Promise<T | null> {
   try {
@@ -66,21 +68,47 @@ export function StartButton({ label = "Start" }: { label?: string }) {
   );
 }
 
-export function TaughtButton() {
+/** Under the note: on to a question, or say what is not clear when V+ can answer it (0403). */
+export function TaughtPart({ state }: { state: TalkState }) {
   const { loading, on } = useOn();
   const [busy, setBusy] = useState(false);
+  const talk = useTalk(state.turns);
+  const [asking, setAsking] = useState(state.turns.length > 0);
+  const [away, setAway] = useState(false);
+  const [text, setText] = useState("");
   const go = async () => {
     setBusy(true);
     const ok = await send({ action: "taught" });
     setBusy(false);
     if (ok) on();
   };
+  const canAsk = state.live && !away && !talk.over;
   return (
-    <div className={CHOICES}>
-      <button type="button" disabled={busy || loading} onClick={() => void go()} className={FILLED}>
-        {(busy || loading) && <Spin />}
-        Got it, let me try one
-      </button>
+    <div className="space-y-4">
+      {asking && (
+        <>
+          <VLine>
+            <p>Tell me which part loses you. If you tried something, send a photo of it.</p>
+          </VLine>
+          {(canAsk || talk.turns.length > 0) && <TalkPart talk={canAsk ? talk : { ...talk, over: true }} moment="teach" questionId={null} text={text} setText={setText} onAway={() => setAway(true)} />}
+        </>
+      )}
+      {away && (
+        <VLine>
+          <p>I cannot answer that just now. Read the note once more, then try the question. If it does not go, we will come back to this.</p>
+        </VLine>
+      )}
+      <div className={CHOICES}>
+        <button type="button" disabled={busy || loading} onClick={() => void go()} className={asking && canAsk ? OUTLINED : FILLED}>
+          {(busy || loading) && <Spin />}
+          Got it, let me try one
+        </button>
+        {canAsk && !asking && (
+          <button type="button" onClick={() => setAsking(true)} className={PLAIN}>
+            I do not get this
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -139,6 +167,7 @@ export function QuestionPart({
   hint,
   last,
   supabaseUrl,
+  talk: talkBefore,
 }: {
   question: ServedQuestion;
   /** Options already tried, when the page is opened again halfway. */
@@ -147,6 +176,7 @@ export function QuestionPart({
   hint: string | null;
   last: string;
   supabaseUrl: string;
+  talk: TalkState;
 }) {
   const { loading, on } = useOn();
   const [struck, setStruck] = useState(struckBefore);
@@ -251,7 +281,7 @@ export function QuestionPart({
             </button>
           </div>
         )}
-        {phase.at === "how" && <HowPart questionId={question.id} onDone={(line, shown) => setPhase({ at: "closed", line, right: false, shown })} />}
+        {phase.at === "how" && <HowPart questionId={question.id} state={talkBefore} onDone={(line, shown) => setPhase({ at: "closed", line, right: false, shown })} />}
         {phase.at === "closed" && (
           <>
             <VLine>
@@ -292,38 +322,67 @@ export function QuestionPart({
   );
 }
 
-function HowPart({ questionId, onDone }: { questionId: string; onDone: (line: string, shown: Shown) => void }) {
+/** After the second wrong try: their working, when V+ can read it (0403), else one tap. Either way the solution is never further than two taps. */
+function HowPart({ questionId, state, onDone }: { questionId: string; state: TalkState; onDone: (line: string, shown: Shown) => void }) {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState<Reason | null>(null);
+  const talk = useTalk(state.turns);
+  const [reasons, setReasons] = useState(!state.live && state.turns.length === 0);
+  const [away, setAway] = useState(false);
+  const kind = talk.last?.kind ?? null;
+  const canTalk = state.live && !away && !reasons;
   const say = async (reason: Reason) => {
     setBusy(reason);
-    const got = await send<{ shown: Shown }>({ action: "how", questionId, reason, note: note.trim() || null });
+    const got = await send<{ shown: Shown }>({ action: "how", questionId, reason, note: note.trim().slice(0, 500) || null });
     setBusy(null);
     if (got) onDone(afterHow(reason), got.shown);
   };
   return (
     <div className="space-y-4">
       <VLine>
-        <p>Let us stop here. Before I show you the answer, tell me how you got there.</p>
+        <p>{canTalk || kind ? "Let us stop here. Show me how you worked it, and I will find the line where it turned." : "Let us stop here. Before I show you the answer, tell me how you got there."}</p>
       </VLine>
+      {(canTalk || kind) && (
+        <TalkPart talk={canTalk ? talk : { ...talk, over: true }} moment="how" questionId={questionId} text={note} setText={setNote} onAway={() => (setAway(true), setReasons(kind === null))} />
+      )}
+      {away && (
+        <VLine>
+          <p>{kind ? "I cannot read more of it just now, so let us look at the solution." : "I cannot read your working just now. Tell me in one tap instead."}</p>
+        </VLine>
+      )}
       <div className={CHOICES}>
-        <label htmlFor="plus-note" className="self-stretch text-sm text-muted-foreground">
-          In your own words, if you like
-          <textarea
-            id="plus-note"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            maxLength={500}
-            rows={2}
-            className="mt-1 block w-full rounded-lg border bg-card p-3 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          />
-        </label>
-        {(Object.keys(REASONS) as Reason[]).map((r) => (
-          <button key={r} type="button" disabled={busy !== null} onClick={() => void say(r)} className={OUTLINED}>
-            {busy === r && <Spin />}
-            {REASONS[r]}
+        {kind ? (
+          <button type="button" disabled={busy !== null} onClick={() => void say(kind)} className={canTalk && !talk.over ? PLAIN : FILLED}>
+            {busy && <Spin />}
+            Show me the solution
           </button>
-        ))}
+        ) : reasons ? (
+          <>
+            {!away && (
+              <label htmlFor="plus-note" className="self-stretch text-sm text-muted-foreground">
+                In your own words, if you like
+                <textarea
+                  id="plus-note"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  maxLength={500}
+                  rows={2}
+                  className="mt-1 block w-full rounded-lg border bg-card p-3 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </label>
+            )}
+            {(Object.keys(REASONS) as Reason[]).map((r) => (
+              <button key={r} type="button" disabled={busy !== null} onClick={() => void say(r)} className={OUTLINED}>
+                {busy === r && <Spin />}
+                {REASONS[r]}
+              </button>
+            ))}
+          </>
+        ) : (
+          <button type="button" onClick={() => setReasons(true)} className={PLAIN}>
+            I have no working to show
+          </button>
+        )}
       </div>
     </div>
   );

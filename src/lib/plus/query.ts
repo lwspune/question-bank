@@ -23,7 +23,7 @@ import {
   type Step,
 } from "./session";
 
-export type Member = { userId: string; examId: string; subjects: string[] };
+export type Member = { userId: string; examId: string; subjects: string[]; /** The AI is on for them (0403). */ live: boolean };
 export type CatalogIdea = { idea: string; name: string | null; chapterId: string; chapter: string; subject: string; pyq: number; usable: number };
 export type Catalog = { papers: Record<string, number>; ideas: CatalogIdea[] };
 export type IdeaRow = CatalogIdea & { reading: IdeaReading; card: IdeaCard; evidence: Evidence[] };
@@ -31,14 +31,14 @@ export type IdeaRow = CatalogIdea & { reading: IdeaReading; card: IdeaCard; evid
 /** A lesson left open longer than this is dropped: what it was made from has moved on. */
 export const OPEN_DAYS = 3;
 
-/** Who has V+. Null also when the table is not there yet, so the page is simply not found. */
+/** Who has V+. Null also when the table is not there yet, so the page is simply not found; a missing `live` column reads as off. */
 export async function loadMember(admin: SupabaseClient, userId: string): Promise<Member | null> {
-  const { data, error } = await admin.from("v_plus_members").select("exam_id, subjects").eq("user_id", userId).eq("active", true).maybeSingle();
+  const { data, error } = await admin.from("v_plus_members").select("*").eq("user_id", userId).eq("active", true).maybeSingle();
   if (error) {
     console.error("v+ member", error.message);
     return null;
   }
-  return data ? { userId, examId: data.exam_id as string, subjects: data.subjects as string[] } : null;
+  return data ? { userId, examId: data.exam_id as string, subjects: data.subjects as string[], live: data.live === true } : null;
 }
 
 export async function loadCatalog(admin: SupabaseClient, examId: string): Promise<Catalog> {

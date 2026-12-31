@@ -82,37 +82,49 @@ export async function removePhotoFiles(admin: SupabaseClient, paths: string[]): 
 
 const PURGE_PAGE = 100;
 
+/** V's photos of a question, and V+'s of a student's working (0403): one bucket, one promise. */
+const PHOTO_TABLES = ["v_photos", "v_plus_turns"] as const;
+
+export async function purgeOldPhotos(admin: SupabaseClient, cutoff: Date, opts: { apply: boolean; limit?: number }): Promise<{ due: number; deleted: number }> {
+  const all = { due: 0, deleted: 0 };
+  for (const table of PHOTO_TABLES) {
+    const r = await purgeTable(admin, table, cutoff, { apply: opts.apply, limit: (opts.limit ?? Infinity) - all.deleted });
+    all.due += r.due;
+    all.deleted += r.deleted;
+  }
+  return all;
+}
+
 /**
  * Photos sent before `cutoff` that are still on file: delete each file, then
  * mark its row (photo_deleted_at, storage_path null), a page at a time. The
  * file goes first, so a failure part-way leaves a row that still names its
  * file and the next run tries again. `apply: false` only counts.
  */
-export async function purgeOldPhotos(admin: SupabaseClient, cutoff: Date, opts: { apply: boolean; limit?: number }): Promise<{ due: number; deleted: number }> {
+async function purgeTable(admin: SupabaseClient, table: (typeof PHOTO_TABLES)[number], cutoff: Date, opts: { apply: boolean; limit: number }): Promise<{ due: number; deleted: number }> {
   const { count, error: countError } = await admin
-    .from("v_photos")
+    .from(table)
     .select("id", { count: "exact", head: true })
-    .is("photo_deleted_at", null)
+    .not("storage_path", "is", null)
     .lt("created_at", cutoff.toISOString());
   if (countError) throw new Error(countError.message);
   const due = count ?? 0;
   if (!opts.apply) return { due, deleted: 0 };
   let deleted = 0;
-  const limit = opts.limit ?? Infinity;
-  while (deleted < limit) {
+  while (deleted < opts.limit) {
     const { data, error } = await admin
-      .from("v_photos")
+      .from(table)
       .select("id, storage_path")
-      .is("photo_deleted_at", null)
+      .not("storage_path", "is", null)
       .lt("created_at", cutoff.toISOString())
       .order("created_at")
-      .limit(Math.min(PURGE_PAGE, limit - deleted));
+      .limit(Math.min(PURGE_PAGE, opts.limit - deleted));
     if (error) throw new Error(error.message);
     const rows = (data ?? []) as { id: string; storage_path: string }[];
     if (rows.length === 0) break;
     await removePhotoFiles(admin, rows.map((r) => r.storage_path));
     const { error: updateError } = await admin
-      .from("v_photos")
+      .from(table)
       .update({ storage_path: null, photo_deleted_at: new Date().toISOString() })
       .in("id", rows.map((r) => r.id));
     if (updateError) throw new Error(updateError.message);

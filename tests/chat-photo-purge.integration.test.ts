@@ -65,6 +65,29 @@ describe.skipIf(!HAS_ENV)("purging photos after 30 days", () => {
     expect(fresh!.storage_path).toBe(`${user}/${newId}.jpg`);
   });
 
+  it("does the same for a V+ student's photo of their working, and leaves typed turns alone (0403)", async () => {
+    const chapter = await admin.from("chapters").select("id").limit(1).single();
+    const lesson = await admin.from("v_plus_lessons").insert({ user_id: user, chapter_id: chapter.data!.id, idea: "a/b" }).select("id").single();
+    if (lesson.error) throw new Error(lesson.error.message);
+    const id = randomUUID();
+    const path = `${user}/plus-${id}.jpg`;
+    expect((await admin.storage.from("v-photos").upload(path, JPEG, { contentType: "image/jpeg" })).error).toBeNull();
+    const created_at = new Date(Date.now() - 31 * 86_400_000).toISOString();
+    const base = { lesson_id: lesson.data.id, user_id: user, moment: "teach", created_at };
+    const made = await admin.from("v_plus_turns").insert([
+      { ...base, id, n: 1, said: "my lines", photo: true, storage_path: path },
+      { ...base, id: randomUUID(), n: 2, said: "typed only", photo: false, storage_path: null },
+    ]);
+    expect(made.error).toBeNull();
+    await purgeOldPhotos(admin, photoPurgeCutoff(new Date()), { apply: true });
+    const { data } = await admin.from("v_plus_turns").select("said, storage_path, photo_deleted_at").eq("user_id", user).order("n");
+    expect(data).toEqual([
+      { said: "my lines", storage_path: null, photo_deleted_at: expect.any(String) },
+      { said: "typed only", storage_path: null, photo_deleted_at: null },
+    ]);
+    expect((await admin.storage.from("v-photos").download(path)).data).toBeNull();
+  });
+
   it("refuses a row that names a file once its photo is marked deleted, or none while it is not", async () => {
     const both = await admin.from("v_photos").insert({ user_id: user, storage_path: "x.jpg", photo_deleted_at: new Date().toISOString(), read: READ });
     expect(both.error).not.toBeNull();

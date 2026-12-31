@@ -15,12 +15,13 @@ import { lessonNow, loadEvents, loadLastLessons, loadMember, loadOpenLesson, tod
 import { nameOf } from "@/lib/plus/names";
 import { catalogCached, getBelief } from "@/lib/plus/service";
 import { CHECKS, lessonEnd, questionStep, type PlusLesson } from "@/lib/plus/session";
+import { talkState } from "@/lib/plus/talk";
 import { PLUS_PATH, STATE_LABEL, marksLine, minutesFor, todayLine } from "@/lib/plus/words";
 import { isIntlHost } from "@/lib/sites/intl";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { CheckPart, FromTop, QuestionPart, StartButton, TaughtButton } from "./parts";
+import { CheckPart, FromTop, QuestionPart, StartButton, TaughtPart } from "./parts";
 
 /**
  * `/plus` (0402, lib/plus): V+, a full-screen tutor for its members alone. With
@@ -104,10 +105,11 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
 
   if (step.step === "teach") {
     const missed = lesson.checks.find((c) => c.idea === step.idea && events.some((e) => e.ref === c.checkId && e.correct !== true));
-    const [name, note, hosts] = await Promise.all([
+    const [name, note, hosts, talk] = await Promise.all([
       nameOf(row(step.idea)),
       getIdeaNote(step.idea),
       missed ? loadFreshStepsMany(createSupabaseAdminClient(), [missed.questionId]) : null,
+      talkState(createSupabaseAdminClient(), member, lesson.id, "teach", null, now),
     ]);
     const check = missed ? hosts?.get(missed.questionId)?.set.steps[missed.step]?.check : null;
     return (
@@ -129,7 +131,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
           )}
           {note && <IdeaNote note={note} />}
         </section>
-        <TaughtButton />
+        <TaughtPart state={note ? talk : { live: false, turns: [] }} />
       </Frame>
     );
   }
@@ -138,10 +140,11 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
   const at = questionStep(step.questionId, events);
   const struck = at.status === "closed" ? [] : at.struck;
   const db = createSupabaseServerClient();
-  const [[question], hint, name] = await Promise.all([
+  const [[question], hint, name, talk] = await Promise.all([
     serveThese(db, [step.questionId], now),
     struck.length > 0 ? db.from("questions").select("hint").eq("id", step.questionId).maybeSingle() : null,
     step.step === "recall" ? nameOf(row(step.idea)) : null,
+    talkState(createSupabaseAdminClient(), member, lesson.id, "how", step.questionId, now),
   ]);
   const line =
     step.step === "recall"
@@ -165,6 +168,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
           hint={(hint?.data as { hint: string | null } | null)?.hint ?? null}
           last="Go on"
           supabaseUrl={SUPABASE_URL}
+          talk={talk}
         />
       ) : (
         // Withdrawn between two reads: ask again.
