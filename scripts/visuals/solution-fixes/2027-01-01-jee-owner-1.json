@@ -1,0 +1,8 @@
+[
+ {
+  "id": "785e6700-42f9-4a0d-84ec-2c8aba7daf52",
+  "before": "a9b47cbc",
+  "solution": "**Note:** As printed, \\(n = 1\\) gives \\(T_{1} = \\frac{105}{64}\\), which does not fit the general rule for \\(T_{n}\\) below, and the sum is then \\(\\frac{26}{35}\\), not an option. The paper's key, \\(\\frac{2}{3}\\), uses the general rule for every term, as below.\n\n\\[\\begin{matrix} & T_{n} = S_{n} - S_{n - 1} \\\\ & \\ \\Rightarrow T_{n} = \\frac{1}{8}(2n - 1)(2n + 1)(2n + 3) \\\\ & \\ \\Rightarrow \\frac{1}{T_{n}} = \\frac{8}{(2n - 1)(2n + 1)(2n + 3)} \\\\ & \\ \\lim_{n \\rightarrow \\infty} \\sum_{r = 1}^{n} \\frac{1}{T_{r}} = \\lim_{n \\rightarrow \\infty} 8\\sum_{r = 1}^{n} \\frac{1}{(2r - 1)(2r + 1)(2r + 3)} \\\\ & \\ = \\lim_{n \\rightarrow \\infty} \\frac{8}{4}\\sum\\left( \\frac{1}{(2r - 1)(2r + 1)} - \\frac{1}{(2r + 1)(2r + 3)} \\right) \\\\ & \\ = \\lim_{n \\rightarrow \\infty} 2\\left\\lbrack \\left( \\frac{1}{1.3} - \\frac{1}{3.5} \\right) + \\left( \\frac{1}{3.5} - \\frac{1}{5.7} \\right) + \\ldots \\right\\rbrack \\\\ & \\ = \\frac{2}{3} \\end{matrix}\\]",
+  "note": "The printed sum does not fit the first term; a note says so. Owner's decision 2027-01-01: the key 2/3 stays."
+ }
+]

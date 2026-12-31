@@ -965,7 +965,7 @@ The last 10 chapters. Drafted by helpers, each slice checked blind by a differen
 | JEE Mains Maths, Sequences and Series | 30def02b | 16a + b is printed where 16a + 12b is needed |
 | JEE Mains Maths, Sequences and Series | 3971bdbb | option (D) is misprinted (4^101) |
 | JEE Mains Maths, Sequences and Series | 5719230f | a18 is printed for a78 |
-| JEE Mains Maths, Sequences and Series | 785e6700 | T1 does not match the data: the true value is 26/35, the key is 2/3 |
+| JEE Mains Maths, Sequences and Series | 785e6700 | DONE 2027-01-01 (owner): key 2/3 kept, Note added, stepped. Was: T1 does not match the data, the true value is 26/35 |
 | JEE Mains Physics, Current Electricity | 137a6c38 | the voltmeter reads 40, the key is 45 |
 | JEE Mains Physics, Current Electricity | a7426a42 | alpha is positive from the numbers given, the key makes it negative |
 | JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 115275c8 | 7 counts the solution's own structure; the figure and the booklet's working show different rings |
