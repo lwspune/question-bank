@@ -97,7 +97,7 @@ export function polyCurve(coefficients: number[], roots: number[], { from, to }:
     `The curve of a polynomial. It meets the number line at ${roots.map(show).join(", ")}.`,
     Math.max(230, axis + 36),
     line([10, axis], [550, axis]),
-    { type: "line", at: xs.map((x): Point => [at(x), up(value(x))]), step: 1 },
+    { type: "line", at: xs.map((x): Point => [at(x), up(value(x))]), step: 1, ink: 0 },
     roots.map((r) => circle(at(r), axis, 7, { fill: 1, step: 2 })),
     roots.map((r) => words(at(r), axis + 20, show(r), { bold: true, step: 2 })),
   );
