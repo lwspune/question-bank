@@ -955,7 +955,7 @@ The last 10 chapters. Drafted by helpers, each slice checked blind by a differen
 | JEE Mains Chemistry, The d- and f-Block Elements | fcbf2c7c | two options fit (Sm2+ and Er3+ too) |
 | JEE Mains Chemistry, Coordination Compounds | 4240840c | Hg[Co(SCN)4] is (2, 4) like B, so no option is right |
 | JEE Mains Chemistry, Coordination Compounds | 4da00b13 | [Co(CO3)3]3- is low spin, so Statement I is false; key (C) |
-| JEE Mains Chemistry, Coordination Compounds | e117d2db | CFSE order: the true answer is (A), the key is (B) |
+| JEE Mains Chemistry, Coordination Compounds | e117d2db | DONE 2027-01-01 (owner): key (B) kept, Note at the top, stepped. Was: CFSE order, the true answer is (A), the key is (B) |
 | JEE Mains Chemistry, Coordination Compounds | 688a6bf5 | the stem asks for delta0, the key needs the CFSE |
 | JEE Mains Chemistry, Coordination Compounds | 794702fa | the stem asks for delta0, the key needs the CFSE |
 | JEE Mains Chemistry, Coordination Compounds | 9fa9710d | intensity of colour and ligand field strength are mixed up |
