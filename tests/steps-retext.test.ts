@@ -118,4 +118,10 @@ describe("rewording a check's question", () => {
     expect(retextProblems(set, GOOD, ctx, { "3": "What?" }).join()).toMatch(/step 3.*no check/);
     expect(retextProblems(set, GOOD, ctx, { "2": "\\(v^2 = 9\\ m^2/s^2\\), so v squared is" }).join()).toMatch(/gives its answer/);
   });
+  it("does not call a letter inside a word the answer", () => {
+    const letter = { ...own, options: [own.options[0], { text: "C", why: null }, own.options[2]] };
+    const one: StoredStepSet = { steps: [old.steps[0], { text: "Square v.", check: letter }, old.steps[2]] };
+    const texts = [GOOD[0], "Butane is the lowest, so it is C.", GOOD[2]];
+    expect(retextProblems(one, texts, ctx, { "2": "Which compound boils lowest?" }).join()).not.toMatch(/gives its answer/);
+  });
 });

@@ -42,7 +42,8 @@ const askProblems = (old: StoredStepSet, asks: Asks): string[] =>
     if (typeof q === "object") return [];
     if (isSharedRef(c)) return [`step ${n}: a shared check, other questions use it`];
     const out = solutionProblems(q);
-    if (bare(q).includes(bare(c.options[c.right].text))) out.push("the question gives its answer");
+    const answer = bare(c.options[c.right].text);
+    if (answer.length > 1 && bare(q).includes(answer)) out.push("the question gives its answer");
     if (pointsBack(q)) out.push("still points at something unnamed");
     if (/[–—]/.test(q) || hasMethodNote(q)) out.push("a dash or a method note");
     return out.map((why) => `step ${n} question: ${why}`);
