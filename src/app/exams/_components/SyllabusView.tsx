@@ -13,7 +13,7 @@
  *     'evergreen'), written by the /blog skill and published by the owner.
  *
  * An exam on /entrance-exams-after-12th that the bank does not carry yet
- * (BITSAT, VITEEE...) gets the same page with the written part alone: no live
+ * (VITEEE, COMEDK...) gets the same page with the written part alone: no live
  * cards, and the back link goes to the list. Any exam on that list also shows
  * this year's dates from it, below the article, so the page and the list
  * cannot disagree.

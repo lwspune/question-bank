@@ -45,6 +45,7 @@
  *   npx tsx scripts/mocks/build.ts --paper=ap-eapcet       # AP EAPCET, one per committed shift, both streams (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=ts-eapcet       # TS EAPCET, one per committed shift, both streams (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=keam            # KEAM, one per committed shift, both streams (opt-in)
+ *   npx tsx scripts/mocks/build.ts --paper=bitsat          # BITSAT, one per year 2022-2026 (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=cusat-cat       # CUSAT CAT, one per committed shift (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=isi             # ISI B.Stat & B.Math UGA, one per year (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=wbjee           # WBJEE, one per committed booklet (opt-in)
@@ -120,6 +121,7 @@ import {
   apEapcetPaper,
   eapcetPaper,
   keamPaper,
+  BITSAT_PAPER,
   CUSAT_CAT_PAPER,
   ISI_UGA_PAPER,
   jeeAdvPaper,
@@ -179,7 +181,8 @@ import { wbjeeSittings } from "./wbjeeSittings";
 import { nestSittings } from "./nestSittings";
 import { apEapcetSittings, tsEapcetSittings } from "./apEapcetSittings";
 import { keamSittings } from "./keamSittings";
-import { cusatSittings } from "./cusatSittings";
+import { bitsatSittings } from "./bitsatSittings";
+import { cusatSittings, type CusatRepeat } from "./cusatSittings";
 import { isiSittings } from "./isiSittings";
 import { rrbNtpcSittings, rrbNtpcUgSittings } from "./rrbNtpcSittings";
 import { capfSittings } from "./capfSittings";
@@ -974,6 +977,23 @@ async function buildKeam(db: SupabaseClient, run: RunState) {
   }
 }
 
+/** Questions the bank stores under another paper of the exam, served at this paper's own number. */
+const withRepeats = (repeats: readonly CusatRepeat[]) => (rows: PaperQuestionRow[]) => [
+  ...rows,
+  ...repeats.map((r) => ({ id: r.questionId, sourceRow: r.number, questionNumber: String(r.number), subjectName: r.subjectName, answer: { kind: "mcq" as const, label: r.answer } })),
+];
+
+/** BITSAT, one mock per year (bitsatSittings.ts); repeats and grace as CUSAT's. */
+async function buildBitsat(db: SupabaseClient, run: RunState) {
+  await buildFromSourceFiles(
+    db,
+    BITSAT_PAPER,
+    bitsatSittings().map(({ repeats, ...s }) => ({ ...s, prepare: withRepeats(repeats) })),
+    run,
+    "bitsatSittings.ts (BITSAT_MOCK_YEARS)",
+  );
+}
+
 /** CUSAT CAT, one mock per committed shift paper (cusatSittings.ts), repeats served at their own number; grace from flawed.json. */
 async function buildCusat(db: SupabaseClient, run: RunState) {
   await buildFromSourceFiles(
@@ -986,10 +1006,7 @@ async function buildCusat(db: SupabaseClient, run: RunState) {
       slug: s.slug,
       title: s.title,
       // A question re-asked from an earlier shift is stored once; serve it here at its own number.
-      prepare: (rows: PaperQuestionRow[]) => [
-        ...rows,
-        ...s.repeats.map((r) => ({ id: r.questionId, sourceRow: r.number, questionNumber: String(r.number), subjectName: r.subjectName, answer: { kind: "mcq" as const, label: r.answer } })),
-      ],
+      prepare: withRepeats(s.repeats),
     })),
     run,
     "cusatSittings.ts (CUSAT_MOCK_PAPERS)",
@@ -1301,6 +1318,7 @@ async function main() {
   const runTsEapcet = paperFilter === "ts-eapcet";
   const runKeam = paperFilter === "keam";
   const runCusat = paperFilter === "cusat-cat";
+  const runBitsat = paperFilter === "bitsat";
   const runIsi = paperFilter === "isi";
   const runWbjee = paperFilter === "wbjee";
   // Opt-in: NEST (scripts/nest/README.md).
@@ -1330,9 +1348,9 @@ async function main() {
   const runHomiBhabha = paperFilter === "homi-bhabha";
   // Opt-in: MH Scholarship (scripts/mh-scholarship/README.md).
   const runMhScholarship = paperFilter === "mh-scholarship";
-  if (paperFilter && !runRas && !runAedo && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runKcet && !runApEapcet && !runTsEapcet && !runKeam && !runCusat && !runIsi && !runWbjee && !runNest && !runClat && !runAilet && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
+  if (paperFilter && !runBitsat && !runRas && !runAedo && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runKcet && !runApEapcet && !runTsEapcet && !runKeam && !runCusat && !runIsi && !runWbjee && !runNest && !runClat && !runAilet && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
     throw new Error(
-      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, kcet, ap-eapcet, ts-eapcet, keam, cusat-cat, isi, wbjee, nest, clat, ailet, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, bpsc-aedo, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
+      `no paper matches --paper=${paperFilter} (known: bitsat, maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, kcet, ap-eapcet, ts-eapcet, keam, cusat-cat, isi, wbjee, nest, clat, ailet, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, bpsc-aedo, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
     );
   }
 
@@ -1435,6 +1453,7 @@ async function main() {
   if (runTsEapcet) await buildTsEapcet(db, run);
   if (runKeam) await buildKeam(db, run);
   if (runCusat) await buildCusat(db, run);
+  if (runBitsat) await buildBitsat(db, run);
   if (runIsi) await buildIsi(db, run);
   if (runWbjee) await buildWbjee(db, run);
   if (runNest) await buildNest(db, run);

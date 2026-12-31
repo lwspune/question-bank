@@ -322,5 +322,37 @@ export const GALLERY_SUBJECTS: readonly GallerySubject[] = [
     "subjectRoute": "kcet-chemistry",
     "subjectDisplay": "KCET Chemistry",
     "count": 56
+  },
+  {
+    "examSlug": "bitsat",
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "count": 45
+  },
+  {
+    "examSlug": "bitsat",
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "count": 32
+  },
+  {
+    "examSlug": "bitsat",
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "count": 26
+  },
+  {
+    "examSlug": "bitsat",
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "count": 18
   }
 ];

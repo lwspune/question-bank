@@ -70,6 +70,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "nest", // 0, added 2026-12-14
   "isi-bstat-bmath", // 0, added 2026-12-14
   "cmi-entrance", // 0, added 2026-12-14
+  "bitsat", // 0, added 2026-12-31
   "cusat-cat", // 0, added 2026-12-14
   "ailet", // 0, added 2026-12-14
 ];

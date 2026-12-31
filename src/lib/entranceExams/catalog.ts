@@ -576,6 +576,7 @@ export const ENTRANCE_EXAMS: readonly EntranceExam[] = [
     officialUrl: "https://www.bitsadmission.com/",
     sourceUrl: "https://www.bitsadmission.com/FD/FD.html",
     checkedOn: CHECKED,
+    registrySlug: "bitsat",
   },
   {
     id: "comedk-uget",

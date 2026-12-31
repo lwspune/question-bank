@@ -303,10 +303,12 @@ describe("pattern and syllabus pages", () => {
   });
 
   it("resolves an exam we do not carry from the catalogue, with no registry entry", () => {
-    const s = getSyllabusExam("bitsat");
-    expect(s).toMatchObject({ slug: "bitsat", registry: null });
-    expect(s?.displayName).toBe("BITSAT");
-    expect(catalogOnlyExam("bitsat")?.examKey).toBe("bitsat");
+    const s = getSyllabusExam("viteee");
+    expect(s).toMatchObject({ slug: "viteee", registry: null });
+    expect(s?.displayName).toBe("VITEEE");
+    expect(catalogOnlyExam("viteee")?.examKey).toBe("viteee");
+    // BITSAT joined the bank on 2026-12-31, so its page now also shows live paper facts
+    expect(getSyllabusExam("bitsat")?.registry?.slug).toBe("bitsat");
   });
 
   it("refuses an unknown exam", () => {
@@ -316,16 +318,16 @@ describe("pattern and syllabus pages", () => {
 
   it("lets an evergreen article be written for a catalogue exam, citing its own site", () => {
     const article: ArticleInput = {
-      slug: "bitsat-exam-pattern-syllabus",
+      slug: "viteee-exam-pattern-syllabus",
       kind: "evergreen",
-      examSlug: "bitsat",
-      title: "BITSAT exam pattern, syllabus and marking scheme",
+      examSlug: "viteee",
+      title: "VITEEE exam pattern, syllabus and marking scheme",
       description:
-        "BITSAT in plain words: the sections, how many questions, the marking, the syllabus and the dates for 2027.",
-      tags: ["BITSAT"],
-      sources: [{ label: "BITS admissions", url: "https://www.bitsadmission.com/" }],
+        "VITEEE in plain words: the sections, how many questions, the marking, the syllabus and the dates for 2027.",
+      tags: ["VITEEE"],
+      sources: [{ label: "VIT admissions", url: "https://viteee.vit.ac.in/" }],
       faq: [],
-      body: ["BITSAT is the BITS Pilani entrance test.", "", "## BITSAT syllabus", "", "Physics, Chemistry, Maths and English, with Logical Reasoning, all from the Class 11 and 12 books."].join("\n"),
+      body: ["VITEEE is the VIT entrance test.", "", "## VITEEE syllabus", "", "Physics, Chemistry, Maths and English, with Logical Reasoning, all from the Class 11 and 12 books."].join("\n"),
     };
     expect(validateArticle(article)).toEqual([]);
   });

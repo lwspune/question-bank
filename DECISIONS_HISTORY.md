@@ -15,6 +15,14 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-31 — BITSAT: papers, mocks and notes. Branch `feat/bitsat`, no migration.**
+
+- **What a paper is here.** BITS Pilani publishes no paper and no key. The five papers (2022-2026) are whole 130-question sets saved by the owner, filed as past-year questions on the owner's word. Where they came from is written only in `scripts/inst/BITSAT.md`, never on a student page.
+- **How far the answers can be trusted.** Every question was solved before the printed third-party key was read: 125-127 of 130 agreed a paper, each difference was settled by hand, 17 defective questions carry a notice and give full marks. There is no official key to measure against.
+- **Why not the shift PDFs.** 31 PDFs named after 2025-26 shifts were read and none used: 24 of their 180 questions are near copies of the 2022-2025 papers under a 2026 name, and most of the rest read as filler. More questions was not worth calling something a past-year question without evidence.
+- **It went in the institute-tests lane** (`scripts/inst/`), which already handled a paper with several subjects and figures cut from the page. Six questions printed in two years are one row each, put in both mocks by `BITSAT_REPEATS`.
+- **Notes: 62 chapters, 108 pages,** every chapter with 5 or more questions, worked from the real questions (540 linked). Long reactions ran off a phone in seven bank questions; they now break at the arrow.
+
 **2026-12-30 (fifth) — Marathi grammar notes in Marathi for nine MPSC exams. Branch `feat/mpsc-marathi-grammar`, no migration.**
 
 - **Why one set.** Nine MPSC exams ask the same Marathi, 2,634 questions, and none had notes. A shared chapter (`alsoExams`) needs the same subtopic names in every exam, and the nine used 452. They are 55 now, live since 2026-12-30: one guarded transaction moved each question's topic and nothing else (counts per exam, chapter and content_hash checked inside it). Old names and an undo: `scripts/mpsc/notes/marathi-topics.json`, `marathi_topics.py undo`.

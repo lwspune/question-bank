@@ -2026,6 +2026,28 @@ export const ISI_UGA_PAPER: MockPaperBlueprint = {
 };
 
 /**
+ * BITSAT (BITS Pilani): one computer-based paper of 130 MCQs in 3 hours, +3 right / -1 wrong, 390
+ * marks (the BITS brochure since 2022, Logical Reasoning 20 and Mathematics 40). A candidate who
+ * answers all 130 may take 12 bonus questions; no paper we hold prints them, so the mock has none.
+ * Section order is our source's. One mock per year (scripts/mocks/bitsatSittings.ts).
+ */
+export const BITSAT_PAPER: MockPaperBlueprint = {
+  code: "bitsat",
+  examName: "BITSAT",
+  examSlug: "bitsat",
+  paperLabel: "BITSAT",
+  durationSecs: 180 * 60,
+  marking: { correct: 3, wrong: -1 },
+  sections: [
+    { key: "chemistry", label: "Chemistry", subjects: ["Chemistry"], count: 30 },
+    { key: "english-proficiency", label: "English Proficiency", subjects: ["English Proficiency"], count: 10 },
+    { key: "logical-reasoning", label: "Logical Reasoning", subjects: ["Logical Reasoning"], count: 20 },
+    { key: "mathematics", label: "Mathematics", subjects: ["Mathematics"], count: 40 },
+    { key: "physics", label: "Physics", subjects: ["Physics"], count: 30 },
+  ],
+};
+
+/**
  * CUSAT CAT (Cochin University), B.Tech paper (Test Code 101): one 225-question MCQ paper per
  * shift, 3 hours, +4 right / -1 wrong, 900 marks (CUSAT's prospectus as our /blog article reads it;
  * some third-party pages still quote +3 from the older 300-question paper). Printed order Physics 1-75, Chemistry 76-135,
@@ -2273,6 +2295,7 @@ export const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   keamPaper("engineering"),
   keamPaper("pharmacy", 2024),
   keamPaper("pharmacy"),
+  BITSAT_PAPER, // one per year (bitsatSittings.ts)
   CUSAT_CAT_PAPER, // one per CUSAT CAT shift (cusatSittings.ts)
   ISI_UGA_PAPER, // one per ISI UGA year (isiSittings.ts)
   CBSE_10_CHAPTER_MCQ_PAPER,
