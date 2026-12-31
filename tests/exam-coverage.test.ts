@@ -72,7 +72,7 @@ describe("examCoverageGroups", () => {
   });
 
   it("writes four or more classes in a row as a range", () => {
-    const board = (stds: number[]) =>
+    const board = (stds: NonNullable<ExamEntry["std"]>[]) =>
       examCoverageGroups(stds.map((std) => entry({ slug: `x${std}`, board: "CBSE", std })));
     expect(board([12, 9, 10, 11])).toEqual(["CBSE Classes 9 to 12"]);
     expect(board([6, 7, 9, 10])).toEqual(["CBSE Classes 6, 7, 9 and 10"]);
