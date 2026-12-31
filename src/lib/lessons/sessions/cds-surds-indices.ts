@@ -1,6 +1,6 @@
-import { nest, numberLine, numbers, rootCut, squareCut, squares, tree } from "../figures";
+import { nest, numberLine, numbers, squareCut, squares, tree } from "../figures";
 import { equalParts, withAnswer as after } from "../pictures";
-import { ask, challenge, chapter, homework, idea, q, recap, worked, wrong } from "../write";
+import { ask, challenge, chapter, homework, idea, q, recap, wrong } from "../write";
 
 const r = String.raw;
 /** The same letter written n times, the first few marked. */
@@ -71,13 +71,13 @@ export const CDS_SURDS_INDICES = chapter(
         idea("Cyclic powers", r`x^a \cdot x^b \cdot x^c = x^{a+b+c}`, ["Same base: add the three powers.", "The sum often turns into 0 or 3.", r`If $p + q + r = 0$ then $p^3 + q^3 + r^3 = 3pqr$.`], equalParts(["p³+q³+r³", 3, "pqr"])),
         q("3f04f847-8461-4e00-8efc-ae64af223603", after(toThe("z", ["1", "2", "3"], ["z", "z²", "z³"], 2)), { faster: r`Try $p = 1, q = 1, r = -2$: powers are $-\frac12, -\frac12, 4$, total 3.` }),
         q("4fa06fd1-e69d-4b95-81ca-5a1b6701c083", { faster: "Take a = b = c and x = y = z: every power is 0, so the value is 1." }),
-        q("abe3f2e6-2a99-41d9-9288-4481f4cb80c7", after(tree(2021)), { faster: "2021 is 43 × 47, so x = y = 2." }),
+        q("21aa8cfc-4cae-4598-87ac-4836352825f6", { faster: "Try x = 2, y = 3: 81 × 27 = 2187 and 64 × 64 = 4096. So x + y = 5." }),
       ],
       exam: [
         q("59f7ac2a-49f9-4cb2-bfa3-ddd84763865f", after(squares({ across: ["x^y", "y^x"], down: ["value"], inside: () => "16", shade: () => true })), { faster: "Try t = 2: x = 2 and y = 4. Now x^y = 16 = y^x." }),
         q("4e6da436-b43a-4cf2-b5b1-c1b8088fab37", { faster: r`Try $a = 2, b = 4$: the top is $\frac{1}{\sqrt2}\cdot 2$ and the bottom is $2^{1/2}$. Value 1.` }),
         q("ac74465f-b01f-4fe9-9a8c-a6c3456ddd55", { trap: "12 = 3 × 4, so the RECIPROCAL powers add: 1/z = 1/x + 1/y." }),
-        challenge("317a9a16-ca07-4c7e-b56a-5560a850646d", { faster: "Put x = 1: both sides are 1. So 1 is always in the set." }),
+        challenge("317a9a16-ca07-4c7e-b56a-5560a850646d", { faster: "x = 1 works. With n = 2, test 4: 4² = 16 and √(4⁴) = 16. So 1 and n²." }),
       ],
       close: [
         wrong("Add the powers, not the bases", r`$2^3 \times 2^4 = 4^7$`, r`The base stays: $2^7$.`, times("2", 7, 3)),
@@ -95,13 +95,13 @@ export const CDS_SURDS_INDICES = chapter(
       basic: [
         ask("Turn it over", r`$x = 2 + \sqrt3$. What is $\frac1x$?`, r`$2 - \sqrt3$, because $x(2 - \sqrt3) = 4 - 3 = 1$.`, undefined, after(product(["2", "√3"], ["2", "−√3"], [["4", "2√3"], ["−2√3", "−3"]]))),
         idea("Rationalise", r`\frac{1}{\sqrt a - \sqrt b} = \frac{\sqrt a + \sqrt b}{a - b}`, ["Multiply top and bottom by the partner.", "The partner is the same two terms with the other sign.", "If x times y is 1, use x + y and xy."], product(["√a", "√b"], ["√a", "−√b"], [["a", "√ab"], ["−√ab", "−b"]])),
-        q("b6b88f5c-4bd1-4035-9fd5-441c71783c77", after(numberLine(0, 8.5, [0.127, "4−√15"], [7.873, "4+√15"])), { trap: "Small minus large is negative. An option with the wrong sign is always there.", faster: r`$(4 - \sqrt{15}) - (4 + \sqrt{15}) = -2\sqrt{15}$.` }),
+        q("b6b88f5c-4bd1-4035-9fd5-441c71783c77", after(numberLine(0, 8.5, [0.127, "4−√15"], [7.873, "4+√15"])), { trap: "Small minus large is negative. The wrong sign, 2√15, is offered too.", faster: r`$(4 - \sqrt{15}) - (4 + \sqrt{15}) = -2\sqrt{15}$.` }),
         q("e90f77dd-0d51-4eca-be29-e09af9b04583", { trap: "p and q multiply to 1, so p/q + q/p is p² + q², which is large.", faster: r`$p + q = 18$, so $p^2 + q^2 = 18^2 - 2$.` }),
         q("19c60d43-df5f-4adb-a3ce-f486ef7997bc", after(numberLine(0, 4.2, [0.268, "y"], [3.732, "x"])), { faster: r`$x - y = 2\sqrt3$, $x + y = 4$, $xy = 1$: $x^3 - y^3 = 2\sqrt3 (16 - 1)$.` }),
       ],
       build: [
         ask("A pair to use", r`$x + y = 22$ and $xy = 1$. What is $x^2 + y^2$?`, "22² − 2 = 482.", undefined, after(numberLine(0, 24, [0.05, "y"], [21.95, "x"]))),
-        idea("Two numbers that multiply to 1", r`x^2 + y^2 = (x+y)^2 - 2 \qquad x - y = \sqrt{(x+y)^2 - 4}`, ["Work out x + y once.", "Then every other expression follows.", r`$x^2 - y^2 = (x-y)(x+y)$.`], squareCut(7, 3, "sum")),
+        idea("Two numbers that multiply to 1", r`x^2 + y^2 = (x+y)^2 - 2 \qquad x - y = \sqrt{(x+y)^2 - 4}`, ["Work out x + y once.", "Then every other expression follows.", r`$x^2 - y^2 = (x-y)(x+y)$.`, "Use the plus root for x − y only when x is bigger."], squareCut(7, 3, "sum")),
         q("f8421cc9-f6f2-4a87-9b13-c86bd536a0a7", { faster: r`$x = 11 + 2\sqrt{30}$, $y = 11 - 2\sqrt{30}$: $x + y = 22$, $x - y = 4\sqrt{30}$.` }),
         q("ce654ef1-7fe4-476e-b171-904db9a99ecf", { trap: "x² + y² is 482 and xy is 1, so take 1 away once.", faster: "22² − 3xy = 484 − 3 = 481." }),
         q("43a99004-5a89-4ebe-a03a-074d608349e4", after(equalParts(["first pair", 2, "√6"], ["second pair", 2, "√6"])), { faster: r`Pair them: $(5 + 2\sqrt6 - 5)$ and $(5 - (\sqrt3 - \sqrt2)^2)$. Both are $2\sqrt6$.` }),
@@ -112,7 +112,7 @@ export const CDS_SURDS_INDICES = chapter(
         q("a3121d22-8a97-4180-a81d-bb74714e78c2", { trap: "It starts at √9, not √10. Read the first term's two roots.", faster: r`$\sqrt{196} - \sqrt9$.` }),
         q("b99ca130-6320-4ea6-97e6-66854bdf8454", { faster: r`Last root minus first: $\sqrt{2021} - 1$.` }),
         q("6d53e0e5-68b3-47be-836c-947fc982d1fb", after(ends(["1/2", "−1/√5", "1/√5", "…", "−1/3"])), { trap: "These cancel as 1 ÷ root, not as roots.", faster: r`$\frac{1}{(n+1)\sqrt n + n\sqrt{n+1}} = \frac{1}{\sqrt n} - \frac{1}{\sqrt{n+1}}$.` }),
-        challenge("e5a17cb4-ae80-4167-870d-d396c85a5ab3", { faster: r`For $\frac{x + a}{x - a}$ use componendo on $\frac{x}{a}$. The two fractions add to 2.` }),
+        challenge("e5a17cb4-ae80-4167-870d-d396c85a5ab3", { faster: r`$\frac{x}{2\sqrt2} = \frac{2\sqrt3}{\sqrt3 + \sqrt2}$, so fraction one is $\frac{3\sqrt3 + \sqrt2}{\sqrt3 - \sqrt2}$. Swap 2 and 3 for the next.` }),
       ],
       close: [
         wrong("Same sign as the bottom", r`Multiply $\frac{1}{3 - \sqrt2}$ by $3 - \sqrt2$`, r`Use $3 + \sqrt2$. Then the root goes.`, product(["3", "−√2"], ["3", "√2"], [["9", "−3√2"], ["3√2", "−2"]])),
@@ -131,7 +131,7 @@ export const CDS_SURDS_INDICES = chapter(
         ask("Go backwards", r`What squared gives $5 + 2\sqrt6$?`, r`$\sqrt3 + \sqrt2$, because $3 + 2 = 5$ and $3 \times 2 = 6$.`, undefined, after(product(["√3", "√2"], ["√3", "√2"], [["3", "√6"], ["√6", "2"]]))),
         idea("The method", r`\sqrt{a \pm 2\sqrt b} = \sqrt m \pm \sqrt n`, ["Make the middle number 2 times a root.", "Find m + n = a and mn = b.", "Put the bigger root first, so the answer is positive."], product(["√m", "√n"], ["√m", "√n"], [["m", "√mn"], ["√mn", "n"]])),
         q("7a1ff136-c414-4e46-8e33-c4691d73c4f9", { trap: "√x is √6 + √5 here. Do not add x and 1/x.", faster: r`$\sqrt x = \sqrt6 + \sqrt5$, and its reciprocal is $\sqrt6 - \sqrt5$.` }),
-        q("088df040-f719-483a-97d2-2f61ef279a45", { trap: "4√14 = 2√56, so m and n are 8 and 7, not 14 and 1.", faster: r`$\sqrt{14}$ is about 3.74, so $15 - 4\sqrt{14}$ is small, about 0.03.` }),
+        q("088df040-f719-483a-97d2-2f61ef279a45", { trap: "4√14 = 2√56, so m and n are 8 and 7, not 14 and 1.", faster: r`$15 - 4\sqrt{14}$ is about 0.03, so its root is about 0.18. Only $2\sqrt2 - \sqrt7$ fits.` }),
         q("ec9c2d8d-30d3-423f-91ca-3f1b29105d82", { trap: "Do the first square root first: 25 − 18 = 7, so α is √7.", faster: r`$(\sqrt7 + 1)^2 = 8 + 2\sqrt7$.` }),
       ],
       build: [
@@ -141,7 +141,7 @@ export const CDS_SURDS_INDICES = chapter(
         q("594d1e3b-225c-4dca-920e-af30b82601e8", after(nest("∜x = 2 + √3", "1/∜x = 2 − √3", "sum = 4")), { faster: r`$97 + 56\sqrt3 = (2+\sqrt3)^4$.` }),
       ],
       exam: [
-        q("1191a127-88b6-459e-a6db-10ad12d43c39", { trap: "Keep each root positive: √8−2√15 is √5 − √3, not √3 − √5.", faster: "About 1.73: √1.51 + √0.254 = 1.229 + 0.504." }),
+        q("1191a127-88b6-459e-a6db-10ad12d43c39", { trap: "Keep each root positive: the root of 8 − 2√15 is √5 − √3, not √3 − √5.", faster: "About 1.73: √1.51 + √0.254 = 1.229 + 0.504." }),
         q("5ba19166-43d1-4bda-8c32-a3dc7fd54668", { trap: "Do not rationalise. The bottom is (2 + √3) − (√3 + 1) = 1." }),
         challenge("ebd66c33-fcfa-4ced-b5d1-25a4de931594", { faster: r`$x^2 + \frac{4}{x^2} = 12$, then $12^2 - 8$.` }),
       ],
@@ -155,13 +155,13 @@ export const CDS_SURDS_INDICES = chapter(
       title: "Equations with powers and surds",
       goal: "Solve for x when it sits in a power, under a root or in a chain that never ends.",
       recall: [
-        ask("Quadratic", r`$t^2 - 26t/5 + 1 = 0$. What times what is 1?`, "The roots are 5 and 1/5.", undefined, after(numberLine(0, 5.5, [0.2, "1/5"], [5, "5"]))),
+        ask("Quadratic", r`Solve $t^2 - \frac{26}{5}t + 1 = 0$. Hint: the two roots multiply to 1.`, "The roots are 5 and 1/5.", undefined, after(numberLine(0, 5.5, [0.2, "1/5"], [5, "5"]))),
         ask("A root of itself", r`$x = \sqrt{6 + x}$. Which x?`, "3, because 9 = 6 + 3.", undefined, after(numberLine(-3, 4, [-2, "−2 ✗"], [3, "3 ✓"]))),
       ],
       basic: [
         ask("Never ending", r`$\sqrt{2 + \sqrt{2 + \sqrt{2 + \ldots}}}$`, "2, because y² = 2 + y.", undefined, after(nest("√2 = 1.41", "√(2+1.41) = 1.85", "√(2+1.85) = 1.96", "→ 2"))),
         idea("Name the whole chain y", r`y = \sqrt{a + y} \;\Rightarrow\; y^2 - y - a = 0`, ["The chain inside is the whole again.", "Keep the positive root.", r`$y = \sqrt{a\,y}$ gives $y = a$.`], nest("the same chain", "under the same root", "so call it y")),
-        q("852eb0f5-ab31-4749-81ed-416cdcde3f67", { trap: "x² = 4x gives x = 4, not 0.", faster: "Nest of 4 with a product gives 4." }),
+        q("852eb0f5-ab31-4749-81ed-416cdcde3f67", { trap: "x² = 4x gives x = 4, not 0.", faster: "In a chain of one number multiplied under roots, the value is that number." }),
         q("7610ba03-55a9-43f3-96b7-34c6e72e166c", { trap: "The 2 in front is outside the first root. Find the root, then add 2." }),
         q("874b877a-cbd6-4a50-997f-daa78a5a5201", after(numberLine(0, 6.5, [4.47, "2√5"], [5, "5"])), { faster: "The chain is 5, so x² = 25." }),
       ],
@@ -175,7 +175,7 @@ export const CDS_SURDS_INDICES = chapter(
       ],
       exam: [
         idea("Componendo and dividendo", r`\frac{\sqrt A + \sqrt B}{\sqrt A - \sqrt B} = k \;\Rightarrow\; \frac{\sqrt A}{\sqrt B} = \frac{k+1}{k-1}`, ["Then square both sides.", "Do not turn the fraction over.", "Put the answer back to check."], equalParts(["√A", 7 + 3, ""], ["√B", 7 - 3, ""])),
-        q("0f09e98b-2021-4c0d-a6a2-ce1bfc5a8543", after(equalParts(["√(x+20)", 5, ""], ["√(x−1)", 2, ""])), { trap: "The ratio is (7+3) : (7−3), not 7 : 3.", faster: "x = 5: roots 5 and 2, product 10." }),
+        q("0f09e98b-2021-4c0d-a6a2-ce1bfc5a8543", after(equalParts(["√(x+20)", 5, ""], ["√(x−1)", 2, ""])), { trap: "The ratio is (7+3) : (7−3), not 7 : 3.", faster: "x = 5 gives roots 5 and 2, and (5+2)/(5−2) = 7/3. So the product is 10." }),
         q("8566bb80-b4be-491c-a2e9-6cc2a1a9249f", { faster: "Put p = 3: the left side gives x/p = 3/5, so x = 9/5 = 2p²/(p²+1)." }),
         q("14581fd8-723c-4879-80cc-77c4fc969a71", { faster: "Try a = 5, b = 4: x = 1/2, and 4(1/4) − 5 + 4 = 0." }),
         q("5f676286-c9d7-4432-83b6-1123fb61cef7", { faster: r`Move the 2 first: $x - 2 = u^2 + u$ with $u^3 = 2$. Then cube.` }),
@@ -183,8 +183,8 @@ export const CDS_SURDS_INDICES = chapter(
         challenge("6903f289-4fa5-49af-a8e8-16c689aa584e", { faster: "Put y = −x: the product is 1. So x + y = 0." }),
       ],
       close: [
-        wrong("Root of a negative t", r`$t^2 - t - 12 = 0$, so $y = 4$ or $-3$`, "A square root or a power is never negative. Keep 4.", numberLine(-5, 6, [-3, "−3 ✗"], [4, "4 ✓"])),
-        recap("Chain: call it y and square.", "Power in x: put t = a to the x.", r`Componendo: $\frac{k+1}{k-1}$.`, "Sum of roots: isolate, then cube."),
+        wrong("Root of a negative t", r`$t^2 - t - 12 = 0$, so $t = 4$ or $-3$`, "A square root or a power is never negative. Keep 4.", numberLine(-5, 6, [-3, "−3 ✗"], [4, "4 ✓"])),
+        recap("Chain: call it y and square.", "Power in x: put t = a to the x.", r`Componendo: $\frac{k+1}{k-1}$.`, "Cube roots: move the number over, then cube."),
         ...homework("74dec8c6-1d56-4210-88ff-89970baf6638", "1dd318a9-0547-41f7-b5f9-0814204e82a0", "1ddd4d6a-5bb8-41ae-bf01-46b70fc04727", "abdf3b0e-6583-4fd6-9809-a5ef0ecb652d"),
       ],
     },

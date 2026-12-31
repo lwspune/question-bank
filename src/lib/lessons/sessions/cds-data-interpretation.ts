@@ -1,4 +1,4 @@
-import { columns, level, pie } from "../figures";
+import { columns, pie } from "../figures";
 import { withAnswer as after } from "../pictures";
 import { ask, challenge, chapter, homework, idea, q, recap, wrong } from "../write";
 
@@ -63,7 +63,7 @@ export const CDS_DATA_INTERPRETATION = chapter(
       ],
       build: [
         ask("Same rise", "A rise of 200 on 1000 and on 2000. Which is the bigger per cent?", "On 1000: 20% against 10%.", undefined, after(cols(["on 1000", 20], ["on 2000", 10]))),
-        idea("Compare rises", undefined, ["Same rise, smaller base: bigger per cent.", "Check only the years that can win.", "Work out each company apart if asked."], level([["2014", 1000], ["2015", 1200], ["2016", 1500], ["2017", 1800], ["2018", 2000]])),
+        idea("Compare rises", undefined, ["Same rise, smaller base: bigger per cent.", "Check only the years that can win.", "Work out each company apart if asked."], cols(["2014", 1000], ["2015", 1200], ["2016", 1500], ["2017", 1800], ["2018", 2000])),
         q("4960d4ef-c3fc-4793-b588-e07b17fd59f3", { faster: "2014 and 2015 both rise by 2.7. The smaller base wins: 2014." }),
         q("fe5b890d-5c36-498b-ac31-3b273bc30f42", { trap: "A fall is not an increase. Only rises above 15% count." }),
         q("f8b32d9b-64df-445f-b99e-c3082744f3fe", { trap: "Exactly 20% is not greater than 20%." }),
@@ -104,7 +104,7 @@ export const CDS_DATA_INTERPRETATION = chapter(
         ask("Two totals", "27% of 4000 and 27% of 5000. Same count?", "No: 1080 and 1350.", undefined, after(cols(["2019", 1080], ["2020", 1350]))),
         idea("Two charts", r`\text{count} = \text{share} \times \text{total of that chart}`, ["Find counts in each year before comparing.", "Same share, bigger total: more people.", "A chart inside a chart: multiply the shares."], cols(["4000", 800], ["5000", 1100])),
         q("ca140056-476d-4c8f-a8fb-808326c3c994", { faster: r`One State is 15% of S: $S = 160000$, total $= 8$ lakh, B is 15% of it.` }),
-        challenge("478e475a-e70d-46be-88e7-a5afd22ca6a3", { trap: "The total of 8 lakh comes from the last question. P − R is the widest gap." }),
+        challenge("478e475a-e70d-46be-88e7-a5afd22ca6a3", { trap: "The total, 8 lakh, comes from the question before. P − R is the widest gap." }),
       ],
       close: [
         wrong("Percentages across charts", "E is 27% in both years, so its staff did not change.", "The total grew, so E grew from 1080 to 1350: 25%.", cols(["2019", 1080], ["2020", 1350])),

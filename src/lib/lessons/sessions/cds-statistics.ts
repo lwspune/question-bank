@@ -1,4 +1,4 @@
-import { columns, level, numberLine, numbers, squares } from "../figures";
+import { columns, level, numberLine, numbers } from "../figures";
 import { histogram, ogive } from "../geometry";
 import { withAnswer as after } from "../pictures";
 import { ask, challenge, chapter, homework, idea, q, recap, wrong } from "../write";
@@ -32,7 +32,7 @@ export const CDS_STATISTICS = chapter(
       ],
       build: [
         ask("Halfway", "Factors of 12 are 1, 2, 3, 4, 6, 12. The median?", "3.5.", undefined, after(mid([1, 2, 3, 4, 6, 12]))),
-        idea("Change the data", r`\text{median} = \tfrac12 \left(x_{\text{mid 1}} + x_{\text{mid 2}}\right)`, ["Add one below and one above: no change.", "Change a value far from the middle: no change.", "Change a middle value: half as much if there are two."], mid([1, 2, 3, 4, 6, 12])),
+        idea("Change the data", r`\text{median} = \tfrac12 \left(x_{\text{mid 1}} + x_{\text{mid 2}}\right)`, ["Add one below and one above: no change.", "Change a far value, keeping it on its side: no change.", "Change a middle value: half as much if there are two."], mid([1, 2, 3, 4, 6, 12])),
         q("d95becfc-68d6-4140-9cc3-2a4abf8522a0", after(mid([1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120])), { faster: "120 has 16 factors, so take the 8th and 9th: 10 and 12." }),
         q("2ab7bb4c-8fe3-4133-b757-041b05ef623f", after(mid([1, 8, 12, 17, 21, 28, 35, 45, 54, 61])), { trap: "M is 24.5. The question asks for 2M + 5." }),
         q("03f8ad27-accf-40e5-822d-feedb780e281", { faster: "The 5th value is the median and only the 6th to 9th change." }),
@@ -73,13 +73,13 @@ export const CDS_STATISTICS = chapter(
         q("9b9ba690-aec7-4e1a-8c1f-68df97e8c2e4", after(numberLine(8, 22, [10, "10"], [12, "mean"], [20, "20"])), { trap: "b/a = −4 means the mean is between 10 and 20, nearer 10." }),
       ],
       exam: [
-        idea("Gaps from any number", r`\sum (x - A) = n(\bar x - A)`, ["Sum of gaps from A is n times (mean − A).", "Two gap sums give two equations.", "Solve for n, then the mean."], numberLine(-5, 20, [-3, "−3"], [3.75, "mean"], [15, "15"])),
+        idea("Gaps from any number", r`\sum (x - A) = n(\bar x - A)`, ["Sum of gaps from A is n times (mean − A).", "Two gap sums give two equations.", "Solve for n, then the mean."], numberLine(0, 20, [4, "A"], [9, "mean"], [16, "B"])),
         q("a35ac074-e2c8-499d-ad01-1fce221400ed", after(numberLine(-5, 20, [-3, "−3"], [3.75, "mean"], [15, "15"])), { faster: "18n = 144, so n = 8, mean = 15 − 90 ÷ 8." }),
-        q("c77358f0-cf3a-407d-9e66-98703cbffb5b", after(numberLine(44, 52, [46, "46"], [49.5, "mean"])), { faster: "The mean is near 50: −10 is small and +70 is big." }),
+        q("c77358f0-cf3a-407d-9e66-98703cbffb5b", after(numberLine(44, 52, [46, "46"], [49.5, "mean"])), { faster: "The two sums differ by 80 = 4n, so n = 20. The mean is 50 − 10/20 = 49.5." }),
         challenge("9880e69f-ab9b-4ef9-943b-6bdd23a57d6a", { trap: "Find the mean first, ₹26,667. The B workers are also below it." }),
       ],
       close: [
-        wrong("Average of averages", "Boys 75, class 72, 70 boys out of 100: girls 68. In NDA, 32 in 100 chose 68.", "Girls total 7200 − 5250 = 1950, over 30: 65.", numberLine(60, 80, [65, "girls"], [72, "all"], [75, "boys"])),
+        wrong("Average of averages", "Class of 100 averages 72, 70 boys average 75: girls 68. In NDA, 32 in 100 chose 68.", "Girls total 7200 − 5250 = 1950, over 30: 65.", numberLine(60, 80, [65, "girls"], [72, "all"], [75, "boys"])),
         recap("Total = number × mean.", "Shift and scale carry to the mean.", "Combine totals, not means.", "Gaps from the mean add to 0."),
         ...homework("8dd878b0-87be-4598-ba02-aa8c955b893d", "1c570a99-0043-49de-9ce8-d497087641ca"),
       ],
@@ -92,7 +92,7 @@ export const CDS_STATISTICS = chapter(
         ask("Running total", "Frequencies 4, 8, 6, 2. Running totals?", "4, 12, 18, 20.", undefined, after(ogive(bounds, counts))),
       ],
       basic: [
-        ask("Which class?", "In the table above, 20 values. Which class holds the 10th?", "10 to 20.", "The total passes 10 there.", after(histogram(bounds, counts, { mark: 1 }))),
+        ask("Which class?", "Classes 0–10, 10–20, 20–30, 30–40 have 4, 8, 6, 2 values. Which holds the 10th?", "10 to 20.", "The total passes 10 there.", after(histogram(bounds, counts, { mark: 1 }))),
         idea("Mean of a table", r`\bar x = \frac{\sum f m}{\sum f}`, ["m is the middle of each class.", "Multiply by f, add, divide by total f.", "Missing frequency: set the formula to the given mean."], histogram(bounds, counts)),
         q("1e6e87cf-5f08-4a94-a17b-d1c89bd48ead", { trap: "Divide by the sum of f, 36, not by 5 classes.", faster: "Guess 14 and add the gaps: Σf(x − 14) is −22, so 14 − 22/36." }),
         q("0ef97c27-c6fd-414f-a8d4-791ea05e4f99", { trap: "These are 'more than' totals: subtract neighbours to get each class." }),
@@ -100,14 +100,14 @@ export const CDS_STATISTICS = chapter(
       ],
       build: [
         idea("Median of a table", r`\text{Median} = l + \frac{\frac N2 - cf}{f} \times h`, ["l: lower edge of the median class.", "cf: total before it.", "Classes 45–53 and 54–62 start at 44.5."], ogive(bounds, counts)),
-        q("8f3e6078-c821-4d3b-8091-90ad43296fdc", after(histogram([0, 20, 40, 60, 80, 100], [17, 28, 32, 24, 19])), { faster: "Take 50 as the guess: gaps −40, −20, 0, +20 f, +40 must add to 0." }),
+        q("8f3e6078-c821-4d3b-8091-90ad43296fdc", after(histogram([0, 20, 40, 60, 80, 100], [17, 28, 32, 24, 19])), { faster: "Gaps from 50 times f must add to 0: −680 − 560 + 20f + 760 = 0." }),
         q("af6346b9-c06f-471e-9bbf-eaf7960008e7", after(histogram([0, 10, 20, 30, 40], [10, 25, 20, 45])), { faster: "x + y = 70. Put the options: only 25, 45 gives mean 25." }),
         q("14087f15-222e-4dde-85fa-d3c335389330", { faster: "Take the gaps from 3520 in units of 100: they must add to 0." }),
         q("0547b07d-7619-4904-8346-b938803a5c5e", { trap: "Use k = 15 from the item before. N is 50.", faster: "Median is in 3050 to 3550: 3050 + 10/15 × 500." }),
       ],
       exam: [
         q("5498765c-f947-4d15-8300-4ab6904e2977", { trap: "The classes are 45 to 53: start at 44.5, not 45." }),
-        ask("Half the total", "Less than 20 is 30 and less than 50 is 55 + k. Median 24 is in which class?", "20 to 30.", undefined, after(ogive([0, 10, 20, 30, 40, 50], [5, 25, 25, 18, 7]))),
+        ask("Half the total", "Less than 20 is 30 and less than 50 is 55 + k. Median 24 is in which class?", "20 to 30.", undefined, after(numberLine(10, 40, [20, "20"], [24, "median"], [30, "30"]))),
         q("9f3d7837-952e-4b4e-939c-36b6f44fab84", { faster: "Put k = 25: N = 80, 40th value, 20 + 10/25 × 10 = 24." }),
         q("a6f6fc40-7033-4fbb-88a1-5b5df786976f", after(histogram([0, 10, 20, 30, 40, 50], [5, 25, 25, 18, 7])), { trap: "Take the differences of the 'less than' totals first." }),
       ],
@@ -122,13 +122,13 @@ export const CDS_STATISTICS = chapter(
       goal: "Find the mode of a table and match each average and graph to its use.",
       recall: [
         ask("Most often", "2, 3, 3, 5, 7. The mode?", "3.", undefined, after(numbers(["2", "3", "3", "5", "7"], (v) => v === "3"))),
-        ask("Tallest bar", "Which class holds the mode: 0–10, 10–20, 20–30, 30–40?", "The one with the biggest frequency, 10–20.", undefined, after(histogram(bounds, counts, { mark: 1 }))),
+        ask("Tallest bar", "0–10, 10–20, 20–30, 30–40 have 4, 8, 6, 2 values. Which class holds the mode?", "10–20: it has the biggest frequency.", undefined, after(histogram(bounds, counts, { mark: 1 }))),
       ],
       basic: [
         ask("Shoes", "A shop sells sizes 7, 8, 8, 8, 9. Which average tells it what to stock?", "The mode, 8.", undefined, after(cols(["7", 1], ["8", 3], ["9", 1]))),
-        idea("Mode of a table", r`\text{Mode} = l + \frac{f_1 - f_0}{2 f_1 - f_0 - f_2} \times h`, ["f₁: tallest class. f₀ before it, f₂ after.", "Equal neighbours: mode is the middle.", "Mode = 3 median − 2 mean for skewed data."], histogram(bounds, [4, 15, 10, 3], { mark: 1 })),
-        q("240c80d2-12d6-4fd3-a4c8-82d09a8bcf81", after(histogram([0, 10, 20, 30, 40, 50], [4, 8, 15, 10, 3], { mark: 2 })), { faster: "15 is tallest, and 10 is taller than 8: the mode leans right of 25." }),
-        q("4a0cc2b2-4d47-42f0-8eca-c9827c964210", { faster: "Modal class 60 to 90. The mode is below 75 as 5 > 4." }),
+        idea("Mode of a table", r`\text{Mode} = l + \frac{f_1 - f_0}{2 f_1 - f_0 - f_2} \times h`, ["f₁: tallest class. f₀ before it, f₂ after.", "Equal neighbours: mode is the middle.", "Roughly, mode = 3 median − 2 mean."], histogram(bounds, [4, 15, 10, 3], { mark: 1 })),
+        q("240c80d2-12d6-4fd3-a4c8-82d09a8bcf81", after(histogram([0, 10, 20, 30, 40, 50], [4, 8, 15, 10, 3], { mark: 2 })), { faster: "The two drops are 15 − 8 = 7 and 15 − 10 = 5. Mode = 20 + 7/12 of 10." }),
+        q("4a0cc2b2-4d47-42f0-8eca-c9827c964210", { faster: "Class 60 to 90. The left side, 5, beats the right, 4: mode below 75, above 60." }),
         q("9e8d1673-b846-4a60-86a1-7b5c232cf41e", { trap: "Use boundaries: the class starts at 44.5." }),
         q("a82d215f-4980-4977-bfa5-72e42e254047", { trap: "Find median and mode from the same table first, then 7(Q − P)." }),
       ],
@@ -138,7 +138,7 @@ export const CDS_STATISTICS = chapter(
         q("b5b867bb-4de5-4091-87f0-e03664465d87", { faster: "3 × 220 − 2 × 270 = 120." }),
         q("3cf77ade-7ab4-4b6d-8ed0-9118a0bd7e6c", { faster: "The median is read on the ogive. Only that pair says graphical for the median." }),
         q("62fce456-63cb-4876-867f-71d658ae6429", { faster: "The median needs only the middle class, so open ends do not matter." }),
-        q("c8806df5-92bc-4e32-bfd2-98a26762e883", { trap: "Density is frequency ÷ width, not ÷ midpoint. 30 ÷ 5 = 6." }),
+        q("c8806df5-92bc-4e32-bfd2-98a26762e883", { trap: "Divide by the width, 5, not by a class limit: 30 ÷ 10 = 3 is offered." }),
       ],
       exam: [
         q("ab13be14-0c69-4ecc-b6c7-307be436077f", after(numberLine(8, 17, [10, "10"], [15, "15"]))),

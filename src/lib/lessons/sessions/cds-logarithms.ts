@@ -28,7 +28,7 @@ export const CDS_LOGARITHMS = chapter(
         ask("Read it backwards", r`$\log_2 16$ means: 2 to what power is 16?`, "4.", undefined, after(powers(3))),
         idea("The meaning and the three laws", r`\log_b N = k \iff b^k = N`, [r`$\log ab = \log a + \log b$`, r`$\log \frac ab = \log a - \log b$`, r`$\log a^n = n \log a$`, "With no base written, take base 10."], adds()),
         q("d8d73420-7c85-4596-81ca-d30c8b0a74f4", { trap: "log x² is 2 log x, so the left side is 3 log x.", faster: r`Take $t = \log x$: $t + 2t = 2t + 1$, so $t = 1$.` }),
-        q("33a921d2-3449-4d0f-9872-b23db2736b12", { faster: "Write every number with 2s and 5s. The 10s come out to 18." }),
+        q("33a921d2-3449-4d0f-9872-b23db2736b12", { faster: "Write every number with 2s and 5s. All together they make 10 to the 18." }),
         q("14cecc9f-53fe-408d-b652-0e6b5b21b9f3", after(bars(["log 8000", [[3.9031, "3.9031"]]], ["log 600", [[2.7782, "2.7782"]]])), { trap: "8000 is 8 × 1000: add 3. 600 is 6 × 100: add 2.", faster: "Whole parts 3 and 2 give 5, then add 0.9031 and 0.7782." }),
       ],
       build: [
@@ -68,7 +68,7 @@ export const CDS_LOGARITHMS = chapter(
       ],
       build: [
         ask("Many zeros", r`$10^{-3} = 0.001$. How many zeros after the point?`, "2.", undefined, after(numbers(["0", ".", "0", "0", "1"], (_, i) => i === 2 || i === 3))),
-        idea("Zeros after the point", r`\log N = -m.f \Rightarrow m \text{ zeros}`, ["Find the log. It is negative.", "The number sits between two powers of ten.", "The zeros are the whole part of the minus log."], numberLine(-4, 0, [-3, "0.001"], [-2, "0.01"], [-1, "0.1"])),
+        idea("Zeros after the point", r`\log N = -m.f \Rightarrow m \text{ zeros}`, ["Find the log. It is negative.", "The number sits between two powers of ten.", "The zeros are the whole part of the minus log.", "If the minus log is already whole, take 1 away."], numberLine(-4, 0, [-3, "0.001"], [-2, "0.01"], [-1, "0.1"])),
         q("72985b99-e55e-4d7a-93d2-e91d3412c089", after(read("−17.47", "zeros", "17")), { trap: "−17.47 gives 17 zeros, not 18: the first digit is in place 18.", faster: "25 × 0.699 = 17.47." }),
         q("03c5a95b-7674-42e1-92b7-e45170b0c9fd", after(read("−301.03", "zeros", "301")), { faster: r`$1000 \times 0.30103 = 301.03$.` }),
         q("acb6bdbc-653b-473c-bbcc-bad5506757c2", { trap: "60 = 2 × 3 × 10: add the logs before multiplying by 60.", faster: "60 × 1.778 = 106.68, so 107." }),

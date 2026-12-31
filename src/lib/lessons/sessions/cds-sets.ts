@@ -1,4 +1,4 @@
-import { numbers, squares, venn } from "../figures";
+import { numbers, venn } from "../figures";
 import { withAnswer as after } from "../pictures";
 import { venn3 } from "../setsFigures";
 import { ask, challenge, chapter, homework, idea, q, recap, wrong } from "../write";
@@ -9,7 +9,8 @@ const list = (values: string[], mark: number[] = []) => numbers(values, (_, i) =
 /** Pass and fail in two subjects, out of 100. */
 const two = (a: string, onlyA: number, both: number, b: string, onlyB: number, none: number, unit = "%") => venn([a, onlyA], both, [b, onlyB], none, unit);
 const exam = () => venn3(["Physics", "Biology", "Chemistry"], { a: 11, b: 6, c: 6, ab: 21, ac: 26, bc: 24, all: 4 }, 2, "%");
-const tests = () => venn3(["English", "Hindi", "Maths"], { a: 30, b: 75, c: 50, ab: 10, ac: 12, bc: 12, all: 5 }, 306);
+/** A small example with its own numbers, so no picture answers a later question. */
+const sample = () => venn3(["Physics", "Biology", "Chemistry"], { a: 10, b: 8, c: 7, ab: 14, ac: 9, bc: 5, all: 6 }, 3);
 
 /** CDS Sets. From /notes/cds-maths/sets and the past questions. */
 export const CDS_SETS = chapter(
@@ -43,7 +44,7 @@ export const CDS_SETS = chapter(
         idea("Passed in both", r`\text{passed in both} = 100 - \text{failed in at least one}`, ["First join the two failed sets.", "Then take the union from 100.", "Do not take only 'both failed' from 100."], two("Fail 1", 15, 20, "Fail 2", 25, 40)),
         q("034f3103-651a-4d79-a68a-181ec734a237", after(two("Hindi", 15, 20, "English", 25, 40)), { trap: "20% is failed in both. Passed in both is outside both circles: 40." }),
         q("6f378ca7-e0d3-4f45-805f-67004c3edb2a", after(two("English", 35, 17, "Maths", 25, 23)), { faster: "52 + 42 − 17 = 77, so 23 passed." }),
-        q("36dacc32-12c5-465f-b317-a50252b0e4e5", after(two("Tea", 50, 25, "Coffee", 25, 100, "")), { trap: "n is in the tea group and in the coffee group. Count it once: 6n − n + 4n = 8n." }),
+        q("36dacc32-12c5-465f-b317-a50252b0e4e5", after(two("Tea", 50, 25, "Coffee", 25, 100, "")), { trap: "n is in the tea group and in the coffee group. Count it once: 5n − n + 4n = 8n." }),
       ],
       close: [
         wrong("Proper and non-empty", r`Non-empty proper subsets of $\{1,2,3\}$: 7. In NDA, 54 in 100 chose 7.`, "Take away the empty set AND the set itself: 6.", subsets((i) => i > 0 && i < 7)),
@@ -59,14 +60,14 @@ export const CDS_SETS = chapter(
         ask("Only one", "In that picture, how many are in exactly one?", "25.", undefined, after(two("A", 15, 5, "B", 10, 0, ""))),
       ],
       basic: [
-        ask("Start in the middle", "Three circles. 4 are in all three, 25 are in Physics and Biology. How many are in P and B only?", "25 − 4 = 21.", undefined, after(exam())),
-        idea("Fill from the centre", r`\text{only two} = \text{pair} - \text{all three}`, ["First the centre.", "Then each pair minus the centre.", "Then each single minus its three parts."], exam()),
+        ask("Start in the middle", "Three circles. 6 are in all three, 20 are in Physics and Biology. How many are in P and B only?", "20 − 6 = 14.", undefined, after(sample())),
+        idea("Fill from the centre", r`\text{only two} = \text{pair} - \text{all three}`, ["First the centre.", "Then each pair minus the centre.", "Then each single minus its three parts."], sample()),
         q("5d86fd68-1aad-47a3-a71a-e986048896d4", { trap: "No one takes tea and milk, so all three is 0.", faster: "Tea + coffee − both = 120. Milk only = 150 − 120." }),
         q("b394c790-7272-4ff6-9130-6d3474aac87d", after(venn3(["English", "Hindi", "Sanskrit"], { a: 30, b: 20, c: 10, ab: 0, ac: 0, bc: 0, all: 100 }, 0)), { faster: "Extra counts: 360 − 160 = 200. Each all-three student adds 2." }),
       ],
       build: [
         ask("Exactly one", "100 students all like some game. 30 like all three and nobody likes just two. How many like just one?", "70.", undefined, after(venn3(["A", "B", "C"], { a: 30, b: 20, c: 20, ab: 0, ac: 0, bc: 0, all: 30 }, 0))),
-        idea("The counting rules", r`\text{at least two} = \sum\text{pairs} - 2x`, ["x is the number in all three.", "Exactly two = pairs − 3x.", "Exactly one = singles − 2 pairs + 3x."], exam()),
+        idea("The counting rules", r`\text{at least two} = \sum\text{pairs} - 2x`, ["x is the number in all three.", "Exactly two = pairs − 3x.", "Exactly one = singles − 2 pairs + 3x."], sample()),
         q("f127a690-2415-4bae-8af1-cfa6bdf61d93", after(exam()), { trap: "The 2% failed everything, so the union is 98, not 100.", faster: "98 = 177 − 83 + x, so x = 4." }),
         q("de33068a-8d40-4023-98dc-c12651fb3cd9", after(exam()), { faster: "177 − 2 × 83 + 3 × 4 = 23." }),
         q("e380cfb7-064d-47e8-8b56-269c18423422", after(exam()), { trap: "Turn % into students at the end. 75% of 360 is 270.", faster: "83 − 2 × 4 = 75%." }),
