@@ -46,11 +46,12 @@ describe("the student's choices in V's chat (2026-12-30)", () => {
     expect(COMEBACK_LATER_REPLY).toBe("No problem. Ask me anything when you are ready.");
   });
 
-  it("draws all eight places with the same right-hand choices", () => {
+  it("draws all eleven places with the same right-hand choices", () => {
     const read = (f: string) => readFileSync(`src/components/chat/${f}.tsx`, "utf8");
     const uses = (f: string) => (read(f).match(/<VReplyChoices/g) ?? []).length;
-    // Try it first, How did you get it, the slip, after a hint, which chapter.
-    expect(uses("ChatWidget")).toBe(5);
+    // Try it first, How did you get it, the slip, after a hint, which chapter, and V knows the screen (0400):
+    // is it this one, not this question, which one.
+    expect(uses("ChatWidget")).toBe(8);
     expect(uses("VBasicsCheck")).toBe(1);
     expect(uses("VComeBackCard")).toBe(1);
     // How's your study going, and its chapters.
