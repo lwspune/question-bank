@@ -1,0 +1,22 @@
+import type { LessonSession } from "./types";
+import { AFCAT_SPEED_1 } from "./sessions/afcat-speed-1";
+
+/** Every class session, in teaching order within its chapter. */
+export const LESSON_SESSIONS: readonly LessonSession[] = [AFCAT_SPEED_1];
+
+export function findSession(slug: string): LessonSession | null {
+  return LESSON_SESSIONS.find((s) => s.slug === slug) ?? null;
+}
+
+export type ChapterSessions = { key: string; exam: string; subject: string; chapter: string; sessions: LessonSession[] };
+
+export function sessionsByChapter(): ChapterSessions[] {
+  const groups = new Map<string, ChapterSessions>();
+  for (const s of LESSON_SESSIONS) {
+    const key = `${s.exam}|${s.subject}|${s.chapter}`;
+    const g = groups.get(key) ?? { key, exam: s.exam, subject: s.subject, chapter: s.chapter, sessions: [] };
+    g.sessions.push(s);
+    groups.set(key, g);
+  }
+  return [...groups.values()];
+}

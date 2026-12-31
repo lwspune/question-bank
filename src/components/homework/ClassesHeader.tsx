@@ -1,12 +1,12 @@
 import TabStrip from "@/components/TabStrip";
 
-/** The top of the two teacher pages that belong together: the batches, and the
- *  homework set for them. One title, one row of tabs, one main button. */
+/** The top of the teacher pages that belong together: the batches, the homework
+ *  set for them, and the class slides. One title, one row of tabs, one main button. */
 export default function ClassesHeader({
   active,
   children,
 }: {
-  active: "batches" | "homework";
+  active: "batches" | "homework" | "lessons";
   /** The page's main button. */
   children?: React.ReactNode;
 }) {
@@ -23,6 +23,7 @@ export default function ClassesHeader({
           tabs={[
             { key: "batches", label: "Batches", href: "/dashboard/batches" },
             { key: "homework", label: "Homework", href: "/dashboard/homework" },
+            { key: "lessons", label: "Class slides", href: "/dashboard/lessons" },
           ]}
         />
       </div>
