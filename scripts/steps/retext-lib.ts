@@ -54,7 +54,7 @@ export function retextProblems(old: StoredStepSet, texts: readonly string[], ctx
   return out;
 }
 
-const bare = (t: string) => t.toLowerCase().replace(/[td]frac/g, "frac").replace(/\\(?:left|right|[()[\],;:! ])|\s/g, "");
+const bare = (t: string) => t.toLowerCase().replace(/[td]frac/g, "frac").replace(/frac\s*(\d)\s*(\d)/g, "frac{$1}{$2}").replace(/\\(?:left|right|[()[\],;:! ])|\s/g, "");
 const words = (t: string) => new Set(t.toLowerCase().replace(/\\[a-z]+/g, " ").match(/\d+(?:\.\d+)?|[a-z]{2,}/g) ?? []);
 
 /**

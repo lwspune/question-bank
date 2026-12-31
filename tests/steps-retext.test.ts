@@ -48,6 +48,7 @@ describe("lateAnswers", () => {
     const late = ["We need the formula for kinetic energy.", "\\(K = \\frac{1}{2}mv^2\\). Now square the speed.", "\\(v^2 = 9\\ m^2/s^2\\), so \\(K = 9\\) J."];
     expect(lateAnswers(old, late, ctx.bank)).toEqual([1, 2]);
   });
+  it("reads \\frac12 as \\frac{1}{2}", () => expect(lateAnswers(old, ["\\(K=\\frac12mv^2\\).", GOOD[1], GOOD[2]], ctx.bank)).toEqual([]));
   it("passes steps that state their own check's answer", () => expect(lateAnswers(old, GOOD, ctx.bank)).toEqual([]));
 });
 
