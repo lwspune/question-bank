@@ -90,6 +90,7 @@ export default function ChatLauncher() {
         tucked={tucked}
         badge={null}
         aboveCart={placement.aboveCart}
+        aboveBar={placement.aboveBar}
         onClick={() => begin((seq) => ({ kind: "open", seq }))}
         onWarm={warm}
       >

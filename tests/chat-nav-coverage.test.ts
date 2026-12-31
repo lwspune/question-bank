@@ -25,6 +25,7 @@ const APP = join(process.cwd(), "src", "app");
 
 /** V learns these addresses from a generated part of its facts, not NAV_FACTS. */
 const BUILT_ELSEWHERE: Record<string, string> = {
+  study: "Study with V: V is told while its switch is on (STUDY_V_FACT, lib/study/core)",
   exams: "every exam's EXAMS line links /exams/<slug> (facts.ts buildExamFacts)",
 };
 

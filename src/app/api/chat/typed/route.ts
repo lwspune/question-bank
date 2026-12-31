@@ -55,6 +55,7 @@ import { checkForReply, checksOn, replyChecksOn, resolveStoredCheck, type ReplyC
 import { storedChecks, type StepCheck, type StepSet } from "@/lib/steps/core";
 import { loadFreshSteps } from "@/lib/steps/service";
 import { basicsCheckOn, isCareless, wantsExplanation } from "@/lib/basics/check";
+import { studyOn } from "@/lib/study/core";
 import { loadBasicsNote } from "@/lib/basics/checkQuery";
 import { getBasicsOffer } from "@/lib/basics/checkService";
 import type { Basic } from "@/lib/basics/plan";
@@ -668,6 +669,7 @@ export async function POST(request: NextRequest) {
             stepByStep: settings.stepByStep,
             basicsCheck: basicsCheckOn(settings),
             knowsScreen: settings.knowsScreen && settings.explainEnabled,
+            studyLesson: studyOn(settings),
             // Not under a photo or a reply: those say what the message is about.
             screen: onScreen && !photo && !replyTarget ? { id: onScreen.id, chose: onScreen.chose } : null,
             pageNotes,

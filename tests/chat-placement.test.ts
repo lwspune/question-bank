@@ -75,4 +75,10 @@ describe("vPlacement", () => {
     expect(vPlacement("/dashboard/papers/abc-123", { hydrated: true, count: 3 }).aboveCart).toBe(false);
     expect(vPlacement("/drill", { hydrated: true, count: 3 }).aboveCart).toBe(false);
   });
+
+  it("keeps V on /study, lifted over the lesson's own bottom bar, with no cart pill there (2026-12-31)", () => {
+    expect(siteCartPillShown("/study")).toBe(false);
+    expect(vPlacement("/study", { hydrated: true, count: 3 })).toEqual({ hidden: false, aboveCart: false, aboveBar: true });
+    expect(vPlacement("/studying", empty).aboveBar).toBeUndefined();
+  });
 });

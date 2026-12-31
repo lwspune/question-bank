@@ -15,6 +15,9 @@ const WELCOME = /^\/welcome\/?$/;
 // the other games' controls. The /play hub keeps V.
 const PLAY_GAME = /^\/play\/[^/]+\/?$/;
 
+// Study with V (2026-12-31): the student may ask V anything during a lesson, so V stays.
+const STUDY = /^\/study\/?$/;
+
 // The paper editor: staff build the paper there, and its cards hide the + too.
 const PAPER_EDITOR = /^\/dashboard\/papers\/[^/]+\/?$/;
 
@@ -25,7 +28,7 @@ const PAPER_EDITOR = /^\/dashboard\/papers\/[^/]+\/?$/;
  */
 export function siteCartPillShown(pathname: string): boolean {
   if (pathname === "/browse") return false;
-  return !(MOCK_RUNNER.test(pathname) || DRILL.test(pathname) || WELCOME.test(pathname) || PLAY_GAME.test(pathname) || PAPER_EDITOR.test(pathname));
+  return !(MOCK_RUNNER.test(pathname) || DRILL.test(pathname) || WELCOME.test(pathname) || PLAY_GAME.test(pathname) || PAPER_EDITOR.test(pathname) || STUDY.test(pathname));
 }
 
 export type CartState = { hydrated: boolean; count: number };
@@ -36,6 +39,8 @@ export type VPlacement = {
   hidden: boolean;
   /** A cart pill owns the same corner; V sits above it while it shows. */
   aboveCart: boolean;
+  /** The lesson's Next bar has the bottom edge on /study; V sits above it. */
+  aboveBar?: true;
 };
 
 export function vPlacement(pathname: string, cart: CartState): VPlacement {
@@ -44,5 +49,5 @@ export function vPlacement(pathname: string, cart: CartState): VPlacement {
   // renders nothing): /browse's own pill, or the site-wide one elsewhere.
   const pillHere = pathname === "/browse" || siteCartPillShown(pathname);
   const aboveCart = pillHere && cart.hydrated && cart.count > 0;
-  return { hidden, aboveCart };
+  return STUDY.test(pathname) ? { hidden, aboveCart, aboveBar: true } : { hidden, aboveCart };
 }

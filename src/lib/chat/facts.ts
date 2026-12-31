@@ -28,6 +28,7 @@ import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
 import { BASICS_V_FACT } from "@/lib/basics/plan";
 import { BASICS_CHECK_V_FACT } from "@/lib/basics/check";
 import { SCREEN_V_FACT, screenLine } from "./onScreen";
+import { STUDY_V_FACT } from "@/lib/study/core";
 import { DIAGNOSE_V_FACT } from "@/lib/diagnose/pilots";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
@@ -532,6 +533,8 @@ export type ChatFacts = {
   basicsCheck?: boolean;
   /** V knows what is on the screen (chat_settings.knows_screen, 0400, lib/chat/onScreen). */
   knowsScreen?: boolean;
+  /** Study with V (chat_settings.study_lesson, 0401, lib/study). */
+  studyLesson?: boolean;
   /** The checks switch is on (chat_settings.check_as_it_goes, 0373): rule 7 says how V writes one, for every student
    *  (one cache); a reply without a check says so after the cache mark (buildSystemTail checksOff). */
   checks?: boolean;
@@ -734,7 +737,7 @@ PASSES ON SALE
 ${planBlock}${passRulesBlock}
 
 WHERE THINGS ARE
-${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.comeBack ? `\n${COMEBACK_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}${facts.basicsCheck && facts.site !== "intl" ? `\n${BASICS_CHECK_V_FACT}` : ""}${facts.knowsScreen ? `\n${SCREEN_V_FACT}` : ""}
+${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.comeBack ? `\n${COMEBACK_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}${facts.basicsCheck && facts.site !== "intl" ? `\n${BASICS_CHECK_V_FACT}` : ""}${facts.knowsScreen ? `\n${SCREEN_V_FACT}` : ""}${facts.studyLesson && facts.site !== "intl" ? `\n${STUDY_V_FACT}` : ""}
 
 STRATEGY GUIDES
 ${guideBlock}

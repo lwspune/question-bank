@@ -93,6 +93,8 @@ import {
   V_ASK_FIRST_TYPED_KEEP_PCT,
   V_BASICS_DONE_KEEP_PCT,
   V_BASICS_YES_KEEP_PCT,
+  STUDY_FINISH_KEEP_PCT,
+  STUDY_RECALL_KEEP_PCT,
   V_SCREEN_TAP_KEEP_PCT,
   V_SCREEN_WRONG_MAX_PCT,
   V_SLIP_ANSWER_KEEP_PCT,
@@ -1249,6 +1251,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/basics-check-readout.sql: keep the
             offer if {V_BASICS_YES_KEEP_PCT}%+ of the students offered say Yes, {V_BASICS_DONE_KEEP_PCT}%+ of checks started are
             finished, and explanations after a check are marked understood at least as often as those after Not now.
+          </p>
+        );
+      case "study-with-v":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/study-readout.sql: keep it if{" "}
+            {STUDY_FINISH_KEEP_PCT}%+ of the lessons started are finished within a day and {STUDY_RECALL_KEEP_PCT}%+ of the later
+            day&apos;s questions are answered right.
           </p>
         );
       case "v-knows-screen":

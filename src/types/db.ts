@@ -1127,6 +1127,7 @@ export type Database = {
           remember_slip: boolean
           step_by_step: boolean
           student_brief: string
+          study_lesson: boolean
           try_first: boolean
           updated_at: string
         }
@@ -1153,6 +1154,7 @@ export type Database = {
           remember_slip?: boolean
           step_by_step?: boolean
           student_brief?: string
+          study_lesson?: boolean
           try_first?: boolean
           updated_at?: string
         }
@@ -1178,6 +1180,7 @@ export type Database = {
           remember_slip?: boolean
           step_by_step?: boolean
           student_brief?: string
+          study_lesson?: boolean
           try_first?: boolean
           updated_at?: string
         }
@@ -8444,6 +8447,76 @@ export type Database = {
           },
         ]
       }
+      v_lessons: {
+        Row: {
+          chapter_id: string
+          checks: Json
+          dropped_at: string | null
+          finished_at: string | null
+          fix_id: string | null
+          id: string
+          ideas: string[] | null
+          learnt_at: string | null
+          minutes: number
+          practice: Json
+          recall_id: string | null
+          started_at: string
+          user_id: string
+        }
+        Insert: {
+          chapter_id: string
+          checks: Json
+          dropped_at?: string | null
+          finished_at?: string | null
+          fix_id?: string | null
+          id?: string
+          ideas?: string[] | null
+          learnt_at?: string | null
+          minutes: number
+          practice?: Json
+          recall_id?: string | null
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          chapter_id?: string
+          checks?: Json
+          dropped_at?: string | null
+          finished_at?: string | null
+          fix_id?: string | null
+          id?: string
+          ideas?: string[] | null
+          learnt_at?: string | null
+          minutes?: number
+          practice?: Json
+          recall_id?: string | null
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "v_lessons_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "chapters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_lessons_fix_id_fkey"
+            columns: ["fix_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_lessons_recall_id_fkey"
+            columns: ["recall_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_photos: {
         Row: {
           created_at: string
@@ -9158,6 +9231,16 @@ export type Database = {
           p_weeks: number
         }
         Returns: Json
+      }
+      get_lesson_questions: {
+        Args: { p_chapter: string; p_concepts: string[]; p_topics: string[] }
+        Returns: {
+          difficulty: string
+          idea: string
+          question_id: string
+          rank: number
+          written: boolean
+        }[]
       }
       get_my_chapter_answers: {
         Args: {

@@ -21,6 +21,8 @@ import type { NoticedLine } from "@/lib/me/noticed";
 import { headers } from "next/headers";
 import { readCountry } from "@/lib/acquisition/country";
 import { isIntlHost } from "@/lib/sites/intl";
+import { studyOn, type HomeStudy } from "@/lib/study/core";
+import { homeStudy } from "@/lib/study/service";
 import MeView from "./MeView";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +51,7 @@ export default async function MePage() {
   const focusExam = readFocusExam(db, user.id);
   // One read of V's switches for the noticed card and the comeback offer (never throws: defaults on failure).
   const chatSettings = readChatSettings(createSupabaseAdminClient());
-  const [, , data, pulse, noticed, back] = await Promise.all([
+  const [, , data, pulse, noticed, back, study] = await Promise.all([
     // The once-a-day view records go alongside the reads, not before them.
     logActivityOnce(db, user.id, surfaceViewedEvent(user.id, "me", now)),
     // "On the site today": /api/me/pulse writes it, and with the pulse built
@@ -78,6 +80,8 @@ export default async function MePage() {
     readNoticed(),
     // Back to basics (2026-12-30, 0398), behind the same page's switches.
     readBack(),
+    // Study with V (2026-12-31, 0401), behind the same page's switches; www only.
+    readStudy(),
   ]);
 
   async function readBack(): Promise<BackChapter[]> {
@@ -92,6 +96,22 @@ export default async function MePage() {
     } catch (e: unknown) {
       console.error("me back to basics failed", e instanceof Error ? e.message : e);
       return [];
+    }
+  }
+
+  async function readStudy(): Promise<HomeStudy | null> {
+    try {
+      if (!studyOn(await chatSettings) || isIntlHost((await headers()).get("host"))) return null;
+      const [own, exam] = await Promise.all([ladder, focusExam]);
+      const found = await homeStudy(db, user!.id, own.due, exam, now);
+      if (found) {
+        const view = surfaceViewedEvent(user!.id, "study", now);
+        await logActivityOnce(db, user!.id, { ...view, dedupeKey: `${view.dedupeKey}:home:${found.kind}`, metadata: { ...view.metadata, action: `home_${found.kind}` } });
+      }
+      return found;
+    } catch (e: unknown) {
+      console.error("me study with v failed", e instanceof Error ? e.message : e);
+      return null;
     }
   }
 
@@ -110,7 +130,7 @@ export default async function MePage() {
     <>
       <AppHeader />
       <main className="mx-auto max-w-4xl space-y-6 px-4 pb-24 pt-6 sm:space-y-8 sm:px-6 sm:py-8">
-        <MeView data={data} vapidKey={process.env.VAPID_PUBLIC_KEY ?? ""} initialPulse={pulse} noticed={noticed} back={back} />
+        <MeView data={data} vapidKey={process.env.VAPID_PUBLIC_KEY ?? ""} initialPulse={pulse} noticed={noticed} back={back} study={study} />
       </main>
     </>
   );

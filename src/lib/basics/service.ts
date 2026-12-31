@@ -12,7 +12,8 @@ import { loadBasicsPlan, loadCommonBasics } from "./query";
 import type { BasicsPlan } from "./plan";
 
 const DAY_SECONDS = 86_400;
-const commonBasicsCached = unstable_cache((chapterId: string) => loadCommonBasics(createSupabaseAdminClient(), chapterId), ["chapter-basics"], {
+/** A chapter's shared basics, read once a day. */
+export const commonBasicsCached = unstable_cache((chapterId: string) => loadCommonBasics(createSupabaseAdminClient(), chapterId), ["chapter-basics"], {
   revalidate: DAY_SECONDS,
 });
 
@@ -21,13 +22,19 @@ const commonBasicsCached = unstable_cache((chapterId: string) => loadCommonBasic
  * (`drillable` is their drill pool). Null when there is none, or on a failed
  * read: Fix your mistakes then works as it did.
  */
-export async function getBasicsPlan(userId: string, chapterId: string, drillable: readonly DueQuestion[], now: Date): Promise<BasicsPlan | null> {
+export async function getBasicsPlan(
+  userId: string,
+  chapterId: string,
+  drillable: readonly DueQuestion[],
+  now: Date,
+  o: { skipToday?: boolean } = {}
+): Promise<BasicsPlan | null> {
   const here = drillable.filter((q) => q.chapterId === chapterId);
   // Subjects without step-by-step solutions cost no read.
   if (!here.length || !here[0].exam || !stepsEligible(here[0].exam, here[0].subject)) return null;
   const waiting = [...here].sort((a, b) => (a.lastWrongAt < b.lastWrongAt ? 1 : a.lastWrongAt > b.lastWrongAt ? -1 : 0)).map((q) => q.questionId);
   try {
-    return await loadBasicsPlan(createSupabaseAdminClient(), { userId, chapterId, waiting, now, common: commonBasicsCached });
+    return await loadBasicsPlan(createSupabaseAdminClient(), { userId, chapterId, waiting, now, common: commonBasicsCached, ...o });
   } catch (e) {
     console.error("basics plan failed", e instanceof Error ? e.message : e);
     return null;

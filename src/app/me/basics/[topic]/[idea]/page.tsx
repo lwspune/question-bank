@@ -3,10 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
-import RichText from "@/components/math/RichText";
-import KatexRenderer from "@/components/math/KatexRenderer";
-import FormulaBlock from "@/app/notes/_components/FormulaBlock";
-import ReferenceTableBlock from "@/app/notes/_components/ReferenceTableBlock";
+import IdeaNote from "@/components/basics/IdeaNote";
 import { getSessionUser } from "@/lib/auth";
 import { logActivityOnce } from "@/lib/activity/service";
 import { surfaceViewedEvent } from "@/lib/activity/views";
@@ -45,7 +42,6 @@ export default async function BackIdeaPage(props: { params: Promise<{ topic: str
     metadata: { ...view.metadata, action: "idea", concept },
   });
   const notesHref = conceptNotesHref(concept);
-  const trap = note?.traps?.[0];
 
   return (
     <>
@@ -64,25 +60,8 @@ export default async function BackIdeaPage(props: { params: Promise<{ topic: str
         </p>
         <h1 className="text-2xl font-semibold tracking-tight">{page.name}</h1>
         {note && (
-          <div className="mt-4 space-y-4 font-serif text-base leading-relaxed">
-            <div>
-              <KatexRenderer text={note.intuition} />
-            </div>
-            <div>
-              <RichText text={note.definition} />
-            </div>
-            {note.kind === "formula" && note.formula && <FormulaBlock formula={note.formula} />}
-            {note.kind === "reference" && <ReferenceTableBlock table={note.table} />}
-            {trap && (
-              <div>
-                <p className="font-semibold">
-                  Watch out: <KatexRenderer text={trap.title} />
-                </p>
-                <div>
-                  <KatexRenderer text={trap.body} />
-                </div>
-              </div>
-            )}
+          <div className="mt-4">
+            <IdeaNote note={note} />
           </div>
         )}
         {notesHref && (

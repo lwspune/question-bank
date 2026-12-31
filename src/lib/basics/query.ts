@@ -5,6 +5,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { readChatSettings } from "@/lib/chat/settingsAdmin";
+import { istDayKey } from "@/lib/email/dueNudge";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import { readInChunks } from "@/lib/supabase/readInChunks";
 import { planBasics, type BasicsPlan } from "./plan";
@@ -25,20 +26,21 @@ export async function loadCommonBasics(db: SupabaseClient, chapterId: string): P
   return ((data ?? []) as { check_id: string; question_id: string }[]).map((r) => ({ checkId: r.check_id, questionId: r.question_id }));
 }
 
-async function loadKnown(db: SupabaseClient, userId: string, checkIds: readonly string[], now: Date): Promise<Set<string>> {
+/** Right in the last week; with `today`, also answered at all today (a second pick today is not kept). */
+async function loadKnown(db: SupabaseClient, userId: string, checkIds: readonly string[], now: Date, today: boolean): Promise<Set<string>> {
   const since = new Date(now.getTime() - KNOWN_DAYS * 86_400_000).toISOString();
-  const rows = await readInChunks<{ id: string; check_id: string }>(checkIds, (ids, from, to) =>
+  const rows = await readInChunks<{ id: string; check_id: string; correct: boolean | null; day: string }>(checkIds, (ids, from, to) =>
     db
       .from("step_check_answers")
-      .select("id, check_id")
+      .select("id, check_id, correct, day")
       .eq("user_id", userId)
-      .eq("correct", true)
       .gte("created_at", since)
       .in("check_id", ids)
       .order("id")
       .range(from, to)
   );
-  return new Set(rows.map((r) => r.check_id));
+  const day = istDayKey(now);
+  return new Set(rows.filter((r) => r.correct === true || (today && r.day === day)).map((r) => r.check_id));
 }
 
 /** The student's set for one chapter, or null when there is none to offer. */
@@ -52,6 +54,8 @@ export async function loadBasicsPlan(
     now: Date;
     /** The page passes the day-cached read. */
     common?: (chapterId: string) => Promise<CommonBasicRef[]>;
+    /** Leave out the ones answered today too (Study with V reads the picks back). */
+    skipToday?: boolean;
   }
 ): Promise<BasicsPlan | null> {
   if (input.waiting.length === 0) return null;
@@ -67,7 +71,7 @@ export async function loadBasicsPlan(
   const ownChecks = [...own.values()].flatMap((f) => f.set.steps.flatMap((s) => (s.check?.checkId ? [s.check.checkId] : [])));
   const [hosts, known] = await Promise.all([
     loadFreshStepsMany(db, refs.map((r) => r.questionId)),
-    loadKnown(db, input.userId, [...ownChecks, ...refs.map((r) => r.checkId)], input.now),
+    loadKnown(db, input.userId, [...ownChecks, ...refs.map((r) => r.checkId)], input.now, input.skipToday === true),
   ]);
   return planBasics({
     missed: ids.flatMap((id) => {

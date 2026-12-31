@@ -30,6 +30,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [stepByStep, setStepByStep] = useState(initial.stepByStep);
   const [basicsCheck, setBasicsCheck] = useState(initial.basicsCheck);
   const [knowsScreen, setKnowsScreen] = useState(initial.knowsScreen);
+  const [studyLesson, setStudyLesson] = useState(initial.studyLesson);
   const [featurePreviews, setFeaturePreviews] = useState(initial.featurePreviews);
   const [studentBrief, setStudentBrief] = useState<StudentBriefMode>(initial.studentBrief);
   const [comeBack, setComeBack] = useState<ComeBackMode>(initial.comeBack);
@@ -63,6 +64,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           stepByStep,
           basicsCheck,
           knowsScreen,
+          studyLesson,
           featurePreviews,
           studentBrief,
           comeBack,
@@ -93,6 +95,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setStepByStep(json.settings.stepByStep);
       setBasicsCheck(json.settings.basicsCheck);
       setKnowsScreen(json.settings.knowsScreen);
+      setStudyLesson(json.settings.studyLesson);
       setFeaturePreviews(json.settings.featurePreviews);
       setStudentBrief(json.settings.studentBrief);
       setComeBack(json.settings.comeBack);
@@ -363,6 +366,24 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             &quot;Why did I get it wrong?&quot; is answered about that question, an unclear message asks &quot;Is this
             what you are trying to look for?&quot;, and on a notes page V is told the topic it shows. Signed in only for
             questions. No extra AI call. Needs explanations on.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={studyLesson}
+          onChange={(e) => setStudyLesson(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          Study with V (a guided lesson on Home and in V)
+          <span className="block text-xs text-muted-foreground">
+            V picks a chapter where the student has 3 or more mistakes waiting and leads a 10 or 20 minute lesson: quick
+            questions, the ideas they missed, practice, one old mistake again, and one question on a later day. On Home it
+            takes the place of Start next. HSC 12, CBSE 12, MHT-CET, NDA and JEE Mains chapters with stored steps only.
+            Practice counts toward the free daily questions. No AI call. Needs Step by step on.
           </span>
         </span>
       </label>

@@ -150,6 +150,7 @@ describe("EXPERIMENTS", () => {
       "stuck-offer",
       "study-circle",
       "study-time-card",
+      "study-with-v",
       "teacher-or-student",
       "tutor-interest",
       "tutor-price",

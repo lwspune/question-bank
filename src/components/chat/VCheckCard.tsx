@@ -41,6 +41,7 @@ export default function VCheckCard({
   review = true,
   flushOnPhone = false,
   learn = null,
+  roomy = false,
 }: {
   check: ReplyCheck;
   /** The answer tapped (0 to 2), CHECK_SKIP for Skip, null while it waits. */
@@ -56,6 +57,8 @@ export default function VCheckCard({
   flushOnPhone?: boolean;
   /** The idea the wrong pick put in Back to basics (0398), once the server says so. */
   learn?: { concept: string; name: string } | null;
+  /** The card on a page of its own (Study with V): every tap 44 px high. */
+  roomy?: boolean;
 }) {
   const result = picked === null ? null : checkPickResult(check, picked);
   const waiting = result === null;
@@ -87,7 +90,7 @@ export default function VCheckCard({
               disabled={!waiting}
               onClick={() => onPick(k)}
               aria-pressed={isPicked}
-              className={`${OPTION} ${tone} ${waiting ? "hover:bg-accent" : "cursor-default"}`}
+              className={`${OPTION} ${roomy ? "min-h-11 items-center" : ""} ${tone} ${waiting ? "hover:bg-accent" : "cursor-default"}`}
             >
               <span className="min-w-0 flex-1">
                 <VReplyText text={o.text} />
@@ -111,7 +114,7 @@ export default function VCheckCard({
           <button
             type="button"
             onClick={() => onPick(CHECK_SKIP)}
-            className="inline-flex min-h-8 items-center rounded px-1 font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={`inline-flex ${roomy ? "min-h-11" : "min-h-8"} items-center rounded px-1 font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
           >
             Skip
           </button>

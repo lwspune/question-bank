@@ -13,6 +13,8 @@ type Props = {
   badge: LauncherBadge | null;
   /** /browse's cart pill is showing: V sits above it. */
   aboveCart: boolean;
+  /** /study's Next bar is on the bottom edge: V sits above it. */
+  aboveBar?: boolean;
   onClick: () => void;
   /** First touch, hover or focus: V's launcher starts loading the window here (PAGE_WEIGHT_SPEC.md item 2). */
   onWarm?: () => void;
@@ -29,10 +31,10 @@ type Props = {
  * the button never changes when one takes over from the other
  * (PAGE_WEIGHT_SPEC.md item 2, 2026-11-24).
  */
-export default function VLauncher({ open, label, tucked, badge, aboveCart, onClick, onWarm, buttonRef, children, bubble }: Props) {
+export default function VLauncher({ open, label, tucked, badge, aboveCart, aboveBar, onClick, onWarm, buttonRef, children, bubble }: Props) {
   // Vertical position lives in globals.css (.chat-launcher-offset): clear of
   // MobileTabBar below sm, and raised by --v-lift over /browse's cart pill.
-  const lift = { "--v-lift": aboveCart ? "3.5rem" : "0px" } as CSSProperties;
+  const lift = { "--v-lift": aboveBar ? "4.5rem" : aboveCart ? "3.5rem" : "0px" } as CSSProperties;
   return (
     <div className="chat-launcher-offset fixed right-4 z-50 print:hidden" style={lift}>
       {children}

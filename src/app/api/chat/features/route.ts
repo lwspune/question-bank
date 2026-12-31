@@ -18,6 +18,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { readChatSettings } from "@/lib/chat/settingsAdmin";
 import { askBoxOn } from "@/lib/questions/askBox";
 import { basicsCheckOn } from "@/lib/basics/check";
+import { studyOn } from "@/lib/study/core";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -46,6 +47,8 @@ export async function GET(_request: NextRequest) {
       basicsCheck: basicsCheckOn(s),
       // V knows what is on the screen (0400, lib/chat/onScreen): it leads to an explanation.
       screen: s.aiEnabled && s.explainEnabled && s.knowsScreen,
+      // Study with V (0401, lib/study): the button to /study. No AI call.
+      study: studyOn(s),
     },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
   );
