@@ -48,21 +48,25 @@ import { CDS_AVERAGES } from "./sessions/cds-averages";
 import { CDS_PERCENTAGE } from "./sessions/cds-percentage";
 import { CDS_INTEREST } from "./sessions/cds-interest";
 import { CDS_TIME_WORK } from "./sessions/cds-time-work";
+import { CDS_OPENERS } from "./sessions/cds-openers";
 
 /** Every class session, in teaching order within its chapter. */
 export const LESSON_SESSIONS: readonly LessonSession[] = [AFCAT_SPEED_1, AFCAT_SPEED_2, AFCAT_SPEED_3, ...AFCAT_SPEED_REST, ...AFCAT_PERCENTAGE, ...AFCAT_RATIO, ...AFCAT_AVERAGE, ...AFCAT_PROFIT_LOSS, ...AFCAT_INTEREST, ...AFCAT_TIME_WORK, ...AFCAT_MIXTURE, ...AFCAT_NUMBER_SYSTEM, ...AFCAT_LCM_HCF, ...AFCAT_DECIMALS, ...AFCAT_SQUARES, ...AFCAT_INDICES, ...AFCAT_CLOCK, ...AFCAT_PROBABILITY, ...AFCAT_SEQUENCE, ...AFCAT_STATISTICS, ...AFCAT_AREA, ...AFCAT_VOLUME, ...AFCAT_HEIGHTS, ...CDS_NUMBER_SYSTEM, ...CDS_LINES_ANGLES, ...CDS_TRIANGLES, ...CDS_MENSURATION_2D, ...CDS_MENSURATION_3D, ...CDS_TRIGONOMETRY, ...CDS_IDENTITIES, ...CDS_QUADRATIC, ...CDS_POLYNOMIALS, ...CDS_SURDS_INDICES, ...CDS_LOGARITHMS, ...CDS_LINEAR_EQUATIONS, ...CDS_INEQUALITIES, ...CDS_SEQUENCES, ...CDS_SETS, ...CDS_CIRCLES, ...CDS_QUADRILATERALS, ...CDS_HEIGHTS, ...CDS_STATISTICS, ...CDS_DATA_INTERPRETATION, ...CDS_RATIO, ...CDS_SPEED, ...CDS_AVERAGES, ...CDS_PERCENTAGE, ...CDS_INTEREST, ...CDS_TIME_WORK];
 
+/** The ten minutes before a chapter's first session. */
+export const LESSON_OPENERS: readonly LessonSession[] = CDS_OPENERS;
+
 export function findSession(slug: string): LessonSession | null {
-  return LESSON_SESSIONS.find((s) => s.slug === slug) ?? null;
+  return [...LESSON_OPENERS, ...LESSON_SESSIONS].find((s) => s.slug === slug) ?? null;
 }
 
-export type ChapterSessions = { key: string; exam: string; subject: string; chapter: string; sessions: LessonSession[] };
+export type ChapterSessions = { key: string; exam: string; subject: string; chapter: string; opener?: LessonSession; sessions: LessonSession[] };
 
 export function sessionsByChapter(): ChapterSessions[] {
   const groups = new Map<string, ChapterSessions>();
   for (const s of LESSON_SESSIONS) {
     const key = `${s.exam}|${s.subject}|${s.chapter}`;
-    const g = groups.get(key) ?? { key, exam: s.exam, subject: s.subject, chapter: s.chapter, sessions: [] };
+    const g = groups.get(key) ?? { key, exam: s.exam, subject: s.subject, chapter: s.chapter, opener: LESSON_OPENERS.find((o) => o.exam === s.exam && o.subject === s.subject && o.chapter === s.chapter), sessions: [] };
     g.sessions.push(s);
     groups.set(key, g);
   }
