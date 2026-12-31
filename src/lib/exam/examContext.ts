@@ -1483,7 +1483,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,
-    notesPath: null,
+    notesPath: "/notes/bitsat", // every chapter of 5+ questions, five subjects (2026-12-31)
   },
   {
     slug: "ugc-net",

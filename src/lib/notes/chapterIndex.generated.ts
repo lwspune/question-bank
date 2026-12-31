@@ -43929,6 +43929,1106 @@ const CHUNK_4: NotesChapterMeta[] = [
       "tables": 10,
       "traps": 28
     }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "conic-sections",
+    "chipLabel": "Conic Sections notes",
+    "slugs": [
+      "bitm-cs-circle",
+      "bitm-cs-ellipse",
+      "bitm-cs-parabola"
+    ],
+    "chapterName": "Conic Sections",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "bitm-ad-rates",
+      "bitm-ad-extrema"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "sequences-and-series",
+    "chipLabel": "Sequences and Series notes",
+    "slugs": [
+      "bitm-sq-apsum",
+      "bitm-sq-gp"
+    ],
+    "chapterName": "Sequences and Series",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "limits-and-continuity",
+    "chipLabel": "Limits and Continuity notes",
+    "slugs": [
+      "bitm-lc-limits",
+      "bitm-lc-continuity"
+    ],
+    "chapterName": "Limits and Continuity",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "bitm-qe-coeff",
+      "bitm-qe-nature"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "complex-numbers",
+    "chipLabel": "Complex Numbers notes",
+    "slugs": [
+      "bitm-cn-modulus",
+      "bitm-cn-argand"
+    ],
+    "chapterName": "Complex Numbers",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "bitm-dt-props",
+      "bitm-dt-linear"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "bitm-ai-under",
+      "bitm-ai-between"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "bitm-pr-outcomes",
+      "bitm-pr-cond"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "bitm-rf-basics",
+      "bitm-rf-compose"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "binomial-theorem",
+    "chipLabel": "Binomial Theorem notes",
+    "slugs": [
+      "bitm-bt-terms",
+      "bitm-bt-sums"
+    ],
+    "chapterName": "Binomial Theorem",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "permutations-and-combinations",
+    "chipLabel": "Permutations and Combinations notes",
+    "slugs": [
+      "bitm-pc-arrange"
+    ],
+    "chapterName": "Permutations and Combinations",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "height-and-distance",
+    "chipLabel": "Height & Distance notes",
+    "slugs": [
+      "bitm-hd-angles"
+    ],
+    "chapterName": "Height & Distance",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "bitm-de-first-order"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "bitm-va-products"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "bitm-td-lines-planes"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "definite-integration",
+    "chipLabel": "Definite Integration notes",
+    "slugs": [
+      "bitm-di-evaluate",
+      "bitm-di-properties"
+    ],
+    "chapterName": "Definite Integration",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "bitm-mx-inverse"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "indefinite-integration",
+    "chipLabel": "Indefinite Integration notes",
+    "slugs": [
+      "bitm-ii-substitution"
+    ],
+    "chapterName": "Indefinite Integration",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "trigonometric-identities",
+    "chipLabel": "Trigonometric Identities notes",
+    "slugs": [
+      "bitm-ti-identities"
+    ],
+    "chapterName": "Trigonometric Identities",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "straight-lines",
+    "chipLabel": "Straight Lines notes",
+    "slugs": [
+      "bitm-sl-distance-area"
+    ],
+    "chapterName": "Straight Lines",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "waves",
+    "chipLabel": "Waves notes",
+    "slugs": [
+      "bitp-wa-stationary",
+      "bitp-wa-travelling"
+    ],
+    "chapterName": "Waves",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "semiconductors",
+    "chipLabel": "Semiconductor Electronics notes",
+    "slugs": [
+      "bitp-sc-diodes-gates",
+      "bitp-sc-bands"
+    ],
+    "chapterName": "Semiconductor Electronics",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "work-energy-power",
+    "chipLabel": "Work, Energy and Power notes",
+    "slugs": [
+      "bitp-we-collisions",
+      "bitp-we-work"
+    ],
+    "chapterName": "Work, Energy and Power",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "ray-optics",
+    "chipLabel": "Ray Optics notes",
+    "slugs": [
+      "bitp-ry-lenses",
+      "bitp-ry-refraction"
+    ],
+    "chapterName": "Ray Optics",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "electrostatics",
+    "chipLabel": "Electrostatics notes",
+    "slugs": [
+      "bitp-es-field",
+      "bitp-es-potential"
+    ],
+    "chapterName": "Electrostatics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "rotational-motion",
+    "chipLabel": "System of Particles and Rotational Motion notes",
+    "slugs": [
+      "bitp-ro-omega",
+      "bitp-ro-inertia"
+    ],
+    "chapterName": "System of Particles and Rotational Motion",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "bitp-ac-ac"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "thermodynamics",
+    "chipLabel": "Thermodynamics notes",
+    "slugs": [
+      "bitp-td-first-law",
+      "bitp-td-carnot"
+    ],
+    "chapterName": "Thermodynamics",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "bitp-ce-circuits",
+      "bitp-ce-resistance"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "bitp-wo-waves"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "dual-nature",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "bitp-dn-photoelectric",
+      "bitp-dn-matter-waves"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "gravitation",
+    "chipLabel": "Gravitation notes",
+    "slugs": [
+      "bitp-gr-g",
+      "bitp-gr-satellites"
+    ],
+    "chapterName": "Gravitation",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "fluids",
+    "chipLabel": "Mechanical Properties of Fluids notes",
+    "slugs": [
+      "bitp-fl-pressure",
+      "bitp-fl-surface"
+    ],
+    "chapterName": "Mechanical Properties of Fluids",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Physics",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "em-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "bitp-ew-em"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "chemical-bonding",
+    "chipLabel": "Chemical Bonding and Molecular Structure notes",
+    "slugs": [
+      "bitc-cb-shape",
+      "bitc-cb-mo"
+    ],
+    "chapterName": "Chemical Bonding and Molecular Structure",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "equilibrium",
+    "chipLabel": "Equilibrium notes",
+    "slugs": [
+      "bitc-eq-ionic"
+    ],
+    "chapterName": "Equilibrium",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "thermodynamics",
+    "chipLabel": "Chemical Thermodynamics notes",
+    "slugs": [
+      "bitc-ct-energy",
+      "bitc-ct-firstlaw"
+    ],
+    "chapterName": "Chemical Thermodynamics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "bitc-bi-carbs",
+      "bitc-bi-proteins"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "bitc-cc-werner",
+      "bitc-cc-bonding"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "aldehydes-ketones-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "bitc-ad-reactions"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "structure-of-atom",
+    "chipLabel": "Structure of Atom notes",
+    "slugs": [
+      "bitc-sa-bohr",
+      "bitc-sa-dual"
+    ],
+    "chapterName": "Structure of Atom",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "p-block",
+    "chipLabel": "The p-Block Elements notes",
+    "slugs": [
+      "bitc-pb-groups"
+    ],
+    "chapterName": "The p-Block Elements",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "bitc-ec-cells",
+      "bitc-ec-electrolysis"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "redox",
+    "chipLabel": "Redox Reactions notes",
+    "slugs": [
+      "bitc-rd-oxnum"
+    ],
+    "chapterName": "Redox Reactions",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "hydrogen",
+    "chipLabel": "Hydrogen notes",
+    "slugs": [
+      "bitc-hy-basics"
+    ],
+    "chapterName": "Hydrogen",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "states-of-matter",
+    "chipLabel": "States of Matter notes",
+    "slugs": [
+      "bitc-sm-gases"
+    ],
+    "chapterName": "States of Matter",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "organic-basics",
+    "chipLabel": "Organic Chemistry - Some Basic Principles and Techniques notes",
+    "slugs": [
+      "bitc-og-analysis"
+    ],
+    "chapterName": "Organic Chemistry - Some Basic Principles and Techniques",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "haloalkanes-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "bitc-ha-reactions"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "bitc-sn-colligative"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "d-and-f-block",
+    "chipLabel": "The d- and f-Block Elements notes",
+    "slugs": [
+      "bitc-df-compounds"
+    ],
+    "chapterName": "The d- and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "English Proficiency",
+    "subjectRoute": "bitsat-english",
+    "subjectDisplay": "BITSAT English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "bite-vo-synonyms",
+      "bite-vo-antonyms",
+      "bite-vo-one-word",
+      "bite-vo-idioms"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "English Proficiency",
+    "subjectRoute": "bitsat-english",
+    "subjectDisplay": "BITSAT English",
+    "chapterSlug": "grammar-and-usage",
+    "chipLabel": "Grammar and Usage notes",
+    "slugs": [
+      "bite-gr-voice",
+      "bite-gr-usage",
+      "bite-gr-transformation"
+    ],
+    "chapterName": "Grammar and Usage",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "English Proficiency",
+    "subjectRoute": "bitsat-english",
+    "subjectDisplay": "BITSAT English",
+    "chapterSlug": "sentence-order",
+    "chipLabel": "Sentence and Paragraph Order notes",
+    "slugs": [
+      "bite-so-parts",
+      "bite-so-sentences"
+    ],
+    "chapterName": "Sentence and Paragraph Order",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "figure-reasoning",
+    "chipLabel": "Figure Reasoning notes",
+    "slugs": [
+      "bitr-fi-counting",
+      "bitr-fi-dice",
+      "bitr-fi-embedded",
+      "bitr-fi-analogy",
+      "bitr-fi-series",
+      "bitr-fi-mirror"
+    ],
+    "chapterName": "Figure Reasoning",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "analogy-and-classification",
+    "chipLabel": "Analogy and Classification notes",
+    "slugs": [
+      "bitr-an-analogy",
+      "bitr-an-odd-one"
+    ],
+    "chapterName": "Analogy and Classification",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "bitr-se-letters",
+      "bitr-se-numbers"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "syllogisms-and-conclusions",
+    "chipLabel": "Syllogisms and Conclusions notes",
+    "slugs": [
+      "bitr-sy-statements",
+      "bitr-sy-syllogism"
+    ],
+    "chapterName": "Syllogisms and Conclusions",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "ordering-and-arrangement",
+    "chipLabel": "Ordering and Arrangement notes",
+    "slugs": [
+      "bitr-or-ranking",
+      "bitr-or-seating"
+    ],
+    "chapterName": "Ordering and Arrangement",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "blood-relations-and-directions",
+    "chipLabel": "Blood Relations and Directions notes",
+    "slugs": [
+      "bitr-br-relations",
+      "bitr-br-direction"
+    ],
+    "chapterName": "Blood Relations and Directions",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "coding-and-decoding",
+    "chipLabel": "Coding and Decoding notes",
+    "slugs": [
+      "bitr-cd-codes"
+    ],
+    "chapterName": "Coding and Decoding",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "BITSAT",
+    "subjectName": "Logical Reasoning",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "arithmetic-and-symbols",
+    "chipLabel": "Arithmetic and Symbol Reasoning notes",
+    "slugs": [
+      "bitr-ar-puzzles"
+    ],
+    "chapterName": "Arithmetic and Symbol Reasoning",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
   }
 ];
 

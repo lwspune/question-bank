@@ -46,4 +46,8 @@ export const GALLERY_LOADERS: Record<string, () => Promise<{ VISUALS: readonly G
   "kcet-maths": () => import("./subjects/kcet-maths.generated"),
   "kcet-physics": () => import("./subjects/kcet-physics.generated"),
   "kcet-chemistry": () => import("./subjects/kcet-chemistry.generated"),
+  "bitsat-maths": () => import("./subjects/bitsat-maths.generated"),
+  "bitsat-physics": () => import("./subjects/bitsat-physics.generated"),
+  "bitsat-chemistry": () => import("./subjects/bitsat-chemistry.generated"),
+  "bitsat-reasoning": () => import("./subjects/bitsat-reasoning.generated"),
 };

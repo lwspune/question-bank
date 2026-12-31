@@ -15468,5 +15468,439 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Social Science",
     "chapterSlug": "globalisation-and-the-indian-economy",
     "subtopicCount": 8
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "conic-sections",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "sequences-and-series",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "limits-and-continuity",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "complex-numbers",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "binomial-theorem",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "permutations-and-combinations",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "height-and-distance",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "definite-integration",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "indefinite-integration",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "trigonometric-identities",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-maths",
+    "subjectDisplay": "BITSAT Maths",
+    "chapterSlug": "straight-lines",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "waves",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "semiconductors",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "work-energy-power",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "ray-optics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "electrostatics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "rotational-motion",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "thermodynamics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "dual-nature",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "gravitation",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "fluids",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-physics",
+    "subjectDisplay": "BITSAT Physics",
+    "chapterSlug": "em-waves",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "chemical-bonding",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "equilibrium",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "thermodynamics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "aldehydes-ketones-acids",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "structure-of-atom",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "p-block",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "redox",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "hydrogen",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "states-of-matter",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "organic-basics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "haloalkanes-haloarenes",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-chemistry",
+    "subjectDisplay": "BITSAT Chemistry",
+    "chapterSlug": "d-and-f-block",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-english",
+    "subjectDisplay": "BITSAT English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-english",
+    "subjectDisplay": "BITSAT English",
+    "chapterSlug": "grammar-and-usage",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-english",
+    "subjectDisplay": "BITSAT English",
+    "chapterSlug": "sentence-order",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "figure-reasoning",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "analogy-and-classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "series",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "syllogisms-and-conclusions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "ordering-and-arrangement",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "blood-relations-and-directions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "coding-and-decoding",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "BITSAT",
+    "subjectRoute": "bitsat-reasoning",
+    "subjectDisplay": "BITSAT Reasoning",
+    "chapterSlug": "arithmetic-and-symbols",
+    "subtopicCount": 1
   }
 ];

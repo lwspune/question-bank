@@ -30,7 +30,7 @@ Every question was solved from the page image without the key, then compared wit
 | 2025 | 125 / 130 | 26, 36, 90 (key right); grace 8, 63, 93 |
 | 2024 | 125 / 130 | 87 (key right); grace 42, 58, 64, 109 |
 | 2023 | 126 / 130 | 14 (ours stands); grace 74, 86, 102 |
-| 2022 | 127 / 130 | grace 52, 63, 114 |
+| 2022 | 127 / 130 | grace 52, 63, 74, 114 |
 
 A grace question is defective as printed (two right options, no right option, a wrong number). It
 keeps the key's letter, carries a notice above the solution and gives full marks in the mock.

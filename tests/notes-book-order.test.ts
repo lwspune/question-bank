@@ -93,6 +93,74 @@ describe("KCET notes follow the NCERT order (Class XI, then XII)", () => {
   });
 });
 
+describe("BITSAT notes follow the NCERT order (Class XI, then XII)", () => {
+  it("Maths", () => {
+    expect(slugs("bitsat-maths")).toEqual([
+      "relations-and-functions",
+      "trigonometric-identities",
+      "height-and-distance",
+      "complex-numbers",
+      "quadratic-equations",
+      "permutations-and-combinations",
+      "binomial-theorem",
+      "sequences-and-series",
+      "straight-lines",
+      "conic-sections",
+      "limits-and-continuity",
+      "probability",
+      "matrices",
+      "determinants",
+      "application-of-derivatives",
+      "indefinite-integration",
+      "definite-integration",
+      "application-of-integrals",
+      "differential-equations",
+      "vector-algebra",
+      "three-dimensional-geometry",
+    ]);
+  });
+
+  it("Physics", () => {
+    expect(slugs("bitsat-physics")).toEqual([
+      "work-energy-power",
+      "rotational-motion",
+      "gravitation",
+      "fluids",
+      "thermodynamics",
+      "waves",
+      "electrostatics",
+      "current-electricity",
+      "alternating-current",
+      "em-waves",
+      "ray-optics",
+      "wave-optics",
+      "dual-nature",
+      "semiconductors",
+    ]);
+  });
+
+  it("Chemistry", () => {
+    expect(slugs("bitsat-chemistry")).toEqual([
+      "structure-of-atom",
+      "chemical-bonding",
+      "thermodynamics",
+      "equilibrium",
+      "redox",
+      "organic-basics",
+      "states-of-matter",
+      "hydrogen",
+      "solutions",
+      "electrochemistry",
+      "d-and-f-block",
+      "coordination-compounds",
+      "haloalkanes-haloarenes",
+      "aldehydes-ketones-acids",
+      "biomolecules",
+      "p-block",
+    ]);
+  });
+});
+
 describe("KEAM Engineering Maths notes follow the NCERT order (Class XI, then XII)", () => {
   it("Maths", () => {
     expect(slugs("keam-engineering-maths")).toEqual([
