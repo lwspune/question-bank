@@ -92,6 +92,7 @@ const config: Config = {
         // The small charts on the student's tabs (2026-11-10): a bar grows in once.
         "lesson-appear": { from: { opacity: "0" }, to: { opacity: "1" } },
         "lesson-rise": { from: { transform: "scaleY(0)" }, to: { transform: "scaleY(1)" } },
+        "lesson-glide": { "0%": { opacity: "0", transform: "translate(var(--from-x), var(--from-y))" }, "20%": { opacity: "1", transform: "translate(var(--from-x), var(--from-y))" }, "100%": { transform: "translate(0, 0)" } },
         "grow-x": {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
@@ -123,6 +124,7 @@ const config: Config = {
         // Class slides' figures: a shape comes in, a column rises.
         "lesson-appear": "lesson-appear 0.5s ease-out both",
         "lesson-rise": "lesson-rise 0.6s ease-out both",
+        "lesson-glide": "lesson-glide 1.6s ease-in-out both",
         "learn-slide-in": "learn-slide-in 0.25s ease-out",
         "learn-rise": "learn-rise 0.35s ease-out both",
         "learn-pop": "learn-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both",
