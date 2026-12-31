@@ -26,6 +26,16 @@ describe("what V+ believes about an idea", () => {
     expect(state(q("a", "2026-12-30T10:00:00", false), q("b", "2026-12-31T10:00:00", true))).toBe("knows");
   });
 
+  it("does not know it on a day it was missed or had a lesson: that is what was just read", () => {
+    const before = q("a", "2026-12-20T10:00:00", false);
+    const right = q("c", "2026-12-31T10:20:00", true);
+    expect(state(before, q("b", "2026-12-31T10:00:00", false), right)).toBe("shaky");
+    expect(state(before, check("2026-12-31T10:00:00", false), right)).toBe("shaky");
+    expect(readIdea([before, right], NOW, ["2026-12-31T10:10:00+05:30"]).state).toBe("shaky");
+    expect(readIdea([before, right], NOW, ["2026-12-30T10:10:00+05:30"]).state).toBe("knows");
+    expect(readIdea([before, right, q("d", "2027-01-01T09:00:00", true)], NOW, ["2026-12-31T10:10:00+05:30"]).state).toBe("knows");
+  });
+
   it("uses the India day: 11:50 pm and 12:10 am are two days", () => {
     expect(state(q("a", "2026-12-30T23:50:00", true), q("b", "2026-12-31T00:10:00", true))).toBe("knows");
   });

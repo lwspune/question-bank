@@ -2,7 +2,7 @@
  * V+ (0402): which idea it takes today, and which come back.
  *
  * Today's idea is the one worth the most marks for a minute of work:
- *   marks it carries in a paper x chance she would lose them x chance one
+ *   marks it carries in a paper x chance they would lose them x chance one
  *   lesson fixes it / minutes that takes.
  * The three tables below are judgements, not measurements; the owner's page
  * shows the outcome they lead to. Pure. Spec: tests/plus-pick.test.ts.

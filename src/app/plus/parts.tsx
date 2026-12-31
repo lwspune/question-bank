@@ -37,6 +37,15 @@ function useOn() {
   return { loading, on: () => start(() => router.refresh()) };
 }
 
+/** Each step starts at its top: "Go on" sits at the bottom of the last one, and the page keeps its scroll. */
+export function FromTop() {
+  useEffect(() => {
+    // Braces: Chrome's scrollTo returns a promise, which React would take for a clean-up.
+    window.scrollTo(0, 0);
+  }, []);
+  return null;
+}
+
 const Spin = () => <Loader2 className="h-4 w-4 animate-spin" aria-hidden />;
 
 export function StartButton({ label = "Start" }: { label?: string }) {

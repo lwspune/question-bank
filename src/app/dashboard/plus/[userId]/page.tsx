@@ -5,7 +5,8 @@ import { getSessionSuperadmin } from "@/lib/auth";
 import type { IdeaState } from "@/lib/plus/ideas";
 import { worth } from "@/lib/plus/pick";
 import { loadEvents, loadLastLessons, loadMember, todayOf, type IdeaRow } from "@/lib/plus/query";
-import { getBelief, nameOf } from "@/lib/plus/service";
+import { nameOf } from "@/lib/plus/names";
+import { getBelief } from "@/lib/plus/service";
 import { REASONS, lessonEnd } from "@/lib/plus/session";
 import { STATE_LABEL, weekly } from "@/lib/plus/words";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -31,8 +32,10 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
   const [rows, lessons, user] = await Promise.all([getBelief(member, now), loadLastLessons(admin, userId, 10), admin.auth.admin.getUserById(userId)]);
   const events = await loadEvents(admin, lessons.map((l) => l.id));
   const met = rows.filter((r) => r.reading.state !== "unseen");
-  const names = new Map(await Promise.all(met.map(async (r) => [r.idea, await nameOf(r)] as const)));
-  const label = (idea: string) => names.get(idea) ?? rows.find((r) => r.idea === idea)?.name ?? idea;
+  // A lesson can teach an idea outside the exam's own list, so its ideas are named too.
+  const named = new Set([...met.map((r) => r.idea), ...lessons.flatMap((l) => [l.idea, ...(l.gap ? [l.gap] : []), ...l.checks.map((c) => c.idea)])]);
+  const names = new Map(await Promise.all([...named].map(async (idea) => [idea, await nameOf(rows.find((r) => r.idea === idea) ?? { idea, name: null })] as const)));
+  const label = (idea: string) => names.get(idea) ?? idea;
   const today = todayOf(rows, now);
   const next = [...rows].sort((a, b) => worth(b.card) - worth(a.card)).slice(0, 10);
   const nextNames = await Promise.all(next.map((r) => nameOf(r)));

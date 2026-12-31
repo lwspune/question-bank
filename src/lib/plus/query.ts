@@ -44,7 +44,9 @@ export async function loadMember(admin: SupabaseClient, userId: string): Promise
 export async function loadCatalog(admin: SupabaseClient, examId: string): Promise<Catalog> {
   const { data, error } = await admin.rpc("get_v_plus_catalog", { p_exam: examId });
   if (error) throw new Error(`v+ catalog: ${error.message}`);
-  return data as Catalog;
+  const catalog = data as Catalog;
+  // Some chapters are stored with a space at the end.
+  return { ...catalog, ideas: catalog.ideas.map((i) => ({ ...i, chapter: i.chapter.trim() })) };
 }
 
 type History = { answers: { idea: string; questionId: string; at: string; correct: boolean | null }[]; checks: { idea: string; at: string; correct: boolean | null }[] };
@@ -62,16 +64,16 @@ export async function loadBelief(admin: SupabaseClient, m: Member, catalog: Cata
   const { answers, checks } = history.data as History;
   for (const a of answers) add(a.idea, { kind: "question", questionId: a.questionId, at: a.at, correct: a.correct });
   for (const c of checks) add(c.idea, { kind: "check", at: c.at, correct: c.correct });
-  const taught = new Map<string, string>();
+  // The idea it opened for and the gap it taught: both were worked on, so neither is proved that day and both come back.
+  const taught = new Map<string, string[]>();
   for (const l of lessons.data as { idea: string; gap: string | null; planned_at: string; finished_at: string | null }[]) {
-    const idea = l.gap ?? l.idea;
-    if (!taught.has(idea)) taught.set(idea, l.finished_at ?? l.planned_at);
+    for (const idea of new Set([l.idea, l.gap ?? l.idea])) taught.set(idea, [...(taught.get(idea) ?? []), l.finished_at ?? l.planned_at]);
   }
   return catalog.ideas
     .filter((i) => m.subjects.includes(i.subject))
     .map((i) => {
       const own = evidence.get(i.idea) ?? [];
-      const reading = readIdea(own, now);
+      const reading = readIdea(own, now, taught.get(i.idea));
       const met = new Set(own.flatMap((e) => (e.kind === "question" ? [e.questionId] : [])));
       const card: IdeaCard = {
         idea: i.idea,
@@ -81,7 +83,7 @@ export async function loadBelief(admin: SupabaseClient, m: Member, catalog: Cata
         state: reading.state,
         lastRight: reading.lastRight,
         lastAt: reading.lastAt,
-        taughtAt: taught.get(i.idea) ?? null,
+        taughtAt: taught.get(i.idea)?.[0] ?? null,
       };
       return { ...i, reading, card, evidence: own };
     });

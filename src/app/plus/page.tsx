@@ -12,14 +12,15 @@ import { getIdeaNote } from "@/lib/basics/checkService";
 import { serveThese } from "@/lib/drill/service";
 import type { IdeaState } from "@/lib/plus/ideas";
 import { lessonNow, loadEvents, loadLastLessons, loadMember, loadOpenLesson, todayOf, type IdeaRow, type Member, type PlusNow } from "@/lib/plus/query";
-import { catalogCached, getBelief, nameOf } from "@/lib/plus/service";
+import { nameOf } from "@/lib/plus/names";
+import { catalogCached, getBelief } from "@/lib/plus/service";
 import { CHECKS, lessonEnd, questionStep, type PlusLesson } from "@/lib/plus/session";
 import { PLUS_PATH, STATE_LABEL, marksLine, minutesFor, todayLine } from "@/lib/plus/words";
 import { isIntlHost } from "@/lib/sites/intl";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { CheckPart, QuestionPart, StartButton, TaughtButton } from "./parts";
+import { CheckPart, FromTop, QuestionPart, StartButton, TaughtButton } from "./parts";
 
 /**
  * `/plus` (0402, lib/plus): V+, a full-screen tutor for its members alone. With
@@ -57,9 +58,10 @@ export default async function PlusPage(props: { searchParams: Promise<Record<str
   return homeView(member, now);
 }
 
-function Frame({ place, children }: { place: ReactNode; children: ReactNode }) {
+function Frame({ place, at, children }: { place: ReactNode; /** Which step this is: a new one starts at its top. */ at: string; children: ReactNode }) {
   return (
     <div className="min-h-dvh">
+      <FromTop key={at} />
       <header className="sticky top-0 z-10 border-b bg-background">
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-3 px-4 sm:px-6">
           <p className="flex min-w-0 items-baseline gap-2">
@@ -91,7 +93,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
   if (step.step === "check") {
     const first = step.at === 0;
     return (
-      <Frame place={place}>
+      <Frame place={place} at={s.card!.checkId!}>
         <VLine>
           <p>{first ? "First I want to find where it breaks. Up to 3 quick questions." : "Good, that part is there. One step further."}</p>
         </VLine>
@@ -109,7 +111,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
     ]);
     const check = missed ? hosts?.get(missed.questionId)?.set.steps[missed.step]?.check : null;
     return (
-      <Frame place={place}>
+      <Frame place={place} at="teach">
         <VLine>
           <p>Found it. This is the one thing in the way, so it is all we read today.</p>
         </VLine>
@@ -150,7 +152,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
           ? "Now use it. This question is new to you."
           : "You know the pieces. So the trouble is in putting them together. This question is new to you.";
   return (
-    <Frame place={place}>
+    <Frame place={place} at={step.questionId}>
       <VLine>
         <p>{line}</p>
       </VLine>
@@ -182,7 +184,7 @@ async function endView(member: Member, lesson: PlusLesson) {
   const name = (idea: string) => nameOf(ideas.find((i) => i.idea === idea) ?? { idea, name: null });
   const [worked, stayed, slipped] = await Promise.all([name(r.gap ?? lesson.idea), Promise.all(r.stayed.map(name)), Promise.all(r.slipped.map(name))]);
   return (
-    <Frame place="Today">
+    <Frame place="Today" at="end">
       <VLine>
         <p className="font-semibold">{r.total > 0 ? `${r.right} of ${r.total} new questions right first time.` : "That is it for this one."}</p>
         <p>We worked on: {worked}.</p>
@@ -211,7 +213,7 @@ async function homeView(member: Member, now: Date) {
   const { idea, back } = todayOf(rows, now);
   if (!idea) {
     return (
-      <Frame place="Today">
+      <Frame place="Today" at="home">
         <VLine>
           <p>There is nothing I need to take up with you today. Practise as you like, and I will pick up what you miss.</p>
         </VLine>
@@ -222,7 +224,7 @@ async function homeView(member: Member, now: Date) {
   const count = (s: IdeaState) => rows.filter((r) => r.reading.state === s).length;
   const examples = await nextUp(rows, idea);
   return (
-    <Frame place="Today">
+    <Frame place="Today" at="home">
       <VLine>
         <p className="text-sm text-muted-foreground">
           {idea.chapter} · {idea.subject}
@@ -243,7 +245,7 @@ async function homeView(member: Member, now: Date) {
           What I think you know
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Your {member.subjects.length} subjects are {rows.length} ideas to me. I call one yours only when you get a new question on it right, first time, on a later day.
+          I see your exam as {rows.length} ideas. I call one yours only when you get a new question on it right, first time, on a later day.
         </p>
         <dl className="mt-3 divide-y rounded-2xl border bg-card px-4">
           {SHOWN.map((s) => (

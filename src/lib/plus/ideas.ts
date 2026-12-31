@@ -8,7 +8,8 @@
  *  - Right after a wrong try in the same sitting is a GUESS. There are only
  *    four options, and students who tap through them end on the right one.
  *  - KNOWS means a question never met before, right first time, on a later day
- *    than the first answer on the idea. Anything less is what was just read.
+ *    than the first answer on the idea, and not on a day it was missed or had
+ *    a lesson. Anything less is what was just read.
  *
  * Pure. Spec: tests/plus-ideas.test.ts.
  */
@@ -74,7 +75,8 @@ export function moments(evidence: readonly Evidence[]): Moment[] {
   return out.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 }
 
-export function readIdea(evidence: readonly Evidence[], now: Date): IdeaReading {
+/** `lessons`: when V+ had a lesson on the idea. */
+export function readIdea(evidence: readonly Evidence[], now: Date, lessons: readonly string[] = []): IdeaReading {
   const all = moments(evidence);
   const fresh = all.filter((m) => m.fresh);
   const last = all[all.length - 1] ?? null;
@@ -84,10 +86,10 @@ export function readIdea(evidence: readonly Evidence[], now: Date): IdeaReading 
     lastRight: last?.result === "first",
     lastAt: last?.at ?? null,
   };
-  return { ...reading, state: stateOf(all, now), why: whyOf(last, reading.firstTry) };
+  return { ...reading, state: stateOf(all, now, new Set(lessons.map(dayNumber))), why: whyOf(last, reading.firstTry) };
 }
 
-function stateOf(all: readonly Moment[], now: Date): IdeaState {
+function stateOf(all: readonly Moment[], now: Date, lessonDays: ReadonlySet<number>): IdeaState {
   const last = all[all.length - 1];
   if (!last) return "unseen";
   if (last.result === "retry") return "guessed";
@@ -96,14 +98,19 @@ function stateOf(all: readonly Moment[], now: Date): IdeaState {
     const wrong = new Set(all.slice(-3).filter((m) => m.kind === "question" && m.result === "wrong").map((m) => m.questionId));
     return wrong.size >= 2 ? "missing" : "shaky";
   }
-  const first = dayNumber(all[0].at);
+  /** The last day a right answer proves nothing: the first one, then each day with a miss. */
+  let from = dayNumber(all[0].at);
   let proofs = 0;
   let provedOn = 0;
   for (const m of all) {
-    if (m.result !== "first") proofs = 0;
-    else if (m.fresh && dayNumber(m.at) > first && (proofs === 0 || dayNumber(m.at) > provedOn)) {
+    const day = dayNumber(m.at);
+    if (m.result !== "first") {
+      proofs = 0;
+      from = day;
+    } else if (m.fresh && day > from && !lessonDays.has(day)) {
       proofs += 1;
-      provedOn = dayNumber(m.at);
+      from = day;
+      provedOn = day;
     }
   }
   if (proofs === 0) return "shaky";

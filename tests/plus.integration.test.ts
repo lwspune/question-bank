@@ -220,21 +220,31 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     expect((log.data ?? []).map((r) => `${r.kind} ${byId[r.ref_id].slice(0, 4)}`).sort()).toEqual(["answer_wrong base", "question_practiced main", "question_practiced main"]);
     // The main idea: missed three days ago, then two new ones right first time today.
     const rows = await belief();
-    expect(rows.find((r) => r.idea === idea("main"))!.reading.state).toBe("knows");
+    // Not yet known: they came in the lesson itself.
+    const main = rows.find((r) => r.idea === idea("main"))!;
+    expect(main.reading.state).toBe("shaky");
+    expect(main.card.taughtAt).not.toBeNull();
     const base = rows.find((r) => r.idea === idea("base"))!;
     expect(base.reading.state).toBe("shaky");
     expect(base.card.taughtAt).not.toBeNull();
   }, 90_000);
 
-  it("asks the taught idea first on the next day", async () => {
+  it("asks for what the lesson worked on first on the next day", async () => {
     // Move the lesson and its answers back a day.
     const back = (iso: string) => new Date(Date.parse(iso) - DAY).toISOString();
     const [l] = await loadLastLessons(admin, member.userId, 1);
     await admin.from("v_plus_lessons").update({ finished_at: back(l.finishedAt!) }).eq("id", l.id);
+    const recent = new Date(Date.now() - DAY / 2).toISOString();
+    for (const table of ["user_activity", "v_plus_events"] as const) {
+      const { data } = await admin.from(table).select("id, created_at").eq("user_id", member.userId).gt("created_at", recent);
+      for (const r of data as { id: string; created_at: string }[]) {
+        expect((await admin.from(table).update({ created_at: back(r.created_at) }).eq("id", r.id)).error).toBeNull();
+      }
+    }
     const { todayOf, startLesson } = await import("@/lib/plus/query");
     const rows = await belief();
     const today = todayOf(rows, new Date());
-    expect([today.idea?.idea, ...today.back.map((b) => b.idea)]).toEqual([idea("base")]);
+    expect([today.idea?.idea, ...today.back.map((b) => b.idea)]).toEqual([idea("base"), idea("main")]);
     const again = (await startLesson(admin, member, rows, new Date()))!;
     expect(again.idea).toBe(idea("base"));
   });
