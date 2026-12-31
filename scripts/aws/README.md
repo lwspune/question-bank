@@ -76,7 +76,8 @@ host but ours; www and Vercel are untouched.
   Its "What reaches the server" step (`request-log-summary.mjs`, owner 2026-12-14) reads the last
   24 h of the log and prints totals only (the repo is public): server requests by kind (link data
   `_rsc`, pages, API, posts, redirects), by visitor (people, Googlebot, ChatGPT search, training-only
-  bots, ...), by host, the top 20 paths and the slowest. No IP, query string or referrer; ids in
+  bots, ...), scripts and tools by the name they send (20+ requests; emails and IPs masked, owner
+  2026-12-31), by host, the top 20 paths and the slowest. No IP, query string or referrer; ids in
   paths become `:id`. If it says access denied, the deploy role needs `s3:GetObject` + `s3:ListBucket`
   on the log bucket.
 - **Who loads one page (owner 2026-12-22):** `gh workflow run aws-prod.yml -f trace_path=<path>

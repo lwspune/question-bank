@@ -5,7 +5,8 @@
 // ChatGPT's search bots, training-only bots). The log bucket keeps 14 days (prod-storage.json).
 //
 // The repo is PUBLIC and this prints to the run page, so it prints TOTALS only: no IP, no query string,
-// no referrer, no cookie (the log has none), and ids inside paths are collapsed to :id.
+// no referrer, no cookie (the log has none), and ids inside paths are collapsed to :id. A script's own
+// name shows only at MIN_SCRIPT_REQUESTS+ requests, with emails, IPs and link queries masked.
 //
 //   node scripts/aws/request-log-summary.mjs [stack] [hours]   (default pyqvault-prod, 24) -> markdown
 import { execFileSync } from "node:child_process";
@@ -118,6 +119,27 @@ export function visitorFamily(ua) {
   return "Browsers (people)";
 }
 
+/** A script's name is printed only from this many server requests: the run page is public. */
+export const MIN_SCRIPT_REQUESTS = 20;
+const SCRIPTS = "Scripts and tools";
+
+/** A script's user agent, safe for the public run page: contact details masked, one table cell long. */
+export function scriptName(ua) {
+  if (!ua || ua === "-") return "(no name sent)";
+  return ua
+    .replace(/[^\s@()<>;,]+@[^\s@()<>;,]+/g, "[email]")
+    .replace(/(https?:\/\/[^\s?#;)]*)[?#][^\s;)]*/gi, "$1")
+    // A version sits after a slash (HeadlessChrome/131.0.0.0); a bare dotted four is an address.
+    .replace(/(?<![\w/.])\d{1,3}(\.\d{1,3}){3}(?![\w.])/g, "[ip]")
+    .replace(/(?<![\w:])(?=[0-9a-f:]*[0-9a-f])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?![\w:])/gi, "[ip]")
+    .replace(/[|`<>\s]+/g, " ")
+    .trim()
+    .slice(0, 160);
+}
+
+/** The part of the site a path is in: its first two segments (/questions/jee-mains). */
+const sectionOf = (path) => "/" + normalisePath(path).split("/").filter(Boolean).slice(0, 2).join("/");
+
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
 
 /** A path with ids collapsed to :id, so no student's or attempt's id reaches the public run page. */
@@ -166,6 +188,7 @@ export function summarise(records) {
   /** @type {Record<string, number>} */
   const byHost = {};
   const paths = new Map();
+  const byScript = new Map();
   const status = { "2xx": 0, "3xx": 0, "4xx": 0, "5xx": 0 };
   let total = 0;
   let reached = 0;
@@ -183,6 +206,15 @@ export function summarise(records) {
     k.ms.push(r.takenMs);
     vis.reached++;
     if (c.kind in vis) vis[c.kind]++;
+    if (v === SCRIPTS) {
+      const name = scriptName(r.ua);
+      const g = byScript.get(name) ?? { name, reached: 0, ms: 0, sections: {} };
+      g.reached++;
+      g.ms += r.takenMs;
+      const sec = sectionOf(r.path);
+      g.sections[sec] = (g.sections[sec] ?? 0) + 1;
+      byScript.set(name, g);
+    }
     const h = istHour(r.date, r.time);
     if (h >= 1 && h < 6) vis.night++;
     byHost[r.host] = (byHost[r.host] ?? 0) + 1;
@@ -205,11 +237,17 @@ export function summarise(records) {
   }));
   const topPaths = [...all].sort((a, b) => b.reached - a.reached).slice(0, 20);
   const slowest = all.filter((e) => e.reached >= 50).sort((a, b) => b.medianMs - a.medianMs).slice(0, 10);
+  const scripts = [...byScript.values()]
+    .sort((a, b) => b.reached - a.reached)
+    .map((g) => {
+      const [topSection, topSectionReached] = Object.entries(g.sections).sort((a, b) => b[1] - a[1])[0];
+      return { name: g.name, reached: g.reached, seconds: g.ms / 1000, topSection, topSectionReached };
+    });
   for (const k of KINDS) {
     byKind[k].medianMs = median(byKind[k].ms);
     delete byKind[k].ms;
   }
-  return { total, reached, byKind, byVisitor, byHost, status, topPaths, slowest, pathCount: all.length };
+  return { total, reached, byKind, byVisitor, byHost, status, topPaths, slowest, scripts, pathCount: all.length };
 }
 
 const pct = (a, b) => (b > 0 ? `${Math.round((100 * a) / b)}%` : "-");
@@ -235,6 +273,14 @@ export function formatSummary(s, meta) {
   out.push("", "| visitor | requests | reached server | share of server requests | link data | pages | API | server requests 1-6 am IST |", "|---|---|---|---|---|---|---|---|");
   for (const [v, r] of Object.entries(s.byVisitor).sort((a, b) => b[1].reached - a[1].reached)) {
     out.push(`| ${v} | ${r.requests} | ${r.reached} | ${pct(r.reached, s.reached)} | ${r.rsc} | ${r.page} | ${r.api} | ${r.night} |`);
+  }
+  if (s.scripts.length) {
+    const named = s.scripts.filter((g) => g.reached >= MIN_SCRIPT_REQUESTS).slice(0, 15);
+    const all = s.scripts.reduce((n, g) => n + g.reached, 0);
+    const hidden = all - named.reduce((n, g) => n + g.reached, 0);
+    out.push("", `**Scripts and tools, by name** (${MIN_SCRIPT_REQUESTS}+ server requests each)`, "", "| name it sends | server requests | share of scripts | server seconds | opens most |", "|---|---|---|---|---|");
+    for (const g of named) out.push(`| ${g.name} | ${g.reached} | ${pct(g.reached, all)} | ${Math.round(g.seconds)} | ${g.topSection} (${pct(g.topSectionReached, g.reached)}) |`);
+    if (hidden > 0) out.push("", `${hidden} requests under other names, not shown.`);
   }
   out.push("", "| host | server requests |", "|---|---|");
   for (const [h, n] of Object.entries(s.byHost).sort((a, b) => b[1] - a[1])) out.push(`| ${h} | ${n} |`);
