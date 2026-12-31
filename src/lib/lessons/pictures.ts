@@ -41,6 +41,11 @@ export function stretch(start: string, end: string, parts: [number, string, numb
   };
 }
 
+/** The same road, each trip on its own row, all at once: [what it says, time it takes, how late it starts]. */
+export function race(start: string, end: string, ...trips: [string, number, number?][]): RoadPicture {
+  return { kind: "road", start, end, race: true, legs: trips.map(([label, time, wait]) => ({ label, time, wait, from: 0, to: 1 })) };
+}
+
 type Part = [size: number, label: string, note?: string, idle?: "idle"];
 
 /** Bars to one scale: [name, parts]. */
@@ -76,18 +81,28 @@ export const barScale = (p: BarsPicture) => PICTURE_WIDTH / Math.max(...p.rows.m
 /** How long a picture plays: long enough to follow, short enough not to need a pause button (WCAG 2.2.2). */
 export const PLAY_SECONDS = 4;
 
-/** The traveller's place along the road, and which row it is on, at each moment. */
-export function drive(p: RoadPicture): { at: number[]; leg: number[]; keyTimes: number[] } {
+/** One traveller: the place along the road, and which row it is on, at each moment. */
+export type Drive = { at: number[]; leg: number[]; keyTimes: number[] };
+
+/** One traveller for a trip in legs; in a race, one for each leg. */
+export function drives(p: RoadPicture): Drive[] {
+  if (p.race) {
+    const total = Math.max(...p.legs.map((l) => (l.wait ?? 0) + l.time));
+    return p.legs.map((l, i) => {
+      const wait = l.wait ?? 0;
+      return { at: [l.from, l.from, l.to, l.to], leg: [i, i, i, i], keyTimes: [0, wait / total, (wait + l.time) / total, 1] };
+    });
+  }
   const total = p.legs.reduce((sum, l) => sum + l.time, 0);
   let done = 0;
-  const out = { at: [] as number[], leg: [] as number[], keyTimes: [] as number[] };
+  const out: Drive = { at: [], leg: [], keyTimes: [] };
   p.legs.forEach((l, i) => {
     out.at.push(l.back ? l.to : l.from, l.back ? l.from : l.to);
     out.leg.push(p.oneRow ? 0 : i, p.oneRow ? 0 : i);
     out.keyTimes.push(done / total, (done + l.time) / total);
     done += l.time;
   });
-  return out;
+  return [out];
 }
 
 export function barTiming(p: BarsPicture, row: number, part: number): { delay: number; duration: number } {
@@ -112,5 +127,6 @@ export function pictureAlt(p: LessonPicture): string {
   }
   const where = `A road from ${p.start} to ${p.end}`;
   if (p.oneRow) return `${where} in ${p.legs.length} parts: ${p.legs.map(said).join(", ")}.`;
+  if (p.race) return `${where}, ${p.legs.length === 2 ? "two" : p.legs.length} trips side by side: ${p.legs.map(said).join("; ")}.`;
   return `${where}. ${p.legs.map((l) => `${l.back ? "Coming back" : "Going"}: ${said(l)}.`).join(" ")}`;
 }

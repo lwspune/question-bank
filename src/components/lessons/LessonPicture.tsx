@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
-import { LABEL_SIZE, PICTURE_WIDTH, PLAY_SECONDS, ROAD_LEFT, ROAD_RIGHT, barScale, barTiming, drive, pictureAlt } from "@/lib/lessons/pictures";
+import { LABEL_SIZE, PICTURE_WIDTH, PLAY_SECONDS, ROAD_LEFT, ROAD_RIGHT, barScale, barTiming, drives, pictureAlt, type Drive } from "@/lib/lessons/pictures";
 import type { BarsPicture, LessonPicture as Picture, RoadPicture } from "@/lib/lessons/types";
 import { cn } from "@/lib/utils";
 
@@ -78,14 +78,14 @@ function Road({ picture: p }: { picture: RoadPicture }) {
           </g>
         );
       })}
-      <Traveller picture={p} />
+      {drives(p).map((d, i) => (
+        <Traveller key={i} drive={d} />
+      ))}
     </>
   );
 }
 
-/** One dot for the whole trip, each leg taking its own share of the time. */
-function Traveller({ picture: p }: { picture: RoadPicture }) {
-  const { at, leg, keyTimes } = drive(p);
+function Traveller({ drive: { at, leg, keyTimes } }: { drive: Drive }) {
   const timing = { dur: `${PLAY_SECONDS}s`, begin: "0.4s", keyTimes: keyTimes.join(";"), fill: "freeze" } as const;
   const xs = at.map((share) => ROAD_LEFT + (ROAD_RIGHT - ROAD_LEFT) * share);
   const ys = leg.map((i) => 94 + i * ROW);

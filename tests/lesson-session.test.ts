@@ -187,6 +187,10 @@ describe("the list", () => {
     expect(findSession("afcat-speed-time-distance-2")?.title).toBe("Average speed");
   });
 
+  it("has late and early third", () => {
+    expect(findSession("afcat-speed-time-distance-3")?.title).toBe("Late and early");
+  });
+
   it("has unique slugs and finds a session by its slug", () => {
     const slugs = LESSON_SESSIONS.map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

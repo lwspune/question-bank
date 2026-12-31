@@ -26,13 +26,18 @@ export type RoadLeg = {
   back?: boolean;
   /** How long it takes, in any unit: the traveller moves to this scale. */
   time: number;
+  /** In a race: how long after the others it starts. */
+  wait?: number;
 };
 type Shown = {
   /** Opens with the answer, because it shows it. */
   withAnswer?: boolean;
 };
-/** A road with an arrow for each trip; `oneRow` puts the parts of one trip end to end. */
-export type RoadPicture = Shown & { kind: "road"; start: string; end: string; legs: RoadLeg[]; oneRow?: boolean };
+/**
+ * A road with an arrow for each trip; `oneRow` puts the parts of one trip end
+ * to end, `race` sends every trip off side by side.
+ */
+export type RoadPicture = Shown & { kind: "road"; start: string; end: string; legs: RoadLeg[]; oneRow?: boolean; race?: boolean };
 export type BarPart = { size: number; label: string; note?: string; /** A stop or a rest. */ idle?: boolean };
 /** Bars to one scale, usually time: the longer part is the part that counts more. */
 export type BarsPicture = Shown & { kind: "bars"; rows: { name: string; parts: BarPart[] }[] };
