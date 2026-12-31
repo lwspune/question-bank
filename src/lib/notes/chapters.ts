@@ -35324,6 +35324,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectName: "Chemistry",
     subjectRoute: "bitsat-chemistry",
     subjectDisplay: "BITSAT Chemistry",
+    titleName: "Organic Chemistry Basics",
     chapterSlug: "organic-basics",
     chipLabel: "Organic Chemistry - Some Basic Principles and Techniques notes",
     chapter: BITC_OG_CHAPTER,

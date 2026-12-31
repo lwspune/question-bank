@@ -44764,6 +44764,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "bitsat-chemistry",
     "subjectDisplay": "BITSAT Chemistry",
+    "titleName": "Organic Chemistry Basics",
     "chapterSlug": "organic-basics",
     "chipLabel": "Organic Chemistry - Some Basic Principles and Techniques notes",
     "slugs": [
