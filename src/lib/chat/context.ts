@@ -182,6 +182,12 @@ export async function loadVContext(
     myQuestions?: Omit<MyQuestionDeps, "signedIn"> | null;
     /** The language the student saved for every reply (student_profiles.v_language, 0232). */
     language?: VLanguage | null;
+    /** V knows what is on the screen (0400, lib/chat/onScreen): the switch, for the cached part. */
+    knowsScreen?: boolean;
+    /** The question last on their screen, for a message that names none. */
+    screen?: { id: string; chose: string | null } | null;
+    /** The notes topic their page shows (notesItemServer loadNotesPageBrief). */
+    pageNotes?: string | null;
     /** Saves a language asked for every reply (set_language); absent when signed out. */
     saveLanguage?: ((lang: VLanguage) => Promise<boolean>) | null;
     /** Passes a request or problem to the team (send_feedback, 0314); absent when signed out. */
@@ -288,6 +294,7 @@ export async function loadVContext(
     comeBack: opts.comeBack === true,
     stepByStep: opts.stepByStep === true,
     basicsCheck: opts.basicsCheck === true,
+    knowsScreen: opts.knowsScreen === true,
     checks: checkParts.rule,
   });
   // The search list is cached, so reading it for the page costs no database read.
@@ -308,6 +315,8 @@ export async function loadVContext(
     question: opts.questionTools ? (opts.question ?? null) : null,
     notesBrief: opts.questionTools ? (opts.notesBrief ?? null) : null,
     followsUp: opts.questionTools ? (opts.followsUp ?? null) : null,
+    screen: opts.questionTools ? (opts.screen ?? null) : null,
+    pageNotes: opts.pageNotes ?? null,
     language: opts.language ?? null,
     ownPass: own ? ownPassLine(own.rows, plans, onSale, Date.now(), own.extras) : null,
     earlierLinks: opts.earlierLinks ?? [],

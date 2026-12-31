@@ -13,6 +13,7 @@ import { parseVPassOffer, type VPassOffer as Offer } from "@/lib/chat/passOffer"
 import { liftDailyLimit } from "@/components/reveal/useRevealMeter";
 import VPassOffer from "./VPassOffer";
 import { noteStudyQuestion } from "@/lib/studyTime/clientStore";
+import { noteAnswered } from "@/lib/chat/onScreen";
 
 type Result = { correct: boolean; answer: string } | { offer: Offer } | null;
 
@@ -115,7 +116,10 @@ export default function VQuestionCard({
       const j = (await res.json().catch(() => ({}))) as { ok?: boolean; correct?: boolean; answer?: string; limit?: number; pass?: unknown; error?: string };
       const offer = parseVPassOffer({ limit: j.limit, pass: j.pass });
       if (offer) setResult({ offer });
-      else if (j.ok && typeof j.correct === "boolean" && j.answer) setResult({ correct: j.correct, answer: j.answer });
+      else if (j.ok && typeof j.correct === "boolean" && j.answer) {
+        setResult({ correct: j.correct, answer: j.answer });
+        noteAnswered(id, label);
+      }
       else throw new Error(j.error ?? "not checked");
     } catch {
       setPicked(null);

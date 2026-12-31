@@ -36,6 +36,7 @@ import { isFreeLanding } from "@/lib/questionPages/freeLanding";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { PICK_LABELS, type PickLabel } from "@/lib/questions/practiceBatch";
 import { cn } from "@/lib/utils";
+import { noteAnswered, notePageQuestion } from "@/lib/chat/onScreen";
 
 export type AttemptOption = { label: string; isCorrect: boolean; body: ReactNode };
 
@@ -91,6 +92,9 @@ export default function QuestionPageAttempt({ questionId, examName, chapterName,
   const gradable = format === "mcq" && keyed.length === 1;
   const locked = meter.locked && !free && !revealed;
 
+  // V knows which question this page is about (0400, lib/chat/onScreen).
+  useEffect(() => notePageQuestion(questionId), [questionId]);
+
   useEffect(() => {
     if (locked) trackFunnelOnce("question_page_answer", `${questionId}:locked`, { result: "locked", format });
   }, [locked, questionId, format]);
@@ -100,6 +104,7 @@ export default function QuestionPageAttempt({ questionId, examName, chapterName,
     const pick = label ? asPick(label) : undefined;
     if (free) {
       recordPractice(questionId, meter.signedIn, "bank", pick);
+      if (meter.signedIn) noteAnswered(questionId, pick ?? null);
       return true;
     }
     const correct = label && gradable ? options.find((o) => o.label === label)?.isCorrect ?? null : null;

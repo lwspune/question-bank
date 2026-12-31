@@ -58,6 +58,8 @@ export const GALLERY_ACTIONS: ReadonlySet<string> = new Set(["page", "open", "pr
 const GALLERY_SLUG_RE = /^[a-z0-9-]{1,80}$/;
 /** V's basics check (lib/basics/check). */
 const V_BASICS_ACTIONS: ReadonlySet<string> = new Set(["shown", "yes", "no", "stop", "done", "learn"]);
+/** V knows what is on the screen (lib/chat/onScreen). */
+const V_SCREEN_ACTIONS: ReadonlySet<string> = new Set(["shown", "tap", "typed", "ask", "yes", "different", "other", "not_this", "picked", "none"]);
 /** The "Teach me" buttons' steps and places (lib/chat/teachChapter). */
 const TEACH_CHAPTER_ACTIONS: ReadonlySet<string> = new Set(["shown", "tap"]);
 const TEACH_CHAPTER_FROM_SET: ReadonlySet<string> = new Set<string>(TEACH_CHAPTER_FROM);
@@ -493,6 +495,19 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "v_basics", action: raw.action, questionId: raw.questionId },
           dedupeKey: `view:v_basics:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // V knows what is on the screen (2026-12-31, lib/chat/onScreen): the offer, the check and each answer; per question and day.
+    if (raw.surface === "v_screen") {
+      if (typeof raw.action !== "string" || !V_SCREEN_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
+      if (typeof raw.questionId !== "string" || !UUID_RE.test(raw.questionId)) return { ok: false, error: "Invalid question id." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_screen", action: raw.action, questionId: raw.questionId },
+          dedupeKey: `view:v_screen:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
         },
       };
     }

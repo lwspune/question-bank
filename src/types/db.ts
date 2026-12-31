@@ -1117,6 +1117,7 @@ export type Database = {
           feature_previews: boolean
           followup_free: boolean
           id: boolean
+          knows_screen: boolean
           noticed_card: boolean
           per_person_per_hour: number
           photo_enabled: boolean
@@ -1142,6 +1143,7 @@ export type Database = {
           feature_previews?: boolean
           followup_free?: boolean
           id?: boolean
+          knows_screen?: boolean
           noticed_card?: boolean
           per_person_per_hour?: number
           photo_enabled?: boolean
@@ -1166,6 +1168,7 @@ export type Database = {
           feature_previews?: boolean
           followup_free?: boolean
           id?: boolean
+          knows_screen?: boolean
           noticed_card?: boolean
           per_person_per_hour?: number
           photo_enabled?: boolean

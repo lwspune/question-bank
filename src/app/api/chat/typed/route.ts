@@ -94,7 +94,7 @@ import { loadTopSummary } from "@/lib/chat/topQuestionsServer";
 import { notesPageOf, notesRefKey, parseNotesItemRef } from "@/lib/chat/notesItem";
 import { isExplanation } from "@/lib/chat/understood";
 import { fileVSolutionReport } from "@/lib/reports/fileVReport";
-import { loadNotesItemBrief, loadNotesPasteBrief } from "@/lib/chat/notesItemServer";
+import { loadNotesItemBrief, loadNotesPageBrief, loadNotesPasteBrief } from "@/lib/chat/notesItemServer";
 import { buildMyQuestionDeps } from "@/lib/chat/myQuestionsServer";
 import { notesTappedFrom, tappedFrom, type QuestionToolDeps } from "@/lib/chat/questionToolSet";
 import { parseVLanguage, type VLanguage } from "@/lib/chat/language";
@@ -309,7 +309,7 @@ export async function POST(request: NextRequest) {
       userId = null;
     }
 
-    let raw: { message?: unknown; conversationId?: unknown; pagePath?: unknown; question?: unknown; replyTo?: unknown; replyStep?: unknown; photoId?: unknown };
+    let raw: { message?: unknown; conversationId?: unknown; pagePath?: unknown; question?: unknown; replyTo?: unknown; replyStep?: unknown; photoId?: unknown; screen?: unknown };
     try {
       raw = (await request.json()) as typeof raw;
     } catch {
@@ -376,6 +376,8 @@ export async function POST(request: NextRequest) {
     const asked = settings.explainEnabled ? parseAskedQuestion(raw.question) : null;
     // Ask V on a practice question written into the notes (2026-10-20): read from the notes, by page and position.
     const askedNotes = settings.explainEnabled ? parseNotesItemRef((raw.question as { notes?: unknown } | null)?.notes) : null;
+    // The question last on their screen (0400, lib/chat/onScreen), sent with a message that names none.
+    const onScreen = settings.explainEnabled && settings.knowsScreen && userId && !asked && !askedNotes ? parseAskedQuestion(raw.screen) : null;
     // "Show me where I went wrong" on a follow-up card (V_LEARNING_LOOP.md step 2): the question V explained before.
     const followsUpId = asked ? parseFollowsUp((raw.question as { after?: unknown } | null)?.after) : null;
 
@@ -564,9 +566,11 @@ export async function POST(request: NextRequest) {
                 }
               : asked;
           // The brief (0381) is read beside the profile, so it adds no wait of its own on a warm memory.
-          const [profile, studentBrief] = await Promise.all([
+          const [profile, studentBrief, pageNotes] = await Promise.all([
             ownId ? readProfileForV(ownId) : Promise.resolve(null),
             ownId && briefOn(settings.studentBrief, ownId) ? ownBrief(ownId, conversationId) : Promise.resolve(null),
+            // The notes topic on their page (0400); a tapped notes question already brings its own text.
+            settings.knowsScreen && !notesBrief ? loadNotesPageBrief(pagePath, message) : Promise.resolve(null),
           ]);
           // chapter_overview's sources, shared with the history route's map rebuild (lessonReplayServer).
           const lessonSources = settings.explainEnabled ? chapterLessonSources(ownId, site === "intl") : null;
@@ -663,6 +667,10 @@ export async function POST(request: NextRequest) {
             comeBack: settings.comeBack !== "off",
             stepByStep: settings.stepByStep,
             basicsCheck: basicsCheckOn(settings),
+            knowsScreen: settings.knowsScreen && settings.explainEnabled,
+            // Not under a photo or a reply: those say what the message is about.
+            screen: onScreen && !photo && !replyTarget ? { id: onScreen.id, chose: onScreen.chose } : null,
+            pageNotes,
             // The check rule in V's cached part follows the switch alone, so every student shares one cache (2026-12-26).
             checksSwitch: checksOn(settings),
             plan: ownId && settings.planEnabled ? buildPlanDeps(

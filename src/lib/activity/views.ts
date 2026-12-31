@@ -185,6 +185,9 @@ export const SURFACES = [
   // (shown, yes, no, stop, done, learn) and metadata.questionId. yes and no also decide whether V asks
   // again (declinedLately). The picks are step_check_answers, surface v_basics.
   "v_basics",
+  // V knows what is on the screen (2026-12-31, 0400, lib/chat/onScreen, experiment v-knows-screen):
+  // metadata.action (shown, tap, typed, ask, yes, different, other, not_this, picked, none) and metadata.questionId.
+  "v_screen",
   // Back to basics (2026-12-30, 0398, lib/basics/back): metadata.action (shown = the card on Home,
   // list = /me/basics, idea = one idea's page, with metadata.concept).
   "back_basics",

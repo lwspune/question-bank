@@ -340,6 +340,14 @@ export const V_BASICS_YES_KEEP_PCT = 40;
 export const V_BASICS_DONE_KEEP_PCT = 60;
 
 /**
+ * "v-knows-screen" (owner 2026-12-31): keep V's guess at the question if at most V_SCREEN_WRONG_MAX_PCT of the
+ * guesses get "Not this question" or "A different question", and the button if at least V_SCREEN_TAP_KEEP_PCT of
+ * the students who see it tap it. Set by Claude.
+ */
+export const V_SCREEN_WRONG_MAX_PCT = 20;
+export const V_SCREEN_TAP_KEEP_PCT = 10;
+
+/**
  * "v-remember-slip" (step 4 of the human-tutor plan, owner 2026-12-15): keep the slip reminder if at
  * least V_SLIP_ANSWER_KEEP_PCT of the reminders shown get Yes, same or No, something else (the student
  * engages with it), at most V_SLIP_FORGET_MAX_PCT get Forget this, and the next question in that topic
@@ -932,6 +940,7 @@ export type Readout =
   | "v-try-first"
   | "v-ask-first"
   | "v-basics-check"
+  | "v-knows-screen"
   | "v-remember-slip"
   | "v-photo"
   | "v-noticed"
@@ -1763,6 +1772,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-30",
     windowDays: 28,
     readout: "v-basics-check",
+    status: "running",
+  },
+  {
+    id: "v-knows-screen",
+    title: "V knows the question on the student's screen",
+    change:
+      "V used to be told the page's address and never the question on it. Now the tab remembers the question last answered. Opening V within 3 minutes of an answer shows one extra button, \"Ask about the question I just answered\", with its first line. A typed message about their mistake (\"Why did I get it wrong?\") gets that question explained at once, with Not this question under it. An unclear one (\"I don't understand\") gets \"Is this what you are trying to look for?\" once per question, and A different question lists their last few. Anything else is answered as before. On a notes topic page V knows the topic, and its text when asked about the page. The button and the lists use no message; an explanation counts as before. Switch: chat_settings.knows_screen (0400) at /dashboard/chat.",
+    why: "The owner (2026-12-31): students answer a question and ask V why they got it wrong, and V does not know which one. In the 28 days before, 3,376 students got a question wrong and 288 of those wrong answers were asked about within an hour; about 16 of 45 replies saying V could not see something were about the page.",
+    metric:
+      "surface_viewed 'v_screen' (once a day per question: shown, tap, typed, ask, yes, different, other, not_this, picked, none), and the share of wrong answers asked about in V within an hour against the 28 days before (1.3%). scripts/chat/knows-screen-readout.sql",
+    rule: `Keep the guess if at most ${V_SCREEN_WRONG_MAX_PCT}% of the times V names a question the student says it is not that one, and keep the button if ${V_SCREEN_TAP_KEEP_PCT}%+ of the students who see it tap it. If the guess is wrong more often, make V ask first every time before switching it off.`,
+    // The merge date; reset to the day the switch is turned on.
+    liveSince: "2026-12-31",
+    windowDays: 28,
+    readout: "v-knows-screen",
     status: "running",
   },
   {
