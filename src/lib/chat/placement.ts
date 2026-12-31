@@ -18,6 +18,9 @@ const PLAY_GAME = /^\/play\/[^/]+\/?$/;
 // Study with V (2026-12-31): the student may ask V anything during a lesson, so V stays.
 const STUDY = /^\/study\/?$/;
 
+// V+ (0402): a full-screen tutor of its own, so V, the circles and the cart stay away.
+const PLUS = /^\/plus\/?$/;
+
 // The paper editor: staff build the paper there, and its cards hide the + too.
 const PAPER_EDITOR = /^\/dashboard\/papers\/[^/]+\/?$/;
 
@@ -28,7 +31,7 @@ const PAPER_EDITOR = /^\/dashboard\/papers\/[^/]+\/?$/;
  */
 export function siteCartPillShown(pathname: string): boolean {
   if (pathname === "/browse") return false;
-  return !(MOCK_RUNNER.test(pathname) || DRILL.test(pathname) || WELCOME.test(pathname) || PLAY_GAME.test(pathname) || PAPER_EDITOR.test(pathname) || STUDY.test(pathname));
+  return !(MOCK_RUNNER.test(pathname) || DRILL.test(pathname) || WELCOME.test(pathname) || PLAY_GAME.test(pathname) || PAPER_EDITOR.test(pathname) || STUDY.test(pathname) || PLUS.test(pathname));
 }
 
 export type CartState = { hydrated: boolean; count: number };
@@ -44,7 +47,7 @@ export type VPlacement = {
 };
 
 export function vPlacement(pathname: string, cart: CartState): VPlacement {
-  const hidden = MOCK_RUNNER.test(pathname) || DRILL.test(pathname) || WELCOME.test(pathname) || PLAY_GAME.test(pathname);
+  const hidden = MOCK_RUNNER.test(pathname) || DRILL.test(pathname) || WELCOME.test(pathname) || PLAY_GAME.test(pathname) || PLUS.test(pathname);
   // Mirrors CartPill's own render condition (`!cart.hydrated || count === 0`
   // renders nothing): /browse's own pill, or the site-wide one elsewhere.
   const pillHere = pathname === "/browse" || siteCartPillShown(pathname);
