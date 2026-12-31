@@ -42,4 +42,8 @@ describe("draftProblems", () => {
     expect(draftProblems([q({ solution: "Two — so x is 2." })], [])).toHaveLength(1);
     expect(draftProblems([q({ solution: "As the chapter says, 2." })], [])).toHaveLength(1);
   });
+  it("catches two figures for one question, since a row holds one image", () => {
+    const f = [{ ref: "ES 2.1 Q1", file: "a.svg" }, { ref: "ES 2.1 Q1", file: "b.svg" }];
+    expect(draftProblems([q({})], f)).toHaveLength(1);
+  });
 });

@@ -106,6 +106,9 @@ export function draftProblems(q: SBQuestion[], figures: Figure[]): string[] {
   const out: string[] = [];
   const refs = new Set(q.map((r) => r.ref));
   const withFigure = new Set(figures.map((f) => f.ref));
+  // A row holds one image: two drawings for one question must be one SVG.
+  if (withFigure.size !== figures.length)
+    for (const ref of withFigure) if (figures.filter((f) => f.ref === ref).length > 1) out.push(`${ref}: two figures for one question; join them in one SVG`);
   for (const f of figures) if (!refs.has(f.ref)) out.push(`${f.ref}: a figure for a question that is not in the draft`);
   for (const r of q) {
     if (!r.solution?.trim()) out.push(`${r.ref}: no solution`);
