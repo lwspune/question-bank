@@ -71,7 +71,9 @@ export function columns(...cols: [string, [number, string][]][]): FigurePicture 
   const [ground, room] = [196, 160];
   const most = Math.max(...cols.map(([, parts]) => parts.reduce((sum, [n]) => sum + n, 0)));
   const slot = 560 / cols.length;
-  const width = Math.min(120, slot * 0.72);
+  // A thin layer is labelled beside its column, which needs the narrower one.
+  const thin = cols.some(([, parts]) => parts.length > 1 && parts.some(([n, label]) => label && (n / most) * room < 28));
+  const width = Math.min(thin ? 120 : 150, slot * 0.72);
   return figure(
     `Columns drawn to scale. ${cols.map(([name, parts]) => `${name}: ${parts.map(([, label]) => label).filter(Boolean).join(", ")}.`).join(" ")}`,
     232,
@@ -103,7 +105,7 @@ export function columns(...cols: [string, [number, string][]][]): FigurePicture 
  */
 export function areas(list: [name: string, across: number, up: number, acrossSays: string, upSays: string][], shape?: "true shape"): FigurePicture {
   const [ground, room] = [180, 150];
-  const before = list.map(([, , , , says]) => says.length * 13 + 12);
+  const before = list.map(([, , , , says]) => says.length * 15 + 12);
   const free = 552 - before.reduce((a, b) => a + b, 0) - 16 * (list.length - 1);
   let across = Math.min(free / list.reduce((sum, [, a]) => sum + a, 0), 170 / Math.max(...list.map(([, a]) => a)));
   let up = room / Math.max(...list.map(([, , u]) => u));
@@ -123,6 +125,42 @@ export function areas(list: [name: string, across: number, up: number, acrossSay
         name ? words(left + w / 2, ground - h / 2, name, { bold: true, step: i + 1 }) : [],
       ].flat();
     }),
+  );
+}
+
+/** A tank that fills in layers from the bottom, drawn to scale: how much it holds, then [how much, what it says] for each layer. */
+export function tank(holds: number, layers: [number, string][], leak?: string): FigurePicture {
+  const [left, top, wide, tall] = [70, 24, 190, 180];
+  let level = top + tall;
+  return figure(
+    `A tank drawn to scale, filling up. From the bottom: ${layers.map(([, says]) => says).filter(Boolean).join(", ")}.${leak ? ` Going out below: ${leak}.` : ""}`,
+    232,
+    line([20, top - 10], [left + 24, top - 10]),
+    line([left + 24, top - 10], [left + 24, top + 12]),
+    layers.flatMap(([n, says], i): Shape[] => {
+      const high = (n / holds) * tall;
+      level -= high;
+      const step = i + 1;
+      return [{ ...box(left, level, wide, high, { fill: i % 2, step }), grow: true } as Shape, ...(says ? [words(left + wide + 14, level + high / 2, says, { side: "start", step })] : [])];
+    }),
+    poly([[left, top], [left, top + tall], [left + wide, top + tall], [left + wide, top]]),
+    leak ? [line([left + wide, top + tall - 6], [left + wide + 40, top + tall + 14], { dashed: true }), words(left + wide + 50, top + tall + 14, leak, { side: "start" })] : [],
+  );
+}
+
+/** The alligation cross: the two values on top, the mean in the middle, each difference under the other value. */
+export function cross([low, a]: [string, number], mean: number, [high, b]: [string, number], unit: "₹" | "%" | "" = ""): FigurePicture {
+  const say = (n: number) => (unit === "₹" ? `₹${n}` : `${n}${unit}`);
+  const gap = (from: number, to: number) => Number(Math.abs(to - from).toFixed(2));
+  const [left, middle, right] = [110, 280, 450];
+  const [ofLow, ofHigh] = [`${gap(mean, b)} parts`, `${gap(mean, a)} parts`];
+  return figure(
+    `The alligation cross. ${low} ${say(a)}, ${high} ${say(b)}, mean ${say(mean)}: ${ofLow} of ${low} to ${ofHigh} of ${high}.`,
+    212,
+    [words(left, 16, low, { bold: true }), words(left, 44, say(a)), words(right, 16, high, { bold: true }), words(right, 44, say(b))],
+    [line([left + 24, 62], [middle - 30, 98], { step: 1 }), line([right - 24, 62], [middle + 30, 98], { step: 1 }), words(middle, 110, say(mean), { bold: true, step: 1 })],
+    [line([middle + 30, 124], [right - 24, 166], { dashed: true, step: 2 }), words(right, 184, ofHigh, { bold: true, step: 2 })],
+    [line([middle - 30, 124], [left + 24, 166], { dashed: true, step: 3 }), words(left, 184, ofLow, { bold: true, step: 3 })],
   );
 }
 

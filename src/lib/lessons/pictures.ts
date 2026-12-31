@@ -104,6 +104,15 @@ export function sale(cost: number, sold: number): BarsPicture {
   return bars(["cost", [[cost, rupees(cost)]]], [`sold for ${rupees(sold)}`, [[kept, rupees(kept)], change]]);
 }
 
+/** A label if its part of the longest bar has room for it, else nothing. */
+export const fits = (size: number, longest: number, says: string) => (says.length * 15 <= (PICTURE_WIDTH * size) / longest ? says : "");
+
+/** One bar cut into parts, each labelled where the label fits. */
+export function split(name: string, ...parts: [number, string][]): [string, Part[]] {
+  const all = parts.reduce((sum, [n]) => sum + n, 0);
+  return [name, parts.map(([n, says]): Part => [n, fits(n, all, says)])];
+}
+
 export const withAnswer = <P extends LessonPicture>(picture: P): P => ({ ...picture, withAnswer: true });
 
 /** Whether the slide's picture is on screen once `shown` parts are open. */
