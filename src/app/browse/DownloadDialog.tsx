@@ -334,7 +334,9 @@ export default function DownloadDialog({
             {step === "over_cap" ? (
               overCapText.body
             ) : showDownloadView && paperFormat === "pdf" ? (
-              "PDF files: the Question Paper and the Answer Key, set in one column so they read well on a phone and print cleanly."
+              isStaff
+                ? "PDF files: the Question Paper and the Answer Key in two columns on A4, laid out like the Word file."
+                : "PDF files: the Question Paper and the Answer Key, set in one column so they read well on a phone and print cleanly."
             ) : showDownloadView ? (
               <>
                 Word files: Question Paper and Answer Key (0.5″ margins, 2

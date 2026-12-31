@@ -5,9 +5,11 @@
  *
  *   npm run pdf:sample                        # the dense maths + chemistry set below
  *   npm run pdf:sample -- --ids=<uuid>,<uuid> # your own questions, in that order
- *   npm run pdf:sample -- --unbranded         # as institute staff would get it
+ *   npm run pdf:sample -- --unbranded         # no watermark or footer address
  *   npm run pdf:sample -- --no-watermark --no-site-url --no-name-line   # the /dashboard/pricing branding switches (0138), any mix
  *   npm run pdf:sample -- --out=generated-papers/pdf-sample-2   # another folder (a PDF open in a viewer is locked on Windows)
+ *
+ *   npm run pdf:sample -- --unbranded --two-column   # as institute staff get it
  *
  * Writes generated-papers/pdf-sample/{QP,Answers}_sample.pdf plus the HTML.
  * Read-only against the bank (service role, PUBLIC rows only).
@@ -52,6 +54,7 @@ async function main() {
   const idsArg = args.find((a) => a.startsWith("--ids="));
   const ids = idsArg ? idsArg.slice(6).split(",").filter(Boolean) : SAMPLE_IDS;
   const branded = !args.includes("--unbranded");
+  const layout = args.includes("--two-column") ? ("two-column" as const) : undefined;
   const brandingParts = {
     watermark: !args.includes("--no-watermark"),
     siteUrl: !args.includes("--no-site-url"),
@@ -69,11 +72,11 @@ async function main() {
   const head = pdfHead();
   const title = "JEE Mains + MHT-CET · Maths and Chemistry";
   const paper = buildPaperHtml({
-    title, questions, branded, brandingParts, head, includeSourceTag: true,
+    title, questions, branded, brandingParts, head, layout, includeSourceTag: true,
     images: await imageDataUris(admin, "paper", questions),
   });
   const key = buildKeyHtml({
-    title, questions, branded, brandingParts, head, includeSolutions: true,
+    title, questions, branded, brandingParts, head, layout, includeSolutions: true,
     images: await imageDataUris(admin, "key", questions),
   });
   for (const [name, html] of [["QP_sample", paper], ["Answers_sample", key]] as const) {
