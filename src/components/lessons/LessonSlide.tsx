@@ -1,17 +1,20 @@
 import type { ReactNode } from "react";
-import { Check, X } from "lucide-react";
+import { AlertTriangle, Check, X, Zap } from "lucide-react";
 import BlockText from "@/components/math/BlockText";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
 import type { PresentableQuestion } from "@/lib/present/viewModel";
 import { pictureOpen } from "@/lib/lessons/pictures";
+import { lowerFirst } from "@/lib/lessons/slideName";
 import type { Slide } from "@/lib/lessons/types";
 import LessonPicture from "./LessonPicture";
 
 export type LessonQuestion = PresentableQuestion & {
   /** "AFCAT 2019" for a past question, null for practice. */
   past: string | null;
+  /** "asked in 4 papers", null when it came once. */
+  asked: string | null;
 };
 
 const Title = ({ children }: { children: ReactNode }) => (
@@ -80,16 +83,21 @@ function Question({
   shown: number;
   supabaseUrl: string;
 }) {
-  const kind = q.past ? `Past question, ${q.past}` : "Practice question";
+  const kind = q.past ? `Past question, ${q.past}${q.asked ? `, ${q.asked}` : ""}` : "Practice question";
+  const trapOpen = slide.trap && shown > 2;
+  const fasterOpen = slide.faster && shown > (slide.trap ? 3 : 2);
+  const long = isLong(q);
+  // The wrong options have done their work once the working is open.
+  const options = shown > 1 && q.options.some((o) => plain(o.text).length > 45) ? q.options.filter((o) => o.label === q.answer?.correctLabel) : q.options;
   return (
-    <>
+    <div className={cn(long && "sm:text-[0.8em]")}>
       <Kicker>{slide.challenge ? `${kind}. For those who finish first` : kind}</Kicker>
       {q.context && (
         <div className="mb-[0.6em] text-[0.82em] text-muted-foreground">
-          <BlockText text={q.context} />
+          <BlockText text={tight(q.context)} />
         </div>
       )}
-      <BlockText text={q.text} />
+      <BlockText text={tight(q.text)} />
       {q.imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -100,7 +108,7 @@ function Question({
       )}
       <Beside slide={slide} shown={shown}>
         <ul className={cn("mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2", slide.picture && q.options.some((o) => longOption(o.text)) && "lg:grid-cols-1")}>
-          {q.options.map((o) => {
+          {options.map((o) => {
             const right = shown > 0 && o.label === q.answer?.correctLabel;
             return (
               <li
@@ -121,21 +129,51 @@ function Question({
         </ul>
       </Beside>
       {shown > 1 && q.answer?.solution && (
-        <div className="mt-[0.8em] border-t pt-[0.6em] text-[0.85em]">
+        <div className={cn("mt-[0.8em] border-t pt-[0.6em] text-[0.85em]", plain(q.answer.solution).length > 420 && "lg:text-[0.75em]")}>
           <Kicker>Working</Kicker>
           {/* A long working in two columns, so the board does not scroll. */}
           <div className={cn(longWorking(q.answer.solution) && "lg:columns-2 lg:gap-[1.6em]")}>
-            <BlockText text={q.answer.solution} solution />
+            <BlockText text={tight(q.answer.solution)} solution />
           </div>
         </div>
       )}
-    </>
+      {trapOpen && (
+        <p className="mt-[0.7em] flex items-start gap-[0.5em] rounded-lg bg-result-wrong/10 px-[0.7em] py-[0.4em] text-[0.85em]">
+          <AlertTriangle className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-result-wrong" aria-hidden />
+          <span className="shrink-0 font-sans font-semibold">Trap</span>
+          <span className="min-w-0">
+            <KatexRenderer text={slide.trap!} />
+          </span>
+        </p>
+      )}
+      {fasterOpen && (
+        <p className="mt-[0.5em] flex items-start gap-[0.5em] rounded-lg bg-muted px-[0.7em] py-[0.4em] text-[0.85em]">
+          <Zap className="mt-[0.2em] h-[1em] w-[1em] shrink-0" aria-hidden />
+          <span className="shrink-0 font-sans font-semibold">Faster</span>
+          <span className="min-w-0">
+            <KatexRenderer text={slide.faster!} />
+          </span>
+        </p>
+      )}
+    </div>
   );
+}
+
+/** The letters a class reads, without the maths commands. */
+const plain = (text: string) => text.replace(/\\[a-z]+|\\[()]|[{}]/gi, "");
+
+/** Statements printed with an empty line between them would push the options off the board. */
+const tight = (text: string) => text.replace(/\n\s*\n/g, "\n");
+
+/** Too much to read at full size without scrolling. */
+function isLong(q: LessonQuestion): boolean {
+  const all = plain(tight([q.context ?? "", q.text, ...q.options.map((o) => o.text)].join(" ")));
+  return all.length + 40 * (all.split("\n").length - 1) > 330;
 }
 
 /** Beside a picture there is room for two short options in a row, not for two long ones. */
 function longOption(option: string): boolean {
-  return option.replace(/\\[a-z]+|\\[()]|[{}\s]/gi, "").length > 18;
+  return plain(option).replace(/\s/g, "").length > 18;
 }
 
 /** Four lines or more. A table is never split between columns. */
@@ -177,7 +215,7 @@ export default function LessonSlide({
     case "worked":
       return (
         <>
-          <Kicker>Worked example: {slide.title.toLowerCase()}</Kicker>
+          <Kicker>Worked example: {lowerFirst(slide.title)}</Kicker>
           <BlockText text={slide.prompt} />
           <Beside slide={slide} shown={shown}>
             <ol className="mt-[0.7em] space-y-[0.5em]" aria-live="polite">
@@ -201,7 +239,7 @@ export default function LessonSlide({
     case "try":
       return (
         <>
-          <Kicker>Your turn: {slide.title.toLowerCase()}</Kicker>
+          <Kicker>Your turn: {lowerFirst(slide.title)}</Kicker>
           <BlockText text={slide.prompt} />
           <Beside slide={slide} shown={shown}>
             {shown > 0 && (
@@ -259,7 +297,7 @@ export default function LessonSlide({
                 <li key={id} className="flex gap-[0.6em]">
                   <span className="w-[1.1em] shrink-0 font-sans font-semibold text-muted-foreground">{homeworkFrom + i}.</span>
                   <div className="min-w-0">
-                    <BlockText text={q.text} />
+                    <BlockText text={tight(q.text)} />
                     <ul className="mt-[0.2em] flex list-none flex-wrap gap-x-[1.4em] text-[0.9em]">
                       {q.options.map((o) => (
                         <li key={o.label} className="flex gap-[0.35em]">

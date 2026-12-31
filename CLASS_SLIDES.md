@@ -1,0 +1,74 @@
+# Class slides: the rule book
+
+One-hour sessions a teacher shows full screen (`/dashboard/lessons`). Read this before writing any session, for any
+exam or subject. Owner's rules, 2026-12-31. "Test" marks a rule a test enforces.
+
+## 1. The hour
+
+| Stage | Minutes | What it does |
+|---|---|---|
+| Recall | 5 | One or two quick questions on what today needs |
+| Basic | 15 | The class tries first, then the idea, then easy questions |
+| Build | 15 | The next idea, then medium questions |
+| Exam level | 20 | The types the paper keeps asking, then one harder question for those who finish first |
+| Close | 5 | One common mistake, a recap of at most four points, homework |
+
+- Basic to advanced, one idea building on the last. The class answers something before we explain it (test).
+- Slides open one step at a time. At most four points or steps a slide (test). Simple English, short lines, no dashes.
+- 60 minutes, five stages in order, homework last with its options shown (test).
+
+## 2. Start from evidence, in this order
+
+Run the brief for the chapter before writing (section 6). It gives all four.
+
+1. **What is asked, and how often.** The daily homework plan groups past questions into *repeats* (the same question
+   again) and *types* (the same method again), each with its papers. Types asked most get the most class time. Every type
+   that came in 3 or more papers must appear in the chapter, in class or as homework (daily live test).
+   The slide says it by itself: "Past question, CDS 2024, this type came in 8 papers".
+2. **What students get wrong.** `scripts/lessons/errors.sql`: questions 20 or more students answered where one wrong
+   option drew at least 30% of them. Few exams have enough answers of their own, so read the same topic in every exam: a
+   mistake in algebra is the same in NDA and CDS. Work out *why* that option looks right, and teach against it.
+3. **The known traps.** The notes chapter's traps, and the exam guide's traps and playbook pages.
+4. **The quick routes.** The notes' methods, the guide's formula page, and the options themselves: try a small number,
+   put the option back in, last digit, size, units, symmetry.
+
+## 3. How the evidence shows on the slides
+
+- **Trap line** on a question: after the working, one line on why the wrong option looks right. At least two a session (test).
+- **Faster line** on a question: a quicker route than the working. At least two a session (test). It must reach the right
+  option on *this* question, and say when it works if it does not always work.
+- **Common mistake** in the close: the session's biggest one, from the evidence.
+- **A student number** ("46 in 100 chose this") only when 20 or more students answered that very question, the key is
+  right, and the slide names the exam it came from. Otherwise describe the mistake and give no number. Never invent one.
+- Never a student's name, class or school.
+- No line about how we got an answer, and no filler. A trap or faster line that says nothing new is left out.
+
+## 4. Questions
+
+- From our own bank, PUBLIC, with a worked solution and one right option (daily live test). Past questions first.
+- No question twice in a chapter (test). Leave out a question whose wording or key is doubtful and report it; one the bank marks with a **Note:** never goes on screen (daily live test).
+- Solve every question yourself before using it. A wrong solution is fixed in the bank, not hidden on the slide.
+- Easy to hard inside each stage. Long passages and big tables: at most one or two a session.
+- Overlap with another exam: reuse its pictures and explanations, never its question ids, and go up to this exam's level.
+
+## 5. Pictures
+
+- A picture wherever it explains better than words, at least on half of the teaching slides (test). Moving when the idea moves:
+  something meets, fills, turns, slides, grows or is cut.
+- Drawn from numbers and to scale (`pictures.ts`, `figures.ts`, `geometry.ts`), never by eye. A new kind of picture gets
+  a function there and a test.
+- It never gives the answer away: wrap it in `withAnswer(...)` when it would.
+- No labels on top of each other or cut off. Look at every sheet, not only the tests.
+
+## 6. Making a chapter
+
+1. **Brief:** `npx tsx scripts/lessons/dump.ts <notes route> <chapter folder>` for types, papers, traps, methods and
+   questions; `scripts/lessons/errors.sql` (put the topic words in the first line) for student errors.
+2. **Plan the sessions** so each is one idea family, basic to exam level, with the most asked types given the most room.
+3. **Write** `src/lib/lessons/sessions/<exam>-<chapter>.ts` in the short form of `write.ts`; add it to `registry.ts`;
+   `scripts/lessons/ids.ts` fills in the full question ids.
+4. **Check:** lesson tests, the live question test, typecheck, lint, then `page.tsx` + `walk.ts` (every slide, board and phone:
+   nothing sideways, no maths errors) and look at the sheets.
+5. **Merge** to local main only after the checks pass, chapter by chapter. Never push without the owner's word.
+
+A new lesson learnt goes into this file, and into a test when a test can hold it.

@@ -55,6 +55,10 @@ describe("presses: how many taps open a whole slide", () => {
     expect(presses(ask)).toBe(1);
     expect(presses({ ...ask, working: "w" })).toBe(2);
   });
+  it("adds the trap and the faster way after a question's working", () => {
+    expect(presses({ ...bank, trap: "t" })).toBe(3);
+    expect(presses({ ...bank, trap: "t", faster: "f" })).toBe(4);
+  });
   it("shows the wrong way first, then the right way", () => {
     expect(presses(mistake)).toBe(1);
   });
@@ -113,6 +117,11 @@ describe("the forward button says what it will do", () => {
     [{ index: 2, shown: 1 }, "Show working"],
     [{ index: 3, shown: 0 }, "End of class"],
   ])("%o -> %s", (at, label) => expect(forwardLabel(slides, at)).toBe(label));
+  it("names the trap, then the faster way", () => {
+    const one = flattenSession({ ...session, stages: [{ id: "exam", minutes: 1, slides: [{ ...bank, trap: "t", faster: "f" }, { ...bank, faster: "f" }] }] });
+    expect([2, 3, 4].map((shown) => forwardLabel(one, { index: 0, shown }))).toEqual(["Show the trap", "Show the faster way", "Next slide"]);
+    expect(forwardLabel(one, { index: 1, shown: 2 })).toBe("Show the faster way");
+  });
   it("names the right way on a mistake slide", () => {
     const one = flattenSession({ ...session, stages: [{ id: "close", minutes: 1, slides: [mistake, recap] }] });
     expect(forwardLabel(one, { index: 0, shown: 0 })).toBe("Show the right way");
@@ -179,6 +188,22 @@ describe.each(LESSON_SESSIONS.map((s) => [s.slug, s] as const))("session %s", (_
     const text = JSON.stringify(flattenSession(s).map((x) => x.slide));
     expect(text.split("\\\\(").length).toBe(text.split("\\\\)").length);
     expect(parseTableBlocks(text).every((b) => b.kind !== "table")).toBe(true);
+  });
+});
+
+/** CLASS_SLIDES.md, the rule book (owner, 2026-12-31). The AFCAT sessions were written before it. */
+describe.each(LESSON_SESSIONS.filter((s) => s.exam !== "AFCAT").map((s) => [s.slug, s] as const))("rule book: session %s", (_slug, s) => {
+  const slides = flattenSession(s).map((x) => x.slide);
+  const questions = slides.flatMap((x) => (x.kind === "question" ? [x] : []));
+  it("warns of at least two traps on real questions and shows at least two faster ways", () => {
+    expect(questions.filter((x) => x.trap).length).toBeGreaterThanOrEqual(2);
+    expect(questions.filter((x) => x.faster).length).toBeGreaterThanOrEqual(2);
+  });
+  it("keeps each to one short line", () => {
+    for (const x of questions) for (const line of [x.trap, x.faster]) expect((line ?? "").length, line).toBeLessThanOrEqual(150);
+  });
+  it("closes with a common mistake and a recap", () => {
+    expect(s.stages.at(-1)!.slides.slice(0, 2).map((x) => x.kind)).toEqual(["mistake", "recap"]);
   });
 });
 
