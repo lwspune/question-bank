@@ -40,4 +40,5 @@ export const PROD_CONTRACT_FILES: string[] = [
   "tests/exam-calendar-live.test.ts", // exam_sittings (0281): no exam's latest sitting stale, every row passes the write checks
   "tests/chat-book-chapters-live.test.ts", // V's book chapter numbers (lib/chat/bookChapters.ts) vs live chapter names
   "tests/notes-untagged-baseline.test.ts", // no /notes chapter gains untagged PYQs past scripts/lib/notesUntaggedBaseline.json
+  "tests/lesson-questions-live.test.ts", // class sessions project only live PUBLIC questions of their chapter
 ];
