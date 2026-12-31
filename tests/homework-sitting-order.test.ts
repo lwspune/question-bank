@@ -419,6 +419,7 @@ describe("fourth 2026-12-22 wave sitting labels", () => {
     expect(sittingFor("AILET", r(2022, "May", "AILET 2022"))).toBe("AILET 2022");
     expect(sittingFor("Karnataka II PUC", r(2026, "April", "Exam 2"))).toBe("Apr 2026");
     expect(sittingFor("KCET", r(2023, null, "Version B2"))).toBe("2023");
+    expect(sittingFor("BITSAT", r(2026, null, null))).toBe("2026");
   });
 
   it("sorts the new labels in the order they were sat", () => {

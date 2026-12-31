@@ -54,6 +54,7 @@ describe("every exam declares a goal", () => {
     ["wbjee", "science"],
     ["mht-cet", "science"],
     ["cusat-cat", "science"],
+    ["bitsat", "science"],
     // Owner 2026-12-14: the old "Engineering, medical & design" lump split by what
     // the exam leads to. NEET is medical; the science institutes and design are one
     // group; CUET UG is university admission, neither engineering nor medical.

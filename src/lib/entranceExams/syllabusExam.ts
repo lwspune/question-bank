@@ -3,8 +3,8 @@
  *
  * Two kinds: an exam the bank carries (in EXAM_REGISTRY, so the page also
  * shows live paper facts and links to past papers), and an exam on the
- * /entrance-exams-after-12th list that the bank does not carry yet (BITSAT,
- * VITEEE...), whose page is the written article alone. Both are keyed by the
+ * /entrance-exams-after-12th list that the bank does not carry yet (VITEEE,
+ * COMEDK...), whose page is the written article alone. Both are keyed by the
  * same slug space: a catalogue key never reuses a registry slug (tested).
  */
 import { getExamBySlug, type ExamEntry } from "@/lib/exam/examContext";

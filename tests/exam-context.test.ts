@@ -619,6 +619,7 @@ describe("exam tiers", () => {
       "isi-bstat-bmath",
       "cmi-entrance",
       "cusat-cat",
+      "bitsat",
       "ailet",
     ],
     graduate: [
