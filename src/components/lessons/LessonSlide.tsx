@@ -1,0 +1,230 @@
+import type { ReactNode } from "react";
+import { Check, X } from "lucide-react";
+import BlockText from "@/components/math/BlockText";
+import KatexRenderer from "@/components/math/KatexRenderer";
+import { publicImageUrl } from "@/lib/storage/imageUrl";
+import { cn } from "@/lib/utils";
+import type { PresentableQuestion } from "@/lib/present/viewModel";
+import type { Slide } from "@/lib/lessons/types";
+import RoadPicture from "./RoadPicture";
+
+export type LessonQuestion = PresentableQuestion & {
+  /** "AFCAT 2019" for a past question, null for practice. */
+  past: string | null;
+};
+
+const Title = ({ children }: { children: ReactNode }) => (
+  <h2 className="mb-[0.6em] font-sans text-[1.15em] font-semibold leading-tight">{children}</h2>
+);
+
+const Kicker = ({ children }: { children: ReactNode }) => (
+  <p className="mb-[0.6em] font-sans text-[0.6em] font-semibold text-muted-foreground">{children}</p>
+);
+
+/** What a tap opened: always headed by the word, never by colour alone. */
+function Answer({ children }: { children: ReactNode }) {
+  return (
+    <div className="mt-[0.8em] rounded-lg bg-result-right/10 px-[0.7em] py-[0.45em]">
+      <span className="mr-[0.5em] font-sans text-[0.7em] font-semibold">Answer</span>
+      {children}
+    </div>
+  );
+}
+
+function Points({ points, shown }: { points: string[]; shown: number }) {
+  return (
+    <ul className="space-y-[0.6em]" aria-live="polite">
+      {points.slice(0, shown + 1).map((p) => (
+        <li key={p} className="flex gap-[0.6em]">
+          <span aria-hidden className="mt-[0.6em] h-[0.3em] w-[0.3em] shrink-0 rounded-full bg-current" />
+          <span className="min-w-0">
+            <KatexRenderer text={p} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Question({
+  q,
+  shown,
+  challenge,
+  supabaseUrl,
+}: {
+  q: LessonQuestion;
+  shown: number;
+  challenge?: boolean;
+  supabaseUrl: string;
+}) {
+  const kind = q.past ? `Past question, ${q.past}` : "Practice question";
+  return (
+    <>
+      <Kicker>{challenge ? `${kind}. For those who finish first` : kind}</Kicker>
+      {q.context && (
+        <div className="mb-[0.6em] text-[0.82em] text-muted-foreground">
+          <BlockText text={q.context} />
+        </div>
+      )}
+      <BlockText text={q.text} />
+      {q.imageUrl && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={publicImageUrl(supabaseUrl, q.imageUrl)}
+          alt="Question diagram"
+          className="mt-[0.5em] max-h-[30vh] w-auto max-w-full rounded border bg-white"
+        />
+      )}
+      <ul className="mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2">
+        {q.options.map((o) => {
+          const right = shown > 0 && o.label === q.answer?.correctLabel;
+          return (
+            <li
+              key={o.label}
+              className={cn(
+                "flex items-start gap-[0.4em] rounded-md px-[0.4em] py-[0.15em]",
+                right && "bg-result-right/10"
+              )}
+            >
+              <span className="shrink-0 font-sans font-semibold">({o.label.toLowerCase()})</span>
+              <span className="min-w-0">
+                <KatexRenderer text={o.text} />
+              </span>
+              {right && <Check className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-result-right" aria-label="Right answer" />}
+            </li>
+          );
+        })}
+      </ul>
+      {shown > 1 && q.answer?.solution && (
+        <div className="mt-[0.8em] border-t pt-[0.6em] text-[0.85em]">
+          <Kicker>Working</Kicker>
+          <BlockText text={q.answer.solution} solution />
+        </div>
+      )}
+    </>
+  );
+}
+
+/** One slide with its first `shown` parts open. Sizes are in em: the deck sets one text size for the room. */
+export default function LessonSlide({
+  slide,
+  shown,
+  questions,
+  homeworkFrom,
+  supabaseUrl,
+}: {
+  slide: Slide;
+  shown: number;
+  questions: ReadonlyMap<string, LessonQuestion>;
+  /** The number of this slide's first homework question. */
+  homeworkFrom: number;
+  supabaseUrl: string;
+}) {
+  switch (slide.kind) {
+    case "idea":
+      return (
+        <>
+          <Title>{slide.title}</Title>
+          {slide.formula && (
+            <div className="mb-[0.8em] overflow-x-auto text-[1.15em]">
+              <KatexRenderer text={`\\(\\displaystyle ${slide.formula}\\)`} />
+            </div>
+          )}
+          <Points points={slide.points} shown={shown} />
+          {slide.picture && <RoadPicture road={slide.picture} />}
+        </>
+      );
+    case "worked":
+      return (
+        <>
+          <Kicker>Worked example: {slide.title.toLowerCase()}</Kicker>
+          <BlockText text={slide.prompt} />
+          {/* Beside the steps on a board, so the question stays on screen while they open. */}
+          <div className={cn(slide.picture && "lg:grid lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-[1.5em]")}>
+          {slide.picture && <div className="lg:order-2"><RoadPicture road={slide.picture} /></div>}
+          <ol className="mt-[0.7em] space-y-[0.5em]" aria-live="polite">
+            {slide.steps.slice(0, shown).map((step, i) => (
+              <li key={step} className="flex gap-[0.6em]">
+                <span className="w-[1.1em] shrink-0 font-sans font-semibold text-muted-foreground">{i + 1}.</span>
+                <span className="min-w-0">
+                  <KatexRenderer text={step} />
+                </span>
+              </li>
+            ))}
+          </ol>
+          </div>
+          {shown > slide.steps.length && (
+            <Answer>
+              <KatexRenderer text={slide.answer} />
+            </Answer>
+          )}
+        </>
+      );
+    case "try":
+      return (
+        <>
+          <Kicker>Your turn: {slide.title.toLowerCase()}</Kicker>
+          <BlockText text={slide.prompt} />
+          {shown > 0 && (
+            <Answer>
+              <KatexRenderer text={slide.answer} />
+            </Answer>
+          )}
+          {shown > 1 && slide.working && (
+            <div className="mt-[0.7em] text-[0.85em]">
+              <KatexRenderer text={slide.working} />
+            </div>
+          )}
+        </>
+      );
+    case "question": {
+      const q = questions.get(slide.questionId);
+      return q ? <Question q={q} shown={shown} challenge={slide.challenge} supabaseUrl={supabaseUrl} /> : null;
+    }
+    case "mistake":
+      return (
+        <>
+          <Kicker>Common mistake</Kicker>
+          <Title>{slide.title}</Title>
+          <p className="flex items-start gap-[0.5em] rounded-lg bg-result-wrong/10 px-[0.7em] py-[0.45em]">
+            <X className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-result-wrong" aria-hidden />
+            <span className="shrink-0 font-sans font-semibold">Wrong</span>
+            <KatexRenderer text={slide.wrong} />
+          </p>
+          {shown > 0 && (
+            <p className="mt-[0.6em] flex items-start gap-[0.5em] rounded-lg bg-result-right/10 px-[0.7em] py-[0.45em]">
+              <Check className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-result-right" aria-hidden />
+              <span className="shrink-0 font-sans font-semibold">Right</span>
+              <KatexRenderer text={slide.right} />
+            </p>
+          )}
+        </>
+      );
+    case "recap":
+      return (
+        <>
+          <Title>What we learnt today</Title>
+          <Points points={slide.points} shown={shown} />
+        </>
+      );
+    case "homework":
+      return (
+        <>
+          <Title>Homework</Title>
+          <ol className="space-y-[0.8em] text-[0.85em]">
+            {slide.questionIds.map((id, i) => {
+              const q = questions.get(id);
+              return q ? (
+                <li key={id} className="flex gap-[0.6em]">
+                  <span className="w-[1.1em] shrink-0 font-sans font-semibold text-muted-foreground">{homeworkFrom + i}.</span>
+                  <div className="min-w-0">
+                    <BlockText text={q.text} />
+                  </div>
+                </li>
+              ) : null;
+            })}
+          </ol>
+        </>
+      );
+  }
+}
