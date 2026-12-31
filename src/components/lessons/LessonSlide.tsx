@@ -118,7 +118,8 @@ function Question({
                 )}
               >
                 <span className="shrink-0 font-sans font-semibold">({o.label.toLowerCase()})</span>
-                <span className="min-w-0">
+                {/* Never narrower than its longest formula, or the tick would sit on it. */}
+                <span>
                   <KatexRenderer text={o.text} />
                 </span>
                 {right && <Check className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-result-right" aria-label="Right answer" />}

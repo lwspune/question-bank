@@ -292,6 +292,8 @@ function Dial({ picture: p }: { picture: DialPicture }) {
 }
 
 const SHADES = ["fill-brand/30", "fill-result-seen/30", "fill-foreground/20"];
+/** Curves and lines that must stand out: blue, then orange. Both 3 to 1 or more on the page, in both themes. */
+const INKS = ["text-brand-accent", "text-amber-600 dark:text-amber-400"];
 /** A ball called red is red, in both themes. */
 const PAINT: Record<Paint, string> = { red: "#ef4444", blue: "#3b82f6", green: "#22c55e", yellow: "#facc15", white: "#ffffff", black: "#1f2937", purple: "#a855f7", pink: "#f472b6", orange: "#fb923c" };
 
@@ -326,11 +328,11 @@ function Drawn({ shape: s }: { shape: Shape }) {
     );
   }
   const look = {
-    className: s.fill === undefined ? "fill-none" : typeof s.fill === "number" ? SHADES[s.fill % SHADES.length] : undefined,
+    className: cn(s.fill === undefined ? "fill-none" : typeof s.fill === "number" && SHADES[s.fill % SHADES.length], s.ink !== undefined && INKS[s.ink % INKS.length]),
     fill: typeof s.fill === "string" ? PAINT[s.fill] : undefined,
     stroke: "currentColor",
-    strokeOpacity: 0.7,
-    strokeWidth: 2.5,
+    strokeOpacity: s.ink === undefined ? 0.7 : 1,
+    strokeWidth: s.ink === undefined ? 2.5 : 4,
     strokeLinejoin: "round",
     strokeDasharray: s.dashed ? "7 6" : undefined,
   } as const;

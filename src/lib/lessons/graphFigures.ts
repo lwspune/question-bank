@@ -78,10 +78,12 @@ export function graph(alt: string, g: Graph): FigurePicture {
     (g.across ?? []).map(([x, says]) => words(must(x, y0)[0], axis[1] + 18, says)),
     (g.up ?? []).map(([y, says]) => words(axis[0] - 8, must(x0, y)[1], says, { side: "end" })),
   ];
+  let ink = 0;
   for (const c of g.curves) {
     step++;
     const parts = pieces(c.f, c.breaks);
-    shapes.push(parts.map((p): Shape => ({ type: "line", at: p, step, ...(c.dashed && { dashed: true }) })));
+    const look = c.dashed ? { dashed: true } : { ink: ink++ };
+    shapes.push(parts.map((p): Shape => ({ type: "line", at: p, step, ...look })));
     const end = parts.at(-1)?.at(-1);
     if (c.says && end) shapes.push(words(end[0] + 6, Math.min(Math.max(end[1], 14), foot - 6), c.says, { side: "start", bold: true, step }));
   }
@@ -113,7 +115,7 @@ export function graph(alt: string, g: Graph): FigurePicture {
       return Math.min(Math.max(cut, from), to);
     });
     const [a, b] = xs.map((x) => at(x, py + slope * (x - px)));
-    shapes.push(line(a, b, { step }));
+    shapes.push(line(a, b, { step, ink: 1 }));
     if (t.says) shapes.push(words(b[0] + 6, Math.min(Math.max(b[1], 14), foot - 6), t.says, { side: "start", bold: true, step }));
   }
   step++;

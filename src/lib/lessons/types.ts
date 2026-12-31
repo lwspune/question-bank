@@ -63,7 +63,8 @@ export type Paint = "red" | "blue" | "green" | "yellow" | "white" | "black" | "p
 /** `step` is when it comes in (none or 0: there from the start); `away` is how far off it starts, for a shape that moves into place. */
 type Entrance = { step?: number; away?: [number, number] };
 /** `fill` picks one of the three picture colours, or is a real colour by name. */
-type Look = Entrance & { fill?: number | Paint; dashed?: boolean };
+/** `ink`: a thick line in the first or second line colour, for curves that must stand out from the axes. */
+type Look = Entrance & { fill?: number | Paint; dashed?: boolean; ink?: number };
 export type Shape =
   | ({ type: "poly"; at: [number, number][]; /** Rises from its foot, for a column. */ grow?: boolean } & Look)
   | ({ type: "line"; at: [number, number][] } & Look)

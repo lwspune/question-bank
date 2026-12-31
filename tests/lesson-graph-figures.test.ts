@@ -19,6 +19,11 @@ describe("a graph", () => {
     expect(jumps).toHaveLength(4);
     for (const j of jumps) expect(new Set(j.at.map((p) => p[1])).size).toBe(1);
   });
+  it("gives curves their own colours in turn, a tangent the second, and leaves the axes plain", () => {
+    const f = (x: number) => x * x;
+    const lines = all(graph("g", { ...base, curves: [{ f, says: "a" }, { f: () => 1 }, { f: () => 2, dashed: true }], tangents: [{ f, at: 0 }] }), "line");
+    expect(lines.map((l) => l.ink)).toEqual([undefined, undefined, 0, 1, undefined, 1]);
+  });
   it("puts a tangent on the curve with the curve's own slope", () => {
     const p = graph("tangent", { ...base, curves: [{ f: (x) => x * x }], tangents: [{ f: (x) => x * x, at: 1 }], dots: [[1, 1, "(1, 1)"]] });
     const dot = all(p, "circle")[0];
