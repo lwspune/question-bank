@@ -1,0 +1,79 @@
+/**
+ * Rewording a stored step set (2026-12-31, retext.ts). The checks, their order and
+ * the number of steps stay exactly as stored: students' saved picks name a step by
+ * its number, and every check has already passed its blind read.
+ */
+import { hasMethodNote } from "../../src/lib/questions/methodNotes";
+import { buildStepSet, isSharedRef, type SharedCheck, type StepCheck, type StoredStepSet } from "../../src/lib/steps/core";
+import { solutionProblems } from "../lib/solutionText";
+import { thinProblem } from "./lib";
+
+export type RetextContext = {
+  stem: string;
+  context: string | null;
+  correctLabel: string | null;
+  correctOptionText: string | null;
+  numericAnswer: number | null;
+  numericAnswerMax: number | null;
+  solution: string;
+  bank: Map<string, SharedCheck>;
+};
+
+/** The stored set with new words, or null when the number of steps differs. */
+export function retextSet(old: StoredStepSet, texts: readonly string[]): StoredStepSet | null {
+  if (texts.length !== old.steps.length) return null;
+  return { steps: old.steps.map((s, i) => ({ text: texts[i], check: s.check })) };
+}
+
+const ANY = "any/any";
+const draftCheck = (c: StepCheck) => ({
+  kind: c.kind,
+  concept: ANY,
+  question: c.question,
+  right: c.options[c.right].text,
+  wrongs: c.options.filter((_, i) => i !== c.right).map((o) => ({ text: o.text, why: o.why ?? "" })),
+});
+
+/** Every rule the rewrite breaks: the lane's own (buildStepSet), the text rules and the thin rule. */
+export function retextProblems(old: StoredStepSet, texts: readonly string[], ctx: RetextContext): string[] {
+  const set = retextSet(old, texts);
+  if (!set) return [`needs exactly ${old.steps.length} steps, has ${texts.length}`];
+  const out: string[] = [];
+  const built = buildStepSet(
+    { id: "", steps: set.steps.map((s) => ({ text: s.text, ...(s.check ? { check: isSharedRef(s.check) ? s.check : draftCheck(s.check) } : {}) })) },
+    { ...ctx, concepts: new Map([[ANY, ANY]]) }
+  );
+  if (!built.ok) out.push(built.error);
+  const thin = thinProblem(set, ctx.solution);
+  if (thin) out.push(thin);
+  texts.forEach((t, i) => {
+    for (const why of new Set(solutionProblems(t))) out.push(`step ${i + 1}: ${why}`);
+    if (hasMethodNote(t)) out.push(`step ${i + 1}: a method note`);
+    if (/[–—]/.test(t)) out.push(`step ${i + 1}: a dash`);
+  });
+  return out;
+}
+
+const numbers = (t: string) => (t.replace(/\{,\}|\\[,;:! ]/g, "").match(/\d+(?:\.\d+)?/g) ?? []).map((n) => String(Number(n)));
+
+/** Numbers in the rewrite that nothing it was written from holds: read these, a slip hides here. */
+export function newNumbers(texts: readonly string[], sources: readonly string[]): string[] {
+  const known = new Set(sources.flatMap(numbers));
+  return [...new Set(texts.flatMap(numbers))].filter((n) => !known.has(n));
+}
+
+/** UPDATEs that touch a row only while it is still the one the rewrite was made from. */
+export function retextSql(rows: { id: string; set: StoredStepSet; hash: string; oldMd5: string }[], tag: string): string {
+  if (!/^[a-z0-9]+$/i.test(tag)) throw new Error(`bad quote tag: ${tag}`);
+  return rows
+    .map(({ id, set, hash, oldMd5 }) => {
+      if (!/^[0-9a-f-]{36}$/.test(id) || !/^[0-9a-f]{64}$/.test(hash) || !/^[0-9a-f]{32}$/.test(oldMd5)) throw new Error(`bad row ${id}`);
+      const json = JSON.stringify(set);
+      if (json.includes(`$${tag}$`)) throw new Error(`set for ${id} holds the quote tag`);
+      return (
+        `UPDATE public.question_steps SET steps = $${tag}$${json}$${tag}$::jsonb, updated_at = now() ` +
+        `WHERE question_id = '${id}' AND solution_hash = '${hash}' AND md5(steps::text) = '${oldMd5}';`
+      );
+    })
+    .join("\n");
+}

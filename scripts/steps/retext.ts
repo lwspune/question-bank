@@ -1,0 +1,152 @@
+/**
+ * Reword stored step sets that are too thin (2026-12-31, retext-lib.ts, RETEXT_BRIEF.md).
+ *
+ *   npx tsx --env-file=../Question_Bank/.env.local scripts/steps/retext.ts export --batch=jee-rt --exam="JEE Mains"
+ *   npx tsx scripts/steps/retext.ts check --batch=jee-rt [--only=001,002]     reads files only (agents may run it)
+ *   npx tsx --env-file=... scripts/steps/retext.ts apply --batch=jee-rt [--only=...] [--apply]   dry run without --apply
+ *
+ * export  slices of 25: questions-NNN.json (what a drafter reads) and meta-NNN.json (the stored set, for undo).
+ *         A set is picked when a step says nothing and has no check, or the steps keep under 40% of the solution.
+ * check   every rule on drafts-NNN.json, and numbers that came from nowhere (read those).
+ * apply   writes the clean drafts in one transaction, only over the very set each was made from.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { Client } from "pg";
+import { isSharedRef, type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
+import { thinProblem } from "./lib";
+import { newNumbers, retextProblems, retextSet, retextSql, type RetextContext } from "./retext-lib";
+
+const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
+const batch = get("batch");
+if (!batch || !/^[a-z0-9-]+$/.test(batch)) throw new Error("--batch=<name> is required");
+const dir = join(process.cwd(), "generated-papers", "steps", batch);
+const read = <T>(f: string) => JSON.parse(readFileSync(join(dir, f), "utf8")) as T;
+
+type Meta = { id: string; chapter: string; set: StoredStepSet; hash: string; md5: string; ctx: Omit<RetextContext, "bank"> & { options: string[] } };
+type MetaFile = { rows: Meta[]; bank: SharedCheck[] };
+type Drafts = Record<string, string[] | { flag: string }>;
+
+async function open(): Promise<Client> {
+  const db = new Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
+  await db.connect();
+  return db;
+}
+
+async function exportSets() {
+  const exam = get("exam");
+  if (!exam) throw new Error("--exam is required");
+  if (existsSync(dir)) throw new Error(`${dir} exists: pick a new --batch`);
+  const db = await open();
+  const { rows } = await db.query(
+    `with s as (
+       select q.id, s2.name subject, c.name chapter, q.text, q.context, q.solution, q.question_format format, q.numeric_answer, q.numeric_answer_max,
+              qs.steps, qs.solution_hash hash, md5(qs.steps::text) md5,
+              (select json_agg(json_build_object('label', upper(o.label::text), 'text', o.text, 'correct', o.is_correct) order by o.label) from public.options o where o.question_id = q.id) options
+         from public.question_steps qs join public.questions q on q.id = qs.question_id
+         join public.exams e on e.id = q.exam_id join public.chapters c on c.id = q.chapter_id join public.subjects s2 on s2.id = q.subject_id
+        where e.name = $1 and q.visibility = 'PUBLIC')
+     select * from s where
+       (select sum(length(x ->> 'text')) from jsonb_array_elements(steps -> 'steps') x) < 0.4 * length(solution)
+       or exists (select 1 from jsonb_array_elements(steps -> 'steps') with ordinality x(v, o)
+                   where o < jsonb_array_length(steps -> 'steps') and length(v ->> 'text') < 30 and coalesce(v -> 'check', 'null'::jsonb) = 'null'::jsonb)
+     order by subject, chapter, id`,
+    [exam]
+  );
+  const picked = rows.filter((r) => thinProblem(r.steps, r.solution));
+  const used = [...new Set(picked.flatMap((r) => (r.steps as StoredStepSet).steps.flatMap((s) => (isSharedRef(s.check) ? [s.check.use] : []))))];
+  const bankRows = (await db.query(`select id, kind, concept, concept_name, question, options, right_option from public.step_checks where id = any($1::uuid[])`, [used])).rows;
+  await db.end();
+  const bank = new Map<string, SharedCheck>(
+    bankRows.map((b) => [b.id, { id: b.id, kind: b.kind, concept: b.concept, conceptName: b.concept_name, question: b.question, options: b.options, right: b.right_option }])
+  );
+  mkdirSync(dir, { recursive: true });
+  let n = 0;
+  for (let i = 0; i < picked.length; i += 25) {
+    const part = picked.slice(i, i + 25);
+    const nnn = String(++n).padStart(3, "0");
+    const metas: Meta[] = [];
+    const forDrafter = part.map((r) => {
+      const key = r.format === "mcq" ? (r.options ?? []).find((o: { correct: boolean }) => o.correct) : null;
+      const num = r.format === "numeric" ? r.numeric_answer : null;
+      metas.push({
+        id: r.id, chapter: r.chapter, set: r.steps, hash: r.hash, md5: r.md5,
+        ctx: {
+          stem: r.text, context: r.context, correctLabel: key?.label ?? null, correctOptionText: key?.text ?? null,
+          numericAnswer: num === null ? null : Number(num), numericAnswerMax: num === null || r.numeric_answer_max === null ? null : Number(r.numeric_answer_max),
+          solution: r.solution, options: (r.options ?? []).map((o: { text: string }) => o.text),
+        },
+      });
+      return {
+        id: r.id, chapter: r.chapter, context: r.context ?? undefined, text: r.text,
+        options: key ? r.options.map((o: { label: string; text: string }) => `(${o.label}) ${o.text}`) : undefined,
+        answer: key ? `(${key.label}) ${key.text}` : num !== null ? `${num}` : undefined,
+        solution: r.solution,
+        steps: (r.steps as StoredStepSet).steps.map((s) => {
+          const c = isSharedRef(s.check) ? bank.get(s.check.use) : s.check;
+          return { old: s.text, ...(c ? { askedBefore: c.question, itsAnswer: c.options[c.right].text } : {}) };
+        }),
+      };
+    });
+    const ids = new Set(metas.flatMap((m) => m.set.steps.flatMap((s) => (isSharedRef(s.check) ? [s.check.use] : []))));
+    writeFileSync(join(dir, `questions-${nnn}.json`), JSON.stringify(forDrafter, null, 1));
+    writeFileSync(join(dir, `meta-${nnn}.json`), JSON.stringify({ rows: metas, bank: [...bank.values()].filter((b) => ids.has(b.id)) } satisfies MetaFile));
+  }
+  console.log(`${rows.length} by length, ${picked.length} thin -> ${n} slices in ${dir}`);
+}
+
+/** The clean rewrites of the chosen slices, printing what is wrong with the rest. */
+function checked() {
+  const only = get("only")?.split(",").map((s) => s.padStart(3, "0"));
+  const quiet = process.argv.includes("--quiet");
+  const good: (Meta & { next: StoredStepSet })[] = [];
+  let bad = 0, flagged = 0, missing = 0, odd = 0;
+  for (const f of readdirSync(dir).filter((x) => /^meta-\d{3}\.json$/.test(x)).sort()) {
+    const nnn = f.slice(5, 8);
+    if (only && !only.includes(nnn)) continue;
+    if (!existsSync(join(dir, `drafts-${nnn}.json`))) continue;
+    const { rows, bank } = read<MetaFile>(f);
+    const drafts = read<Drafts>(`drafts-${nnn}.json`);
+    const banks = new Map(bank.map((b) => [b.id, b]));
+    for (const m of rows) {
+      const d = drafts[m.id];
+      if (!d) { missing++; console.log(`${nnn} ${m.id.slice(0, 8)} MISSING`); continue; }
+      if (!Array.isArray(d)) { flagged++; console.log(`${nnn} ${m.id.slice(0, 8)} FLAG ${d.flag}`); continue; }
+      const why = retextProblems(m.set, d, { ...m.ctx, bank: banks });
+      if (why.length) { bad++; console.log(`${nnn} ${m.id.slice(0, 8)} REFUSED ${why.join("; ")}`); continue; }
+      const checkText = m.set.steps.flatMap((s) => { const c = isSharedRef(s.check) ? banks.get(s.check.use) : s.check; return c ? [c.question, ...c.options.map((o) => o.text)] : []; });
+      const fresh = newNumbers(d, [m.ctx.stem, m.ctx.context ?? "", m.ctx.solution, ...m.ctx.options, ...m.set.steps.map((s) => s.text), ...checkText]);
+      if (fresh.length) { odd++; if (!quiet) console.log(`${nnn} ${m.id.slice(0, 8)} NEW NUMBERS ${fresh.join(", ")}`); }
+      good.push({ ...m, next: retextSet(m.set, d)! });
+    }
+  }
+  console.log(`${good.length} clean (${odd} with new numbers) · ${bad} refused · ${flagged} flagged · ${missing} missing`);
+  return good;
+}
+
+async function apply() {
+  const good = checked();
+  if (!process.argv.includes("--apply")) return console.log("dry run: nothing written");
+  const tag = `r${Date.now().toString(36)}`;
+  const db = await open();
+  let changed = 0;
+  try {
+    await db.query("begin");
+    for (let i = 0; i < good.length; i += 100) {
+      const res = await db.query(retextSql(good.slice(i, i + 100).map((g) => ({ id: g.id, set: g.next, hash: g.hash, oldMd5: g.md5 })), tag));
+      for (const r of Array.isArray(res) ? res : [res]) changed += r.rowCount ?? 0;
+    }
+    await db.query("commit");
+  } catch (e) {
+    await db.query("rollback");
+    throw e;
+  } finally {
+    await db.end();
+  }
+  console.log(`reworded ${changed} of ${good.length} (the rest changed since the export)`);
+}
+
+const mode = process.argv[2];
+const run = mode === "export" ? exportSets : mode === "check" ? async () => void checked() : mode === "apply" ? apply : null;
+if (!run) throw new Error("export | check | apply");
+run().catch((e) => { console.error(e); process.exit(1); });
