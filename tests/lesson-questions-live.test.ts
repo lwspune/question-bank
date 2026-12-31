@@ -8,6 +8,7 @@ import { createClient } from "@supabase/supabase-js";
 import { LESSON_SESSIONS, sessionsByChapter } from "@/lib/lessons/registry";
 import { bankQuestionIds } from "@/lib/lessons/session";
 import { CDS_ASKED } from "@/lib/lessons/sessions/cds-openers";
+import { NDA_ASKED } from "@/lib/lessons/sessions/nda-openers";
 import { queryQuestionsByIds } from "@/lib/questions/query";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -40,10 +41,10 @@ describe.skipIf(!url || !key)("class sessions vs the live bank", { timeout: 30_0
     const used = new Set(c.sessions.flatMap(bankQuestionIds));
     const groups = data as unknown as { label: string; sittings: string[]; homework_plan_group_questions: { question_id: string }[] }[];
     const asked = groups.filter((g) => g.sittings.length >= 3);
-    // A rare chapter may have no such type: NDA Linear Inequalities has 6 past questions in all.
-    if (c.chapter !== "Linear Inequalities") expect(asked.length).toBeGreaterThan(0);
+    // A rare chapter may have no such type: NDA asked 14 questions on Binary Numbers in 19 papers, 6 on Linear Inequalities.
+    if (!["Linear Inequalities", "Binary Numbers"].includes(c.chapter)) expect(asked.length).toBeGreaterThan(0);
     // The chapter opener's "in 9 papers. Session 1." is still true.
-    for (const a of c.exam === "CDS" ? (CDS_ASKED[c.chapter] ?? []) : []) {
+    for (const a of (c.exam === "CDS" ? CDS_ASKED : NDA_ASKED)[c.chapter] ?? []) {
       const group = groups.find((g) => g.label === a.label);
       expect(new Set(group?.sittings.map((s) => s.replace(/\*$/, ""))).size, a.says).toBe(a.papers);
       const there = new Set(bankQuestionIds(c.sessions[a.session - 1]));
