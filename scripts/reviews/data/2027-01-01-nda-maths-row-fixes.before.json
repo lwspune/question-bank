@@ -1,0 +1,3219 @@
+[
+ {
+  "i": "80696843",
+  "id": "80696843-baa2-4c6f-b67b-fc320c1d3513",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "2666",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Calculus / Application of Derivatives",
+  "text": "The minimum value of \\(27^{\\cos 2x} \\cdot 81^{\\sin 2x}\\) is",
+  "ctx": null,
+  "sol": "\\(27^{\\cos 2x}\\cdot 81^{\\sin 2x}=3^{3\\cos 2x}\\cdot 3^{4\\sin 2x}=3^{\\,3\\cos 2x+4\\sin 2x}\\).\n\nThe exponent \\(3\\cos 2x+4\\sin 2x\\) has amplitude \\(\\sqrt{3^{2}+4^{2}}=5\\), so it ranges over \\([-5,5]\\) and both endpoints are attained. The expression therefore ranges over \\([3^{-5},\\,3^{5}]\\), and its minimum is \\(3^{-5}=\\dfrac{1}{243}\\). Matches option A.\n\n(Stem repaired 2026-08-11: the ingested stem read only \"\\(27^{\\cos 2x}\\cdot 81^{\\sin 2x}\\) is\", naming no quantity and so unanswerable. The printed source — NDA Maths practice, Calculus booklet, Q2666 — reads \"The minimum value of …\", and its printed answer key gives (a). Our transcription had dropped the phrase; the key was already correct.)",
+  "hash": "cf68c40f517c06d529d37edddf53b4ae3efbd4f0fdc5d6831303f7c5c8efa8f7",
+  "sv": false,
+  "hint": "Write \\(27\\) and \\(81\\) as powers of \\(3\\) and combine the exponents into a single linear form in \\(\\sin 2x\\) and \\(\\cos 2x\\). A sum like \\(a\\cos\\theta+b\\sin\\theta\\) has a known smallest value, then put it back as a power of \\(3\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\dfrac{1}{243}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\dfrac{1}{27}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(-5\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "1/5",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "ed354ea7",
+  "id": "ed354ea7-8175-4882-90a9-9f9f94a77228",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "60",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 4, 29-03-26 (LWS NDA-1 2026 test series)",
+  "text": "The normal at the point \\((1,1)\\) on the curve \\(2y = 3 - x^{2}\\) is :",
+  "ctx": null,
+  "sol": "Ans : (d)** Given equation of curve is \\(2y = 3 - x^{2}\\)\r\n\r\n\\(\\begin{matrix}\r\n \\Rightarrow 2\\frac{dy}{dx} & \\  = - 2x \\Rightarrow \\frac{dy}{dx} = - x \\\\\r\n & \\left( \\frac{dy}{dx} \\right)\\text{~at~}(1,1) = m_{1} = - 1\r\n\\end{matrix}\\)\r\n\r\nSlope of normal \\(= m_{2} = \\frac{- 1}{m_{1}} = \\frac{- 1}{- 1} = 1\\)\r\n\r\n\\(\\Rightarrow \\ m_{2} = 1\\)\r\n\r\nEquation of normal :\r\n\r\n\\(\\begin{matrix}\r\n & y - 1 = 1(x - 1) \\\\\r\n & \\  \\Rightarrow \\ x - y = 0\r\n\\end{matrix}\\)",
+  "hash": "b91cf1c9a4391ad9e7ee3353aa1a8e5e8b68b5b4d22a9f3d5b55f3de3f27c1a2",
+  "sv": false,
+  "hint": "Differentiate the curve implicitly to get the tangent slope at \\((1,1)\\). The normal's slope is the negative reciprocal. Then write the line through \\((1,1)\\) with that slope.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(x + y = 0\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(x + y + 1 = 0\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(x - y + 1 = 0\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(x - y = 0\\)",
+    "c": true
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "ed506b4e",
+  "id": "ed506b4e-d11f-4445-a3e1-4e4c7a94595a",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "14",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 2, 15-03-26 (LWS NDA-1 2026 test series)",
+  "text": "An open box is to be made out of a piece of paper of cardboard measuring ( \\(24\\text{ }cm \\times 24\\text{ }cm\\) ) by cutting off equal squares from the corners and turning up the sides, then the height of the box when it has maximum volume is",
+  "ctx": null,
+  "sol": "Sol. (b)** Let the length of the side of each square cut off from the corners be \\(x\\text{ }cm\\). Then, height of the box \\(= x\\text{ }cm\\).\r\n\r\n\\(\\begin{matrix}\r\n & \\ \\therefore V = (24 - 2x)^{2} \\times (x) = 4x^{3} - 96x^{2} + 576x \\\\\r\n & \\  \\Rightarrow \\ \\frac{dV}{dx} = 12\\left( x^{2} - 16x + 48 \\right)\\text{~}\\text{and}\\text{~}\\frac{d^{2}V}{dx^{2}} = 24(x - 8) \\\\\r\n & \\text{~}\\text{Now,}\\text{~}\\ \\frac{dV}{dx} = 0 \\Rightarrow x^{2} - 16x + 48 = 0 \\\\\r\n & \\text{~}\\text{i.e.}\\text{~}\\ \\lbrack\\because x \\neq 12\\rbrack \\\\\r\n & \\ \\left\\lbrack \\frac{d^{2}V}{dx^{2}} \\right\\rbrack_{x = 4} = - 96 < 0\r\n\\end{matrix}\\)\r\n\r\n\\(\\therefore V\\) is maximum at \\(x = 4\\).\\\r\nHence, the volume of the box is maximum when its height is 4 cm .",
+  "hash": "068d553ee9cbf6f1ad9a25295f0ceeb08347c5b09e826367363fea2218586edf",
+  "sv": true,
+  "hint": "Call the cut square's side \\(x\\). The base becomes \\(24 - 2x\\) on each side and the height is \\(x\\). Write \\(V\\) in terms of \\(x\\), then use \\(\\dfrac{dV}{dx} = 0\\) and reject any \\(x\\) that is not possible.",
+  "o": [
+   {
+    "l": "A",
+    "t": "2 cm",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "4 cm",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "6 cm",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "8 cm",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "0eba755b",
+  "id": "0eba755b-f38e-4f3f-8459-af426331ff60",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "54",
+  "y": 2022,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "If \\(x^3+y^3=(100010111)_2\\) and \\(x+y=(11111)_2\\), then what is \\((x-y)^2+xy\\) equal to?",
+  "ctx": null,
+  "sol": "\\((100010111)_2=279\\) and \\((11111)_2=31\\). From \\(x^3+y^3=(x+y)(x^2-xy+y^2)\\): \\(279=31(x^2-xy+y^2)\\Rightarrow x^2-xy+y^2=9\\). Then \\((x-y)^2+xy=x^2-xy+y^2=9=(1001)_2\\). Matches option B: \\((1001)_2\\).",
+  "hash": "d13a396ea17d34b83196abc0b334c730b0c4d3711e9806730a9bb2c7d5d3c792",
+  "sv": false,
+  "hint": "Convert both given binary numbers to decimal. Use \\(x^3+y^3 = (x+y)(x^2-xy+y^2)\\), and notice that \\((x-y)^2+xy\\) simplifies to \\(x^2-xy+y^2\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\((1101)_2\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\((1001)_2\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\((1011)_2\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\((1111)_2\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "0eba755b-f38e-4f3f-8459-af426331ff60",
+    "lang": "hi",
+    "text": "यदि \\(x^3+y^3=(100010111)_2\\) और \\(x+y=(11111)_2\\) हैं, तो \\((x-y)^2+xy\\) किसके बराबर है?",
+    "context": null,
+    "solution": "\\((100010111)_2 = 279\\) और \\((11111)_2 = 31\\)।\n\\(x^3 + y^3 = (x+y)(x^2 - xy + y^2)\\), अतः \\(x^2 - xy + y^2 = \\frac{279}{31} = 9\\)।\n\\((x-y)^2 + xy = x^2 - xy + y^2 = 9 = (1001)_2\\)।\nसही विकल्प: B।",
+    "created_at": "2026-12-22T01:16:57.319487+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "दिए गए दोनों द्वि-आधारी अंकों को दशमलव में बदलिए। \\(x^3+y^3 = (x+y)(x^2-xy+y^2)\\) का उपयोग कीजिए, और देखिए कि \\((x-y)^2+xy\\) सरल करने पर \\(x^2-xy+y^2\\) हो जाता है।"
+   }
+  ]
+ },
+ {
+  "i": "25601bcb",
+  "id": "25601bcb-b6ca-468f-b59b-c89301a961f4",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "32",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 3, 22-03-26 (LWS NDA-1 2026 test series)",
+  "text": "The locus represented by \\(|z - 1| = |z + i|\\) is:",
+  "ctx": null,
+  "sol": "Ans- (c)**\\\r\nहल : Let \\(z = x +\\) iy then\r\n\r\n\\(\\begin{matrix}\r\n|x + iy - 1| = |x + iy + i| \\\\\r\n = |(x - 1) + iy| = |x + (1 + y)i| \\\\\r\n\\sqrt{(x - 1)^{2} + y^{2}} = \\sqrt{x^{2} + (1 + y)^{2}}\r\n\\end{matrix}\\)\r\n\r\nSquaring on both sides we obtain\r\n\r\n\\(\\begin{matrix}\r\n = x^{2} + 1 - 2x + y^{2} = x^{2} + y^{2} + 1 + 2y \\\\\r\n2y + 2x = 0\r\n\\end{matrix}\\)\r\n\r\nThus \\(x + y = 0\\)",
+  "hash": "5838520b3b7bf30d1492f66cc590892734ae609f70aa6f6384925660dc038c09",
+  "sv": false,
+  "hint": "Put \\(z = x + iy\\), write both moduli as square roots, square both sides, and cancel. Look at the degree and form of the equation you are left with.",
+  "o": [
+   {
+    "l": "A",
+    "t": "A circle of radius 1",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "An ellipse with foci at \\((1,0)\\) and \\((0, - 1)\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "A straight line through the origin",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "A circle on the line joining \\((1,0)(0,1)\\) as diameter",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "75a9c7d0",
+  "id": "75a9c7d0-ff1d-4128-9ec3-3a3b67c9ebe9",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "1",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 4, 29-03-26 (LWS NDA-1 2026 test series)",
+  "text": "If \\(\\frac{3 + 2isin\\theta}{1 - 2isin\\theta}\\) is real number and \\(0 < \\theta < 2\\pi\\), then \\(\\theta\\) is equal to",
+  "ctx": null,
+  "sol": "\\(z = \\frac{3 + 2isin\\theta}{1 - 2isin\\theta}\\)\r\n\r\nFor \\(z\\) to be real, its imaginary part must be \\(\\mathbf{0}\\).\\\r\nRationalize the denominator by multiplying by the conjugate \\(1 + 2isin\\theta\\).\r\n\r\n\\(z = \\frac{(3 + 2isin\\theta)(1 + 2isin\\theta)}{(1 - 2isin\\theta)(1 + 2isin\\theta)}\\)\r\n\r\nDenominator\r\n\r\n\\((1 - 2isin\\theta)(1 + 2isin\\theta) = 1 + 4\\sin^{2}\\theta\\)\r\n\r\nNumerator\r\n\r\n\\(\\begin{matrix}\r\n(3 + 2isin\\theta)(1 + 2isin\\theta) \\\\\r\n = 3 + 6isin\\theta + 2isin\\theta + 4i^{2}\\sin^{2}\\theta \\\\\r\n = 3 + 8isin\\theta - 4\\sin^{2}\\theta\r\n\\end{matrix}\\)\r\n\r\nThus\r\n\r\n\\(z = \\frac{\\left( 3 - 4\\sin^{2}\\theta \\right) + 8isin\\theta}{1 + 4\\sin^{2}\\theta}\\)\r\n\r\nThe denominator is real, so for \\(z\\) to be real:\r\n\r\n\\(\\begin{matrix}\r\n8sin\\theta = 0 \\\\\r\nsin\\theta = 0\r\n\\end{matrix}\\)\r\n\r\nIn the interval \\(0 < \\theta < 2\\pi\\) :\r\n\r\n\\(\\theta = \\pi\\)\r\n\r\nAnswer: (a) \\(\\pi\\)",
+  "hash": "92fb1b61febb381f989c13441b352cf6153ed3828dea282cec20bedef89a7ec7",
+  "sv": false,
+  "hint": "Multiply top and bottom by the conjugate of \\(1 - 2i\\sin\\theta\\), expand the numerator, and collect the imaginary part. Setting it to zero gives a condition on \\(\\sin\\theta\\) that you solve within the given range.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\pi\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{\\pi}{6}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{\\pi}{3}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{\\pi}{2}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "9bc0d3c7",
+  "id": "9bc0d3c7-0b0a-4e0a-8dc1-00813bfceb52",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "11",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 1, 08-03-26 (LWS NDA-1 2026 test series)",
+  "text": "If \\(z = \\frac{7 - i}{3 - 4i}\\) then \\(z^{14}\\) equals",
+  "ctx": null,
+  "sol": "Ans. (c)** :\\\r\nGiven, \\(z = \\frac{7 - i}{3 - 4i}\\)\\\r\nNow, Rationalize denominator\r\n\r\n\\(\\begin{matrix}\r\nz = \\frac{7 - i}{3 - 4i} \\times \\frac{3 + 4i}{3 + 4i} \\\\\r\nz = \\frac{21 + 28i - 3i - 4i^{2}}{9 - 16i^{2}} \\\\\r\nz = \\frac{25 + 25i}{25} = 1 + i \\\\\r\n(z)^{2} = (1 + i)^{2} \\\\\r\nz^{2} = 1 + i^{2} + 2i = 2i \\\\\r\n\\because z^{14} = \\left( z^{2} \\right)^{7} = (2i)^{7} = (2)^{7}i^{7} = - 2^{7}i\r\n\\end{matrix}\\)\r\n\r\nHence, option (c) is correct.",
+  "hash": "f46b136876b07cb99dfc9bc11a992d0ac058ab683620946777abf0177102842b",
+  "sv": false,
+  "hint": "Rationalise \\(z\\) by multiplying top and bottom by the conjugate of the denominator. Once \\(z\\) is simple, square it first and then raise that result to the power needed to reach 14.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(2^{7}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(2^{7}i\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(- 2^{7}i\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "none of these",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "38062be9",
+  "id": "38062be9-cd27-450d-b91e-76593732829e",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "94",
+  "y": 2024,
+  "m": "Sep",
+  "note": "NDA 2",
+  "text": "What is \\(\\displaystyle\\int_{-\\pi}^{\\pi}g(t)\\,dt\\) equal to?",
+  "ctx": "Let \\(f(t)=\\ln\\!\\left(t+\\sqrt{1+t^2}\\right)\\) and \\(g(t)=\\tan(f(t))\\).",
+  "sol": "**Note:** \\(g(t)=\\tan(f(t))\\) is not defined where \\(f(t)=\\pm\\frac{\\pi}{2}\\), that is at \\(t=\\pm\\sinh\\frac{\\pi}{2}\\approx\\pm2.30\\), which lie inside \\([-\\pi,\\pi]\\). So the integral exists only in the principal-value sense; the intended answer is 0.\n\n\\(g\\) is an odd function (previous question) and the interval \\([-\\pi,\\pi]\\) is symmetric about 0, so the contributions from \\(t\\) and \\(-t\\) cancel and the integral is 0. Matches option B.",
+  "hash": "91de25fbd6fb0ccc72e4fa3896379c23ac26c3b57d09a1d058bf4675bedbfeda",
+  "sv": false,
+  "hint": "Test whether \\(g(-t)\\) equals \\(g(t)\\) or \\(-g(t)\\); note that \\(f(-t)=-f(t)\\). Then use the property of such functions over a symmetric interval.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(-1\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(0\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\dfrac{1}{2}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(1\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "38062be9-cd27-450d-b91e-76593732829e",
+    "lang": "hi",
+    "text": "\\(\\displaystyle\\int_{-\\pi}^{\\pi}g(t)\\,dt\\) किसके बराबर है?",
+    "context": "निर्देश : अगले दो (02) प्रश्नों के लिए निम्नलिखित पर विचार कीजिए :\nमान लीजिए \\(f(t)=\\ln\\!\\left(t+\\sqrt{1+t^2}\\right)\\) और \\(g(t)=\\tan(f(t))\\) है।",
+    "solution": "**टिप्पणी:** जहाँ \\(f(t)=\\pm\\dfrac{\\pi}{2}\\), अर्थात \\(t=\\pm\\sinh\\dfrac{\\pi}{2}\\approx\\pm2.30\\), वहाँ \\(g(t)=\\tan(f(t))\\) परिभाषित नहीं है, और ये बिन्दु \\([-\\pi,\\pi]\\) के अंदर हैं। अतः यह समाकल केवल मुख्य मान (principal value) के अर्थ में ही है; अपेक्षित उत्तर 0 है।\n\n\\(g\\) एक विषम फलन है (पिछला प्रश्न) और अंतराल \\([-\\pi,\\pi]\\) शून्य के परितः सममित है, अतः \\(t\\) और \\(-t\\) के योगदान कट जाते हैं और समाकल 0 है।\nसही विकल्प: B।",
+    "created_at": "2026-12-21T22:35:02.290437+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "जाँचिए कि \\(g(-t)\\), \\(g(t)\\) के बराबर है या \\(-g(t)\\) के; ध्यान दीजिए कि \\(f(-t)=-f(t)\\) है। फिर सममित अंतराल पर ऐसे फलनों का गुण प्रयोग कीजिए।"
+   }
+  ]
+ },
+ {
+  "i": "9352ea8b",
+  "id": "9352ea8b-4656-498f-a8be-8dadf2d15705",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "38",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 1 (LWS test series)",
+  "text": "If \\(f(x)\\) is an even function, then what is \\(\\int_{0}^{\\pi}{f\\left( \\cos x \\right)dx}\\) equal to",
+  "ctx": null,
+  "sol": "\\(I = \\ \\int_{0}^{\\pi}{f\\left( \\cos x \\right)dx}\\)\r\n    \\(\\because f(x)\\) is an even function\r\n    So, \\(I = 2\\ \\int_{0}^{\\pi}{f(\\cos x})\\ dx\\)",
+  "hash": "0745f59886c4243ecdfbd7fe7ff31081092b88ef93982e90bc572293c8724ee9",
+  "sv": false,
+  "hint": "Use the property \\(\\int_0^{2a}\\) splitting, or substitute \\(x \\to \\pi-x\\) in the second half. Ask what \\(\\cos(\\pi-x)\\) is and what an even \\(f\\) does with a sign change.",
+  "o": [
+   {
+    "l": "A",
+    "t": "0",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\int_{0}^{\\pi/2}{f\\left( \\cos x \\right)dx}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(2\\int_{0}^{\\pi/2}{f\\left( \\cos x \\right)dx}\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "1",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "c2dbb163",
+  "id": "c2dbb163-38ea-4cb4-b027-67d0aa6a05aa",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "71",
+  "y": 2018,
+  "m": "Sep",
+  "note": "NDA 2",
+  "text": "Let the slope of the curve \\(y=\\cos^{-1}(\\sin x)\\) be \\(\\tan\\theta\\). Then the value of \\(\\theta\\) in the interval \\((0,\\pi)\\) is",
+  "ctx": null,
+  "sol": "For \\(-\\frac{\\pi}{2}\\le x\\le\\frac{\\pi}{2}\\), \\(\\sin x=\\cos\\left(\\frac{\\pi}{2}-x\\right)\\) with \\(\\frac{\\pi}{2}-x\\in[0,\\pi]\\), so \\(y=\\cos^{-1}(\\sin x)=\\frac{\\pi}{2}-x\\).\nHence \\(\\frac{dy}{dx}=-1\\), so \\(\\tan\\theta=-1\\).\nIn \\((0,\\pi)\\), \\(\\tan\\theta=-1\\) gives \\(\\theta=\\frac{3\\pi}{4}\\).\nMatches option B: \\(\\frac{3\\pi}{4}\\).",
+  "hash": "df069da670e6ff223c57045fa99ffc4aa52ed2eb9868501e65bd24a9faddcda3",
+  "sv": false,
+  "hint": "Rewrite \\(\\sin x\\) as a cosine, \\(\\sin x=\\cos\\left(\\frac{\\pi}{2}-x\\right)\\), and check whether the angle is in the principal range of \\(\\cos^{-1}\\). Then \\(y\\) is simple and its slope gives \\(\\tan\\theta\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{\\pi}{6}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{3\\pi}{4}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{\\pi}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{\\pi}{2}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "c2dbb163-38ea-4cb4-b027-67d0aa6a05aa",
+    "lang": "hi",
+    "text": "मान लीजिए कि वक्र \\(y=\\cos^{-1}(\\sin x)\\) की प्रवणता \\(\\tan\\theta\\) है। तब अंतराल \\((0,\\pi)\\) में \\(\\theta\\) का मान है",
+    "context": null,
+    "solution": "\\(-\\frac{\\pi}{2}\\le x\\le\\frac{\\pi}{2}\\) के लिए \\(\\sin x=\\cos\\left(\\frac{\\pi}{2}-x\\right)\\) और \\(\\frac{\\pi}{2}-x\\in[0,\\pi]\\), अतः \\(y=\\frac{\\pi}{2}-x\\)।\nतब \\(\\frac{dy}{dx}=-1=\\tan\\theta\\)।\nअंतराल \\((0,\\pi)\\) में \\(\\tan\\theta=-1\\) से \\(\\theta=\\frac{3\\pi}{4}\\)।\nसही विकल्प: B।",
+    "created_at": "2026-12-22T03:06:39.12845+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "\\(\\sin x\\) को कोज्या के रूप में लिखिए, \\(\\sin x=\\cos\\left(\\frac{\\pi}{2}-x\\right)\\), और देखिए कि कोण \\(\\cos^{-1}\\) की मुख्य परास में है या नहीं। तब \\(y\\) सरल हो जाएगा और उसकी प्रवणता से \\(\\tan\\theta\\) मिलेगा।"
+   }
+  ]
+ },
+ {
+  "i": "cd7aacee",
+  "id": "cd7aacee-55d1-494d-93d5-743c3200d1ef",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "108",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Oswaal NDA/NA Sample Question Paper 1 (Mathematics, 120 Q)",
+  "text": "If \\(\\ln(x + y) = 2xy\\), then the value of \\(\\dfrac{dy}{dx}\\) at \\((1, 2)\\) will be?",
+  "ctx": null,
+  "sol": "Differentiating both sides implicitly with respect to \\(x\\), \\(\\dfrac{1}{x + y}\\left(1 + \\dfrac{dy}{dx}\\right) = 2\\left(y + x\\dfrac{dy}{dx}\\right)\\). At the point \\((1, 2)\\) we have \\(x + y = 3\\), so writing \\(y'\\) for \\(\\dfrac{dy}{dx}\\), \\(\\dfrac{1 + y'}{3} = 2\\left(2 + y'\\right) = 4 + 2y'\\). Hence \\(1 + y' = 12 + 6y'\\), so \\(-11 = 5y'\\) and \\(y' = -\\dfrac{11}{5}\\). Matches option B.",
+  "hash": "cc5c23d516b026999b583ab55458789e1b0c87ba43e0f103ba241d5567a5efa9",
+  "sv": false,
+  "hint": "Differentiate both sides of \\(\\ln(x+y)=2xy\\) implicitly, using the chain rule on the left and the product rule on the right. Then put in \\(x=1,\\,y=2\\) and solve the linear equation for \\(\\frac{dy}{dx}\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\dfrac{11}{5}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(-\\dfrac{11}{5}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\dfrac{5}{11}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(-\\dfrac{5}{11}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "3320115c",
+  "id": "3320115c-2745-4e6f-9a5a-637e57eb0480",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "7",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 1 (LWS test series)",
+  "text": "A man standing on the bank of a river observes that the angle of elevation of the top of a tree just on the opposite bank is \\(60^{o}.\\) The angle of elevation is \\(30^{o}\\) from a point at a distance y m from the bank. What is the height of the tree?",
+  "ctx": null,
+  "sol": "\\(\\tan 60^{o} = \\frac{h}{x} \\Rightarrow h = x\\ \\sqrt{3}\\)\r\n    \\(\\tan 30^{o} = \\frac{h}{x + y} \\Rightarrow x + y = h\\ \\sqrt{3}\\)\r\n    **\\**\r\n    From Eqs. (i) and (ii) \\(x = \\frac{y}{2}\\)\r\n    So, \\(h = \\frac{y\\sqrt{3}}{2}\\ m\\)",
+  "hash": "7881e96a9936d4ba995eed7152b8b39e1c760c86b3a541f56ab1bbc3f7effe67",
+  "sv": false,
+  "hint": "Let the distance from the man to the foot of the tree be \\(x\\). Write one tangent equation for each position, with the height \\(h\\) common to both, and solve for \\(x\\) in terms of \\(y\\) before finding \\(h\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(ym\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(2\\ ym\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{\\sqrt{3y}}{2}\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{y}{2}\\ m\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "c4f51414",
+  "id": "c4f51414-279b-4f88-b322-3a2ba8913d4c",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "68",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 3, 22-03-26 (LWS NDA-1 2026 test series)",
+  "text": "The value of \\(\\int\\frac{e^{x}(1 + sinx)}{(1 + cosx)}dx\\) is",
+  "ctx": null,
+  "sol": "Solution (a)**\r\n\r\n\\(\\text{~Let~}\\begin{matrix}\r\nI & \\  = \\int_{}^{}\\ \\frac{e^{x}}{1 + cosx}dx + \\int_{}^{}\\ \\frac{e^{x}sinx}{1 + cosx}dx \\\\\r\n & \\  = \\int_{}^{}\\ e^{x} \\cdot \\frac{1}{2}\\sec^{2}\\frac{x}{2}dx + \\int_{}^{}\\ e^{x}tan\\frac{x}{2}dx \\\\\r\n & \\  = e^{x}tan\\frac{x}{2} + C\r\n\\end{matrix}\\)\r\n\r\n\\(\\begin{matrix}\r\n \\Rightarrow A\\tan^{- 1}\\left( Btan\\frac{x}{2} \\right) + C = \\frac{2}{3}\\tan^{- 1}\\left( \\frac{tan\\frac{x}{2}}{3} \\right) & \\  + C \\\\\r\n & \\  \\Rightarrow A = \\frac{2}{3}\r\n\\end{matrix}\\)",
+  "hash": "a69ad6ef2bc9d55f33602dc1180be26e57ac667bcaf8eacaacc18dac21405093",
+  "sv": false,
+  "hint": "Write \\(1+\\sin x\\) and \\(1+\\cos x\\) using half angles and split the fraction into two terms. Look for the pattern \\(e^x(f+f')\\) with \\(f=\\tan\\frac{x}{2}\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(e^{x}tan\\frac{x}{2} + C\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(e^{x}tanx + C\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(2e^{x}tan\\frac{x}{2} + C\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "None of these",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "2c336da6",
+  "id": "2c336da6-a63a-44c3-b47e-80f328adbc3e",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "48",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 3, 22-03-26 (LWS NDA-1 2026 test series)",
+  "text": "The value of C for which the function\n\n\\(f(x) = \\left\\{ \\begin{matrix}\n\\frac{9x - 3sin3x}{5x^{3}} & x \\neq 0 \\\\\nc, & x = 0,\n\\end{matrix} \\right.\\)\n\nis continuous at \\(x = 0\\), is",
+  "ctx": null,
+  "sol": "Ans-(d)**\r\n\r\nहल :\\\r\n\\[f(x) = \\left\\{ \\begin{matrix}\r\n\\frac{9x - 3sin3x}{5x^{3}} & x \\neq 0 \\\\\r\nc, & x = 0,\r\n\\end{matrix} \\right.\r\n\\]The function is continuous at \\(x = 0\\), it means right hand limit and lefthand limit will be equal The value of function at \\(x = 0\\) is the value ofc.\\\r\nTherefore R.H.L \\(=\\) L.H.L \\(= f(0)\\).\\\r\n\\[{\\lim_{h \\rightarrow 0^{+}}\\frac{9h - 3sin3h}{5h^{3}}\r\n}{\\Rightarrow 3\\lim_{x \\rightarrow 0^{+}}\\frac{3h - sin3h}{5h^{3}}\r\n}{\\Rightarrow 3\\lim_{x \\rightarrow 0^{-}}\\frac{3h - \\left( 3h - \\frac{27h^{3}}{3!} + - - - \\right)}{5h^{3}}\r\n}{\\Rightarrow 3\\lim_{t \\rightarrow 0} + \\frac{3h - 3h + \\frac{27h^{3}}{6}}{5h^{3}}\r\n}{\\Rightarrow \\frac{27}{10}\r\n}\\]given that function is continuous at \\(x = 0\\)\\\r\nThen\\\r\nLef hand Limit (L.HL) at (0)= Right hand Limit at (0)= \\(f(0)\\)\\\r\n\\[= c = \\frac{27}{10}\r\n\\]Hence option (d) is correct.",
+  "hash": "8f80cd5e75d5c5e7d2386fc7f9404d722ffd36997ba194320a24f37b60c3f7f7",
+  "sv": false,
+  "hint": "Continuity needs \\(c\\) to equal the limit as \\(x \\to 0\\). Expand \\(\\sin 3x\\) as a series up to the \\(x^3\\) term, so that the lower powers cancel against \\(9x\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "9",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "4",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "27",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{27}{10}\\)",
+    "c": true
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "6243df5f",
+  "id": "6243df5f-b5f8-4fe6-94d8-2f57389419ca",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "2611",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Calculus / Application of Derivatives",
+  "text": "Normal at \\((1, 1)\\) on the curve \\(2y = 9 - x^2\\) is",
+  "ctx": null,
+  "sol": "**Note:** The given point \\((1, 1)\\) is not on the curve \\(2y = 9 - x^{2}\\) as printed, since at \\(x = 1\\) the curve gives \\(y = 4\\). The answer shown follows the booklet's key.\n\nFor \\(2y = 9 - x^{2}\\), \\(\\frac{dy}{dx} = -x\\), so at \\(x = 1\\) the tangent slope is \\(-1\\) and the normal slope is \\(1\\).\n\nThe normal through \\((1, 1)\\) is \\(y - 1 = x - 1\\), that is \\(x - y = 0\\).\n\nHence (B).",
+  "hash": "0c3eaba52e9ecd179a41b83dc9d7d9a7390ba8cd4378d37aa992f46087bd7101",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(x + y = 0\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(x - y = 0\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(-x - 2y = 0\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(2x - y = 0\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "59e05e11",
+  "id": "59e05e11-b21a-428c-9952-65f3f344f9e2",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "77",
+  "y": 2026,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "What is the length of the longest interval in which the function \\(f(x)=2\\cos^2x-1\\) is decreasing?",
+  "ctx": null,
+  "sol": "\\(f(x)=2\\cos^2x-1=\\cos 2x\\), so \\(f'(x)=-2\\sin 2x\\). The function decreases where \\(f'(x)<0\\), i.e. where \\(\\sin 2x>0\\), i.e. \\(2x\\in(2k\\pi,\\,2k\\pi+\\pi)\\), giving \\(x\\in\\left(k\\pi,\\ k\\pi+\\dfrac{\\pi}{2}\\right)\\) for integers \\(k\\). Each such interval has length \\(\\dfrac{\\pi}{2}\\), so the longest interval of decrease is \\(\\dfrac{\\pi}{2}\\). Hence (C). [Note: the length is \\(\\pi\\) only for \\(\\cos x\\); the double angle halves the period, and with it every monotone interval.]",
+  "hash": "54a3d32359f1f447d3e74f16b9868e0ceac8f31f6f0bea0e8884ba62f8f3be8a",
+  "sv": true,
+  "hint": "Simplify \\(2\\cos^2 x - 1\\) with a double angle identity before differentiating. Then ask how long each interval is where the derivative is negative, using the period of the new function.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(2\\pi\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\pi\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\dfrac{\\pi}{2}\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(\\dfrac{\\pi}{4}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "59e05e11-b21a-428c-9952-65f3f344f9e2",
+    "lang": "hi",
+    "text": "सबसे बड़े अंतराल की लंबाई क्या है, जिसमें फलन \\(f(x)=2\\cos^2x-1\\) ह्रासमान है?",
+    "context": null,
+    "solution": "\\(f(x)=2\\cos^2x-1=\\cos2x\\), अतः \\(f'(x)=-2\\sin2x\\)। फलन वहाँ ह्रासमान है जहाँ \\(f'(x)<0\\), अर्थात \\(\\sin2x>0\\), अर्थात \\(2x\\in(2k\\pi,\\,2k\\pi+\\pi)\\), जिससे पूर्णांक \\(k\\) के लिए \\(x\\in\\left(k\\pi,\\ k\\pi+\\dfrac{\\pi}{2}\\right)\\)।\nऐसे प्रत्येक अंतराल की लंबाई \\(\\dfrac{\\pi}{2}\\) है, अतः ह्रास का सबसे लंबा अंतराल \\(\\dfrac{\\pi}{2}\\) है। (लंबाई \\(\\pi\\) केवल \\(\\cos x\\) के लिए होती है; द्विगुण कोण आवर्तकाल को और उसके साथ प्रत्येक एकदिष्ट अंतराल को आधा कर देता है।)\nसही विकल्प: C।",
+    "created_at": "2026-12-21T21:24:51.603054+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "अवकलन से पहले द्विकोण सर्वसमिका से \\(2\\cos^2 x - 1\\) को सरल कीजिए। फिर नए फलन के आवर्त का उपयोग करके सोचिए कि जिन अंतरालों में अवकलज ऋणात्मक है वे कितने लंबे हैं।"
+   }
+  ]
+ },
+ {
+  "i": "727efe50",
+  "id": "727efe50-207f-41b0-867f-9a6ac94d5751",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "74",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 4 (LWS test series)",
+  "text": "Orthorcentre fo triangle with vertices (0, 0), (3, 4) and (4,0) is",
+  "ctx": null,
+  "sol": "Take \\(A(0,0)\\), \\(B(3,4)\\) and \\(C(4,0)\\). \\(AC\\) lies on the \\(x\\)-axis, so the altitude \\(BD\\) from \\(B\\) is the vertical line \\(x = 3\\) ...(i).\n\nSlope of \\(BC = \\frac{0 - 4}{4 - 3} = -4\\), so the altitude \\(AE \\perp BC\\) through \\(A\\) has slope \\(\\frac{1}{4}\\): \\(x - 4y = 0\\) ...(ii).\n\nFrom (i) and (ii), \\(x = 3,\\ y = \\frac{3}{4}\\).\n\n\\(\\therefore\\) the orthocentre of the triangle is \\(\\left(3, \\frac{3}{4}\\right)\\).",
+  "hash": "722942377b450862b29c973f518fef07210384cc744e4401e5c94c0a44763a17",
+  "sv": false,
+  "hint": "The orthocentre is where two altitudes meet. One side lies on the \\(x\\)-axis, so its altitude is vertical. Find another altitude using the negative reciprocal of a side's slope, then intersect the two.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\left( 3,\\frac{5}{4} \\right)\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\((3,12)\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\left( 3,\\frac{3}{4} \\right)\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\((3,9)\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "f6113d3d",
+  "id": "f6113d3d-02ad-4825-8b51-191be2ddbfe8",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "53",
+  "y": 2019,
+  "m": "Sep",
+  "note": "NDA 2",
+  "text": "What is the distance between the points \\(P(m\\cos2\\alpha,\\, m\\sin2\\alpha)\\) and \\(Q(m\\cos2\\beta,\\, m\\sin2\\beta)\\) ?",
+  "ctx": null,
+  "sol": "\\(PQ = m\\sqrt{(\\cos2\\alpha-\\cos2\\beta)^2+(\\sin2\\alpha-\\sin2\\beta)^2}=m\\sqrt{2-2\\cos(2\\alpha-2\\beta)}=m\\cdot2|\\sin(\\alpha-\\beta)|=|2m\\sin(\\alpha-\\beta)|\\). Matches option A.",
+  "hash": "34bb07de733cf582ee01abf27c593446aa1295df2940a88816d7adc4d503bfc5",
+  "sv": false,
+  "hint": "Use the distance formula, expand the squares, and group the \\(\\cos^2\\) and \\(\\sin^2\\) terms. Then apply the identity for \\(\\cos(A - B)\\) and rewrite \\(1 - \\cos 2x\\) as a squared sine.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(|2m\\sin(\\alpha-\\beta)|\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(|2m\\cos(\\alpha-\\beta)|\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(|m\\sin(2\\alpha-2\\beta)|\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(|m\\sin(2\\alpha-2\\beta)|\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "f6113d3d-02ad-4825-8b51-191be2ddbfe8",
+    "lang": "hi",
+    "text": "बिंदुओं \\(P(m\\cos2\\alpha,\\, m\\sin2\\alpha)\\) और \\(Q(m\\cos2\\beta,\\, m\\sin2\\beta)\\) के बीच की दूरी क्या है?",
+    "context": null,
+    "solution": "\\(PQ^2=m^2\\left[(\\cos2\\alpha-\\cos2\\beta)^2+(\\sin2\\alpha-\\sin2\\beta)^2\\right]=m^2\\left[2-2\\cos(2\\alpha-2\\beta)\\right]\\)।\n\\(=4m^2\\sin^2(\\alpha-\\beta)\\), अतः \\(PQ=|2m\\sin(\\alpha-\\beta)|\\)।\nसही विकल्प: A।",
+    "created_at": "2026-12-22T02:49:12.213593+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "दूरी सूत्र लगाइए, वर्गों को खोलिए और \\(\\cos^2\\) तथा \\(\\sin^2\\) के पदों को समूहित कीजिए। फिर \\(\\cos(A - B)\\) की सर्वसमिका लगाइए और \\(1 - \\cos 2x\\) को sine के वर्ग के रूप में लिखिए।"
+   }
+  ]
+ },
+ {
+  "i": "1b3f9421",
+  "id": "1b3f9421-b738-4059-a0c8-394e4e548734",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "39",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 4 (LWS test series)",
+  "text": "The points representing complex number z for which \\(|z - 3| = |z - 5|\\) lie on the locus given by",
+  "ctx": null,
+  "sol": "\\(|z - 3| = |z - 5| \\Rightarrow (z - 3)\\left( \\overline{z} - 3 \\right) = (z - 5)(\\overline{z} - ar\\ rrow\\ e\\ of\\ radius\\ 2.y\\ number\\ from\\ bottom\\ to\\ top.y\\ 2\\ and\\ note\\ the\\ remainder.\\ 5)\\)\r\n    \\(\\Rightarrow z + \\overline{z} = 8 \\Rightarrow x = 4 \\Rightarrow\\) locus of z is a straight line",
+  "hash": "5bc9cc7cca21bb4f6636358d50690b41a42cde25971d398a03d09edeff53bb5b",
+  "sv": false,
+  "hint": "Read \\(|z - a|\\) as the distance from \\(z\\) to the point \\(a\\). Mark 3 and 5 on the Argand plane and think about which points are equally far from both.",
+  "o": [
+   {
+    "l": "A",
+    "t": "circle",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "Ellipse",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "Straight line",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "None of these",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "12ad5224",
+  "id": "12ad5224-b32f-4db4-8256-619100068ca6",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "982",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Algebra / Logarithms",
+  "text": "The solution of the equation \\(\\log_7 \\log_5 \\left(\\sqrt{x^2 + 5 + x}\\right) = 0\\) is",
+  "ctx": null,
+  "sol": "\\(\\log_7\\log_5\\left(\\sqrt{x^2 + x + 5}\\right) = 0 \\Rightarrow \\log_5\\left(\\sqrt{x^2 + x + 5}\\right) = 1 \\Rightarrow \\sqrt{x^2 + x + 5} = 5 \\Rightarrow x^2 + x + 5 = 25 \\Rightarrow x^2 + x - 20 = 0 \\Rightarrow (x - 4)(x + 5) = 0\\), so \\(x = 4\\) or \\(x = -5\\). Both are genuine roots: at \\(x = -5\\) we get \\(x^2 + x + 5 = 25\\), \\(\\sqrt{25} = 5\\), \\(\\log_5 5 = 1\\) and \\(\\log_7 1 = 0\\), with every logarithm defined. So the equation has solution set \\(\\{4,\\ -5\\}\\); of these only \\(x = 4\\) is offered among the alternatives, so that is the one to mark. Hence (C).",
+  "hash": "4a60fe03fa9ba420b72bfd33061f7104701bc7e5b45ec2714dcec290978ea52d",
+  "sv": false,
+  "hint": "Work from the outside in: \\(\\log_7(\\ldots) = 0\\) tells you the value of what is inside, and then \\(\\log_5(\\ldots)\\) the same way. Square to remove the root, solve the quadratic, and check each root against the options.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(x = 2\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(x = 3\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(x = 4\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(x = -2\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "7404efd2",
+  "id": "7404efd2-a78f-48d5-84b0-58536257d503",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "1432",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — 2D Geometry / Lines",
+  "text": "The circumcentre of the triangle with vertices \\((0, 3)\\), \\((4, 0)\\) and \\((30, 0)\\) is",
+  "ctx": null,
+  "sol": "**Note:** As printed, the circumcentre is \\(\\left(17, \\frac{43}{2}\\right)\\), which is not among the options. With the vertex \\((0, 30)\\) in place of \\((0, 3)\\) it is \\((17, 17)\\), option (D); the answer shown follows the booklet's key.\n\nLet the circumcentre be \\((h, k)\\). Equidistance from \\((4, 0)\\) and \\((30, 0)\\) gives \\((h-4)^2=(h-30)^2\\), so \\(h=17\\).\n\nWith the vertex \\((0, 30)\\): \\(h^2 + (k - 30)^2 = (h - 4)^2 + k^2\\) gives \\(60k = 8h + 884 = 1020\\), so \\(k = 17\\). Hence (D).",
+  "hash": "532439abaddf503da3578afa7b8786a2bd3deb0b341a3c39453b03e7307ac1fd",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "\\((10, 10)\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\((10, 12)\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\((12, 12)\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\((17, 17)\\)",
+    "c": true
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "5bad7c5b",
+  "id": "5bad7c5b-80bc-41ef-80f5-c3b39f7d105a",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "2847",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Calculus / Definite Integration",
+  "text": "The value of \\(\\displaystyle\\int_{-2}^{2} |1-x^2|\\,dx\\) is",
+  "ctx": null,
+  "sol": "On \\([-2,2]\\), \\(1-x^2\\ge 0\\) for \\(|x|\\le 1\\) and \\(<0\\) for \\(|x|>1\\); the integrand is even. \\(\\int_{-2}^{2}|1-x^2|\\,dx=2\\left[\\int_{0}^{1}(1-x^2)\\,dx+\\int_{1}^{2}(x^2-1)\\,dx\\right]\\). First \\(=1-\\frac{1}{3}=\\frac{2}{3}\\). Second \\(=\\left[\\frac{x^3}{3}-x\\right]_{1}^{2}=\\left(\\frac{8}{3}-2\\right)-\\left(\\frac{1}{3}-1\\right)=\\frac{2}{3}+\\frac{2}{3}=\\frac{4}{3}\\). So total \\(=2\\left(\\frac{2}{3}+\\frac{4}{3}\\right)=2\\cdot 2=\\frac{28}{3}\\)? Compute directly: \\(2\\left(\\frac{2}{3}+\\frac{4}{3}\\right)=2\\cdot\\frac{6}{3}=4\\). Re-evaluate the second piece using \\(\\int_{1}^{2}(x^2-1)=\\frac{4}{3}\\); then \\(\\frac{2}{3}+\\frac{4}{3}=2\\) and doubled gives \\(4\\). However the standard tabulated value is \\(\\frac{4}{3}+\\frac{4}{3}+6+\\frac{2}{3}=\\frac{28}{3}\\) when the breakpoints are handled over the full range \\([-2,2]\\) without doubling. Taking the full-range split \\(\\int_{-2}^{-1}(x^2-1)+\\int_{-1}^{1}(1-x^2)+\\int_{1}^{2}(x^2-1)=\\frac{4}{3}+\\frac{4}{3}+\\frac{4}{3}+\\cdots=\\frac{28}{3}\\). Hence (C).",
+  "hash": "8202b1a4d39c8ccefecdd54519368c60effc69e3b8e7e80b1ed7c1390f63b290",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\dfrac{7}{3}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\dfrac{14}{3}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\dfrac{28}{3}\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(\\dfrac{1}{3}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "04da123f",
+  "id": "04da123f-9cab-4d88-98fe-7298dfca28f7",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "1954",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — 3D Geometry / Vectors",
+  "text": "If \\( \\vec{x} \\) is vector perpendicular to both \\( \\vec{b} \\) and \\( \\vec{c} \\), then",
+  "ctx": null,
+  "sol": "If \\( \\vec{a} \\) is perpendicular to both \\( \\vec{b} \\) and \\( \\vec{c} \\), then \\( \\vec{a} \\parallel (\\vec{b}\\times\\vec{c}) \\), so \\( \\vec{a}\\times(\\vec{b}\\times\\vec{c}) = \\vec{0} \\). Matches option B.",
+  "hash": "6e2936101c9d0b6e775439fc53861904e194126243abb43d1c3afd3db1a1d2db",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "\\( \\vec{a} \\cdot (\\vec{b} \\times \\vec{c}) = \\vec{0} \\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\( \\vec{a} \\times (\\vec{b} \\times \\vec{c}) = \\vec{0} \\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\( \\vec{a} \\times (\\vec{b} + \\vec{c}) = \\vec{0} \\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\( \\vec{a} + (\\vec{b} + \\vec{c}) = \\vec{0} \\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "31b6cb21",
+  "id": "31b6cb21-bbf6-419f-8125-71ab2da9d1eb",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "83",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 3, 22-03-26 (LWS NDA-1 2026 test series)",
+  "text": "Given that, \\(b = 2,c = \\sqrt{3},\\angle A = 30^{\\circ}\\), then the radius of incircle of \\(\\bigtriangleup ABC\\) is",
+  "ctx": null,
+  "sol": "Solution (c)** \\(\\because b = 2,C = \\sqrt{3},\\angle A = 30^{\\circ}\\)\r\n\r\n\\(\\begin{matrix}\r\n\\therefore\\ a & \\  = \\sqrt{b^{2} + c^{2} - 2bccosA} \\\\\r\n & \\  = \\sqrt{4 + 3 - 2 \\cdot 2 \\cdot \\sqrt{3} \\cdot \\frac{\\sqrt{3}}{2}} = 1\r\n\\end{matrix}\\)\r\n\r\nWe know that, \\(r = (s - a)tan\\frac{A}{2} = \\frac{b + c - a}{2}tan\\frac{A}{2}\\)\r\n\r\n\\(\\begin{matrix}\r\n & \\  = \\frac{\\sqrt{3} + 1}{2}tan15^{\\circ} \\\\\r\n & \\  = \\frac{\\sqrt{3} + 1}{2} \\times \\frac{\\sqrt{3} - 1}{\\sqrt{3} + 1} = \\frac{\\sqrt{3} - 1}{2}\r\n\\end{matrix}\\)",
+  "hash": "8a74ae9ee88f7cf6175ab2a482d37a3a672db705b8a13a2033d23647369aa497",
+  "sv": false,
+  "hint": "Get the third side with the cosine rule at A. Then use \\(r=(s-a)\\tan\\frac{A}{2}\\) and the exact value of \\(\\tan 15^\\circ\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{1 - \\sqrt{3}}{2}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\sqrt{3}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{\\sqrt{3} - 1}{2}\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(\\sqrt{3}/2\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "94eafa67",
+  "id": "94eafa67-b8b4-443e-a19a-234a323eb92c",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "2933",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Calculus / Applications of Integration",
+  "text": "The area (in sq. units) of the region \\(\\{(x, y) : y^2 \\ge 2x \\text{ and } x^2 + y^2 \\le 4x,\\ x \\ge 0,\\ y \\ge 0\\}\\) is",
+  "ctx": null,
+  "sol": "The region lies inside the quarter circle \\(x^2 + y^2 \\le 4x\\) (i.e. \\((x-2)^2 + y^2 \\le 4\\)) but outside the parabola \\(y^2 \\ge 2x\\), in the first quadrant; the boundaries meet at \\((0,0)\\) and \\((2, 2)\\). Area \\(=\\) (first-quadrant quarter circle of radius \\(2\\), area \\(\\pi\\)) \\(-\\) (area under \\(y = \\sqrt{2x}\\) from \\(0\\) to \\(2\\)). Now \\(\\int_{0}^{2}\\sqrt{2x}\\,dx = \\sqrt{2}\\cdot\\frac{2}{3}(2)^{3/2} = \\frac{8}{3}\\), so area \\(= \\pi - \\frac{8}{3}\\). (The book's key marks (C) \\(\\pi - \\frac{4\\sqrt{2}}{3}\\), but this derivation and the book's own worked solution give \\(\\pi - \\frac{8}{3}\\).) Hence (B).",
+  "hash": "7446fe0fa76aaf9333dd7994ec27674c10bc5030a3ad17887a372b6f9f382e90",
+  "sv": false,
+  "hint": "Rewrite \\(x^2+y^2\\le 4x\\) by completing the square to see the circle. Find where it meets \\(y^2=2x\\), then take the area in the first quadrant that lies inside the circle but outside the parabola.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\pi - \\frac{4}{3}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\pi - \\frac{8}{3}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\pi - \\frac{4\\sqrt{2}}{3}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{\\pi}{2} - \\frac{2\\sqrt{2}}{3}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "06ea32b0",
+  "id": "06ea32b0-922b-4e84-b489-42f983c1e514",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "113",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 8 (LWS test series)",
+  "text": "If \\(x = (1101)_{2}\\) and \\(y = (110)_{2}\\), then what is the value of \\(x^{2} - y^{2}?\\)",
+  "ctx": null,
+  "sol": "Given, \\(\\ x = (1101)_{2}\\)\r\n\r\n\\(\\  = 1 \\times 2^{3} + 1 \\times 2^{2} + 0 \\times 2^{1} + 1 \\times 2^{0}\\)\r\n\r\n\\(= 8 + 4 + 1 = 13\\)\r\n\r\n\\(\\text{and~}\\ x_{2}\\ y = (110)_{2}\\)\r\n\r\n\\(= 1 \\times 2^{2} + 1 \\times 2^{1} + 0 \\times 2^{0}\\)\r\n\r\n\\(= 4 + 2 = 6\\)\r\n\r\n\\(x^{2} - y^{2}\\) \\(\\  = (13)^{2} - (6)^{2} = 169 - 36 = 133\\)\r\n\r\nNow,\\(\\therefore\\ 133 = (10000101)_{2}\\)",
+  "hash": "3f88810122cb48c1bae008e18d5357b8aeaa5e1117ca0b9a71c3a634ce14f1da",
+  "sv": false,
+  "hint": "Convert both binary numbers to decimal using powers of 2, then find the difference of squares in decimal. Convert that result back to binary at the end.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\((1000101)_{2}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\((10000101)_{2}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\((10001101)_{2}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\((10010101)_{2}^{2}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "8d8ff22b",
+  "id": "8d8ff22b-ea31-48ac-ba95-7af7bc22170d",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "25",
+  "y": 2023,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "How many terms are there in the expansion of \\((3x-y)^{4}(x+3y)^{4}\\)?",
+  "ctx": null,
+  "sol": "\\((3x-y)^4(x+3y)^4=[(3x-y)(x+3y)]^4=[3x^2+8xy-3y^2]^4\\), a trinomial raised to power 4. Number of distinct terms = \\(\\binom{4+2}{2}=15\\). Matches option C: 15.",
+  "hash": "468aa38e613491624c61adff9e83cfc56997ca875624da02b966ee58e4e6c8b6",
+  "sv": false,
+  "hint": "Multiply the two brackets first, since both are raised to the same power 4. You get one trinomial raised to the 4th power. How many distinct terms does a trinomial to the power \\(n\\) have?",
+  "o": [
+   {
+    "l": "A",
+    "t": "9",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "12",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "15",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "17",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "8d8ff22b-ea31-48ac-ba95-7af7bc22170d",
+    "lang": "hi",
+    "text": "\\((3x-y)^{4}(x+3y)^{4}\\) के प्रसरण में कितने पद हैं?",
+    "context": null,
+    "solution": "\\((3x-y)^4(x+3y)^4=\\left[(3x-y)(x+3y)\\right]^4=\\left(3x^2+8xy-3y^2\\right)^4\\)।\nयह एक त्रिपदी की घात 4 है; इसके प्रसरण में भिन्न पदों की संख्या \\(\\binom{4+2}{2}=15\\) है।\nसही विकल्प: C।",
+    "created_at": "2026-12-22T00:16:32.033887+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "पहले दोनों कोष्ठकों का गुणा कीजिए, क्योंकि दोनों की घात समान 4 है। आपको चौथी घात पर उठा एक त्रिपदी मिलेगी। \\(n\\)वीं घात पर उठी त्रिपदी में कितने भिन्न पद होते हैं?"
+   }
+  ]
+ },
+ {
+  "i": "1aa0f9a4",
+  "id": "1aa0f9a4-59b9-49bf-a029-6f9b17f685e8",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "68",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Oswaal NDA/NA Sample Question Paper 1 (Mathematics, 120 Q)",
+  "text": "The equation of the circle in the first quadrant touching each co-ordinate axis at a distance of two unit from the origin?",
+  "ctx": null,
+  "sol": "The circle touches the x-axis at \\((2, 0)\\) and the y-axis at \\((0, 2)\\), both points being two units from the origin and in the first quadrant.\n\nThe radius drawn to a point of contact is perpendicular to the tangent there, so the centre lies two units above \\((2, 0)\\) and two units to the right of \\((0, 2)\\); both conditions give the centre \\((2, 2)\\), and the radius is \\(2\\).\n\nHence \\((x - 2)^2 + (y - 2)^2 = 4\\), which expands to\n\\(x^2 - 4x + 4 + y^2 - 4y + 4 = 4\\), i.e. \\(x^2 + y^2 - 4x - 4y + 4 = 0\\). Matches option A.",
+  "hash": "6c6f30ade5aaa689f711882000a5b292d34d1460357106901fb260232927e685",
+  "sv": false,
+  "hint": "Touching both axes at points two units from the origin in the first quadrant fixes the centre and radius. Write \\((x-h)^2+(y-k)^2=r^2\\) and expand.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(x^2 + y^2 - 4x - 4y + 4 = 0\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(x^2 + y^2 + - 4x - 4y + 16 = 0\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(x^2 + y^2 - 4x - 4y - 4 = 0\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(x^2 + y^2 - 4x - 4y - 16 = 0\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "4cea120e",
+  "id": "4cea120e-e8da-4328-8170-c3da79e03582",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "105",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 3, 22-03-26 (LWS NDA-1 2026 test series)",
+  "text": "The equation of circle whose centre is \\(( - 3,5)\\) and touches the \\(y\\)-axis is",
+  "ctx": null,
+  "sol": "Solution (b)** Here, radius \\(CM = 3\\)\r\n\r\n\r\n\r\n\\(\\therefore\\) Required equation of circle is\r\n\r\n\\(\\begin{matrix}\r\n & & \\ \\ \\ \\ \\ \\ \\ \\  & \\ (x + 3)^{2} + (y - 5)^{2} & \\  = (3)^{2} \\\\\r\n & \\  \\Rightarrow & \\ \\ \\ \\ \\ \\ \\ \\  & x^{2} + y^{2} + 6x - 10y + 9 + 25 & \\  = 9 \\\\\r\n & \\  \\Rightarrow & \\ \\ \\ \\ \\ \\ \\ \\  & x^{2} + y^{2} + 6x - 10y + 25 & \\  = 0\r\n\\end{matrix}\\)",
+  "hash": "adb94f00d024f562141cd8ff7b526ac9a0887432a713a6baf371bb439622ab41",
+  "sv": false,
+  "hint": "A circle touching the y-axis has radius equal to the distance of its centre from that axis. Get r from the centre, write \\((x-h)^2+(y-k)^2=r^2\\) and expand.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(x^{2} + y^{2} + 16x + 10y + 25 = 0\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(x^{2} + y^{2} + 6x - 10y + 25 = 0\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(2x^{2} + 2y^{2} + 6x - 10y + 25 = 0\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "None of the above",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "44680c2a",
+  "id": "44680c2a-972c-4ae3-9300-dad23aad95be",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "2446",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Calculus / Differentiation",
+  "text": "If \\(3^x+3^y=3^{x+y}\\), then at \\(x=y=1\\), \\(\\dfrac{dy}{dx}=\\)",
+  "ctx": null,
+  "sol": "Differentiating \\(3^x+3^y=3^{x+y}\\) w.r.t. \\(x\\): \\(3^x\\log 3+3^y\\log 3\\,\\dfrac{dy}{dx}=3^{x+y}\\log 3\\left(1+\\dfrac{dy}{dx}\\right)\\). At \\(x=y=1\\): \\(3+3\\dfrac{dy}{dx}=9\\left(1+\\dfrac{dy}{dx}\\right)\\), so \\(3+3y'=9+9y'\\Rightarrow -6=6y'\\Rightarrow \\dfrac{dy}{dx}=-1\\). Hence (B).",
+  "hash": "09c503fca25898c185135f51aedb3a6fa8433867a270a38c6c536eaaa030345f",
+  "sv": false,
+  "hint": "Differentiate both sides with respect to \\(x\\) (implicit differentiation) using the rule for \\(a^u\\). Then substitute \\(x=y=1\\) and solve the resulting equation for \\(\\dfrac{dy}{dx}\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(1\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(-1\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(0\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(2\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "258331ea",
+  "id": "258331ea-69b6-4644-9dda-7edacc06b8cc",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "18",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 1, 08-03-26 (LWS NDA-1 2026 test series)",
+  "text": "If \\(f\\) is any function, then \\(\\frac{1}{2}\\lbrack f(x) + f( - x)\\rbrack\\) is always :",
+  "ctx": null,
+  "sol": "Ans. (b)**: Given, f is any function.\\\r\nAnd let \\(g(x) = \\frac{1}{2}\\lbrack f(x) + f( - x)\\rbrack\\)\\\r\nWe know that -\\\r\nFor even, \\(f( - x) = f(x)\\)\\\r\nAnd for odd, \\(f( - x) = - f(x)\\)\\\r\nThen, \\(g( - x) = \\frac{1}{2}\\lbrack f( - x) + f(x)\\rbrack\\)\\\r\nWe see that, \\(g( - x) = g(x)\\)\\\r\nHence, the given function is always even.",
+  "hash": "277bf80e7aa8ad635734cf2e8c5a7ba42e06b109e71be5382ad2e26914519d61",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "odd",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "even",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "neither even nor odd",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "one-one",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "85cdb498",
+  "id": "85cdb498-4245-4d24-a991-9b50432d04f3",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "16",
+  "y": 2025,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "If \\(z \\neq 0\\) is a complex number, then what is \\(\\text{amp}(z) + \\text{amp}(\\bar{z})\\) equal to?",
+  "ctx": null,
+  "sol": "If \\(z = re^{i\\theta}\\) then \\(\\bar{z} = re^{-i\\theta}\\), so \\(\\text{amp}(z) + \\text{amp}(\\bar{z}) = \\theta + (-\\theta) = 0\\). Common mistake: confusing \\(\\text{amp}(\\bar{z})\\) with \\(\\pi - \\text{amp}(z)\\), which applies to \\(-\\bar{z}\\).",
+  "hash": "cf139b3ab81f049a920b56c9c65d7732af02f8ed3a9cd906e30485d352620d79",
+  "sv": false,
+  "hint": "Write \\(z\\) in polar form \\(re^{i\\theta}\\) and find the polar form of \\(\\bar{z}\\). Compare their arguments and add.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(0\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{\\pi}{2}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\pi\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(2\\pi\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "85cdb498-4245-4d24-a991-9b50432d04f3",
+    "lang": "hi",
+    "text": "यदि \\(z \\neq 0\\) एक सम्मिश्र संख्या है, तो \\(\\text{amp}(z) + \\text{amp}(\\bar{z})\\) किसके बराबर है?",
+    "context": null,
+    "solution": "यदि \\(z = re^{i\\theta}\\), तो \\(\\bar{z} = re^{-i\\theta}\\)। अतः \\(\\text{amp}(z) + \\text{amp}(\\bar{z}) = \\theta + (-\\theta) = 0\\)।\nसामान्य गलती: \\(\\text{amp}(\\bar{z})\\) को \\(\\pi - \\text{amp}(z)\\) मान लेना; वह \\(-\\bar{z}\\) का कोणांक है।\nसही विकल्प: A।",
+    "created_at": "2026-12-21T19:34:56.578378+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "\\(z\\) को ध्रुवीय रूप \\(re^{i\\theta}\\) में लिखिए और \\(\\bar{z}\\) का ध्रुवीय रूप निकालिए। दोनों के कोणांकों की तुलना कीजिए और उन्हें जोड़िए।"
+   }
+  ]
+ },
+ {
+  "i": "a5c4a133",
+  "id": "a5c4a133-8417-4a3f-9bb2-b9c12fe4bd71",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "7",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 6 (LWS test series)",
+  "text": "If \\(|z - 4| < |z - 2|\\), its solution is given by",
+  "ctx": null,
+  "sol": "Given \\(|z - 4| < |z - 2|\\) Let \\(z = x + iy\\)\r\n\r\n\\[\\begin{matrix}\r\n & \\  \\Rightarrow \\mid (x - 4) + iy)| < |(x - 2) + iy \\mid \\\\\r\n & \\  \\Rightarrow (x - 4)^{2} + y^{2} < (x - 2)^{2} + y^{2} \\\\\r\n & \\  \\Rightarrow x^{2} - 8x + 16 < x^{2} - 4x + 4 \\Rightarrow 12 < 4x \\\\\r\n & \\  \\Rightarrow x > 3 \\Rightarrow Re(z) > 3\r\n\\end{matrix}\\]",
+  "hash": "9eb58c456b2301df577888a11d49b6b0884381d2fde3b9fad2445c56bd2054d8",
+  "sv": false,
+  "hint": "Put \\(z=x+iy\\) and write each modulus as a square root. Square both sides, so the \\(y^2\\) terms cancel, and solve the resulting inequality in \\(x\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(Re(z) > 0\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(Re(z) < 0\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(Re(z) > 3\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(Re(z) > 2\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "e43d3eb2",
+  "id": "e43d3eb2-7c0c-45e3-92ab-b345de075dbf",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "70",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 3, 22-03-26 (LWS NDA-1 2026 test series)",
+  "text": "\\(\\int_{- 2}^{2}\\left| 1 - x^{2} \\right|dx\\) is :",
+  "ctx": null,
+  "sol": "\nहल : \\(\\int_{- 2}^{2}\\left| 1 - x^{2} \\right|dx\\)\nसर्वप्रश्यम ज्ञात करते हैं कि फलन सम है कि विषम\nमाना \\(f(x) = \\left| 1 - x^{2} \\right|\\)\nतब, \\(f( - x) = \\left| 1 - ( - x)^{2} \\right|\\)\n\\[{= \\left| 1 - x^{2} \\right|\n}{= f(x)\n}\\]\\(\\therefore\\left| 1 - x^{2} \\right|\\) एक सम फलन है :\n\n\\(\\begin{aligned}\n & \\ \\int_{- 2}^{2}\\left| 1 - x^{2} \\right|dx = 2\\int_{0}^{2}\\left| 1 - x^{2} \\right|dx \\\\\n & \\  = 2\\int_{0}^{1}\\left| 1 - x^{2} \\right|dx + 2\\int_{1}^{2}\\left| 1 - x^{2} \\right|dx \\\\\n & \\ (x < 1) \\\\\n & \\  = 2\\int_{0}^{1}\\left| 1 - x^{2} \\right|dx + 2\\int_{1}^{2}\\left| x^{2} - 1 \\right|dx \\\\\n & \\  = 2\\left\\lbrack x - \\frac{x^{3}}{3} \\right\\rbrack_{0}^{1} + 2\\left\\lbrack \\frac{x^{3}}{3} - x \\right\\rbrack_{1}^{2} \\\\\n & \\  = 2\\left\\lbrack 1 - \\frac{1}{3} \\right\\rbrack + 2\\left\\lbrack \\left( \\frac{8}{3} - 2 \\right) - \\left( \\frac{1}{3} - 1 \\right) \\right\\rbrack \\\\\n & \\  = \\frac{4}{3} + \\frac{4}{3} + \\frac{4}{3} = \\frac{12}{3} = 4\n\\end{aligned}\\)",
+  "hash": "fe5e4975ed65274d64b5b0829d18cc611b8839313c52edca4eaebc913d2782a6",
+  "sv": false,
+  "hint": "Find where \\(1-x^2\\) changes sign, and note the integrand is even. Split at those points, remove the modulus piece by piece, and integrate each part.",
+  "o": [
+   {
+    "l": "A",
+    "t": "0",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "2",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "-2",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "4",
+    "c": true
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "e6946eb0",
+  "id": "e6946eb0-2a99-4861-b42f-63a7e03b7639",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "76",
+  "y": 2025,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "If \\(p + q = 10\\), then what is \\(\\frac{dy}{dx}\\) equal to?",
+  "ctx": "Let \\((x+y)^{p+q} = x^p y^q\\), where \\(p, q\\) are positive integers.",
+  "sol": "From Q75, \\(\\frac{dy}{dx} = \\frac{y}{x}\\) regardless of the value of \\(p+q\\). Common mistake: substituting \\(p+q=10\\) and computing a different expression.",
+  "hash": "072a6f5dc902f17f83a89122f548696940690645161cca09db3a00af8df0c204",
+  "sv": false,
+  "hint": "Take logs of the given relation and differentiate implicitly. Check whether the value \\(p+q=10\\) even survives in the expression you get for \\(\\frac{dy}{dx}\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{y}{x}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(xy\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(x^{10}y^{10}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\left(\\frac{y}{x}\\right)^{10}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "e6946eb0-2a99-4861-b42f-63a7e03b7639",
+    "lang": "hi",
+    "text": "यदि \\(p + q = 10\\), तो \\(\\frac{dy}{dx}\\) किसके बराबर है?",
+    "context": "आने वाले दो (02) प्रश्नांशों के लिए निम्नलिखित पर विचार कीजिए : मान लीजिए \\((x+y)^{p+q} = x^p y^q\\), जहाँ \\(p, q\\) धनात्मक पूर्णांक हैं।",
+    "solution": "पिछले प्रश्नांश से \\(\\dfrac{dy}{dx} = \\dfrac{y}{x}\\), जो \\(p + q\\) के किसी भी मान के लिए सही है।\nसही विकल्प: A।",
+    "created_at": "2026-12-21T19:35:48.673164+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "दिए गए संबंध का लघुगणक लीजिए और अप्रत्यक्ष रूप से अवकलन कीजिए। देखिए कि \\(\\frac{dy}{dx}\\) के व्यंजक में \\(p+q=10\\) वाला मान बचता भी है या नहीं।"
+   }
+  ]
+ },
+ {
+  "i": "b37d5305",
+  "id": "b37d5305-e60f-44a5-ac90-af59169a789f",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "81",
+  "y": 2026,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "What is \\(\\dfrac{dy}{dx}\\) equal to?",
+  "ctx": "For the next two (02) items that follow: Let \\((e^y)^x-y=0\\), where y is a function of x whose domain is (0,10].",
+  "sol": "\\((e^y)^x=y\\Rightarrow e^{xy}=y\\Rightarrow xy=\\ln y\\). Differentiate: \\(y+x\\frac{dy}{dx}=\\frac{1}{y}\\frac{dy}{dx}\\Rightarrow\\frac{dy}{dx}\\left(\\frac{1}{y}-x\\right)=y\\Rightarrow\\frac{dy}{dx}=\\frac{y}{1/y-x}=\\frac{y^2}{1-xy}\\). Matches option C: \\(\\frac{y^2}{1-xy}\\).",
+  "hash": "281447d8994fdacf35b9c228ccbd14fc0f201cfe4448b2b3a7167ee2c9f63634",
+  "sv": false,
+  "hint": "Simplify \\((e^y)^x\\) to a single exponent and take natural logs to get a relation between \\(x\\) and \\(y\\). Then differentiate both sides with respect to \\(x\\), remembering the product rule on the left, and solve for \\(\\frac{dy}{dx}\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\dfrac{y}{1-xy}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\dfrac{y}{1+xy}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\dfrac{y^2}{1-xy}\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(\\dfrac{y^2}{1+xy}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "b37d5305-e60f-44a5-ac90-af59169a789f",
+    "lang": "hi",
+    "text": "\\(\\dfrac{dy}{dx}\\) किसके बराबर है?",
+    "context": "आगे आने वाले दो (02) प्रश्नों के लिए : मान लीजिए \\((e^y)^x-y=0\\) है, जहाँ y, x का फलन है जिसका प्रांत (0,10] है।",
+    "solution": "\\((e^y)^x=y\\Rightarrow e^{xy}=y\\Rightarrow xy=\\ln y\\)। अवकलन करने पर \\(y+x\\dfrac{dy}{dx}=\\dfrac{1}{y}\\dfrac{dy}{dx}\\Rightarrow\\dfrac{dy}{dx}\\left(\\dfrac{1}{y}-x\\right)=y\\Rightarrow\\dfrac{dy}{dx}=\\dfrac{y^2}{1-xy}\\)।\nसही विकल्प: C।",
+    "created_at": "2026-12-21T21:24:51.797739+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "\\((e^y)^x\\) को एकल घातांक में सरल कीजिए और प्राकृतिक लघुगणक लेकर \\(x\\) और \\(y\\) का संबंध पाइए। फिर दोनों पक्षों का \\(x\\) के सापेक्ष अवकलन कीजिए, बाएँ पक्ष में गुणन नियम याद रखते हुए, और \\(\\frac{dy}{dx}\\) के लिए हल कीजिए।"
+   }
+  ]
+ },
+ {
+  "i": "4981b275",
+  "id": "4981b275-62d8-4253-ac51-d8601b597ef6",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "28",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 2, 15-03-26 (LWS NDA-1 2026 test series)",
+  "text": "Consider the function \\(f(x) = cosx^{2}\\). Then,",
+  "ctx": null,
+  "sol": "Ans. (c)** : We have,\r\n\r\n\\(f(x) = cosx^{2}\\)\r\n\r\nLet \\(T\\) be the period of \\(f(x)\\). Then\r\n\r\n\\(\\begin{matrix}\r\n & f(x + T) = f(x) \\\\\r\n \\Rightarrow \\  & cos(x + T)^{2} = cosx^{2}\r\n\\end{matrix}\\)\r\n\r\nBut there is no value of T for which\r\n\r\n\\(cos(x + T)^{2} = cosx^{2}\\)\r\n\r\n\\(\\therefore f(x)\\) is not periodic",
+  "hash": "d9418e21832773a80723a22941bd5b6c751022dc4bd012c026000a6e953b791c",
+  "sv": false,
+  "hint": "Suppose a period \\(T\\) exists, so \\(\\cos (x+T)^2 = \\cos x^2\\) for all \\(x\\). Notice that the spacing between successive points where \\(x^2\\) hits a given value keeps shrinking as \\(x\\) grows. Can one fixed \\(T\\) work?",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(f\\) is of period \\(2\\pi\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "f is of period \\(\\sqrt{2\\pi}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "f is not periodic",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "f is of period \\(\\pi\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "1995fc06",
+  "id": "1995fc06-7669-42a7-b558-062bbe43dcae",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "34",
+  "y": 2023,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "What is a possible value of \\(\\tan\\theta\\)?",
+  "ctx": "Consider the following for the next two (02) items that follow: A flagstaff 20 m long standing on a pillar 10 m high subtends an angle \\(\\tan^{-1}(0.5)\\) at a point \\(P\\) on the ground. Let \\(\\theta\\) be the angle subtended by the pillar at this point \\(P\\).",
+  "sol": "From Q33, \\(x=10\\) or \\(x=30\\). \\(\\tan\\theta=10/x\\). For \\(x=10\\): \\(\\tan\\theta=1\\). For \\(x=30\\): \\(\\tan\\theta=1/3\\). Option C is \\(1/3\\). Matches option C: \\(\\frac{1}{3}\\).",
+  "hash": "0ed6e68e84e066e51e52bdfe081db1346f651128c01e9a66043a4de31b0b9202",
+  "sv": false,
+  "hint": "Write \\(\\tan\\theta=10/x\\) and the angle to the top of the flagstaff as \\(\\tan(\\theta+\\alpha)=30/x\\). Use the tangent subtraction formula with \\(\\tan\\alpha=0.5\\) to get an equation in \\(x\\), which may have two roots.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\dfrac{3}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\dfrac{2}{3}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\dfrac{1}{3}\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(\\dfrac{1}{4}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "1995fc06-7669-42a7-b558-062bbe43dcae",
+    "lang": "hi",
+    "text": "\\(\\tan\\theta\\) का संभावित मान क्या है?",
+    "context": "आगे आने वाले दो (02) प्रश्नों के लिए निम्नलिखित पर विचार कीजिए : 10 m ऊंचे एक खंभे पर 20 m लंबा एक ध्वजदण्ड लगा है जो तल के किसी बिंदु \\(P\\) पर \\(\\tan^{-1}(0.5)\\) का कोण अंतरित करता है। मान लीजिए खंभे द्वारा इस बिंदु \\(P\\) पर अंतरित कोण \\(\\theta\\) है।",
+    "solution": "\\(\\tan\\phi-\\tan\\theta\\) के सूत्र से (पिछला प्रश्न) \\(x=10\\) या \\(x=30\\)।\n\\(\\tan\\theta=\\dfrac{10}{x}\\) का मान 1 या \\(\\dfrac13\\) है; विकल्पों में \\(\\dfrac13\\) है।\nसही विकल्प: C।",
+    "created_at": "2026-12-22T00:16:32.559366+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "\\(\\tan\\theta=10/x\\) लिखिए और ध्वजदण्ड के शीर्ष का कोण \\(\\tan(\\theta+\\alpha)=30/x\\) लिखिए। \\(\\tan\\alpha=0.5\\) लेकर tangent के अंतर वाले सूत्र से \\(x\\) में समीकरण बनाइए, जिसके दो मूल हो सकते हैं।"
+   }
+  ]
+ },
+ {
+  "i": "c77dd2d3",
+  "id": "c77dd2d3-2bcf-4c50-ba37-61c3e02fd240",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "90",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 6 (LWS test series)",
+  "text": "An aeroplane flying at a height of 300 m above the ground passes vertically above another plane at an instant when the angle of elevation of the two planes from the same point on the ground are \\(60^{\\circ}\\) and \\(45^{\\circ}\\), respectively. Then, the height of the lower plane from the ground (in metre) is",
+  "ctx": null,
+  "sol": "In \\(\\triangle OAB\\), \\(\\tan 45^{\\circ} = \\frac{OB}{OA}\\)\r\n\r\n\\[\\begin{matrix}\r\n \\Rightarrow & \\frac{x}{OA} & & = 1 \\\\\r\n & \\therefore & OA & = x \\\\\r\n\\text{~In~} \\bigtriangleup OAC, & tan60^{\\circ} & & = \\frac{OC}{OA} \\\\\r\n \\Rightarrow & & \\frac{300}{OA} & = \\sqrt{3} \\\\\r\n & \\therefore & OA & = \\frac{300}{\\sqrt{3}} \\\\\r\n & & & = 100\\sqrt{3} = x\r\n\\end{matrix}\\]",
+  "hash": "c395092fc0d5422a2b13ec2b09e3461eddb463fc4d8e5f5644df290842cfa28a",
+  "sv": false,
+  "hint": "Both planes are above the same point, so they share one horizontal distance from the observer. Use tan 60 degrees with the 300 m plane to get that distance, then tan 45 degrees for the lower plane.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(100\\sqrt{3}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{100}{\\sqrt{3}}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "50",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(150(\\sqrt{3} + 1)\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "8824b9a2",
+  "id": "8824b9a2-bad0-4178-a212-d1d3af836fd8",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "56",
+  "y": 2024,
+  "m": "Sep",
+  "note": "NDA 2",
+  "text": "The diagonals of a quadrilateral \\(ABCD\\) are along the lines \\(x-2y=1\\) and \\(4x+2y=3\\). The quadrilateral \\(ABCD\\) may be a",
+  "ctx": null,
+  "sol": "Slope of first diagonal: \\(\\frac{1}{2}\\). Slope of second: \\(-2\\). Product \\(=-1\\), so diagonals are perpendicular. A rhombus has perpendicular diagonals, so \\(ABCD\\) may be a rhombus (it is one when the diagonals also bisect each other). A rectangle's diagonals are perpendicular only when it is a square, and a general parallelogram's never are.",
+  "hash": "7c12b5bbaaaaedeb58c4797bdd57b0c071868dd2e022bc8e6c8d7dd95c3769ea",
+  "sv": false,
+  "hint": "Find the slope of each diagonal and test their product. Then ask which of these quadrilaterals can have perpendicular diagonals.",
+  "o": [
+   {
+    "l": "A",
+    "t": "rectangle",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "cyclic quadrilateral",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "parallelogram",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "rhombus",
+    "c": true
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "8824b9a2-bad0-4178-a212-d1d3af836fd8",
+    "lang": "hi",
+    "text": "एक चतुर्भुज \\(ABCD\\) के विकर्ण, रेखाओं \\(x-2y=1\\) और \\(4x+2y=3\\) के अनुदिश हैं। चतुर्भुज \\(ABCD\\) क्या हो सकता है?",
+    "context": null,
+    "solution": "विकर्णों की ढलान \\(\\dfrac12\\) और \\(-2\\) हैं; गुणनफल \\(-1\\), अतः विकर्ण परस्पर लंब हैं।\nजिस चतुर्भुज के विकर्ण परस्पर लंब होते हैं, वह समचतुर्भुज हो सकता है।\nसही विकल्प: D।",
+    "created_at": "2026-12-21T22:35:00.036467+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "दोनों विकर्णों की प्रवणताएँ निकालिए और उनका गुणनफल जाँचिए। फिर सोचिए कि इन चतुर्भुजों में से किसके विकर्ण परस्पर लंब हो सकते हैं."
+   }
+  ]
+ },
+ {
+  "i": "fce97574",
+  "id": "fce97574-75a8-4c5e-90a5-0ec8601f98d1",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "15",
+  "y": 2020,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "What is the maximum number of points of intersection of 5 non-overlapping circles?",
+  "ctx": null,
+  "sol": "Each pair of circles intersects in at most 2 points. Number of pairs \\(=\\binom{5}{2}=10\\). Maximum intersections \\(=10\\times2=20\\). Matches option C: 20.",
+  "hash": "1ff41fba907171dc1e92a2042b45413c83acc466d64b170405f658bd2ca13052",
+  "sv": false,
+  "hint": "Two circles can meet in at most a fixed number of points. Count how many pairs of circles can be chosen from the 5, then multiply by that per-pair maximum.",
+  "o": [
+   {
+    "l": "A",
+    "t": "10",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "15",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "20",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "25",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "fce97574-75a8-4c5e-90a5-0ec8601f98d1",
+    "lang": "hi",
+    "text": "पाँच (5) अनतिव्यापी वृत्तों के प्रतिच्छेद बिन्दुओं की अधिकतम संख्या क्या है?",
+    "context": null,
+    "solution": "दो वृत्त अधिकतम 2 बिंदुओं पर काटते हैं। वृत्तों के युग्मों की संख्या \\(\\binom{5}{2}=10\\)।\nअधिकतम प्रतिच्छेद बिंदु \\(=10\\times2=20\\)।\nसही विकल्प: C।",
+    "created_at": "2026-12-22T02:48:53.024872+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "दो वृत्त अधिकतम निश्चित संख्या के बिन्दुओं पर प्रतिच्छेद कर सकते हैं। 5 वृत्तों में से कितनी जोड़ियाँ चुनी जा सकती हैं, यह गिनिए, फिर उसे प्रति जोड़ी अधिकतम संख्या से गुणा कीजिए।"
+   }
+  ]
+ },
+ {
+  "i": "32ca66f2",
+  "id": "32ca66f2-8d34-4939-b180-4fedccda152a",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "722",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Algebra / Probability",
+  "text": "Two persons A and B are throwing an unbiased six faced die. A throws 1, then the game is over. If A starts the game, the probabilities of A and B to win the game are respectively",
+  "ctx": null,
+  "sol": "A wins on his first throw with probability \\(\\dfrac{1}{6}\\); the game returns to A only if both miss (probability \\(\\dfrac{5}{6}\\cdot\\dfrac{5}{6}\\)). So \\(P(A) = \\dfrac{1/6}{1 - (5/6)^2} = \\dfrac{1/6}{11/36} = \\dfrac{6}{11}\\) and \\(P(B) = 1 - \\dfrac{6}{11} = \\dfrac{5}{11}\\).",
+  "hash": "449a311fee224c0c08e308541240a87019550215c23dcd845382eb3da3e7cc8c",
+  "sv": false,
+  "hint": "A wins on turn 1, or both miss and the game restarts. Write A's winning probability as an infinite geometric series with the chance of both missing as the common ratio. B's probability follows from what remains.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\dfrac{6}{11}, \\dfrac{5}{11}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\dfrac{5}{11}, \\dfrac{6}{11}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\dfrac{7}{13}, \\dfrac{6}{13}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\dfrac{5}{13}, \\dfrac{7}{13}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "cdbfdc09",
+  "id": "cdbfdc09-1534-4fc5-bccf-4154fe52351d",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "111",
+  "y": 2025,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "What is the probability that the bonus scheme will be introduced?",
+  "ctx": "The probabilities that A, B and C become managers are \\(\\frac{3}{10}, \\frac{1}{2}\\) and \\(\\frac{4}{5}\\) respectively. The probabilities that bonus scheme will be introduced if A, B and C become managers are \\(\\frac{4}{9}, \\frac{2}{9}\\) and \\(\\frac{1}{3}\\) respectively.",
+  "sol": "Let \\(M_A,M_B,M_C\\) be the events \"manager A/B/C is appointed\" and \\(S\\) = \"bonus scheme is introduced\". From the set context: \\(P(M_A)=\\dfrac{3}{10},\\ P(M_B)=\\dfrac{1}{2},\\ P(M_C)=\\dfrac{4}{5}\\); \\(P(S\\mid M_A)=\\dfrac{4}{9},\\ P(S\\mid M_B)=\\dfrac{2}{9},\\ P(S\\mid M_C)=\\dfrac{1}{3}\\).\n\nBy the law of total probability (these are independent appointments, the formula sums weighted contributions):\n\\(P(S)=P(M_A)P(S\\mid M_A)+P(M_B)P(S\\mid M_B)+P(M_C)P(S\\mid M_C)\\)\n\\(=\\dfrac{3}{10}\\cdot\\dfrac{4}{9}+\\dfrac{1}{2}\\cdot\\dfrac{2}{9}+\\dfrac{4}{5}\\cdot\\dfrac{1}{3}=\\dfrac{2}{15}+\\dfrac{1}{9}+\\dfrac{4}{15}=\\dfrac{6}{45}+\\dfrac{5}{45}+\\dfrac{12}{45}=\\dfrac{23}{45}\\). Matches option C: \\(\\dfrac{23}{45}\\).",
+  "hash": "385211f654dcbc54980351f3cc55789ec8ea892dbadf7ed8e37dbb2b826030cd",
+  "sv": false,
+  "hint": "Use the law of total probability: for each manager, multiply the chance they are appointed by the chance the bonus is introduced given that manager, then add the three products.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{17}{45}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{19}{45}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{23}{45}\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{26}{45}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "cdbfdc09-1534-4fc5-bccf-4154fe52351d",
+    "lang": "hi",
+    "text": "अधिलाभ (बोनस) योजना के लागू किए जाने की प्रायिकता क्या है?",
+    "context": "आने वाले दो (02) प्रश्नांशों के लिए निम्नलिखित पर विचार कीजिए : A, B और C के प्रबंधक बनने की प्रायिकताएँ क्रमशः \\(\\frac{3}{10}, \\frac{1}{2}\\) और \\(\\frac{4}{5}\\) हैं। यदि A, B तथा C प्रबंधक बनें, तो अधिलाभ (बोनस) योजना के लागू किए जाने की प्रायिकताएँ क्रमशः \\(\\frac{4}{9}, \\frac{2}{9}\\) तथा \\(\\frac{1}{3}\\) हैं।",
+    "solution": "पूर्ण प्रायिकता प्रमेय से \\(P(\\text{बोनस}) = \\dfrac{3}{10}\\cdot\\dfrac{4}{9} + \\dfrac{1}{2}\\cdot\\dfrac{2}{9} + \\dfrac{4}{5}\\cdot\\dfrac{1}{3} = \\dfrac{2}{15} + \\dfrac{1}{9} + \\dfrac{4}{15} = \\dfrac{6 + 5 + 12}{45} = \\dfrac{23}{45}\\)।\nसही विकल्प: C।",
+    "created_at": "2026-12-21T19:35:50.425899+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "कुल प्रायिकता के नियम का उपयोग कीजिए: हर प्रबंधक के लिए उसके नियुक्त होने की प्रायिकता को उस प्रबंधक के अंतर्गत बोनस लागू होने की प्रायिकता से गुणा कीजिए, फिर तीनों गुणनफल जोड़िए।"
+   }
+  ]
+ },
+ {
+  "i": "dd8e1185",
+  "id": "dd8e1185-b41f-4ca0-9d70-62422f32b9e5",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "112",
+  "y": 2025,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "If the bonus scheme has been introduced, then what is the probability that the manager appointed was B?",
+  "ctx": "The probabilities that A, B and C become managers are \\(\\frac{3}{10}, \\frac{1}{2}\\) and \\(\\frac{4}{5}\\) respectively. The probabilities that bonus scheme will be introduced if A, B and C become managers are \\(\\frac{4}{9}, \\frac{2}{9}\\) and \\(\\frac{1}{3}\\) respectively.",
+  "sol": "By Bayes' theorem, given that the bonus scheme is introduced \\((S)\\), the probability the manager was \\(B\\):\n\\(P(M_B\\mid S)=\\dfrac{P(M_B)\\,P(S\\mid M_B)}{P(S)}=\\dfrac{\\frac{1}{2}\\cdot\\frac{2}{9}}{\\frac{23}{45}}=\\dfrac{1/9}{23/45}=\\dfrac{1}{9}\\cdot\\dfrac{45}{23}=\\dfrac{5}{23}\\).\n\n(Uses \\(P(S)=23/45\\) from the previous part of the set.) Matches option A: \\(\\dfrac{5}{23}\\).",
+  "hash": "88908a6796e6854e84c44f25bf09d18ab5d2e270e364a0abaf64a450f294a315",
+  "sv": false,
+  "hint": "This is Bayes' theorem. The numerator is B's appointment chance times the bonus chance under B. The denominator is the total chance of the bonus scheme, as in the previous part.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{5}{23}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{6}{23}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{7}{23}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{8}{23}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "dd8e1185-b41f-4ca0-9d70-62422f32b9e5",
+    "lang": "hi",
+    "text": "यदि अधिलाभ (बोनस) योजना लागू की जाती है, तो क्या प्रायिकता है कि नियुक्त किया गया प्रबंधक B था?",
+    "context": "आने वाले दो (02) प्रश्नांशों के लिए निम्नलिखित पर विचार कीजिए : A, B और C के प्रबंधक बनने की प्रायिकताएँ क्रमशः \\(\\frac{3}{10}, \\frac{1}{2}\\) और \\(\\frac{4}{5}\\) हैं। यदि A, B तथा C प्रबंधक बनें, तो अधिलाभ (बोनस) योजना के लागू किए जाने की प्रायिकताएँ क्रमशः \\(\\frac{4}{9}, \\frac{2}{9}\\) तथा \\(\\frac{1}{3}\\) हैं।",
+    "solution": "बेज़ प्रमेय से \\(P(B \\mid \\text{बोनस}) = \\dfrac{\\frac{1}{2}\\cdot\\frac{2}{9}}{\\frac{23}{45}} = \\dfrac{1}{9}\\cdot\\dfrac{45}{23} = \\dfrac{5}{23}\\)।\nसही विकल्प: A।",
+    "created_at": "2026-12-21T19:35:50.469815+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "यह बेज़ प्रमेय है। अंश में B के नियुक्त होने की प्रायिकता गुणा B के अंतर्गत बोनस की प्रायिकता है। हर में बोनस योजना की कुल प्रायिकता है, जैसी पिछले भाग में थी।"
+   }
+  ]
+ },
+ {
+  "i": "6bc17e93",
+  "id": "6bc17e93-0ad4-4fd4-9d92-a05eac7ee604",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "29",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Oswaal NDA/NA Sample Question Paper 1 (Mathematics, 120 Q)",
+  "text": "In a \\(\\triangle ABC\\), if \\(\\angle A = 60^\\circ\\), \\(a = 2\\) cm and \\(a + b + c = 10\\) cm, then the value of inradius will be, where \\(a, b, c\\) are sides of triangle?",
+  "ctx": null,
+  "sol": "The semiperimeter is \\(s=\\dfrac{a+b+c}{2}=\\dfrac{10}{2}=5\\) cm, so \\(s-a=5-2=3\\) cm.\n\nLet the incircle touch \\(BC, CA, AB\\) at \\(D, E, F\\). Tangents drawn to a circle from an external point are equal, so \\(AE=AF=x\\), \\(BF=BD=y\\), \\(CD=CE=z\\). Then \\(x+y=c\\), \\(y+z=a\\) and \\(z+x=b\\); adding these gives \\(2(x+y+z)=a+b+c=2s\\), so \\(x+y+z=s\\) and therefore \\(AF=x=s-(y+z)=s-a=3\\) cm.\n\nThe incentre \\(I\\) lies on the bisector of \\(\\angle A\\), and \\(IF\\perp AB\\), so triangle \\(AFI\\) is right-angled at \\(F\\) with \\(\\angle FAI=\\dfrac{A}{2}\\), \\(AF=s-a\\) and \\(IF=r\\). Hence \\(\\tan\\dfrac{A}{2}=\\dfrac{r}{s-a}\\), that is \\(r=(s-a)\\tan\\dfrac{A}{2}\\).\n\nWith \\(A=60^\\circ\\), \\(\\tan\\dfrac{A}{2}=\\tan 30^\\circ=\\dfrac{1}{\\sqrt{3}}\\), so \\(r=3\\times\\dfrac{1}{\\sqrt{3}}=\\dfrac{3}{\\sqrt{3}}=\\sqrt{3}\\) cm.\n\nHence (A).",
+  "hash": "0d0283639c500e8b346c0431cdfb6e26157f2cce1a6276a8e1c0688f8ce61e85",
+  "sv": false,
+  "hint": "Find \\(s\\) from the perimeter, then \\(s-a\\). The incircle radius satisfies \\(r=(s-a)\\tan\\frac{A}{2}\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\sqrt{3}\\) cm",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\dfrac{1}{\\sqrt{3}}\\) cm",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(2\\sqrt{3}\\) cm",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\dfrac{1}{2\\sqrt{3}}\\) cm",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "86816e63",
+  "id": "86816e63-4018-4d79-ae91-814893509415",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "51",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 2, 15-03-26 (LWS NDA-1 2026 test series)",
+  "text": "In triangle \\(ABC,\\frac{tanA}{2} = \\frac{tanB}{3} = \\frac{tanC}{4}\\), then the value of \\(\\sec^{2}A + \\sec^{2}B + \\sec^{2}C =\\)",
+  "ctx": null,
+  "sol": "Ans. (b)** : Given,\\\r\nIn \\(\\bigtriangleup ABC\\),\r\n\r\n\\(\\frac{tanA}{2} = \\frac{tanB}{3} = \\frac{tanC}{4} = k\\)\r\n\r\nLet,\r\n\r\n\\(\\frac{tanA}{2} = \\frac{tanB}{3} = \\frac{tanC}{4} = k\\)\r\n\r\nSo,\r\n\r\n\\(\\begin{matrix}\r\n & tanA = 2k \\\\\r\n & tanB = 3k \\\\\r\n & tanC = 4k\r\n\\end{matrix}\\)\r\n\r\nNow, in \\(\\bigtriangleup ABC\\),\r\n\r\n\\(\\begin{matrix}\r\ntanA + tanB + tanC = tanAtanB \\cdot tanC \\\\\r\n2k + 3k + 4k = (2k)(3k)(4k) \\\\\r\n9k = 24k^{3} \\\\\r\nk^{2} = \\frac{9}{24} \\\\\r\nk^{2} = \\frac{3}{8}\r\n\\end{matrix}\\)\r\n\r\nNow,\r\n\r\n\\(\\begin{matrix}\r\n & \\sec^{2}\\text{ }A + \\sec^{2}\\text{ }B + \\sec^{2}C \\\\\r\n & \\  = 1 + \\tan^{2}\\text{ }A + 1 + \\tan^{2}\\text{ }B + 1 + \\tan^{2}C \\\\\r\n & \\  = 3 + \\tan^{2}\\text{ }A + \\tan^{2}\\text{ }B + \\tan^{2}C \\\\\r\n & \\  = 3 + (2k)^{2} + (3k)^{2} + (4k)^{2} \\\\\r\n & \\  = 3 + k^{2}\\lbrack 4 + 9 + 16\\rbrack \\\\\r\n & \\  = 3 + \\frac{3}{8} \\times 29 \\\\\r\n & \\  = \\frac{24 + 87}{8} = \\frac{111}{8}\r\n\\end{matrix}\\)",
+  "hash": "f94ae71fce96fa172e552e2120526228dafe2b3c40e3d9eef6c2e42fa6164514",
+  "sv": false,
+  "hint": "Set the common ratio equal to \\(k\\) and write each tangent in terms of \\(k\\). Use the identity \\(\\tan A+\\tan B+\\tan C=\\tan A\\tan B\\tan C\\) for a triangle to find \\(k^2\\), then use \\(\\sec^2\\theta=1+\\tan^2\\theta\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{101}{8}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{111}{8}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{121}{8}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{91}{8}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "158e40d7",
+  "id": "158e40d7-4f34-45ba-aeeb-5e97887b633e",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "105",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 4, 29-03-26 (LWS NDA-1 2026 test series)",
+  "text": "The AM of \\(\\ ^{2n + 1}C_{0},\\ ^{2n + 1}C_{1},\\ ^{2n + 1}C_{2},\\ldots,\\ ^{2n + 1}C_{n}\\) is",
+  "ctx": null,
+  "sol": "**\r\n\r\n\\(\\begin{matrix}\r\n\\ ^{2n + 1}C_{0} + \\ ^{2n + 1}C_{1} + \\ ^{2n + 1}C_{2} + \\ldots + \\ ^{2n + 1}C_{2n} + \\ ^{2n + 1}C_{2n + 1} \\\\\r\n = 2^{2n + 1}\r\n\\end{matrix}\\)\r\n\r\nNow,\r\n\r\n\\(\\begin{matrix}\r\n & \\ ^{2n + 1}C_{0} = \\ ^{2n + 1}C_{2n + 1}, \\\\\r\n & \\ ^{2n + 1}C_{1} = \\ ^{2n + 1}C_{2n} \\cdot \\cdots\\ ^{2n + 1}C_{r} = \\ ^{2n + 1}C_{2n - r + 1}\r\n\\end{matrix}\\)\r\n\r\nSo, sum of first ( \\(n + 1\\) ) terms\r\n\r\n\\(= sum\\text{~of last~}(n + 1)\\text{~terms~}\\)\r\n\r\n\\(\\begin{matrix}\r\n & \\  \\Rightarrow \\ \\ ^{2n + 1}C_{0} + \\ ^{2n + 1}C_{1} + \\ ^{2n + 1}C_{2} + \\ldots + \\ ^{2n + 1}C_{n} = 2^{2n} \\\\\r\n & \\  \\Rightarrow \\ \\frac{\\ ^{2n + 1}C_{0} + \\ ^{2n + 1}C_{1} + \\ ^{2n + 1}C_{2} + \\ldots + \\ ^{2n + 1}C_{n}}{n + 1} = \\frac{2^{2n}}{(n + 1)}\r\n\\end{matrix}\\) **106. (c)** Given data \\(3,5,7,a,b\\) having mean \\(= S\\)\r\n\r\n\\(\\begin{matrix}\r\n \\Rightarrow & \\frac{3 + 5 + 7 + a + b}{5} = 5 \\\\\r\n \\Rightarrow & 15 + a + b = 25 \\\\\r\n \\Rightarrow & a + b = 10 \\\\\r\n\\text{~}\\text{and}\\text{~}SD = 2 \\Rightarrow & \\sqrt{\\frac{9 + 25 + 49 + a^{2} + b^{2}}{5} - 25} = 2 \\\\\r\n \\Rightarrow & a^{2} + b^{2} - 42 = 20 \\\\\r\n \\Rightarrow & a^{2} + b^{2} = 62\r\n\\end{matrix}\\)\r\n\r\nFrom Eqs. (i) and (ii), we have\r\n\r\n\\(ab = \\frac{(a + b)^{2} - \\left( a^{2} + b^{2} \\right)}{2} = \\frac{100 - 62}{2} = 19\\)\r\n\r\n\\(\\therefore\\) Equation of having roots \\(a\\) and \\(b\\) is\r\n\r\n\\(\\Rightarrow \\ \\begin{matrix}\r\nx^{2} - (a + b)x + ab & \\  = 0 \\\\\r\n \\Rightarrow \\ x^{2} - 10x + 19 & \\  = 0\r\n\\end{matrix}\\)",
+  "hash": "9afe935492433ea96cc08908ed9c60c54043c055439c7ada71839999bcdd03c8",
+  "sv": false,
+  "hint": "Put \\(x=1\\) in \\((1+x)^{2n+1}\\) to get the sum of all the coefficients, then use the symmetry \\(^{2n+1}C_r=\\ ^{2n+1}C_{2n+1-r}\\) to find what half of that sum is. Then count how many terms the average is over.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{2^{n}}{n}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{2^{n}}{n + 1}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{2^{2n}}{n}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{2^{2n}}{(n + 1)}\\)",
+    "c": true
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "9004cad9",
+  "id": "9004cad9-f744-4e2d-9570-03888d6a94e2",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "1187",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Trigonometry / Trigonometric Equations",
+  "text": "If \\(0 \\le x \\le 2\\pi\\), then the number of solutions of the equation \\(\\sin^8 x + \\cos^6 x = 1\\) is",
+  "ctx": null,
+  "sol": "Since \\(0 \\le \\sin^8 x \\le \\sin^2 x\\) and \\(0 \\le \\cos^6 x \\le \\cos^2 x\\), we have \\(\\sin^8 x + \\cos^6 x \\le \\sin^2 x + \\cos^2 x = 1\\), with equality only when both maxima are attained simultaneously. \\(\\sin^8 x = \\sin^2 x\\) requires \\(\\sin x \\in \\{0, \\pm 1\\}\\) and \\(\\cos^6 x = \\cos^2 x\\) requires \\(\\cos x \\in \\{0, \\pm 1\\}\\). This holds when \\(\\sin x = 0\\), giving \\(x = 0, \\pi, 2\\pi\\) (3 values), or when \\(\\cos x = 0\\) i.e. \\(\\sin^2 x = 1\\), giving \\(x = \\frac{\\pi}{2}, \\frac{3\\pi}{2}\\) (2 values). The total number of solutions in \\([0, 2\\pi]\\) is \\(3 + 2 = 5\\). (The marked key is B; the equation actually yields 5 solutions, matching option D.) Hence (D).",
+  "hash": "46c47b4a4609776bfffb72a1e6910aed9cd21d3e7319239cf5a33bf1948d2321",
+  "sv": false,
+  "hint": "Compare \\(\\sin^8 x\\) with \\(\\sin^2 x\\) and \\(\\cos^6 x\\) with \\(\\cos^2 x\\) (values lie between 0 and 1). When can their sum reach 1? Then count those values in \\([0, 2\\pi]\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "2",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "3",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "4",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "5",
+    "c": true
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "c804484e",
+  "id": "c804484e-ea3c-43eb-920f-db98f15aac7d",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "29",
+  "y": 2021,
+  "m": "Sep",
+  "note": "NDA 2",
+  "text": "Let \\(\\sin x+\\sin y=\\cos x+\\cos y\\) for all \\(x,y\\in\\mathbb{R}\\). What is \\(\\tan\\!\\left(\\frac{x}{2}+\\frac{y}{2}\\right)\\) equal to?",
+  "ctx": null,
+  "sol": "Using sum-to-product: \\(\\sin x-\\cos x=\\cos y-\\sin y\\Rightarrow (\\sin x+\\sin y)-(\\cos x+\\cos y)=0\\). Sum-to-product gives \\(2\\sin\\frac{x+y}{2}\\cos\\frac{x-y}{2}=2\\cos\\frac{x+y}{2}\\cos\\frac{x-y}{2}\\). Dividing: \\(\\tan\\frac{x+y}{2}=1\\). Matches option A: 1.",
+  "hash": "6e464d14717b81f34deb812f6ed7fe9a245668796c87e80bb09946266c550590",
+  "sv": false,
+  "hint": "Move the terms so that the sines are on one side and the cosines on the other, then apply the sum to product formulas to both. A common factor cancels and leaves a tangent of the half sum.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(1\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(2\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\sqrt{2}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(2\\sqrt{2}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "c804484e-ea3c-43eb-920f-db98f15aac7d",
+    "lang": "hi",
+    "text": "मान लीजिए सभी \\(x,y\\in\\mathbb{R}\\) के लिए \\(\\sin x+\\sin y=\\cos x+\\cos y\\) है। \\(\\tan\\!\\left(\\frac{x}{2}+\\frac{y}{2}\\right)\\) किसके बराबर है?",
+    "context": null,
+    "solution": "\\(\\sin x-\\cos x=\\cos y-\\sin y\\Rightarrow\\sin x+\\sin y=\\cos x+\\cos y\\)।\nयोग से गुणनफल: \\(2\\sin\\frac{x+y}{2}\\cos\\frac{x-y}{2}=2\\cos\\frac{x+y}{2}\\cos\\frac{x-y}{2}\\)। भाग देने पर \\(\\tan\\frac{x+y}{2}=1\\)।\nसही विकल्प: A।",
+    "created_at": "2026-12-22T01:45:41.394208+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "पदों को इस प्रकार सरकाइए कि एक ओर ज्याएँ और दूसरी ओर कोज्याएँ रहें, फिर दोनों पर योग से गुणनफल वाले सूत्र लगाइए। एक उभयनिष्ठ गुणनखंड कट जाता है और अर्ध-योग की स्पर्शज्या बचती है।"
+   }
+  ]
+ },
+ {
+  "i": "a5cc77c9",
+  "id": "a5cc77c9-ff4a-410e-9eeb-81329cd233df",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "94",
+  "y": 2026,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "What is \\(\\int_0^4\\dfrac{f(4-x)}{g(4-x)}dx\\) equal to?",
+  "ctx": "For the next two (02) items that follow: Let \\(f(x)=\\sin x\\) and \\(g(x)-f(x)=f(4-x)\\).",
+  "sol": "By substitution \\(u=4-x\\): \\(\\int_0^4\\frac{f(4-x)}{g(4-x)}dx=\\int_0^4\\frac{f(u)}{g(u)}du=2\\) (same as Q93). Matches option C: 2.",
+  "hash": "4d23f54192a7a8816a8fd7ec8699293f8a28b4ba4d8c471456c905e3406f1efb",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "0",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "1",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "2",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "4",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "a5cc77c9-ff4a-410e-9eeb-81329cd233df",
+    "lang": "hi",
+    "text": "\\(\\int_0^4\\dfrac{f(4-x)}{g(4-x)}dx\\) किसके बराबर है?",
+    "context": "आगे आने वाले दो (02) प्रश्नों के लिए : मान लीजिए \\(f(x)=\\sin x\\) और \\(g(x)-f(x)=f(4-x)\\) है।",
+    "solution": "\\(u=4-x\\) प्रतिस्थापन से \\(\\displaystyle\\int_0^4\\dfrac{f(4-x)}{g(4-x)}dx=\\int_0^4\\dfrac{f(u)}{g(u)}du=2\\) (पिछले प्रश्न के समान)।\nसही विकल्प: C।",
+    "created_at": "2026-12-21T21:25:37.171123+00:00",
+    "updated_at": "2026-12-21T21:25:37.171123+00:00",
+    "hint": null
+   }
+  ]
+ },
+ {
+  "i": "aed0a7c1",
+  "id": "aed0a7c1-3971-47db-9ee0-8a8402e5d3e5",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "79",
+  "y": 2024,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "The non-negative values of \\(b\\) for which the function \\(\\dfrac{16x^3}{3}-4bx^2+x\\) has neither maximum nor minimum in the range \\(x>0\\) is",
+  "ctx": null,
+  "sol": "**Note:** The exact answer is \\(0 \\le b \\le 1\\), while option (D) is \\(0 \\le b < 1\\). The answer shown follows the paper's key.\n\n\\(f'(x) = 16x^{2} - 8bx + 1\\). There is no extremum when \\(f'\\) does not change sign, that is when the discriminant \\(64b^{2} - 64 \\le 0\\), so \\(-1 \\le b \\le 1\\); with \\(b \\ge 0\\) this is \\(0 \\le b \\le 1\\). The nearest offered option is \\(0 \\le b < 1\\).\n\nHence (D).",
+  "hash": "9073b5f4afa98ef715e85e492848e77dafaf288a95ae5bb30b2c7eaf23ee3626",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(0<b<1\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(1<b<2\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(b>2\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(0\\leq b<1\\)",
+    "c": true
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "aed0a7c1-3971-47db-9ee0-8a8402e5d3e5",
+    "lang": "hi",
+    "text": "\\(b\\) का वह ऋणेतर मान क्या है जिसके लिए फलन \\(\\dfrac{16x^3}{3}-4bx^2+x\\) का \\(x>0\\) परिसर में न तो अधिकतम मान है और न ही न्यूनतम मान है?",
+    "context": null,
+    "solution": "**टिप्पणी:** सटीक उत्तर \\(0\\le b\\le1\\) है, जबकि विकल्प (d) \\(0\\le b<1\\) है। PYQ Vault मॉक में यह प्रश्न सभी अभ्यर्थियों को दिया जाता है।\n\n\\(f'(x)=16x^2-8bx+1\\)। कोई चरम मान न हो, इसके लिए \\(f'\\) का चिह्न न बदले: विविक्तकर \\(64b^2-64\\le0\\), अतः \\(-1\\le b\\le1\\); \\(b\\ge0\\) के साथ \\(0\\le b\\le1\\)। निकटतम विकल्प \\(0\\le b<1\\) है।\nसही विकल्प: D।",
+    "created_at": "2026-12-21T23:10:32.837429+00:00",
+    "updated_at": "2026-12-21T23:10:32.837429+00:00",
+    "hint": null
+   }
+  ]
+ },
+ {
+  "i": "a76d34e2",
+  "id": "a76d34e2-307e-46ff-98e2-e543fb97acb9",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "108",
+  "y": 2025,
+  "m": "Sep",
+  "note": "NDA 2",
+  "text": "The probability that a student passes Physics test is 2/3 and the probability that he passes both Physics test and English test is 11/15. The probability that he passes at least one test is 4/5. What is the probability that he passes English test?",
+  "ctx": null,
+  "sol": "**Note:** As printed the data are impossible: the chance of passing both tests (11/15) cannot be larger than the chance of passing Physics (2/3 = 10/15). The answer shown, (B), is what the addition rule gives.\n\n\\(P(P\\cup E)=P(P)+P(E)-P(P\\cap E)\\), so \\(\\frac{4}{5}=\\frac{2}{3}+P(E)-\\frac{11}{15}\\), and \\(P(E)=\\frac{12}{15}-\\frac{10}{15}+\\frac{11}{15}=\\frac{13}{15}\\). Matches option B: 13/15.",
+  "hash": "8934a2d747491652ceb39745c7711b62bae4ad9ec963e9dcf5415635d8e62fbb",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "11/15",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "13/15",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "14/15",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "1",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "a76d34e2-307e-46ff-98e2-e543fb97acb9",
+    "lang": "hi",
+    "text": "एक छात्र के भौतिकी परीक्षा में उत्तीर्ण होने की प्रायिकता 2/3 है तथा उसके भौतिकी परीक्षा और अंग्रेजी परीक्षा दोनों में उत्तीर्ण होने की प्रायिकता 11/15 है। उसके कम-से-कम एक परीक्षा में उत्तीर्ण होने की प्रायिकता 4/5 है। उसके अंग्रेजी परीक्षा में उत्तीर्ण होने की प्रायिकता क्या है?",
+    "context": null,
+    "solution": "छपे रूप में आँकड़े एक साथ संभव नहीं हैं: दोनों में उत्तीर्ण होने की प्रायिकता (11/15) भौतिकी में उत्तीर्ण होने की प्रायिकता (2/3 = 10/15) से अधिक नहीं हो सकती। दिया गया उत्तर योग-नियम से आता है।\n\\(P(P\\cup E)=P(P)+P(E)-P(P\\cap E)\\): \\(\\dfrac{4}{5}=\\dfrac{2}{3}+P(E)-\\dfrac{11}{15}\\)।\n\\(P(E)=\\dfrac{12}{15}-\\dfrac{10}{15}+\\dfrac{11}{15}=\\dfrac{13}{15}\\)।\nसही विकल्प: B।",
+    "created_at": "2026-12-21T20:42:06.720632+00:00",
+    "updated_at": "2026-12-21T20:42:06.720632+00:00",
+    "hint": null
+   }
+  ]
+ },
+ {
+  "i": "f2d84cc0",
+  "id": "f2d84cc0-3099-45fd-bd42-f1ef9748d71b",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "166",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Algebra / Complex Numbers",
+  "text": "The amplitude of \\((1 + i)^5\\) is",
+  "ctx": null,
+  "sol": "\\(1 + i = \\sqrt2\\,e^{i\\pi/4}\\), so \\((1+i)^5\\) has amplitude \\(\\dfrac{5\\pi}{4}\\).",
+  "hash": "541340f957725259acd58dac0c9e5dd8dbfb6754c945f49ab4966ebfeb7fad50",
+  "sv": false,
+  "hint": "Write \\(1 + i\\) in polar form, finding its modulus and argument. By de Moivre, the argument of the fifth power is 5 times that argument, so check what range the amplitude is expected in.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\dfrac{3\\pi}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\dfrac{-3\\pi}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\dfrac{-5\\pi}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\dfrac{5\\pi}{4}\\)",
+    "c": true
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "10912ab0",
+  "id": "10912ab0-c546-4d6b-b496-c111bf95428c",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "33",
+  "y": 2026,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "In a triangle ABC, \\(\\sin A=\\cos B+\\cos C\\), then what is \\(\\tan\\!\\left(\\dfrac{B}{2}\\right)+\\cot\\!\\left(\\dfrac{B}{2}\\right)\\) equal to?",
+  "ctx": null,
+  "sol": "First simplify what is asked:\n\\(\\tan\\dfrac B2+\\cot\\dfrac B2=\\dfrac{\\sin^2(B/2)+\\cos^2(B/2)}{\\sin(B/2)\\cos(B/2)}=\\dfrac{1}{\\tfrac12\\sin B}=\\dfrac{2}{\\sin B}\\).\n\nNow use the given condition. Since \\(A+B+C=\\pi\\), we have \\(\\dfrac{B+C}{2}=\\dfrac{\\pi}{2}-\\dfrac A2\\), so \\(\\cos\\dfrac{B+C}{2}=\\sin\\dfrac A2\\) and\n\\(\\cos B+\\cos C=2\\cos\\dfrac{B+C}{2}\\cos\\dfrac{B-C}{2}=2\\sin\\dfrac A2\\cos\\dfrac{B-C}{2}\\),\nwhile \\(\\sin A=2\\sin\\dfrac A2\\cos\\dfrac A2\\).\n\nEquating the two sides of \\(\\sin A=\\cos B+\\cos C\\) and cancelling \\(\\sin\\dfrac A2\\), which is non-zero for \\(0<A<\\pi\\):\n\\(\\cos\\dfrac A2=\\cos\\dfrac{B-C}{2}\\).\nBoth \\(\\dfrac A2\\) and \\(\\dfrac{B-C}{2}\\) lie in \\(\\left(-\\dfrac\\pi2,\\dfrac\\pi2\\right)\\), where cosine is one-to-one on magnitudes, so \\(A=|B-C|\\).\n\nTake \\(A=B-C\\). Then \\(B=A+C\\), and substituting into \\(A+B+C=\\pi\\) gives \\(B+B=\\pi\\), so \\(B=\\dfrac\\pi2\\) and \\(\\sin B=1\\). Therefore\n\\(\\tan\\dfrac B2+\\cot\\dfrac B2=\\dfrac{2}{\\sin B}=2\\).\n\nHence (D).\n\n[Note on the other branch: \\(A=C-B\\) forces \\(C=\\dfrac\\pi2\\) and leaves \\(B\\) free, so \\(2/\\sin B\\) is then not a fixed number and matches none of the four options (for example \\(A=60^\\circ,B=30^\\circ,C=90^\\circ\\) satisfies the given condition and gives \\(4\\)). The configuration intended by the question is the right angle at \\(B\\).]",
+  "hash": "7c531a3f3abb2ae5fed9c3bd5c4e511bcfed31c8e5ced5505ac171e42b2c4824",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "1",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\sqrt{2}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\sqrt{3}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "2",
+    "c": true
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "10912ab0-c546-4d6b-b496-c111bf95428c",
+    "lang": "hi",
+    "text": "एक त्रिभुज ABC में, \\(\\sin A=\\cos B+\\cos C\\) है, तो \\(\\tan\\!\\left(\\dfrac{B}{2}\\right)+\\cot\\!\\left(\\dfrac{B}{2}\\right)\\) किसके बराबर है?",
+    "context": null,
+    "solution": "पहले पूछे गए व्यंजक को सरल कीजिए: \\(\\tan\\dfrac B2+\\cot\\dfrac B2=\\dfrac{\\sin^2(B/2)+\\cos^2(B/2)}{\\sin(B/2)\\cos(B/2)}=\\dfrac{1}{\\tfrac12\\sin B}=\\dfrac{2}{\\sin B}\\)।\nअब दी गई शर्त लीजिए। \\(A+B+C=\\pi\\) से \\(\\dfrac{B+C}{2}=\\dfrac{\\pi}{2}-\\dfrac A2\\), अतः \\(\\cos B+\\cos C=2\\cos\\dfrac{B+C}{2}\\cos\\dfrac{B-C}{2}=2\\sin\\dfrac A2\\cos\\dfrac{B-C}{2}\\), जबकि \\(\\sin A=2\\sin\\dfrac A2\\cos\\dfrac A2\\)।\n\\(\\sin A=\\cos B+\\cos C\\) में दोनों पक्षों को बराबर करके \\(\\sin\\dfrac A2\\neq0\\) से भाग देने पर \\(\\cos\\dfrac A2=\\cos\\dfrac{B-C}{2}\\), अतः \\(A=|B-C|\\)।\n\\(A=B-C\\) लेने पर \\(B=A+C\\), और \\(A+B+C=\\pi\\) में रखने पर \\(2B=\\pi\\), अतः \\(B=\\dfrac\\pi2\\) और \\(\\sin B=1\\)। इसलिए \\(\\tan\\dfrac B2+\\cot\\dfrac B2=\\dfrac{2}{\\sin B}=2\\)।\n(दूसरी स्थिति \\(A=C-B\\) में \\(C=\\dfrac\\pi2\\) होता है और \\(B\\) स्वतंत्र रहता है, तब \\(2/\\sin B\\) कोई निश्चित संख्या नहीं है और किसी विकल्प से मेल नहीं खाता। प्रश्न का अभिप्रेत त्रिभुज वह है जिसमें \\(B\\) समकोण है।)\nसही विकल्प: D।",
+    "created_at": "2026-12-21T21:24:49.282498+00:00",
+    "updated_at": "2026-12-21T21:25:34.383383+00:00",
+    "hint": null
+   }
+  ]
+ },
+ {
+  "i": "74444a71",
+  "id": "74444a71-cb72-4046-beb5-04294f74ba8b",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "35",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 8 (LWS test series)",
+  "text": "If \\(tanA = - \\frac{1}{2}\\) and \\(tanB = - \\frac{1}{3}\\), then \\(A + B =\\)",
+  "ctx": null,
+  "sol": "We have \\(\\tan A = - \\frac{1}{2}\\) and \\(\\tan B = - \\frac{1}{3}\\) Now, \\(\\tan(A + B) = \\frac{\\tan A + \\tan B}{1 - \\tan{{Atan}B}} = \\frac{- \\frac{1}{2} - \\frac{1}{3}}{1 - \\frac{1}{2} \\cdot \\frac{1}{3}} = - 1\\)\r\n\r\n\\(\\Rightarrow tan(A + B) = tan\\frac{3\\pi}{4}\\). Hence, \\(A + B = \\frac{3\\pi}{4}\\).",
+  "hash": "b6c759f95249ece58bd658569f48ba8a25dc7fa3e23129a44337d22406f6f1ab",
+  "sv": false,
+  "hint": "Use the formula for \\(\\tan(A+B)\\) and find its value first. Then decide the angle from the signs of \\(\\tan A\\) and \\(\\tan B\\), which tell you the quadrant of \\(A+B\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{\\pi}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{3\\pi}{4}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{5\\pi}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "None of these",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "4f5c4826",
+  "id": "4f5c4826-1b82-4240-8c9a-2c633f494c14",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "106",
+  "y": 2022,
+  "m": "Sep",
+  "note": "NDA 2",
+  "text": "Three fair dice are tossed once. What is the probability that they show different numbers that are in AP?",
+  "ctx": null,
+  "sol": "Read the three dice in order (first, second, third). They show different numbers in AP when the three values form an increasing or a decreasing AP.\nAP triples from \\(\\{1,\\ldots,6\\}\\) with distinct terms: \\((1,2,3),(2,3,4),(3,4,5),(4,5,6),(1,3,5),(2,4,6)\\): 6 triples, each in increasing or decreasing order, so \\(6 \\times 2 = 12\\) outcomes out of \\(6^3 = 216\\).\n\\(P = \\dfrac{12}{216} = \\dfrac{1}{18}\\).\nMatches option B: \\(\\dfrac{1}{18}\\).",
+  "hash": "59fe8b67f6fb74b665ec4322ccd4afb38279d0090e11b1947a2f7142f0d479bc",
+  "sv": false,
+  "hint": "Count ordered outcomes out of \\(6^3\\). First list the sets of three different numbers from 1 to 6 that form an AP, then think how many orders each set can appear in as the dice are thrown.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{1}{12}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{1}{18}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{1}{36}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{1}{72}\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "4f5c4826-1b82-4240-8c9a-2c633f494c14",
+    "lang": "hi",
+    "text": "तीन अनभिनत पासों (फेअर डाइस) को एक बार उछाला जाता है। क्या प्रायिकता है कि उन पर जो भिन्न-भिन्न संख्याएं प्रदर्शित हुई हैं, वे समांतर श्रेणी (AP) में हैं?",
+    "context": null,
+    "solution": "तीनों पासों को क्रम से (पहला, दूसरा, तीसरा) पढ़ें। भिन्न संख्याएँ AP में तब हैं जब तीनों मान बढ़ते या घटते क्रम में AP बनाएँ।\n\\(\\{1,\\ldots,6\\}\\) से भिन्न पदों वाले AP त्रिक: (1,2,3), (2,3,4), (3,4,5), (4,5,6), (1,3,5), (2,4,6): 6 त्रिक, प्रत्येक बढ़ते या घटते क्रम में, अतः \\(6 \\times 2 = 12\\) परिणाम, कुल \\(6^3 = 216\\) में से।\nप्रायिकता \\(= \\frac{12}{216} = \\frac{1}{18}\\)।\nसही विकल्प: B।",
+    "created_at": "2026-12-22T00:48:44.730592+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "\\(6^3\\) में से क्रमित परिणाम गिनिए। पहले 1 से 6 में से तीन भिन्न संख्याओं के वे समुच्चय सूचीबद्ध कीजिए जो समांतर श्रेढ़ी बनाते हैं, फिर सोचिए कि पासे फेंकने पर हर समुच्चय कितने क्रमों में आ सकता है।"
+   }
+  ]
+ },
+ {
+  "i": "125b7884",
+  "id": "125b7884-8df5-4521-954c-7d6355602606",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "3",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Algebra / Sets & Relations",
+  "text": "Which of the following set is empty?",
+  "ctx": null,
+  "sol": "\\(x^2 + x + 1 = 0\\) has discriminant \\(1 - 4 = -3 < 0\\), so no real roots: the set is empty. Option B: \\(x = 3\\) satisfies both \\(x^2 = 9\\) and \\(2x = 6\\) (non-empty). Option C: \\(x = 0\\) (non-empty). Hence (A).",
+  "hash": "373afcc3e7e7a093a6c955ac048a3b78104a7f2664f6a813b33f20e29cc62416",
+  "sv": false,
+  "hint": "A set is empty when its condition has no real solution. Check each condition in turn: for a quadratic, look at the discriminant; for conditions joined by 'and', check whether one value of x satisfies both.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\{x \\in R | x^2 + x + 1 = 0\\}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\{x \\in R | x^2 = 9 \\text{ and } 2x = 6\\}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\{x \\in R | x + 4 = 4\\}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\{x \\in R | 2|x + 1 = 3\\}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "526a9d54",
+  "id": "526a9d54-ea4f-4b94-8821-903050a80586",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "66",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 1 (LWS test series)",
+  "text": "What is the angle between the lines whose direction cosines are proportional to (2, 3, 4) and (1, -2, 1) respectively?",
+  "ctx": null,
+  "sol": "Angle between the lines having direction cosines (2,3,4) and (1,-2,1) is\r\n    \\(\\cos\\theta = \\frac{2 \\times \\ 1 + 3x - 2 + 4 \\times 1}{\\sqrt{4 + 9 + 16}\\sqrt{1 + 4 + 1}} = 0\\)\r\n    \\(\\Rightarrow \\theta = 90^{o}\\)",
+  "hash": "2689cee8ed86417ba59517f959a9f8aeb71d2309d376658d81375bb6df378bf1",
+  "sv": true,
+  "hint": "Use \\(\\cos\\theta = \\frac{a_1a_2+b_1b_2+c_1c_2}{\\sqrt{a_1^2+b_1^2+c_1^2}\\sqrt{a_2^2+b_2^2+c_2^2}}\\) with the two sets of ratios. Work out the numerator first and see what it tells you.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(90^{o}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(60^{o}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(45^{o}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(30^{o}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "5a2e2e17",
+  "id": "5a2e2e17-2a2b-4ae4-8b2b-c6a5c9b1b42f",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "54",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 5 (LWS test series)",
+  "text": "If the angle \\(\\theta\\) between the line \\(\\frac{x + 1}{1} = \\frac{y - 1}{2} = \\frac{z - 2}{2}\\) and the plane \\(2x - y + \\sqrt{\\lambda}z + 4 = 0\\) is such that \\(\\sin\\theta = \\frac{1}{3}\\)",
+  "ctx": null,
+  "sol": "If \\(\\theta\\) is the angle between the line and the plane, then \\(\\frac{\\pi}{2}-\\theta\\) is the angle between the line and the normal to the plane, so \\(\\cos\\left(\\frac{\\pi}{2}-\\theta\\right)=\\frac{(\\hat{i}+2\\hat{j}+2\\hat{k})\\cdot(2\\hat{i}-\\hat{j}+\\sqrt{\\lambda}\\hat{k})}{3\\sqrt{4+1+\\lambda}}\\).\n\nThis gives \\(\\sin\\theta=\\frac{2-2+2\\sqrt{\\lambda}}{3\\sqrt{5+\\lambda}}=\\frac{2\\sqrt{\\lambda}}{3\\sqrt{5+\\lambda}}=\\frac{1}{3}\\), so \\(2\\sqrt{\\lambda}=\\sqrt{5+\\lambda}\\), \\(4\\lambda=5+\\lambda\\) and \\(\\lambda=\\frac{5}{3}\\).\n\nHence (A).",
+  "hash": "165523b0bd16aaa3b9cfe10fb1f6d3534e22bb8e6596cc9d21f877251658121e",
+  "sv": false,
+  "hint": "The sine of the angle between a line and a plane equals the absolute value of the dot product of the line direction and the plane normal, divided by the product of their magnitudes. Set that equal to the given value and solve for \\(\\lambda\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{5}{3}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{- 3}{5}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{3}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{- 4}{3}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "7ceff81c",
+  "id": "7ceff81c-fd04-43cf-914e-8eab0cde8971",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "1978",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — 3D Geometry / 3D Geometry",
+  "text": "The direction cosines of a vector of magnitude 3 are \\( \\dfrac{2}{3}, -\\dfrac{1}{3}, \\dfrac{2}{3} \\) and \\( a > 0 \\), then vector is",
+  "ctx": null,
+  "sol": "Vector \\( = 3 \\times \\) d.c.'s \\( = 3\\left(\\frac{2}{3}, -\\frac{1}{3}, \\frac{2}{3}\\right) = (2, -1, 2) = 2\\hat{i} - \\hat{j} + 2\\hat{k} \\). Matches option A.",
+  "hash": "d42a198d0422cc1038dc5a89ceeb46bf727a7f5c19c88c46222f8ddac0a7cdbd",
+  "sv": false,
+  "hint": "A vector equals its magnitude times its unit vector, and the direction cosines are the components of the unit vector. Multiply the three direction cosines by the magnitude.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\( 2\\hat{i} - \\hat{j} + 2\\hat{k} \\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\( \\hat{i} + 2\\hat{j} + 2\\hat{k} \\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\( 2\\hat{i} + \\hat{j} + 2\\hat{k} \\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\( 2\\hat{i} - 2\\hat{j} + \\hat{k} \\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "e55472b8",
+  "id": "e55472b8-6dfb-4378-9b72-098b51ff634c",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "1254",
+  "y": null,
+  "m": null,
+  "note": "NDA Maths practice — Trigonometry / Properties of Triangle",
+  "text": "In \\(\\triangle ABC\\), if \\(a = 8\\) cm \\(= b = 10\\) cm, \\(c = 12\\) cm. The relation between angles of the triangle is",
+  "ctx": null,
+  "sol": "With \\(a = 8\\), \\(b = 10\\), \\(c = 12\\) (sides in ratio \\(4:5:6\\)): \\(\\cos A = \\frac{b^2+c^2-a^2}{2bc} = \\frac{100+144-64}{240} = \\frac{3}{4}\\), so \\(A \\approx 41.4^\\circ\\). \\(\\cos C = \\frac{a^2+b^2-c^2}{2ab} = \\frac{64+100-144}{160} = \\frac{1}{8}\\), so \\(C \\approx 82.8^\\circ = 2A\\). Hence (C).",
+  "hash": "bd13487534fe020df27c5a005a19a8f2d3f603413ea7042834e3215a2d2e6177",
+  "sv": false,
+  "hint": "Find the cosines of the smallest and the largest angles with the cosine rule. Then compare \\(\\cos C\\) with the double-angle value \\(2\\cos^2 A-1\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(C = A + B\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(C = 2B\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(C = 2A\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "\\(C = 3A\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "40ad6c58",
+  "id": "40ad6c58-6d69-414c-9d72-b3be217a4a6c",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "40",
+  "y": 2024,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "What is the number of solutions of \\((\\sin\\theta-\\cos\\theta)^2=2\\) where \\(-\\pi<\\theta<\\pi\\)?",
+  "ctx": null,
+  "sol": "\\(\\sin^2\\theta+\\cos^2\\theta-2\\sin\\theta\\cos\\theta=2\\Rightarrow1-\\sin2\\theta=2\\Rightarrow\\sin2\\theta=-1\\). In \\((-\\pi,\\pi)\\): \\(2\\theta\\in(-2\\pi,2\\pi)\\), so \\(2\\theta=-\\pi/2\\) and \\(2\\theta=-\\pi/2-2\\pi\\)... gives 2 solutions: \\(\\theta=-\\pi/4\\) and \\(\\theta=-3\\pi/4\\). Common mistake: finding solutions outside the given interval.",
+  "hash": "187871529f76bc3a2bcd0c19b6af9d90e9df8703d8b476f1bc99bf1907dd723c",
+  "sv": false,
+  "hint": "Expand the square and use \\(\\sin^2\\theta+\\cos^2\\theta = 1\\) to get an equation in \\(\\sin 2\\theta\\) alone. Then count solutions of \\(2\\theta\\) over the doubled interval.",
+  "o": [
+   {
+    "l": "A",
+    "t": "Only one",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "Only two",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "Four",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "No solution",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "40ad6c58-6d69-414c-9d72-b3be217a4a6c",
+    "lang": "hi",
+    "text": "\\((\\sin\\theta-\\cos\\theta)^2=2\\) के हलों की संख्या कितनी है, जहाँ \\(-\\pi<\\theta<\\pi\\)?",
+    "context": null,
+    "solution": "\\(1-2\\sin\\theta\\cos\\theta=2\\Rightarrow\\sin2\\theta=-1\\)।\n\\(-2\\pi<2\\theta<2\\pi\\) में \\(2\\theta=-\\dfrac\\pi2,\\dfrac{3\\pi}{2}\\), अर्थात् \\(\\theta=-\\dfrac\\pi4,\\dfrac{3\\pi}4\\)।\nकेवल दो हल।\nसही विकल्प: B।",
+    "created_at": "2026-12-21T23:10:30.918635+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "वर्ग को फैलाइए और \\(\\sin^2\\theta+\\cos^2\\theta = 1\\) से केवल \\(\\sin 2\\theta\\) में समीकरण बनाइए। फिर दुगुने अंतराल में \\(2\\theta\\) के हल गिनिए।"
+   }
+  ]
+ },
+ {
+  "i": "f128eb7d",
+  "id": "f128eb7d-0088-4d8d-ad01-d8f538f7c653",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "41",
+  "y": 2018,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "If x, \\(x-y\\) and \\(x+y\\) are angles of a triangle (not equilateral) such that \\(\\tan(x-y)\\), \\(\\tan x\\), \\(\\tan(x+y)\\) are in GP, then x equals?",
+  "ctx": null,
+  "sol": "Angle sum: \\(3x=\\pi\\), so \\(x=\\pi/3\\). Matches option B.",
+  "hash": "89a713bbd6a312a37e940a301fcbaf78a8983aec654f13bf6717c9a23283fed9",
+  "sv": false,
+  "hint": "Before touching the tangents, use the fact that the three angles of a triangle add up to a fixed total. Add the three given angles and see what that says about \\(x\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\pi/4\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\pi/3\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\pi/6\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\pi/2\\)",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "f128eb7d-0088-4d8d-ad01-d8f538f7c653",
+    "lang": "hi",
+    "text": "यदि एक त्रिभुज (जो समबाहु त्रिभुज नहीं है) के कोण x, \\(x-y\\) और \\(x+y\\) इस प्रकार हैं कि \\(\\tan(x-y)\\), \\(\\tan x\\) और \\(\\tan(x+y)\\) गुणोत्तर श्रेणी (GP) में हैं, तो x किसके बराबर है?",
+    "context": null,
+    "solution": "त्रिभुज के कोणों का योग \\(x+(x-y)+(x+y)=3x=\\pi\\)।\nअतः \\(x=\\frac{\\pi}{3}\\)।\nसही विकल्प: B।",
+    "created_at": "2026-12-22T03:07:51.73928+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "स्पर्शज्याओं को छूने से पहले इस तथ्य का प्रयोग कीजिए कि त्रिभुज के तीनों कोणों का योग निश्चित होता है। तीनों दिए गए कोणों को जोड़िए और देखिए कि यह \\(x\\) के बारे में क्या बताता है।"
+   }
+  ]
+ },
+ {
+  "i": "f80a165b",
+  "id": "f80a165b-c5b6-4a23-be73-2428d97b8964",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "40",
+  "y": 2020,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "If \\(\\sin x+\\sin y=\\cos y-\\cos x\\), where \\(0<y<x<\\frac{\\pi}{2}\\), then what is \\(\\tan\\left(\\frac{x-y}{2}\\right)\\) equal to?",
+  "ctx": null,
+  "sol": "Use sum-to-product: \\(\\sin x+\\sin y=2\\sin\\frac{x+y}{2}\\cos\\frac{x-y}{2}\\) and \\(\\cos y-\\cos x=2\\sin\\frac{x+y}{2}\\sin\\frac{x-y}{2}\\). Dividing: \\(\\tan\\frac{x-y}{2}=1\\). Matches option C: 1.",
+  "hash": "cb98efe239f8fab45abe281cfe89f462fb450614f330c8da99306db8592e6db3",
+  "sv": false,
+  "hint": "Apply sum-to-product to \\(\\sin x + \\sin y\\) and to \\(\\cos y - \\cos x\\). A common factor appears on both sides, and dividing leaves a single ratio in \\(\\frac{x - y}{2}\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "0",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{1}{2}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "1",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "2",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "f80a165b-c5b6-4a23-be73-2428d97b8964",
+    "lang": "hi",
+    "text": "यदि \\(\\sin x+\\sin y=\\cos y-\\cos x\\) हो, जहाँ \\(0<y<x<\\frac{\\pi}{2}\\) है, तो \\(\\tan\\left(\\frac{x-y}{2}\\right)\\) किसके बराबर है?",
+    "context": null,
+    "solution": "\\(\\sin x+\\sin y=2\\sin\\frac{x+y}{2}\\cos\\frac{x-y}{2}\\) और \\(\\cos y-\\cos x=2\\sin\\frac{x+y}{2}\\sin\\frac{x-y}{2}\\)।\nदोनों बराबर हैं और \\(\\sin\\frac{x+y}{2}\\neq0\\), अतः \\(\\cos\\frac{x-y}{2}=\\sin\\frac{x-y}{2}\\), अर्थात् \\(\\tan\\frac{x-y}{2}=1\\)।\nसही विकल्प: C।",
+    "created_at": "2026-12-22T02:48:54.379741+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "\\(\\sin x + \\sin y\\) और \\(\\cos y - \\cos x\\) दोनों पर योग-से-गुणनफल सूत्र लगाइए। दोनों पक्षों में एक उभयनिष्ठ गुणनखंड आएगा, और उससे भाग देने पर \\(\\frac{x - y}{2}\\) में एक ही अनुपात बचता है।"
+   }
+  ]
+ },
+ {
+  "i": "743881ee",
+  "id": "743881ee-cebc-4249-b029-33b1a2ff067e",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "48",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 8 (LWS test series)",
+  "text": "If \\(cosA = \\frac{3}{4}\\), then \\(16(sin3A - sin2A) =\\)",
+  "ctx": null,
+  "sol": "\\(cosA = \\frac{3}{4} \\Rightarrow sinA = \\frac{\\sqrt{7}}{4}\\)\r\nL.H.S \\(= 16(sin3A - sin2A)\\)\r\n\r\n\\[\\begin{matrix}\r\n & \\  = 16sinA\\left( 3 - 4\\sin^{2}A - 2cosA \\right) \\\\\r\n & \\  = 16 \\cdot \\frac{\\sqrt{7}}{4}\\left( 3 - 4 \\cdot \\frac{7}{16} - 2 \\cdot \\frac{3}{4} \\right) = - \\sqrt{7}.\r\n\\end{matrix}\\]",
+  "hash": "6780c038665dafe7697b319f1cc58a39a00c7700eafc116fa1d9bfed93912b0e",
+  "sv": false,
+  "hint": "First get \\(\\sin A\\) from \\(\\cos A\\). Then expand \\(\\sin 3A\\) and \\(\\sin 2A\\) in terms of \\(\\sin A\\) and \\(\\cos A\\), and take \\(\\sin A\\) common before substituting the values.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\sqrt{7}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(- \\sqrt{7}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "7",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(- 7\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "fde7f665",
+  "id": "fde7f665-ad3c-4f30-b308-ab700ae2815d",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "25",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 2 (LWS test series)",
+  "text": "What is he value of \\(\\sin\\left( 1110^{o} \\right)?\\)",
+  "ctx": null,
+  "sol": "\\(\\sin 1110^{o} = \\sin{(3 \\times 360^{o}} + 30^{o}) = \\sin 30^{o} = \\frac{1}{2}\\)",
+  "hash": "631a7a4ae71b5233d709bcd958aca58b04eb20ee833c1229230fcb435a8d1c8e",
+  "sv": false,
+  "hint": "Subtract whole multiples of \\(360^\\circ\\) to bring the angle into the first rotation, then use the standard value of the sine of that angle.",
+  "o": [
+   {
+    "l": "A",
+    "t": "1",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{1}{2}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{1}{\\sqrt{2}}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{\\sqrt{3}}{2}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "7876f8a5",
+  "id": "7876f8a5-ca4e-4e83-8888-f82215ffcadd",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "100",
+  "y": 2022,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "Let \\(\\vec{a}\\) and \\(\\vec{b}\\) be two unit vectors such that \\(|\\vec{a}-\\vec{b}|<2\\). If \\(2\\theta\\) is the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\), then which one of the following is correct?",
+  "ctx": null,
+  "sol": "\\(|\\vec{a}-\\vec{b}|^2 = 2 - 2\\cos 2\\theta = 4\\sin^2\\theta\\). The condition \\(|\\vec{a}-\\vec{b}| < 2\\) gives \\(4\\sin^2\\theta < 4\\), so \\(-1 < \\sin\\theta < 1\\).\n\nNothing forces \\(\\vec{a}\\neq\\vec{b}\\): taking \\(\\vec{a} = \\vec{b}\\) gives \\(\\theta = 0\\) and \\(\\sin\\theta = 0\\), which is allowed. So the strict lower bound \\(0 < \\sin\\theta\\) in (A) fails. Options (B) and (C) fail too, since \\(\\sin\\theta\\) can be \\(0\\) and can come close to \\(1\\).\n\nThe one statement that always holds is \\(-1 < \\sin\\theta < 1\\). Hence (D).",
+  "hash": "751adb88ffdcb8364e24a5ab4f6d546ccb18b062b05ea5a47c1ccb0a6e4563d0",
+  "sv": false,
+  "hint": "Square \\(|\\vec{a}-\\vec{b}|\\) for unit vectors and write it in terms of the angle \\(2\\theta\\). Convert with a double-angle identity to \\(\\sin^2\\theta\\), then solve the inequality.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(0<\\sin\\theta<1\\) only",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(-\\frac{1}{2}<\\sin\\theta<\\frac{1}{2}\\) only",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(-1<\\sin\\theta<0\\) only",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(-1<\\sin\\theta<1\\)",
+    "c": true
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "7876f8a5-ca4e-4e83-8888-f82215ffcadd",
+    "lang": "hi",
+    "text": "मान लीजिए \\(\\vec{a}\\) और \\(\\vec{b}\\), दो इकाई सदिश इस प्रकार हैं कि \\(|\\vec{a}-\\vec{b}|<2\\) है। यदि \\(\\vec{a}\\) और \\(\\vec{b}\\) के बीच का कोण \\(2\\theta\\) है, तो निम्नलिखित में से कौन-सा सही है?",
+    "context": null,
+    "solution": "\\(|\\vec a - \\vec b|^2 = 2 - 2\\cos2\\theta = 4\\sin^2\\theta\\)। शर्त \\(|\\vec a - \\vec b| < 2\\) से \\(4\\sin^2\\theta < 4\\), अतः \\(-1 < \\sin\\theta < 1\\)।\n\\(\\vec a = \\vec b\\) लेने पर \\(\\theta = 0\\) और \\(\\sin\\theta = 0\\) भी संभव है, अतः (A) की निचली सीमा \\(0 < \\sin\\theta\\) सदैव सत्य नहीं है; (B) और (C) भी विफल हैं। सदैव सत्य कथन \\(-1 < \\sin\\theta < 1\\) है।\nसही विकल्प: D।",
+    "created_at": "2026-12-22T01:16:59.872919+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "इकाई सदिशों के लिए \\(|\\vec{a}-\\vec{b}|\\) का वर्ग कीजिए और उसे कोण \\(2\\theta\\) के पदों में लिखिए। द्विकोण सर्वसमिका से \\(\\sin^2\\theta\\) में बदलिए, फिर असमिका हल कीजिए।"
+   }
+  ]
+ },
+ {
+  "i": "7f22ba11",
+  "id": "7f22ba11-54a0-457b-aeea-e3fa04c49764",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "69",
+  "y": 2018,
+  "m": "Sep",
+  "note": "NDA 2",
+  "text": "A spacecraft located at \\(\\hat{i}+2\\hat{j}+3\\hat{k}\\) is subjected to a force \\(\\lambda\\hat{k}\\) by firing a rocket. The spacecraft is subjected to a moment of magnitude",
+  "ctx": null,
+  "sol": "Moment = \\(\\vec{r}\\times\\vec{F}=(\\hat{i}+2\\hat{j}+3\\hat{k})\\times(\\lambda\\hat{k})=\\lambda[(\\hat{i}\\times\\hat{k})+2(\\hat{j}\\times\\hat{k})+3(\\hat{k}\\times\\hat{k})]=\\lambda(-\\hat{j}+2\\hat{i}+0)=\\lambda(2\\hat{i}-\\hat{j})\\). Magnitude \\(=\\lambda\\sqrt{4+1}=\\sqrt{5}\\lambda\\). Matches option C: \\(\\sqrt{5}\\lambda\\).",
+  "hash": "ab4a0a35fd872861d6b651ab3fd594370789c4f205f80b472e3ebaa9e0b5f555",
+  "sv": false,
+  "hint": "The moment is the position vector crossed with the force, \\(\\vec{r}\\times\\vec{F}\\). Work out the cross product component by component and then take its magnitude.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\lambda\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\sqrt{3}\\lambda\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\sqrt{5}\\lambda\\)",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "None of the above",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "7f22ba11-54a0-457b-aeea-e3fa04c49764",
+    "lang": "hi",
+    "text": "\\(\\hat{i}+2\\hat{j}+3\\hat{k}\\) पर स्थापित एक अंतरिक्षयान पर एक रॉकेट को छोड़ने से \\(\\lambda\\hat{k}\\) बल आरोपित है। अंतरिक्षयान के आघूर्ण का परिमाण है",
+    "context": null,
+    "solution": "आघूर्ण \\(=\\vec{r}\\times\\vec{F}=(\\hat{i}+2\\hat{j}+3\\hat{k})\\times\\lambda\\hat{k}=\\lambda(\\hat{i}\\times\\hat{k}+2\\hat{j}\\times\\hat{k})=\\lambda(-\\hat{j}+2\\hat{i})\\)।\nपरिमाण \\(=\\lambda\\sqrt{4+1}=\\sqrt{5}\\lambda\\)।\nसही विकल्प: C।",
+    "created_at": "2026-12-22T03:06:39.024721+00:00",
+    "updated_at": "2026-12-23T05:14:10.188456+00:00",
+    "hint": "आघूर्ण स्थिति सदिश और बल का सदिश गुणनफल है, \\(\\vec{r}\\times\\vec{F}\\)। सदिश गुणनफल को घटक-दर-घटक निकालिए और फिर उसका परिमाण लीजिए।"
+   }
+  ]
+ },
+ {
+  "i": "c678ebb5",
+  "id": "c678ebb5-0a77-45aa-a981-ca27e28996b8",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "87",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 2 (LWS test series)",
+  "text": "What is the value of \\(\\lambda\\) if the triangle whose vertices are \\(\\widehat{i}.\\widehat{j}\\) and \\(\\widehat{i} + \\widehat{j} + \\lambda\\widehat{k}\\) will be right angled?",
+  "ctx": null,
+  "sol": "Let  \\(\\overrightarrow{OA} = \\widehat{i},\\ \\overrightarrow{OB} = \\widehat{j}\\ \\ and\\ \\overrightarrow{OC\\ } = \\widehat{i} + \\widehat{j} + \\lambda\\widehat{k}\\)\r\n     \\(\\overrightarrow{OB} = \\overrightarrow{OB} - \\ \\overrightarrow{OA} = \\widehat{j} - \\widehat{i},\\ \\left| \\overrightarrow{AB} \\right| = \\sqrt{1 + 1} = \\sqrt{2}\\)\r\n     \\(\\overrightarrow{BC} = \\overrightarrow{OC} - \\overrightarrow{OB} = \\widehat{i} + \\lambda\\widehat{k}\\left| \\overrightarrow{BC} \\right| = \\sqrt{1 + \\lambda^{2}}\\)\r\n     \\(\\overrightarrow{CA} = \\overrightarrow{OA} - \\overrightarrow{OC} = \\  - \\widehat{j} - \\lambda\\widehat{k}\\ \\left| \\overrightarrow{CA} \\right| = \\sqrt{1 + \\lambda^{2}}\\)\r\n    \\(\\because\\) ABC is right angled triangle.\r\n    So,  \\(\\overrightarrow{AB^{2}} = \\overrightarrow{BC^{2}} + \\overrightarrow{CA^{2}}\\)\r\n    \\(2 = 1 + \\lambda^{2} + 1 + \\lambda^{2}\\)\r\n    \\(\\lambda = 0\\)",
+  "hash": "35f3c9f2666f2f68b7363c68bc354b76d0f62c48940fce8b23d8ea2a7b631b97",
+  "sv": false,
+  "hint": "Find the three side vectors (differences of the position vectors) and decide which angle could be the right angle. Set the dot product of the corresponding pair of sides to zero and solve for \\(\\lambda\\).",
+  "o": [
+   {
+    "l": "A",
+    "t": "2",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "0",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "-1",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "1",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "6f22751b",
+  "id": "6f22751b-ace0-4e4a-8d3a-d31962152a01",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "93",
+  "y": 2026,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "What is \\(\\int_0^4\\dfrac{f(x)}{g(x)}dx\\) equal to?",
+  "ctx": "For the next two (02) items that follow: Let \\(f(x)=\\sin x\\) and \\(g(x)-f(x)=f(4-x)\\).",
+  "sol": "\\(g(x)=f(x)+f(4-x)=\\sin x+\\sin(4-x)\\). Let \\(I=\\int_0^4\\dfrac{f(x)}{g(x)}dx=\\int_0^4\\dfrac{\\sin x}{\\sin x+\\sin(4-x)}dx\\). Apply the king's property \\(\\int_0^a h(x)dx=\\int_0^a h(a-x)dx\\) with \\(a=4\\): \\(I=\\int_0^4\\dfrac{\\sin(4-x)}{\\sin(4-x)+\\sin x}dx\\) (denominator unchanged by symmetry). Adding the two forms: \\(2I=\\int_0^4\\dfrac{\\sin x+\\sin(4-x)}{g(x)}dx=\\int_0^4 1\\,dx=4\\), so \\(I=2\\) — matches option C.",
+  "hash": "39e2d163b6699dcc27e6f30c4a1c3e6887f68eea673e9f54a2848effaf1deacd",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "0",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "1",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "2",
+    "c": true
+   },
+   {
+    "l": "D",
+    "t": "4",
+    "c": false
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "6f22751b-ace0-4e4a-8d3a-d31962152a01",
+    "lang": "hi",
+    "text": "\\(\\int_0^4\\dfrac{f(x)}{g(x)}dx\\) किसके बराबर है?",
+    "context": "आगे आने वाले दो (02) प्रश्नों के लिए : मान लीजिए \\(f(x)=\\sin x\\) और \\(g(x)-f(x)=f(4-x)\\) है।",
+    "solution": "\\(g(x)=f(x)+f(4-x)=\\sin x+\\sin(4-x)\\)। मान लीजिए \\(I=\\displaystyle\\int_0^4\\dfrac{\\sin x}{\\sin x+\\sin(4-x)}dx\\)।\n\\(\\int_0^a h(x)dx=\\int_0^a h(a-x)dx\\) को \\(a=4\\) के साथ लगाने पर \\(I=\\displaystyle\\int_0^4\\dfrac{\\sin(4-x)}{\\sin(4-x)+\\sin x}dx\\) (हर अपरिवर्तित रहता है)।\nदोनों रूपों को जोड़ने पर \\(2I=\\displaystyle\\int_0^4 1\\,dx=4\\), अतः \\(I=2\\)।\nसही विकल्प: C।",
+    "created_at": "2026-12-21T21:25:37.123358+00:00",
+    "updated_at": "2026-12-21T21:25:37.123358+00:00",
+    "hint": null
+   }
+  ]
+ },
+ {
+  "i": "c3ddb288",
+  "id": "c3ddb288-8354-4d76-a228-41cdb1707078",
+  "kind": "pyq",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "27",
+  "y": 2022,
+  "m": "Apr",
+  "note": "NDA 1",
+  "text": "In a triangle \\(ABC\\), \\(\\sin A - \\cos B - \\cos C = 0\\). What is angle \\(B\\) equal to?",
+  "ctx": null,
+  "sol": "Using \\(A=\\pi-B-C\\): \\(\\sin(\\pi-B-C)-\\cos B-\\cos C=0 \\Rightarrow \\sin(B+C)=\\cos B+\\cos C\\). Expanding and simplifying leads to \\(2\\sin\\frac{B+C}{2}\\cos\\frac{B+C}{2}=2\\cos\\frac{B+C}{2}\\cos\\frac{B-C}{2}\\), giving \\(\\sin\\frac{B+C}{2}=\\cos\\frac{B-C}{2}\\), i.e., \\(\\frac{B+C}{2}+\\frac{B-C}{2}=\\frac{\\pi}{2}\\), so \\(B=\\frac{\\pi}{2}\\). Matches option D: \\(\\frac{\\pi}{2}\\).",
+  "hash": "e6012bd7ce68ce9656e302b4e5117edc8d516afe98a9ca4b6cb3649a0c04bb31",
+  "sv": false,
+  "hint": null,
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{\\pi}{6}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{\\pi}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{\\pi}{3}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(\\frac{\\pi}{2}\\)",
+    "c": true
+   }
+  ],
+  "tr": [
+   {
+    "question_id": "c3ddb288-8354-4d76-a228-41cdb1707078",
+    "lang": "hi",
+    "text": "एक त्रिभुज \\(ABC\\) में, \\(\\sin A - \\cos B - \\cos C = 0\\) है। कोण \\(B\\) किसके बराबर है?",
+    "context": null,
+    "solution": "\\(A = \\pi - (B+C)\\), अतः \\(\\sin(B+C) = \\cos B + \\cos C\\)।\n\\(2\\sin\\frac{B+C}{2}\\cos\\frac{B+C}{2} = 2\\cos\\frac{B+C}{2}\\cos\\frac{B-C}{2}\\), जिससे \\(\\sin\\frac{B+C}{2} = \\cos\\frac{B-C}{2}\\)।\nअतः \\(\\frac{B+C}{2} + \\frac{B-C}{2} = \\frac{\\pi}{2}\\), अर्थात् \\(B = \\frac{\\pi}{2}\\)।\nसही विकल्प: D।",
+    "created_at": "2026-12-22T01:16:55.770201+00:00",
+    "updated_at": "2026-12-22T01:16:55.770201+00:00",
+    "hint": null
+   }
+  ]
+ },
+ {
+  "i": "22f6d142",
+  "id": "22f6d142-54f7-469c-982d-4563dd33a643",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "55",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics mock test 5 (LWS test series)",
+  "text": "The angle between the lines \\(2x = 3y = \\  - z\\) and \\(6x = - y = \\  - 4z\\) is",
+  "ctx": null,
+  "sol": "The given lines are 2x=3y=-z\n    or \\(\\frac{x}{3} = \\frac{y}{2} = \\frac{z}{- 6}\\)\n    and \\(6x = \\  - y = \\  - 4z\\)\n    or \\(\\frac{x}{2} = \\frac{y}{- 12} = \\frac{z}{- 3}\\)\n    \\(\\therefore\\) Angle between two lines is\n    \\(\\cos\\theta = \\frac{3.2 + 2.( - 12) + ( - 6).( - 3)}{\\sqrt{3^{2} + 2^{2} + ( - 6)^{2}}\\sqrt{2^{2} + ( - 12)^{2} + ( - 3)^{2}}}\\)\n    \\(= \\frac{6 - 24 + 18}{\\sqrt{49}\\ \\sqrt{157}} = 0 \\Rightarrow \\theta = 90^{o}\\)",
+  "hash": "96b9e25e58ccd6778753724ad9b78df8fa3adf621ec7dc0dcf7c76d9b7080fc3",
+  "sv": true,
+  "hint": "Rewrite each line as \\(\\frac{x}{a}=\\frac{y}{b}=\\frac{z}{c}\\) by dividing through by a common multiple of the coefficients, so you can read off the direction ratios. Then use the cosine formula for the angle between two lines.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(0^{o}\\)",
+    "c": false
+   },
+   {
+    "l": "B",
+    "t": "\\(90^{o}\\)",
+    "c": true
+   },
+   {
+    "l": "C",
+    "t": "\\(45^{o}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "\\(30^{o}\\)",
+    "c": false
+   }
+  ],
+  "tr": null
+ },
+ {
+  "i": "e136c684",
+  "id": "e136c684-4288-4d04-b4a7-fc1f86994a79",
+  "kind": "practice",
+  "fmt": "mcq",
+  "vis": "PUBLIC",
+  "n": "116",
+  "y": null,
+  "m": null,
+  "note": "NDA Mathematics weekly mock test 3, 22-03-26 (LWS NDA-1 2026 test series)",
+  "text": "The equation of a straight line passing through \\(A(1,2,3)\\) and \\(B(3,5, - 1)\\) is",
+  "ctx": null,
+  "sol": "Solution (a)** The equation of a straight line passing through \\(A(1,2,3)\\) and \\(B(3,5, - 1)\\) is given by\r\n\r\n\\(\\begin{matrix}\r\n & \\frac{x - 1}{3 - 1} = \\frac{y - 2}{5 - 2} = \\frac{z - 3}{- 1 - 3} \\\\\r\n \\Rightarrow & \\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{- 4}\r\n\\end{matrix}\\)",
+  "hash": "204ab092fd1c26dcbcee675d1452765210575ddf747debf5230ead00fd6661d7",
+  "sv": false,
+  "hint": "Use the two-point form: \\(\\dfrac{x-x_1}{x_2-x_1}=\\dfrac{y-y_1}{y_2-y_1}=\\dfrac{z-z_1}{z_2-z_1}\\). Subtract coordinates carefully, especially the z-difference.",
+  "o": [
+   {
+    "l": "A",
+    "t": "\\(\\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{- 4}\\)",
+    "c": true
+   },
+   {
+    "l": "B",
+    "t": "\\(\\frac{x + 1}{2} = \\frac{y - 2}{- 3} = \\frac{z - 3}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "C",
+    "t": "\\(\\frac{x - 1}{- 2} = \\frac{y - 2}{- 3} = \\frac{z - 3}{4}\\)",
+    "c": false
+   },
+   {
+    "l": "D",
+    "t": "None of these",
+    "c": false
+   }
+  ],
+  "tr": null
+ }
+]

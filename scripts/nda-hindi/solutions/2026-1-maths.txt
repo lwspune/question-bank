@@ -420,7 +420,9 @@ solution: \(2f(x)+f(1-x)=x\) ...(1)। \(x\) के स्थान पर \(1-x
 सही विकल्प: B।
 
 Q 81
-solution: \((e^y)^x=y\Rightarrow e^{xy}=y\Rightarrow xy=\ln y\)। अवकलन करने पर \(y+x\dfrac{dy}{dx}=\dfrac{1}{y}\dfrac{dy}{dx}\Rightarrow\dfrac{dy}{dx}\left(\dfrac{1}{y}-x\right)=y\Rightarrow\dfrac{dy}{dx}=\dfrac{y^2}{1-xy}\)।
+solution: **टिप्पणी:** छपा हुआ प्रांत \((0,10]\) सही नहीं हो सकता, क्योंकि \(y=e^{xy}\) का वास्तविक मान केवल \(x\le\dfrac{1}{e}\) के लिए है। अवकलज इस पर निर्भर नहीं है।
+
+\((e^y)^x=y\Rightarrow e^{xy}=y\Rightarrow xy=\ln y\)। अवकलन करने पर \(y+x\dfrac{dy}{dx}=\dfrac{1}{y}\dfrac{dy}{dx}\Rightarrow\dfrac{dy}{dx}\left(\dfrac{1}{y}-x\right)=y\Rightarrow\dfrac{dy}{dx}=\dfrac{y^2}{1-xy}\)।
 सही विकल्प: C।
 
 Q 82
@@ -481,13 +483,17 @@ solution: आंशिक भिन्नों से \(B'=4/5\)। \(\ln|3+4\c
 सही विकल्प: B।
 
 Q 93
-solution: \(g(x)=f(x)+f(4-x)=\sin x+\sin(4-x)\)। मान लीजिए \(I=\displaystyle\int_0^4\dfrac{\sin x}{\sin x+\sin(4-x)}dx\)।
+solution: **टिप्पणी:** जैसा छपा है, \(g(x)=2\sin 2\cos(x-2)\) का मान \(x=2\pm\dfrac{\pi}{2}\) पर 0 है, और ये दोनों बिंदु \([0,4]\) के अंदर हैं। अतः सामान्य अर्थ में यह समाकल परिभाषित नहीं है। दिया गया उत्तर 2 मानक गुणधर्म से आता है। PYQ Vault मॉक में यह प्रश्न सभी अभ्यर्थियों को दिया जाता है।
+
+\(g(x)=f(x)+f(4-x)=\sin x+\sin(4-x)\)। मान लीजिए \(I=\displaystyle\int_0^4\dfrac{\sin x}{\sin x+\sin(4-x)}dx\)।
 \(\int_0^a h(x)dx=\int_0^a h(a-x)dx\) को \(a=4\) के साथ लगाने पर \(I=\displaystyle\int_0^4\dfrac{\sin(4-x)}{\sin(4-x)+\sin x}dx\) (हर अपरिवर्तित रहता है)।
 दोनों रूपों को जोड़ने पर \(2I=\displaystyle\int_0^4 1\,dx=4\), अतः \(I=2\)।
 सही विकल्प: C।
 
 Q 94
-solution: \(u=4-x\) प्रतिस्थापन से \(\displaystyle\int_0^4\dfrac{f(4-x)}{g(4-x)}dx=\int_0^4\dfrac{f(u)}{g(u)}du=2\) (पिछले प्रश्न के समान)।
+solution: **टिप्पणी:** जैसा छपा है, \(g(x)=2\sin 2\cos(x-2)\) का मान \(x=2\pm\dfrac{\pi}{2}\) पर 0 है, और ये दोनों बिंदु \([0,4]\) के अंदर हैं। अतः सामान्य अर्थ में यह समाकल परिभाषित नहीं है। दिया गया उत्तर 2 मानक गुणधर्म से आता है। PYQ Vault मॉक में यह प्रश्न सभी अभ्यर्थियों को दिया जाता है।
+
+\(u=4-x\) प्रतिस्थापन से \(\displaystyle\int_0^4\dfrac{f(4-x)}{g(4-x)}dx=\int_0^4\dfrac{f(u)}{g(u)}du=2\) (पिछले प्रश्न के समान)।
 सही विकल्प: C।
 
 Q 95
