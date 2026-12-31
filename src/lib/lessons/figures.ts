@@ -164,6 +164,117 @@ export function cross([low, a]: [string, number], mean: number, [high, b]: [stri
   );
 }
 
+/** A number split by its smallest prime again and again, until only primes are left. */
+export function tree(n: number): FigurePicture {
+  const primes: number[] = [];
+  for (let left = n, p = 2; left > 1; p++) while (left % p === 0) { primes.push(p); left /= p; }
+  const steps = primes.length - 1;
+  const [dx, dy] = [Math.min(80, 420 / steps), Math.min(46, 200 / steps)];
+  let left = n;
+  return figure(
+    `A factor tree: ${n} = ${primes.join(" × ")}.`,
+    40 + dy * steps,
+    words(70, 18, `${n}`, { bold: true }),
+    primes.slice(0, -1).flatMap((p, i): Shape[] => {
+      left /= p;
+      const [x, y, step] = [70 + i * dx, 18 + i * dy, i + 1];
+      return [
+        line([x - 6, y + 10], [x - dx * 0.36, y + dy - 10], { step }),
+        line([x + 8, y + 10], [x + dx - 26, y + dy - 8], { step }),
+        words(x - dx * 0.45, y + dy, `${p}`, { bold: true, step }),
+        words(x + dx, y + dy, `${left}`, { bold: i === steps - 1, step }),
+      ];
+    }),
+  );
+}
+
+/** A list that comes round again, one bead at a time from the top, clockwise. */
+export function ring(beads: string[], says: string): FigurePicture {
+  const [cx, cy, r] = [150, 112, 84];
+  const size = Math.min(24, (Math.PI * r) / beads.length - 2);
+  return figure(
+    `A ring that repeats, ${says}: ${beads.join(", ")}, then ${beads[0]} again.`,
+    224,
+    beads.flatMap((bead, i) => {
+      const turn = (i / beads.length) * 2 * Math.PI;
+      const [x, y] = [cx + r * Math.sin(turn), cy - r * Math.cos(turn)];
+      return [circle(x, y, size, { fill: i === beads.length - 1 ? 1 : 0, step: i + 1 }), words(x, y, bead, { bold: true, step: i + 1 })];
+    }),
+    words(270, 92, says, { side: "start" }),
+    words(270, 122, `${beads.length} steps, then again`, { side: "start" }),
+  );
+}
+
+/** Numbers (or digits) in boxes, row by row, with some of them marked. */
+export function numbers(list: string[], mark: (value: string, at: number) => boolean = () => false, across = 10): FigurePicture {
+  const wide = Math.min(56, 552 / Math.min(across, list.length));
+  const tall = list.length > 30 ? 23 : 36;
+  const marked = list.filter(mark);
+  return figure(
+    `Numbers in boxes: ${list.length > 30 ? `${list[0]} to ${list[list.length - 1]}` : list.join(", ")}.${marked.length ? ` Marked: ${marked.join(", ")}.` : ""}`,
+    8 + tall * Math.ceil(list.length / across),
+    list.flatMap((value, i) => {
+      const [x, y] = [4 + (i % across) * wide, 4 + Math.floor(i / across) * tall];
+      const step = 1 + list.slice(0, i).filter(mark).length;
+      return [box(x, y, wide, tall, mark(value, i) ? { fill: 0, step: Math.min(step, 8) } : {}), words(x + wide / 2, y + tall / 2, value)];
+    }),
+  );
+}
+
+/** Values marked on a number line, to scale, one after the other. */
+export function numberLine(from: number, to: number, ...marks: [value: number, says: string][]): FigurePicture {
+  const at = (v: number) => 34 + ((v - from) / (to - from)) * 492;
+  return figure(
+    `A number line from ${from} to ${to}. ${marks.map(([v, says]) => (says === `${v}` ? says : `${says} at ${v}`)).join(", ")}.`,
+    84,
+    line([10, 40], [550, 40]),
+    marks.flatMap(([v, says], i) => [circle(at(v), 40, 7, { fill: i % 2, step: i + 1 }), words(at(v), 66, says, { step: i + 1 })]),
+  );
+}
+
+/** A floor, to scale, laid with square tiles that fit it exactly. */
+export function tiles(across: number, down: number, side: number): FigurePicture {
+  const [cols, rows] = [across / side, down / side];
+  if (!Number.isInteger(cols) || !Number.isInteger(rows)) throw new Error(`${side} does not fit ${across} by ${down}`);
+  const cell = Math.min(400 / cols, 180 / rows);
+  return figure(
+    `A floor ${across} by ${down} covered by ${cols * rows} square tiles of side ${side}.`,
+    36 + cell * rows,
+    words(4 + (cell * cols) / 2, 14, `${across}`, { bold: true }),
+    words(16 + cell * cols, 28 + (cell * rows) / 2, `${down}`, { side: "start", bold: true }),
+    Array.from({ length: cols * rows }, (_, i) => box(4 + (i % cols) * cell, 28 + Math.floor(i / cols) * cell, cell, cell, { fill: ((i % cols) + Math.floor(i / cols)) % 2, step: Math.min(i + 1, 8) })),
+  );
+}
+
+/** (a + b)² cut into its four parts, or a² with b² taken from the corner. Both to scale. */
+export function squareCut(a: number, b: number, kind: "sum" | "difference"): FigurePicture {
+  const [left, top, size] = [70, 8, 196];
+  if (kind === "difference") {
+    const k = (b / a) * size;
+    return figure(
+      `A square of side ${a} with a square of side ${b} cut from its corner.`,
+      234,
+      poly([[left, top], [left + size - k, top], [left + size - k, top + k], [left + size, top + k], [left + size, top + size], [left, top + size]], { fill: 0, step: 2 }),
+      poly([[left + size - k, top], [left + size, top], [left + size, top + k], [left + size - k, top + k]], { dashed: true, step: 1 }),
+      words(left - 10, top + size / 2, `${a}`, { side: "end", bold: true }),
+      words(left + size / 2, top + size + 18, `${a}`, { bold: true }),
+      words(left + size + 10, top + k / 2, `${b}`, { side: "start", bold: true, step: 1 }),
+    );
+  }
+  const k = (a / (a + b)) * size;
+  return figure(
+    `A square of side ${a} + ${b}, cut into ${a} squared, ${b} squared and two rectangles ${a} by ${b}.`,
+    234,
+    box(left, top, k, k, { fill: 0, step: 1 }),
+    box(left + k, top, size - k, k, { fill: 1, step: 2 }),
+    box(left, top + k, k, size - k, { fill: 1, step: 2 }),
+    box(left + k, top + k, size - k, size - k, { fill: 2, step: 3 }),
+    words(left - 10, top + k / 2, `${a}`, { side: "end", bold: true }),
+    words(left + k / 2, top + size + 18, `${a}`, { bold: true }),
+    words(left + size + 10, top + k + (size - k) / 2, `${b}`, { side: "start", bold: true }),
+  );
+}
+
 /** Single values as columns, and their average as a dashed level line across them: [name, value]. */
 export function level(values: Counted[], says?: string): FigurePicture {
   const [ground, room, right] = [196, 160, 446];
