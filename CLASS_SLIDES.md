@@ -15,13 +15,14 @@ exam or subject. Owner's rules, 2026-12-31. "Test" marks a rule a test enforces.
 
 - Basic to advanced, one idea building on the last. The class answers something before we explain it (test).
 - Slides open one step at a time. At most four points or steps a slide (test). Simple English, short lines, no dashes.
+- **15 to 18 slides before homework, 20 at most.** Over that, the hour runs out before the exam-level questions: move the weakest to homework.
 - 60 minutes, five stages in order, homework last with its options shown (test).
 
-**Chapter opener** (owner, 2026-12-31): ten minutes before session 1, once a chapter, its own short deck (`sessions/cds-openers.ts`).
+**Chapter opener** (owner, 2026-12-31): ten minutes before session 1, once a chapter, its own short deck (`sessions/<exam>-openers.ts`).
 Why it matters (2 min): the chapter in every past paper, drawn and worked out from the paper table by `chapterHistory.ts`, then up to
 four types the paper repeats with the session that teaches each. Say what happened, never what the next paper will ask. Ready for
 it? (8 min): four or five skills from *other* chapters, one easy question each by show of hands, with a one-line reminder and the
-session that teaches it, read before it is named (test: not a session of this chapter). None teaches it: the reminder stands alone. No bank question, and nothing the sessions ask themselves (test). The daily live test compares the
+session that teaches it, read before it is named (test: not a session of this chapter; for NDA, only a chapter the class has already met). None teaches it: the reminder stands alone. No bank question, and nothing the sessions ask themselves (test). The daily live test compares the
 "in 9 papers" counts with the homework plan. An exam without full past papers (AFCAT) gets only the second part.
 
 ## 2. Start from evidence, in this order
@@ -65,7 +66,9 @@ Run the brief for the chapter before writing (section 6). It gives all four.
 - Drawn from numbers and to scale (`pictures.ts`, `figures.ts`, `geometry.ts`), never by eye. A new kind of picture gets
   a function there and a test.
 - It never gives the answer away: wrap it in `withAnswer(...)` when it would.
-- No labels on top of each other or cut off. Look at every sheet, not only the tests.
+- Curves and lines that carry the point are thick and coloured (`ink`): blue first, then orange. Axes stay thin.
+- A picture must be true for *its* question: no generic curve beside other numbers, no two crossing lines called parallel.
+- No labels on top of each other or cut off, or on a line. Look at every sheet, not only the tests.
 
 ## 6. Making a chapter
 
@@ -80,7 +83,7 @@ Run the brief for the chapter before writing (section 6). It gives all four.
 
 ## 7. A whole subject with agents
 
-Used for CDS Maths (2026-12-31). Agents only when the owner has said so, and as many as the owner said.
+Used for CDS Maths and NDA Maths (2026-12-31). Agents only when the owner has said so, and as many as the owner said.
 
 1. **Write one or two chapters yourself first.** They are the example every agent copies.
 2. **One writer per group of close chapters**, so its new pictures serve the whole group. The brief: this file, the example
@@ -92,5 +95,13 @@ Used for CDS Maths (2026-12-31). Agents only when the owner has said so, and as 
    question itself before it goes on the owner's list: most turn out to be right.
 5. **One heavy job at a time** (typecheck, tests, the slide walk) through a lock: several at once run this laptop out of memory.
 6. The full gate runs once, at the end. The registry lists chapters in teaching order, not in the order they were finished.
+
+7. **Check one chapter at a time while others are still being written** (a test config that sees only that chapter), or one agent's
+   half-written file fails everybody's run. At the end run all chapters together once.
+8. **The live test keeps answers for a while.** An "empty chapter" it saw before the questions existed makes it skip in silence:
+   read how many it ran, not only that nothing failed.
+9. **Tell checkers to work out every "faster" and "trap" line.** On NDA most of what they fixed was there: a faster line that three
+   options also passed, a trap that led to no option.
+10. Every agent's slide walk leaves a browser folder; clear them as you go, this laptop's disk is nearly full.
 
 A new lesson learnt goes into this file, and into a test when a test can hold it.
