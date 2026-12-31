@@ -36,7 +36,11 @@ Leave out, and list each under `skipped` with a reason:
   "discuss with your friends" with no question behind it, "write about your own family/village"
 - map marking and colouring on a printed map
 - a question that needs a photo or artwork you cannot fairly redraw (section 5)
-- rhetorical questions the next sentence answers, and lesson questions the text right after answers
+- rhetorical questions and lead-ins ("Have you ever seen a sand heap?", "What do you notice?").
+  A lesson question the text goes on to answer is still IN when a teacher could ask it on its
+  own ("Why does a covered candle go out?", "Is burning magnesium a physical or a chemical
+  change?"): put what was done or seen in `context`, answer from the text. In Maths, leave out
+  a lesson question whose answer is the next theorem's own proof.
 - an "Example" that only states a fact or a definition, with nothing asked
 
 A question printed inside an Activity stays IN when it can be answered without doing it.
@@ -75,7 +79,8 @@ table, "arrange in order", a table to complete).
   `exercise` block, one per numbered heading. A block of worked examples is `solved_example` and holds only `solved` rows; every
   other block holds none.
 - `refPrefixes` match the start of a ref, longest wins. **End each with a space** so `Eg 1 `
-  cannot catch `Eg 12 `; that means every ref has a space after its number (below).
+  cannot catch `Eg 12 `; that means every ref has a space after its number (below). When two
+  headings share a page, list whole refs (`IT p.66 Q1`), if that page has under 10 questions.
 
 **`scripts/ncert/data/<id>.exercise.json`** (the questions, in printed order). Write it as you
 go, section by section, never all at the end:
@@ -99,7 +104,8 @@ go, section by section, never all at the end:
   `EoC Q3 (ii)` end of chapter · `FiO 3.2 Q1` = the 2nd "Figure it Out" of Chapter 3, by order ·
   `IT p.14 Q1` a question inside the lesson, by printed page (Q1, Q2 run down that page,
   whatever box they sit in) · a named block takes its initials (`TDI Q1` Think, Draw and Infer) · `KC Q4` Keep the curiosity
-  alive · `QA Q4` Questions and activities.
+  alive · `QA Q4` Questions and activities · Science end set "Let Us Enhance Our Learning" is
+  `EoC`, and its "Exploratory Projects" `EP`. Several blocks of one kind share initials.
 - Four real rival options → `bucket: "exercise-mcq"`, `format: "mcq"`, `options`
   [{label,text}] A to D in PRINTED order, `answer`: the letter. Two or more right → `"msq"`,
   `answer`: `"A, C"`. Any other number of options → keep it `subjective` with the options in
@@ -108,7 +114,8 @@ go, section by section, never all at the end:
 - `groundedIn` (Science and Social Science, every row): `§ <heading>` exactly as printed in
   `npx tsx scripts/ncert/middle-check.ts <id> --anchors`, or `Fig. 5.2` / `Table 5.1`, then
   an EM DASH and what it says there. Several: separate with `;`. Pick the heading whose
-  passage you actually used. If the chapter does not cover it and the answer is general
+  passage you actually used. Write the outline file first, since `--anchors` reads it. Anchors
+  are lower case and may be cut or lose a letter ("let us think and re ect"): cite them as listed. If the chapter does not cover it and the answer is general
   knowledge, cite the closest heading and begin the note `outside:`.
 
 ## 4. Text rules

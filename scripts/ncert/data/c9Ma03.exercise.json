@@ -1,0 +1,881 @@
+[
+ {
+  "ref": "ES 3.1 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Natural Numbers and Counting",
+  "difficulty": "EASY",
+  "stem": "A merchant in the port city of Lothal is exchanging bags of spices for copper ingots. He receives 15 ingots for every 2 bags of spices. If he brings 12 bags of spices to the market, how many copper ingots will he leave with?",
+  "solution": "The idea: find how many groups of 2 bags there are.\nNumber of groups \\(= 12 \\div 2 = 6\\).\nEach group gets 15 ingots, so ingots \\(= 6 \\times 15 = 90\\).\n**Answer:** He will leave with 90 copper ingots."
+ },
+ {
+  "ref": "ES 3.1 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Natural Numbers and Counting",
+  "difficulty": "EASY",
+  "stem": "Look at the sequence of numbers on one column of the Ishango bone: 11, 13, 17, 19. What do these numbers have in common? List the next three numbers that fit this pattern.",
+  "solution": "Each of 11, 13, 17 and 19 has only two factors, 1 and itself. So they are all prime numbers.\nThey are all the primes between 10 and 20, written in order.\nAfter 19 we check each number: 20, 21, 22 are not prime, but 23 is. Then 29 is the next prime, and then 31.\n**Answer:** They are prime numbers. The next three are 23, 29 and 31."
+ },
+ {
+  "ref": "ES 3.1 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Natural Numbers and Counting",
+  "difficulty": "EASY",
+  "stem": "We know that Natural Numbers are closed under addition (the sum of any two natural numbers is always a natural number). Are they closed under subtraction? Provide a couple of examples to justify your answer.",
+  "solution": "The idea: a set is closed under subtraction only if every difference stays in the set. One failing example is enough to show it is not.\n\\(3 - 5 = -2\\), and \\(-2\\) is not a natural number.\n\\(4 - 4 = 0\\), and \\(0\\) is not a natural number.\nSome differences are natural numbers, such as \\(9 - 4 = 5\\), but not all of them.\n**Answer:** No, natural numbers are not closed under subtraction."
+ },
+ {
+  "ref": "ES 3.1 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Natural Numbers and Counting",
+  "difficulty": "EASY",
+  "stem": "Ancient Indians used the joints of their fingers to count, a practice still seen today. Each finger has 3 joints, and the thumb is used to count them. How many can you count on one hand? How does this relate to the ancient base-12 counting systems?",
+  "solution": "The thumb does the pointing, so it counts the joints of the other 4 fingers.\nTotal joints \\(= 4 \\times 3 = 12\\).\nSo one hand can count up to 12. A full round of one hand makes a group of 12, just as base 12 counts in groups of 12 (a dozen).\nThe other hand can keep track of the number of such groups.\n**Answer:** 12 on one hand, which is the size of one group in base-12 counting."
+ },
+ {
+  "ref": "IT p.46 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Zero and Integers",
+  "difficulty": "MODERATE",
+  "stem": "Why does a negative times a negative equal a positive? Think of it in terms of action and debt.",
+  "solution": "Think of a negative number as a debt, and multiplying by a negative number as taking debts away.\nSuppose you have 4 debts of ₹3 each. Each debt is \\(-3\\).\nSomeone removes all 4 debts. Removing 4 of them is written \\((-4) \\times (-3)\\).\nYou no longer have to pay \\(4 \\times 3 = 12\\) rupees, so you are ₹12 better off than before.\nBeing better off is a gain, which is positive.\n**Answer:** \\((-4) \\times (-3) = +12\\), because taking away a debt leaves you richer."
+ },
+ {
+  "ref": "ES 3.2 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Zero and Integers",
+  "difficulty": "EASY",
+  "stem": "The temperature in the high-altitude desert of Ladakh is recorded as \\(4\\,^\\circ\\text{C}\\) at noon. By midnight, it drops by \\(15\\,^\\circ\\text{C}\\). What is the midnight temperature?",
+  "solution": "A drop in temperature means we subtract.\nMidnight temperature \\(= 4 - 15\\)\n\\(= -11\\)\n**Answer:** \\(-11\\,^\\circ\\text{C}\\)"
+ },
+ {
+  "ref": "ES 3.2 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Zero and Integers",
+  "difficulty": "EASY",
+  "stem": "A spice trader takes a loan (debt) of ₹850. The next day, he makes a profit (fortune) of ₹1,200. The following week, he incurs a loss of ₹450. Write this sequence as an equation using integers and calculate his final financial standing.",
+  "solution": "Write a debt or a loss as a negative integer and a profit as a positive integer.\n\\((-850) + 1200 + (-450)\\)\n\\((-850) + 1200 = 350\\)\n\\(350 + (-450) = -100\\)\nThe equation is \\((-850) + 1200 + (-450) = -100\\).\n**Answer:** He is in debt by ₹100."
+ },
+ {
+  "ref": "ES 3.2 Q3 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Zero and Integers",
+  "difficulty": "EASY",
+  "context": "Calculate the following using Brahmagupta's laws.",
+  "setLabel": "ES 3.2 Q3",
+  "stem": "\\((-12) \\times 5\\)",
+  "solution": "The product of a debt and a fortune is a debt.\n\\(12 \\times 5 = 60\\), and the sign is negative.\n**Answer:** \\(-60\\)"
+ },
+ {
+  "ref": "ES 3.2 Q3 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Zero and Integers",
+  "difficulty": "EASY",
+  "context": "Calculate the following using Brahmagupta's laws.",
+  "setLabel": "ES 3.2 Q3",
+  "stem": "\\((-8) \\times (-7)\\)",
+  "solution": "The product of two debts is a fortune.\n\\(8 \\times 7 = 56\\), and the sign is positive.\n**Answer:** \\(56\\)"
+ },
+ {
+  "ref": "ES 3.2 Q3 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Zero and Integers",
+  "difficulty": "EASY",
+  "context": "Calculate the following using Brahmagupta's laws.",
+  "setLabel": "ES 3.2 Q3",
+  "stem": "\\(0 - (-14)\\)",
+  "solution": "Taking away a debt is the same as adding a fortune.\n\\(0 - (-14) = 0 + 14\\)\n**Answer:** \\(14\\)"
+ },
+ {
+  "ref": "ES 3.2 Q3 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Zero and Integers",
+  "difficulty": "EASY",
+  "context": "Calculate the following using Brahmagupta's laws.",
+  "setLabel": "ES 3.2 Q3",
+  "stem": "\\((-20) \\div 4\\)",
+  "solution": "A debt shared equally among 4 people gives each a smaller debt.\n\\(20 \\div 4 = 5\\), and the sign is negative.\nCheck: \\((-5) \\times 4 = -20\\).\n**Answer:** \\(-5\\)"
+ },
+ {
+  "ref": "ES 3.2 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Zero and Integers",
+  "difficulty": "MODERATE",
+  "stem": "Explain, using a real-world example of debt, why subtracting a negative number is the same as adding a positive number (e.g., \\(10 - (-5) = 15\\)).",
+  "solution": "Suppose you have ₹10 in your pocket, but one part of your accounts is a debt of ₹5 to a friend.\nYour real worth is \\(10 + (-5) = 5\\) rupees.\nNow the friend cancels the debt. You have subtracted \\(-5\\) from your worth.\nYou still have the ₹10 and owe nothing, so your worth is ₹10. It has gone up by 5:\n\\(5 - (-5) = 10 = 5 + 5\\)\nIn the same way, if your worth is ₹10 and a debt of ₹5 is removed, it becomes ₹15.\n**Answer:** Removing a debt makes you richer by that amount, so \\(10 - (-5) = 10 + 5 = 15\\)."
+ },
+ {
+  "ref": "IT p.47 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Can you explain why we need \\(q \\neq 0\\) in the definition of a rational number \\(\\frac{p}{q}\\)?",
+  "solution": "The idea: \\(\\frac{p}{q}\\) means the number which gives \\(p\\) when multiplied by \\(q\\).\nIf \\(q = 0\\), we need a number \\(x\\) with \\(x \\times 0 = p\\).\nWhen \\(p\\) is not 0, this is impossible, because any number times 0 is 0.\nWhen \\(p = 0\\), every number works, so there is no single value.\n**Answer:** Division by zero has no meaning, so the denominator \\(q\\) cannot be 0."
+ },
+ {
+  "ref": "IT p.49 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "stem": "While adding or subtracting two rational numbers having different denominators, how will you make the denominators equal?",
+  "solution": "Find the lowest common multiple (LCM) of the two denominators.\nChange each number into an equivalent one with this LCM as its denominator, by multiplying its numerator and denominator by the same number.\nFor example, in \\(\\frac{1}{4} + \\frac{1}{6}\\) the LCM of 4 and 6 is 12.\n\\(\\frac{1}{4} = \\frac{3}{12}\\) and \\(\\frac{1}{6} = \\frac{2}{12}\\), so the sum is \\(\\frac{5}{12}\\).\n**Answer:** Write both numbers as equivalent fractions with the LCM of the denominators."
+ },
+ {
+  "ref": "IT p.49 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Verify the distributive law for rational numbers.",
+  "solution": "The law says \\(p(q + r) = pq + pr\\). We check it with \\(p = \\frac{1}{2}\\), \\(q = \\frac{2}{3}\\) and \\(r = -\\frac{3}{4}\\).\nLeft side: \\(q + r = \\frac{8}{12} - \\frac{9}{12} = -\\frac{1}{12}\\)\n\\(p(q + r) = \\frac{1}{2} \\times \\left(-\\frac{1}{12}\\right) = -\\frac{1}{24}\\)\nRight side: \\(pq = \\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}\\) and \\(pr = \\frac{1}{2} \\times \\left(-\\frac{3}{4}\\right) = -\\frac{3}{8}\\)\n\\(pq + pr = \\frac{8}{24} - \\frac{9}{24} = -\\frac{1}{24}\\)\n**Answer:** Both sides equal \\(-\\frac{1}{24}\\), so the law holds for these numbers. Any other three rational numbers can be checked in the same way."
+ },
+ {
+  "ref": "ES 3.3 Q1 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Prove that the following rational numbers are equal.",
+  "setLabel": "ES 3.3 Q1",
+  "stem": "\\(\\frac{2}{3}\\) and \\(\\frac{4}{6}\\)",
+  "solution": "Two rational numbers \\(\\frac{a}{b}\\) and \\(\\frac{c}{d}\\) are equal if \\(ad = bc\\).\nHere \\(a = 2, b = 3, c = 4, d = 6\\).\n\\(ad = 2 \\times 6 = 12\\)\n\\(bc = 3 \\times 4 = 12\\)\n**Answer:** \\(ad = bc\\), so the two numbers are equal."
+ },
+ {
+  "ref": "ES 3.3 Q1 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Prove that the following rational numbers are equal.",
+  "setLabel": "ES 3.3 Q1",
+  "stem": "\\(\\frac{5}{4}\\) and \\(\\frac{10}{8}\\)",
+  "solution": "Two rational numbers \\(\\frac{a}{b}\\) and \\(\\frac{c}{d}\\) are equal if \\(ad = bc\\).\nHere \\(a = 5, b = 4, c = 10, d = 8\\).\n\\(ad = 5 \\times 8 = 40\\)\n\\(bc = 4 \\times 10 = 40\\)\n**Answer:** \\(ad = bc\\), so the two numbers are equal."
+ },
+ {
+  "ref": "ES 3.3 Q1 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Prove that the following rational numbers are equal.",
+  "setLabel": "ES 3.3 Q1",
+  "stem": "\\(-\\frac{3}{5}\\) and \\(-\\frac{6}{10}\\)",
+  "solution": "Two rational numbers \\(\\frac{a}{b}\\) and \\(\\frac{c}{d}\\) are equal if \\(ad = bc\\).\nHere \\(a = -3, b = 5, c = -6, d = 10\\).\n\\(ad = (-3) \\times 10 = -30\\)\n\\(bc = 5 \\times (-6) = -30\\)\n**Answer:** \\(ad = bc\\), so the two numbers are equal."
+ },
+ {
+  "ref": "ES 3.3 Q1 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Prove that the following rational numbers are equal.",
+  "setLabel": "ES 3.3 Q1",
+  "stem": "\\(\\frac{9}{3}\\) and \\(3\\)",
+  "solution": "Two rational numbers \\(\\frac{a}{b}\\) and \\(\\frac{c}{d}\\) are equal if \\(ad = bc\\).\nHere \\(3 = \\frac{3}{1}\\), so \\(a = 9, b = 3, c = 3, d = 1\\).\n\\(ad = 9 \\times 1 = 9\\)\n\\(bc = 3 \\times 3 = 9\\)\n**Answer:** \\(ad = bc\\), so the two numbers are equal."
+ },
+ {
+  "ref": "ES 3.3 Q2 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the sum.",
+  "setLabel": "ES 3.3 Q2",
+  "stem": "\\(\\frac{2}{5} + \\frac{3}{10}\\)",
+  "solution": "The LCM of 5 and 10 is 10.\n\\(\\frac{2}{5} = \\frac{4}{10}\\)\n\\(\\frac{4}{10} + \\frac{3}{10} = \\frac{7}{10}\\)\n**Answer:** \\(\\frac{7}{10}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q2 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the sum.",
+  "setLabel": "ES 3.3 Q2",
+  "stem": "\\(\\frac{7}{12} + \\frac{5}{8}\\)",
+  "solution": "The LCM of 12 and 8 is 24.\n\\(\\frac{7}{12} = \\frac{14}{24}\\) and \\(\\frac{5}{8} = \\frac{15}{24}\\)\n\\(\\frac{14}{24} + \\frac{15}{24} = \\frac{29}{24}\\)\n**Answer:** \\(\\frac{29}{24}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q2 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the sum.",
+  "setLabel": "ES 3.3 Q2",
+  "stem": "\\(-\\frac{4}{7} + \\frac{3}{14}\\)",
+  "solution": "The LCM of 7 and 14 is 14.\n\\(-\\frac{4}{7} = -\\frac{8}{14}\\)\n\\(-\\frac{8}{14} + \\frac{3}{14} = -\\frac{5}{14}\\)\n**Answer:** \\(-\\frac{5}{14}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q3 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the difference.",
+  "setLabel": "ES 3.3 Q3",
+  "stem": "\\(\\frac{5}{6} - \\frac{1}{4}\\)",
+  "solution": "The LCM of 6 and 4 is 12.\n\\(\\frac{5}{6} = \\frac{10}{12}\\) and \\(\\frac{1}{4} = \\frac{3}{12}\\)\n\\(\\frac{10}{12} - \\frac{3}{12} = \\frac{7}{12}\\)\n**Answer:** \\(\\frac{7}{12}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q3 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the difference.",
+  "setLabel": "ES 3.3 Q3",
+  "stem": "\\(\\frac{11}{8} - \\frac{3}{4}\\)",
+  "solution": "The LCM of 8 and 4 is 8.\n\\(\\frac{3}{4} = \\frac{6}{8}\\)\n\\(\\frac{11}{8} - \\frac{6}{8} = \\frac{5}{8}\\)\n**Answer:** \\(\\frac{5}{8}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q3 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "MODERATE",
+  "context": "Find the difference.",
+  "setLabel": "ES 3.3 Q3",
+  "stem": "\\(-\\frac{7}{9} - \\left(-\\frac{2}{3}\\right)\\)",
+  "solution": "Subtracting a negative number is the same as adding a positive number.\n\\(-\\frac{7}{9} - \\left(-\\frac{2}{3}\\right) = -\\frac{7}{9} + \\frac{2}{3}\\)\n\\(\\frac{2}{3} = \\frac{6}{9}\\)\n\\(-\\frac{7}{9} + \\frac{6}{9} = -\\frac{1}{9}\\)\n**Answer:** \\(-\\frac{1}{9}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q4 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the product.",
+  "setLabel": "ES 3.3 Q4",
+  "stem": "\\(\\frac{2}{3} \\times \\frac{3}{10}\\)",
+  "solution": "Multiply the numerators and multiply the denominators.\n\\(\\frac{2 \\times 3}{3 \\times 10} = \\frac{6}{30}\\)\n\\(\\frac{6}{30} = \\frac{1}{5}\\)\n**Answer:** \\(\\frac{1}{5}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q4 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the product.",
+  "setLabel": "ES 3.3 Q4",
+  "stem": "\\(\\frac{7}{11} \\times \\frac{5}{8}\\)",
+  "solution": "Multiply the numerators and multiply the denominators.\n\\(\\frac{7 \\times 5}{11 \\times 8} = \\frac{35}{88}\\)\n35 and 88 have no common factor.\n**Answer:** \\(\\frac{35}{88}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q4 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the product.",
+  "setLabel": "ES 3.3 Q4",
+  "stem": "\\(-\\frac{4}{7} \\times \\frac{5}{14}\\)",
+  "solution": "Multiply the numerators and multiply the denominators. A negative times a positive is negative.\n\\(-\\frac{4 \\times 5}{7 \\times 14} = -\\frac{20}{98}\\)\nDivide the numerator and denominator by 2.\n**Answer:** \\(-\\frac{10}{49}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q5 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the quotient.",
+  "setLabel": "ES 3.3 Q5",
+  "stem": "\\(\\frac{2}{3} \\div \\frac{3}{10}\\)",
+  "solution": "To divide, multiply by the reciprocal.\n\\(\\frac{2}{3} \\times \\frac{10}{3} = \\frac{20}{9}\\)\n**Answer:** \\(\\frac{20}{9}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q5 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "context": "Find the quotient.",
+  "setLabel": "ES 3.3 Q5",
+  "stem": "\\(\\frac{7}{11} \\div \\frac{5}{8}\\)",
+  "solution": "To divide, multiply by the reciprocal.\n\\(\\frac{7}{11} \\times \\frac{8}{5} = \\frac{56}{55}\\)\n**Answer:** \\(\\frac{56}{55}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q5 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "MODERATE",
+  "context": "Find the quotient.",
+  "setLabel": "ES 3.3 Q5",
+  "stem": "\\(-\\frac{4}{7} \\div \\frac{5}{14}\\)",
+  "solution": "To divide, multiply by the reciprocal.\n\\(-\\frac{4}{7} \\times \\frac{14}{5} = -\\frac{56}{35}\\)\nDivide the numerator and denominator by 7.\n**Answer:** \\(-\\frac{8}{5}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Show that: \\(\\left(\\frac{1}{2} + \\frac{3}{4}\\right) \\times \\frac{8}{3} = \\frac{1}{2} \\times \\frac{8}{3} + \\frac{3}{4} \\times \\frac{8}{3}\\).",
+  "solution": "Work out each side on its own.\nLeft side: \\(\\frac{1}{2} + \\frac{3}{4} = \\frac{5}{4}\\)\n\\(\\frac{5}{4} \\times \\frac{8}{3} = \\frac{40}{12} = \\frac{10}{3}\\)\nRight side: \\(\\frac{1}{2} \\times \\frac{8}{3} = \\frac{4}{3}\\) and \\(\\frac{3}{4} \\times \\frac{8}{3} = 2\\)\n\\(\\frac{4}{3} + 2 = \\frac{10}{3}\\)\n**Answer:** Both sides equal \\(\\frac{10}{3}\\). This is the distributive law."
+ },
+ {
+  "ref": "ES 3.3 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Simplify the following using the distributive property: \\(\\frac{7}{9}\\left(\\frac{6}{7} - \\frac{3}{4}\\right)\\).",
+  "solution": "Multiply \\(\\frac{7}{9}\\) with each term inside the bracket.\n\\(\\frac{7}{9} \\times \\frac{6}{7} - \\frac{7}{9} \\times \\frac{3}{4}\\)\n\\(= \\frac{6}{9} - \\frac{21}{36}\\)\n\\(= \\frac{2}{3} - \\frac{7}{12}\\)\n\\(= \\frac{8}{12} - \\frac{7}{12}\\)\n**Answer:** \\(\\frac{1}{12}\\)"
+ },
+ {
+  "ref": "ES 3.3 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "HARD",
+  "stem": "Find the rational number \\(x\\) such that: \\(\\frac{5}{6}\\left(x + \\frac{3}{5}\\right) = \\frac{5}{6}x + \\frac{1}{2}\\).",
+  "solution": "Open the bracket on the left side.\n\\(\\frac{5}{6}x + \\frac{5}{6} \\times \\frac{3}{5} = \\frac{5}{6}x + \\frac{1}{2}\\)\nThis is exactly the right side. So the two sides are equal whatever \\(x\\) is.\nThe equation does not fix one value of \\(x\\), although the question is worded as if it did.\nFor example, \\(x = 0\\) gives \\(\\frac{1}{2} = \\frac{1}{2}\\), and \\(x = 6\\) gives \\(\\frac{11}{2} = \\frac{11}{2}\\).\n**Answer:** Every rational number \\(x\\) satisfies the equation."
+ },
+ {
+  "ref": "IT p.51 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "EASY",
+  "stem": "Try and represent \\(\\frac{8}{5}\\) and \\(-\\frac{7}{4}\\) on a number line.",
+  "solution": "Draw a number line and mark the integers \\(-2, -1, 0, 1, 2\\) at equal gaps.\n\\(\\frac{8}{5} = 1\\frac{3}{5}\\), so it lies between 1 and 2. Cut the part from 1 to 2 into 5 equal pieces and take the 3rd mark to the right of 1.\n\\(-\\frac{7}{4} = -1\\frac{3}{4}\\), so it lies between \\(-2\\) and \\(-1\\). Cut the part from \\(-1\\) to \\(-2\\) into 4 equal pieces and take the 3rd mark to the left of \\(-1\\).\n**Answer:** \\(\\frac{8}{5}\\) is three fifths of the way from 1 to 2, and \\(-\\frac{7}{4}\\) is three quarters of the way from \\(-1\\) to \\(-2\\)."
+ },
+ {
+  "ref": "IT p.52 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "MODERATE",
+  "stem": "Explain why the average of two rational numbers \\(a\\) and \\(b\\), which equals \\(\\frac{a + b}{2}\\), is always a rational number between \\(a\\) and \\(b\\). (Take \\(a\\) and \\(b\\) to be different.)",
+  "solution": "It is rational: \\(a + b\\) is rational, and dividing a rational number by 2 gives a rational number.\nIt lies in between: suppose \\(a < b\\).\nAdd \\(a\\) to both sides: \\(2a < a + b\\), so \\(a < \\frac{a + b}{2}\\).\nAdd \\(b\\) to both sides: \\(a + b < 2b\\), so \\(\\frac{a + b}{2} < b\\).\n**Answer:** \\(a < \\frac{a + b}{2} < b\\), so the average is a rational number between \\(a\\) and \\(b\\)."
+ },
+ {
+  "ref": "ES 3.4 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "MODERATE",
+  "stem": "Represent the rational numbers \\(\\frac{2}{3}\\), \\(-\\frac{5}{4}\\) and \\(1\\frac{1}{2}\\) on a single number line.",
+  "solution": "The denominators are 3, 4 and 2. Their LCM is 12.\n\\(\\frac{2}{3} = \\frac{8}{12}\\), \\(-\\frac{5}{4} = -\\frac{15}{12}\\) and \\(1\\frac{1}{2} = \\frac{18}{12}\\)\nStep 1: draw a number line and mark \\(-2, -1, 0, 1, 2\\) with 12 small equal parts in each unit.\nStep 2: count 15 small parts to the left of 0 for \\(-\\frac{5}{4}\\).\nStep 3: count 8 small parts to the right of 0 for \\(\\frac{2}{3}\\).\nStep 4: count 18 small parts to the right of 0 for \\(1\\frac{1}{2}\\).\n**Answer:** In order from left to right the points are \\(-\\frac{5}{4}\\), \\(\\frac{2}{3}\\) and \\(1\\frac{1}{2}\\)."
+ },
+ {
+  "ref": "ES 3.4 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "EASY",
+  "stem": "Find three distinct rational numbers that lie strictly between \\(-\\frac{1}{2}\\) and \\(\\frac{1}{4}\\).",
+  "solution": "Write both numbers with the same denominator.\n\\(-\\frac{1}{2} = -\\frac{4}{8}\\) and \\(\\frac{1}{4} = \\frac{2}{8}\\)\nAny numerator between \\(-4\\) and \\(2\\) gives a number in between.\n**Answer:** \\(-\\frac{1}{4}\\), \\(0\\) and \\(\\frac{1}{8}\\) (many other choices are also correct)."
+ },
+ {
+  "ref": "ES 3.4 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "stem": "Simplify the expression: \\(\\left(-\\frac{1}{4}\\right) + \\left(\\frac{5}{12}\\right)\\).",
+  "solution": "The LCM of 4 and 12 is 12.\n\\(-\\frac{1}{4} = -\\frac{3}{12}\\)\n\\(-\\frac{3}{12} + \\frac{5}{12} = \\frac{2}{12}\\)\n**Answer:** \\(\\frac{1}{6}\\)"
+ },
+ {
+  "ref": "ES 3.4 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "EASY",
+  "stem": "A tailor has \\(15\\frac{3}{4}\\) metres of fine silk. If making one kurta requires \\(2\\frac{1}{4}\\) metres of silk, exactly how many kurtas can he make?",
+  "solution": "Divide the total length by the length for one kurta.\n\\(15\\frac{3}{4} = \\frac{63}{4}\\) and \\(2\\frac{1}{4} = \\frac{9}{4}\\)\n\\(\\frac{63}{4} \\div \\frac{9}{4} = \\frac{63}{4} \\times \\frac{4}{9} = 7\\)\nCheck: \\(7 \\times 2\\frac{1}{4} = 15\\frac{3}{4}\\).\n**Answer:** 7 kurtas, with no silk left over."
+ },
+ {
+  "ref": "ES 3.4 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "MODERATE",
+  "stem": "Find three rational numbers between 3.1415 and 3.1416.",
+  "solution": "Add one more decimal place to both numbers.\n\\(3.1415 = 3.14150\\) and \\(3.1416 = 3.14160\\)\nNow pick any three numbers in between. Each is a terminating decimal, so it is rational.\n**Answer:** 3.14152, 3.14155 and 3.14158 (many other choices are also correct)."
+ },
+ {
+  "ref": "ES 3.4 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "HARD",
+  "stem": "Can you think of other way(s) to find a rational number between any two rational numbers?",
+  "solution": "Yes. Besides taking the average, here are three ways. We use \\(\\frac{1}{3}\\) and \\(\\frac{1}{2}\\) as the example.\n1. Bigger common denominator: \\(\\frac{1}{3} = \\frac{4}{12}\\) and \\(\\frac{1}{2} = \\frac{6}{12}\\). So \\(\\frac{5}{12}\\) lies between them.\n2. Decimals: \\(\\frac{1}{3} = 0.333\\ldots\\) and \\(\\frac{1}{2} = 0.5\\). So \\(0.4\\) lies between them.\n3. Add the tops and add the bottoms (both bottoms positive): \\(\\frac{1 + 1}{3 + 2} = \\frac{2}{5}\\), which lies between them.\nWhy way 3 works: if \\(\\frac{a}{b} < \\frac{c}{d}\\) with \\(b, d > 0\\), then \\(ad < bc\\), and this gives \\(\\frac{a}{b} < \\frac{a + c}{b + d} < \\frac{c}{d}\\).\n**Answer:** Use a larger common denominator, use decimals, or take \\(\\frac{a + c}{b + d}\\)."
+ },
+ {
+  "ref": "IT p.55 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Irrational Numbers",
+  "difficulty": "HARD",
+  "stem": "Try to prove the irrationality of \\(\\sqrt{3}\\) using the approach of proof by contradiction. Will the same approach work for \\(\\sqrt{5}\\), \\(\\sqrt{7}\\) or \\(\\sqrt{10}\\)?",
+  "solution": "Suppose \\(\\sqrt{3}\\) is rational. Then \\(\\sqrt{3} = \\frac{p}{q}\\), where \\(p\\) and \\(q\\) are integers with no common factor other than 1 and \\(q \\neq 0\\).\nSquaring gives \\(p^2 = 3q^2\\). So 3 divides \\(p^2\\).\n3 is a prime, and \\(p^2\\) has the same prime factors as \\(p\\). So 3 divides \\(p\\).\nPut \\(p = 3k\\). Then \\(9k^2 = 3q^2\\), so \\(q^2 = 3k^2\\).\nSo 3 divides \\(q^2\\), and hence 3 divides \\(q\\).\nNow 3 divides both \\(p\\) and \\(q\\). This contradicts the fact that they have no common factor. So \\(\\sqrt{3}\\) is irrational.\nThe same steps work for \\(\\sqrt{5}\\) and \\(\\sqrt{7}\\), with 5 or 7 in place of 3.\nFor \\(\\sqrt{10}\\): \\(p^2 = 10q^2\\), so both 2 and 5 divide \\(p\\). So 10 divides \\(p\\), and then 10 divides \\(q\\) as well.\n**Answer:** \\(\\sqrt{3}\\) is irrational, and the same method works for \\(\\sqrt{5}\\), \\(\\sqrt{7}\\) and \\(\\sqrt{10}\\)."
+ },
+ {
+  "ref": "IT p.56 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Irrational Numbers",
+  "difficulty": "HARD",
+  "stem": "A line segment of length \\(\\sqrt{2}\\) units is made as the hypotenuse OB of a right triangle OAB with \\(OA = AB = 1\\) unit. Try to extend this method for constructing line segments of lengths \\(\\sqrt{3}\\) and \\(\\sqrt{5}\\) using a ruler and a compass. Generalise this method to construct a line segment of any length of the form \\(\\sqrt{n}\\), where \\(n\\) is a positive integer.",
+  "solution": "The idea: in a right triangle, the square of the hypotenuse is the sum of the squares of the other two sides.\nFor \\(\\sqrt{3}\\): at B, draw a line at right angles to OB and mark C with \\(BC = 1\\). Join OC.\n\\(OC^2 = OB^2 + BC^2 = 2 + 1 = 3\\), so \\(OC = \\sqrt{3}\\).\nFor \\(\\sqrt{5}\\): take a segment of 2 units, draw a segment of 1 unit at right angles to it at one end, and join the other ends.\nThe hypotenuse squared is \\(2^2 + 1^2 = 5\\), so its length is \\(\\sqrt{5}\\).\nIn general: once you have length \\(\\sqrt{k}\\), draw 1 unit at right angles at its end. The new hypotenuse is \\(\\sqrt{k + 1}\\).\nTo mark any such length on the number line, draw an arc with centre O and that length as radius.\n**Answer:** Start with 1 unit and keep adding a right triangle with a side of 1 unit on the last hypotenuse. After \\(n - 1\\) triangles you get \\(\\sqrt{n}\\)."
+ },
+ {
+  "ref": "IT p.57 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "stem": "Try to find the decimal expansions of \\(\\frac{10}{3}\\) and \\(\\frac{11}{12}\\). What do you observe about the repetition of the digits after the decimal point?",
+  "solution": "Divide the numerator by the denominator.\n\\(\\frac{10}{3} = 3.333\\ldots = 3.\\overline{3}\\)\n\\(\\frac{11}{12} = 0.91666\\ldots = 0.91\\overline{6}\\)\nIn \\(\\frac{10}{3}\\) the digit 3 repeats from the very first decimal place.\nIn \\(\\frac{11}{12}\\) the digits 9 and 1 come once, and only then does 6 repeat.\n**Answer:** Both decimals repeat for ever. One starts repeating at once, the other after two digits."
+ },
+ {
+  "ref": "IT p.58 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "stem": "When \\(\\frac{1}{7}\\) is calculated by long division, the decimal repeats and the possible remainders at each step are only 1, 2, 3, 4, 5 or 6. Why can the remainder not be 0?",
+  "solution": "A remainder of 0 means the division has ended, so \\(\\frac{1}{7}\\) would be a terminating decimal.\nA terminating decimal can be written with a denominator of 10, 100, 1000 and so on.\nThat would need 7 to divide some power of 10.\nThe only prime factors of a power of 10 are 2 and 5, so 7 never divides it.\n**Answer:** The decimal of \\(\\frac{1}{7}\\) never ends, so the remainder is never 0."
+ },
+ {
+  "ref": "IT p.58 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "HARD",
+  "stem": "The decimal expansion of \\(\\frac{p}{q}\\) (in its lowest terms) will be terminating precisely when the prime factors of \\(q\\) are only 2, only 5 or both 2 and 5. Can you explain why?",
+  "solution": "If \\(q\\) has only 2s and 5s: we can multiply the top and bottom by some 2s or 5s to make the bottom a power of 10. A fraction over a power of 10 is a terminating decimal.\nFor example, \\(\\frac{3}{20} = \\frac{3 \\times 5}{20 \\times 5} = \\frac{15}{100} = 0.15\\).\nThe other way round: a terminating decimal equals \\(\\frac{N}{10^n}\\) for some integer \\(N\\).\nCancelling common factors can only remove factors from \\(10^n = 2^n \\times 5^n\\).\nSo the denominator in lowest terms can have no prime factors except 2 and 5.\n**Answer:** A decimal terminates exactly when the fraction can be written over a power of 10, and that needs \\(q\\) to have no primes other than 2 and 5."
+ },
+ {
+  "ref": "Eg 4 (p.59)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "stem": "Convert 0.35 into the form \\(\\frac{p}{q}\\).",
+  "solution": "0.35 has two decimal places, so write it over 100.\n\\(0.35 = \\frac{35}{100}\\)\nDivide the numerator and denominator by 5.\n**Answer:** \\(\\frac{7}{20}\\)"
+ },
+ {
+  "ref": "Eg 5 (p.59)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "stem": "Convert \\(0.\\overline{6}\\) into the form \\(\\frac{p}{q}\\).",
+  "solution": "Let \\(x = 0.\\overline{6}\\).\nOne digit repeats, so multiply by 10: \\(10x = 6.\\overline{6}\\)\nSubtract the first equation from the second: \\(10x - x = 6\\)\n\\(9x = 6\\)\n**Answer:** \\(x = \\frac{2}{3}\\)"
+ },
+ {
+  "ref": "Eg 6 (p.59)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "stem": "Convert \\(0.\\overline{45}\\) into the form \\(\\frac{p}{q}\\).",
+  "solution": "Let \\(x = 0.\\overline{45}\\).\nTwo digits repeat, so multiply by 100: \\(100x = 45.\\overline{45}\\)\nSubtract the first equation from the second: \\(99x = 45\\)\n\\(x = \\frac{45}{99}\\)\n**Answer:** \\(x = \\frac{5}{11}\\)"
+ },
+ {
+  "ref": "Eg 7 (p.59)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "stem": "Convert \\(0.1\\overline{6}\\) into the form \\(\\frac{p}{q}\\).",
+  "solution": "Let \\(x = 0.1\\overline{6}\\).\nOne digit does not repeat, so multiply by 10: \\(10x = 1.\\overline{6}\\)\nOne digit repeats, so multiply by 10 again: \\(100x = 16.\\overline{6}\\)\nSubtract: \\(100x - 10x = 16.\\overline{6} - 1.\\overline{6}\\)\n\\(90x = 15\\)\n**Answer:** \\(x = \\frac{1}{6}\\)"
+ },
+ {
+  "ref": "Eg 8 (p.60)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "stem": "Convert \\(2.35\\overline{7}\\) into the form \\(\\frac{p}{q}\\).",
+  "solution": "Let \\(x = 2.35\\overline{7}\\).\nTwo digits do not repeat, so multiply by 100: \\(100x = 235.\\overline{7}\\)\nOne digit repeats, so multiply by 10 again: \\(1000x = 2357.\\overline{7}\\)\nSubtract: \\(900x = 2357 - 235 = 2122\\)\n\\(x = \\frac{2122}{900}\\)\n**Answer:** \\(x = \\frac{1061}{450}\\)"
+ },
+ {
+  "ref": "Eg 9 (p.60)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "HARD",
+  "stem": "Convert \\(2.45\\overline{37}\\) into the form \\(\\frac{p}{q}\\).",
+  "solution": "Let \\(x = 2.45\\overline{37}\\).\nTwo digits do not repeat, so multiply by 100: \\(100x = 245.\\overline{37}\\)\nTwo digits repeat, so multiply by 100 again: \\(10000x = 24537.\\overline{37}\\)\nSubtract: \\(9900x = 24537 - 245 = 24292\\)\n\\(x = \\frac{24292}{9900}\\)\n**Answer:** \\(x = \\frac{6073}{2475}\\)"
+ },
+ {
+  "ref": "ES 3.5 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "stem": "Without performing long division, determine which of the following rational numbers will have terminating decimals and which will be repeating: \\(\\frac{7}{20}\\), \\(\\frac{4}{15}\\) and \\(\\frac{13}{250}\\). Then check your answers by explicitly performing the long divisions and expressing these rational numbers as decimals.",
+  "solution": "A fraction in lowest terms terminates only if its denominator has no prime factors other than 2 and 5.\n\\(20 = 2^2 \\times 5\\), so \\(\\frac{7}{20}\\) terminates.\n\\(15 = 3 \\times 5\\) has the factor 3, so \\(\\frac{4}{15}\\) repeats.\n\\(250 = 2 \\times 5^3\\), so \\(\\frac{13}{250}\\) terminates.\nCheck by long division:\n\\(7 \\div 20\\): \\(70 = 20 \\times 3 + 10\\), then \\(100 = 20 \\times 5 + 0\\). So \\(\\frac{7}{20} = 0.35\\).\n\\(4 \\div 15\\): \\(40 = 15 \\times 2 + 10\\), then \\(100 = 15 \\times 6 + 10\\). The remainder 10 comes again, so \\(\\frac{4}{15} = 0.2\\overline{6}\\).\n\\(13 \\div 250\\): \\(130 = 250 \\times 0 + 130\\), \\(1300 = 250 \\times 5 + 50\\), \\(500 = 250 \\times 2 + 0\\). So \\(\\frac{13}{250} = 0.052\\).\n**Answer:** \\(\\frac{7}{20} = 0.35\\) and \\(\\frac{13}{250} = 0.052\\) terminate; \\(\\frac{4}{15} = 0.2\\overline{6}\\) repeats."
+ },
+ {
+  "ref": "ES 3.5 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "HARD",
+  "stem": "Perform the long division for \\(\\frac{1}{13}\\). Identify the repeating block of digits. Does it show cyclic properties if you evaluate \\(\\frac{2}{13}\\)? Now compute \\(\\frac{3}{13}\\), \\(\\frac{4}{13}\\), etc. What do you notice?",
+  "solution": "In the long division of 1 by 13, the remainders are 1, 10, 9, 12, 3, 4 and then 1 again. The digits are 0, 7, 6, 9, 2, 3.\nSo \\(\\frac{1}{13} = 0.\\overline{076923}\\).\n\\(\\frac{2}{13} = 0.\\overline{153846}\\). This is not a shifted form of 076923.\n\\(\\frac{3}{13} = 0.\\overline{230769}\\) and \\(\\frac{4}{13} = 0.\\overline{307692}\\). These are 076923 starting from a different digit.\nGoing on up to \\(\\frac{12}{13}\\), there are two families:\n| Family | Fractions |\n|---|---|\n| shifts of 076923 | \\(\\frac{1}{13}, \\frac{3}{13}, \\frac{4}{13}, \\frac{9}{13}, \\frac{10}{13}, \\frac{12}{13}\\) |\n| shifts of 153846 | \\(\\frac{2}{13}, \\frac{5}{13}, \\frac{6}{13}, \\frac{7}{13}, \\frac{8}{13}, \\frac{11}{13}\\) |\n\n**Answer:** The block is 076923. \\(\\frac{2}{13}\\) does not shift it; thirteenths split into two cycles of 6 digits each."
+ },
+ {
+  "ref": "ES 3.5 Q3 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Irrational Numbers",
+  "difficulty": "EASY",
+  "context": "Classify the following number as rational or irrational. Find the explicit fraction in case it is rational.",
+  "setLabel": "ES 3.5 Q3",
+  "stem": "\\(\\sqrt{81}\\)",
+  "solution": "\\(81 = 9 \\times 9\\), so \\(\\sqrt{81} = 9\\).\n\\(9 = \\frac{9}{1}\\)\n**Answer:** Rational, equal to \\(\\frac{9}{1}\\)."
+ },
+ {
+  "ref": "ES 3.5 Q3 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Irrational Numbers",
+  "difficulty": "MODERATE",
+  "context": "Classify the following number as rational or irrational. Find the explicit fraction in case it is rational.",
+  "setLabel": "ES 3.5 Q3",
+  "stem": "\\(\\sqrt{12}\\)",
+  "solution": "\\(\\sqrt{12} = \\sqrt{4 \\times 3} = 2\\sqrt{3}\\)\n\\(\\sqrt{3}\\) is irrational. If \\(2\\sqrt{3}\\) were rational, then dividing it by 2 would make \\(\\sqrt{3}\\) rational, which is not so.\n**Answer:** Irrational."
+ },
+ {
+  "ref": "ES 3.5 Q3 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "context": "Classify the following number as rational or irrational. Find the explicit fraction in case it is rational.",
+  "setLabel": "ES 3.5 Q3",
+  "stem": "\\(0.33333\\ldots\\)",
+  "solution": "The digit 3 repeats for ever, so the number is rational.\nLet \\(x = 0.\\overline{3}\\). Then \\(10x = 3.\\overline{3}\\).\nSubtracting, \\(9x = 3\\), so \\(x = \\frac{1}{3}\\).\n**Answer:** Rational, equal to \\(\\frac{1}{3}\\)."
+ },
+ {
+  "ref": "ES 3.5 Q3 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "context": "Classify the following number as rational or irrational. Find the explicit fraction in case it is rational.",
+  "setLabel": "ES 3.5 Q3",
+  "stem": "\\(0.123451234512345\\ldots\\)",
+  "solution": "The block 12345 repeats, so the number is rational.\nLet \\(x = 0.\\overline{12345}\\). Five digits repeat, so \\(100000x = 12345.\\overline{12345}\\).\nSubtracting, \\(99999x = 12345\\).\n\\(x = \\frac{12345}{99999}\\). Divide the numerator and denominator by 3.\n**Answer:** Rational, equal to \\(\\frac{4115}{33333}\\)."
+ },
+ {
+  "ref": "ES 3.5 Q3 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Irrational Numbers",
+  "difficulty": "MODERATE",
+  "context": "Classify the following number as rational or irrational. Find the explicit fraction in case it is rational.",
+  "setLabel": "ES 3.5 Q3",
+  "stem": "\\(1.01001000100001\\ldots\\) (Notice the pattern: Is it repeating a single block?)",
+  "solution": "The number of zeros between two 1s grows each time: one, two, three, four and so on.\nSo no single block of digits repeats again and again.\nThe decimal also never ends.\n**Answer:** Irrational, because its decimal is non-terminating and non-repeating."
+ },
+ {
+  "ref": "ES 3.5 Q3 (vi)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "context": "Classify the following number as rational or irrational. Find the explicit fraction in case it is rational.",
+  "setLabel": "ES 3.5 Q3",
+  "stem": "\\(23.560185612239874790120\\)",
+  "solution": "This decimal stops; no dots follow it. A terminating decimal is rational.\nThe last 0 adds nothing, so there are 20 useful decimal places.\n\\(23.560185612239874790120 = \\frac{2356018561223987479012}{10^{20}}\\)\nDividing the numerator and denominator by 4 gives the lowest form.\n**Answer:** Rational, equal to \\(\\frac{589004640305996869753}{25000000000000000000}\\)."
+ },
+ {
+  "ref": "ES 3.5 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "stem": "The number \\(0.\\overline{9}\\) (which means \\(0.99999\\ldots\\)) is a rational number. Using algebra (let \\(x = 0.\\overline{9}\\), multiply by 10, and subtract), explain why \\(0.\\overline{9}\\) is exactly equal to 1.",
+  "solution": "Let \\(x = 0.\\overline{9}\\).\nMultiply by 10: \\(10x = 9.\\overline{9}\\)\nSubtract the first equation from the second. The repeating parts cancel.\n\\(10x - x = 9.\\overline{9} - 0.\\overline{9} = 9\\)\n\\(9x = 9\\)\n**Answer:** \\(x = 1\\), so \\(0.\\overline{9}\\) is exactly equal to 1."
+ },
+ {
+  "ref": "ES 3.5 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "HARD",
+  "stem": "We have seen that the repeating block of \\(\\frac{1}{7}\\) is a cyclic number. Try to find more numbers (\\(n\\)) whose reciprocals \\(\\left(\\frac{1}{n}\\right)\\) produce decimals with repeating blocks that are cyclic.",
+  "solution": "The block of \\(\\frac{1}{n}\\) is cyclic when it is as long as it can be, that is, \\(n - 1\\) digits. Then every remainder from 1 to \\(n - 1\\) turns up once.\nTry prime numbers and count the digits in the block.\n\\(n = 17\\): \\(\\frac{1}{17} = 0.\\overline{0588235294117647}\\), a block of 16 digits.\nCheck: \\(0588235294117647 \\times 2 = 1176470588235294\\). These are the same digits in the same cycle.\n\\(n = 19\\): the block has 18 digits, \\(052631578947368421\\).\n\\(n = 23\\): the block has 22 digits.\nPrimes such as 11 (block 09) and 13 (block of 6 digits) do not work.\n**Answer:** For example \\(n = 17, 19\\) and \\(23\\)."
+ },
+ {
+  "ref": "EoC Q1 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "context": "Convert the following rational number into a terminating decimal or a non-terminating and repeating decimal, whichever the case may be, by the process of long division.",
+  "setLabel": "EoC Q1",
+  "stem": "\\(\\frac{3}{50}\\)",
+  "solution": "Divide 3 by 50.\n\\(30 = 50 \\times 0 + 30\\), so the first decimal digit is 0.\n\\(300 = 50 \\times 6 + 0\\), so the second digit is 6 and the division ends.\n**Answer:** \\(\\frac{3}{50} = 0.06\\), a terminating decimal."
+ },
+ {
+  "ref": "EoC Q1 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "context": "Convert the following rational number into a terminating decimal or a non-terminating and repeating decimal, whichever the case may be, by the process of long division.",
+  "setLabel": "EoC Q1",
+  "stem": "\\(\\frac{2}{9}\\)",
+  "solution": "Divide 2 by 9.\n\\(20 = 9 \\times 2 + 2\\), so the first digit is 2 and the remainder is 2 again.\nThe same step now repeats for ever.\n**Answer:** \\(\\frac{2}{9} = 0.\\overline{2}\\), a non-terminating repeating decimal."
+ },
+ {
+  "ref": "EoC Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Irrational Numbers",
+  "difficulty": "HARD",
+  "stem": "Prove that \\(\\sqrt{5}\\) is an irrational number.",
+  "solution": "We use proof by contradiction.\nSuppose \\(\\sqrt{5}\\) is rational. Then \\(\\sqrt{5} = \\frac{p}{q}\\), where \\(p\\) and \\(q\\) are integers with no common factor other than 1 and \\(q \\neq 0\\).\nSquare both sides: \\(p^2 = 5q^2\\). So 5 divides \\(p^2\\).\n5 is a prime, and \\(p^2\\) has the same prime factors as \\(p\\). So 5 divides \\(p\\).\nPut \\(p = 5k\\). Then \\(25k^2 = 5q^2\\), so \\(q^2 = 5k^2\\).\nSo 5 divides \\(q^2\\), and hence 5 divides \\(q\\).\nNow \\(p\\) and \\(q\\) both have the factor 5, which contradicts our assumption.\n**Answer:** \\(\\sqrt{5}\\) is irrational."
+ },
+ {
+  "ref": "EoC Q3 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(12.6\\)",
+  "solution": "12.6 has one decimal place, so write it over 10.\n\\(12.6 = \\frac{126}{10}\\)\n**Answer:** \\(\\frac{63}{5}\\)"
+ },
+ {
+  "ref": "EoC Q3 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(0.0120\\)",
+  "solution": "The last zero does not change the value, so \\(0.0120 = 0.012\\).\n\\(0.012 = \\frac{12}{1000}\\)\n**Answer:** \\(\\frac{3}{250}\\)"
+ },
+ {
+  "ref": "EoC Q3 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(3.0\\overline{52}\\)",
+  "solution": "Let \\(x = 3.0\\overline{52}\\).\nOne digit does not repeat: \\(10x = 30.\\overline{52}\\)\nTwo digits repeat: \\(1000x = 3052.\\overline{52}\\)\nSubtract: \\(990x = 3052 - 30 = 3022\\)\n\\(x = \\frac{3022}{990}\\)\n**Answer:** \\(\\frac{1511}{495}\\)"
+ },
+ {
+  "ref": "EoC Q3 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(1.2\\overline{35}\\)",
+  "solution": "Let \\(x = 1.2\\overline{35}\\).\nOne digit does not repeat: \\(10x = 12.\\overline{35}\\)\nTwo digits repeat: \\(1000x = 1235.\\overline{35}\\)\nSubtract: \\(990x = 1235 - 12 = 1223\\)\n**Answer:** \\(\\frac{1223}{990}\\)"
+ },
+ {
+  "ref": "EoC Q3 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(0.\\overline{23}\\)",
+  "solution": "Let \\(x = 0.\\overline{23}\\).\nTwo digits repeat: \\(100x = 23.\\overline{23}\\)\nSubtract: \\(99x = 23\\)\n**Answer:** \\(\\frac{23}{99}\\)"
+ },
+ {
+  "ref": "EoC Q3 (vi)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(2.0\\overline{5}\\)",
+  "solution": "Let \\(x = 2.0\\overline{5}\\).\n\\(10x = 20.\\overline{5}\\) and \\(100x = 205.\\overline{5}\\)\nSubtract: \\(90x = 205 - 20 = 185\\)\n\\(x = \\frac{185}{90}\\)\n**Answer:** \\(\\frac{37}{18}\\)"
+ },
+ {
+  "ref": "EoC Q3 (vii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(2.12\\overline{5}\\)",
+  "solution": "Let \\(x = 2.12\\overline{5}\\).\n\\(100x = 212.\\overline{5}\\) and \\(1000x = 2125.\\overline{5}\\)\nSubtract: \\(900x = 2125 - 212 = 1913\\)\n**Answer:** \\(\\frac{1913}{900}\\)"
+ },
+ {
+  "ref": "EoC Q3 (viii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(3.12\\overline{5}\\)",
+  "solution": "Let \\(x = 3.12\\overline{5}\\).\n\\(100x = 312.\\overline{5}\\) and \\(1000x = 3125.\\overline{5}\\)\nSubtract: \\(900x = 3125 - 312 = 2813\\)\n**Answer:** \\(\\frac{2813}{900}\\)"
+ },
+ {
+  "ref": "EoC Q3 (ix)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "context": "Convert the following decimal number into the form \\(\\frac{p}{q}\\).",
+  "setLabel": "EoC Q3",
+  "stem": "\\(2.\\overline{1625}\\)",
+  "solution": "Let \\(x = 2.\\overline{1625}\\).\nFour digits repeat: \\(10000x = 21625.\\overline{1625}\\)\nSubtract: \\(9999x = 21625 - 2 = 21623\\)\n**Answer:** \\(\\frac{21623}{9999}\\)"
+ },
+ {
+  "ref": "EoC Q4 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "MODERATE",
+  "context": "Locate the following rational number on the number line.",
+  "setLabel": "EoC Q4",
+  "stem": "\\(0.532\\)",
+  "solution": "Zoom in one decimal place at a time.\nStep 1: 0.532 lies between 0 and 1. Cut this part into 10 equal pieces. It lies between 0.5 and 0.6.\nStep 2: cut the part from 0.5 to 0.6 into 10 equal pieces. It lies between 0.53 and 0.54.\nStep 3: cut the part from 0.53 to 0.54 into 10 equal pieces. Take the 2nd mark after 0.53.\n**Answer:** That mark is the point 0.532."
+ },
+ {
+  "ref": "EoC Q4 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "HARD",
+  "context": "Locate the following rational number on the number line.",
+  "setLabel": "EoC Q4",
+  "stem": "\\(1.1\\overline{5}\\)",
+  "solution": "First write it as a fraction. Let \\(x = 1.1\\overline{5}\\).\n\\(10x = 11.\\overline{5}\\) and \\(100x = 115.\\overline{5}\\), so \\(90x = 104\\).\n\\(x = \\frac{52}{45} = 1\\frac{7}{45}\\)\nSo the point lies between 1 and 2.\nCut the part from 1 to 2 into 45 equal pieces (first into 5 pieces, then each of these into 9).\nTake the 7th mark to the right of 1.\n**Answer:** That mark is the point \\(1.1\\overline{5} = \\frac{52}{45}\\)."
+ },
+ {
+  "ref": "EoC Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "EASY",
+  "stem": "Find 6 rational numbers between 3 and 4.",
+  "solution": "Write both numbers with denominator 10.\n\\(3 = \\frac{30}{10}\\) and \\(4 = \\frac{40}{10}\\)\nPick any six numerators between 30 and 40.\n**Answer:** \\(\\frac{31}{10}, \\frac{32}{10}, \\frac{33}{10}, \\frac{34}{10}, \\frac{35}{10}, \\frac{36}{10}\\) (other choices are also correct)."
+ },
+ {
+  "ref": "EoC Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "EASY",
+  "stem": "Find 5 rational numbers between \\(\\frac{2}{5}\\) and \\(\\frac{3}{5}\\).",
+  "solution": "There is no whole numerator between 2 and 3, so make the denominator bigger. Multiply top and bottom by 6.\n\\(\\frac{2}{5} = \\frac{12}{30}\\) and \\(\\frac{3}{5} = \\frac{18}{30}\\)\n**Answer:** \\(\\frac{13}{30}, \\frac{14}{30}, \\frac{15}{30}, \\frac{16}{30}, \\frac{17}{30}\\)"
+ },
+ {
+  "ref": "EoC Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "EASY",
+  "stem": "Find 5 rational numbers between \\(\\frac{1}{6}\\) and \\(\\frac{2}{5}\\).",
+  "solution": "The LCM of 6 and 5 is 30.\n\\(\\frac{1}{6} = \\frac{5}{30}\\) and \\(\\frac{2}{5} = \\frac{12}{30}\\)\nPick five numerators between 5 and 12.\n**Answer:** \\(\\frac{6}{30}, \\frac{7}{30}, \\frac{8}{30}, \\frac{9}{30}, \\frac{10}{30}\\)"
+ },
+ {
+  "ref": "EoC Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "MODERATE",
+  "stem": "If \\(\\frac{x}{3} + \\frac{x}{5} = \\frac{16}{15}\\), find the rational number \\(x\\).",
+  "solution": "The LCM of 3 and 5 is 15.\n\\(\\frac{5x}{15} + \\frac{3x}{15} = \\frac{16}{15}\\)\n\\(\\frac{8x}{15} = \\frac{16}{15}\\)\n\\(8x = 16\\)\nCheck: \\(\\frac{2}{3} + \\frac{2}{5} = \\frac{16}{15}\\).\n**Answer:** \\(x = 2\\)"
+ },
+ {
+  "ref": "EoC Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Let \\(a\\) and \\(b\\) be two non-zero rational numbers such that \\(a + \\frac{1}{b} = 0\\). Without assigning any numerical values, determine whether \\(ab\\) is positive or negative. Justify your answer.",
+  "solution": "We have \\(a + \\frac{1}{b} = 0\\).\nSo \\(a = -\\frac{1}{b}\\).\nMultiply both sides by \\(b\\), which is not 0: \\(ab = -1\\).\n\\(-1\\) is less than 0.\n**Answer:** \\(ab\\) is negative (it equals \\(-1\\))."
+ },
+ {
+  "ref": "EoC Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "HARD",
+  "stem": "A rational number has a terminating decimal expansion whose last non-zero digit occurs in the 4th decimal place. Show that such a number can be written in the form \\(\\frac{p}{10^4}\\), where \\(p\\) is an integer not divisible by 10. Is it necessary that the denominator of this rational number, when written in the lowest form, is divisible by \\(2^4\\) or \\(5^4\\)? Give reasons.",
+  "solution": "The number has nothing but zeros after the 4th decimal place. So multiplying it by \\(10^4\\) gives an integer \\(p\\). Hence the number is \\(\\frac{p}{10^4}\\).\nThe last digit of \\(p\\) is the digit in the 4th decimal place. It is not 0, so \\(p\\) is not divisible by 10.\nNow \\(10^4 = 2^4 \\times 5^4\\).\nSince \\(p\\) is not divisible by 10, it cannot be divisible by both 2 and 5.\nIf 2 does not divide \\(p\\), no factor 2 cancels, so \\(2^4\\) stays in the denominator.\nIf 5 does not divide \\(p\\), no factor 5 cancels, so \\(5^4\\) stays in the denominator.\nFor example, \\(0.0625 = \\frac{625}{10^4} = \\frac{1}{16}\\), and \\(16 = 2^4\\).\n**Answer:** Yes, the denominator in lowest form must be divisible by \\(2^4\\) or by \\(5^4\\)."
+ },
+ {
+  "ref": "EoC Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "EASY",
+  "stem": "Without performing division, determine whether the decimal expansion of \\(\\frac{18}{125}\\) is terminating or non-terminating. If it terminates, state the number of decimal places.",
+  "solution": "\\(\\frac{18}{125}\\) is in lowest terms and \\(125 = 5^3\\). The only prime factor is 5, so the decimal terminates.\nMake the denominator a power of 10:\n\\(\\frac{18}{125} = \\frac{18 \\times 8}{125 \\times 8} = \\frac{144}{1000} = 0.144\\)\n**Answer:** It terminates, with 3 decimal places."
+ },
+ {
+  "ref": "EoC Q12",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Decimal Expansions",
+  "difficulty": "MODERATE",
+  "stem": "A rational number in its lowest form has denominator \\(2^3 \\times 5\\). How many decimal places will its decimal expansion have? Explain your answer.",
+  "solution": "Let the number be \\(\\frac{p}{2^3 \\times 5}\\) in lowest form. So \\(p\\) is not divisible by 2 or by 5.\nMultiply top and bottom by \\(5^2\\): \\(\\frac{p \\times 25}{2^3 \\times 5^3} = \\frac{25p}{1000}\\)\nDividing by 1000 gives at most 3 decimal places.\n\\(25p\\) is odd, so it does not end in 0. So the 3rd decimal place is not 0.\nFor example, \\(\\frac{1}{40} = 0.025\\).\n**Answer:** Exactly 3 decimal places."
+ },
+ {
+  "ref": "EoC Q13",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "HARD",
+  "stem": "Let \\(a = \\frac{7}{12}\\) and \\(b = \\frac{5}{6}\\). Express both \\(a\\) and \\(b\\) in the form \\(\\frac{k_1}{m}\\) and \\(\\frac{k_2}{m}\\) where \\(k_1\\), \\(k_2\\) and \\(m\\) are integers and \\(k_2 - k_1 > 6\\). Using the same denominator \\(m\\), write exactly five distinct rational numbers lying between \\(a\\) and \\(b\\) keeping an integer numerator. Explain why the condition \\(k_2 - k_1 > n + 1\\) is necessary to find \\(n\\) such rational numbers between the two rational numbers \\(a\\) and \\(b\\) using this method.",
+  "solution": "With denominator 12 we get \\(\\frac{7}{12}\\) and \\(\\frac{10}{12}\\). The gap is only 3. So take \\(m = 36\\).\n\\(a = \\frac{21}{36}\\) and \\(b = \\frac{30}{36}\\), so \\(k_2 - k_1 = 9\\), which is more than 6.\nFive numbers in between: \\(\\frac{22}{36}, \\frac{23}{36}, \\frac{24}{36}, \\frac{25}{36}, \\frac{26}{36}\\).\nAbout the condition: the integers strictly between \\(k_1\\) and \\(k_2\\) are \\(k_1 + 1, \\ldots, k_2 - 1\\). There are \\(k_2 - k_1 - 1\\) of them.\nTo get \\(n\\) numbers we need \\(k_2 - k_1 - 1 \\ge n\\), that is, \\(k_2 - k_1 \\ge n + 1\\).\nSo the condition printed in the question, \\(k_2 - k_1 > n + 1\\), is stronger than needed. It is enough, but \\(k_2 - k_1 = n + 1\\) also works.\n**Answer:** \\(a = \\frac{21}{36}\\), \\(b = \\frac{30}{36}\\); five numbers are \\(\\frac{22}{36}\\) to \\(\\frac{26}{36}\\). What is really necessary is \\(k_2 - k_1 \\ge n + 1\\)."
+ },
+ {
+  "ref": "EoC Q14",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Operations on Rational Numbers",
+  "difficulty": "HARD",
+  "stem": "Three rational numbers \\(x, y, z\\) satisfy \\(x + y + z = 0\\) and \\(xy + yz + zx = 0\\). Show that all the rational numbers \\(x, y, z\\) must be simultaneously zero.",
+  "solution": "Use the identity for the square of three terms:\n\\((x + y + z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + zx)\\)\nPut in the given values:\n\\(0 = x^2 + y^2 + z^2 + 0\\)\nSo \\(x^2 + y^2 + z^2 = 0\\).\nA square is never negative. A sum of such squares is 0 only when each square is 0.\n**Answer:** \\(x = y = z = 0\\)."
+ },
+ {
+  "ref": "EoC Q15",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Rational Numbers on the Number Line",
+  "difficulty": "MODERATE",
+  "stem": "Show that the rational number \\(\\frac{(a + b)}{2}\\) lies between the rational numbers \\(a\\) and \\(b\\).",
+  "solution": "Let \\(a\\) and \\(b\\) be different, with \\(a < b\\).\nFind the gap between the average and \\(a\\): \\(\\frac{a + b}{2} - a = \\frac{b - a}{2}\\)\nFind the gap between \\(b\\) and the average: \\(b - \\frac{a + b}{2} = \\frac{b - a}{2}\\)\nSince \\(b > a\\), both gaps are positive.\nSo \\(a < \\frac{a + b}{2} < b\\). (If \\(a = b\\), the average is that same number.)\n**Answer:** \\(\\frac{a + b}{2}\\) lies between \\(a\\) and \\(b\\), exactly halfway."
+ },
+ {
+  "ref": "EoC Q16",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Irrational Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Find the lengths of the hypotenuses of all the right triangles in the figure, which is referred to as the square root spiral.",
+  "solution": "Use \\(\\text{hypotenuse}^2 = \\text{side}^2 + \\text{side}^2\\). Each hypotenuse is a side of the next triangle.\n1st triangle: \\(1^2 + 1^2 = 2\\), so the hypotenuse is \\(\\sqrt{2}\\).\n2nd triangle: \\((\\sqrt{2})^2 + 1^2 = 3\\), so it is \\(\\sqrt{3}\\).\n3rd triangle: \\((\\sqrt{3})^2 + 1^2 = 4\\), so it is \\(\\sqrt{4} = 2\\).\nEach time the number under the root goes up by 1. There are 10 triangles.\n**Answer:** \\(\\sqrt{2}, \\sqrt{3}, 2, \\sqrt{5}, \\sqrt{6}, \\sqrt{7}, \\sqrt{8}, 3, \\sqrt{10}, \\sqrt{11}\\) units."
+ }
+]
