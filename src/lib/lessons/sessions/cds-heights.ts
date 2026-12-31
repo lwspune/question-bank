@@ -86,7 +86,7 @@ export const CDS_HEIGHTS = chapter(
         q("d8247579-cd72-4f73-abae-c4af1099348e", { faster: r`$\frac{4h}{\sqrt3} = \frac{400}{1.732} \approx 231$.` }),
       ],
       exam: [
-        q("1c950da9-1ca6-45c9-b0b8-562bdd45a970", { faster: r`Try $45^\circ$ and $45^\circ$: height $\frac12$. Only $\frac{\tan\alpha\tan\beta}{\tan\alpha+\tan\beta}$ fits.` }),
+        q("1c950da9-1ca6-45c9-b0b8-562bdd45a970", { faster: r`Try $45^\circ$ and $30^\circ$: height about $0.37$. Only $\frac{\tan\alpha\tan\beta}{\tan\alpha+\tan\beta}$ fits.` }),
         q("aa5816ef-2962-4ffa-878f-cae0abd024ec", { faster: r`Try $\alpha = 45^\circ$: width $2h$. Only $h\sec\alpha\,\mathrm{cosec}\,\alpha$ gives it.` }),
         challenge("41bdce9e-ef9e-4b59-8982-3ef70a02c44f", { trap: "The far side of the river is the rest of 3000 m, not all of it." }),
       ],
@@ -106,7 +106,7 @@ export const CDS_HEIGHTS = chapter(
       basic: [
         ask("Two points", "From 4 m and 9 m from a pole the angles add to 90°. How high is the pole?", "6 m.", r`$h^2 = 4 \times 9$.`, after(sight("h", [[56, "left", "4"], [34, "left", "9"]]))),
         idea("Angles add to 90°", r`h^2 = pq`, ["p and q are the two ground distances.", "Because tan α × tan β = 1.", "The other way round: h² = pq means the angles add to 90°."], sight("h", [[60, "left", "p"], [30, "left", "q"]])),
-        q("5a39c272-1dd7-443f-8854-3792e9d971f2", after(sight("h", [[63, "left", "p"], [27, "left", "q"]]))),
+        q("5a39c272-1dd7-443f-8854-3792e9d971f2", after(sight("h", [[63, "left", "q"], [27, "left", "p"]]))),
         q("b7e32612-7c95-4b3f-9157-4561d1f80222", { faster: r`Try $x = 4$: $4 \times 9 = 36 = 6^2$.` }),
         q("0c31fc2b-6fed-4284-9195-471c214a8f52", { trap: "PB is 64 + 36, not 36." }, after(sight("80", [[51, "left", "64"], [39, "left", "100"]]))),
         q("1944db75-c3de-4216-920d-2b2bbc3e87d1", { trap: r`Heights multiply too: $h \times 2h = xy$.` }),

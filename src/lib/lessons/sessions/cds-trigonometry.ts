@@ -30,7 +30,7 @@ export const CDS_TRIGONOMETRY = chapter(
         ask("Half a turn", r`How many degrees is $\pi$ radians?`, "180°."),
       ],
       basic: [
-        ask("Two ramps", "Two ramps both rise at 30°. One is twice as long. Is height ÷ length the same?", "Yes, both are half.", "The angle fixes the ratio.", tri(30, "", "1", "2")),
+        ask("Two ramps", "Two ramps both rise at 30°. One is twice as long. Is height ÷ length the same?", "Yes, both are half.", "The angle fixes the ratio.", after(tri(30, "", "1", "2"))),
         idea("Three ratios", r`\sin\theta = \frac{\text{up}}{\text{slant}} \quad \cos\theta = \frac{\text{across}}{\text{slant}} \quad \tan\theta = \frac{\text{up}}{\text{across}}`, ["Up: opposite the angle. Slant: opposite the right angle.", "cosec, sec, cot are these turned over."], tri(35, "across", "up", "slant", "θ")),
         q("ef0f3b5d-3f50-4615-b362-2502b2d40802", after(tri(45, "1", "1", "√2"))),
         q("78de093c-2b5c-4537-b207-b5c3e0500011", tri(22.62, "12", "5", "13", "θ"), { faster: r`Either acute angle: add the two short sides, $\frac{5 + 12}{13}$.` }),
@@ -88,7 +88,6 @@ export const CDS_TRIGONOMETRY = chapter(
         q("08cbec55-8705-4e46-a334-68558d58d1a1", after(tri(45, "1", "1", "√2", "45°"))),
         q("1e3c4bb4-5bfe-4000-a35d-59327a4042ff", after(tri(30, "√3", "1", "2", "30°")), { trap: r`$A + B$ could be $120^\circ$, but then $A = 90^\circ$, which is not acute.` }),
         q("da0d7019-5d30-4fd5-828c-3894907c0fa8", after(tri(30, "√3", "1", "2", "30°"))),
-        q("8f2522f9-e821-4198-91c1-fc09b395a8be", after(angleTriangle(67.5, 45, { says: ["67.5°", "22.5°", "45°"] })), { faster: "Add all three brackets: they give A + B + C at once." }),
         q("ba4908fd-8bed-4cdc-90ea-f1eae526e26f", after(curve((d) => cos(d), 0, 180, [[0, "1"], [180, "−1"]])), { trap: "tan can be any number, so tan β = 20 is fine." }),
         challenge("b464ccbc-9c53-4387-be6e-7b926c588e86", { trap: "1 radian is about 57°. It also asks which are NOT correct." }),
       ],
@@ -256,7 +255,7 @@ export const CDS_TRIGONOMETRY = chapter(
         ask("Square it", r`$\sin\theta + \cos\theta = \frac75$. What is $\sin\theta\cos\theta$?`, r`$\frac{12}{25}$.`, r`$1 + 2p = \frac{49}{25}$.`, after(tri(36.87, "4", "3", "5", "θ"))),
         idea("One square", r`\sin\theta + \cos\theta = k \Rightarrow \sin\theta\cos\theta = \frac{k^2 - 1}{2}`, [r`$(\sin\theta - \cos\theta)^2 = 2 - k^2$.`, r`$\tan\theta + \cot\theta = \frac{1}{p}$, where $p = \sin\theta\cos\theta$.`, "Above 45°, sin − cos is positive."], curve((d) => sin(d) + cos(d), 0, 90, [[0, "1"], [45, "√2"], [90, "1"]])),
         q("83deb1d6-34b2-42ba-998a-704e9e240653", { faster: r`$(s + c)^2 + (s - c)^2 = 2$.` }),
-        q("bf8c6772-1830-4050-a716-cc946cfcd92f", after(tri(60, "1", "√3", "2", "θ")), { faster: r`It is $30^\circ$: $\tan + \cot = \sqrt3 + \frac{1}{\sqrt3}$.` }),
+        q("bf8c6772-1830-4050-a716-cc946cfcd92f", after(tri(60, "1", "√3", "2", "θ")), { faster: r`$30^\circ$ fits: $\tan + \cot = \sqrt3 + \frac{1}{\sqrt3}$.` }),
         q("6b9671f4-d561-4ef1-ad77-ce105a94812b", after(tri(35, "cos 35°", "sin 35°", "1", "35°")), { faster: r`$\cos 55^\circ = \sin 35^\circ$, so it is $\sin 35^\circ + \cos 35^\circ$.` }),
         q("e45248cd-842e-4efb-8801-1914079ff42f", after(tri(45, "1", "1", "√2", "45°")), { faster: r`$\sqrt2$ is the top value, so $\alpha = 45^\circ$.` }),
       ],
@@ -344,7 +343,7 @@ export const CDS_TRIGONOMETRY = chapter(
       exam: [
         idea("Make a square", r`8s - 4s^2 = 4 - 4(1 - s)^2`, ["Take s = sin θ.", "A square is never less than 0.", "Check that s can reach the value."], curve((d) => 8 * sin(d) - 4 * sin(d) ** 2, 0, 90, [[0, "0"], [90, "4"]])),
         q("3a22c7c2-c93f-48b7-ad81-954a0a688312", { trap: "12 adds 4 sin²θ. It must be taken away." }),
-        challenge("29da1131-c103-4d07-b888-868273f79851", after(angleTriangle(30, 30, { says: ["120°", "30°", "30°"] })), { faster: "Try C = 120°, A = B = 30°: tan A tan B is only ⅓." }),
+        challenge("29da1131-c103-4d07-b888-868273f79851", after(angleTriangle(30, 120, { says: ["30°", "30°", "120°"] })), { faster: "Try C = 120°, A = B = 30°: tan A tan B is only ⅓." }),
       ],
       close: [
         wrong("Least is the number alone", r`Least value of $5\cos\theta + 12$ is 12`, r`cos can be negative: $12 - 5 = 7$. In NDA practice, 37 in 100 chose 12.`, curve((d) => 5 * cos(d) + 12, 0, 360, [[180, "7"]])),

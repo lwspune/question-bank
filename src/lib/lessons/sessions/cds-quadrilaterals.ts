@@ -104,7 +104,7 @@ export const CDS_QUADRILATERALS = chapter(
         q("837442bd-8618-413d-866a-dca04b417493", after(trapezium(6, 10, 5, 2, [], { dashed: "AC BD", more: { O: cross(6, 10, 5, 2) } }))),
         q("29f365f9-cb21-4d9a-9e4c-ff548d99e8a0", after(trapezium(4, 8, 5, 2, [], { dashed: "AC BD", more: { P: cross(4, 8, 5, 2) } })), { faster: "Try x = 3: 4 : 8 and 5 : 10 are both 1 : 2." }),
         q("848bdd57-1033-4989-8f80-106dfb749028", after(trapezium(5, 9, 4, 2, [], { more: { E: [1, 2], F: [8, 2] }, lines: "EF", dashed: "AC BD" }))),
-        q("fa192897-7418-44ee-9d63-5480fbe0d90b", after(trapezium(6, 9, 5, 1.5, [], { dashed: "AC BD", more: { O: cross(6, 9, 5, 1.5) } })), { trap: "3 : 2 is for the sides. Areas need the square." }),
+        q("fa192897-7418-44ee-9d63-5480fbe0d90b", after(trapezium(9, 6, 5, -1.5, [], { dashed: "AC BD", more: { O: cross(9, 6, 5, -1.5) } })), { trap: "3 : 2 is for the sides. Areas need the square." }),
       ],
       build: [
         ask("Middle line", "The parallel sides are 6 and 10. How long is the line joining the middles of the other two sides?", "8.", "Half of 6 + 10.", after(trapezium(6, 10, 5, 2, ["6", "", "10"], { more: { E: [1, 2.5], F: [9, 2.5] }, lines: "EF" }))),
@@ -114,7 +114,7 @@ export const CDS_QUADRILATERALS = chapter(
         q("71d7c66b-24f1-456f-8651-dcb5bfdd22e9", after(parallelogram([], { more: { P: [6.5, 4], Q: [8.5, 2], R: [3.5, 0], S: [1.5, 2] }, lines: "PQ QR RS SP" })), { trap: "Each side of S is half a diagonal. Two of each make the full sum." }),
       ],
       exam: [
-        q("bba774cc-560f-4706-947b-f900c2f7d26e", after(quad([[2, 5], [8, 5], [13.33, 0], [0, 0]], [], { names: "ADCB", dashed: "AC BD", more: { O: cross(6, 13.33, 5, 2) } }))),
+        q("bba774cc-560f-4706-947b-f900c2f7d26e", after(quad([[2, 5], [8, 5], [10, 0], [0, 0]], [], { names: "ADCB", dashed: "AC BD", more: { O: cross(6, 10, 5, 2) } }))),
         q("f4f20939-69f7-4307-b216-548a6888389d", { faster: r`$r^2 = 25 \times 16$, so $r = 20$.` }),
         q("5c941b9a-a883-4081-bd5d-f0c644da2bb1", after(quad([[2, 6], [9, 7], [11, 0], [0, 1]], [], { dashed: "AC BD" }))),
         challenge("c04ba43d-4050-42cc-aeba-d7a71d1135c3", after(trapezium(5, 9, 4, 2))),
@@ -148,12 +148,12 @@ export const CDS_QUADRILATERALS = chapter(
         q("e96b619c-da18-4c3f-a784-adf6dbc2c360", after(quad([[0, 6], [0, 0], [8, 0], [11, 4]], [], { dashed: "AC", right: "ABC ACD" }))),
         q("d9e43f64-1172-48f5-90aa-bf5b19e72302", after(quad([[0, 3], [0, 0], [4, 0], [11.2, 9.6]], ["3", "4", "12", "13"], { dashed: "AC", right: "ABC ACD" }))),
         q("b45bbcf9-7e0f-4df3-a961-3b9920ecc3e0", { trap: "90° at B is not enough. Check the angle at D too." }),
-        q("99d6e4a6-53cd-4d40-aa89-35a17d126a52", after(inCircle({ A: 140, B: 40, C: 330, D: 220 }, ["AB", "BC", "CD", "DA", "AC", "BD"])), { trap: "15 comes from 24 × 5/8. Areas need the square." }),
+        q("99d6e4a6-53cd-4d40-aa89-35a17d126a52", after(inCircle({ A: 150, B: 30, C: 303, D: 237 }, ["AB", "BC", "CD", "DA", "AC", "BD"])), { trap: "15 comes from 24 × 5/8. Areas need the square." }),
       ],
       exam: [
-        q("7a84ce5e-8581-4de6-b50f-21d701707172", after(quad([[2, 6], [0, 0], [17, 2.5], [7.5, 8]], ["6", "18", "6", "10"], { dashed: "BD" })), { faster: "Two ranges: 4 to 16 and 12 to 24. Keep the overlap." }),
+        q("7a84ce5e-8581-4de6-b50f-21d701707172", after(quad([[3.49, 4.88], [0, 0], [18, 0], [13.44, 3.9]], ["6", "18", "6", "10"], { dashed: "BD" })), { faster: "Two ranges: 4 to 16 and 12 to 24. Keep the overlap." }),
         q("c94da1c6-bb08-4d40-be52-5f6468154215", after(inCircle({ A: 90, B: 210, C: 270, D: 330 }, ["AB", "BC", "CD", "DA", "AC", "BD"]))),
-        challenge("768fdd67-5fb6-4d8a-bfdf-9a290704d68c", after(inCircle({ A: 225, B: 315, C: 70, E: 110, D: [-1.072, 0.94] }, ["AB", "BC", "CD", "DA", "AE"]))),
+        challenge("768fdd67-5fb6-4d8a-bfdf-9a290704d68c", after(inCircle({ A: 225, B: 315, C: 30, E: 150, D: [-0.548, 0.5] }, ["AB", "BC", "CD", "DA", "AE"]))),
       ],
       close: [
         wrong("Which pair?", r`In a circle $\angle A + \angle B = 180^\circ$`, r`The opposite pair: $\angle A + \angle C = 180^\circ$.`, inCircle({ A: 150, B: 30, C: 320, D: 220 }, ["AB", "BC", "CD", "DA"])),

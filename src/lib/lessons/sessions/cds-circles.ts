@@ -78,7 +78,7 @@ export const CDS_CIRCLES = chapter(
         q("47b4cfa2-1b85-46e5-8726-fbc9eaae47b9", after(chords(5 / 13, 12 / 13, ["5", "12"], "same")), { trap: "Same side of the diameter: take away, 6 − 2.5." }),
         q("5b2673c0-5f66-44e9-9d1a-5bdb953bc095", after(chords(0.6, 0.8, ["12", "16"], "opposite")), { faster: "6, 8, 10 twice: the distances are 8 and 6." }),
         q("8a0c4669-7917-4d46-8040-30daa6154afb", after(chords(2 / Math.sqrt(29), 5 / Math.sqrt(29), ["4", "10"], "same"))),
-        q("1203c71a-c7ff-4638-b0a8-700c0266013e", after(inCircle({ A: 0, B: 180, C: deg(Math.asin(1 / 3)), D: -deg(Math.asin(1 / 3)), P: [Math.sqrt(8) / 3, 0] }, ["AB", "CD"], { hide: "P" }))),
+        q("1203c71a-c7ff-4638-b0a8-700c0266013e", after(inCircle({ A: 180, B: 0, C: deg(Math.asin(1 / 3)), D: -deg(Math.asin(1 / 3)), P: [Math.sqrt(8) / 3, 0] }, ["AB", "CD"], { hide: "P" }))),
       ],
       exam: [
         q("27472f08-27ae-4906-b0bb-deefd76204a8", after(chords(0.6, 0.8, ["60", "80"], "same")), { faster: "30, 40, 50: the distances 40 and 30 are 10 apart." }),
@@ -110,7 +110,7 @@ export const CDS_CIRCLES = chapter(
       build: [
         ask("Circle on three points", "A triangle has sides 6, 8 and 10. Where is the centre of the circle through its corners?", "At the middle of the side 10.", "It is a right triangle.", after(inCircle({ A: 180, B: 0, C: deg(Math.atan2(24, -7)) }, ["AB", "AC", "BC"], { right: ["ACB"], says: [["AB", "10"]] }))),
         idea("Circle through the corners", r`R = \frac{\text{long side}}{2}`, ["This is for a right triangle only.", "Three points on a line have no circle.", "Three other points have exactly one."], inCircle({ A: 180, B: 0, C: 70 }, ["AB", "AC", "BC"], { right: ["ACB"] })),
-        q("32407f42-c871-4508-8953-45572aa17254", after(inCircle({ A: 180, B: 0, C: 300, D: 120 }, ["AB", "CD", "AD", "AC", "CB", "BD"], { angles: [["OAD", "60°"]] })), { trap: "Angle APD is 60°. The question wants angle BPD." }),
+        q("32407f42-c871-4508-8953-45572aa17254", after(inCircle({ A: 180, B: 0, C: 300, D: 120, P: [-0.0001, 0.0001] }, ["AB", "CD", "AD", "AC", "CB", "BD"], { angles: [["PAD", "60°"]], hide: "O" })), { trap: "Angle APD is 60°. The question wants angle BPD." }),
         q("7d9db3ca-97d4-48ca-9f26-2d20ab8b0c0e", after(inCircle({ A: 210, B: 330, C: 90, D: 270 }, ["AB", "CA", "CB", "DA", "DB"], { angles: [["ACB", "60°"], ["ADB", "120°"]] })), { trap: "The small arc gives 120°, the big arc 60°. Read which is asked first." }),
         q("815de069-154d-4de2-8496-117fe3d39262", after(inCircle({ A: 180, B: 0, C: deg(Math.atan2(24, -7)) }, ["AB", "AC", "BC"], { says: [["AB", "15"]] })), { trap: "15 is the diameter. The radius is half of it." }),
         q("5e9120b1-eb29-4cef-8583-496424e114a5", after(inCircle({ A: 210, B: 330, C: 270 }, ["AB", "CA", "CB"]))),
@@ -141,7 +141,7 @@ export const CDS_CIRCLES = chapter(
         idea("Two tangents from a point", r`PT = \sqrt{OP^2 - r^2}`, ["Both tangents are equal.", "OP cuts the angle between them in half.", "Angle between tangents + centre angle = 180°."], tangents(60)),
         q("22044f2d-ae39-4203-abc5-dd55f75bd373", after(tangents(60, { at: "60°", radius: "3" })), { trap: "OP halves the 60°. Use 30°, not 60°." }),
         q("d1e83edb-a49a-41c9-a157-d4f125e13e7a", after(inCircle({ P: 270, Q: 342, R: 130, S: [-1, -1], T: [1.1, -1] }, ["ST", "PQ", "OP", "OQ", "RP", "RQ"], { angles: [["TPQ", "36°"]] })), { trap: "90° − 36° = 54° is the angle OPQ. The question wants POQ." }),
-        q("fa94d6f6-7839-4ce1-a104-97348cf19434", after(tangents(70, { at: "70°", centre: "?" })), { faster: "Angle MON = 180° − angle A." }),
+        q("fa94d6f6-7839-4ce1-a104-97348cf19434", after(inCircle({ A: [1 / Math.sin((35 * Math.PI) / 180), 0], M: 55, N: 305 }, ["AM", "AN", "OM", "ON"], { right: ["OMA", "ONA"], angles: [["MAN", "70°"], ["MON", "?"]] })), { faster: "Angle MON = 180° − angle A." }),
         q("ca02842f-937b-4641-af4c-19dd43604459", after(around([5, 4, 4, 8], ["9", "8", "12", "13"])), { faster: "9 + 12 = 8 + DA." }),
       ],
       build: [
@@ -149,11 +149,11 @@ export const CDS_CIRCLES = chapter(
         idea("The product rule", r`PA \times PB = PC \times PD = PT^2`, ["Both lengths start at P.", "PB goes to the far point.", "Inside the circle too: the two parts multiply."], inCircle({ A: 160, B: 340, C: 60, D: 250 }, ["AB", "CD"])),
         q("22f6100d-ece1-4724-86f1-f8f478834eb4", after(inCircle({ M: 233.13, N: 306.87, Q: [0, -0.6] }, ["MN", "OQ", "OM", "ON"], { right: ["OQN"] }))),
         q("d5134fd8-0682-47ec-9fbe-71885b473e7b", after(inCircle({ M: 233.13, N: 306.87, Q: [0, -0.6] }, ["MN", "OQ", "OM", "ON"], { right: ["OQN"], says: [["QO", "6"], ["OM", "10"]] }))),
-        q("f39dea31-aa97-4615-ab5b-fb6ded3f5d69", after(inCircle({ M: 233.13, N: 306.87, Q: [0, -0.6], P: [0, -5 / 3] }, ["MN", "PM", "PN", "OM", "OP"], { right: ["OMP"] })), { faster: r`$OM^2 = OQ \times OP$.` }),
+        q("f39dea31-aa97-4615-ab5b-fb6ded3f5d69", after(inCircle({ M: 233.13, N: 306.87, Q: [0, -0.6], P: [0, -5 / 3] }, ["MN", "PM", "PN", "OM", "OP"], { right: ["OMP"] })), { faster: r`Triangles $PMO$ and $MQO$ have the same shape: $PM = 10 \times 8 \div 6$.` }),
         q("2e842463-4a0f-4981-a255-d6b63bd9af19", after(inCircle({ P: [-1.5, 0], A: 180, B: 0, T: deg(Math.acos(-1 / 1.5)) }, ["PB", "PT"])), { trap: "PB is the whole line from P. Take away PA to get AB." }),
       ],
       exam: [
-        q("6da186ef-b547-4f96-bc3d-4035308d0adf", after(inCircle({ A: 233.13, B: 306.87, E: [-0.25, -0.6] }, ["AB", "OE", "OA"], { says: [["EO", "13"], ["OA", "20"]] })), { faster: r`Inside: $AE \times EB = r^2 - OE^2$.` }),
+        q("6da186ef-b547-4f96-bc3d-4035308d0adf", after(inCircle({ A: 233.13, B: 306.87, E: [-0.25, -0.6], C: [-0.0001, 0.0001] }, ["AB", "CE", "CA"], { says: [["EC", "13"], ["CA", "20"]], hide: "O" })), { faster: r`For a point inside: $AE \times EB = r^2 - CE^2$. Here $400 - 169$.` }),
         q("8cd09ce0-7e8e-4f3f-be5c-b6561f9e6d4e"),
         challenge("d02e8f9c-8d3b-4a51-bf2c-f87b6c26403b", after(inCircle({ A: 90, B: 225.2, C: 314.8 }, ["AB", "AC", "BC", "OA", "OB"], { says: [["OB", "13"]] }))),
       ],
