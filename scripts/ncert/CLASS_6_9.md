@@ -104,7 +104,7 @@ go, section by section, never all at the end:
   `EoC Q3 (ii)` end of chapter · `FiO 3.2 Q1` = the 2nd "Figure it Out" of Chapter 3, by order ·
   `IT p.14 Q1` a question inside the lesson, by printed page (Q1, Q2 run down that page,
   whatever box they sit in) · a named block takes its initials (`TDI Q1` Think, Draw and Infer) · `KC Q4` Keep the curiosity
-  alive · `QA Q4` Questions and activities · Science end set "Let Us Enhance Our Learning" is
+  alive · `QA Q4` Questions and activities · `BQ Q1` The Big Questions at the start (all IN) · Science end set "Let Us Enhance Our Learning" is
   `EoC`, and its "Exploratory Projects" `EP`. Several blocks of one kind share initials.
 - Four real rival options → `bucket: "exercise-mcq"`, `format: "mcq"`, `options`
   [{label,text}] A to D in PRINTED order, `answer`: the letter. Two or more right → `"msq"`,

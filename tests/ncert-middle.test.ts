@@ -33,6 +33,7 @@ describe("draftProblems", () => {
   });
   it("does not take \"figure out\" for a figure", () => {
     expect(draftProblems([q({ stem: "Can you figure out the cost? Figure it out." })], [])).toEqual([]);
+    expect(draftProblems([q({ stem: "Correct to 3 significant figures, find x." })], [])).toEqual([]);
     expect(draftProblems([q({ stem: "Look at the figure and find x." })], [])).toHaveLength(1);
   });
   it("catches a missing solution, a stray figure, a dash and talk about the book", () => {
