@@ -8450,7 +8450,7 @@ export type Database = {
       v_lessons: {
         Row: {
           chapter_id: string
-          checks: Json
+          checks: NonNullable<Json>
           dropped_at: string | null
           finished_at: string | null
           fix_id: string | null
@@ -8458,14 +8458,15 @@ export type Database = {
           ideas: string[] | null
           learnt_at: string | null
           minutes: number
-          practice: Json
+          practice: NonNullable<Json>
           recall_id: string | null
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapter_id: string
-          checks: Json
+          checks: NonNullable<Json>
           dropped_at?: string | null
           finished_at?: string | null
           fix_id?: string | null
@@ -8473,14 +8474,14 @@ export type Database = {
           ideas?: string[] | null
           learnt_at?: string | null
           minutes: number
-          practice?: Json
+          practice?: NonNullable<Json>
           recall_id?: string | null
           started_at?: string
           user_id: string
         }
         Update: {
           chapter_id?: string
-          checks?: Json
+          checks?: NonNullable<Json>
           dropped_at?: string | null
           finished_at?: string | null
           fix_id?: string | null
@@ -8488,7 +8489,7 @@ export type Database = {
           ideas?: string[] | null
           learnt_at?: string | null
           minutes?: number
-          practice?: Json
+          practice?: NonNullable<Json>
           recall_id?: string | null
           started_at?: string
           user_id?: string
@@ -8505,7 +8506,21 @@ export type Database = {
             foreignKeyName: "v_lessons_fix_id_fkey"
             columns: ["fix_id"]
             isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_lessons_fix_id_fkey"
+            columns: ["fix_id"]
+            isOneToOne: false
             referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_lessons_recall_id_fkey"
+            columns: ["recall_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
             referencedColumns: ["id"]
           },
           {
@@ -8609,6 +8624,147 @@ export type Database = {
             columns: ["similar_question_id"]
             isOneToOne: false
             referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_plus_events: {
+        Row: {
+          correct: boolean | null
+          created_at: string
+          id: number
+          kind: string
+          label: string | null
+          lesson_id: string
+          note: string | null
+          reason: string | null
+          ref: string
+          seconds: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          correct?: boolean | null
+          created_at?: string
+          id?: never
+          kind: string
+          label?: string | null
+          lesson_id: string
+          note?: string | null
+          reason?: string | null
+          ref: string
+          seconds?: number | null
+          user_id: string
+        }
+        Update: {
+          correct?: boolean | null
+          created_at?: string
+          id?: never
+          kind?: string
+          label?: string | null
+          lesson_id?: string
+          note?: string | null
+          reason?: string | null
+          ref?: string
+          seconds?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "v_plus_events_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "v_plus_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_plus_lessons: {
+        Row: {
+          chapter_id: string
+          checks: NonNullable<Json>
+          dropped_at: string | null
+          finished_at: string | null
+          gap: string | null
+          id: string
+          idea: string
+          planned_at: string | null
+          questions: string[]
+          recall: NonNullable<Json>
+          started_at: string
+          taught_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_id: string
+          checks?: NonNullable<Json>
+          dropped_at?: string | null
+          finished_at?: string | null
+          gap?: string | null
+          id?: string
+          idea: string
+          planned_at?: string | null
+          questions?: string[]
+          recall?: NonNullable<Json>
+          started_at?: string
+          taught_at?: string | null
+          user_id: string
+        }
+        Update: {
+          chapter_id?: string
+          checks?: NonNullable<Json>
+          dropped_at?: string | null
+          finished_at?: string | null
+          gap?: string | null
+          id?: string
+          idea?: string
+          planned_at?: string | null
+          questions?: string[]
+          recall?: NonNullable<Json>
+          started_at?: string
+          taught_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "v_plus_lessons_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "chapters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_plus_members: {
+        Row: {
+          active: boolean
+          created_at: string
+          exam_id: string
+          subjects: string[]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          exam_id: string
+          subjects: string[]
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          exam_id?: string
+          subjects?: string[]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "v_plus_members_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
             referencedColumns: ["id"]
           },
         ]
@@ -9405,6 +9561,25 @@ export type Database = {
           check_id: string
           question_id: string
           used: number
+        }[]
+      }
+      get_v_plus_catalog: { Args: { p_exam: string }; Returns: Json }
+      get_v_plus_fresh: {
+        Args: { p_exam: string; p_ideas: string[]; p_user: string }
+        Returns: {
+          difficulty: string
+          idea: string
+          question_id: string
+        }[]
+      }
+      get_v_plus_history: {
+        Args: { p_exam: string; p_user: string }
+        Returns: Json
+      }
+      get_v_plus_hosts: {
+        Args: { p_exam: string; p_idea: string; p_user: string }
+        Returns: {
+          question_id: string
         }[]
       }
       grant_creator_pass: {
