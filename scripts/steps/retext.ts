@@ -77,7 +77,7 @@ async function exportSets() {
   const bank = new Map<string, SharedCheck>(
     bankRows.map((b) => [b.id, { id: b.id, kind: b.kind, concept: b.concept, conceptName: b.concept_name, question: b.question, options: b.options, right: b.right_option }])
   );
-  const picked = rows.filter((r) => !done.has(r.id) && (asks ? unseenChecks(r.steps, bank).length > 0 : unsaid ? unsaidAnswers(r.steps, (r.steps as StoredStepSet).steps.map((s) => s.text), bank).length > 0 : thin(r)));
+  const picked = rows.filter((r) => !done.has(r.id) && (asks ? unseenChecks(r.steps, bank, `${r.text} ${r.context ?? ""} ${(r.options ?? []).map((o: { text: string }) => o.text).join(" ")}`).length > 0 : unsaid ? unsaidAnswers(r.steps, (r.steps as StoredStepSet).steps.map((s) => s.text), bank).length > 0 : thin(r)));
   mkdirSync(dir, { recursive: true });
   let n = 0;
   for (let i = 0; i < picked.length; i += size) {
@@ -96,7 +96,7 @@ async function exportSets() {
         },
       });
       return {
-        id: r.id, chapter: r.chapter, ...(asks ? { look: unseenChecks(r.steps, bank) } : {}), context: r.context ?? undefined, text: r.text,
+        id: r.id, chapter: r.chapter, ...(asks ? { look: unseenChecks(r.steps, bank, `${r.text} ${r.context ?? ""} ${(r.options ?? []).map((o: { text: string }) => o.text).join(" ")}`) } : {}), context: r.context ?? undefined, text: r.text,
         options: key ? r.options.map((o: { label: string; text: string }) => `(${o.label}) ${o.text}`) : undefined,
         answer: key ? `(${key.label}) ${key.text}` : num !== null ? `${num}` : undefined,
         solution: ends ? undefined : r.solution,
@@ -142,7 +142,7 @@ function checked() {
       const silent = unsaidAnswers(m.set, texts, banks).filter((k) => !late.includes(k));
       if (silent.length && !quiet) console.log(`${nnn} ${m.id.slice(0, 8)} ANSWER NOT SAID? step ${silent.join(", ")}`);
       const next = retextSet(m.set, texts, asks[m.id])!;
-      const unseen = unseenChecks(next, banks);
+      const unseen = unseenChecks(next, banks, [m.ctx.stem, m.ctx.context ?? "", ...m.ctx.options].join(" "));
       if (unseen.length && !quiet) console.log(`${nnn} ${m.id.slice(0, 8)} CHECK POINTS BACK? step ${unseen.join(", ")}`);
       const checkText = m.set.steps.flatMap((s) => { const c = isSharedRef(s.check) ? banks.get(s.check.use) : s.check; return c ? [c.question, ...c.options.map((o) => o.text)] : []; });
       const fresh = newNumbers(texts, [m.ctx.stem, m.ctx.context ?? "", m.ctx.solution, ...m.ctx.options, ...m.set.steps.map((s) => s.text), ...checkText]);

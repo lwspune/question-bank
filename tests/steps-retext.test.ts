@@ -97,6 +97,16 @@ describe("pointsBack", () => {
 describe("rewording a check's question", () => {
   const set: StoredStepSet = { steps: [old.steps[0], { ...old.steps[1], check: { ...own, question: "Its square is" } }, old.steps[2]] };
   it("names the checks that point at something", () => expect(unseenChecks(set, ctx.bank)).toEqual([2]));
+  it("names a first check that leans on working nobody has seen", () => {
+    const first = (question: string): StoredStepSet => ({ steps: [{ text: "x", check: { ...own, question } }, old.steps[1], old.steps[2]] });
+    for (const q of ["So \\(v\\) is", "What is the top?", "What is \\(f_m\\) here?", "\\(\\beta\\) ="]) expect(unseenChecks(first(q), ctx.bank, ctx.stem), q).toEqual([1]);
+    for (const q of ["What is the kinetic energy of a 2 kg body?", "The energy of a photon of wavelength \\(\\lambda\\) is", "What is \\(3^2\\)?"]) expect(unseenChecks(first(q), ctx.bank, ctx.stem), q).toEqual([]);
+  });
+  it("puts another check in place of one that belongs to no part of the question", () => {
+    const other = { ...own, question: "What is \\(3^2\\)?" };
+    expect(retextSet(old, GOOD, { "1": other })!.steps[0].check).toEqual(other);
+    expect(retextProblems(old, GOOD, ctx, { "1": other })).toEqual([]);
+  });
   it("changes the question alone, and keeps the options", () => {
     const next = retextSet(set, GOOD, { "2": "The square of the speed is" })!;
     expect(next.steps[1].check).toEqual({ ...own, question: "The square of the speed is" });

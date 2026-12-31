@@ -19,8 +19,9 @@ export type RetextContext = {
   bank: Map<string, SharedCheck>;
 };
 
-/** New questions for checks, by step number from 1. Only the question changes: options, their order and the answer stay. */
-export type Asks = Readonly<Record<string, string>>;
+/** New questions for checks, by step number from 1. Only the question changes: options, their order and the answer stay.
+ *  A whole check stands in for one that was attached to the wrong question (main session only). */
+export type Asks = Readonly<Record<string, string | StepCheck>>;
 
 /** The stored set with new words, or null when the number of steps differs. */
 export function retextSet(old: StoredStepSet, texts: readonly string[], asks: Asks = {}): StoredStepSet | null {
@@ -28,7 +29,8 @@ export function retextSet(old: StoredStepSet, texts: readonly string[], asks: As
   return {
     steps: old.steps.map((s, i) => {
       const question = asks[String(i + 1)];
-      return { text: texts[i], check: question !== undefined && s.check && !isSharedRef(s.check) ? { ...s.check, question } : s.check };
+      if (typeof question === "object" && s.check) return { text: texts[i], check: question };
+      return { text: texts[i], check: typeof question === "string" && s.check && !isSharedRef(s.check) ? { ...s.check, question } : s.check };
     }),
   };
 }
@@ -37,6 +39,7 @@ const askProblems = (old: StoredStepSet, asks: Asks): string[] =>
   Object.entries(asks).flatMap(([n, q]) => {
     const c = old.steps[Number(n) - 1]?.check;
     if (!c) return [`step ${n}: no check to reword`];
+    if (typeof q === "object") return [];
     if (isSharedRef(c)) return [`step ${n}: a shared check, other questions use it`];
     const out = solutionProblems(q);
     if (bare(q).includes(bare(c.options[c.right].text))) out.push("the question gives its answer");
@@ -129,11 +132,20 @@ const POINTS = [
 /** Does a check's question speak of something it does not name ("Its molar mass is")? A hint: the step before may name it. */
 export const pointsBack = (question: string): boolean => POINTS.some((p) => p.test(question.trim()));
 
-/** Steps (from 1) whose check points at something unnamed. */
-export function unseenChecks(set: StoredStepSet, bank: ReadonlyMap<string, SharedCheck>): number[] {
+const symbols = (t: string): Set<string> =>
+  new Set(t.replace(/\\(?:text|mathrm|operatorname)\{[^}]*\}/g, " ").match(/\\(?:alpha|beta|gamma|delta|theta|phi|lambda|mu|omega|rho|sigma|epsilon|tau|eta)\b|(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])/g) ?? []);
+
+/** A first check, before any step, that leans on working: "So x is", "the top", or a short one on a symbol the question lacks. */
+const leansOnWorking = (question: string, stem: string): boolean =>
+  /^(?:so|then|thus|hence|now|and)\b/i.test(question) ||
+  /\bhere\b|\bthe (?:top|bottom)\b/i.test(question) ||
+  (question.length < 40 && [...symbols(question)].some((x) => !/^[adeiCfI]$/.test(x) && !symbols(stem).has(x)));
+
+/** Steps (from 1) whose check points at something unnamed. With the stem, also a first check that leans on unseen working. */
+export function unseenChecks(set: StoredStepSet, bank: ReadonlyMap<string, SharedCheck>, stem?: string): number[] {
   return set.steps.flatMap((s, i) => {
     const c = isSharedRef(s.check) ? bank.get(s.check.use) : s.check;
-    return c && pointsBack(c.question) ? [i + 1] : [];
+    return c && (pointsBack(c.question) || (i === 0 && stem !== undefined && !isSharedRef(s.check) && leansOnWorking(c.question, stem))) ? [i + 1] : [];
   });
 }
 
