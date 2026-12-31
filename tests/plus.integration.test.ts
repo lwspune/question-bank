@@ -7,6 +7,7 @@ import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { solutionHash } from "@/lib/chat/boardAnswer";
+import { mustSignIn, SIGN_IN_TEST_TIMEOUT_MS } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
 
 const session = vi.hoisted(() => ({ user: null as { id: string; email: string } | null }));
@@ -152,13 +153,13 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
   it("keeps its tables and reads from the public and from the student", async () => {
     const make = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
     const signed = make();
-    expect((await signed.auth.signInWithPassword({ email, password: `Pw-${STAMP}-plus` })).error).toBeNull();
+    await mustSignIn("v+ student", signed, { email, password: `Pw-${STAMP}-plus` });
     for (const c of [make(), signed]) {
       for (const t of ["v_plus_members", "v_plus_lessons", "v_plus_events"]) expect((await c.from(t).select("*").limit(1)).error).not.toBeNull();
       expect((await c.rpc("get_v_plus_history", { p_user: member.userId, p_exam: member.examId })).error).not.toBeNull();
       expect((await c.rpc("get_v_plus_fresh", { p_user: member.userId, p_exam: member.examId, p_ideas: [] })).error).not.toBeNull();
     }
-  });
+  }, SIGN_IN_TEST_TIMEOUT_MS);
 
   it("reads the student's own answers into a belief", async () => {
     const rows = await belief();

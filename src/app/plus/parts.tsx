@@ -205,7 +205,7 @@ export function QuestionPart({
                     "flex min-h-[3.25rem] w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                     canPick && !wrong && "hover:bg-accent/50",
                     pending === o.label && "border-brand bg-brand/5",
-                    isKey && "border-emerald-600 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950/30",
+                    isKey && "border-result-right bg-result-right/10",
                     ((!canPick && !isKey) || wrong) && pending !== o.label && "opacity-60"
                   )}
                 >
@@ -218,7 +218,7 @@ export function QuestionPart({
                     )}
                   </span>
                   {pending === o.label && <Loader2 className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-brand-accent" aria-hidden />}
-                  {isKey && <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-label="Right answer" />}
+                  {isKey && <Check className="mt-0.5 h-5 w-5 shrink-0 text-result-right" aria-label="Right answer" />}
                   {wrong && <X className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-label="You tried this" />}
                 </button>
               </li>
