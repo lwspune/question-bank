@@ -15,6 +15,14 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-31 (third) — V knows the question on the student's screen. Branch `feat/v-knows-question`, migration 0400.**
+
+- **Why.** Students answer a question, open V and type "why did I get it wrong?". V was told the page's address and nothing else, so it could not know which question. In the 28 days before, 3,376 students got a question wrong and 1.3% of wrong answers were asked about in V within an hour.
+- **Offered, never assumed.** The first idea opened V straight onto the question. The owner turned it down: students open V for other things too, and at most a third of messages sent within 10 minutes of an answer are about a question. So opening V adds one button, and only a message about the question brings it in.
+- **Code decides, not the AI.** `screenPlan` reads the message with plain rules, so it costs nothing and is tested. The AI gets the question's id as a hint only when the rules leave the message alone.
+- **The tab remembers, not the server.** The last answer is in sessionStorage. Reading it from `user_activity` would have added a query to every V open, and would have named a question answered on another device.
+- **Deploy order.** `readChatSettings` selects `knows_screen`, and a failed read turns V's AI off for everyone, so 0400 goes to production before the deploy.
+
 **2026-12-31 (second) — CBSE Classes 6 to 9 from NCERT's new books. Branch `feat/cbse-6-9`, no migration.**
 
 - **What it is.** 167 chapters of NCERT's new-syllabus books: Class 6 (36 chapters, 1,806 q), Class 7 (47, 2,548), Class 8 (42, 2,218), Class 9 (42, 2,404). 8,976 questions, 1,182 figures. Class 5 is out: it has no Science or Social Science book. Owner: questions only, no notes, revision sheets or chapter tests; paid like the other exams.

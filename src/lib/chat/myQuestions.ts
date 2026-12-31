@@ -26,10 +26,13 @@ export type RecentActivity = {
   at: string;
   /** question_practiced only: right or wrong when an option was picked, absent when the answer was just shown. */
   correct?: boolean;
+  /** The option picked, when one was. */
+  chose?: string;
 };
 
-export type RecentEntry = { id: string; at: string; outcome: "right" | "wrong" | "seen"; saved: boolean };
-export type RecentQuestion = RecentEntry & { snippet: string; where: string };
+export type RecentEntry = { id: string; at: string; outcome: "right" | "wrong" | "seen"; saved: boolean; chose?: string };
+/** `stem`: the snippet with its maths written out, for V's list to pick from (lib/chat/onScreen). */
+export type RecentQuestion = RecentEntry & { snippet: string; stem?: string; where: string };
 
 export type SaveResult = { kind: "saved" } | { kind: "limit"; message: string } | { kind: "missing" };
 
@@ -50,6 +53,8 @@ export function recentQuestionList(acts: readonly RecentActivity[], max = RECENT
   for (const a of acts) {
     const e = byId.get(a.questionId) ?? { id: a.questionId, at: a.at, outcome: "seen" as const, saved: false };
     if (a.at > e.at) e.at = a.at;
+    // Newest first in practice: the latest pick is the one they mean.
+    if (a.chose && !e.chose) e.chose = a.chose;
     if (a.kind === "question_bookmarked") e.saved = true;
     if (a.kind === "answer_wrong" || a.correct === false) e.outcome = "wrong";
     else if (a.correct === true && e.outcome === "seen") e.outcome = "right";

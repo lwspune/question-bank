@@ -965,6 +965,27 @@ describe("parseClientEvent - V's ask-first question", () => {
   });
 });
 
+// V knows what is on the screen (2026-12-31, experiment v-knows-screen): per step, question and day.
+describe("parseClientEvent - V knows the screen", () => {
+  const Q = "11111111-1111-4111-8111-111111111111";
+  it("keeps each step once per question and day", () => {
+    for (const action of ["shown", "tap", "typed", "ask", "yes", "different", "other", "not_this", "picked", "none"]) {
+      expect(parseClientEvent({ kind: "surface_viewed", surface: "v_screen", action, questionId: Q }, "u1", NOW)).toEqual({
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_screen", action, questionId: Q },
+          dedupeKey: `view:v_screen:${action}:${Q}:u1:2026-09-27`,
+        },
+      });
+    }
+  });
+  it("refuses an unknown step or a bad question id", () => {
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "v_screen", action: "maybe", questionId: Q }, "u1", NOW).ok).toBe(false);
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "v_screen", action: "tap", questionId: "x" }, "u1", NOW).ok).toBe(false);
+  });
+});
+
 // V's basics check (2026-12-30, experiment v-basics-check): per step, question and day.
 describe("parseClientEvent - V's basics check", () => {
   const Q = "11111111-1111-4111-8111-111111111111";

@@ -17,7 +17,7 @@ const FOLD_CHARS = 220;
  * options, the student's pick marked. Never the answer: /api/chat/question
  * does not send one.
  */
-export default function VAskedCard({ asked, onLoaded }: { asked: AskedCard; onLoaded?: () => void }) {
+export default function VAskedCard({ asked, onLoaded, heading }: { asked: AskedCard; onLoaded?: () => void; /** V shows it (lib/chat/onScreen): on V's side, under this line. */ heading?: string }) {
   const [q, setQ] = useState<CardQuestion | null>(null);
   const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -41,15 +41,16 @@ export default function VAskedCard({ asked, onLoaded }: { asked: AskedCard; onLo
   }, [q]);
 
   if (failed) return null;
-  if (!q) return <div className="mb-1.5 ml-auto h-16 w-full max-w-[85%] animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
+  const side = heading ? "mr-auto" : "ml-auto";
+  if (!q) return <div className={`mb-1.5 ${side} h-16 w-full max-w-[85%] animate-pulse rounded-xl border bg-muted/40`} aria-hidden />;
 
   const chose = "questionId" in asked ? asked.chose : null;
   const long = (q.context?.length ?? 0) + q.text.length > FOLD_CHARS || !!q.imageUrl;
   const folded = long && !open;
 
   return (
-    <div className="mb-1.5 ml-auto w-full max-w-[85%] space-y-2 rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label="The question you asked about">
-      <p className="text-xs font-medium text-muted-foreground">Your question · {q.where}</p>
+    <div className={`mb-1.5 ${side} w-full max-w-[85%] space-y-2 rounded-xl border bg-card p-3 text-sm shadow-sm`} aria-label={heading ?? "The question you asked about"}>
+      <p className="text-xs font-medium text-muted-foreground">{heading ?? "Your question"} · {q.where}</p>
       <div className={folded ? "line-clamp-4" : "space-y-2"}>
         {q.context && (
           <div className="whitespace-pre-wrap font-serif text-muted-foreground">

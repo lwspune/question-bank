@@ -39,6 +39,11 @@ describe("recentQuestionList", () => {
     ]);
   });
 
+  it("keeps the latest option picked, for V's list of questions to choose from (2026-12-31)", () => {
+    const list = recentQuestionList([{ ...act(A, "question_practiced", 1, false), chose: "C" }, { ...act(A, "answer_wrong", 9), chose: "B" }]);
+    expect(list[0].chose).toBe("C");
+  });
+
   it("keeps at most the asked number", () => {
     expect(recentQuestionList([act(A, "question_practiced", 3), act(B, "question_practiced", 2), act(C, "question_practiced", 1)], 2).map((q) => q.id)).toEqual([C, B]);
   });

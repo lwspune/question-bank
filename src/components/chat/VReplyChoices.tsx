@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import { MESSAGE_IN, REPLY_CHOICE } from "./chatStyles";
 
-export type ReplyChoice = { key: string; text: string; onTap: () => void; disabled?: boolean; aria?: string };
+export type ReplyChoice = { key: string; text: ReactNode; onTap: () => void; disabled?: boolean; aria?: string };
 
 export default function VReplyChoices({ label, choices, children }: { label: string; choices: ReplyChoice[]; /** A quiet link under them, such as Forget this. */ children?: ReactNode }) {
   return (

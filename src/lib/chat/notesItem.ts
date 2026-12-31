@@ -65,6 +65,37 @@ export function notesDataKeys(chapters: readonly { subjectRoute: string; chapter
   return [...new Set(chapters.map((c) => `${c.subjectRoute}/${c.chapterSlug}`))];
 }
 
+/**
+ * Whether a message typed on a notes page is about the page itself, so its text goes to V (0400,
+ * 2026-12-31): "summarise this", "explain this topic", "isko samjhao". Without it V is told only the
+ * topic and its concepts, which is all most messages need.
+ */
+export function asksAboutPage(message: string): boolean {
+  const m = message.toLowerCase();
+  if (/\b(summar\w*|short notes?|key points?|main points?|important points?|sum (it |this )?up|in short|recap|saransh|sankshep)\b|सारांश|संक्षेप|थोडक्यात/.test(m)) return true;
+  if (/\b(this|the|above|is|iss|ye|yeh)\b[^.?!]{0,30}\b(page|topic|chapter|notes?|lesson|concept|formulas?|formulae|table|part)\b/.test(m)) return true;
+  if (/(इस|यह|हा|हे|ह्या|या) ?(पेज|पान|विषय|टॉपिक|अध्याय|धडा|भाग)/.test(m)) return true;
+  return /^\W*(please |pls |can you |could you )*(explain|teach|simplify|clarify|tell me|samjhao|isko|ise|ye|yeh)( me)?( (this|it|that|samjhao|samjha do|batao|kya hai))*( to me)?( (please|pls|simply|in simple (words|terms|language)|in (hindi|marathi|english|hinglish)))*\W*$/.test(m);
+}
+
+const PAGE_TEXT_MAX = 6000;
+
+/** One concept as the page teaches it: the idea, the statement, and its formula or table. */
+function conceptText(c: Concept): string {
+  const lines = [`${plain(c.name)}: ${plain(c.intuition)}`, plain(c.definition)];
+  if (c.kind === "formula" && c.formula) lines.push(`${plain(c.formula.label)}: \\(${c.formula.latex}\\)`);
+  if (c.kind === "reference") lines.push([c.table.columns.join(" | "), ...c.table.rows.map((r) => r.cells.map(plain).join(" | "))].join("\n"));
+  return lines.join("\n");
+}
+
+/** The notes topic on the student's page, for V: what it covers, and its text when they ask about it. */
+export function notesPageBrief(note: SubtopicNote, where: { chapter: string | null; full: boolean }): string {
+  const about = `Their page is the notes topic "${plain(note.title)}"${where.chapter ? ` in the chapter ${where.chapter}` : ""}. It teaches: ${note.concepts.map((c) => plain(c.name)).join("; ")}. "This", "this page" or "this topic" means it. Never say you cannot see their page.`;
+  if (!where.full) return about;
+  const body = note.concepts.map(conceptText).join("\n\n");
+  return `${about} Answer from its text below, in short words, without copying it out.\nTHE PAGE\n${body.length > PAGE_TEXT_MAX ? `${body.slice(0, PAGE_TEXT_MAX)}... (the rest is on the page)` : body}`;
+}
+
 const plain = (s: string) => s.replace(/\*\*/g, "").trim();
 const letter = (i: number) => String.fromCharCode(65 + i);
 

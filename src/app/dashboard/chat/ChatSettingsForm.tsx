@@ -29,6 +29,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [checkAsItGoes, setCheckAsItGoes] = useState(initial.checkAsItGoes);
   const [stepByStep, setStepByStep] = useState(initial.stepByStep);
   const [basicsCheck, setBasicsCheck] = useState(initial.basicsCheck);
+  const [knowsScreen, setKnowsScreen] = useState(initial.knowsScreen);
   const [featurePreviews, setFeaturePreviews] = useState(initial.featurePreviews);
   const [studentBrief, setStudentBrief] = useState<StudentBriefMode>(initial.studentBrief);
   const [comeBack, setComeBack] = useState<ComeBackMode>(initial.comeBack);
@@ -61,6 +62,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           checkAsItGoes,
           stepByStep,
           basicsCheck,
+          knowsScreen,
           featurePreviews,
           studentBrief,
           comeBack,
@@ -90,6 +92,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setCheckAsItGoes(json.settings.checkAsItGoes);
       setStepByStep(json.settings.stepByStep);
       setBasicsCheck(json.settings.basicsCheck);
+      setKnowsScreen(json.settings.knowsScreen);
       setFeaturePreviews(json.settings.featurePreviews);
       setStudentBrief(json.settings.studentBrief);
       setComeBack(json.settings.comeBack);
@@ -342,6 +345,24 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             question, names the topic to learn, then explains. Missed ideas are listed on Home until they are right on
             two different days. Only where a question has stored steps. After two Not now in a row V stops asking for a
             week. No extra AI call. Needs explanations, How did you get it? and Step by step on.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={knowsScreen}
+          onChange={(e) => setKnowsScreen(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          V knows what is on the screen
+          <span className="block text-xs text-muted-foreground">
+            Opened within 3 minutes of an answer, V offers &quot;Ask about the question I just answered&quot;. A typed
+            &quot;Why did I get it wrong?&quot; is answered about that question, an unclear message asks &quot;Is this
+            what you are trying to look for?&quot;, and on a notes page V is told the topic it shows. Signed in only for
+            questions. No extra AI call. Needs explanations on.
           </span>
         </span>
       </label>

@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import type { SubtopicNote } from "@/app/notes/_types";
-import { notesItemBrief, notesPageOf, notesPasteBrief, notesRefKey, parseNotesItemRef, parseNotesRefKey } from "@/lib/chat/notesItem";
+import { asksAboutPage, notesItemBrief, notesPageBrief, notesPageOf, notesPasteBrief, notesRefKey, parseNotesItemRef, parseNotesRefKey } from "@/lib/chat/notesItem";
 import { CDSEN_SYN_METHOD_NOTE } from "@/app/notes/cds-english/vocabulary/_data/syn-method";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { NOTES_DATA_KEYS } from "@/lib/chat/notesData.generated";
@@ -17,6 +17,47 @@ import { notesDataKeys } from "@/lib/chat/notesItem";
 import { collectImports } from "../scripts/lib/importGraph";
 
 const REPO = path.resolve(__dirname, "..");
+
+// V knows what is on the screen (2026-12-31, migration 0400): on a notes page V is told the topic it
+// shows, and gets its text only when the message is about the page.
+describe("asksAboutPage", () => {
+  it.each(["Can you summarise this?", "summary please", "explain this topic", "explain this", "what is this chapter about", "short notes", "isko samjhao", "explain this in hindi", "key points", "इस पेज का सारांश"])(
+    "about the page: %s",
+    (m) => expect(asksAboutPage(m)).toBe(true)
+  );
+  it.each(["hi", "Give me the 2024 physics paper", "what is the price of the pass", "how many marks do I need", "explain Newton's laws", "thanks"])(
+    "not about the page: %s",
+    (m) => expect(asksAboutPage(m)).toBe(false)
+  );
+});
+
+describe("notesPageBrief", () => {
+  const note = {
+    title: "Mean",
+    concepts: [
+      { kind: "formula", slug: "am", name: "Arithmetic Mean", intuition: "The **balance** point.", definition: "Sum over count.", formula: { label: "Mean", latex: "\\bar{x}=\\frac{\\sum x}{n}" } },
+      { kind: "reference", slug: "units", name: "Units", intuition: "Look up.", definition: "A table.", table: { columns: ["A", "B"], rows: [{ cells: ["1", "**2**"] }] } },
+    ],
+  } as unknown as SubtopicNote;
+
+  it("names the topic, its chapter and its concepts, without the text", () => {
+    const b = notesPageBrief(note, { chapter: "Statistics (NDA)", full: false });
+    expect(b).toContain('"Mean" in the chapter Statistics (NDA)');
+    expect(b).toContain("Arithmetic Mean; Units");
+    expect(b).not.toContain("THE PAGE");
+    expect(b).not.toContain("Sum over count");
+  });
+
+  it("carries the text, formula and table when the message is about the page, cut when long", () => {
+    const b = notesPageBrief(note, { chapter: null, full: true });
+    expect(b).toContain("The balance point.");
+    expect(b).toContain("\\bar{x}");
+    expect(b).toContain("A | B\n1 | 2");
+    const long = notesPageBrief({ ...note, concepts: Array(40).fill({ ...note.concepts[0], definition: "x".repeat(400) }) } as SubtopicNote, { chapter: null, full: true });
+    expect(long).toContain("(the rest is on the page)");
+    expect(long.length).toBeLessThan(8000);
+  });
+});
 
 describe("parseNotesItemRef", () => {
   it("reads a self-check or a numbered practice rep", () => {

@@ -97,6 +97,13 @@ export type ClientEvent =
       questionId: string;
     }
   | {
+      /** V knows what is on the screen (lib/chat/onScreen, 2026-12-31). */
+      kind: "surface_viewed";
+      surface: "v_screen";
+      action: "shown" | "tap" | "typed" | "ask" | "yes" | "different" | "other" | "not_this" | "picked" | "none";
+      questionId: string;
+    }
+  | {
       /** V remembers the slip: the reminder after a wrong pick (lib/chat/rememberSlip, 2026-12-15). */
       kind: "surface_viewed";
       surface: "v_slip";

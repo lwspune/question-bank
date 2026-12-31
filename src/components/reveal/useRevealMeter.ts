@@ -16,6 +16,7 @@ import { fetchDailyQuota } from "@/lib/questions/dailyQuotaFetch";
 import { applyClaim, claimReveal, needsClaim } from "@/lib/questions/claimReveal";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { parseActivate, type ActivateResult, type TrialEnded, type TrialOffer } from "@/lib/billing/practiceTrial";
+import { noteAnswered } from "@/lib/chat/onScreen";
 
 /**
  * A reveal that came from tapping an option. `correct` is the page's own
@@ -394,6 +395,8 @@ function useAttemptReveal(surface: PracticeSurface, examName: string) {
       // daily count itself was recorded by the claim above.
       if (allow) {
         recordPractice(questionId, signedIn, surface, pick?.label);
+        // V knows the question just answered (0400, lib/chat/onScreen). Kept in this tab only.
+        if (signedIn) noteAnswered(questionId, pick?.label ?? null);
         // Every allowed reveal goes to the run counter, a pick or not: a
         // "Show answer" first is what stops a later pick on the same question
         // from counting. Signed out too — nothing is sent.
