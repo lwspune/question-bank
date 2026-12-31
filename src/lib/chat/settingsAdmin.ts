@@ -26,11 +26,12 @@ type Row = {
   come_back: string;
   basics_check: boolean;
   knows_screen: boolean;
+  study_lesson: boolean;
   per_person_per_hour: number;
   premium_per_person_per_hour: number;
   ai_answers_per_day: number;
 };
-const COLUMNS = "ai_enabled, explain_enabled, plan_enabled, progress_enabled, followup_free, try_first, ask_first, remember_slip, photo_enabled, noticed_card, ask_how_card, check_as_it_goes, step_by_step, feature_previews, student_brief, come_back, basics_check, knows_screen, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day";
+const COLUMNS = "ai_enabled, explain_enabled, plan_enabled, progress_enabled, followup_free, try_first, ask_first, remember_slip, photo_enabled, noticed_card, ask_how_card, check_as_it_goes, step_by_step, feature_previews, student_brief, come_back, basics_check, knows_screen, study_lesson, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day";
 
 function fromRow(r: Row): ChatSettings {
   return {
@@ -52,6 +53,7 @@ function fromRow(r: Row): ChatSettings {
     comeBack: parseComeBackMode(r.come_back),
     basicsCheck: r.basics_check,
     knowsScreen: r.knows_screen,
+    studyLesson: r.study_lesson,
     perPersonPerHour: r.per_person_per_hour,
     premiumPerPersonPerHour: r.premium_per_person_per_hour,
     aiAnswersPerDay: r.ai_answers_per_day,
@@ -97,6 +99,7 @@ export async function saveChatSettings(
       come_back: s.comeBack,
       basics_check: s.basicsCheck,
       knows_screen: s.knowsScreen,
+      study_lesson: s.studyLesson,
       per_person_per_hour: s.perPersonPerHour,
       premium_per_person_per_hour: s.premiumPerPersonPerHour,
       ai_answers_per_day: s.aiAnswersPerDay,

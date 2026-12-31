@@ -96,6 +96,11 @@ export type ChatSettings = {
    * shows (lib/chat/onScreen.ts). Needs the AI and explanations on. No extra AI call.
    */
   knowsScreen: boolean;
+  /**
+   * Study with V (chat_settings.study_lesson, 0401, 2026-12-31): a guided lesson on a weak chapter at /study, offered
+   * on Home and in V (lib/study). Needs Step by step on. No AI call.
+   */
+  studyLesson: boolean;
   /** Messages one person may type per hour (signed in: per account; signed out: per connection). */
   perPersonPerHour: number;
   /**
@@ -108,7 +113,7 @@ export type ChatSettings = {
 };
 
 /** Mirrors the table's defaults: nothing that calls the AI changes until the owner switches it on. */
-export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, featurePreviews: false, studentBrief: "off", comeBack: "off", basicsCheck: false, knowsScreen: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
+export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, featurePreviews: false, studentBrief: "off", comeBack: "off", basicsCheck: false, knowsScreen: false, studyLesson: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
 
 export const PER_HOUR_RANGE = { min: 1, max: 200 } as const;
 export const PREMIUM_PER_HOUR_RANGE = { min: 1, max: 500 } as const;
@@ -144,6 +149,7 @@ export function parseChatSettingsInput(
   }
   if (typeof b.basicsCheck !== "boolean") return { ok: false, message: "Missing the check-basics switch" };
   if (typeof b.knowsScreen !== "boolean") return { ok: false, message: "Missing the knows-the-screen switch" };
+  if (typeof b.studyLesson !== "boolean") return { ok: false, message: "Missing the Study with V switch" };
   if (!wholeIn(b.perPersonPerHour, PER_HOUR_RANGE)) {
     return { ok: false, message: `Messages per hour must be a whole number from ${PER_HOUR_RANGE.min} to ${PER_HOUR_RANGE.max}` };
   }
@@ -180,6 +186,7 @@ export function parseChatSettingsInput(
       comeBack: b.comeBack,
       basicsCheck: b.basicsCheck,
       knowsScreen: b.knowsScreen,
+      studyLesson: b.studyLesson,
       perPersonPerHour: b.perPersonPerHour,
       premiumPerPersonPerHour: b.premiumPerPersonPerHour,
       aiAnswersPerDay: b.aiAnswersPerDay,

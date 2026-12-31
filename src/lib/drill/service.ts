@@ -317,6 +317,15 @@ export async function serveMissed(
   return (await serve(db, [questionId], new Set(), new Map(), now))[0] ?? null;
 }
 
+/** These questions as the drill serves them, in this order, for Study with V (lib/study). One that can no longer be served is left out. */
+export function serveThese(
+  db: ReturnType<typeof createSupabaseServerClient>,
+  questionIds: string[],
+  now: Date
+): Promise<ServedQuestion[]> {
+  return serve(db, questionIds, new Set(), new Map(), now);
+}
+
 /** The free daily allowance is used up; the route answers 402. */
 export type DrillLimitReached = { limitReached: true; limit: number };
 
