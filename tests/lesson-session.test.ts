@@ -183,6 +183,12 @@ describe.each(LESSON_SESSIONS.map((s) => [s.slug, s] as const))("session %s", (_
 });
 
 describe("the list", () => {
+  it("uses no question twice in a chapter", () => {
+    for (const { chapter, sessions } of sessionsByChapter()) {
+      const used = sessions.flatMap((s) => flattenSession(s)).flatMap(({ slide }) => (slide.kind === "question" ? [slide.questionId] : slide.kind === "homework" ? slide.questionIds : []));
+      expect(used.filter((id, i) => used.indexOf(id) !== i), chapter).toEqual([]);
+    }
+  });
   it("has the average speed class after the first one", () => {
     expect(findSession("afcat-speed-time-distance-2")?.title).toBe("Average speed");
   });
