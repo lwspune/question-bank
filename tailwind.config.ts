@@ -116,6 +116,8 @@ const config: Config = {
         "count-pulse": "count-pulse 320ms ease-out",
         "fade-in-up": "fade-in-up 360ms ease-out both",
         "grow-x": "grow-x 600ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        // Class slides' time bars; each bar sets its own length and start.
+        "lesson-fill": "grow-x 1s linear both",
         "learn-slide-in": "learn-slide-in 0.25s ease-out",
         "learn-rise": "learn-rise 0.35s ease-out both",
         "learn-pop": "learn-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both",

@@ -1,0 +1,116 @@
+/** The pictures on class slides: short builders for the session files, and what the deck asks of them. */
+import type { BarPart, BarsPicture, LessonPicture, RoadPicture, Slide } from "./types";
+
+/** The drawing's own units (the SVG viewBox), so a label's fit can be checked without a browser. */
+export const PICTURE_WIDTH = 560;
+export const ROAD_LEFT = 50;
+export const ROAD_RIGHT = 510;
+export const LABEL_SIZE = 24;
+/** A little over the average width of a character at LABEL_SIZE. */
+const CHAR = 12.5;
+
+type Trip = [label: string, time: number];
+
+/** Out and back on one road: what each way says, and how long it takes. */
+export function road(start: string, end: string, going: Trip, back: Trip): RoadPicture {
+  return {
+    kind: "road",
+    start,
+    end,
+    legs: [
+      { label: going[0], time: going[1], from: 0, to: 1 },
+      { label: back[0], time: back[1], from: 0, to: 1, back: true },
+    ],
+  };
+}
+
+/** One trip in parts, end to end: [length, label over the arrow, time it takes, note under it]. */
+export function stretch(start: string, end: string, parts: [number, string, number, string?][]): RoadPicture {
+  const total = parts.reduce((sum, [size]) => sum + size, 0);
+  let done = 0;
+  return {
+    kind: "road",
+    start,
+    end,
+    oneRow: true,
+    legs: parts.map(([size, label, time, note]) => {
+      const from = done / total;
+      done += size;
+      return { from, to: done / total, label, time, note };
+    }),
+  };
+}
+
+type Part = [size: number, label: string, note?: string, idle?: "idle"];
+
+/** Bars to one scale: [name, parts]. */
+export function bars(...rows: [string, Part[]][]): BarsPicture {
+  return {
+    kind: "bars",
+    rows: rows.map(([name, parts]) => ({
+      name,
+      parts: parts.map(([size, label, note, idle]): BarPart => ({ size, label, note, idle: idle === "idle" })),
+    })),
+  };
+}
+
+export const withAnswer = <P extends LessonPicture>(picture: P): P => ({ ...picture, withAnswer: true });
+
+/** Whether the slide's picture is on screen once `shown` parts are open. */
+export function pictureOpen(slide: Slide, shown: number): boolean {
+  if (!("picture" in slide) || !slide.picture) return false;
+  if (!slide.picture.withAnswer) return true;
+  switch (slide.kind) {
+    case "worked":
+      return shown > slide.steps.length;
+    case "question":
+      return shown > 1;
+    default:
+      return shown > 0;
+  }
+}
+
+/** The width of the longest bar, which fills the picture. */
+export const barScale = (p: BarsPicture) => PICTURE_WIDTH / Math.max(...p.rows.map((r) => r.parts.reduce((sum, x) => sum + x.size, 0)));
+
+/** How long a picture plays: long enough to follow, short enough not to need a pause button (WCAG 2.2.2). */
+export const PLAY_SECONDS = 4;
+
+/** The traveller's place along the road, and which row it is on, at each moment. */
+export function drive(p: RoadPicture): { at: number[]; leg: number[]; keyTimes: number[] } {
+  const total = p.legs.reduce((sum, l) => sum + l.time, 0);
+  let done = 0;
+  const out = { at: [] as number[], leg: [] as number[], keyTimes: [] as number[] };
+  p.legs.forEach((l, i) => {
+    out.at.push(l.back ? l.to : l.from, l.back ? l.from : l.to);
+    out.leg.push(p.oneRow ? 0 : i, p.oneRow ? 0 : i);
+    out.keyTimes.push(done / total, (done + l.time) / total);
+    done += l.time;
+  });
+  return out;
+}
+
+export function barTiming(p: BarsPicture, row: number, part: number): { delay: number; duration: number } {
+  const perUnit = (PLAY_SECONDS * barScale(p)) / PICTURE_WIDTH;
+  const { parts } = p.rows[row];
+  return { delay: parts.slice(0, part).reduce((sum, x) => sum + x.size, 0) * perUnit, duration: parts[part].size * perUnit };
+}
+
+export function labelsThatDoNotFit(p: LessonPicture): string[] {
+  const boxes =
+    p.kind === "bars"
+      ? p.rows.flatMap((r) => r.parts.map((x) => ({ ...x, width: x.size * barScale(p) })))
+      : p.legs.map((l) => ({ ...l, width: (l.to - l.from) * (ROAD_RIGHT - ROAD_LEFT) }));
+  return boxes.flatMap((b) => [b.label, b.note ?? ""].filter((t) => t.length * CHAR > b.width));
+}
+
+const said = (x: { label: string; note?: string }) => (x.note ? `${x.label} (${x.note})` : x.label);
+
+export function pictureAlt(p: LessonPicture): string {
+  if (p.kind === "bars") {
+    return `Bars drawn to scale. ${p.rows.map((r) => `${r.name ? `${r.name}: ` : ""}${r.parts.map(said).join(", ")}.`).join(" ")}`;
+  }
+  const where = `A road from ${p.start} to ${p.end}`;
+  if (p.oneRow) return `${where} in ${p.legs.length} parts: ${p.legs.map(said).join(", ")}.`;
+  return `${where}. ${p.legs.map((l) => `${l.back ? "Coming back" : "Going"}: ${said(l)}.`).join(" ")}`;
+}

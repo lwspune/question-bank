@@ -18,20 +18,33 @@ export const STAGE_LABEL: Record<StageId, string> = {
 /** One trip along a road from A to B; `back` draws it from B to A. */
 export type RoadLeg = {
   label: string;
+  /** Under the arrow. */
+  note?: string;
   /** Where the leg starts and ends, as a share of the road (0 to 1). */
   from: number;
   to: number;
   back?: boolean;
+  /** How long it takes, in any unit: the traveller moves to this scale. */
+  time: number;
 };
-export type RoadPicture = { start: string; end: string; legs: RoadLeg[]; alt: string };
+type Shown = {
+  /** Opens with the answer, because it shows it. */
+  withAnswer?: boolean;
+};
+/** A road with an arrow for each trip; `oneRow` puts the parts of one trip end to end. */
+export type RoadPicture = Shown & { kind: "road"; start: string; end: string; legs: RoadLeg[]; oneRow?: boolean };
+export type BarPart = { size: number; label: string; note?: string; /** A stop or a rest. */ idle?: boolean };
+/** Bars to one scale, usually time: the longer part is the part that counts more. */
+export type BarsPicture = Shown & { kind: "bars"; rows: { name: string; parts: BarPart[] }[] };
+export type LessonPicture = RoadPicture | BarsPicture;
 
 export type Slide =
-  | { kind: "idea"; title: string; formula?: string; points: string[]; picture?: RoadPicture }
-  | { kind: "worked"; title: string; prompt: string; steps: string[]; answer: string; picture?: RoadPicture }
+  | { kind: "idea"; title: string; formula?: string; points: string[]; picture?: LessonPicture }
+  | { kind: "worked"; title: string; prompt: string; steps: string[]; answer: string; picture?: LessonPicture }
   /** A short question of our own the class answers aloud or on paper. */
-  | { kind: "try"; title: string; prompt: string; answer: string; working?: string }
-  | { kind: "question"; questionId: string; /** For students who finish first. */ challenge?: boolean }
-  | { kind: "mistake"; title: string; wrong: string; right: string }
+  | { kind: "try"; title: string; prompt: string; answer: string; working?: string; picture?: LessonPicture }
+  | { kind: "question"; questionId: string; /** For students who finish first. */ challenge?: boolean; picture?: LessonPicture }
+  | { kind: "mistake"; title: string; wrong: string; right: string; picture?: LessonPicture }
   | { kind: "recap"; points: string[] }
   | { kind: "homework"; questionIds: string[] };
 
