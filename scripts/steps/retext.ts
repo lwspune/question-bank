@@ -8,6 +8,7 @@
  * export  slices of 25: questions-NNN.json (what a drafter reads) and meta-NNN.json (the stored set, for undo).
  *         A set is picked when a step says nothing and has no check, or the steps keep under 40% of the solution.
  *         --ends: sets thin only in their last step ("The answer is (C)."), slices of 75, one string each (RETEXT_ENDS_BRIEF.md).
+ *         --all: every other thin set, also where the empty step has a check (whole rewrite, slices of 25).
  * check   every rule on drafts-NNN.json, and numbers that came from nowhere (read those).
  * apply   writes the clean drafts in one transaction, only over the very set each was made from.
  */
@@ -38,6 +39,7 @@ async function exportSets() {
   const exam = get("exam");
   if (!exam) throw new Error("--exam is required");
   const ends = process.argv.includes("--ends");
+  const all = process.argv.includes("--all");
   const size = ends ? 75 : 25;
   if (existsSync(dir)) throw new Error(`${dir} exists: pick a new --batch`);
   const db = await open();
@@ -54,9 +56,12 @@ async function exportSets() {
        or exists (select 1 from jsonb_array_elements(steps -> 'steps') with ordinality x(v, o)
                    where o < jsonb_array_length(steps -> 'steps') and length(v ->> 'text') < 30 and coalesce(v -> 'check', 'null'::jsonb) = 'null'::jsonb)
      order by subject, chapter, id`,
-    [exam, ends]
+    [exam, ends || all]
   );
-  const picked = rows.filter((r) => thinProblem(r.steps, r.solution));
+  // With a full last step in place, is anything else wrong? Then it needs the whole rewrite, not only an ending.
+  const onlyEnd = (set: StoredStepSet, solution: string) =>
+    thinProblem({ steps: set.steps.map((s, i) => (i === set.steps.length - 1 ? { ...s, text: "x".repeat(60) } : s)) }, solution) === null;
+  const picked = rows.filter((r) => thinProblem(r.steps, r.solution) && !(ends && !onlyEnd(r.steps, r.solution)) && !(all && onlyEnd(r.steps, r.solution)));
   const used = [...new Set(picked.flatMap((r) => (r.steps as StoredStepSet).steps.flatMap((s) => (isSharedRef(s.check) ? [s.check.use] : []))))];
   const bankRows = (await db.query(`select id, kind, concept, concept_name, question, options, right_option from public.step_checks where id = any($1::uuid[])`, [used])).rows;
   await db.end();

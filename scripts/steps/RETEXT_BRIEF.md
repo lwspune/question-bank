@@ -79,7 +79,7 @@ what is wrong. Do not flag because the old steps are poor.
 
 From `C:/Users/vilas/Downloads/qb-steps-jee`:
 
-    npx tsx scripts/steps/retext.ts check --batch=jee-rt --only=NNN
+    npx tsx scripts/steps/retext.ts check --batch=<batch> --only=NNN
 
 - `REFUSED`: fix it and run again until none is left. "already on screen"
   means a check's answer shows too early: move or reword it. If that is
