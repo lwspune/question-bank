@@ -18,18 +18,31 @@ export { ORG_ID, CREATED_BY } from "../practice/config";
  * chapters ISI and CMI need. planPaper refuses any other name.
  */
 export const CHAPTERS: Readonly<Record<string, readonly string[]>> = {
-  Mathematics: [...CATALOG.Maths, "Number Theory", "Inequalities", "Polynomials", "Plane Geometry"],
+  Mathematics: [...CATALOG.Maths, "Number Theory", "Inequalities", "Polynomials", "Plane Geometry", "Sets", "Linear Inequalities", "Linear Programming", "Mathematical Induction"],
   Physics: CATALOG.Physics,
-  Chemistry: CATALOG.Chemistry,
+  Chemistry: [...new Set([...CATALOG.Chemistry, "States of Matter", "Redox Reactions"])],
+  // BITSAT's Part II
+  "English Proficiency": ["Vocabulary", "Grammar and Usage", "Sentence and Paragraph Order", "Reading Comprehension"],
+  "Logical Reasoning": [
+    "Analogy and Classification",
+    "Series",
+    "Coding and Decoding",
+    "Blood Relations and Directions",
+    "Ordering and Arrangement",
+    "Syllogisms and Conclusions",
+    "Arithmetic and Symbol Reasoning",
+    "Figure Reasoning",
+  ],
 };
 
-export type InstExam = "isi" | "cmi" | "cusat";
+export type InstExam = "isi" | "cmi" | "cusat" | "bitsat";
 
 /** Sources, page renders and cut figures live outside the repo. */
 export const SOURCE_ROOT: Record<InstExam, string> = {
   isi: "C:/Vilas/PYQVault/PYQs/ISI",
   cmi: "C:/Vilas/PYQVault/PYQs/CMI",
   cusat: "C:/Vilas/PYQVault/PYQs/CUSAT_CAT",
+  bitsat: "C:/Vilas/PYQVault/PYQs/BITSAT",
 };
 export const DATA = join(__dirname, "data");
 
@@ -43,6 +56,8 @@ export const EXAMS: Record<InstExam, ExamCfg> = {
   isi: { examName: "ISI B.Stat and B.Math", authority: "ISI's answer key" },
   cmi: { examName: "CMI Entrance", authority: "CMI's solutions" },
   cusat: { examName: "CUSAT CAT", authority: "CUSAT's answer key" },
+  // BITS publishes neither papers nor keys: the key read here is the source site's own, a check only
+  bitsat: { examName: "BITSAT", authority: "the printed answer key" },
 };
 
 export type PaperCfg = {
@@ -134,7 +149,31 @@ const cusat = (paper: string): PaperCfg => ({
 });
 export const CUSAT_PAPERS: PaperCfg[] = Object.keys(CUSAT_FILES).map(cusat);
 
-export const PAPERS: PaperCfg[] = [...ISI_YEARS.flatMap((y) => [isi(y, "UGA"), isi(y, "UGB")]), ...CMI_PAPERS, ...CUSAT_PAPERS];
+/**
+ * BITSAT, one 130-question paper a year 2022-2026: Chemistry 1-30, English Proficiency 31-40,
+ * Logical Reasoning 41-60, Mathematics 61-100, Physics 101-130, all MCQ. BITS publishes no paper
+ * and no key; the source and what that means are in BITSAT.md.
+ */
+export const BITSAT_YEARS = [2022, 2023, 2024, 2025, 2026] as const;
+const bitsat = (year: number): PaperCfg => ({
+  exam: "bitsat",
+  paper: String(year),
+  file: `examgoal/BITSAT_${year}.pdf`,
+  year,
+  sourceFile: `BITSAT ${year}`,
+  pyqNote: null,
+  subjects: [
+    ["Chemistry", 1, 30],
+    ["English Proficiency", 31, 40],
+    ["Logical Reasoning", 41, 60],
+    ["Mathematics", 61, 100],
+    ["Physics", 101, 130],
+  ],
+  derived: true,
+});
+export const BITSAT_PAPERS: PaperCfg[] = BITSAT_YEARS.map(bitsat);
+
+export const PAPERS: PaperCfg[] = [...ISI_YEARS.flatMap((y) => [isi(y, "UGA"), isi(y, "UGB")]), ...CMI_PAPERS, ...CUSAT_PAPERS, ...BITSAT_PAPERS];
 
 export function paperCfg(id: string): PaperCfg {
   const p = PAPERS.find((x) => `${x.exam}/${x.paper}` === id);

@@ -1,7 +1,7 @@
 "use client";
 
 import { formatNumericKey } from "@/lib/questions/formatKey";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import {
   Check,
   ChevronLeft,
@@ -28,11 +28,8 @@ import { optionMark } from "@/lib/questions/optionMark";
 import { msqOptionMark, msqVerdict, msqVerdictLine } from "@/lib/questions/msq";
 import type { PresentableQuestion } from "@/lib/present/viewModel";
 import { deckSelfMarkSurface, type DeckMode, type DeckSurface } from "@/lib/present/deck";
-import {
-  PRESENT_SIZE_KEY,
-  readPresentSize,
-  stepPresentSize,
-} from "@/lib/present/textSize";
+import ControlButton from "./ControlButton";
+import { useBoardControls } from "./useBoardControls";
 import { useDeckAnswer, type DeckAnswer } from "./useDeckAnswer";
 
 /**
@@ -75,42 +72,8 @@ export default function PresentSurface({
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
-  const [sizePx, setSizePx] = useState(() => readPresentSize(null));
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const { sizePx, resize, isFullscreen, toggleFullscreen } = useBoardControls(rootRef);
   const deck = useDeckAnswer(question, mode, surface);
-
-  // Restore the persisted size after mount. Read here rather than in the
-  // initialiser so the first client render matches the server HTML.
-  useEffect(() => {
-    try {
-      setSizePx(readPresentSize(localStorage.getItem(PRESENT_SIZE_KEY)));
-    } catch {
-      /* private mode / storage disabled — the default is fine */
-    }
-  }, []);
-
-  function resize(direction: 1 | -1) {
-    setSizePx((px) => {
-      const next = stepPresentSize(px, direction);
-      try {
-        localStorage.setItem(PRESENT_SIZE_KEY, String(next));
-      } catch {
-        /* not persisting is not a reason to refuse the resize */
-      }
-      return next;
-    });
-  }
-
-  useEffect(() => {
-    const onChange = () => setIsFullscreen(!!document.fullscreenElement);
-    document.addEventListener("fullscreenchange", onChange);
-    return () => {
-      document.removeEventListener("fullscreenchange", onChange);
-      // Leaving the overlay while still fullscreen would strand the whole
-      // browser there, with the page behind it and no obvious way back.
-      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-    };
-  }, []);
 
   // On a phone the answer opens below the question in the same scroll: bring
   // it into view. On a board it has its own strip and is already on screen.
@@ -119,20 +82,6 @@ export default function PresentSurface({
     if (typeof window === "undefined" || !window.matchMedia?.("(max-width: 639px)").matches) return;
     answerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [deck.shown, question.key]);
-
-  async function toggleFullscreen() {
-    try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else {
-        await rootRef.current?.requestFullscreen?.();
-      }
-    } catch {
-      // iOS Safari refuses requestFullscreen on a non-video element. The
-      // overlay already fills the viewport, so this is a bonus, not a
-      // requirement — swallow it rather than show an error on a projector.
-    }
-  }
 
   const index = siblings?.findIndex((q) => q.key === question.key) ?? -1;
   const canStep = !!siblings && !!onNavigate && index >= 0;
@@ -544,39 +493,5 @@ function AnswerBody({
         </>
       }
     />
-  );
-}
-
-function ControlButton({
-  onClick,
-  label,
-  children,
-  disabled,
-  hidden,
-  large,
-}: {
-  onClick: () => void;
-  label: string;
-  children: React.ReactNode;
-  disabled?: boolean;
-  hidden?: boolean;
-  /** The phone's bottom bar: a thumb-sized target with a border. */
-  large?: boolean;
-}) {
-  if (hidden) return null;
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      title={label}
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-md transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40",
-        large ? "h-11 w-11 border" : "h-9 w-9"
-      )}
-    >
-      {children}
-    </button>
   );
 }

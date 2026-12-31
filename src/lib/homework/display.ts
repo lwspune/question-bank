@@ -112,6 +112,7 @@ const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   "JEE Advanced": { asker: "the IITs", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "KEAM Engineering": { asker: "CEE Kerala", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "KEAM Pharmacy": { asker: "CEE Kerala", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  BITSAT: { asker: "BITS Pilani", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "CUSAT CAT": { asker: "CUSAT", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "TS EAPCET Engineering": { asker: "TGCHE", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "TS EAPCET Agriculture and Pharmacy": { asker: "TGCHE", questions: "past questions", papers: "Past", answers: "worked solutions" },

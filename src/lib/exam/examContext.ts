@@ -90,6 +90,7 @@ export type ExamSlug =
   | "isi-bstat-bmath"
   | "cmi-entrance"
   | "cusat-cat"
+  | "bitsat"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -1527,6 +1528,22 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,
+  },
+  {
+    slug: "bitsat",
+    // BITSAT, BITS Pilani's own entrance: 130 MCQs in 3 hours (Physics 30, Chemistry 30,
+    // Mathematics 40, English Proficiency 10, Logical Reasoning 20; +3/-1, 390 marks). BITS
+    // publishes neither papers nor keys, so what these papers are, and how each answer was
+    // settled, is in scripts/inst/BITSAT.md. Added 2026-12-31.
+    tier: "senior",
+    goal: "science",
+    displayName: "BITSAT",
+    examName: "BITSAT", // must match the `exams` DB row exactly
+    // One timed mock per year (bitsat-<year>, 130 q, 180 min), MOCKS.md.
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: "/notes/bitsat", // every chapter of 5+ questions, five subjects (2026-12-31)
   },
   {
     slug: "ugc-net",

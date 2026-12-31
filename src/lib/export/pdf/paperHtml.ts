@@ -16,7 +16,8 @@
  * so the three surfaces cannot disagree about what a stem says. Math is
  * typeset by KaTeX here on the server; mhchem is loaded so `\ce{}` works.
  *
- * Layout: ONE column on A4. A two-column page on a 6-inch screen means
+ * Layout: two of them. Institute staff get the Word file's look in two columns
+ * (./twoColumn.ts). Everyone else gets ONE column on A4. A two-column page on a 6-inch screen means
  * pinching; one column with room to breathe is what reads well on a phone.
  * Short options sit four to a line or two by two, as printed papers set them.
  */
@@ -36,6 +37,7 @@ import { WATERMARK_PNG_BASE64 } from "../watermark.generated";
 import { marksTag, type PrintedLabel } from "../printedLabel";
 import { logoMime, normalizeTeacherHeader, type TeacherHeader } from "../teacherHeader";
 import { onlineLinkHtml, type OnlineLink } from "../onlineLink";
+import { FIT_COLUMNS_SCRIPT, TWO_COLUMN_CSS, type PdfLayout } from "./twoColumn";
 
 export type PaperHtmlInput = {
   title: string;
@@ -66,6 +68,8 @@ export type PaperHtmlInput = {
   teacherHeader?: TeacherHeader | null;
   /** Where to do these questions online (lib/export/onlineLink); absent, nothing prints. */
   onlineLink?: OnlineLink | null;
+  /** "two-column" is institute staff's, like the Word file; absent, one column. */
+  layout?: PdfLayout;
 };
 
 export type KeyHtmlInput = Omit<PaperHtmlInput, "includeSourceTag"> & {
@@ -116,19 +120,21 @@ export function richHtml(text: string): string {
 /**
  * A long-form field (stem, context, solution): prose paragraphs and real
  * tables. `tail` rides on the end of the LAST prose block (the source tag),
- * or gets its own line when the field ends in a table.
+ * or gets its own line when the field ends in a table; `lead` does the same at
+ * the start (a two-column paper's question number).
  */
-export function blocksHtml(text: string, tail = ""): string {
+export function blocksHtml(text: string, tail = "", lead = ""): string {
   const blocks = parseTableBlocks(text);
   const lastText = blocks.reduce((acc, b, i) => (b.kind === "text" ? i : acc), -1);
   const out = blocks.map((b, i) => {
-    if (b.kind === "text") return `<div class="p">${richHtml(b.text)}${i === lastText ? tail : ""}</div>`;
+    if (b.kind === "text") return `<div class="p">${i === 0 ? lead : ""}${richHtml(b.text)}${i === lastText ? tail : ""}</div>`;
     // Fenced code: escaped and kept as written, never through the maths parser (tests/code-blocks).
     if (b.kind === "code") return `<pre class="code">${esc(b.code)}</pre>`;
     const head = b.headers.map((h) => `<th>${richHtml(h)}</th>`).join("");
     const rows = b.rows.map((r) => `<tr>${r.map((c) => `<td>${richHtml(c)}</td>`).join("")}</tr>`).join("");
     return `<table class="t"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
   });
+  if (lead && blocks[0]?.kind !== "text") out.unshift(`<div class="p">${lead}</div>`);
   if (tail && lastText === -1) out.push(`<div class="p">${tail}</div>`);
   return out.join("");
 }
@@ -157,7 +163,7 @@ export function optionLayout(options: OptionRow[]): "row" | "grid" | "stack" {
   return "stack";
 }
 
-export function optionsHtml(options: OptionRow[], images: Map<string, string> | undefined): string {
+export function optionsHtml(options: OptionRow[], images: Map<string, string> | undefined, stack = false): string {
   if (options.length === 0) return "";
   const items = options
     .map((o) => {
@@ -168,7 +174,7 @@ export function optionsHtml(options: OptionRow[], images: Map<string, string> | 
       );
     })
     .join("");
-  return `<div class="opts ${optionLayout(options)}">${items}</div>`;
+  return `<div class="opts ${stack ? "stack" : optionLayout(options)}">${items}</div>`;
 }
 
 // ── Page ────────────────────────────────────────────────────────────────────
@@ -249,7 +255,7 @@ function page(
   kindLabel: string,
   count: number,
   body: string,
-  input: { head: string; branded?: boolean; brandingParts?: Partial<BrandingParts>; teacherHeader?: TeacherHeader | null },
+  input: Pick<PaperHtmlInput, "head" | "branded" | "brandingParts" | "teacherHeader" | "layout">,
   onlineLine = ""
 ): string {
   const brand = brandingParts(input.branded, input.brandingParts);
@@ -257,6 +263,15 @@ function page(
     ? `<img class="watermark" src="data:image/png;base64,${WATERMARK_PNG_BASE64}" alt="">`
     : "";
   const brandline = brand.nameLine ? `<div class="brandline">PYQ Vault</div>` : "";
+  if (input.layout === "two-column") {
+    const kind = kindLabel === "Answer Key" ? `<div class="kind">Answer Key</div>` : "";
+    return (
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>` +
+      `${input.head}<style>${PAPER_CSS}${TWO_COLUMN_CSS}${footerCss(brand.siteUrl)}</style></head><body>${watermark}` +
+      `<header class="masthead">${brandline}${teacherHeadHtml(input.teacherHeader)}<h1>${esc(title)}</h1>${kind}${onlineLine}</header>` +
+      `<main>${body}</main><script>${FIT_COLUMNS_SCRIPT}</script></body></html>`
+    );
+  }
   return (
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>` +
     `${input.head}<style>${PAPER_CSS}${footerCss(brand.siteUrl)}</style></head><body>${watermark}` +
@@ -301,12 +316,27 @@ function numberOf(q: QuestionRow, n: number, printedOf: PaperHtmlInput["printedO
   return printedOf?.get(q.id)?.number ?? String(n);
 }
 
+/** The number run into the first line, as Word sets it: "1. " */
+function numberLead(q: QuestionRow, n: number, printedOf: PaperHtmlInput["printedOf"]): string {
+  return `<span class="qn">${esc(numberOf(q, n, printedOf))}.</span> `;
+}
+
 function questionHtml(q: QuestionRow, n: number, input: PaperHtmlInput): string {
   const tag = input.includeSourceTag ? formatSourceTag(q) : null;
   const printed = input.printedOf?.get(q.id);
   const tail =
     (tag ? ` <span class="src">${esc(tag)}</span>` : "") +
     (printed && printed.marks !== null ? ` <span class="mk">${esc(marksTag(printed.marks))}</span>` : "");
+  if (input.layout === "two-column") {
+    return (
+      (printed?.orBefore ? `<div class="or">OR</div>` : "") +
+      `<section class="q${printed ? " pq" : ""}"><div class="qb">` +
+      blocksHtml(q.text, tail, numberLead(q, n, input.printedOf)) +
+      figure(q.imageUrl, input.images) +
+      optionsHtml(q.options, input.images, true) +
+      `</div></section>`
+    );
+  }
   return (
     (printed?.orBefore ? `<div class="or">OR</div>` : "") +
     `<section class="q${printed ? " pq" : ""}"><div class="qn">${esc(numberOf(q, n, input.printedOf))}.</div><div class="qb">` +
@@ -370,6 +400,10 @@ export function answerOf(q: QuestionRow): string {
 
 export function buildKeyHtml(input: KeyHtmlInput): string {
   const qs = input.questions;
+  if (input.layout === "two-column") {
+    const link = input.onlineLink ? onlineLinkHtml(input.onlineLink) : "";
+    return page(input.title, "Answer Key", qs.length, twoColumnKeyHtml(input), input, link);
+  }
   const grid =
     `<div class="keygrid">` +
     qs.map((q, i) => `<div class="kc"><span class="kn">${esc(numberOf(q, i + 1, input.printedOf))}</span><span class="ka">${esc(answerOf(q))}</span></div>`).join("") +
@@ -379,6 +413,42 @@ export function buildKeyHtml(input: KeyHtmlInput): string {
   const body = grid + (details ? `<h2>${detailTitle}</h2>${details}` : "");
   const line = input.onlineLink ? onlineLinkHtml(input.onlineLink) : "";
   return page(input.title, "Answer Key", qs.length, body, input, line);
+}
+
+/** The key as the Word file sets it (docxBuilder's buildAnswerKey): "1. (a)", then the solution indented under it. */
+function twoColumnKeyHtml(input: KeyHtmlInput): string {
+  const label = (s: string) => `<span class="label">${s}</span> `;
+  const headings = wantsHeadings(input)
+    ? headingsOnChange(input.questions.map((q) => headingLabel(q, input.sectionOf)))
+    : [];
+  const items = input.questions.map((q, i) => {
+    const lead = numberLead(q, i + 1, input.printedOf);
+    const work = input.includeSolutions && q.solution ? blocksHtml(q.solution, "", label("Solution:")) : "";
+    let answer: string;
+    let under = work;
+    if (q.cancelledNote) {
+      answer = `<div class="p">${lead}${label("Cancelled.")}${richHtml(q.cancelledNote)}</div>`;
+      under = "";
+    } else if (q.questionFormat === "subjective") {
+      answer = q.solution
+        ? blocksHtml(q.solution, "", lead + label("Model answer:"))
+        : `<div class="p">${lead}<em>(model answer pending)</em></div>`;
+      under = "";
+    } else if (q.questionFormat === "numeric") {
+      answer = `<div class="ans">${lead}${label("Answer:")}${esc(answerOf(q))}</div>`;
+    } else {
+      answer = `<div class="ans">${lead}${esc(answerOf(q))}</div>`;
+    }
+    if (input.includeSolutions && !q.cancelledNote) under += figure(q.solutionImageUrl, input.images);
+    const heading = headings[i] ? `<div class="subtopic">${esc(headings[i]!)}</div>` : "";
+    const pq = input.printedOf?.has(q.id) ? " pq" : "";
+    return (
+      `${heading}<section class="q sol${pq}"><div class="qb">${answer}` +
+      `${under ? `<div class="work">${under}</div>` : ""}</div></section>`
+    );
+  });
+  // Letters alone sit tight, a line each, as in Word.
+  return input.includeSolutions ? items.join("") : `<div class="key">${items.join("")}</div>`;
 }
 
 /**

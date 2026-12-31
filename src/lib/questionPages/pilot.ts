@@ -60,7 +60,7 @@ export const QUESTION_PAGE_WAVES: readonly WaveEntry[] = [
     "ipmat-indore", "ipmat-rohtak", "jipmat", "kcet",
     "ap-eapcet-engineering", "ap-eapcet-agriculture", "ts-eapcet-engineering", "ts-eapcet-agriculture",
     "keam-engineering", "keam-pharmacy", "wbjee", "cuet-ug", "nest", "iiser-iat",
-    "isi-bstat-bmath", "cmi-entrance", "cusat-cat", "uceed", "ailet", "clat", "gate-cs",
+    "isi-bstat-bmath", "cmi-entrance", "cusat-cat", "bitsat", "uceed", "ailet", "clat", "gate-cs",
     "homi-bhabha-6", "homi-bhabha-9", "rimc", "rms-cet-6", "rms-cet-9", "aissee-6", "aissee-9",
   ].map((examSlug) => ({ examSlug, wave: 2 })),
   // Wave 3: the government-job exams.

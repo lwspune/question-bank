@@ -1,4 +1,6 @@
-# Institute tests lane: ISI, CMI, CUSAT CAT
+# Institute tests lane: ISI, CMI, CUSAT CAT, BITSAT
+
+BITSAT has its own page: [BITSAT.md](BITSAT.md).
 
 One lane for three entrance tests that print their own papers: ISI's B.Stat and B.Math test,
 CMI's BSc entrance and CUSAT CAT. The pure core is `lib.ts` (spec `tests/inst-lib.test.ts`),

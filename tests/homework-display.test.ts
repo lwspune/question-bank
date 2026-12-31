@@ -73,7 +73,7 @@ describe("planWording", () => {
 
   it("names who sets each entrance exam of the fourth 2026-12-22 wave", () => {
     const askers: Record<string, string> = {
-      "KEAM Engineering": "CEE Kerala", "KEAM Pharmacy": "CEE Kerala", "CUSAT CAT": "CUSAT",
+      "KEAM Engineering": "CEE Kerala", "KEAM Pharmacy": "CEE Kerala", "CUSAT CAT": "CUSAT", BITSAT: "BITS Pilani",
       "TS EAPCET Engineering": "TGCHE", "TS EAPCET Agriculture and Pharmacy": "TGCHE",
       "AP EAPCET Engineering": "APSCHE", "AP EAPCET Agriculture and Pharmacy": "APSCHE",
       RIMC: "RIMC", AILET: "NLU Delhi", CLAT: "the Consortium", NEST: "NISER", WBJEE: "WBJEEB", KCET: "KEA",
