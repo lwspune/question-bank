@@ -39,8 +39,10 @@ One object, every question of the slice in it:
 - **Follow the stored solution.** Same method, same numbers, same result. Add
   no fact it does not use, except the plain arithmetic between two of its
   lines. Do the arithmetic yourself and check it.
-- **A step with a check works out or states that check's `itsAnswer`**, in the
-  same words or symbols, and uses it.
+- **A step with a check works out or states that check's `itsAnswer`** and uses
+  it. Same meaning, same numbers and symbols, but in a sentence that reads
+  naturally: for "How does a nitro group change the acidity?" with "it increases
+  it", write "A nitro group makes phenol more acidic", not "it increases it".
 - **Never give a check's answer away early.** `itsAnswer` of a later step must
   not appear, in any form, in an earlier step. This is the rule broken most:
   before writing step 1, look at every later `itsAnswer`.
