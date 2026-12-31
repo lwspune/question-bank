@@ -54,6 +54,13 @@ Every question in the slice gets an entry, either a draft or a skip:
   never a bare topic or instruction ("Viscosity.", "Take the square root."),
   never an end that only names the letter ("The answer is (C)."): write the
   result with it. The steps keep the solution's working and numbers.
+- **Show the working and the result in full sentences**, usually one to three
+  and 60 to 300 characters: "The radius error counts 3 times:
+  \(3 \times 2\% = 6\%\).", not "Multiply by that power." A student who reads
+  only the steps must understand why the answer is right. Do each sum
+  yourself and check it. No step stops in the middle of a sentence.
+- For a match question the last step writes the pairs: "The answer is (A):
+  A-III, B-I, C-IV, D-II." For "which is correct" say why the right one holds.
 - Each step at most 900 characters. Line breaks inside a step are fine.
 - **Maths in LaTeX inside `\( \)` or `\[ \]`**, never Unicode symbols
   (write `\times`, `\pi`, `^\circ`, `\leq`, `\rightarrow`, not × π ° ≤ →).
@@ -79,11 +86,18 @@ Every question in the slice gets an entry, either a draft or a skip:
 - `concept`: one `key` from the question's `concepts` list, **copied
   exactly**, the card that teaches what the check tests. `null` only when the
   list is empty.
-- `question`: at most 300 characters, makes sense on its own, asks one thing.
+- `question`: at most 300 characters, asks one thing, and **names what it asks
+  about**: "What is the molar mass of \(\mathrm{CaCO_3}\)?", never "Its molar
+  mass is", "What is this integral?" or "So \(\beta =\)". It may use only what
+  the question or an EARLIER step says.
 - `right`: the answer, short. `wrongs`: **exactly 2**, each a mistake a real
   student makes (a sign slip, the inverted formula, the neighbouring
   definition), each with a `why`: one sentence saying what that mistake is.
-  Three different options of similar length, each at most 200 characters.
+  Three different options of similar length, each at most 200 characters. No
+  two options equal in value (\(\dfrac{11}{14}\) and \(\dfrac{55}{70}\)).
+- **The step with the check says the check's answer**, worked or explained, in
+  words that read naturally. In that SAME step, never the next one: the student
+  picks, then reads it to see if they were right.
 - **The answer must not already be on screen.** The student sees the
   question, its options and the earlier steps. If `right` appears there, the
   check is refused. Ask before the step that first says it.
@@ -123,6 +137,9 @@ chapter, each `{ id, kind, concept, question, answer }`.
 - the solution disagrees with the key, or looks wrong: `"skip": "key doubt: ..."`
   (say what), and do not fix it;
 - its figure is `"unavailable"`, or the question needs a figure you cannot read.
+
+- its key rests on something the question does not state, its figure
+  contradicts the key, or two options are printed the same (say which).
 
 ## A finished example
 
