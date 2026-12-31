@@ -966,7 +966,7 @@ The last 10 chapters. Drafted by helpers, each slice checked blind by a differen
 | JEE Mains Maths, Sequences and Series | 3971bdbb | option (D) is misprinted (4^101) |
 | JEE Mains Maths, Sequences and Series | 5719230f | DONE 2027-01-01 (owner): stem corrected to a78, Note removed, stepped. Was: a18 is printed for a78 |
 | JEE Mains Maths, Sequences and Series | 785e6700 | DONE 2027-01-01 (owner): key 2/3 kept, Note added, stepped. Was: T1 does not match the data, the true value is 26/35 |
-| JEE Mains Physics, Current Electricity | 137a6c38 | the voltmeter reads 40, the key is 45 |
+| JEE Mains Physics, Current Electricity | 137a6c38 | DONE 2027-01-01 (owner): key changed to (D) 40 V, new solution, animation and steps. Was: the voltmeter reads 40, the key is 45 |
 | JEE Mains Physics, Current Electricity | a7426a42 | alpha is positive from the numbers given, the key makes it negative |
 | JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 115275c8 | 7 counts the solution's own structure; the figure and the booklet's working show different rings |
 | JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 3097710a | the stem does not name the product |

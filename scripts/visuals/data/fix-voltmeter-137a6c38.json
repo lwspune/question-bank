@@ -1,0 +1,75 @@
+{
+ "//": "Replaces the 45 V animation in al-jee-j003 (key fixed 2027-01-01).",
+ "visuals": [
+  {
+   "id": "137a6c38-c66a-478d-bd0d-80a3547fd13c",
+   "option": "D",
+   "visual": {
+    "v": 1,
+    "scene": "algebraSteps",
+    "params": {
+     "lines": [
+      {
+       "kind": "note",
+       "tex": "\\text{Voltmeter across one resistor}",
+       "step": "s1"
+      },
+      {
+       "kind": "calc",
+       "tex": "\\dfrac{100\\times400}{100+400} = 80\\ \\Omega",
+       "f": "100*400/500",
+       "value": "80",
+       "step": "s2"
+      },
+      {
+       "kind": "calc",
+       "tex": "I = \\dfrac{90}{80+100} = 0.5\\ \\text{A}",
+       "f": "90/(80+100)",
+       "value": "0.5",
+       "step": "s3"
+      },
+      {
+       "kind": "calc",
+       "tex": "V = 0.5\\times80 = 40\\ \\text{V}",
+       "f": "0.5*80",
+       "value": "40",
+       "step": "s4"
+      }
+     ],
+     "answer": "0.5*80"
+    },
+    "steps": [
+     {
+      "from": 0,
+      "beats": [
+       "s1"
+      ]
+     },
+     {
+      "from": 1,
+      "beats": [
+       "s2"
+      ]
+     },
+     {
+      "from": 2,
+      "beats": [
+       "s3"
+      ]
+     },
+     {
+      "from": 3,
+      "beats": [
+       "s4"
+      ]
+     }
+    ],
+    "fingerprint": "19884a8b",
+    "answer": {
+     "value": 40,
+     "label": "40 V"
+    }
+   }
+  }
+ ]
+}
