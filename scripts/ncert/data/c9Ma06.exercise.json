@@ -1,0 +1,950 @@
+[
+ {
+  "ref": "IT p.118 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "HARD",
+  "stem": "In my school, the playground is too small to have a 400 m track, so the school constructed a 200 m track instead. Does this mean that we need a smaller stagger for the race tracks in my school (i.e., smaller than the stagger used in the Olympics), for the same \\(4 \\times 100\\) m relay race?",
+  "solution": "The idea: an outer lane is longer only on the curves. The extra length depends on the lane width and on how much the runners turn.\nIf a lane is \\(w\\) wider in radius, one full turn of the circle adds \\(2\\pi (r + w) - 2\\pi r = 2\\pi w\\).\nThe radius \\(r\\) of the track cancels out.\nOn a 400 m track, a 400 m relay is 1 lap, which has one full turn. The stagger between lanes is \\(2\\pi w\\).\nOn a 200 m track, the same 400 m is 2 laps, which has two full turns. If the runners keep to their lanes all the way, the stagger is \\(4\\pi w\\).\n**Answer:** No. A smaller track does not mean a smaller stagger. With the same lane width and runners in lanes throughout, the stagger for this relay would be twice as big."
+ },
+ {
+  "ref": "IT p.119 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "EASY",
+  "stem": "What is the connection between the question of finding the perimeter of a circle of radius \\(r\\) and the one about the 400 m athletics track?",
+  "solution": "A 400 m track has two straight parts and two curved ends.\nEach curved end is a semicircle. The two ends together make one full circle.\nSo the length of a lap is (two straight parts) + (perimeter of a circle).\nAn outer lane has a bigger circle, so it is longer. To find how much longer, we need the perimeter of a circle.\n**Answer:** The curved parts of the track add up to a circle, so we must know the perimeter of a circle to find lane lengths and staggers."
+ },
+ {
+  "ref": "IT p.121 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "EASY",
+  "stem": "The figure shows a regular hexagon drawn inside a circle of radius 1, with its corners on the circle. Can you see why this shows that \\(\\pi > 3\\)?",
+  "solution": "The idea: the straight path between two points is shorter than the arc between them.\nA regular hexagon inside a circle is made of 6 equilateral triangles with side equal to the radius, 1.\nSo the perimeter of the hexagon is \\(6 \\times 1 = 6\\).\nEach side of the hexagon is shorter than the arc above it. So the circumference is more than 6.\nThe circumference is \\(2 \\pi \\times 1 = 2\\pi\\). So \\(2\\pi > 6\\).\n**Answer:** \\(\\pi > 3\\)."
+ },
+ {
+  "ref": "IT p.121 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "HARD",
+  "stem": "The figure shows a circle of radius 1 with one regular hexagon drawn inside it and another drawn around it, touching it. Can you see why this diagram tells us that \\(\\pi\\) is between 3 and \\(2\\sqrt{3}\\)? (Hint: Use the Baudhāyana–Pythagoras Theorem.)",
+  "solution": "The idea: the circle is longer than the inner hexagon and shorter than the outer hexagon.\nInner hexagon: its side equals the radius, 1. Its perimeter is 6.\nOuter hexagon: let its side be \\(a\\). It is made of 6 equilateral triangles of side \\(a\\).\nThe radius 1 is the height of one such triangle, and it cuts the base into two halves of \\(\\frac{a}{2}\\).\n\\(a^2 = 1^2 + \\left(\\frac{a}{2}\\right)^2\\)\n\\(\\frac{3a^2}{4} = 1\\), so \\(a = \\frac{2}{\\sqrt{3}}\\).\nOuter perimeter \\(= 6a = \\frac{12}{\\sqrt{3}} = 4\\sqrt{3}\\).\nSo \\(6 < 2\\pi < 4\\sqrt{3}\\). Divide by 2.\n**Answer:** \\(3 < \\pi < 2\\sqrt{3}\\)."
+ },
+ {
+  "ref": "IT p.127 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "A 400 m athletics track has two straight sections of 84.39 m each and two semicircular ends. The innermost semicircle on each side has radius 36.5 m, and each lane is 1.22 m wide. Each runner runs 0.3 m from the inner border of her lane and completes one full lap.",
+  "stem": "What is the difference in radius between the first and second lanes? Find the stagger needed by the runner in the second lane. Will an equal stagger be needed between the third and second lanes?",
+  "solution": "The idea: the straight parts are equal in all lanes. Only the curves differ.\nThe difference in radius is the width of one lane, **1.22 m**.\nThe two curved ends make one full circle.\nFirst lane: radius \\(36.8\\) m. Second lane: radius \\(36.8 + 1.22\\) m.\nExtra distance \\(= 2\\pi (36.8 + 1.22) - 2\\pi (36.8) = 2\\pi \\times 1.22\\)\n\\(= 2 \\times 3.1416 \\times 1.22 \\approx 7.67\\) m.\nThe third lane is again 1.22 m further out, so the extra is again \\(2\\pi \\times 1.22\\).\n**Answer:** The radii differ by 1.22 m. The second lane needs a stagger of about 7.67 m, and the same stagger is needed between the second and third lanes."
+ },
+ {
+  "ref": "Eg 1 (p.127)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "stem": "Two circles of equal radius are located such that each circle passes through the centre of the other circle. Given that the radius of each circle is \\(r\\) units, find the perimeter of the shape formed by the two circles in terms of \\(r\\) units. (Ignore the dotted portions that lie within the circles.)",
+  "solution": "The idea: find what part of each circle is dotted.\nLet the centres be A and B, and let the circles meet at C and D.\n\\(AB = AC = BC = r\\), so triangle ABC is equilateral. So \\(\\angle CAB = 60^\\circ\\).\nIn the same way \\(\\angle BAD = 60^\\circ\\). So \\(\\angle CAD = 120^\\circ\\).\nThe dotted arc of each circle is \\(\\frac{120}{360} = \\frac{1}{3}\\) of it.\nThe part left outside is \\(\\frac{2}{3}\\) of each circle.\nPerimeter \\(= 2 \\times \\frac{2}{3} \\times 2\\pi r\\).\n**Answer:** \\(\\frac{8}{3}\\pi r\\) units."
+ },
+ {
+  "ref": "Eg 2 (p.128)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "stem": "In the figure, we see points P and Q and two paths connecting them. The first path is made up of the semicircle \\(a\\). The other path is made up of three semicircles (\\(b\\), \\(c\\) and \\(d\\)). Which path is longer? Choose one: (i) Path \\(a\\) is longer. (ii) Path \\(b + c + d\\) is longer. (iii) The two paths have equal length.",
+  "solution": "The idea: the length of a semicircle is \\(\\pi\\) times its radius.\nLet the radii of \\(a, b, c, d\\) be \\(a', b', c', d'\\).\nPath \\(a\\) has length \\(\\pi a'\\).\nThe other path has length \\(\\pi (b' + c' + d')\\).\nThe diameters of \\(b, c, d\\) together make PQ. So \\(2a' = 2b' + 2c' + 2d'\\).\nSo \\(a' = b' + c' + d'\\).\n**Answer:** (iii) The two paths have equal length."
+ },
+ {
+  "ref": "ES 6.1 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "EASY",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "The perimeter of a circle is 44 cm. What is its radius?",
+  "solution": "The idea: perimeter \\(= 2\\pi r\\).\n\\(2 \\times \\frac{22}{7} \\times r = 44\\)\n\\(r = 44 \\times \\frac{7}{44} = 7\\)\n**Answer:** 7 cm"
+ },
+ {
+  "ref": "ES 6.1 Q2 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "EASY",
+  "context": "Calculate, correct to 3 significant figures, the circumference of a circle with the given radius. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q2",
+  "stem": "Radius 7 cm.",
+  "solution": "The idea: \\(C = 2\\pi r\\).\n\\(C = 2 \\times \\frac{22}{7} \\times 7 = 44\\) cm.\n**Answer:** 44.0 cm"
+ },
+ {
+  "ref": "ES 6.1 Q2 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "EASY",
+  "context": "Calculate, correct to 3 significant figures, the circumference of a circle with the given radius. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q2",
+  "stem": "Radius 10 cm.",
+  "solution": "The idea: \\(C = 2\\pi r\\).\n\\(C = 2 \\times \\frac{22}{7} \\times 10 = \\frac{440}{7} = 62.857\\ldots\\) cm.\n**Answer:** 62.9 cm"
+ },
+ {
+  "ref": "ES 6.1 Q2 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "EASY",
+  "context": "Calculate, correct to 3 significant figures, the circumference of a circle with the given radius. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q2",
+  "stem": "Radius 12 cm.",
+  "solution": "The idea: \\(C = 2\\pi r\\).\n\\(C = 2 \\times \\frac{22}{7} \\times 12 = \\frac{528}{7} = 75.428\\ldots\\) cm.\n**Answer:** 75.4 cm"
+ },
+ {
+  "ref": "ES 6.1 Q3 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "EASY",
+  "context": "Calculate the length of the arc of a circle. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q3",
+  "stem": "The radius is 3.5 cm and the angle at the centre is \\(60^\\circ\\).",
+  "solution": "The idea: arc length \\(= 2\\pi r \\times \\frac{\\theta}{360}\\).\n\\(2 \\times \\frac{22}{7} \\times 3.5 = 22\\) cm\n\\(22 \\times \\frac{60}{360} = \\frac{11}{3}\\)\n**Answer:** \\(\\frac{11}{3}\\) cm, about 3.67 cm"
+ },
+ {
+  "ref": "ES 6.1 Q3 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "EASY",
+  "context": "Calculate the length of the arc of a circle. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q3",
+  "stem": "The radius is 6.3 m and the angle at the centre is \\(120^\\circ\\).",
+  "solution": "The idea: arc length \\(= 2\\pi r \\times \\frac{\\theta}{360}\\).\n\\(2 \\times \\frac{22}{7} \\times 6.3 = 39.6\\) m\n\\(39.6 \\times \\frac{120}{360} = 13.2\\)\n**Answer:** 13.2 m"
+ },
+ {
+  "ref": "ES 6.1 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "Find the perimeter of a sector (i.e., the curved portion as well as the two straight portions) of a circle of radius 14 cm and sector angle \\(75^\\circ\\).",
+  "solution": "The idea: perimeter of a sector = arc + 2 radii.\nArc \\(= 2 \\times \\frac{22}{7} \\times 14 \\times \\frac{75}{360} = 88 \\times \\frac{5}{24} = \\frac{55}{3}\\) cm\nTwo radii \\(= 28\\) cm\nPerimeter \\(= \\frac{55}{3} + 28 = \\frac{139}{3}\\)\n**Answer:** \\(\\frac{139}{3}\\) cm, about 46.33 cm"
+ },
+ {
+  "ref": "ES 6.1 Q5 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "A rectangle part 80 m long and 60 m wide with a semicircle on each 60 m side.",
+  "solution": "The idea: the outline has two straight sides and two semicircles. The 60 m sides are inside the shape.\nStraight parts \\(= 80 + 80 = 160\\) m\nThe two semicircles make one circle of diameter 60 m: \\(\\frac{22}{7} \\times 60 = \\frac{1320}{7}\\) m\nPerimeter \\(= 160 + \\frac{1320}{7} = \\frac{2440}{7}\\)\n**Answer:** \\(\\frac{2440}{7}\\) m, about 348.57 m"
+ },
+ {
+  "ref": "ES 6.1 Q5 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "A half ring with outer diameter 12 cm and inner diameter 8 cm.",
+  "solution": "The idea: add the two curved parts and the two short straight ends.\nOuter semicircle \\(= \\pi \\times 6\\)\nInner semicircle \\(= \\pi \\times 4\\)\nEach end \\(= (12 - 8) \\div 2 = 2\\) cm\nPerimeter \\(= 10\\pi + 4 = \\frac{220}{7} + 4 = \\frac{248}{7}\\)\n**Answer:** \\(\\frac{248}{7}\\) cm, about 35.43 cm"
+ },
+ {
+  "ref": "ES 6.1 Q5 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "EASY",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "A square of side 10 cm with a semicircle on each side.",
+  "solution": "The idea: only the four semicircles form the outline.\nEach semicircle has diameter 10 cm, so its length is \\(\\pi \\times 5\\).\nPerimeter \\(= 4 \\times 5\\pi = 20\\pi = \\frac{440}{7}\\)\n**Answer:** \\(\\frac{440}{7}\\) cm, about 62.86 cm"
+ },
+ {
+  "ref": "ES 6.1 Q5 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "EASY",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "An equilateral triangle of side 12 cm with a semicircle on each side.",
+  "solution": "The idea: only the three semicircles form the outline.\nEach has diameter 12 cm, so its length is \\(\\pi \\times 6\\).\nPerimeter \\(= 3 \\times 6\\pi = 18\\pi = \\frac{396}{7}\\)\n**Answer:** \\(\\frac{396}{7}\\) cm, about 56.57 cm"
+ },
+ {
+  "ref": "ES 6.1 Q5 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "HARD",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "A shape built on equal segments of 14 cm, with curved arcs all round.",
+  "solution": "The idea: count the arcs of each kind.\nThe four semicircles (top, bottom, left, right) have diameter 14 cm, so radius 7 cm.\nTheir total \\(= 4 \\times \\frac{22}{7} \\times 7 = 88\\) cm\nThe four quarter circles at the corners have radius 14 cm. Together they make one circle.\nTheir total \\(= 2 \\times \\frac{22}{7} \\times 14 = 88\\) cm\nPerimeter \\(= 88 + 88\\)\n**Answer:** 176 cm"
+ },
+ {
+  "ref": "ES 6.1 Q5 (vi)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "A large semicircle of diameter 28 cm, and four equal small semicircles along the diameter.",
+  "solution": "The idea: the large arc is on top and four small arcs make the bottom edge.\nLarge semicircle \\(= \\frac{22}{7} \\times 14 = 44\\) cm\nEach small diameter \\(= 28 \\div 4 = 7\\) cm\nFour small semicircles \\(= 4 \\times \\frac{22}{7} \\times 3.5 = 44\\) cm\nPerimeter \\(= 44 + 44\\)\n**Answer:** 88 cm"
+ },
+ {
+  "ref": "ES 6.1 Q5 (vii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "Semicircles drawn on all three sides of a right-angled triangle with legs 8 cm and 6 cm.",
+  "solution": "The idea: first find the third side, then add three semicircles.\nLongest side \\(= \\sqrt{8^2 + 6^2} = 10\\) cm\nRadii of the semicircles: 4 cm, 3 cm and 5 cm\nPerimeter \\(= \\pi (4 + 3 + 5) = 12\\pi = \\frac{264}{7}\\)\n**Answer:** \\(\\frac{264}{7}\\) cm, about 37.71 cm"
+ },
+ {
+  "ref": "ES 6.1 Q5 (viii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "A large semicircle of diameter 12 cm, with three semicircles of diameter 4 cm inside it along the diameter.",
+  "solution": "The idea: the large arc is on top and three small arcs make the bottom edge.\nLarge semicircle \\(= \\pi \\times 6\\)\nThree small semicircles \\(= 3 \\times \\pi \\times 2 = 6\\pi\\)\nPerimeter \\(= 12\\pi = \\frac{264}{7}\\)\n**Answer:** \\(\\frac{264}{7}\\) cm, about 37.71 cm"
+ },
+ {
+  "ref": "ES 6.1 Q5 (ix)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "Find the perimeter of the shape in the figure, taking each arc to be a quarter, a half or three quarters of a circle, as appropriate. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q5",
+  "stem": "A large semicircle on a 20 cm segment, with one small semicircle above the left half and one below the right half.",
+  "solution": "The idea: the outline is made of three arcs.\nLarge semicircle, radius 10 cm: \\(10\\pi\\)\nTwo small semicircles, radius 5 cm: \\(5\\pi + 5\\pi\\)\nPerimeter \\(= 20\\pi = \\frac{440}{7}\\)\n**Answer:** \\(\\frac{440}{7}\\) cm, about 62.86 cm"
+ },
+ {
+  "ref": "ES 6.1 Q6 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "EASY",
+  "context": "The diameter of a car tyre is 56 cm. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q6",
+  "stem": "How far does the car need to travel for the tyre to complete one revolution?",
+  "solution": "The idea: in one revolution the car moves forward by the circumference of the tyre.\nCircumference \\(= \\frac{22}{7} \\times 56 = 176\\) cm\n**Answer:** 176 cm, or 1.76 m"
+ },
+ {
+  "ref": "ES 6.1 Q6 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "MODERATE",
+  "context": "The diameter of a car tyre is 56 cm. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q6",
+  "stem": "How many revolutions does the tyre make if the car travels 10 km?",
+  "solution": "The idea: divide the distance by the distance covered in one revolution.\n\\(10\\) km \\(= 10{,}00{,}000\\) cm\nOne revolution \\(= 176\\) cm\nNumber of revolutions \\(= 10{,}00{,}000 \\div 176 = 5681.8\\ldots\\)\n**Answer:** About 5682 revolutions (5681 full turns and most of one more)"
+ },
+ {
+  "ref": "ES 6.1 Q7 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "MODERATE",
+  "context": "Find the total perimeter of all the petals in the given flower. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q7",
+  "stem": "A flower of four petals inside a square of side 14 cm. The centres of the arcs are the midpoints of the sides of the square.",
+  "solution": "The idea: the petal edges are exactly four semicircles.\nEach semicircle has its centre at the midpoint of a side, and radius \\(14 \\div 2 = 7\\) cm.\nLength of one semicircle \\(= \\frac{22}{7} \\times 7 = 22\\) cm\nTotal \\(= 4 \\times 22\\)\n**Answer:** 88 cm"
+ },
+ {
+  "ref": "ES 6.1 Q7 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Arc Length and Perimeter of Shapes",
+  "difficulty": "HARD",
+  "context": "Find the total perimeter of all the petals in the given flower. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "ES 6.1 Q7",
+  "stem": "A flower of six petals inside a regular hexagon of side 42 cm. The centres of the arcs are the vertices of the hexagon.",
+  "solution": "The idea: each petal has two equal arcs. Find the angle of one arc.\nThe distance from the centre of a regular hexagon to a vertex equals its side, 42 cm. So each arc has radius 42 cm.\nAn arc goes from the centre O to the next vertex. Its centre, O and that vertex make an equilateral triangle, so its angle is \\(60^\\circ\\).\nOne arc \\(= 2 \\times \\frac{22}{7} \\times 42 \\times \\frac{60}{360} = 44\\) cm\nThere are 6 petals with 2 arcs each, so 12 arcs.\nTotal \\(= 12 \\times 44\\)\n**Answer:** 528 cm"
+ },
+ {
+  "ref": "ES 6.1 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "EASY",
+  "stem": "The ratio of the perimeters of two circles is \\(5:4\\). What is the ratio of their radii?",
+  "solution": "The idea: perimeter \\(= 2\\pi r\\).\n\\(\\frac{2\\pi r_1}{2\\pi r_2} = \\frac{5}{4}\\)\n\\(2\\pi\\) cancels, so \\(\\frac{r_1}{r_2} = \\frac{5}{4}\\).\n**Answer:** \\(5:4\\)"
+ },
+ {
+  "ref": "IT p.131 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "The area of a rectangle can be found when we know the lengths of its sides. Is the same true for a parallelogram? That is, can we find the area of a parallelogram when we know the lengths of its sides? Why or why not?",
+  "solution": "**No.** The sides alone do not fix the area.\nArea of a parallelogram = base \\(\\times\\) height.\nTake four rods hinged at the ends to make a parallelogram. We can tilt it without changing any side.\nAs it tilts, the base stays the same but the height gets smaller, so the area gets smaller.\nFor example, with sides 3 and 3 it can be a square of area 9, or a flat rhombus with area close to 0.\nWe also need one more fact, such as an angle, a height or a diagonal."
+ },
+ {
+  "ref": "IT p.132 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "HARD",
+  "stem": "In triangle EFG the angle at F is obtuse, as in the figure. The area of a triangle was shown to be half of base times height by placing it in a rectangle when both base angles are acute. What would we do in this case to show that the area is still half of base \\(\\times\\) height?",
+  "solution": "The idea: write the triangle as a big right triangle minus a small one.\nDrop a perpendicular EJ from E to the line GF extended. J lies outside the base FG.\nLet \\(FG = b\\), \\(EJ = h\\) and \\(JF = x\\).\nTriangle EJG is right-angled, with base \\(x + b\\): its area is \\(\\frac{1}{2}(x + b)h\\).\nTriangle EJF is right-angled, with base \\(x\\): its area is \\(\\frac{1}{2}xh\\).\nArea of EFG \\(= \\frac{1}{2}(x + b)h - \\frac{1}{2}xh = \\frac{1}{2}bh\\).\n**Answer:** The area is again \\(\\frac{1}{2} \\times\\) base \\(\\times\\) height."
+ },
+ {
+  "ref": "IT p.133 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "Triangles ABC and A′B′C′ in the figure are congruent, and the second one is the first turned through half a turn. Why do the two triangles fit together to make a parallelogram?",
+  "solution": "The idea: show that both pairs of opposite sides are parallel.\nJoin the two triangles so that side C′A′ lies exactly on side CA, with C′ at A and A′ at C. Call the point where B′ falls D.\nThe triangles are congruent, so \\(\\angle DAC = \\angle BCA\\).\nThese are alternate angles for lines AD and BC with AC cutting them. So \\(AD \\parallel BC\\).\nAlso \\(\\angle DCA = \\angle BAC\\). So \\(DC \\parallel AB\\).\n**Answer:** Both pairs of opposite sides of ABCD are parallel, so ABCD is a parallelogram."
+ },
+ {
+  "ref": "IT p.134 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "Suppose we are given two polygons P and Q with equal area. Will it always be possible to divide one of them using straight cuts into two or more pieces and then rearrange the pieces to exactly cover the other polygon? Try this out for familiar shapes, e.g., a square and a non-square rectangle with equal area; two triangles with different shapes but equal area; a triangle and a square with equal area. Formulate a conjecture of your own about this.",
+  "solution": "**Conjecture: yes, it is always possible.** (This is in fact a proved theorem.)\nWhy it works for the familiar shapes:\nA triangle can be cut along the line joining the midpoints of two sides. Turning the top piece round gives a parallelogram.\nA parallelogram can be cut and shifted to give a rectangle.\nA rectangle can be cut with a few straight cuts and rearranged into a square of the same area.\nSo a triangle or a rectangle can be changed into a square. Two shapes with the same area give the same square, so one can be changed into the other by going through the square.\nFor any polygon: cut it into triangles, turn each into a square, and join the squares into one big square."
+ },
+ {
+  "ref": "IT p.134 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "context": "Think of various rectangles with perimeter 40 units (the sides do not have to be integers).",
+  "setLabel": "IT p.134 Q2",
+  "stem": "How many such rectangles are there?",
+  "solution": "The idea: length + breadth \\(= 40 \\div 2 = 20\\).\nThe length can be any number between 0 and 20, such as 7, 7.5 or 7.51. The breadth is then 20 minus the length.\n**Answer:** There are infinitely many such rectangles."
+ },
+ {
+  "ref": "IT p.134 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "context": "Think of various rectangles with perimeter 40 units (the sides do not have to be integers).",
+  "setLabel": "IT p.134 Q2",
+  "stem": "Among them, is there one whose area is the largest? What are its dimensions?",
+  "solution": "The idea: write the sides as \\(10 + x\\) and \\(10 - x\\), since they add up to 20.\nArea \\(= (10 + x)(10 - x) = 100 - x^2\\)\nThis is largest when \\(x = 0\\).\n**Answer:** Yes. It is the square of side 10 units, with area 100 square units."
+ },
+ {
+  "ref": "IT p.134 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "context": "Think of various rectangles with perimeter 40 units (the sides do not have to be integers).",
+  "setLabel": "IT p.134 Q2",
+  "stem": "Among all these rectangles, is there one whose area is the smallest? What are its dimensions? Do either of these answers come as a surprise to you?",
+  "solution": "The idea: make one side very short.\nSides 19.9 and 0.1 give area 1.99. Sides 19.999 and 0.001 give area about 0.02.\nWe can always make the short side even shorter, and the area gets closer to 0 but never equals 0.\n**Answer:** No, there is no smallest rectangle. It may seem surprising that with a fixed perimeter the area has a largest value but no smallest value."
+ },
+ {
+  "ref": "Eg 3 (p.134)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "MODERATE",
+  "context": "Find the area of the triangle by Heron's formula, and check it using half of base times height.",
+  "stem": "An equilateral triangle with side \\(a\\) units.",
+  "solution": "The idea: find the semi-perimeter, then use Heron's formula.\n\\(s = \\frac{3a}{2}\\), and \\(s - a = \\frac{a}{2}\\) for each side.\nArea \\(= \\sqrt{\\frac{3a}{2} \\cdot \\frac{a}{2} \\cdot \\frac{a}{2} \\cdot \\frac{a}{2}} = \\frac{\\sqrt{3}}{4}a^2\\)\nCheck: the height \\(h\\) cuts the base into halves, so \\(h^2 = a^2 - \\frac{a^2}{4} = \\frac{3a^2}{4}\\) and \\(h = \\frac{\\sqrt{3}}{2}a\\).\n\\(\\frac{1}{2} \\times a \\times \\frac{\\sqrt{3}}{2}a = \\frac{\\sqrt{3}}{4}a^2\\)\n**Answer:** \\(\\frac{\\sqrt{3}}{4}a^2\\) square units"
+ },
+ {
+  "ref": "Eg 4 (p.135)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "MODERATE",
+  "context": "Find the area of the triangle by Heron's formula, and check it using half of base times height.",
+  "stem": "An isosceles triangle with equal sides \\(a\\) units and base \\(2b\\) units.",
+  "solution": "The idea: find the semi-perimeter, then use Heron's formula.\n\\(s = \\frac{a + a + 2b}{2} = a + b\\)\nArea \\(= \\sqrt{(a+b)(b)(b)(a-b)} = b\\sqrt{a^2 - b^2}\\)\nCheck: the height cuts the base into two parts of length \\(b\\), so \\(h = \\sqrt{a^2 - b^2}\\).\n\\(\\frac{1}{2} \\times 2b \\times \\sqrt{a^2 - b^2} = b\\sqrt{a^2 - b^2}\\)\n**Answer:** \\(b\\sqrt{a^2 - b^2}\\) square units"
+ },
+ {
+  "ref": "Eg 5 (p.136)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "EASY",
+  "context": "Find the area of the triangle by Heron's formula, and check it using half of base times height.",
+  "stem": "A triangle with sides 3 units, 4 units and 5 units.",
+  "solution": "The idea: find the semi-perimeter, then use Heron's formula.\n\\(s = \\frac{3 + 4 + 5}{2} = 6\\)\nArea \\(= \\sqrt{6 \\times 3 \\times 2 \\times 1} = \\sqrt{36} = 6\\)\nCheck: \\(3^2 + 4^2 = 5^2\\), so the triangle is right-angled, with base 3 and height 4.\n\\(\\frac{1}{2} \\times 3 \\times 4 = 6\\)\n**Answer:** 6 square units"
+ },
+ {
+  "ref": "Eg 6 (p.138)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "MODERATE",
+  "stem": "Verify Brahmagupta's formula for the case of a rectangle.",
+  "solution": "The idea: every rectangle is cyclic, so the formula must give length times breadth.\nLet the sides be \\(a, b, a, b\\). Then \\(s = \\frac{2a + 2b}{2} = a + b\\).\n\\(s - a = b\\) and \\(s - b = a\\).\nArea \\(= \\sqrt{(s-a)(s-b)(s-a)(s-b)} = \\sqrt{b \\cdot a \\cdot b \\cdot a} = ab\\)\n**Answer:** The formula gives \\(ab\\), which is correct."
+ },
+ {
+  "ref": "Eg 7 (p.138)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "HARD",
+  "stem": "Verify Brahmagupta's formula for the case of an isosceles trapezium.",
+  "solution": "The idea: every isosceles trapezium is cyclic. Compare the formula with the usual area rule.\nLet the parallel sides be \\(2a\\) and \\(2b\\) and the equal sides \\(c\\). Then \\(s = a + b + c\\).\n\\(s - 2a = c + b - a\\), \\(s - 2b = c + a - b\\), \\(s - c = a + b\\) (twice).\nArea \\(= (a+b)\\sqrt{(c + b - a)(c - b + a)} = (a+b)\\sqrt{c^2 - (b-a)^2}\\)\nUsual rule: the height is \\(h = \\sqrt{c^2 - (b - a)^2}\\), and area \\(= \\frac{2a + 2b}{2} \\times h = (a+b)h\\).\n**Answer:** Both give the same area, so the formula is verified."
+ },
+ {
+  "ref": "IT p.142 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "HARD",
+  "stem": "What procedure would you use to square a given triangle? Here, the task is to construct a square whose area is equal to the area of some given triangle. How would you proceed?",
+  "solution": "The idea: change the triangle into a rectangle, then square the rectangle.\n1. Choose a base \\(b\\) of the triangle and draw the height \\(h\\) to it.\n2. The area is \\(\\frac{1}{2}bh\\). So draw a rectangle with sides \\(b\\) and \\(\\frac{h}{2}\\). It has the same area. (Find \\(\\frac{h}{2}\\) by bisecting \\(h\\).)\n3. Now use Baudhāyana's construction on this rectangle to get a square of equal area.\n**Answer:** The final square has side \\(\\sqrt{\\frac{bh}{2}}\\) and the same area as the triangle."
+ },
+ {
+  "ref": "ES 6.2 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "EASY",
+  "stem": "In the figure, ABCD is a rectangle and E is a point on BC. Find the area of triangle ADE.",
+  "solution": "The idea: take AD as the base. The height is the distance from E to AD.\n\\(AD = BC = 8\\) cm\nE is on BC, so its distance from AD is 10 cm.\nArea \\(= \\frac{1}{2} \\times 8 \\times 10 = 40\\)\n**Answer:** 40 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.2 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "The parallel sides of a trapezium are 40 cm and 20 cm. If its non-parallel sides are both equal, each being 26 cm, find the area of the trapezium.",
+  "solution": "The idea: find the height with a right triangle.\nDrop perpendiculars from the ends of the shorter side. Each right triangle has base \\((40 - 20) \\div 2 = 10\\) cm and longest side 26 cm.\n\\(h = \\sqrt{26^2 - 10^2} = \\sqrt{576} = 24\\) cm\nArea \\(= \\frac{1}{2}(40 + 20) \\times 24 = 720\\)\n**Answer:** 720 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.2 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "MODERATE",
+  "stem": "Find the area of a triangle, given that its sides are 8 cm and 11 cm long, and its perimeter is 32 cm.",
+  "solution": "The idea: find the third side, then use Heron's formula.\nThird side \\(= 32 - 8 - 11 = 13\\) cm\n\\(s = 16\\)\nArea \\(= \\sqrt{16 \\times 8 \\times 5 \\times 3} = \\sqrt{1920} = 8\\sqrt{30}\\)\n**Answer:** \\(8\\sqrt{30}\\ \\text{cm}^2\\), about 43.82 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.2 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "MODERATE",
+  "stem": "The sides of a triangular plot are in the ratio \\(3:5:7\\); its perimeter is 300 m. Find its area.",
+  "solution": "The idea: find the sides from the ratio, then use Heron's formula.\n\\(3k + 5k + 7k = 300\\), so \\(k = 20\\). The sides are 60 m, 100 m and 140 m.\n\\(s = 150\\)\nArea \\(= \\sqrt{150 \\times 90 \\times 50 \\times 10} = 1500\\sqrt{3}\\)\n**Answer:** \\(1500\\sqrt{3}\\ \\text{m}^2\\), about 2598.08 \\(\\text{m}^2\\)"
+ },
+ {
+  "ref": "ES 6.2 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "One diagonal of a rhombus is twice as long as the other diagonal. If the rhombus has area \\(128\\ \\text{cm}^2\\), find the length of the shorter diagonal.",
+  "solution": "The idea: area of a rhombus = half the product of its diagonals.\nLet the diagonals be \\(d\\) and \\(2d\\).\n\\(\\frac{1}{2} \\times d \\times 2d = 128\\)\n\\(d^2 = 128\\)\n\\(d = \\sqrt{128} = 8\\sqrt{2}\\)\n**Answer:** \\(8\\sqrt{2}\\) cm, about 11.31 cm"
+ },
+ {
+  "ref": "ES 6.2 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "EASY",
+  "stem": "ABCD is a parallelogram. P and Q are any two points on side AB. What can you say about the ratio area (\\(\\triangle PCD\\)) : area (\\(\\triangle QCD\\))?",
+  "solution": "The idea: both triangles have the same base CD.\n\\(AB \\parallel CD\\), so P and Q are at the same distance \\(h\\) from CD.\nEach area is \\(\\frac{1}{2} \\times CD \\times h\\).\n**Answer:** The ratio is \\(1:1\\)."
+ },
+ {
+  "ref": "ES 6.2 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "O is any point on the diagonal PR of a parallelogram PQRS. Prove that the areas of triangles PSO and PQO are equal.",
+  "solution": "The idea: the two triangles share the base PO, so we compare their heights.\nThe diagonal PR cuts the parallelogram into triangles PSR and PQR.\nThey are congruent (SSS), so they have equal area.\nBoth have base PR, so S and Q are at the same distance \\(h\\) from PR.\nTriangles PSO and PQO both have base PO and height \\(h\\).\nArea PSO \\(= \\frac{1}{2} \\times PO \\times h =\\) area PQO.\n**Answer:** The two triangles have equal area."
+ },
+ {
+  "ref": "ES 6.2 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "HARD",
+  "stem": "If the mid-points of the sides of a 4-gon (quadrilateral) are joined in order, prove that the area of the parallelogram thus formed will be half of the area of the given 4-gon.",
+  "solution": "The idea: a median cuts a triangle into two equal areas. Show the four corner triangles add up to half.\nLet the 4-gon be ABCD, with midpoints P, Q, R, S on AB, BC, CD, DA.\nIn \\(\\triangle ABC\\), CP is a median, so area BPC \\(= \\frac{1}{2}\\) ABC.\nIn \\(\\triangle BPC\\), PQ is a median, so area BPQ \\(= \\frac{1}{2}\\) BPC \\(= \\frac{1}{4}\\) ABC.\nIn the same way, area DRS \\(= \\frac{1}{4}\\) ADC.\nSo BPQ + DRS \\(= \\frac{1}{4}\\) ABCD.\nUsing diagonal BD in the same way, APS + CQR \\(= \\frac{1}{4}\\) ABCD.\nThe four corners together are \\(\\frac{1}{2}\\) ABCD.\n**Answer:** Area of PQRS \\(=\\) ABCD \\(- \\frac{1}{2}\\) ABCD \\(= \\frac{1}{2}\\) area of ABCD."
+ },
+ {
+  "ref": "ES 6.2 Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "In \\(\\triangle ABC\\), the midpoint of BC is D. Median AD is drawn. P is any point on AD. Show that area (\\(\\triangle ABP\\)) = area (\\(\\triangle ACP\\)).",
+  "solution": "The idea: a median cuts a triangle into two equal areas.\nAD is a median of \\(\\triangle ABC\\), so area ABD = area ACD.\nPD is a median of \\(\\triangle PBC\\), so area PBD = area PCD.\nSubtract the second from the first.\nArea ABD \\(-\\) area PBD \\(=\\) area ACD \\(-\\) area PCD\n**Answer:** Area ABP = area ACP."
+ },
+ {
+  "ref": "ES 6.2 Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "Given a square ABCD, let P be a point within it. Join PA, PB, PC, PD. What is the ratio of the areas of the red region (\\(\\triangle PAB\\) and \\(\\triangle PCD\\)) and the green region (\\(\\triangle PBC\\) and \\(\\triangle PDA\\))?",
+  "solution": "The idea: take the sides of the square as bases.\nLet the side be \\(a\\). Let P be at distance \\(x\\) from AB. Then its distance from CD is \\(a - x\\).\nRed area \\(= \\frac{1}{2}ax + \\frac{1}{2}a(a - x) = \\frac{1}{2}a^2\\)\nSo red is half the square. Green is the other half.\n**Answer:** The ratio is \\(1:1\\)."
+ },
+ {
+  "ref": "ES 6.2 Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "HARD",
+  "stem": "In \\(\\triangle ABC\\), D is the midpoint of AB. P is any point on BC, and Q is a point on AB such that \\(CQ \\parallel PD\\). PQ is joined. Prove that Area (\\(\\triangle BPQ\\)) = \\(\\frac{1}{2}\\) Area (\\(\\triangle ABC\\)).",
+  "solution": "The idea: triangles on the same base between the same parallel lines have equal area.\nJoin CD. CD is a median of \\(\\triangle ABC\\), so area BDC \\(= \\frac{1}{2}\\) area ABC.\nTriangles DPQ and DPC have the same base DP. Q and C lie on a line parallel to DP.\nSo area DPQ = area DPC.\nArea BPQ = area BPD + area DPQ\n\\(=\\) area BPD + area DPC\n\\(=\\) area BDC\n**Answer:** Area BPQ \\(= \\frac{1}{2}\\) area ABC."
+ },
+ {
+  "ref": "IT p.144 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "EASY",
+  "stem": "Why were human beings so fond of using circular shapes? Was this only for practical reasons, or could there have been other reasons too? What kinds of uses have human beings found for the circular shape?",
+  "solution": "Circles are useful, and people also find them beautiful.\nPractical reasons: a circle is easy to draw with a rope and a peg. A round wheel rolls smoothly. For a given length of boundary, a circle holds the largest area, so round huts, wells and grain stores save material.\nOther reasons: the sun and full moon look round. A circle has no start or end and looks the same from all sides, so it became a sign of unity and of repeating time.\nUses: wheels, pots, plates, coins, rings, gears, clocks, domes, seating in a ring and dance circles."
+ },
+ {
+  "ref": "IT p.146 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "MODERATE",
+  "stem": "A circle of radius \\(r\\) is cut into many equal slices. The slices are placed side by side, pointing up and down in turn, to form a shape close to a parallelogram. Why is the base of this shape equal to half the circumference, \\(\\pi r\\)?",
+  "solution": "The idea: see where the curved edges of the slices go.\nThe curved edges of all the slices together make the whole circle, of length \\(2\\pi r\\).\nHalf of the slices point up, so their curved edges form the bottom side.\nThe other half point down, so their curved edges form the top side.\nThe slices are equal, so each side gets half.\n**Answer:** The base is \\(\\frac{2\\pi r}{2} = \\pi r\\)."
+ },
+ {
+  "ref": "ES 6.3 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "EASY",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "Find the area of a sector of a circle with radius 7 cm if the angle of the sector is \\(60^\\circ\\).",
+  "solution": "The idea: sector area \\(= \\pi r^2 \\times \\frac{\\theta}{360}\\).\n\\(\\frac{22}{7} \\times 7 \\times 7 = 154\\)\n\\(154 \\times \\frac{60}{360} = \\frac{77}{3}\\)\n**Answer:** \\(\\frac{77}{3}\\ \\text{cm}^2\\), about 25.67 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.3 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "EASY",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "Find the area of a quadrant of a circle whose circumference is 44 cm.",
+  "solution": "The idea: find the radius first. A quadrant is a quarter of the circle.\n\\(2 \\times \\frac{22}{7} \\times r = 44\\), so \\(r = 7\\) cm.\nArea \\(= \\frac{1}{4} \\times \\frac{22}{7} \\times 49 = 38.5\\)\n**Answer:** 38.5 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.3 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "MODERATE",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "The length of the minute hand of a clock is 7 cm. Find the area swept by the minute hand in 10 minutes.",
+  "solution": "The idea: the hand sweeps a sector.\nIn 60 minutes it turns \\(360^\\circ\\). In 10 minutes it turns \\(60^\\circ\\).\nArea \\(= \\frac{22}{7} \\times 7^2 \\times \\frac{60}{360} = \\frac{77}{3}\\)\n**Answer:** \\(\\frac{77}{3}\\ \\text{cm}^2\\), about 25.67 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.3 Q4 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "EASY",
+  "context": "A chord of a circle of radius 10 cm subtends \\(90^\\circ\\) at the centre. Use \\(\\pi \\approx 3.14\\).",
+  "setLabel": "ES 6.3 Q4",
+  "stem": "Find the area of the corresponding minor sector (that subtends \\(90^\\circ\\) at the centre).",
+  "solution": "The idea: sector area \\(= \\pi r^2 \\times \\frac{\\theta}{360}\\).\n\\(3.14 \\times 100 \\times \\frac{90}{360} = 78.5\\)\n**Answer:** 78.5 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.3 Q4 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "EASY",
+  "context": "A chord of a circle of radius 10 cm subtends \\(90^\\circ\\) at the centre. Use \\(\\pi \\approx 3.14\\).",
+  "setLabel": "ES 6.3 Q4",
+  "stem": "Find the area of the corresponding major sector (that subtends \\(270^\\circ\\) at the centre).",
+  "solution": "The idea: sector area \\(= \\pi r^2 \\times \\frac{\\theta}{360}\\).\n\\(3.14 \\times 100 \\times \\frac{270}{360} = 235.5\\)\n**Answer:** 235.5 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.3 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "HARD",
+  "stem": "A chord of a circle of radius 15 cm subtends an angle of \\(60^\\circ\\) at the centre of the circle. Find the areas of the corresponding minor and major segments of the circle. (Use \\(\\pi \\approx 3.14\\) and \\(\\sqrt{3} \\approx 1.73\\).)",
+  "solution": "The idea: minor segment = sector minus triangle.\nSector \\(= 3.14 \\times 225 \\times \\frac{60}{360} = 117.75\\ \\text{cm}^2\\)\nThe two radii are equal and the angle between them is \\(60^\\circ\\), so the triangle is equilateral with side 15 cm.\nTriangle \\(= \\frac{\\sqrt{3}}{4} \\times 225 = \\frac{1.73 \\times 225}{4} = 97.3125\\ \\text{cm}^2\\)\nMinor segment \\(= 117.75 - 97.3125 = 20.4375\\ \\text{cm}^2\\)\nWhole circle \\(= 3.14 \\times 225 = 706.5\\ \\text{cm}^2\\)\nMajor segment \\(= 706.5 - 20.4375 = 686.0625\\ \\text{cm}^2\\)\n**Answer:** Minor segment about 20.44 \\(\\text{cm}^2\\), major segment about 686.06 \\(\\text{cm}^2\\)."
+ },
+ {
+  "ref": "ES 6.3 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "MODERATE",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "A car has two wipers which do not overlap. Each wiper has a blade of length 28 cm and sweeps through an angle of \\(120^\\circ\\). Find the total area cleaned at each sweep of the blades.",
+  "solution": "The idea: each blade sweeps a sector of radius 28 cm.\nOne sector \\(= \\frac{22}{7} \\times 28^2 \\times \\frac{120}{360} = \\frac{2464}{3}\\ \\text{cm}^2\\)\nTwo wipers \\(= \\frac{4928}{3}\\)\n**Answer:** \\(\\frac{4928}{3}\\ \\text{cm}^2\\), about 1642.67 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "ES 6.3 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "MODERATE",
+  "stem": "A chord of a circle of radius \\(r\\) subtends an angle of \\(60^\\circ\\) at the centre of the circle. Show that the area of the corresponding minor segment of the circle is equal to \\(\\pi r^2 \\left(\\frac{1}{6} - \\frac{\\sqrt{3}}{4}\\right)\\).",
+  "solution": "The idea: minor segment = sector minus triangle.\nSector \\(= \\pi r^2 \\times \\frac{60}{360} = \\frac{\\pi r^2}{6}\\)\nThe triangle is equilateral with side \\(r\\), so its area is \\(\\frac{\\sqrt{3}}{4}r^2\\).\nSegment \\(= \\frac{\\pi r^2}{6} - \\frac{\\sqrt{3}}{4}r^2 = r^2\\left(\\frac{\\pi}{6} - \\frac{\\sqrt{3}}{4}\\right)\\)\nThe formula printed in the question has a mistake: \\(\\pi\\) should not multiply \\(\\frac{\\sqrt{3}}{4}\\). As printed it would give a negative area.\n**Answer:** The area of the minor segment is \\(r^2\\left(\\frac{\\pi}{6} - \\frac{\\sqrt{3}}{4}\\right)\\)."
+ },
+ {
+  "ref": "ES 6.3 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "HARD",
+  "stem": "An equilateral triangle is inscribed in a circle of radius \\(r\\). Show that the ratio of the area of the triangle to the area of the circle is equal to \\(\\frac{3\\sqrt{3}}{4\\pi} \\approx 0.413\\).",
+  "solution": "The idea: split the triangle into three equal triangles from the centre O.\nEach has two sides \\(r\\) with an angle of \\(120^\\circ\\) between them.\nDraw the perpendicular from O to the third side. It makes two halves of an equilateral triangle of side \\(r\\). So its length is \\(\\frac{r}{2}\\) and the third side is \\(\\sqrt{3}r\\).\nArea of one \\(= \\frac{1}{2} \\times \\sqrt{3}r \\times \\frac{r}{2} = \\frac{\\sqrt{3}}{4}r^2\\)\nArea of the big triangle \\(= \\frac{3\\sqrt{3}}{4}r^2\\)\nDivide by \\(\\pi r^2\\).\n**Answer:** The ratio is \\(\\frac{3\\sqrt{3}}{4\\pi} \\approx 0.413\\)."
+ },
+ {
+  "ref": "ES 6.3 Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "MODERATE",
+  "stem": "A square is inscribed in a circle of radius \\(r\\). Show that the ratio of the area of the square to the area of the circle is equal to \\(\\frac{2}{\\pi} \\approx 0.637\\).",
+  "solution": "The idea: the diagonal of the square is a diameter.\nDiagonal \\(= 2r\\)\nArea of a square \\(= \\frac{1}{2} \\times (\\text{diagonal})^2 = \\frac{1}{2} \\times 4r^2 = 2r^2\\)\nRatio \\(= \\frac{2r^2}{\\pi r^2}\\)\n**Answer:** The ratio is \\(\\frac{2}{\\pi} \\approx 0.637\\)."
+ },
+ {
+  "ref": "ES 6.3 Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "MODERATE",
+  "stem": "A hexagon is inscribed in a circle of radius \\(r\\). Show that the ratio of the area of the hexagon to the area of the circle is equal to \\(\\frac{3\\sqrt{3}}{2\\pi} \\approx 0.827\\). Can you see why the answer is exactly twice the answer to the question about an equilateral triangle inscribed in the circle, where the ratio is \\(\\frac{3\\sqrt{3}}{4\\pi}\\)?",
+  "solution": "The idea: the hexagon here is a regular hexagon. It is made of 6 equilateral triangles of side \\(r\\).\nArea \\(= 6 \\times \\frac{\\sqrt{3}}{4}r^2 = \\frac{3\\sqrt{3}}{2}r^2\\)\nRatio \\(= \\frac{3\\sqrt{3}}{2\\pi} \\approx 0.827\\)\nWhy twice: join every other vertex to get the equilateral triangle. It cuts off 3 small triangles. Folding each one inwards over its side of the triangle covers the triangle exactly, with no gaps.\n**Answer:** The ratio is \\(\\frac{3\\sqrt{3}}{2\\pi}\\). The hexagon has twice the area of the inscribed triangle."
+ },
+ {
+  "ref": "EoC Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "Identities in algebra can sometimes be shown as area relationships. For example, the figure shown corresponds to the identity \\((a + b)^2 = a^2 + 2ab + b^2\\). Do you see how? Draw figures corresponding to the identities \\((a + b)(a - b) = a^2 - b^2\\) and \\((a + b + c)^2 = a^2 + b^2 + c^2 + 2ab + 2bc + 2ca\\).",
+  "solution": "**The given figure:** the big square has side \\(a + b\\), so its area is \\((a+b)^2\\). It is made of a square \\(a^2\\), a square \\(b^2\\) and two rectangles \\(ab\\).\n**For \\((a+b)(a-b) = a^2 - b^2\\):**\n1. Draw a square of side \\(a\\). Cut a square of side \\(b\\) out of one corner. The area left is \\(a^2 - b^2\\).\n2. Cut this L shape into two rectangles: one \\(a\\) by \\((a - b)\\), the other \\((a - b)\\) by \\(b\\).\n3. Turn the second and join it to the end of the first. You get a rectangle \\((a + b)\\) by \\((a - b)\\).\n**For \\((a+b+c)^2\\):**\n1. Draw a square of side \\(a + b + c\\).\n2. Mark lengths \\(a\\), \\(b\\), \\(c\\) along two sides and draw lines across the square.\n3. It splits into 9 parts: three squares \\(a^2, b^2, c^2\\) and two each of the rectangles \\(ab, bc, ca\\)."
+ },
+ {
+  "ref": "EoC Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "An isosceles triangle has perimeter 40 cm; the equal sides are 15 cm each. Find the area of the triangle.",
+  "solution": "The idea: find the base, then the height.\nBase \\(= 40 - 30 = 10\\) cm\nHeight \\(= \\sqrt{15^2 - 5^2} = \\sqrt{200} = 10\\sqrt{2}\\) cm\nArea \\(= \\frac{1}{2} \\times 10 \\times 10\\sqrt{2} = 50\\sqrt{2}\\)\n**Answer:** \\(50\\sqrt{2}\\ \\text{cm}^2\\), about 70.71 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "EoC Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "EASY",
+  "stem": "An isosceles triangle has base 10 cm, and its area is \\(60\\ \\text{cm}^2\\). What are the lengths of the equal sides?",
+  "solution": "The idea: find the height, then use the Baudhāyana-Pythagoras theorem.\n\\(\\frac{1}{2} \\times 10 \\times h = 60\\), so \\(h = 12\\) cm.\nThe height cuts the base into halves of 5 cm.\nSide \\(= \\sqrt{5^2 + 12^2} = 13\\)\n**Answer:** 13 cm each"
+ },
+ {
+  "ref": "EoC Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "EASY",
+  "stem": "The area of a right-angled triangle is 54 sq. cm. One of its legs has length 12 cm. Find its perimeter.",
+  "solution": "The idea: the two legs are the base and height.\n\\(\\frac{1}{2} \\times 12 \\times b = 54\\), so \\(b = 9\\) cm.\nLongest side \\(= \\sqrt{12^2 + 9^2} = 15\\) cm\nPerimeter \\(= 12 + 9 + 15\\)\n**Answer:** 36 cm"
+ },
+ {
+  "ref": "EoC Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "MODERATE",
+  "stem": "The sides of a triangle are in the ratio \\(2:3:4\\), and its perimeter is 45 cm. Find its area.",
+  "solution": "The idea: find the sides, then use Heron's formula.\n\\(9k = 45\\), so \\(k = 5\\). The sides are 10, 15 and 20 cm.\n\\(s = 22.5\\)\nArea \\(= \\sqrt{22.5 \\times 12.5 \\times 7.5 \\times 2.5} = \\frac{75\\sqrt{15}}{4}\\)\n**Answer:** \\(\\frac{75\\sqrt{15}}{4}\\ \\text{cm}^2\\), about 72.62 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "EoC Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Heron's and Brahmagupta's Formulas",
+  "difficulty": "MODERATE",
+  "stem": "The sides of a triangle have lengths 7 cm, 24 cm, 25 cm. Find the area of the triangle in two different ways.",
+  "solution": "**Way 1:** \\(7^2 + 24^2 = 625 = 25^2\\), so the triangle is right-angled.\nArea \\(= \\frac{1}{2} \\times 7 \\times 24 = 84\\)\n**Way 2 (Heron's formula):** \\(s = \\frac{7 + 24 + 25}{2} = 28\\)\nArea \\(= \\sqrt{28 \\times 21 \\times 4 \\times 3} = \\sqrt{7056} = 84\\)\n**Answer:** 84 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "EoC Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "EASY",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "If the wheel of a bicycle has a diameter of 60 cm, find how far a cyclist will have travelled after the wheel has rotated 100 times.",
+  "solution": "The idea: one turn covers one circumference.\nCircumference \\(= \\frac{22}{7} \\times 60 = \\frac{1320}{7}\\) cm\nIn 100 turns \\(= \\frac{132000}{7}\\) cm \\(\\approx 18857\\) cm\n**Answer:** About 188.57 m"
+ },
+ {
+  "ref": "EoC Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Area of Circles and Sectors",
+  "difficulty": "MODERATE",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "Find the area of a quadrant of a circle whose circumference is 66 cm.",
+  "solution": "The idea: find the radius, then take a quarter of the circle's area.\n\\(2 \\times \\frac{22}{7} \\times r = 66\\), so \\(r = 10.5\\) cm.\nArea \\(= \\frac{1}{4} \\times \\frac{22}{7} \\times 10.5^2 = 86.625\\)\n**Answer:** 86.625 \\(\\text{cm}^2\\)"
+ },
+ {
+  "ref": "EoC Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circumference and Pi",
+  "difficulty": "MODERATE",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "The wheel of a car has an outer radius of 28 cm. Calculate how far the car travels after one complete turn of the wheel, and how many times the wheel turns during a journey of 1 km.",
+  "solution": "The idea: one turn covers one circumference.\nCircumference \\(= 2 \\times \\frac{22}{7} \\times 28 = 176\\) cm\n\\(1\\) km \\(= 1{,}00{,}000\\) cm\nTurns \\(= 1{,}00{,}000 \\div 176 \\approx 568.2\\)\n**Answer:** 176 cm in one turn, and about 568 turns in 1 km."
+ },
+ {
+  "ref": "EoC Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "HARD",
+  "stem": "Two rectangles have the same area and the same perimeter. Does this mean that they are congruent to each other?",
+  "solution": "The idea: see whether the area and perimeter fix both sides.\nLet a rectangle have length \\(l\\) and breadth \\(b\\), with \\(l \\ge b\\).\nThe perimeter gives \\(l + b\\). The area gives \\(lb\\).\n\\((l - b)^2 = (l + b)^2 - 4lb\\)\nSo \\(l - b\\) is also fixed.\nKnowing \\(l + b\\) and \\(l - b\\) gives exactly one \\(l\\) and one \\(b\\).\n**Answer:** Yes, the two rectangles are congruent."
+ },
+ {
+  "ref": "EoC Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "You know that the area of a parallelogram is base \\(\\times\\) height. Using this and the figure, show that the area of a trapezium is half the sum of the parallel sides \\(\\times\\) height, i.e., \\(\\frac{1}{2}(a + b)h\\). The parallel sides are \\(a\\) and \\(b\\), and the height is \\(h\\).",
+  "solution": "The idea: the trapezium is a parallelogram plus a triangle.\nThe parallelogram has base \\(a\\) and height \\(h\\): area \\(= ah\\).\nThe triangle has base \\(b - a\\) and height \\(h\\): area \\(= \\frac{1}{2}(b - a)h\\).\nTotal \\(= ah + \\frac{1}{2}bh - \\frac{1}{2}ah = \\frac{1}{2}ah + \\frac{1}{2}bh\\)\n**Answer:** Area \\(= \\frac{1}{2}(a + b)h\\)"
+ },
+ {
+  "ref": "EoC Q12",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "EASY",
+  "stem": "By dividing a trapezium into two triangles show that its area is half the sum of the parallel sides multiplied by the height.",
+  "solution": "The idea: draw one diagonal.\nLet the parallel sides be \\(a\\) and \\(b\\), and the height \\(h\\).\nThe diagonal makes two triangles. One has base \\(a\\), the other has base \\(b\\). Both have height \\(h\\).\nArea \\(= \\frac{1}{2}ah + \\frac{1}{2}bh\\)\n**Answer:** Area \\(= \\frac{1}{2}(a + b)h\\)"
+ },
+ {
+  "ref": "EoC Q13",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "stem": "Show how we can use two identical copies of a trapezium to make a parallelogram. How will this give us the formula for the area of a trapezium?",
+  "solution": "Take two copies of a trapezium with parallel sides \\(a\\) and \\(b\\) and height \\(h\\).\nTurn one copy through half a turn and place it against a slanting side of the other.\nThe angles on each side of a slanting side add up to \\(180^\\circ\\), so the top and bottom become straight lines.\nBoth the top and the bottom have length \\(a + b\\), and they are parallel. So the shape is a parallelogram.\nIts area is \\((a + b)h\\).\nIt is made of two equal trapeziums.\n**Answer:** Area of one trapezium \\(= \\frac{1}{2}(a + b)h\\)"
+ },
+ {
+  "ref": "EoC Q14 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "context": "Show that the area of a kite is half the product of its diagonals.",
+  "setLabel": "EoC Q14",
+  "stem": "Show this using algebra.",
+  "solution": "The idea: one diagonal of a kite cuts the other at right angles.\nLet the diagonal on the line of symmetry be \\(p\\) and the other be \\(q\\). They cross at right angles.\nThe crossing point divides the diagonal \\(p\\) into parts \\(x\\) and \\(p - x\\).\nThe other diagonal splits the kite into two triangles, each with base \\(q\\).\nArea \\(= \\frac{1}{2}qx + \\frac{1}{2}q(p - x)\\)\n**Answer:** Area \\(= \\frac{1}{2}pq\\)"
+ },
+ {
+  "ref": "EoC Q14 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "MODERATE",
+  "context": "Show that the area of a kite is half the product of its diagonals.",
+  "setLabel": "EoC Q14",
+  "stem": "Show this using geometry.",
+  "solution": "The idea: fit the kite inside a rectangle.\nThrough each corner of the kite draw a line parallel to the other diagonal. This makes a rectangle with sides \\(p\\) and \\(q\\), the two diagonals.\nThe diagonals cut the rectangle into 4 small rectangles.\nIn each small rectangle, a side of the kite is a diagonal. It cuts it into two equal triangles: one inside the kite and one outside.\nSo the kite is half of the rectangle.\n**Answer:** Area \\(= \\frac{1}{2}pq\\)"
+ },
+ {
+  "ref": "EoC Q15 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "EASY",
+  "context": "Three problems about fitting congruent shapes together.",
+  "setLabel": "EoC Q15",
+  "stem": "Rectangle ABCD has sides \\(a, b\\), and rectangle PQRS has sides \\(2a, 2b\\). Show that PQRS has 4 times the area of ABCD. Does this mean that 4 copies of rectangle ABCD will fit into rectangle PQRS? Check and see!",
+  "solution": "Area of ABCD \\(= ab\\). Area of PQRS \\(= 2a \\times 2b = 4ab\\).\nEqual areas alone would not prove that the copies fit, so we check.\nJoin the midpoints of opposite sides of PQRS. This makes 4 rectangles, each \\(a\\) by \\(b\\).\n**Answer:** Yes, 4 copies fit exactly, in 2 rows of 2."
+ },
+ {
+  "ref": "EoC Q15 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "MODERATE",
+  "context": "Three problems about fitting congruent shapes together.",
+  "setLabel": "EoC Q15",
+  "stem": "\\(\\triangle ABC\\) has sides \\(a, b, c\\), and \\(\\triangle PQR\\) has sides \\(2a, 2b, 2c\\). Show that \\(\\triangle PQR\\) has 4 times the area of \\(\\triangle ABC\\). Does this mean that 4 copies of \\(\\triangle ABC\\) will fit into \\(\\triangle PQR\\)? Check and see!",
+  "solution": "The semi-perimeter of PQR is \\(2s\\), where \\(s\\) is that of ABC.\nArea PQR \\(= \\sqrt{2s \\cdot 2(s-a) \\cdot 2(s-b) \\cdot 2(s-c)} = \\sqrt{16} \\times\\) area ABC \\(= 4 \\times\\) area ABC.\nNow check the fit: join the midpoints of the three sides of PQR.\nEach line joining two midpoints is half the third side. So all 4 small triangles have sides \\(a, b, c\\).\n**Answer:** Yes, 4 copies fit exactly (3 the same way up and 1 turned round)."
+ },
+ {
+  "ref": "EoC Q15 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "context": "Three problems about fitting congruent shapes together.",
+  "setLabel": "EoC Q15",
+  "stem": "\\(\\triangle ABC\\) has sides \\(a, b, c\\), and \\(\\triangle PQR\\) has sides \\(3a, 3b, 3c\\). Show that \\(\\triangle PQR\\) has 9 times the area of \\(\\triangle ABC\\). Does this mean that 9 copies of \\(\\triangle ABC\\) will fit into \\(\\triangle PQR\\)? Check and see!",
+  "solution": "The semi-perimeter of PQR is \\(3s\\).\nArea PQR \\(= \\sqrt{3s \\cdot 3(s-a) \\cdot 3(s-b) \\cdot 3(s-c)} = \\sqrt{81} \\times\\) area ABC \\(= 9 \\times\\) area ABC.\nNow check the fit: divide each side of PQR into 3 equal parts.\nThrough these points draw lines parallel to the sides.\nThis makes 9 small triangles, each with sides \\(a, b, c\\).\n**Answer:** Yes, 9 copies fit exactly (6 the same way up and 3 turned round)."
+ },
+ {
+  "ref": "EoC Q16 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "HARD",
+  "stem": "In the triangle shown, one side is divided into two equal parts and another into three equal parts. What fraction of the triangle is shaded?",
+  "solution": "The idea: find the two white triangles and take them away.\nLet the area of the whole triangle be 1.\nTop white triangle: its two sides from the top vertex are \\(\\frac{1}{2}\\) and \\(\\frac{1}{3}\\) of the big triangle's sides.\nTriangles with the same height have areas in the ratio of their bases. So its area is \\(\\frac{1}{2} \\times \\frac{1}{3} = \\frac{1}{6}\\).\nBottom white triangle: its base is \\(\\frac{1}{3}\\) of the side cut in three, with the same height as the whole. Its area is \\(\\frac{1}{3}\\).\nShaded \\(= 1 - \\frac{1}{6} - \\frac{1}{3} = \\frac{1}{2}\\)\n**Answer:** \\(\\frac{1}{2}\\) of the triangle"
+ },
+ {
+  "ref": "EoC Q16 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "In the square shown, each vertex is joined to the midpoint of a side. What fraction of the square is shaded?",
+  "solution": "The idea: the shaded part is a square. Find the gap between two parallel lines.\nLet the side of the big square be 2.\nTwo of the parallel lines, with the top and bottom sides, make a parallelogram with base 1 and height 2. Its area is 2.\nIts slant side has length \\(\\sqrt{1^2 + 2^2} = \\sqrt{5}\\).\nTaking the slant side as base, the gap between the lines is \\(\\frac{2}{\\sqrt{5}}\\).\nThe other two lines are at right angles to these and have the same gap.\nShaded square \\(= \\left(\\frac{2}{\\sqrt{5}}\\right)^2 = \\frac{4}{5}\\)\nWhole square \\(= 4\\)\n**Answer:** \\(\\frac{1}{5}\\) of the square"
+ },
+ {
+  "ref": "EoC Q17 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "MODERATE",
+  "context": "The circles in the figure are equal, touch each other, and touch the sides of the rectangle. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "EoC Q17",
+  "stem": "What fraction of the rectangle is covered by the three circles?",
+  "solution": "The idea: write both areas using the radius \\(r\\).\nThe rectangle is \\(6r\\) long and \\(2r\\) wide: area \\(= 12r^2\\).\nThree circles: area \\(= 3\\pi r^2\\).\nFraction \\(= \\frac{3\\pi r^2}{12r^2} = \\frac{\\pi}{4}\\)\n**Answer:** \\(\\frac{\\pi}{4} = \\frac{11}{14}\\)"
+ },
+ {
+  "ref": "EoC Q17 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "MODERATE",
+  "context": "The circles in the figure are equal, touch each other, and touch the sides of the rectangle. Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "setLabel": "EoC Q17",
+  "stem": "What fraction of the rectangle is covered by the four circles?",
+  "solution": "The idea: write both areas using the radius \\(r\\).\nThe rectangle is \\(8r\\) long and \\(2r\\) wide: area \\(= 16r^2\\).\nFour circles: area \\(= 4\\pi r^2\\).\nFraction \\(= \\frac{4\\pi r^2}{16r^2} = \\frac{\\pi}{4}\\)\n**Answer:** \\(\\frac{\\pi}{4} = \\frac{11}{14}\\)"
+ },
+ {
+  "ref": "EoC Q18",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "MODERATE",
+  "context": "Equal circles are fitted in one row in a rectangle, touching each other and its sides, as in the figure. First find the fraction covered by 3 circles and by 4 circles.",
+  "stem": "Use the above to make a conjecture about the area occupied by circles fitted into a rectangle in the manner shown. Test your conjecture for particular cases: 10 circles; 20 circles; 50 circles. Then prove your conjecture!",
+  "solution": "**Conjecture:** the circles always cover \\(\\frac{\\pi}{4}\\) of the rectangle, whatever their number.\n10 circles: \\(\\frac{10\\pi r^2}{20r \\times 2r} = \\frac{\\pi}{4}\\)\n20 circles: \\(\\frac{20\\pi r^2}{40r \\times 2r} = \\frac{\\pi}{4}\\)\n50 circles: \\(\\frac{50\\pi r^2}{100r \\times 2r} = \\frac{\\pi}{4}\\)\n**Proof:** with \\(n\\) circles of radius \\(r\\), the rectangle is \\(2nr\\) by \\(2r\\).\nFraction \\(= \\frac{n\\pi r^2}{4nr^2} = \\frac{\\pi}{4}\\)\n**Answer:** The fraction is always \\(\\frac{\\pi}{4}\\)."
+ },
+ {
+  "ref": "EoC Q19",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Areas of Rectangles, Parallelograms and Triangles",
+  "difficulty": "HARD",
+  "stem": "The figure shows nine identical rectangles fitted together to make a large rectangle whose area is \\(72\\ \\text{cm}^2\\). Find the perimeter of each small rectangle.",
+  "solution": "The idea: compare the top and bottom rows.\nLet each small rectangle have length \\(l\\) and breadth \\(w\\).\nThe top row has 4 lying flat: its width is \\(4l\\). The bottom row has 5 standing up: its width is \\(5w\\).\nSo \\(4l = 5w\\), which gives \\(l = \\frac{5w}{4}\\).\nNine rectangles make 72, so \\(lw = 8\\).\n\\(\\frac{5w^2}{4} = 8\\), so \\(w^2 = \\frac{32}{5}\\) and \\(w = \\frac{4\\sqrt{2}}{\\sqrt{5}}\\).\nPerimeter \\(= 2(l + w) = \\frac{9w}{2} = \\frac{18\\sqrt{10}}{5}\\)\n**Answer:** \\(\\frac{18\\sqrt{10}}{5}\\) cm, about 11.38 cm"
+ },
+ {
+  "ref": "EoC Q20",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "Lines are drawn from a vertex of a triangle to the points of trisection of the opposite side. Show that the areas of the shaded blue triangle and the shaded red triangle are equal. Find a way of cutting up the blue triangle into some number of pieces and rearranging the pieces to cover the red triangle.",
+  "solution": "**Equal areas:** both have a base equal to one third of the side, and the same height \\(h\\). So each has area \\(\\frac{1}{2} \\times \\text{base} \\times h\\).\n**Cutting:** let each base be \\(b\\).\n1. Cut the blue triangle along the line joining the midpoints of its two slant sides. Turn the top piece half a turn and place it beside the bottom piece. You get a parallelogram with base \\(b\\) and height \\(\\frac{h}{2}\\).\n2. Do the same on paper for the red triangle. It gives a parallelogram with the same base and height, but with a different slant.\n3. A slanted parallelogram becomes a rectangle \\(b\\) by \\(\\frac{h}{2}\\): cut it into thin level strips, cut the slanting end off each strip and move it to the other end.\n4. So both shapes turn into the same rectangle. Make the blue one into the rectangle, then follow the red cuts backwards.\n**Answer:** The pieces of the blue triangle can then be placed to cover the red triangle exactly."
+ },
+ {
+  "ref": "EoC Q21",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "The figure shows a quarter circle in a square. Its centre is at one vertex, and it passes through two adjacent vertices. There are two semicircles on two adjacent sides as diameters. They create the shaded regions A and B. Show that A and B have equal area.",
+  "solution": "The idea: the two semicircles together have the same area as the quarter circle.\nLet the side of the square be \\(a\\).\nQuarter circle \\(= \\frac{1}{4}\\pi a^2\\)\nTwo semicircles \\(= 2 \\times \\frac{1}{2}\\pi \\left(\\frac{a}{2}\\right)^2 = \\frac{1}{4}\\pi a^2\\)\nThe semicircles overlap in A. So the region they cover \\(= \\frac{1}{4}\\pi a^2 - A\\).\nB is the part of the quarter circle that they do not cover.\nB \\(= \\frac{1}{4}\\pi a^2 - \\left(\\frac{1}{4}\\pi a^2 - A\\right) = A\\)\n**Answer:** Area of A = area of B."
+ },
+ {
+  "ref": "EoC Q22",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "context": "Use the approximation \\(\\frac{22}{7}\\) for \\(\\pi\\).",
+  "stem": "In the figure, four semicircles have been drawn within the given square whose side is 2 units. The centres of these semicircles are the midpoints of the sides. They create a 4-petalled flower (shown in blue). Find the perimeter and the area of this flower.",
+  "solution": "The idea: the petal edges are the four semicircles, and the petals are where the semicircles overlap.\nEach semicircle has radius 1.\nPerimeter \\(= 4 \\times \\pi \\times 1 = 4\\pi\\)\nThe four semicircles cover the whole square, and each petal is covered twice.\nTotal area of semicircles \\(= 4 \\times \\frac{1}{2}\\pi = 2\\pi\\)\nSo \\(2\\pi =\\) square + flower \\(= 4 +\\) flower.\nFlower \\(= 2\\pi - 4\\)\n**Answer:** Perimeter \\(4\\pi = \\frac{88}{7} \\approx 12.57\\) units; area \\(2\\pi - 4 = \\frac{16}{7} \\approx 2.29\\) square units."
+ },
+ {
+  "ref": "EoC Q23",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "In the figure we see two concentric circles with a common centre O. A chord BC of the larger circle is drawn, touching the smaller circle at A. The length of BC is \\(l\\). Show that the area of the green region enclosed between the two circles is \\(\\frac{1}{4}\\pi l^2\\).",
+  "solution": "The idea: use the right triangle OAB.\nBC touches the small circle only at A, so every other point of BC is farther from O than A is. So OA is the shortest distance, and \\(OA \\perp BC\\).\nThe perpendicular from the centre to a chord halves it: \\(AB = \\frac{l}{2}\\).\nLet the radii be \\(R = OB\\) and \\(r = OA\\).\n\\(R^2 - r^2 = \\left(\\frac{l}{2}\\right)^2 = \\frac{l^2}{4}\\)\nGreen area \\(= \\pi R^2 - \\pi r^2 = \\pi (R^2 - r^2)\\)\n**Answer:** The area is \\(\\frac{1}{4}\\pi l^2\\)."
+ },
+ {
+  "ref": "EoC Q24",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "In the figure, semicircles have been drawn on all the sides of a right-angled triangle as shown. A and B are the two crescent shaped regions and C is the triangle. Show that Area (A) + Area (B) = Area (C).",
+  "solution": "The idea: add the small semicircles to the triangle, then take away the large semicircle.\nLet the legs be \\(p\\) and \\(q\\), and the longest side \\(h\\).\nA + B \\(=\\) (semicircle on \\(p\\)) + (semicircle on \\(q\\)) + C \\(-\\) (semicircle on \\(h\\))\nA semicircle on diameter \\(d\\) has area \\(\\frac{\\pi d^2}{8}\\).\nA + B \\(= \\frac{\\pi}{8}(p^2 + q^2 - h^2) +\\) C\nBy the Baudhāyana-Pythagoras theorem, \\(p^2 + q^2 = h^2\\).\n**Answer:** Area (A) + Area (B) = Area (C)."
+ },
+ {
+  "ref": "EoC Q25",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "The figure shows two circles passing through each other's centres. Find the area of the region enclosed by the two circles (the shaded region common to both) in terms of the common radius \\(r\\).",
+  "solution": "The idea: split the shaded region by the line CD into two equal segments.\nTriangle ABC is equilateral, so \\(\\angle CAD = 120^\\circ\\).\nSector CAD \\(= \\pi r^2 \\times \\frac{120}{360} = \\frac{\\pi r^2}{3}\\)\nTriangle ACD has base \\(CD = \\sqrt{3}r\\) and height \\(\\frac{r}{2}\\): area \\(= \\frac{\\sqrt{3}}{4}r^2\\).\nOne segment \\(= \\frac{\\pi r^2}{3} - \\frac{\\sqrt{3}}{4}r^2\\)\nTwo segments make the region.\n**Answer:** \\(r^2\\left(\\frac{2\\pi}{3} - \\frac{\\sqrt{3}}{2}\\right)\\) square units"
+ },
+ {
+  "ref": "EoC Q26",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "In the figure, we see three triangles within a rectangle. The areas of the triangles are \\(A, B, C\\), as marked. Show that the area of the rectangle is \\(\\frac{2(A + C)(B + C)}{C}\\).",
+  "solution": "The idea: C is a right triangle. Use its two legs as bases for A and B.\nIn triangle C let the upright side be \\(v\\) and the level side be \\(u\\). So \\(C = \\frac{1}{2}uv\\).\nLet the rectangle have width \\(W\\) and height \\(H\\).\nA has base \\(v\\) and height \\(W - u\\), so \\(A = \\frac{1}{2}v(W - u)\\). Then \\(A + C = \\frac{1}{2}vW\\).\nB has base \\(u\\) and height \\(H - v\\), so \\(B = \\frac{1}{2}u(H - v)\\). Then \\(B + C = \\frac{1}{2}uH\\).\n\\((A + C)(B + C) = \\frac{1}{4}uv \\cdot WH = \\frac{1}{2}C \\cdot WH\\)\n**Answer:** \\(WH = \\frac{2(A + C)(B + C)}{C}\\)"
+ },
+ {
+  "ref": "EoC Q27",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Shaded Regions and Rearranging Shapes",
+  "difficulty": "HARD",
+  "stem": "In the figure we see two shaded regions formed by a quarter circle, a semicircle, and a triangle. The quarter circle AFB has centre O, the semicircle AEB has AB as diameter with centre D, and the triangle is AOB. Show that the areas of the two shaded regions are equal.",
+  "solution": "The idea: the crescent is the semicircle minus the segment cut off by AB.\nLet \\(OA = OB = r\\), with \\(\\angle AOB = 90^\\circ\\). Then \\(AB^2 = 2r^2\\).\nSemicircle on AB \\(= \\frac{1}{2}\\pi \\left(\\frac{AB}{2}\\right)^2 = \\frac{\\pi r^2}{4}\\)\nSegment between AB and arc AFB \\(= \\frac{\\pi r^2}{4} - \\frac{r^2}{2}\\)\nCrescent \\(= \\frac{\\pi r^2}{4} - \\left(\\frac{\\pi r^2}{4} - \\frac{r^2}{2}\\right) = \\frac{r^2}{2}\\)\nTriangle AOB \\(= \\frac{1}{2}r^2\\)\n**Answer:** The two shaded regions have equal area."
+ }
+]

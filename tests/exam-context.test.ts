@@ -505,8 +505,20 @@ describe("stdsForBoard", () => {
     expect(stdsForBoard("Maharashtra State Board")).toEqual([9, 10, 11, 12]);
   });
 
-  it("returns CBSE's stds ascending — 10 present since the NCERT Class-10 corpus landed", () => {
-    expect(stdsForBoard("CBSE")).toEqual([10, 11, 12]);
+  it("returns CBSE's stds ascending: 6 to 9 present since the new NCERT books landed", () => {
+    expect(stdsForBoard("CBSE")).toEqual([6, 7, 8, 9, 10, 11, 12]);
+  });
+
+  it("registers CBSE 6 to 9 as textbook-only school exams with a /board reader", () => {
+    for (const std of [6, 7, 8, 9] as const) {
+      const e = getExamForBoardStd("CBSE", std);
+      expect(e?.slug).toBe(`cbse-${std}`);
+      expect(e?.examName).toBe(`CBSE Class ${std}`);
+      expect(e?.tier).toBe("school");
+      expect(e?.practiceOnly).toBe(true);
+      expect(e?.boardExam).toBe(true);
+      expect(e?.hasMocks).not.toBe(true);
+    }
   });
 
   it("returns [] for an unknown or empty board", () => {
@@ -530,11 +542,9 @@ describe("getExamForBoardStd", () => {
     expect(getExamForBoardStd("CBSE", 12)?.slug).toBe("cbse-12");
   });
 
-  it("returns null for CBSE classes that have no corpus yet", () => {
-    // Class 9 is the only CBSE class still absent. Class 10 left this list on
-    // 2026-09-15 when the NCERT Class-10 Maths corpus landed — the assertion is
-    // "a class with no corpus resolves to null", not "these two classes forever".
-    expect(getExamForBoardStd("CBSE", 9)).toBeNull();
+  it("returns null for a CBSE class that has no corpus", () => {
+    // Classes 6 to 9 landed on 2026-12-31 (the new NCERT books); 5 has none.
+    expect(getExamForBoardStd("CBSE", 5)).toBeNull();
   });
 
   it("returns null for an unknown board or a missing argument", () => {
@@ -576,7 +586,7 @@ import { EXAM_TIERS, TIER_LABELS, type ExamTier } from "@/lib/exam/examContext";
 
 describe("exam tiers", () => {
   const EXPECTED: Record<ExamTier, string[]> = {
-    school: ["foundation-course", "mh-sb-9", "mh-ssc-10", "cbse-10", "icse-10", "up-board-10", "bihar-10", "rajasthan-10", "mp-10", "karnataka-10", "spi", "aissee-6", "aissee-9", "rms-cet-6", "rms-cet-9", "rimc", "homi-bhabha-6", "homi-bhabha-9", "mh-scholarship-4", "mh-scholarship-5", "mh-scholarship-7", "mh-scholarship-8"],
+    school: ["foundation-course", "mh-sb-9", "mh-ssc-10", "cbse-6", "cbse-7", "cbse-8", "cbse-9", "cbse-10", "icse-10", "up-board-10", "bihar-10", "rajasthan-10", "mp-10", "karnataka-10", "spi", "aissee-6", "aissee-9", "rms-cet-6", "rms-cet-9", "rimc", "homi-bhabha-6", "homi-bhabha-9", "mh-scholarship-4", "mh-scholarship-5", "mh-scholarship-7", "mh-scholarship-8"],
     senior: [
       "nda",
       "mht-cet",

@@ -15,6 +15,8 @@ export type CrossCheckRow = { ref: string; verdict: string; note?: string };
 
 export const DERIVED_MODEL = "claude-opus-5 (authored; NCERT key prints no answer for this question)";
 export const DERIVED_MODEL_NO_KEY = "claude-opus-5 (authored; this NCERT book publishes no answer key)";
+/** Classes 6 to 9 (2026-12-31): drafted from the book by one model, every answer read by another. */
+export const DERIVED_MODEL_MIDDLE = "claude-sonnet-5-6 draft, claude-opus-5-6 check (authored from the book, not from its answer pages)";
 
 export function requiredStampRefs(input: {
   hasAnswerKey: boolean;

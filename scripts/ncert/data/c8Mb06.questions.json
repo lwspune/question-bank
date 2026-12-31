@@ -1,0 +1,489 @@
+[
+  {
+    "ref": "IT p.135 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "EASY",
+    "context": "Steps of a trick:\n1. Think of a number.\n2. Double it.\n3. Add four.\n4. Divide by two.\n5. Subtract the original number you thought of.",
+    "stem": "I predict you get 2. Am I right? Try it out with different starting numbers. Do you always end up with the same value, 2? Why?",
+    "solution": "The idea: use a letter for the starting number, so that one working covers every number.\nThink of a number: \\(x\\)\nDouble it: \\(2x\\)\nAdd four: \\(2x + 4\\)\nDivide by two: \\(x + 2\\)\nSubtract the number you thought of: \\(x + 2 - x = 2\\)\n**Answer:** Yes, you always get 2, because the starting number \\(x\\) cancels out in the last step."
+  },
+  {
+    "ref": "IT p.136 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "EASY",
+    "context": "Steps of a game:\n1. Think of a number.\n2. Double it.\n3. Add four.\n4. Divide by two.\n5. Subtract the original number you thought of.\nThe final answer is always 2.",
+    "stem": "How would you change this game to make the final answer 3? What about 5?",
+    "solution": "The idea: the final answer is half of the number we add in step 3.\nIf we add \\(k\\) in step 3, the steps give \\(\\dfrac{2x + k}{2} - x = \\dfrac{k}{2}\\).\nFor a final answer of 3: \\(\\dfrac{k}{2} = 3\\), so \\(k = 6\\).\nFor a final answer of 5: \\(\\dfrac{k}{2} = 5\\), so \\(k = 10\\).\n**Answer:** Add 6 instead of 4 to get 3. Add 10 instead of 4 to get 5."
+  },
+  {
+    "ref": "IT p.136 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "MODERATE",
+    "context": "A 'Think of a Number' trick is a list of steps that always ends in the same value, whatever number you start with.",
+    "stem": "Can you come up with more complicated steps that always lead to the same final value?",
+    "solution": "The idea: build the steps so that the starting number cancels at the end.\nOne such trick (others are fine):\n1. Think of a number: \\(x\\)\n2. Multiply by 3: \\(3x\\)\n3. Add 12: \\(3x + 12\\)\n4. Multiply by 2: \\(6x + 24\\)\n5. Divide by 6: \\(x + 4\\)\n6. Subtract the number you thought of: \\(4\\)\n**Answer:** These steps always end in 4, whatever number you start with."
+  },
+  {
+    "ref": "IT p.136 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "MODERATE",
+    "context": "Shubham asked Mukta to follow these steps: Think of a date. Multiply the month by 5. Add 6. Multiply by 4. Add 9. Multiply by 5. Add the day. Mukta's answer was 291, and Shubham said that her date was 26/01.",
+    "stem": "How did Shubham figure out the date chosen by Mukta?",
+    "solution": "The idea: write the month as \\(M\\) and the day as \\(D\\), and follow the steps with letters.\n\\(5M\\), then \\(5M + 6\\), then \\(20M + 24\\), then \\(20M + 33\\), then \\(100M + 165\\), then \\(100M + 165 + D\\).\nSo \\(100M + 165 + D = 291\\).\n\\(100M + D = 291 - 165 = 126\\)\nThe day is at most 31, so it fills the last two digits: \\(D = 26\\). The digits before them give the month: \\(M = 1\\).\n**Answer:** He subtracted 165 from 291 and read 126 as day 26 of month 1, that is, 26 January."
+  },
+  {
+    "ref": "IT p.137 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "EASY",
+    "context": "The steps are: Think of a date. Multiply the month by 5. Add 6. Multiply by 4. Add 9. Multiply by 5. Add the day.",
+    "stem": "Mukta thinks of another date, follows the same steps, and reports her answer as 1390. What date did Mukta start with this time?",
+    "solution": "The idea: the steps always give \\(100M + D + 165\\), where \\(M\\) is the month and \\(D\\) is the day.\n\\(1390 - 165 = 1225\\)\nThe last two digits are the day, 25. The digits before them are the month, 12.\n**Answer:** 25 December."
+  },
+  {
+    "ref": "IT p.137 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "EASY",
+    "context": "Mukta followed these steps with a date: Think of a date. Multiply the month by 5. Add 6. Multiply by 4. Add 9. Multiply by 5. Add the day. Find the date if the final answer is the following.",
+    "setLabel": "IT p.137 Q2",
+    "stem": "\\(1269\\)",
+    "solution": "The idea: the final answer is \\(100M + D + 165\\), so subtract 165 first.\n\\(1269 - 165 = 1104\\)\nThe last two digits give the day: \\(D = 4\\). The digits before them give the month: \\(M = 11\\).\n**Answer:** 4 November."
+  },
+  {
+    "ref": "IT p.137 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "EASY",
+    "context": "Mukta followed these steps with a date: Think of a date. Multiply the month by 5. Add 6. Multiply by 4. Add 9. Multiply by 5. Add the day. Find the date if the final answer is the following.",
+    "setLabel": "IT p.137 Q2",
+    "stem": "\\(394\\)",
+    "solution": "The idea: the final answer is \\(100M + D + 165\\), so subtract 165 first.\n\\(394 - 165 = 229\\)\nThe last two digits give the day: \\(D = 29\\). The digits before them give the month: \\(M = 2\\).\n29 February is a real date, as it comes in a leap year.\n**Answer:** 29 February."
+  },
+  {
+    "ref": "IT p.137 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "EASY",
+    "context": "Mukta followed these steps with a date: Think of a date. Multiply the month by 5. Add 6. Multiply by 4. Add 9. Multiply by 5. Add the day. Find the date if the final answer is the following.",
+    "setLabel": "IT p.137 Q2",
+    "stem": "\\(296\\)",
+    "solution": "The idea: the final answer is \\(100M + D + 165\\), so subtract 165 first.\n\\(296 - 165 = 131\\)\nThe last two digits give the day: \\(D = 31\\). The digits before them give the month: \\(M = 1\\).\n**Answer:** 31 January."
+  },
+  {
+    "ref": "IT p.137 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "MODERATE",
+    "context": "A date trick: Think of a date. Multiply the month by 5. Add 6. Multiply by 4. Add 9. Multiply by 5. Add the day. Subtracting 165 from the final answer gives \\(100 \\times\\) month \\(+\\) day.",
+    "stem": "Can you change the steps in this trick and still find the original date? Instead of subtracting 165 from the final answer, you might have to subtract some other number.",
+    "solution": "The idea: we only need to end with \\(100M\\) plus some fixed number plus \\(D\\).\nOne such set of steps (others are fine):\n1. Multiply the month by 2: \\(2M\\)\n2. Add 3: \\(2M + 3\\)\n3. Multiply by 50: \\(100M + 150\\)\n4. Add the day: \\(100M + 150 + D\\)\nNow subtract 150. The last two digits of the result are the day and the digits before them are the month.\n**Answer:** Yes. With these steps we subtract 150 instead of 165."
+  },
+  {
+    "ref": "IT p.137 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Think of a Number Tricks",
+    "difficulty": "EASY",
+    "stem": "Try to devise your own 'Think of a Number' trick.",
+    "solution": "The idea: choose steps in which the starting number cancels out.\nOne such trick (others are fine):\n1. Think of a number: \\(x\\)\n2. Add 7: \\(x + 7\\)\n3. Multiply by 5: \\(5x + 35\\)\n4. Subtract 5 times the number you thought of: \\(35\\)\n**Answer:** Whatever number is chosen, the result is always 35."
+  },
+  {
+    "ref": "IT p.138 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "EASY",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "Use the same rule to fill these pyramids.",
+    "solution": "The idea: add two neighbouring numbers and write the sum in the box above them. Work from the bottom row upwards.\nFirst pyramid: \\(6 + 2 = 8\\) at the top.\nSecond pyramid: middle row \\(3 + 4 = 7\\) and \\(4 + 3 = 7\\). Top \\(7 + 7 = 14\\).\nThird pyramid: second row \\(9, 9, 5\\). Third row \\(18, 14\\). Top \\(32\\).\n**Answer:** The top numbers are 8, 14 and 32."
+  },
+  {
+    "ref": "IT p.138 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "EASY",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "How do we fill this pyramid?",
+    "solution": "The idea: if we know a sum and one of its two parts, we subtract to get the other part.\nSecond row: \\(10 - 4 = 6\\).\nBottom row, middle box: \\(4 - 1 = 3\\).\nBottom row, right box: \\(6 - 3 = 3\\).\n**Answer:** The second row is 4, 6 and the bottom row is 1, 3, 3."
+  },
+  {
+    "ref": "IT p.138 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "MODERATE",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "What about filling in the numbers in this pyramid? Where do we start?",
+    "solution": "The idea: no box can be found by one subtraction, so name the unknown number and form an equation.\nLet the middle box of the bottom row be \\(c\\).\nThen the second row is \\(12 + c\\) and \\(c + 8\\).\nThe top is their sum: \\((12 + c) + (c + 8) = 60\\).\n\\(2c + 20 = 60\\)\n\\(2c = 40\\), so \\(c = 20\\).\nSecond row: \\(12 + 20 = 32\\) and \\(20 + 8 = 28\\).\n**Answer:** The missing numbers are 20 in the bottom row, and 32 and 28 in the second row."
+  },
+  {
+    "ref": "IT p.139 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "HARD",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "Fill the following pyramids.",
+    "solution": "The idea: put letters in the unknown bottom boxes and use the numbers that are given. A four row pyramid with bottom row \\(a, b, c, d\\) has top \\(a + 3b + 3c + d\\).\n**First pyramid** (bottom \\(4, x, 6, y\\); top 50):\nTop: \\(4 + 3x + 18 + y = 50\\), so \\(3x + y = 28\\).\nThe box 22 is \\(x + 12 + y = 22\\), so \\(x + y = 10\\).\nSubtracting, \\(2x = 18\\). So \\(x = 9\\) and \\(y = 1\\).\nRows from the bottom: \\(4, 9, 6, 1\\); \\(13, 15, 7\\); \\(28, 22\\); \\(50\\).\n**Second pyramid** (bottom \\(5, x, 7, y\\)):\nThe box 9 is \\(7 + y = 9\\), so \\(y = 2\\).\nThe box 40 is \\(5 + 2x + 7 = 40\\), so \\(x = 14\\).\nRows from the bottom: \\(5, 14, 7, 2\\); \\(19, 21, 9\\); \\(40, 30\\); \\(70\\).\n**Third pyramid** (bottom \\(3, 5, x, y\\); top 35):\nThe box 7 is \\(x + y = 7\\).\nTop: \\(3 + 15 + 3x + y = 35\\), so \\(3x + y = 17\\).\nSubtracting, \\(2x = 10\\). So \\(x = 5\\) and \\(y = 2\\).\nRows from the bottom: \\(3, 5, 5, 2\\); \\(8, 10, 7\\); \\(18, 17\\); \\(35\\).\n**Answer:** The bottom rows are 4, 9, 6, 1; then 5, 14, 7, 2; then 3, 5, 5, 2, and the other boxes are as listed above."
+  },
+  {
+    "ref": "IT p.139 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "MODERATE",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "What is the relationship between the numbers in the bottom row and the number at the top?",
+    "solution": "The idea: write letters in the bottom row and add upwards.\nTwo rows, bottom \\(a, b\\): top \\(= a + b\\).\nThree rows, bottom \\(a, b, c\\): the middle row is \\(a + b\\) and \\(b + c\\), so top \\(= a + 2b + c\\).\nFour rows, bottom \\(a, b, c, d\\): top \\(= a + 3b + 3c + d\\).\nThe numbers nearer the middle are counted more times, because there are more paths from them to the top.\n**Answer:** The top is a sum of the bottom numbers, each taken a fixed number of times: \\(1, 1\\) for two rows, \\(1, 2, 1\\) for three rows and \\(1, 3, 3, 1\\) for four rows."
+  },
+  {
+    "ref": "IT p.140 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "EASY",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "What about a pyramid with three rows? Write an expression for the number at the top when the bottom row is \\(a, b, c\\).",
+    "solution": "The idea: add neighbouring boxes, one row at a time.\nMiddle row: \\(a + b\\) and \\(b + c\\).\nTop: \\((a + b) + (b + c) = a + 2b + c\\).\n**Answer:** The top number is \\(a + 2b + c\\)."
+  },
+  {
+    "ref": "FiO 6.1 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "EASY",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "Without building the entire pyramid, find the number in the topmost row given the bottom row in each of these cases: \\(4, 13, 8\\); \\(7, 11, 3\\); \\(10, 14, 25\\).",
+    "solution": "The idea: for a bottom row \\(a, b, c\\), the top number is \\(a + 2b + c\\).\nFirst: \\(4 + 26 + 8 = 38\\)\nSecond: \\(7 + 22 + 3 = 32\\)\nThird: \\(10 + 28 + 25 = 63\\)\n**Answer:** 38, 32 and 63."
+  },
+  {
+    "ref": "FiO 6.1 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "MODERATE",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "Write an expression for the topmost row of a pyramid with 4 rows in terms of the values in the bottom row.",
+    "solution": "The idea: call the bottom row \\(a, b, c, d\\) and add upwards.\nSecond row: \\(a + b,\\ b + c,\\ c + d\\)\nThird row: \\(a + 2b + c,\\ b + 2c + d\\)\nTop: \\((a + 2b + c) + (b + 2c + d) = a + 3b + 3c + d\\)\n**Answer:** \\(a + 3b + 3c + d\\)"
+  },
+  {
+    "ref": "FiO 6.1 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "EASY",
+    "context": "In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "Without building the entire pyramid, find the number in the topmost row given the bottom row in each of these cases: \\(8, 19, 21, 13\\); \\(7, 18, 19, 6\\); \\(9, 7, 5, 11\\).",
+    "solution": "The idea: for a bottom row \\(a, b, c, d\\), the top number is \\(a + 3b + 3c + d\\).\nFirst: \\(8 + 57 + 63 + 13 = 141\\)\nSecond: \\(7 + 54 + 57 + 6 = 124\\)\nThird: \\(9 + 21 + 15 + 11 = 56\\)\n**Answer:** 141, 124 and 56."
+  },
+  {
+    "ref": "FiO 6.1 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "EASY",
+    "context": "The Virahāṅka-Fibonacci sequence is 1, 2, 3, 5, 8, 13, 21, …, where each number is the sum of the two numbers before it. In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "If the first three Virahāṅka-Fibonacci numbers are written in the bottom row of a number pyramid with three rows, fill in the rest of the pyramid. What numbers appear in the grid? What is the number at the top? Are they all Virahāṅka-Fibonacci numbers?",
+    "solution": "The idea: the first three numbers are 1, 2 and 3. Add neighbours to go up.\nMiddle row: \\(1 + 2 = 3\\) and \\(2 + 3 = 5\\).\nTop: \\(3 + 5 = 8\\).\nThe numbers in the pyramid are 1, 2, 3, 3, 5 and 8.\n**Answer:** The top number is 8, and all the numbers are Virahāṅka-Fibonacci numbers."
+  },
+  {
+    "ref": "FiO 6.1 Q5 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "MODERATE",
+    "context": "The Virahāṅka-Fibonacci sequence is 1, 2, 3, 5, 8, 13, 21, …, where each number is the sum of the two numbers before it. In a number pyramid, each number is the sum of the two numbers directly below it. What can you say about the numbers in the pyramid and the number at the top in the following case?",
+    "setLabel": "FiO 6.1 Q5",
+    "stem": "The first four Virahāṅka-Fibonacci numbers are written in the bottom row of a four row pyramid.",
+    "solution": "The idea: two neighbouring numbers of the sequence add up to the next number of the sequence.\nBottom row: \\(1, 2, 3, 5\\)\nNext row: \\(3, 5, 8\\)\nNext row: \\(8, 13\\)\nTop: \\(21\\)\n**Answer:** Every number in the pyramid is a Virahāṅka-Fibonacci number. The top is 21, the 7th number of the sequence."
+  },
+  {
+    "ref": "FiO 6.1 Q5 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "HARD",
+    "context": "The Virahāṅka-Fibonacci sequence is 1, 2, 3, 5, 8, 13, 21, …, where each number is the sum of the two numbers before it. In a number pyramid, each number is the sum of the two numbers directly below it. What can you say about the numbers in the pyramid and the number at the top in the following case?",
+    "setLabel": "FiO 6.1 Q5",
+    "stem": "The first 29 Virahāṅka-Fibonacci numbers are written in the bottom row of a 29 row pyramid.",
+    "solution": "The idea: call the numbers of the sequence \\(V_1 = 1, V_2 = 2, V_3 = 3\\), and so on. Then \\(V_k + V_{k+1} = V_{k+2}\\).\nSo adding two neighbours always gives another number of the sequence.\nThe second row starts at \\(V_3\\), the third row starts at \\(V_5\\), the fourth at \\(V_7\\). Each new row starts two places further on.\nThe 29th row is the top. It is \\(V_{2 \\times 29 - 1} = V_{57}\\).\n**Answer:** All the numbers in the pyramid are Virahāṅka-Fibonacci numbers, and the top is the 57th number of the sequence, \\(V_{57}\\) (which is 591286729879)."
+  },
+  {
+    "ref": "FiO 6.1 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Number Pyramids",
+    "difficulty": "HARD",
+    "context": "The Virahāṅka-Fibonacci sequence is 1, 2, 3, 5, 8, 13, 21, …, where each number is the sum of the two numbers before it. In a number pyramid, each number is the sum of the two numbers directly below it.",
+    "stem": "If the bottom row of an \\(n\\) row pyramid contains the first \\(n\\) Virahāṅka-Fibonacci numbers, what can we say about the numbers in the pyramid? What can we say about the number at the top?",
+    "solution": "The idea: call the numbers of the sequence \\(V_1 = 1, V_2 = 2, V_3 = 3\\), and so on. Then \\(V_k + V_{k+1} = V_{k+2}\\).\nBottom row: \\(V_1, V_2, \\ldots, V_n\\)\nSecond row: \\(V_3, V_4, \\ldots, V_{n+1}\\)\nThird row: \\(V_5, V_6, \\ldots, V_{n+2}\\)\nEach row starts two places further on than the row below it and has one number less.\nThe \\(n\\)th row has just one number, \\(V_{2n-1}\\).\n**Answer:** All the numbers are Virahāṅka-Fibonacci numbers, and the top number is the \\((2n-1)\\)th number of the sequence."
+  },
+  {
+    "ref": "IT p.141 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Calendar and Shape Grids",
+    "difficulty": "MODERATE",
+    "context": "In a calendar, the days of a week are written in a row. So the number to the right is 1 more, and the number just below is 7 more.",
+    "stem": "Your friend picks a \\(2 \\times 2\\) grid from a calendar, adds the 4 numbers in it and tells you the sum. Can we find the 4 numbers in the grid from just knowing this sum?",
+    "solution": "The idea: all four numbers can be written using the top left number.\nLet the top left number be \\(a\\). The others are \\(a + 1\\), \\(a + 7\\) and \\(a + 8\\).\nTheir sum is \\(4a + 16\\).\nIf the sum is \\(S\\), then \\(4a + 16 = S\\), so \\(a = \\dfrac{S - 16}{4}\\).\nFor example, if \\(S = 40\\), then \\(a = 6\\) and the numbers are 6, 7, 13, 14.\n**Answer:** Yes. Subtract 16 from the sum and divide by 4 to get the top left number, then add 1, 7 and 8 to it."
+  },
+  {
+    "ref": "IT p.141 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Calendar and Shape Grids",
+    "difficulty": "EASY",
+    "context": "In a calendar, the days of a week are written in a row. So the number to the right is 1 more, and the number just below is 7 more.",
+    "stem": "Consider a \\(2 \\times 2\\) grid from a calendar. Let \\(a\\) represent the top left number. What are the other numbers in terms of \\(a\\)?",
+    "solution": "The idea: moving right adds 1 and moving down adds 7.\nTop right: \\(a + 1\\)\nBottom left: \\(a + 7\\)\nBottom right: \\(a + 7 + 1 = a + 8\\)\n**Answer:** The other numbers are \\(a + 1\\), \\(a + 7\\) and \\(a + 8\\)."
+  },
+  {
+    "ref": "IT p.141 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Calendar and Shape Grids",
+    "difficulty": "EASY",
+    "context": "In a calendar, the days of a week are written in a row. So the number to the right is 1 more, and the number just below is 7 more.",
+    "stem": "Suppose you are told that the sum of the 4 numbers in a \\(2 \\times 2\\) grid of a calendar is 36. Can you find the 4 numbers in the grid?",
+    "solution": "The idea: the four numbers are \\(a, a + 1, a + 7\\) and \\(a + 8\\).\n\\(4a + 16 = 36\\)\n\\(4a = 20\\)\n\\(a = 5\\)\nCheck: \\(5 + 6 + 12 + 13 = 36\\).\n**Answer:** The numbers are 5, 6, 12 and 13."
+  },
+  {
+    "ref": "IT p.142 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Calendar and Shape Grids",
+    "difficulty": "MODERATE",
+    "context": "In a calendar, the days of a week are written in a row. So the number to the right is 1 more, and the number just below is 7 more.",
+    "stem": "Create your own calendar trick. For instance, choose a grid of a different size and shape.",
+    "solution": "The idea: write every number in the grid using the middle number.\nOne such trick uses a \\(3 \\times 3\\) grid (others are fine). Let the middle number be \\(m\\).\nThe rows are:\n\\(m - 8,\\ m - 7,\\ m - 6\\)\n\\(m - 1,\\ m,\\ m + 1\\)\n\\(m + 6,\\ m + 7,\\ m + 8\\)\nWhen we add all nine, the numbers taken away and the numbers added cancel. The sum is \\(9m\\).\n**Answer:** Ask your friend for the sum of a \\(3 \\times 3\\) grid and divide it by 9. That gives the middle number, and then you know all nine numbers."
+  },
+  {
+    "ref": "IT p.142 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Calendar and Shape Grids",
+    "difficulty": "EASY",
+    "stem": "In the following grid, shapes represent numbers. In each row, the last column is the sum of the values to its left. How do we find the values of the shapes?",
+    "solution": "The idea: start with the row that has only one kind of shape.\nFirst row: 3 squares \\(= 27\\), so a square \\(= 9\\).\nSecond row: 2 circles \\(+ 9 = 19\\).\n2 circles \\(= 10\\), so a circle \\(= 5\\).\n**Answer:** The square is 9 and the circle is 5."
+  },
+  {
+    "ref": "IT p.142 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Calendar and Shape Grids",
+    "difficulty": "HARD",
+    "context": "In each row of a grid, shapes stand for numbers, and the last column is the sum of the values to its left.",
+    "stem": "In the following grids, find the values of the shapes and fill in the empty squares.",
+    "solution": "The idea: each row gives an equation. Adding the two equations helps.\n**First grid.** Let a square be \\(s\\) and a circle be \\(c\\).\n\\(2s + c = 27\\) and \\(s + 2c = 21\\).\nAdding, \\(3s + 3c = 48\\), so \\(s + c = 16\\).\nThen \\(s = 27 - 16 = 11\\) and \\(c = 21 - 16 = 5\\).\nThird row: \\(5 + 11 + 5 = 21\\).\n**Second grid.** Let a circle be \\(b\\) and a diamond be \\(d\\).\n\\(b + 2d = 18\\) and \\(2b + d = 15\\).\nAdding, \\(3b + 3d = 33\\), so \\(b + d = 11\\).\nThen \\(d = 18 - 11 = 7\\) and \\(b = 15 - 11 = 4\\).\nThird row: \\(7 + 4 + 4 = 15\\).\nThe bottom row is free. One good way is to write the column totals: \\(18, 15, 15\\), and then \\(18 + 15 + 15 = 48\\).\n**Answer:** First grid: square 11, circle 5, empty box 21. Second grid: circle 4, diamond 7, third row total 15, bottom row 18, 15, 15, 48."
+  },
+  {
+    "ref": "IT p.142 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Largest Product",
+    "difficulty": "MODERATE",
+    "stem": "Fill the digits 2, 3, and 5 in \\(\\square\\square \\times \\square\\), using each digit once. What is the largest product possible?",
+    "solution": "The idea: list all the ways and compare them.\n\\(23 \\times 5 = 115\\)\n\\(32 \\times 5 = 160\\)\n\\(25 \\times 3 = 75\\)\n\\(52 \\times 3 = 156\\)\n\\(35 \\times 2 = 70\\)\n\\(53 \\times 2 = 106\\)\n**Answer:** The largest product is \\(32 \\times 5 = 160\\)."
+  },
+  {
+    "ref": "IT p.143 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Largest Product",
+    "difficulty": "HARD",
+    "stem": "\\(p\\), \\(q\\) and \\(r\\) are three digits with \\(p < q < r\\). To get the largest product of a 2-digit number and a 1-digit number made with them, will we always use \\(r\\) as the multiplier and arrange \\(q\\) and \\(p\\) in decreasing order? Find out using algebra.",
+    "solution": "The idea: compare the products two at a time. Here \\(qp\\) means the 2-digit number \\(10q + p\\).\nThere are six products. For the same multiplier, the larger tens digit wins. So only \\(rq \\times p\\), \\(rp \\times q\\) and \\(qp \\times r\\) are left.\n\\(rq \\times p = 10rp + qp\\)\n\\(rp \\times q = 10rq + pq\\)\n\\(qp \\times r = 10qr + pr\\)\nSince \\(q > p\\), \\(rp \\times q\\) is bigger than \\(rq \\times p\\).\nNow \\(qp \\times r\\) and \\(rp \\times q\\) have the same first part, \\(10qr\\). Their second parts are \\(pr\\) and \\(pq\\).\nSince \\(r > q\\), \\(pr \\geq pq\\), and it is bigger when \\(p\\) is not 0.\n**Answer:** Yes, \\(qp \\times r\\) is always the largest. (If \\(p = 0\\), \\(rp \\times q\\) ties with it.)"
+  },
+  {
+    "ref": "FiO 6.2 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Largest Product",
+    "difficulty": "EASY",
+    "stem": "Fill the digits 1, 3, and 7 in \\(\\square\\square \\times \\square\\) to make the largest product possible.",
+    "solution": "The idea: use the largest digit as the multiplier. Arrange the other two digits in decreasing order.\n\\(31 \\times 7 = 217\\)\nCompare with another choice: \\(71 \\times 3 = 213\\), which is smaller.\n**Answer:** \\(31 \\times 7 = 217\\)"
+  },
+  {
+    "ref": "FiO 6.2 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Largest Product",
+    "difficulty": "EASY",
+    "stem": "Fill the digits 3, 5, and 9 in \\(\\square\\square \\times \\square\\) to make the largest product possible.",
+    "solution": "The idea: use the largest digit as the multiplier. Arrange the other two digits in decreasing order.\n\\(53 \\times 9 = 477\\)\nCompare with another choice: \\(93 \\times 5 = 465\\), which is smaller.\n**Answer:** \\(53 \\times 9 = 477\\)"
+  },
+  {
+    "ref": "IT p.145 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Divisibility Tricks",
+    "difficulty": "MODERATE",
+    "context": "A trick: choose a 2-digit number with different digits. Reverse the digits to get another number. Find their difference (bigger minus smaller) and divide the result by 9.",
+    "stem": "If we choose other 2-digit numbers, and follow the steps, will there always be no remainder?",
+    "solution": "The idea: write the number using its digits.\nLet the number be \\(ab\\), which is \\(10a + b\\). Reversed, it is \\(ba = 10b + a\\).\nIf \\(b > a\\), the difference is \\((10b + a) - (10a + b) = 9b - 9a = 9(b - a)\\).\nIf \\(a > b\\), the difference is \\(9(a - b)\\).\nBoth are multiples of 9.\n**Answer:** Yes, there is never a remainder."
+  },
+  {
+    "ref": "IT p.145 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Divisibility Tricks",
+    "difficulty": "EASY",
+    "context": "A two-digit number is \\(ab\\), that is, \\(10a + b\\). Reversing its digits gives \\(ba\\). We find the bigger number minus the smaller one and divide by 9. When \\(b > a\\), the difference is \\(9(b - a)\\).",
+    "stem": "Can you work out what happens if \\(a > b\\)?",
+    "solution": "The idea: now the first number is the bigger one.\n\\((10a + b) - (10b + a)\\)\n\\(= 9a - 9b\\)\n\\(= 9(a - b)\\)\n**Answer:** The difference is \\(9(a - b)\\), so it is again divisible by 9, and the quotient is \\(a - b\\)."
+  },
+  {
+    "ref": "FiO 6.3 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Divisibility Tricks",
+    "difficulty": "EASY",
+    "context": "A trick: choose a 2-digit number with different digits. Reverse the digits to get another number. Find their difference (bigger minus smaller) and divide the result by 9.",
+    "stem": "In the trick given above, what is the quotient when you divide by 9? Is there a relationship between the two numbers and the quotient?",
+    "solution": "The idea: the difference of a number and its reverse is 9 times the difference of the digits.\nFor digits \\(a\\) and \\(b\\), the difference is \\(9(a - b)\\) when \\(a > b\\).\nDividing by 9 leaves \\(a - b\\).\nFor example, \\(74 - 47 = 27\\) and \\(27 \\div 9 = 3 = 7 - 4\\).\n**Answer:** The quotient is the difference between the two digits of the number (bigger digit minus smaller digit)."
+  },
+  {
+    "ref": "FiO 6.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Divisibility Tricks",
+    "difficulty": "MODERATE",
+    "context": "A trick: choose a 2-digit number with different digits. Reverse the digits to get another number. Find their difference (bigger minus smaller) and divide the result by 9.",
+    "stem": "In the trick given above, instead of finding the difference of the two 2-digit numbers, find their sum. What will happen? For example:\n- We start with 31. After reversing we get 13. Adding 31 and 13, we get 44.\n- We start with 28. After reversing we get 82. Adding 28 and 82, we get 110.\n- We start with 12. After reversing we get 21. Adding 12 and 21, we get 33.\n\nObserve that all these numbers are divisible by 11. Is this always true? Can we justify this claim using algebra?",
+    "solution": "The idea: write both numbers using their digits and add.\n\\(ab + ba = (10a + b) + (10b + a)\\)\n\\(= 11a + 11b\\)\n\\(= 11(a + b)\\)\n**Answer:** Yes, it is always true. The sum is 11 times the sum of the two digits, so dividing by 11 gives \\(a + b\\)."
+  },
+  {
+    "ref": "FiO 6.3 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Divisibility Tricks",
+    "difficulty": "MODERATE",
+    "stem": "Consider any 3-digit number, say \\(abc\\) \\((100a + 10b + c)\\). Make two other 3-digit numbers from these digits by cycling these digits around, yielding \\(bca\\) and \\(cab\\). Now add the three numbers. Using algebra, justify that the sum is always divisible by 37. Will it also always be divisible by 3? [**Hint:** Look at some multiples of 37.]",
+    "solution": "The idea: each digit comes once in the hundreds, tens and ones places.\n\\(abc = 100a + 10b + c\\)\n\\(bca = 100b + 10c + a\\)\n\\(cab = 100c + 10a + b\\)\nSum \\(= 111a + 111b + 111c = 111(a + b + c)\\)\nNow \\(111 = 3 \\times 37\\).\nSo the sum is \\(3 \\times 37 \\times (a + b + c)\\).\n**Answer:** The sum is always divisible by 37, and it is also always divisible by 3."
+  },
+  {
+    "ref": "FiO 6.3 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Divisibility Tricks",
+    "difficulty": "MODERATE",
+    "stem": "Consider any 3-digit number, say \\(abc\\). Make it a 6-digit number by repeating the digits, that is \\(abcabc\\). Divide this number by 7, then by 11, and finally by 13. What do you get? Try this with other numbers. Figure out why it works. [**Hint:** Multiply 7, 11 and 13.]",
+    "solution": "The idea: repeating the digits is the same as multiplying by 1001.\nTry 256: \\(256256 \\div 7 = 36608\\), \\(36608 \\div 11 = 3328\\), \\(3328 \\div 13 = 256\\).\nWhy: \\(abcabc = 1000 \\times abc + abc = 1001 \\times abc\\).\nAlso \\(7 \\times 11 \\times 13 = 1001\\).\nSo dividing by 7, 11 and 13 undoes the multiplying by 1001.\n**Answer:** You get back the 3-digit number \\(abc\\) that you started with."
+  },
+  {
+    "ref": "FiO 6.3 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "HARD",
+    "stem": "There are 3 shrines, each with a magical pond in the front. If anyone dips flowers into these magical ponds, the number of flowers doubles. A person has some flowers. He dips them all in the first pond and then places some flowers in shrine 1. Next, he dips the remaining flowers in the second pond and places some flowers in shrine 2. Finally, he dips the remaining flowers in the third pond and then places them all in shrine 3. If he placed an equal number of flowers in each shrine, how many flowers did he start with? How many flowers did he place in each shrine?",
+    "solution": "The idea: let him start with \\(x\\) flowers and place \\(k\\) flowers in each shrine.\nAfter pond 1: \\(2x\\). After shrine 1: \\(2x - k\\).\nAfter pond 2: \\(4x - 2k\\). After shrine 2: \\(4x - 3k\\).\nAfter pond 3: \\(8x - 6k\\). All of these go to shrine 3, so \\(8x - 6k = k\\).\n\\(8x = 7k\\)\nSo \\(x\\) and \\(k\\) are in the ratio \\(7 : 8\\). The smallest whole numbers are \\(x = 7\\) and \\(k = 8\\).\nCheck: 7 becomes 14, leaves 6; 6 becomes 12, leaves 4; 4 becomes 8, and all 8 are placed.\n**Answer:** He started with 7 flowers and placed 8 in each shrine. Any same multiple also works, such as 14 and 16."
+  },
+  {
+    "ref": "FiO 6.3 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "MODERATE",
+    "stem": "A farm has some horses and hens. The total number of heads of these animals is 55 and the total number of legs is 150. How many horses and how many hens are on the farm?\nCan you solve this without letter-numbers?\n[**Hint:** If all the 55 animals were hens, then how many legs would there be? Using the difference between this number and 150, can you find the number of horses?]",
+    "solution": "The idea: pretend all the animals are hens, then fix the count.\nIf all 55 were hens, there would be \\(55 \\times 2 = 110\\) legs.\nThere are \\(150 - 110 = 40\\) extra legs.\nEach horse has 2 more legs than a hen, so horses \\(= 40 \\div 2 = 20\\).\nHens \\(= 55 - 20 = 35\\).\nCheck: \\(20 \\times 4 + 35 \\times 2 = 80 + 70 = 150\\).\n**Answer:** 20 horses and 35 hens."
+  },
+  {
+    "ref": "FiO 6.3 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "MODERATE",
+    "stem": "A mother is 5 times her daughter's age. In 6 years' time, the mother will be 3 times her daughter's age. How old is the daughter now?",
+    "solution": "The idea: call the daughter's age now \\(d\\).\nThe mother's age now is \\(5d\\).\nIn 6 years they will be \\(d + 6\\) and \\(5d + 6\\).\n\\(5d + 6 = 3(d + 6)\\)\n\\(5d + 6 = 3d + 18\\)\n\\(2d = 12\\)\n\\(d = 6\\)\nCheck: now 6 and 30; after 6 years 12 and 36, and \\(36 = 3 \\times 12\\).\n**Answer:** The daughter is 6 years old."
+  },
+  {
+    "ref": "FiO 6.3 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "MODERATE",
+    "stem": "Two friends, Gauri and Naina, are cowherds. One day, they pass each other on the road with their cows. Gauri says to Naina, \"You have twice as many cows as I do\". Naina says, \"That's true, but if I gave you three of my cows, we would each have the same number of cows\". How many cows do Gauri and Naina have?",
+    "solution": "The idea: call the number of Gauri's cows \\(g\\).\nNaina has \\(2g\\) cows.\nIf Naina gives 3 cows, she has \\(2g - 3\\) and Gauri has \\(g + 3\\).\n\\(2g - 3 = g + 3\\)\n\\(g = 6\\)\nSo Naina has \\(2 \\times 6 = 12\\) cows.\n**Answer:** Gauri has 6 cows and Naina has 12 cows."
+  },
+  {
+    "ref": "FiO 6.3 Q9 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "EASY",
+    "context": "I run a small dosa cart and my expenses are as follows:\n- Rent for the dosa cart is ₹5000 per day.\n- The cost of making one dosa (including all the ingredients and fuel) is ₹10.",
+    "setLabel": "FiO 6.3 Q9",
+    "stem": "If I can sell 100 dosas a day, what should be the selling price of my dosa to make a profit of ₹2000?",
+    "solution": "The idea: money from sales = total expenses + profit.\nCost of 100 dosas \\(= 100 \\times 10 = ₹1000\\)\nTotal expenses \\(= 5000 + 1000 = ₹6000\\)\nSales needed \\(= 6000 + 2000 = ₹8000\\)\nPrice of one dosa \\(= 8000 \\div 100 = ₹80\\)\n**Answer:** ₹80"
+  },
+  {
+    "ref": "FiO 6.3 Q9 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "MODERATE",
+    "context": "I run a small dosa cart and my expenses are as follows:\n- Rent for the dosa cart is ₹5000 per day.\n- The cost of making one dosa (including all the ingredients and fuel) is ₹10.",
+    "setLabel": "FiO 6.3 Q9",
+    "stem": "If my customers are willing to pay only ₹50 for a dosa, how many dosas should I aim to sell in a day to make a profit of ₹2000?",
+    "solution": "The idea: each dosa brings ₹50 and costs ₹10 to make, so it gives ₹40 towards rent and profit.\nLet the number of dosas be \\(n\\).\n\\(40n - 5000 = 2000\\)\n\\(40n = 7000\\)\n\\(n = 175\\)\n**Answer:** 175 dosas"
+  },
+  {
+    "ref": "FiO 6.3 Q10",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "HARD",
+    "stem": "Evaluate the following sequence of fractions:\n\\(\\dfrac{1}{3},\\ \\dfrac{(1 + 3)}{(5 + 7)},\\ \\dfrac{(1 + 3 + 5)}{(7 + 9 + 11)}\\)\nWhat do you observe? Can you explain why this happens? [**Hint:** Recall what you know about the sum of the first \\(n\\) odd numbers.]",
+    "solution": "The idea: the sum of the first \\(n\\) odd numbers is \\(n^2\\).\n\\(\\dfrac{1}{3}\\)\n\\(\\dfrac{4}{12} = \\dfrac{1}{3}\\)\n\\(\\dfrac{9}{27} = \\dfrac{1}{3}\\)\nWhy: in the \\(n\\)th fraction the top is the sum of the first \\(n\\) odd numbers, which is \\(n^2\\).\nThe bottom is the sum of the next \\(n\\) odd numbers. That is the sum of the first \\(2n\\) odd numbers minus the first \\(n\\): \\((2n)^2 - n^2 = 3n^2\\).\nSo the fraction is \\(\\dfrac{n^2}{3n^2} = \\dfrac{1}{3}\\).\n**Answer:** Every fraction is equal to \\(\\dfrac{1}{3}\\)."
+  },
+  {
+    "ref": "FiO 6.3 Q11 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "MODERATE",
+    "context": "**Karim and the Genie.** Karim was taking a nap under a tree. He had a dream about a magical lamp and a genie. He heard a voice saying, \"I have come to serve you, Oh master\". He woke up and to his surprise, it was a genie!\n\"Do you want to make money?\", asked the genie. Karim nodded dumbly in bewilderment. The genie continued, \"Do you see the banyan tree over there? All you have to do is go around it once. The money in your pocket will double\".\nKarim immediately started towards the tree, only to be stopped by the genie. \"One moment!\", said the genie. \"Since I am bringing you great riches, you should share some of your gains with me. You must give me 8 coins each time you go around the tree.\"\nThinking that was a trifling amount, Karim readily agreed.\nHe went around the tree once. Just as the genie had said, the number of coins in his pocket doubled! He gave 8 coins to the genie. He made another round. Again the number of coins doubled. He gave 8 more coins to the genie. He went around the tree for the third time. The number of coins doubled again, but to his horror, he was left with only 8 coins, exactly the number of coins he owed the genie!\nAs Karim began to wonder how the genie tricked him, the genie let out a loud laugh and disappeared.",
+    "setLabel": "FiO 6.3 Q11",
+    "stem": "How many coins did Karim initially have?",
+    "solution": "The idea: work backwards from the last round.\nAfter the third doubling he had 8 coins. So before it he had \\(8 \\div 2 = 4\\).\nBefore paying 8 coins in round 2 he had \\(4 + 8 = 12\\). So before that doubling he had 6.\nBefore paying 8 coins in round 1 he had \\(6 + 8 = 14\\). So at the start he had 7.\nCheck: \\(7 \\to 14 - 8 = 6 \\to 12 - 8 = 4 \\to 8 - 8 = 0\\).\n**Answer:** 7 coins"
+  },
+  {
+    "ref": "FiO 6.3 Q11 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "HARD",
+    "context": "**Karim and the Genie.** Karim was taking a nap under a tree. He had a dream about a magical lamp and a genie. He heard a voice saying, \"I have come to serve you, Oh master\". He woke up and to his surprise, it was a genie!\n\"Do you want to make money?\", asked the genie. Karim nodded dumbly in bewilderment. The genie continued, \"Do you see the banyan tree over there? All you have to do is go around it once. The money in your pocket will double\".\nKarim immediately started towards the tree, only to be stopped by the genie. \"One moment!\", said the genie. \"Since I am bringing you great riches, you should share some of your gains with me. You must give me 8 coins each time you go around the tree.\"\nThinking that was a trifling amount, Karim readily agreed.\nHe went around the tree once. Just as the genie had said, the number of coins in his pocket doubled! He gave 8 coins to the genie. He made another round. Again the number of coins doubled. He gave 8 more coins to the genie. He went around the tree for the third time. The number of coins doubled again, but to his horror, he was left with only 8 coins, exactly the number of coins he owed the genie!\nAs Karim began to wonder how the genie tricked him, the genie let out a loud laugh and disappeared.",
+    "setLabel": "FiO 6.3 Q11",
+    "stem": "For what cost per round should Karim agree to the deal, if he wants to increase the number of coins he has?",
+    "solution": "The idea: after one round, the coins left must be more than the coins he had.\nLet him have \\(x\\) coins and let the cost be \\(c\\) coins.\nAfter one round he has \\(2x - c\\).\nWe need \\(2x - c > x\\), that is, \\(c < x\\).\nHe now has more coins than before, so the next rounds also add coins.\nHe started with 7 coins, so \\(c\\) must be less than 7.\n**Answer:** The cost per round must be less than the number of coins he has at the start: here, 6 coins or fewer."
+  },
+  {
+    "ref": "FiO 6.3 Q11 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Word Problems with Equations",
+    "difficulty": "HARD",
+    "context": "**Karim and the Genie.** Karim was taking a nap under a tree. He had a dream about a magical lamp and a genie. He heard a voice saying, \"I have come to serve you, Oh master\". He woke up and to his surprise, it was a genie!\n\"Do you want to make money?\", asked the genie. Karim nodded dumbly in bewilderment. The genie continued, \"Do you see the banyan tree over there? All you have to do is go around it once. The money in your pocket will double\".\nKarim immediately started towards the tree, only to be stopped by the genie. \"One moment!\", said the genie. \"Since I am bringing you great riches, you should share some of your gains with me. You must give me 8 coins each time you go around the tree.\"\nThinking that was a trifling amount, Karim readily agreed.\nHe went around the tree once. Just as the genie had said, the number of coins in his pocket doubled! He gave 8 coins to the genie. He made another round. Again the number of coins doubled. He gave 8 more coins to the genie. He went around the tree for the third time. The number of coins doubled again, but to his horror, he was left with only 8 coins, exactly the number of coins he owed the genie!\nAs Karim began to wonder how the genie tricked him, the genie let out a loud laugh and disappeared.",
+    "setLabel": "FiO 6.3 Q11",
+    "stem": "Through its magical powers, the genie knows the number of coins that Karim has. How should the genie set the cost per round so that it gets all of Karim's coins?",
+    "solution": "The idea: after three rounds, Karim must have nothing left.\nLet him have \\(x\\) coins and let the cost be \\(c\\).\nAfter round 1: \\(2x - c\\)\nAfter round 2: \\(4x - 3c\\)\nAfter round 3: \\(8x - 7c\\)\nFor nothing to be left, \\(8x - 7c = 0\\), so \\(c = \\dfrac{8x}{7}\\).\nWith \\(x = 7\\), the cost is 8 coins, just as in the story.\n**Answer:** For three rounds, the genie should ask \\(\\dfrac{8}{7}\\) of Karim's coins as the cost of each round. (For one round only, it would ask \\(2x\\) coins.)"
+  }
+]

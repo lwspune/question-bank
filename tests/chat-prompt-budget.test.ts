@@ -33,7 +33,8 @@ import { loadVContext } from "@/lib/chat/context";
 // with no other notes share one line (buildNotesFacts), which saved about 430.
 // 2026-12-31: 94,250 to 94,400 for the CBSE Class 10 Social Science notes (94,288 measured): one line, so V can link them.
 // 2026-12-31: 94,400 to 94,950 for the BITSAT notes (94,864 measured): five subjects, one line each, so V can link them.
-const SYSTEM_BUDGET_CHARS = 94_950;
+// 2026-12-31: 94,950 to 95,550 for CBSE Classes 6 to 9 (95,470 measured): one exam line a class, so V can link its book.
+const SYSTEM_BUDGET_CHARS = 95_550;
 // 2026-12-28: tools 12,000 to 12,700 for show_diagram (12,594 measured): about 30 students in 45 days asked for a
 // drawing and got a keyboard sketch or a dead link; the tool shows one we have. About 230 tokens, cached.
 // 2026-12-28: 12,700 to 12,850 so V can send a figure (`draw`, `own_numbers`) and does not spend a student's free

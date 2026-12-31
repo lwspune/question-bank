@@ -1,0 +1,1040 @@
+[
+ {
+  "ref": "Eg 1 (p.8)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "EASY",
+  "context": "A badminton academy has a group of 11 trainees: 8 seniors and 3 juniors. Their heights and average heights (in cm) are given below.\n\n| | Heights (in cm) | Average height (in cm) |\n|---|---|---|\n| Seniors | 165, 169, 164, 167, 170, 159, 164, 166 | 165.5 |\n| Juniors | 146, 149, 153 | 149.33 |",
+  "stem": "Find the average height of the whole group.",
+  "solution": "The idea: the average of the whole group is the sum of all heights divided by the number of people.\nSum of the seniors' heights \\(= 1324\\).\nSum of the juniors' heights \\(= 448\\).\nTotal \\(= 1324 + 448 = 1772\\).\nAverage \\(= \\dfrac{1772}{11} \\approx 161.09\\).\n**Answer:** The average height of the whole group is about \\(161.09\\ \\text{cm}\\)."
+ },
+ {
+  "ref": "IT p.8 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "A badminton academy has a group of 11 trainees: 8 seniors and 3 juniors. Their heights and average heights (in cm) are given below.\n\n| | Heights (in cm) | Average height (in cm) |\n|---|---|---|\n| Seniors | 165, 169, 164, 167, 170, 159, 164, 166 | 165.5 |\n| Juniors | 146, 149, 153 | 149.33 |\n\nTo find the average height of the whole group, Method 1 calculated \\(\\dfrac{165.5 + 149.33}{2} = 157.415\\). Method 2 added all eleven heights and divided by 11 to get \\(161.09\\).",
+  "stem": "Why did Method 1 not work?",
+  "solution": "Method 1 adds the two averages and divides by 2. This treats seniors and juniors as if they were equal in number.\nThere are 8 seniors and only 3 juniors, so the seniors' average must count for more.\nThe correct average weighs each group by its size: \\(\\dfrac{165.5 \\times 8 + 149.33 \\times 3}{11} \\approx 161.09\\ \\text{cm}\\).\n**Answer:** The two groups have different sizes, so a simple average of their averages is wrong."
+ },
+ {
+  "ref": "IT p.9 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "EASY",
+  "context": "A badminton academy has a group of 11 trainees: 8 seniors and 3 juniors. Their heights and average heights (in cm) are given below.\n\n| | Heights (in cm) | Average height (in cm) |\n|---|---|---|\n| Seniors | 165, 169, 164, 167, 170, 159, 164, 166 | 165.5 |\n| Juniors | 146, 149, 153 | 149.33 |\n\nShreyas calculated the average height of the whole group as \\(\\dfrac{(165.5 \\times 8) + (149.33 \\times 3)}{8 + 3} = 161.09\\).",
+  "stem": "Can you see why \\(165.5 \\times 8\\) gives the sum of the heights of all the seniors and \\(149.33 \\times 3\\) gives the sum of the heights of all the juniors? Do you understand why this way of calculating also works?",
+  "solution": "The idea: average \\(=\\) sum \\(\\div\\) number, so sum \\(=\\) average \\(\\times\\) number.\nSeniors: \\(165.5 \\times 8 = 1324\\), the total of the 8 heights.\nJuniors: \\(149.33 \\times 3 \\approx 448\\), the total of the 3 heights.\nAdding them gives the total height of all 11 trainees, \\(1772\\).\n**Answer:** It works because it finds the same total and divides by the same number: \\(\\dfrac{1772}{11} \\approx 161.09\\ \\text{cm}\\)."
+ },
+ {
+  "ref": "Eg 2 (p.9)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "EASY",
+  "context": "Jaspreet tracked the time (in minutes) she spent cycling on weekdays over 3 weeks.\n\n| | Day 1 | Day 2 | Day 3 | Day 4 | Day 5 | Weekly average |\n|---|---|---|---|---|---|---|\n| Week 1 | 10 | 13 | 10 | 15 | 16 | 12.8 |\n| Week 2 | 14 | 10 | 20 | 17 | 18 | 15.8 |\n| Week 3 | 15 | 18 | 14 | 20 | 23 | 18 |",
+  "stem": "Find the mean time spent cycling per weekday over the last 3 weeks.",
+  "solution": "The idea: add the time for all 15 days and divide by 15.\nWeek 1 total \\(= 64\\), Week 2 total \\(= 79\\), Week 3 total \\(= 90\\).\nTotal \\(= 64 + 79 + 90 = 233\\) minutes.\nMean \\(= \\dfrac{233}{15} \\approx 15.53\\).\n**Answer:** About \\(15.53\\) minutes per weekday."
+ },
+ {
+  "ref": "IT p.10 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "Jaspreet tracked the time (in minutes) she spent cycling on weekdays over 3 weeks.\n\n| | Day 1 | Day 2 | Day 3 | Day 4 | Day 5 | Weekly average |\n|---|---|---|---|---|---|---|\n| Week 1 | 10 | 13 | 10 | 15 | 16 | 12.8 |\n| Week 2 | 14 | 10 | 20 | 17 | 18 | 15.8 |\n| Week 3 | 15 | 18 | 14 | 20 | 23 | 18 |\n\nMethod 1 finds the average of the three weekly averages: \\(\\dfrac{12.8 + 15.8 + 18}{3} = 15.53\\).",
+  "stem": "Why does Method 1 give the correct answer in this case? When does Method 1 work and when does it not work?",
+  "solution": "The idea: a simple average of averages treats every group equally.\nHere each week has 5 days, so the three groups have the same size.\nThen \\(\\dfrac{12.8 \\times 5 + 15.8 \\times 5 + 18 \\times 5}{15} = \\dfrac{12.8 + 15.8 + 18}{3} \\approx 15.53\\), because the 5 cancels.\nIf the groups had different sizes, bigger groups would need more weight and Method 1 would fail.\n**Answer:** Method 1 works when all the groups have the same number of values (or their averages are equal). Otherwise it can give a wrong answer."
+ },
+ {
+  "ref": "Eg 3 (p.11)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "EASY",
+  "stem": "Two glasses of equal quantities of lemonade are prepared. One glass has 10% jaggery and the other has 20% jaggery. If we mix the lemonade from both glasses, what is the concentration of jaggery in the mixture?",
+  "solution": "The idea: concentration \\(=\\) quantity of jaggery \\(\\div\\) quantity of mixture.\nLet each glass hold \\(y\\) of lemonade.\nJaggery \\(= 0.1y + 0.2y = 0.3y\\).\nMixture \\(= y + y = 2y\\).\nConcentration \\(= \\dfrac{0.3y}{2y} = 0.15\\).\n**Answer:** The mixture has 15% jaggery."
+ },
+ {
+  "ref": "Eg 4 (p.11)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "EASY",
+  "context": "A bowl of 500 mL lemonade has 10% jaggery. A glass of 200 mL lemonade has 20% jaggery. The lemonade from the bowl and the glass is mixed.",
+  "stem": "What is the concentration of jaggery in the mixture?",
+  "solution": "Jaggery in the bowl \\(= 500 \\times 0.1 = 50\\).\nJaggery in the glass \\(= 200 \\times 0.2 = 40\\).\nTotal jaggery \\(= 90\\), total lemonade \\(= 700\\ \\text{mL}\\).\nConcentration \\(= \\dfrac{90}{700} \\approx 0.13\\).\n**Answer:** About 13% jaggery."
+ },
+ {
+  "ref": "IT p.11 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "EASY",
+  "context": "A bowl of 500 mL lemonade has 10% jaggery. A glass of 200 mL lemonade has 20% jaggery. The lemonade from the bowl and the glass is mixed.",
+  "stem": "Can you estimate what part of the mixture is jaggery? Is it 15%, or is it more or less? Why do you think so?",
+  "solution": "It is less than 15%.\n15% would be right only if both had the same quantity.\nThere is much more of the 10% lemonade (500 mL) than of the 20% lemonade (200 mL), so the mixture is pulled towards 10%.\n**Answer:** Less than 15%, closer to 10% (it is about 13%)."
+ },
+ {
+  "ref": "Eg 5 (p.12)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "MODERATE",
+  "stem": "Brass is an alloy of copper and zinc. Batch A of brass weighs 200 kg of which 70% is copper. Batch B weighs 120 kg of which 50% is copper. Batch C is 45% copper. When all three batches are combined, we get an alloy that is 55% copper. What is the weight of Batch C?",
+  "solution": "The idea: copper in the mixture \\(\\div\\) total weight \\(= 55\\%\\).\nLet Batch C weigh \\(y\\) kg.\nCopper \\(= 200 \\times 0.7 + 120 \\times 0.5 + 0.45y = 200 + 0.45y\\).\nTotal weight \\(= 320 + y\\).\n\\(0.55(320 + y) = 200 + 0.45y\\)\n\\(176 + 0.55y = 200 + 0.45y\\)\n\\(0.1y = 24\\), so \\(y = 240\\).\n**Answer:** Batch C weighs \\(240\\ \\text{kg}\\)."
+ },
+ {
+  "ref": "ES 10.1 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "EASY",
+  "stem": "The average score of students on a test in Section A is 72 and that of students in Section B is 76. What is the combined average of both the sections given that Section A has 30 students and Section B has 25 students?",
+  "solution": "The idea: find the total marks of each section, then divide by all the students.\nSection A total \\(= 72 \\times 30 = 2160\\).\nSection B total \\(= 76 \\times 25 = 1900\\).\nCombined average \\(= \\dfrac{2160 + 1900}{30 + 25} = \\dfrac{4060}{55} \\approx 73.82\\).\n**Answer:** About \\(73.82\\)."
+ },
+ {
+  "ref": "ES 10.1 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "EASY",
+  "stem": "A farmer mixes three equal quantities of fertilisers. The first one contains \\(\\dfrac{1}{10}\\) nitrogen, the second contains \\(\\dfrac{9}{50}\\) nitrogen, and the third contains \\(\\dfrac{3}{60}\\) nitrogen. What is the fraction of nitrogen in the mixture?",
+  "solution": "The idea: the quantities are equal, so the simple average works.\n\\(\\dfrac{1}{10} = 0.10,\\ \\dfrac{9}{50} = 0.18,\\ \\dfrac{3}{60} = 0.05\\).\nFraction \\(= \\dfrac{0.10 + 0.18 + 0.05}{3} = \\dfrac{0.33}{3} = 0.11\\).\n**Answer:** \\(\\dfrac{11}{100}\\) of the mixture is nitrogen."
+ },
+ {
+  "ref": "ES 10.1 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "MODERATE",
+  "stem": "(Śrīdharācārya, Pāṭīgaṇita, c. 750 CE) In ancient India, Varṇa was the measure of gold purity. A purity of 16 varṇa meant pure gold; in general, a purity of k varṇa meant that the gold-alloy was k/16 gold and the rest impurities. (Now the term used is karat; 16 Varna = 24 karat.)\nSuppose a goldsmith melts together three pieces of gold: 9 units at 12 varṇa, 5 units at 10 varṇa, and 17 units at 11 varṇa. Find the purity in varṇa of the combined gold.",
+  "solution": "The idea: take the weighted mean of the purities, with the quantities as weights.\nPurity \\(= \\dfrac{9 \\times 12 + 5 \\times 10 + 17 \\times 11}{9 + 5 + 17}\\)\n\\(= \\dfrac{108 + 50 + 187}{31} = \\dfrac{345}{31} \\approx 11.13\\).\n**Answer:** About \\(11.13\\) varṇa (exactly \\(\\dfrac{345}{31}\\))."
+ },
+ {
+  "ref": "ES 10.1 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "stem": "The average rainfall per day in the months of May, June, and July in a certain location are 3.5 mm, 10 mm and 8.7 mm respectively. Write an expression that gives their combined average.",
+  "solution": "The idea: each month's average must be weighted by its number of days.\nMay has 31 days, June 30 and July 31.\nCombined average \\(= \\dfrac{3.5 \\times 31 + 10 \\times 30 + 8.7 \\times 31}{31 + 30 + 31}\\).\nIts value is \\(\\dfrac{678.2}{92} \\approx 7.37\\ \\text{mm}\\) per day.\n**Answer:** \\(\\dfrac{3.5 \\times 31 + 10 \\times 30 + 8.7 \\times 31}{92}\\)"
+ },
+ {
+  "ref": "ES 10.1 Q5 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "EASY",
+  "context": "Calculate the concentration of spice mix in this scenario.",
+  "setLabel": "ES 10.1 Q5",
+  "stem": "A 100 mL *kashayam/kadha* with 5% spice mix, a 200 mL one with 10% spice mix, and a 300 mL one with 15% spice mix are combined.",
+  "solution": "Spice mix \\(= 100 \\times 0.05 + 200 \\times 0.10 + 300 \\times 0.15 = 5 + 20 + 45 = 70\\ \\text{mL}\\).\nTotal volume \\(= 600\\ \\text{mL}\\).\nConcentration \\(= \\dfrac{70}{600} \\times 100 \\approx 11.67\\%\\).\n**Answer:** About \\(11.67\\%\\)."
+ },
+ {
+  "ref": "ES 10.1 Q5 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "EASY",
+  "context": "Calculate the concentration of spice mix in this scenario.",
+  "setLabel": "ES 10.1 Q5",
+  "stem": "A 300 mL *kashayam/kadha* with 5% spice mix, a 200 mL one with 10% spice mix, and a 100 mL one with 15% spice mix are mixed.",
+  "solution": "Spice mix \\(= 300 \\times 0.05 + 200 \\times 0.10 + 100 \\times 0.15 = 15 + 20 + 15 = 50\\ \\text{mL}\\).\nTotal volume \\(= 600\\ \\text{mL}\\).\nConcentration \\(= \\dfrac{50}{600} \\times 100 \\approx 8.33\\%\\).\n**Answer:** About \\(8.33\\%\\)."
+ },
+ {
+  "ref": "Eg 6 (p.14)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "EASY",
+  "stem": "Rehmat's marks in Maths are as follows: 60% in internal tests, 64% in the project, 73% in the final exam. The annual percentage score is calculated by combining the internals, project, and final exam in the ratio 3 : 2 : 5. What is Rehmat's annual score in Maths?",
+  "solution": "The idea: the ratio 3 : 2 : 5 gives the weight of each part.\nAnnual score \\(= \\dfrac{60 \\times 3 + 64 \\times 2 + 73 \\times 5}{3 + 2 + 5}\\)\n\\(= \\dfrac{180 + 128 + 365}{10} = \\dfrac{673}{10} = 67.3\\).\n**Answer:** \\(67.3\\%\\)."
+ },
+ {
+  "ref": "ES 10.2 Q1",
+  "bucket": "exercise-mcq",
+  "format": "msq",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "MODERATE",
+  "stem": "Savitri's marks in Kashmiri are as follows: 35 out of 50 in internal tests, 44 out of 60 in the project, and 80 out of 100 in the final exam. The annual percentage score is calculated by combining the internals, project, and final exam in the ratio 3 : 4 : 5. Which of the following expression(s) gives her annual score (as a percentage) in Kashmiri?",
+  "options": [
+   {
+    "label": "A",
+    "text": "\\(\\dfrac{35 \\times 3 + 44 \\times 4 + 80 \\times 5}{3 + 4 + 5}\\)"
+   },
+   {
+    "label": "B",
+    "text": "\\(\\dfrac{\\left(\\dfrac{35}{100}\\right) \\times 3 + \\left(\\dfrac{44}{100}\\right) \\times 4 + \\left(\\dfrac{80}{100}\\right) \\times 5}{3 + 4 + 5}\\)"
+   },
+   {
+    "label": "C",
+    "text": "\\(\\dfrac{\\left(\\dfrac{35}{50}\\right) \\times 3 + \\left(\\dfrac{44}{60}\\right) \\times 4 + \\left(\\dfrac{80}{100}\\right) \\times 5}{3 + 4 + 5} \\times 100\\)"
+   },
+   {
+    "label": "D",
+    "text": "\\(\\dfrac{\\left(\\dfrac{35}{50} \\times 100\\right) \\times 3 + \\left(\\dfrac{44}{60} \\times 100\\right) \\times 4 + \\left(\\dfrac{80}{100} \\times 100\\right) \\times 5}{3 + 4 + 5}\\)"
+   }
+  ],
+  "answer": "C, D",
+  "solution": "The idea: first change each mark into a percentage (or a fraction of its own maximum), then weight them 3 : 4 : 5.\nThe maximum marks are 50, 60 and 100.\nA uses the raw marks, which are out of different totals. It is wrong.\nB divides every mark by 100, but the first two are out of 50 and 60. It is wrong.\nC uses the correct fractions and then multiplies by 100. It is right.\nD changes each mark to a percentage first. It is right.\nC and D both give about \\(75.28\\%\\).\n**Answer:** C and D"
+ },
+ {
+  "ref": "ES 10.3 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "MODERATE",
+  "stem": "A stationery shop owner made ₹8000 selling books, of which 30% is the profit amount, and ₹1000 selling book covers, of which 50% is the profit amount. What is the percentage of profit on the total sales?",
+  "solution": "Profit on books \\(= 30\\%\\) of \\(8000 = ₹2400\\).\nProfit on covers \\(= 50\\%\\) of \\(1000 = ₹500\\).\nTotal profit \\(= ₹2900\\), total sales \\(= ₹9000\\).\nProfit percentage \\(= \\dfrac{2900}{9000} \\times 100 \\approx 32.22\\%\\).\n**Answer:** About \\(32.22\\%\\) of the total sales."
+ },
+ {
+  "ref": "ES 10.3 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "EASY",
+  "stem": "A white stork's migration is tracked. The average daily distance travelled, calculated over 20 days, is 44.5 km. On the 21st day, it flew 55 km. What is the average daily distance travelled over these 21 days? Make a guess before you calculate.",
+  "solution": "Guess: one longer day among 21 should raise the average only a little, to about 45 km.\nDistance in 20 days \\(= 44.5 \\times 20 = 890\\ \\text{km}\\).\nDistance in 21 days \\(= 890 + 55 = 945\\ \\text{km}\\).\nAverage \\(= \\dfrac{945}{21} = 45\\).\n**Answer:** \\(45\\ \\text{km}\\) per day."
+ },
+ {
+  "ref": "ES 10.3 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "MODERATE",
+  "stem": "A 600 mL solution with 5% salt is mixed with a 300 mL solution with 8% sugar. What are the concentrations of salt and sugar in the mixture?\n(i) Salt: 5%, Sugar: 8%\n(ii) Salt: 13%, Sugar: 3%\n(iii) Salt: 6%, Sugar: 6%\n(iv) Salt: 5.55%, Sugar: 8.88%\n(v) Salt: 3.33%, Sugar: 2.67%\n(vi) Salt: 4.1%, Sugar: 7.08%",
+  "solution": "The idea: salt and sugar each get spread over the whole mixture.\nSalt \\(= 5\\%\\) of \\(600 = 30\\ \\text{mL}\\).\nSugar \\(= 8\\%\\) of \\(300 = 24\\ \\text{mL}\\).\nTotal volume \\(= 900\\ \\text{mL}\\).\nSalt: \\(\\dfrac{30}{900} \\times 100 \\approx 3.33\\%\\).\nSugar: \\(\\dfrac{24}{900} \\times 100 \\approx 2.67\\%\\).\n**Answer:** (v) Salt: 3.33%, Sugar: 2.67%"
+ },
+ {
+  "ref": "ES 10.3 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "MODERATE",
+  "stem": "At a *panipuri* (*golgappa*) stall, the concentration of spice in the *pani* (spiced water) was 8%. Many customers complained that it was too spicy. What quantity of regular water should be mixed into the 10 litres of *pani* so that the spice level is reduced to \\(\\left(\\dfrac{3}{4}\\right)^{\\text{th}}\\) of the original concentration?",
+  "solution": "The idea: adding water does not change the amount of spice.\nNew concentration \\(= \\dfrac{3}{4} \\times 8\\% = 6\\%\\).\nSpice \\(= 8\\%\\) of \\(10\\ \\text{L} = 0.8\\ \\text{L}\\).\nLet \\(x\\) litres of water be added: \\(\\dfrac{0.8}{10 + x} = 0.06\\).\n\\(0.8 = 0.6 + 0.06x\\), so \\(x = \\dfrac{0.2}{0.06} = \\dfrac{10}{3}\\).\n**Answer:** \\(\\dfrac{10}{3}\\ \\text{L}\\), about \\(3.33\\) litres of water."
+ },
+ {
+  "ref": "ES 10.3 Q5 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "MODERATE",
+  "context": "In a physical fitness evaluation, the final marks are calculated by combining the marks for strength, flexibility, and agility in the ratio 4 : 5 : 6. Rashi has scored 60, 65, and 70. Keerthi has scored 55, 65, and 75 respectively.",
+  "setLabel": "ES 10.3 Q5",
+  "stem": "Find out whose total is more without calculating.",
+  "solution": "Flexibility is the same for both (65).\nCompared with Rashi, Keerthi has 5 marks less in strength and 5 marks more in agility.\nAgility has weight 6 but strength has weight only 4, so the gain is worth more than the loss.\n**Answer:** Keerthi's total is more."
+ },
+ {
+  "ref": "ES 10.3 Q5 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "EASY",
+  "context": "In a physical fitness evaluation, the final marks are calculated by combining the marks for strength, flexibility, and agility in the ratio 4 : 5 : 6. Rashi has scored 60, 65, and 70. Keerthi has scored 55, 65, and 75 respectively.",
+  "setLabel": "ES 10.3 Q5",
+  "stem": "What are their final marks?",
+  "solution": "Rashi: \\(\\dfrac{60 \\times 4 + 65 \\times 5 + 70 \\times 6}{15} = \\dfrac{985}{15} \\approx 65.67\\).\nKeerthi: \\(\\dfrac{55 \\times 4 + 65 \\times 5 + 75 \\times 6}{15} = \\dfrac{995}{15} \\approx 66.33\\).\n**Answer:** Rashi about \\(65.67\\), Keerthi about \\(66.33\\)."
+ },
+ {
+  "ref": "ES 10.3 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "MODERATE",
+  "stem": "A restaurant collected ratings from 10 customers on a scale of 1 to 5. The resulting data is shown in the table below.\n\n| | 5★ | 4★ | 3★ | 2★ | 1★ |\n|---|---|---|---|---|---|\n| Food | 5 | 3 | 2 | 0 | 0 |\n| Ambience | 0 | 4 | 5 | 1 | 0 |\n| Service | 1 | 2 | 2 | 4 | 1 |\n\nWhat is the average rating if the metrics are combined with the weights food : ambience : service = 6 : 5 : 4?",
+  "solution": "First find the average rating of each metric.\nFood: \\(\\dfrac{5 \\times 5 + 4 \\times 3 + 3 \\times 2}{10} = 4.3\\).\nAmbience: \\(\\dfrac{4 \\times 4 + 3 \\times 5 + 2 \\times 1}{10} = 3.3\\).\nService: \\(\\dfrac{5 \\times 1 + 4 \\times 2 + 3 \\times 2 + 2 \\times 4 + 1 \\times 1}{10} = 2.8\\).\nNow combine them with weights 6 : 5 : 4.\n\\(\\dfrac{4.3 \\times 6 + 3.3 \\times 5 + 2.8 \\times 4}{15} = \\dfrac{53.5}{15} \\approx 3.57\\).\n**Answer:** About \\(3.57\\) out of 5."
+ },
+ {
+  "ref": "ES 10.3 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "The table shows the weight data of langurs in an animal facility.\n\n| | Male langurs | Female langurs | All langurs |\n|---|---|---|---|\n| Average weight | 16.5 kg | 13.8 kg | 14.925 kg |\n| Number of langurs | | | 60 |",
+  "setLabel": "ES 10.3 Q7",
+  "stem": "Without doing any computations, can you tell whether there are more male langurs or more female langurs? Or are they equal in number?",
+  "solution": "The idea: the combined average lies closer to the average of the bigger group.\nIf the numbers were equal, the average would be halfway between 16.5 kg and 13.8 kg.\nThe overall average, 14.925 kg, is below halfway, so it is closer to the females' 13.8 kg.\n**Answer:** There are more female langurs."
+ },
+ {
+  "ref": "ES 10.3 Q7 (i)",
+  "bucket": "exercise-mcq",
+  "format": "mcq",
+  "subtopic": "Combining Averages",
+  "difficulty": "EASY",
+  "context": "The table shows the weight data of langurs in an animal facility.\n\n| | Male langurs | Female langurs | All langurs |\n|---|---|---|---|\n| Average weight | 16.5 kg | 13.8 kg | 14.925 kg |\n| Number of langurs | | | 60 |",
+  "setLabel": "ES 10.3 Q7",
+  "stem": "Which of the following expression(s) describes the given scenario? (\\(x\\) and \\(y\\) are the numbers of male and female langurs.)",
+  "options": [
+   {
+    "label": "A",
+    "text": "\\(\\dfrac{16.5x + 13.8y}{x + y} = 14.925\\)"
+   },
+   {
+    "label": "B",
+    "text": "\\(\\dfrac{16.5x + 13.8y}{60} = -14.925\\)"
+   },
+   {
+    "label": "C",
+    "text": "\\(\\dfrac{16.5x + 13.8y}{2} = -14.925\\)"
+   },
+   {
+    "label": "D",
+    "text": "\\(\\dfrac{16.5x + 13.8y}{16.5 + 13.8} = -14.925\\)"
+   }
+  ],
+  "answer": "A",
+  "solution": "The average of all langurs is (total weight of males \\(+\\) total weight of females) \\(\\div\\) (number of males \\(+\\) number of females).\nThis gives \\(\\dfrac{16.5x + 13.8y}{x + y} = 14.925\\), which is A.\nB, C and D put a negative number on the right, so they cannot be true. (If the minus sign in B is a printing slip, B is also true, since \\(x + y = 60\\).)\n**Answer:** A"
+ },
+ {
+  "ref": "ES 10.3 Q7 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "The table shows the weight data of langurs in an animal facility.\n\n| | Male langurs | Female langurs | All langurs |\n|---|---|---|---|\n| Average weight | 16.5 kg | 13.8 kg | 14.925 kg |\n| Number of langurs | | | 60 |",
+  "setLabel": "ES 10.3 Q7",
+  "stem": "Find out how many male langurs are present.",
+  "solution": "Let there be \\(x\\) males. Then there are \\(60 - x\\) females.\n\\(16.5x + 13.8(60 - x) = 14.925 \\times 60\\)\n\\(16.5x + 828 - 13.8x = 895.5\\)\n\\(2.7x = 67.5\\), so \\(x = 25\\).\n**Answer:** 25 male langurs (and 35 females)."
+ },
+ {
+  "ref": "ES 10.3 Q7 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "The table shows the weight data of langurs in an animal facility.\n\n| | Male langurs | Female langurs | All langurs |\n|---|---|---|---|\n| Average weight | 16.5 kg | 13.8 kg | 14.925 kg |\n| Number of langurs | | | 60 |",
+  "setLabel": "ES 10.3 Q7",
+  "stem": "A female langur weighing 15.2 kg is admitted to the facility. What is the average weight of the female langurs after this?",
+  "solution": "First find the number of females: \\(16.5x + 13.8(60 - x) = 14.925 \\times 60\\) gives \\(x = 25\\) males, so 35 females.\nOld total of females \\(= 13.8 \\times 35 = 483\\ \\text{kg}\\).\nNew total \\(= 483 + 15.2 = 498.2\\ \\text{kg}\\), for 36 females.\nNew average \\(= \\dfrac{498.2}{36} \\approx 13.84\\).\n**Answer:** About \\(13.84\\ \\text{kg}\\)."
+ },
+ {
+  "ref": "ES 10.3 Q7 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "The table shows the weight data of langurs in an animal facility.\n\n| | Male langurs | Female langurs | All langurs |\n|---|---|---|---|\n| Average weight | 16.5 kg | 13.8 kg | 14.925 kg |\n| Number of langurs | | | 60 |",
+  "setLabel": "ES 10.3 Q7",
+  "stem": "Two male langurs weighing 16.9 kg and 16.1 kg are released from the facility. What is the average weight of the male langurs after this?",
+  "solution": "There are 25 males (from \\(16.5x + 13.8(60 - x) = 14.925 \\times 60\\)).\nOld total \\(= 16.5 \\times 25 = 412.5\\ \\text{kg}\\).\nNew total \\(= 412.5 - 16.9 - 16.1 = 379.5\\ \\text{kg}\\), for 23 males.\nNew average \\(= \\dfrac{379.5}{23} = 16.5\\).\nThe two that left averaged 16.5 kg, so the average does not change.\n**Answer:** \\(16.5\\ \\text{kg}\\)."
+ },
+ {
+  "ref": "ES 10.3 Q7 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "The table shows the weight data of langurs in an animal facility.\n\n| | Male langurs | Female langurs | All langurs |\n|---|---|---|---|\n| Average weight | 16.5 kg | 13.8 kg | 14.925 kg |\n| Number of langurs | | | 60 |\n\nLater, two male langurs weighing 16.9 kg and 16.1 kg were released from the facility.",
+  "setLabel": "ES 10.3 Q7",
+  "stem": "Now, suppose one of the male langurs lost 1 kg of weight. What is the average weight of all the male langurs after this?",
+  "solution": "After two males were released, 23 males are left with a total of \\(379.5\\ \\text{kg}\\).\nOne loses 1 kg, so the total becomes \\(378.5\\ \\text{kg}\\).\nAverage \\(= \\dfrac{378.5}{23} \\approx 16.46\\).\n**Answer:** About \\(16.46\\ \\text{kg}\\)."
+ },
+ {
+  "ref": "ES 10.3 Q8 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "MODERATE",
+  "context": "Dorjee has collected 1 litre of water from the Dead Sea. A calculator can be used if necessary.\n\n| Water source | Salinity |\n|---|---|\n| Dead Sea | ≈ 34% |\n| Other seas and oceans | ≈ 3.5% |\n| Ground water | ≈ 0.01% |\n| Purified drinking water | ≈ 0.001% |",
+  "setLabel": "ES 10.3 Q8",
+  "stem": "What is the salinity of the mixture if he mixes 1 litre of water from the Dead Sea with 2 litres of purified drinking water?",
+  "solution": "Salinity \\(= \\dfrac{1 \\times 34 + 2 \\times 0.001}{1 + 2}\\)\n\\(= \\dfrac{34.002}{3} \\approx 11.33\\).\n**Answer:** About \\(11.33\\%\\)."
+ },
+ {
+  "ref": "ES 10.3 Q8 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "HARD",
+  "context": "Dorjee has collected 1 litre of water from the Dead Sea. A calculator can be used if necessary.\n\n| Water source | Salinity |\n|---|---|\n| Dead Sea | ≈ 34% |\n| Other seas and oceans | ≈ 3.5% |\n| Ground water | ≈ 0.01% |\n| Purified drinking water | ≈ 0.001% |",
+  "setLabel": "ES 10.3 Q8",
+  "stem": "Is it possible to mix water from the Dead Sea and purified drinking water to get a mixture with the salinity of groundwater? Why or why not? What quantity of purified drinking water should Dorjee mix with 1 litre of water from the Dead Sea to get a mixture having the salinity of groundwater?",
+  "solution": "The idea: the salinity of a mixture always lies between the salinities of its parts.\n\\(0.01\\%\\) lies between \\(0.001\\%\\) and \\(34\\%\\), so it is possible.\nLet \\(x\\) litres of purified water be added.\n\\(\\dfrac{34 + 0.001x}{1 + x} = 0.01\\)\n\\(34 + 0.001x = 0.01 + 0.01x\\)\n\\(33.99 = 0.009x\\), so \\(x \\approx 3776.67\\).\n**Answer:** Yes. He needs about \\(3776.67\\) litres of purified water."
+ },
+ {
+  "ref": "ES 10.3 Q8 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Mixtures and Concentrations",
+  "difficulty": "MODERATE",
+  "context": "Dorjee has collected 1 litre of water from the Dead Sea. A calculator can be used if necessary.\n\n| Water source | Salinity |\n|---|---|\n| Dead Sea | ≈ 34% |\n| Other seas and oceans | ≈ 3.5% |\n| Ground water | ≈ 0.01% |\n| Purified drinking water | ≈ 0.001% |",
+  "setLabel": "ES 10.3 Q8",
+  "stem": "Is it possible to mix water from the Dead Sea and groundwater to get a mixture with the salinity of purified drinking water? Why or why not? What quantity of groundwater should he mix with 1 litre of water from the Dead Sea to get a mixture having the salinity of purified drinking water?",
+  "solution": "It is not possible.\nThe salinity of a mixture always lies between the salinities of its parts, here between \\(0.01\\%\\) and \\(34\\%\\).\nPurified water has \\(0.001\\%\\), which is lower than both.\nHowever much groundwater he adds, the salinity stays above \\(0.01\\%\\).\n**Answer:** No. No quantity of groundwater will do it."
+ },
+ {
+  "ref": "IT p.19 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "setLabel": "IT p.19 Q1",
+  "stem": "Which family spent the least on housing?",
+  "solution": "Housing: A spent ₹1940, B ₹1750 and C ₹950.\n**Answer:** Family C."
+ },
+ {
+  "ref": "IT p.19 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "setLabel": "IT p.19 Q1",
+  "stem": "Which family spent the most on healthcare?",
+  "solution": "Healthcare: A spent ₹1770, B ₹1210 and C ₹1300.\n**Answer:** Family A."
+ },
+ {
+  "ref": "IT p.19 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "setLabel": "IT p.19 Q1",
+  "stem": "Approximately how much did Family A spend on education?",
+  "solution": "Look at the Education column in the row of Family A. It is ₹1280.\n**Answer:** About ₹1300."
+ },
+ {
+  "ref": "IT p.19 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "setLabel": "IT p.19 Q1",
+  "stem": "Which category did Family B spend most on?",
+  "solution": "Family B's largest amount is ₹1750, under Housing.\n**Answer:** Housing."
+ },
+ {
+  "ref": "IT p.19 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "setLabel": "IT p.19 Q1",
+  "stem": "Did Family A spend more on food or on healthcare?",
+  "solution": "Family A spent ₹1700 on food and ₹1770 on healthcare.\n**Answer:** More on healthcare."
+ },
+ {
+  "ref": "IT p.19 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "setLabel": "IT p.19 Q1",
+  "stem": "Which family spent the least amount overall?",
+  "solution": "Add all six amounts for each family.\nA: ₹8425. B: ₹7286. C: ₹7040.\n**Answer:** Family C."
+ },
+ {
+  "ref": "IT p.19 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "setLabel": "IT p.19 Q1",
+  "stem": "Approximately how much did Family C spend overall?",
+  "solution": "Family C: \\(950 + 1700 + 1540 + 1400 + 1300 + 150 = 7040\\).\n**Answer:** About ₹7000."
+ },
+ {
+  "ref": "IT p.20 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "stem": "Approximately what percentage of Family C's expenses were on housing?",
+  "solution": "Total spent by Family C \\(= ₹7040\\).\nSpent on housing \\(= ₹950\\).\nPercentage \\(= \\dfrac{950}{7040} \\times 100 \\approx 13.5\\).\n**Answer:** About \\(13.5\\%\\)."
+ },
+ {
+  "ref": "IT p.20 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "The stacked bar chart shows the expenditure of three families.",
+  "stem": "Use the stacked bar chart to find which family spent the least on housing, which spent the most on healthcare, roughly how much Family A spent on education, which category Family B spent most on, and whether Family A spent more on food or healthcare. Is it possible? Is it easy? If not, what makes it harder than with a chart of separate columns?",
+  "solution": "It is possible: C spent least on housing, A spent most on healthcare, A spent about ₹1300 on education, B spent most on housing, and A spent slightly more on healthcare than on food.\nIt is not as easy.\nOnly the first part of each bar starts at 0. The other parts start at different places, so their lengths are harder to read and compare.\nSeeing each family's total is easier.\n**Answer:** Possible but harder, because most parts do not have a common starting point."
+ },
+ {
+  "ref": "ES 10.4 Q1 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The stacked column chart shows the number of animal species in the IUCN Red List, by class, over time.",
+  "setLabel": "ES 10.4 Q1",
+  "stem": "What does the number 14,234 on the top of the column 2019 represent?",
+  "solution": "Each column is stacked from the numbers of species in each class.\nThe number on top is the sum of all the parts.\n**Answer:** The total number of animal species (all classes together) on the IUCN Red List in 2019."
+ },
+ {
+  "ref": "ES 10.4 Q1 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "The stacked column chart shows the number of animal species in the IUCN Red List, by class, over time.",
+  "setLabel": "ES 10.4 Q1",
+  "stem": "Approximately how many reptile species were in the list in 2016?",
+  "solution": "In the 2016 column, find where the reptile part starts and ends.\nIt starts at about 1,200 (the top of the mammals) and ends at about 2,250.\nThe difference is about \\(2250 - 1200 = 1050\\).\n**Answer:** About 1,100 reptile species (anything near 1,000 to 1,100 is a fair reading)."
+ },
+ {
+  "ref": "ES 10.4 Q1 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "The stacked column chart shows the number of animal species in the IUCN Red List, by class, over time.",
+  "setLabel": "ES 10.4 Q1",
+  "stem": "Which class(es) of species have seen a relatively small increase in count between 2007 and 2019?",
+  "solution": "Compare the height of each colour in the 2007 and 2019 columns.\nThe mammal part grows very little, from about 1,100 to about 1,250.\nThe bird part grows from about 1,200 to about 1,500, and the amphibian part from about 1,800 to about 2,200.\nReptiles, insects, molluscs and fish grow by about 1,000 or more.\n**Answer:** Mammals most of all, and also birds and amphibians."
+ },
+ {
+  "ref": "ES 10.4 Q2 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the wickets taken by a bowler in International Cricket matches till 2025. A stacked bar chart is to be completed with a scale from 0 to 300 (the bar lengths can be approximate).\n\n| | Test | ODI | T20 |\n|---|---|---|---|\n| Home | 62 | 100 | 32 |\n| Overseas | 172 | 49 | 71 |",
+  "setLabel": "ES 10.4 Q2",
+  "stem": "Complete the stacked bar chart comparing the total wickets taken at home vs. overseas (one bar for Home and one for Overseas, each split into Test, ODI and T20).",
+  "solution": "Draw each part one after the other from 0.\nHome bar: Test from 0 to 62, ODI from 62 to 162, T20 from 162 to 194.\nOverseas bar: Test from 0 to 172, ODI from 172 to 221, T20 from 221 to 292.\n**Answer:** The Home bar is 194 long and the Overseas bar is 292 long, so more wickets were taken overseas."
+ },
+ {
+  "ref": "ES 10.4 Q2 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the wickets taken by a bowler in International Cricket matches till 2025. A stacked bar chart is to be completed with a scale from 0 to 300 (the bar lengths can be approximate).\n\n| | Test | ODI | T20 |\n|---|---|---|---|\n| Home | 62 | 100 | 32 |\n| Overseas | 172 | 49 | 71 |",
+  "setLabel": "ES 10.4 Q2",
+  "stem": "Complete the stacked bar chart showing the total wickets taken in each format (one bar each for Test, ODI and T20, each split into Home and Overseas).",
+  "solution": "Draw the Home part first, then the Overseas part.\nTest: Home from 0 to 62, Overseas from 62 to 234.\nODI: Home from 0 to 100, Overseas from 100 to 149.\nT20: Home from 0 to 32, Overseas from 32 to 103.\n**Answer:** The bars are 234 (Test), 149 (ODI) and 103 (T20) long, so most wickets came in Tests."
+ },
+ {
+  "ref": "IT p.22 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "The table shows the average weekly expenditure, in rupees (₹), of three families.\n\n| | Housing | Food | Education | Transportation | Healthcare | Recreation |\n|---|---|---|---|---|---|---|\n| Family A | 1940 | 1700 | 1280 | 1200 | 1770 | 535 |\n| Family B | 1750 | 1546 | 1500 | 1280 | 1210 | 0 |\n| Family C | 950 | 1700 | 1540 | 1400 | 1300 | 150 |",
+  "stem": "Which family has the smallest share of their total expenditure towards healthcare? Was it easy to find from a stacked bar chart? If not, what visualisation can help answer such questions easily?",
+  "solution": "Find healthcare as a percentage of each family's total.\nA: \\(\\dfrac{1770}{8425} \\approx 21.0\\%\\). B: \\(\\dfrac{1210}{7286} \\approx 16.6\\%\\). C: \\(\\dfrac{1300}{7040} \\approx 18.5\\%\\).\nIt is not easy from a stacked bar chart, because the bars have different total lengths.\nA pie chart for each family, or a 100% stacked bar chart, shows shares directly.\n**Answer:** Family B. A 100% stacked bar chart (or pie charts) makes this easy."
+ },
+ {
+  "ref": "Eg 7 (p.23)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "The table shows the average category-wise daily electricity consumption of a house, in kWh, in 2005 and 2025.\n\n| | Lighting | Cooling | Kitchen appliances | Other appliances |\n|---|---|---|---|---|\n| 2005 | 360 | 300 | 120 | 220 |\n| 2025 | 220 | 800 | 460 | 520 |",
+  "stem": "Make the corresponding 100% stacked bar chart.",
+  "solution": "The idea: each year's total is 100%. Change every amount into a percentage of that total.\n2005 total \\(= 1000\\). Shares: 36%, 30%, 12%, 22%.\n2025 total \\(= 2000\\). Shares: \\(\\dfrac{220}{2000} = 11\\%\\), \\(\\dfrac{800}{2000} = 40\\%\\), \\(\\dfrac{460}{2000} = 23\\%\\), \\(\\dfrac{520}{2000} = 26\\%\\).\nDraw two bars of equal length, one for each year, and cut each one in these percentages.\n**Answer:**\n\n| | Lighting | Cooling | Kitchen appliances | Other appliances |\n|---|---|---|---|---|\n| 2005 | 36% | 30% | 12% | 22% |\n| 2025 | 11% | 40% | 23% | 26% |"
+ },
+ {
+  "ref": "IT p.24 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "EASY",
+  "context": "The table shows the average category-wise daily electricity consumption of a house, in kWh, in 2005 and 2025.\n\n| | Lighting | Cooling | Kitchen appliances | Other appliances |\n|---|---|---|---|---|\n| 2005 | 360 | 300 | 120 | 220 |\n| 2025 | 220 | 800 | 460 | 520 |",
+  "stem": "What do you observe? What do you find interesting in this data?",
+  "solution": "The total use doubled, from 1000 kWh to 2000 kWh.\nCooling grew the most, from 300 to 800 kWh, and now has the largest share (40%).\nLighting fell both in amount (360 to 220) and in share (36% to 11%), perhaps because of better bulbs.\n**Answer:** The house uses twice as much electricity, mainly for cooling, while lighting uses less than before."
+ },
+ {
+  "ref": "Eg 8 (p.24)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "A 100% stacked bar chart compares the proportion of flowers blooming in Fatima's garden and Naveen's garden across seasons.\n\n| | Summer | Monsoon | Winter |\n|---|---|---|---|\n| Fatima | 50% | 30% | 20% |\n| Naveen | 40% | 25% | 35% |",
+  "stem": "Which of the following statements can be inferred from this chart?\n(i) In Fatima's garden, there were more blooms in the summer than in the monsoon.\n(ii) In summer, Fatima's garden had more blooms than Naveen's garden.\n(iii) In winter, Fatima's garden had fewer blooms than Naveen's garden.\n(iv) The total number of flowers, across seasons, is the same in both gardens but it varies in each season.",
+  "solution": "The idea: a 100% bar shows shares within one garden, not actual numbers.\n(i) compares two seasons of the same garden. 50% is more than 30% of the same total, so it is true.\n(ii) and (iii) compare two gardens. We do not know their totals, so we cannot tell.\n(iv) The chart shows each total as 100%, so it says nothing about whether the totals are equal.\n**Answer:** Only statement (i) can be inferred."
+ },
+ {
+  "ref": "IT p.26 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "Two gardens can have the same 100% stacked bar chart while the actual numbers of flowers are very different. For example, Fatima's summer blooms (50% of her total) can be more than Naveen's (40% of his total) in one case and fewer in another.",
+  "setLabel": "IT p.26 Q1",
+  "stem": "What does this say about the scope of the stacked bars and 100% stacked bars?",
+  "solution": "Each chart answers its own kind of question.\nA stacked bar chart shows actual amounts and totals, so bars can be compared by size.\nA 100% stacked bar chart shows only shares within each bar. It cannot tell us the actual numbers or which total is larger.\n**Answer:** Use stacked bars for amounts and totals, and 100% stacked bars for proportions."
+ },
+ {
+  "ref": "IT p.26 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "A stacked bar chart shows actual amounts. A 100% stacked bar chart shows each bar as 100%, split into shares.",
+  "setLabel": "IT p.26 Q1",
+  "stem": "Given a stacked bar chart can we make a corresponding 100% stacked bar chart?",
+  "solution": "Yes.\nA stacked bar chart gives every part and the total of each bar.\nDivide each part by its bar's total and multiply by 100 to get its share.\n**Answer:** Yes, we can."
+ },
+ {
+  "ref": "IT p.26 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "A stacked bar chart shows actual amounts. A 100% stacked bar chart shows each bar as 100%, split into shares.",
+  "setLabel": "IT p.26 Q1",
+  "stem": "Given a 100% stacked bar chart can we make a corresponding stacked bar chart?",
+  "solution": "No, not from the chart alone.\nIt shows only percentages. Many different totals give the same percentages.\nWe could do it only if the total of every bar were also given.\n**Answer:** No, unless the totals are known."
+ },
+ {
+  "ref": "IT p.26 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "A stacked bar chart shows actual amounts. A 100% stacked bar chart shows each bar as 100%, split into shares.",
+  "setLabel": "IT p.26 Q1",
+  "stem": "What kind of inferences or comparisons can be made from a stacked bar chart and in a 100% stacked bar chart?",
+  "solution": "| Stacked bar chart | 100% stacked bar chart |\n|---|---|\n| Totals of different bars can be compared | Totals cannot be compared |\n| Actual size of each part can be compared | Only shares of each part can be compared |\n| Share of a part has to be estimated | Share of a part can be read directly |\n\n**Answer:** Stacked bars compare amounts and totals. 100% stacked bars compare proportions only."
+ },
+ {
+  "ref": "Eg 9 (p.26)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "EASY",
+  "context": "A chart shows the time spent on different activities in a day by the average Indian (values are rounded off; source: National Time Use Survey 2024).\n\n| Activity | Share of the day |\n|---|---|\n| Sleep | 34% |\n| Personal care | 13% |\n| Paid work | 10% |\n| Unpaid work and care | 11% |\n| Learning | 5% |\n| Leisure, social and travel | 27% |",
+  "stem": "What do you notice? What do you wonder about?",
+  "solution": "Sleep takes the largest share, 34%, which is about 8 hours.\nLeisure, social life and travel come next, at 27% (about 6.5 hours).\nPaid and unpaid work are nearly equal, 10% and 11%.\nLearning takes only 5% (about 1.2 hours), because this is an average over people of all ages.\n**Answer:** Sleep is the biggest part of the day. One may wonder how these shares change with age, between men and women, or between villages and cities."
+ },
+ {
+  "ref": "IT p.27 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "A stacked column chart shows time use in a day by age group (values are rounded off; source: National Time Use Survey 2024).\n\n| Activity | Children (6–14) | Youth (15–24) | Adults (25–59) | Elderly (60+) |\n|---|---|---|---|---|\n| Sleep | 38% | 34% | 32% | 37% |\n| Personal care | 13% | 13% | 13% | 14% |\n| Paid work | 0% | 7% | 14% | 7% |\n| Unpaid work and care | 1% | 9% | 15% | 9% |\n| Learning | 22% | 11% | 0% | 0% |\n| Leisure, social and travel | 26% | 26% | 26% | 33% |",
+  "setLabel": "IT p.27 Q1",
+  "stem": "What do you find interesting in this chart? What can you infer?",
+  "solution": "Personal care stays almost the same (13% to 14%) at every age.\nLearning is large for children (22%), halves for youth (11%) and is almost nil for adults.\nPaid and unpaid work are highest for adults.\nThe elderly have the most leisure time (33%).\n**Answer:** How we spend the day changes a lot with age: children learn, adults work, and the elderly have more free time."
+ },
+ {
+  "ref": "IT p.27 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "A stacked column chart shows time use in a day by age group (values are rounded off; source: National Time Use Survey 2024).\n\n| Activity | Children (6–14) | Youth (15–24) | Adults (25–59) | Elderly (60+) |\n|---|---|---|---|---|\n| Sleep | 38% | 34% | 32% | 37% |\n| Personal care | 13% | 13% | 13% | 14% |\n| Paid work | 0% | 7% | 14% | 7% |\n| Unpaid work and care | 1% | 9% | 15% | 9% |\n| Learning | 22% | 11% | 0% | 0% |\n| Leisure, social and travel | 26% | 26% | 26% | 33% |",
+  "setLabel": "IT p.27 Q1",
+  "stem": "Do you remember the sleep time over age trend that you studied last year? Does that trend align with this chart?",
+  "solution": "The usual trend is that children sleep the most, sleep time falls as people grow up, and it rises again in old age.\nThe chart shows 38% for children, 34% for youth, 32% for adults and 37% for the elderly.\n**Answer:** Yes. Sleep falls from childhood to adulthood and rises again for the elderly."
+ },
+ {
+  "ref": "IT p.27 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "A stacked column chart shows time use in a day by age group (values are rounded off; source: National Time Use Survey 2024).\n\n| Activity | Children (6–14) | Youth (15–24) | Adults (25–59) | Elderly (60+) |\n|---|---|---|---|---|\n| Sleep | 38% | 34% | 32% | 37% |\n| Personal care | 13% | 13% | 13% | 14% |\n| Paid work | 0% | 7% | 14% | 7% |\n| Unpaid work and care | 1% | 9% | 15% | 9% |\n| Learning | 22% | 11% | 0% | 0% |\n| Leisure, social and travel | 26% | 26% | 26% | 33% |",
+  "setLabel": "IT p.27 Q1",
+  "stem": "Can you explain why the learning time of people in the age group 15–24 has reduced significantly compared to that of the age group 6–14?",
+  "solution": "Almost all children aged 6 to 14 go to school.\nMany people aged 15 to 24 have finished or left their studies.\nThey now spend time on paid work (7%) and unpaid work and care (9%).\nThe figure is an average over the whole group, so those who no longer study pull it down.\n**Answer:** Many in this age group no longer study, and they have started working or looking after the home."
+ },
+ {
+  "ref": "IT p.27 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "A stacked column chart shows time use in a day by age group (values are rounded off; source: National Time Use Survey 2024).\n\n| Activity | Children (6–14) | Youth (15–24) | Adults (25–59) | Elderly (60+) |\n|---|---|---|---|---|\n| Sleep | 38% | 34% | 32% | 37% |\n| Personal care | 13% | 13% | 13% | 14% |\n| Paid work | 0% | 7% | 14% | 7% |\n| Unpaid work and care | 1% | 9% | 15% | 9% |\n| Learning | 22% | 11% | 0% | 0% |\n| Leisure, social and travel | 26% | 26% | 26% | 33% |",
+  "setLabel": "IT p.27 Q1",
+  "stem": "Do adults spend about an equal amount of time in paid and unpaid work? What do you think?",
+  "solution": "On average, yes: 14% on paid work and 15% on unpaid work, about 3.4 and 3.6 hours.\nBut an average can hide big differences.\nIt is likely that many men do mostly paid work and many women do mostly unpaid work and care.\n**Answer:** The averages are nearly equal, but this does not mean each adult shares the two equally."
+ },
+ {
+  "ref": "IT p.28 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "A chart shows the time use in a day as stacked columns. Each column stands for a full day of 24 hours, marked in hours on one side and in percentages of the day on the other.",
+  "stem": "What type of chart is this: a stacked bar chart or a 100% stacked bar chart?",
+  "solution": "It is both.\nEach small part shows an amount of time, so it is a stacked bar chart.\nEvery bar has the same total, 24 hours, and the parts also show shares out of 100%, so it is a 100% stacked bar chart too.\n**Answer:** It is both a stacked bar chart and a 100% stacked bar chart."
+ },
+ {
+  "ref": "ES 10.5 Q1 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "EASY",
+  "context": "Smart watch data of 5 people was tracked from Monday to Friday. It gives the average number of hours per day spent lying down, sitting, and standing or moving around, etc.\n\n| | Lying down | Sitting | Standing or moving around etc. |\n|---|---|---|---|\n| Pavani (Patient) | 20 | 3 | 1 |\n| Raghu (Nurse) | 7 | 4 | 13 |\n| Zakir (Teacher) | 8 | 6 | 10 |\n| Sahana (Student) | | | |\n| Julie (______) | 8 | 10 | 6 |",
+  "setLabel": "ES 10.5 Q1",
+  "stem": "How much time does Sahana spend per day in each of these body-states? Make a reasonable guess and fill her row in the table.",
+  "solution": "The three times must add up to 24 hours.\nA student sleeps for about 8 to 9 hours, sits in class and while studying, and moves around for the rest.\n**Answer:** One reasonable guess: lying down 9 hours, sitting 9 hours, standing or moving 6 hours. Other sensible guesses are fine."
+ },
+ {
+  "ref": "ES 10.5 Q1 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "EASY",
+  "context": "Smart watch data of 5 people was tracked from Monday to Friday. It gives the average number of hours per day spent lying down, sitting, and standing or moving around, etc.\n\n| | Lying down | Sitting | Standing or moving around etc. |\n|---|---|---|---|\n| Pavani (Patient) | 20 | 3 | 1 |\n| Raghu (Nurse) | 7 | 4 | 13 |\n| Zakir (Teacher) | 8 | 6 | 10 |\n| Sahana (Student) | | | |\n| Julie (______) | 8 | 10 | 6 |",
+  "setLabel": "ES 10.5 Q1",
+  "stem": "Guess what activity or work Julie could be engaged in based on the data. Find out what your classmates' guesses are.",
+  "solution": "Julie sits for 10 hours a day, much more than the nurse or the teacher.\nShe lies down for 8 hours, like most working people.\n**Answer:** She may do desk work, for example as an office worker or a computer programmer. A tailor or a driver would also fit."
+ },
+ {
+  "ref": "ES 10.5 Q1 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "Smart watch data of 5 people was tracked from Monday to Friday. It gives the average number of hours per day spent lying down, sitting, and standing or moving around, etc.\n\n| | Lying down | Sitting | Standing or moving around etc. |\n|---|---|---|---|\n| Pavani (Patient) | 20 | 3 | 1 |\n| Raghu (Nurse) | 7 | 4 | 13 |\n| Zakir (Teacher) | 8 | 6 | 10 |\n| Sahana (Student) | | | |\n| Julie (______) | 8 | 10 | 6 |",
+  "setLabel": "ES 10.5 Q1",
+  "stem": "Complete the chart below based on the tabular data.",
+  "solution": "Only Sahana's bar is missing. It depends on the guess made for her.\nTake 9 hours lying, 9 hours sitting and 6 hours standing or moving.\nShares: \\(\\dfrac{9}{24} = 37.5\\%\\), \\(\\dfrac{9}{24} = 37.5\\%\\), \\(\\dfrac{6}{24} = 25\\%\\).\n**Answer:** Draw her bar with lying down from 0% to 37.5%, sitting from 37.5% to 75%, and standing or moving from 75% to 100%."
+ },
+ {
+  "ref": "IT p.30 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "EASY",
+  "context": "A 100% stacked bar shows the hours per day a teacher, Zakir, spends from Monday to Friday: lying down 8, sitting 6, standing or moving around 10.",
+  "stem": "Will the bars look similar if a different teacher's data is considered instead of Zakir's?",
+  "solution": "Not exactly. Teachers have different timetables and habits.\nA sports teacher moves much more than a teacher who mostly sits and teaches.\nStill, many teachers stand while teaching, so their bars may be roughly alike.\n**Answer:** Not necessarily. The bar may be roughly similar, but it can differ from person to person."
+ },
+ {
+  "ref": "IT p.30 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "EASY",
+  "context": "A chart shows the hours per day that different people spend lying down, sitting, and standing or moving around, averaged over Monday to Friday.",
+  "stem": "Will the bars look different if the data for all 7 days of the week is considered?",
+  "solution": "Most likely yes.\nSaturday and Sunday are often holidays or lighter days.\nPeople may sleep longer and stand or move less (or more) than on working days, which changes the averages.\n**Answer:** Yes, they would probably change, though the change may be small for someone like a patient whose days are all alike."
+ },
+ {
+  "ref": "IT p.30 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "EASY",
+  "context": "Smart watch data of 5 people was tracked from Monday to Friday. It gives the average number of hours per day spent lying down, sitting, and standing or moving around, etc.\n\n| | Lying down | Sitting | Standing or moving around etc. |\n|---|---|---|---|\n| Pavani (Patient) | 20 | 3 | 1 |\n| Raghu (Nurse) | 7 | 4 | 13 |\n| Zakir (Teacher) | 8 | 6 | 10 |\n| Julie (______) | 8 | 10 | 6 |",
+  "stem": "Some bars in the chart may also match people doing other kinds of work or activities. Can you think of any?",
+  "solution": "Look for people whose days are alike.\nA shop assistant or a traffic police officer stands a lot, like the nurse.\nA bank clerk or a driver sits a lot, like Julie.\nA person resting after an operation lies down most of the day, like the patient.\n**Answer:** Yes: for example a shopkeeper's helper (like the nurse), a clerk (like Julie) or a very old person confined to bed (like the patient)."
+ },
+ {
+  "ref": "EoC Q1 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "EASY",
+  "context": "In cricket, the **run rate** is the average number of runs scored per over. In a T20 match, a team scored 6 runs in the first over making the run rate 6.",
+  "setLabel": "EoC Q1",
+  "stem": "In the second over they scored 12 runs. What is the run rate now?",
+  "solution": "Runs in 2 overs \\(= 6 + 12 = 18\\).\nRun rate \\(= \\dfrac{18}{2} = 9\\).\n**Answer:** \\(9\\) runs per over."
+ },
+ {
+  "ref": "EoC Q1 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "EASY",
+  "context": "In cricket, the **run rate** is the average number of runs scored per over. In a T20 match, a team scored 6 runs in the first over making the run rate 6.",
+  "setLabel": "EoC Q1",
+  "stem": "After Over 19, their run rate was 6. What is the run rate after 20 overs given the team made 12 runs in the last over?",
+  "solution": "Runs after 19 overs \\(= 6 \\times 19 = 114\\).\nRuns after 20 overs \\(= 114 + 12 = 126\\).\nRun rate \\(= \\dfrac{126}{20} = 6.3\\).\n**Answer:** \\(6.3\\) runs per over."
+ },
+ {
+  "ref": "EoC Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "Five friends who play badminton collected the price of shuttlecocks across brands and types: Nylon (N) and Feather (F). The list of prices, in rupees (₹), that each one compiled is:\nYusuf: 40(N), 105(N), 383(F), 108(N), 165(F), 116(F)\nSrikanth: 194(N), 85(N), 93(N), 121(N)\nKashvi: 49(N), 297(F), 105(N), 275(F), 40(N)\nPrasanna: 124(N), 333(F), 182(N), 258(F)\nGracy: 220(F), 458(F), 129(F), 183(N)",
+  "setLabel": "EoC Q2",
+  "stem": "Can you describe a way they can work together to find the average price of a shuttlecock across types?",
+  "solution": "The idea: the average of all the prices needs their total and how many there are.\nEach friend adds up their own prices and counts them.\nThey then add the five totals and divide by the total count, 23.\nTotal \\(= ₹4063\\), so the average is \\(\\dfrac{4063}{23} \\approx ₹176.65\\).\n**Answer:** Pool the totals and counts. The average price is about ₹176.65."
+ },
+ {
+  "ref": "EoC Q2 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "Five friends who play badminton collected the price of shuttlecocks across brands and types: Nylon (N) and Feather (F). The list of prices, in rupees (₹), that each one compiled is:\nYusuf: 40(N), 105(N), 383(F), 108(N), 165(F), 116(F)\nSrikanth: 194(N), 85(N), 93(N), 121(N)\nKashvi: 49(N), 297(F), 105(N), 275(F), 40(N)\nPrasanna: 124(N), 333(F), 182(N), 258(F)\nGracy: 220(F), 458(F), 129(F), 183(N)",
+  "setLabel": "EoC Q2",
+  "stem": "Each one calculated the average of the prices they had gathered. Suppose these are \\(a_y, a_s, a_k, a_p, a_g\\) respectively. Write an expression that gives the combined average.",
+  "solution": "The friends have different numbers of prices: Yusuf 6, Srikanth 4, Kashvi 5, Prasanna 4, Gracy 4.\nSo each average must be weighted by its count.\n**Answer:** \\(\\dfrac{6a_y + 4a_s + 5a_k + 4a_p + 4a_g}{23}\\)"
+ },
+ {
+  "ref": "EoC Q2 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Combining Averages",
+  "difficulty": "MODERATE",
+  "context": "Five friends who play badminton collected the price of shuttlecocks across brands and types: Nylon (N) and Feather (F). The list of prices, in rupees (₹), that each one compiled is:\nYusuf: 40(N), 105(N), 383(F), 108(N), 165(F), 116(F)\nSrikanth: 194(N), 85(N), 93(N), 121(N)\nKashvi: 49(N), 297(F), 105(N), 275(F), 40(N)\nPrasanna: 124(N), 333(F), 182(N), 258(F)\nGracy: 220(F), 458(F), 129(F), 183(N)\n\nEach friend also found the average of their own prices, \\(a_y, a_s, a_k, a_p, a_g\\), and combined them as \\(\\dfrac{6a_y + 4a_s + 5a_k + 4a_p + 4a_g}{23}\\).",
+  "setLabel": "EoC Q2",
+  "stem": "Suppose \\(a_n, a_f\\) are the average prices of the nylon shuttlecocks and the feather shuttlecocks, respectively. Write an expression that gives the average price of a shuttlecock. Will this be equal to the answer we got using the method in the previous part?",
+  "solution": "There are 13 nylon prices and 10 feather prices.\nAverage price \\(= \\dfrac{13a_n + 10a_f}{23}\\).\nThe top is again the total of all 23 prices, only grouped by type instead of by friend.\n**Answer:** \\(\\dfrac{13a_n + 10a_f}{23}\\), and yes, it gives the same value as part (i)."
+ },
+ {
+  "ref": "EoC Q3 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "EASY",
+  "context": "Shreyas holds 25 shares of a company at an average price of ₹150 and Vaishnavi holds 5 shares of the same company at an average price of ₹150.",
+  "setLabel": "EoC Q3",
+  "stem": "Shreyas buys 10 shares of this company at a price of ₹30 each. What is the average price per share for him after the purchase?",
+  "solution": "Total cost \\(= 25 \\times 150 + 10 \\times 30 = 3750 + 300 = ₹4050\\).\nTotal shares \\(= 35\\).\nAverage price \\(= \\dfrac{4050}{35} \\approx ₹115.71\\).\n**Answer:** About ₹115.71 per share."
+ },
+ {
+  "ref": "EoC Q3 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "MODERATE",
+  "context": "Shreyas holds 25 shares of a company at an average price of ₹150 and Vaishnavi holds 5 shares of the same company at an average price of ₹150.",
+  "setLabel": "EoC Q3",
+  "stem": "Vaishnavi buys some shares of this company at a price of ₹30 each and the average price per share for her after the purchase is ₹70. How many shares did she buy?",
+  "solution": "Let her buy \\(n\\) shares.\n\\(\\dfrac{5 \\times 150 + 30n}{5 + n} = 70\\)\n\\(750 + 30n = 350 + 70n\\)\n\\(400 = 40n\\), so \\(n = 10\\).\nCheck: \\(\\dfrac{750 + 300}{15} = 70\\).\n**Answer:** 10 shares."
+ },
+ {
+  "ref": "EoC Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "MODERATE",
+  "stem": "(Pṛthūdakasvāmī, commentary on Brahmagupta's Brāhmasphuṭasiddhānta, c. 864 CE) A \"hasta\" (meaning \"forearm\") refers to a unit of length measuring around 18 inches.\nA pool 30 hastas long is dug to different depths along its length. It is divided into 5 sections having lengths 4, 5, 6, 7, and 8 hastas, and is dug to depths of 9, 7, 7, 3, and 2 hastas, respectively. Find the mean depth of the pool.",
+  "solution": "The idea: weight each depth by the length of its section.\nMean depth \\(= \\dfrac{4 \\times 9 + 5 \\times 7 + 6 \\times 7 + 7 \\times 3 + 8 \\times 2}{30}\\)\n\\(= \\dfrac{36 + 35 + 42 + 21 + 16}{30} = \\dfrac{150}{30} = 5\\).\n**Answer:** 5 hastas."
+ },
+ {
+  "ref": "EoC Q5 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "EASY",
+  "context": "Suvarna had purchased 1 g gold at ₹15k (short for ₹15,000). This is shown by point O on the number line, denoting the average price of gold (per gram, in thousands of rupees) that she possesses. Estimate and mark the average price of gold she will have after her next transaction.",
+  "setLabel": "EoC Q5",
+  "stem": "Purchase 1 g gold at ₹30k.",
+  "solution": "Average price \\(= \\dfrac{1 \\times 15 + 1 \\times 30}{1 + 1} = \\dfrac{45}{2} = 22.5\\) thousand rupees.\nEqual quantities, so it is halfway between 15 and 30.\n**Answer:** Mark the point at about 22.5, that is ₹22.5k per gram."
+ },
+ {
+  "ref": "EoC Q5 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "EASY",
+  "context": "Suvarna had purchased 1 g gold at ₹15k (short for ₹15,000). This is shown by point O on the number line, denoting the average price of gold (per gram, in thousands of rupees) that she possesses. Estimate and mark the average price of gold she will have after her next transaction.",
+  "setLabel": "EoC Q5",
+  "stem": "Purchase 2 g gold at ₹30k.",
+  "solution": "Average price \\(= \\dfrac{1 \\times 15 + 2 \\times 30}{1 + 2} = \\dfrac{75}{3} = 25\\) thousand rupees.\nIt lies between 15 and 30, nearer to the price of the bigger quantity.\n**Answer:** Mark the point at about 25, that is ₹25k per gram."
+ },
+ {
+  "ref": "EoC Q5 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "EASY",
+  "context": "Suvarna had purchased 1 g gold at ₹15k (short for ₹15,000). This is shown by point O on the number line, denoting the average price of gold (per gram, in thousands of rupees) that she possesses. Estimate and mark the average price of gold she will have after her next transaction.",
+  "setLabel": "EoC Q5",
+  "stem": "Purchase 1 g gold at ₹10k.",
+  "solution": "Average price \\(= \\dfrac{1 \\times 15 + 1 \\times 10}{1 + 1} = \\dfrac{25}{2} = 12.5\\) thousand rupees.\nEqual quantities, so it is halfway between 15 and 10.\n**Answer:** Mark the point at about 12.5, that is ₹12.5k per gram."
+ },
+ {
+  "ref": "EoC Q5 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "MODERATE",
+  "context": "Suvarna had purchased 1 g gold at ₹15k (short for ₹15,000). This is shown by point O on the number line, denoting the average price of gold (per gram, in thousands of rupees) that she possesses. Estimate and mark the average price of gold she will have after her next transaction.",
+  "setLabel": "EoC Q5",
+  "stem": "Purchase 10 g gold at ₹10k.",
+  "solution": "Average price \\(= \\dfrac{1 \\times 15 + 10 \\times 10}{1 + 10} = \\dfrac{115}{11} \\approx 10.45\\) thousand rupees.\nIt lies between 15 and 10, nearer to the price of the bigger quantity.\n**Answer:** Mark the point at about 10.45, that is ₹10.45k per gram."
+ },
+ {
+  "ref": "EoC Q5 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "MODERATE",
+  "context": "Suvarna had purchased 1 g gold at ₹15k (short for ₹15,000). This is shown by point O on the number line, denoting the average price of gold (per gram, in thousands of rupees) that she possesses. Estimate and mark the average price of gold she will have after her next transaction.",
+  "setLabel": "EoC Q5",
+  "stem": "Purchase 0.5 g gold at ₹30k.",
+  "solution": "Average price \\(= \\dfrac{1 \\times 15 + 0.5 \\times 30}{1 + 0.5} = \\dfrac{30}{1.5} = 20\\) thousand rupees.\nIt lies between 15 and 30, nearer to the price of the bigger quantity.\n**Answer:** Mark the point at about 20, that is ₹20k per gram."
+ },
+ {
+  "ref": "EoC Q5 (vi)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "EASY",
+  "context": "Suvarna had purchased 1 g gold at ₹15k (short for ₹15,000). This is shown by point O on the number line, denoting the average price of gold (per gram, in thousands of rupees) that she possesses. Estimate and mark the average price of gold she will have after her next transaction.",
+  "setLabel": "EoC Q5",
+  "stem": "Purchase 0.5 g gold at ₹15k.",
+  "solution": "Average price \\(= \\dfrac{1 \\times 15 + 0.5 \\times 15}{1 + 0.5} = \\dfrac{22.5}{1.5} = 15\\) thousand rupees.\nThe average stays where it was, at O.\n**Answer:** Mark the point at about 15, that is ₹15k per gram."
+ },
+ {
+  "ref": "EoC Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "HARD",
+  "stem": "Given some data with corresponding weights, how would the weighted average change if all the weights are doubled? If required, experiment with some data. What do you observe? Justify your answer using algebra.",
+  "solution": "Try the values 10 and 20 with weights 1 and 3: average \\(= \\dfrac{10 + 60}{4} = 17.5\\).\nWith weights 2 and 6: average \\(= \\dfrac{20 + 120}{8} = 17.5\\). It is the same.\nIn general, the new average is\n\\(\\dfrac{2w_1x_1 + 2w_2x_2 + \\cdots + 2w_nx_n}{2w_1 + 2w_2 + \\cdots + 2w_n}\\)\n\\(= \\dfrac{2(w_1x_1 + w_2x_2 + \\cdots + w_nx_n)}{2(w_1 + w_2 + \\cdots + w_n)}\\)\nThe 2 cancels, leaving the old average.\n**Answer:** The weighted average does not change."
+ },
+ {
+  "ref": "EoC Q7 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "The graph shows the cumulative number of objects now orbiting Earth, by year of launch or separation (as of April 2026). Each column is split into payload objects (such as spaceships and satellites) and other objects (mission parts, debris, rocket stages).",
+  "setLabel": "EoC Q7",
+  "stem": "In 2003, approximately how many total objects were found orbiting Earth in space? In what year did this number double?",
+  "solution": "Read the full height of the 2003 column. It is about 10,000.\nDouble of this is about 20,000.\nThe column reaches about 20,000 in 2021.\n**Answer:** About 10,000 objects in 2003. The number doubled by about 2021."
+ },
+ {
+  "ref": "EoC Q7 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "The graph shows the cumulative number of objects now orbiting Earth, by year of launch or separation (as of April 2026). Each column is split into payload objects (such as spaceships and satellites) and other objects (mission parts, debris, rocket stages).",
+  "setLabel": "EoC Q7",
+  "stem": "Find the approximate number and share of payload objects and other objects in the year 2025.",
+  "solution": "The 2025 column is about 33,000 high.\nThe payload part reaches about 17,000.\nOther objects \\(= 33000 - 17000 = 16000\\).\nPayload share \\(= \\dfrac{17000}{33000} \\times 100 \\approx 52\\%\\). Other share \\(\\approx 48\\%\\).\n**Answer:** About 17,000 payload objects (about 52%) and 16,000 other objects (about 48%)."
+ },
+ {
+  "ref": "EoC Q7 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "HARD",
+  "context": "The graph shows the cumulative number of objects now orbiting Earth, by year of launch or separation (as of April 2026). Each column is split into payload objects (such as spaceships and satellites) and other objects (mission parts, debris, rocket stages).",
+  "setLabel": "EoC Q7",
+  "stem": "What can you say about the number of payload objects over time, and the number of other objects over time? What can you say about the share of payload objects over time, and the share of other objects over time?",
+  "solution": "Number of payload objects: it rises slowly until about 2019 and then very sharply.\nNumber of other objects: it rises steadily, with a big jump around 2007, and stays at about 14,000 to 16,000 in recent years.\nShare of payload: it was small for many years, about a quarter or less, and after 2020 it climbs to about half.\nShare of other objects: it falls correspondingly, from about three quarters or more to about half.\n**Answer:** Both numbers have grown, but payloads have grown much faster lately, so their share has risen and the share of other objects has fallen."
+ },
+ {
+  "ref": "EoC Q8 (i)",
+  "bucket": "exercise-mcq",
+  "format": "msq",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "An infographic titled \"What Percentage of Schools have a Playground?\" gives a percentage for each state and union territory of India (UDISE 2021-22). Some of its values are:\n\n| State | Schools with a playground |\n|---|---|\n| Punjab | 98% |\n| Haryana | 90% |\n| Uttarakhand | 78% |\n| Maharashtra | 93% |\n| Telangana | 74% |\n| Arunachal Pradesh | 68% |",
+  "setLabel": "EoC Q8",
+  "stem": "Identify the correct inference(s) from the statements given.",
+  "options": [
+   {
+    "label": "A",
+    "text": "More schools have a playground in Haryana compared to Uttarakhand."
+   },
+   {
+    "label": "B",
+    "text": "Approximately every 2 out of 3 schools in Arunachal Pradesh have a playground."
+   },
+   {
+    "label": "C",
+    "text": "Punjab has the highest number of schools with a playground."
+   },
+   {
+    "label": "D",
+    "text": "Suppose it is given that Maharashtra has more schools than Telangana. Then the number of schools having a playground is more in Maharashtra."
+   }
+  ],
+  "answer": "B, D",
+  "solution": "A percentage tells the share within one state, not the actual number of schools.\nA: We do not know how many schools each state has, so we cannot compare numbers. Not correct.\nB: \\(68\\% \\approx \\dfrac{2}{3}\\), so about 2 out of 3 schools. Correct.\nC: A high percentage does not mean the highest number. Not correct.\nD: Maharashtra has more schools and a larger percentage of them (93% against 74%). So it has more schools with a playground. Correct.\n**Answer:** B and D"
+ },
+ {
+  "ref": "EoC Q8 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "An infographic titled \"What Percentage of Schools have a Playground?\" gives a percentage for each state and union territory of India (UDISE 2021-22). Some of its values are:\n\n| State | Schools with a playground |\n|---|---|\n| Punjab | 98% |\n| Haryana | 90% |\n| Uttarakhand | 78% |\n| Maharashtra | 93% |\n| Telangana | 74% |\n| Arunachal Pradesh | 68% |",
+  "setLabel": "EoC Q8",
+  "stem": "Using the information given, can we find the nation-wide percentage of schools with a playground? If not, what additional information is needed?",
+  "solution": "No.\nThe states have different numbers of schools, so a simple average of the percentages would be wrong.\nWe need the total number of schools in every state and union territory.\nThen take the weighted mean of the percentages, with the numbers of schools as weights.\n**Answer:** No. We also need the number of schools in each state and union territory."
+ },
+ {
+  "ref": "EoC Q9 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "EASY",
+  "context": "Decision Dilemma: ratings of three plays, from five stars to one star. The chart shows the share of each rating for each play.",
+  "setLabel": "EoC Q9",
+  "stem": "Which of the plays would you choose to watch based on the following chart?",
+  "solution": "Look at the share of good ratings (five and four stars).\nPlays A and B each have about 71%. Play C has only about 53%, and about a third of its ratings are one star.\nBetween A and B, A has a larger share of five stars.\n**Answer:** Play A (choosing B with a good reason is also sensible)."
+ },
+ {
+  "ref": "EoC Q9 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "Decision Dilemma: ratings of three plays, from five stars to one star. The first chart shows the share of each rating and the second shows the number of ratings.",
+  "setLabel": "EoC Q9",
+  "stem": "The corresponding stacked bar chart is also shown. Would you change your decision after looking at this chart? Why or why not?",
+  "solution": "The stacked bar chart shows how many people gave each rating.\nPlay A was rated by only about 200 people, but Play B by more than 900.\nTheir shares of good ratings are almost the same.\nAn opinion that comes from many more people is more reliable.\n**Answer:** Yes, I would switch from A to B, because B's good ratings come from far more people. Staying with A for its larger share of five stars is also a fair view."
+ },
+ {
+  "ref": "EoC Q10 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "A triathlon is an endurance race of swimming 3.8 km, cycling 180 km, and running 42.2 km. Athletes compete for the fastest overall time, completing each segment in that order. The table shows the finish time (hh : mm) of 3 athletes in each segment.\n\n| | Swimming | Cycling | Running |\n|---|---|---|---|\n| Athlete 1 | 01:08 | 05:00 | 03:15 |\n| Athlete 2 | 01:05 | 05:10 | 03:35 |\n| Athlete 3 | 01:22 | 05:55 | 03:50 |",
+  "setLabel": "EoC Q10",
+  "stem": "What is a suitable representation of this data: a stacked bar chart or a 100% stacked bar chart? Why do you think so?",
+  "solution": "A race is about total time, so we want to see the totals.\nA stacked bar chart shows each athlete's total time as the length of the bar, with the three segments as its parts.\nThe totals are 9 h 23 min, 9 h 50 min and 11 h 7 min.\nA 100% stacked bar chart would make all three bars equal and hide who was fastest.\n**Answer:** A stacked bar chart."
+ },
+ {
+  "ref": "EoC Q10 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "MODERATE",
+  "context": "A triathlon is an endurance race of swimming 3.8 km, cycling 180 km, and running 42.2 km. Athletes compete for the fastest overall time, completing each segment in that order. The table shows the finish time (hh : mm) of 3 athletes in each segment.\n\n| | Swimming | Cycling | Running |\n|---|---|---|---|\n| Athlete 1 | 01:08 | 05:00 | 03:15 |\n| Athlete 2 | 01:05 | 05:10 | 03:35 |\n| Athlete 3 | 01:22 | 05:55 | 03:50 |",
+  "setLabel": "EoC Q10",
+  "stem": "Suppose a 100% stacked bar chart is drawn. Which of the following question(s) can be answered by looking at just that chart?\n(a) Who finished the race first?\n(b) Approximately what fraction of their race time did Athlete 1 spend cycling?\n(c) Which athlete took the longest for running?",
+  "solution": "A 100% stacked bar chart shows only the share of each segment in an athlete's own total.\n(a) needs total times. They are not shown.\n(b) is a share of one athlete's own time. It can be read (a little more than half).\n(c) compares actual times of different athletes. It cannot be answered.\n**Answer:** Only (b)."
+ },
+ {
+  "ref": "EoC Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Inferences from Data",
+  "difficulty": "MODERATE",
+  "context": "The 100% stacked bar chart shows the distribution of disabled persons in India by age group and type of disability (Census 2011). The youngest to oldest age groups are 0-19, 20-39, 40-59 and 60 and above.",
+  "stem": "Look at the following graph. What do you notice? What do you wonder about? Write your inferences.",
+  "solution": "Notice: the share of seeing disability is highest among those aged 60 and above (about a quarter).\nThe share of movement disability is larger in the older groups than in 0-19.\nThe shares of speech disability and mental retardation are smallest in the oldest group.\nThe chart shows shares only, so it cannot tell us how many disabled people there are in each age group.\nWonder: how many people are in each group, and whether villages and cities differ.\n**Answer:** As age rises, problems of seeing and movement take a larger share, while speech problems and mental retardation take a smaller share."
+ },
+ {
+  "ref": "EoC Q15",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Weighted Mean with Custom Weights",
+  "difficulty": "HARD",
+  "stem": "Given some data with corresponding weights, what would happen to the weighted average if all the weights are increased by a constant value, say 1? If required, experiment with some data. What do you observe? Justify your answer using algebra.",
+  "solution": "Try the values 10 and 20 with weights 1 and 3: average \\(= \\dfrac{70}{4} = 17.5\\).\nWith weights 2 and 4: average \\(= \\dfrac{100}{6} \\approx 16.67\\). It has moved towards the simple mean, 15.\nIn general, let \\(W = w_1 + \\cdots + w_n\\), let \\(A\\) be the old weighted mean and \\(M = \\dfrac{x_1 + \\cdots + x_n}{n}\\) the simple mean.\nNew average \\(= \\dfrac{(w_1 + 1)x_1 + \\cdots + (w_n + 1)x_n}{(w_1 + 1) + \\cdots + (w_n + 1)}\\)\n\\(= \\dfrac{(w_1x_1 + \\cdots + w_nx_n) + (x_1 + \\cdots + x_n)}{W + n}\\)\n\\(= \\dfrac{WA + nM}{W + n}\\)\nThis is a weighted mean of \\(A\\) and \\(M\\), so it lies between them.\n**Answer:** The new average moves from the old one towards the simple mean of the data. It stays the same only if the two are already equal."
+ },
+ {
+  "ref": "EoC Q16",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "100% Stacked Bar Charts",
+  "difficulty": "HARD",
+  "stem": "A farm has some cows, sheep, and chickens. Last year the cows made up 60%, the sheep 25%, and the chickens 15%. There was a decrease in the number of all three animals' population over the year. Choose the possibilities for the change in their respective shares of the population.\n(i) % of cows decreased, % of sheep decreased, % of chickens decreased\n(ii) % of cows increased, % of sheep increased, % of chickens increased\n(iii) % of cows remained the same, % of sheep remained the same, % of chickens remained the same\n(iv) % of cows decreased, % of sheep increased, % of chickens remained the same\n(v) % of cows increased, % of sheep increased, % of chickens decreased.",
+  "solution": "The idea: the three shares always add up to 100%. Falling numbers do not force shares to fall.\n(i) and (ii) are impossible, since the total of the shares would become less than or more than 100%.\nTake 600 cows, 250 sheep and 150 chickens last year.\n(iii) Halve every number: 300, 125, 75. The shares stay 60%, 25%, 15%.\n(iv) Now 440, 240, 120 (total 800): shares 55%, 30%, 15%.\n(v) Now 520, 216, 64 (total 800): shares 65%, 27%, 8%.\nIn (iii), (iv) and (v) every number has decreased.\n**Answer:** (iii), (iv) and (v) are possible."
+ }
+]

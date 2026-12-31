@@ -11,11 +11,19 @@ export function joinList(items: readonly string[]): string {
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
+/** "10, 11 and 12"; four or more classes in a row read as a range, "6 to 12". */
+function classList(stds: readonly number[]): string {
+  const sorted = [...stds].sort((a, b) => a - b);
+  const inARow = sorted.every((n, i) => n === sorted[0] + i);
+  if (inARow && sorted.length >= 4) return `${sorted[0]} to ${sorted[sorted.length - 1]}`;
+  return joinList(sorted.map(String));
+}
+
 /**
  * One item per exam, family or school board, in first-seen registry order:
  *   "NDA" · "IPMAT (Indore, Rohtak, Jammu)" ·
  *   "MPSC (Prelims: Group B & C, State Services; Mains: STI, …)" ·
- *   "CBSE Classes 10, 11 and 12"
+ *   "CBSE Classes 6 to 12"
  * An exam with no public content is left out — it is not "here".
  */
 export function examCoverageGroups(
@@ -63,8 +71,7 @@ export function examCoverageGroups(
     const g = groups.get(key)!;
     if (g.kind === "plain") return g.label;
     if (g.kind === "board") {
-      const stds = [...g.stds].sort((a, b) => a - b).map(String);
-      return `${g.name} ${stds.length === 1 ? "Class" : "Classes"} ${joinList(stds)}`;
+      return `${g.name} ${g.stds.length === 1 ? "Class" : "Classes"} ${classList(g.stds)}`;
     }
     const staged = [...g.stages.entries()];
     const inner =

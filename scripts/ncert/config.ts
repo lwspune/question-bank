@@ -23,6 +23,7 @@
 // A textbook exercise corpus is not PYQ; CBSE PYQ papers are a later phase under
 // the SAME exam. flip-public.ts flips the solved examples + keyed exercises.
 import { join } from "node:path";
+import { middleChapters } from "./middle";
 
 // LWS Pune org + admin (same identities as the practice / stateboard pipelines).
 export { ORG_ID, CREATED_BY } from "../practice/config";
@@ -38,6 +39,12 @@ export const EXAM_ID_CBSE_11 = "383dd115-0583-40ac-9c07-81a5fdd8aa30";
 // this exam CAN carry PYQs later — the `practiceOnly` flag on its registry entry
 // is a "not yet", not the permanent property it is for cbse-11.
 export const EXAM_ID_CBSE_10 = "defb4ad2-7ec8-42e4-ad2e-8fbe9c454e1c";
+// CBSE Classes 6 to 9 (2026-12-31): the new NCERT books. Ids fixed here and
+// written by seed-exam.ts, so config never waits on the database.
+export const EXAM_ID_CBSE_9 = "ed3309cc-4388-46ba-801a-3c624bb07f98";
+export const EXAM_ID_CBSE_8 = "6220a83a-c4a5-4908-b67b-e3cd82336c9d";
+export const EXAM_ID_CBSE_7 = "8751ce17-68bd-4d42-bb9c-7e148711059f";
+export const EXAM_ID_CBSE_6 = "004aad0f-ef1b-4a68-89a9-c9c2c9d59d7e";
 
 /**
  * Every exam this pipeline writes to, newest class first. Used by the
@@ -48,6 +55,10 @@ export const EXAM_ID_CBSE_10 = "defb4ad2-7ec8-42e4-ad2e-8fbe9c454e1c";
  * grouping across classes must carry the exam id, never the chapter name.
  */
 export const NCERT_EXAMS = [
+  { examId: EXAM_ID_CBSE_6, label: "CBSE Class 6" },
+  { examId: EXAM_ID_CBSE_7, label: "CBSE Class 7" },
+  { examId: EXAM_ID_CBSE_8, label: "CBSE Class 8" },
+  { examId: EXAM_ID_CBSE_9, label: "CBSE Class 9" },
   { examId: "defb4ad2-7ec8-42e4-ad2e-8fbe9c454e1c", label: "CBSE Class 10" },
   { examId: "383dd115-0583-40ac-9c07-81a5fdd8aa30", label: "CBSE Class 11" },
   { examId: "9b11f033-14c3-4312-8f03-eca3c3d2c87c", label: "CBSE Class 12" },
@@ -93,6 +104,8 @@ export type Chapter = {
    * ≠ file-number trap is the precedent for stating it rather than inferring it.
    */
   chapterNo?: number;
+  /** Place in the subject when a two-part book restarts at Chapter 1 (Classes 6 to 9). Defaults to chapterNo. */
+  orderNo?: number;
   note: string; // questions.pyq_note
   // Canonical subtopics for this chapter — transcription maps each question to one.
   subtopics: string[];
@@ -4293,6 +4306,7 @@ export const CHAPTERS: Record<string, Chapter> = {
 
   ...BIOLOGY_CHAPTERS,
   ...PSYCHOLOGY_CHAPTERS,
+  ...middleChapters(DATA, { 6: EXAM_ID_CBSE_6, 7: EXAM_ID_CBSE_7, 8: EXAM_ID_CBSE_8, 9: EXAM_ID_CBSE_9 }),
 };
 
 export const questionsJsonPath = (id: string) => join(DATA, `${id}.questions.json`);

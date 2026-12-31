@@ -1,0 +1,1359 @@
+[
+  {
+    "ref": "IT p.103 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "EASY",
+    "stem": "Consider any 2 numbers. Find their average/arithmetic mean. Repeat this by taking other pairs. What do you observe?",
+    "solution": "The mean of two numbers is their sum divided by 2.\nFor 3 and 7: \\(\\dfrac{3+7}{2} = 5\\).\nFor 8 and 9: \\(\\dfrac{8+9}{2} = 8.5\\).\n5 is 2 away from both 3 and 7. 8.5 is 0.5 away from both 8 and 9.\n**Answer:** The mean of two numbers is always exactly halfway between them."
+  },
+  {
+    "ref": "IT p.103 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "EASY",
+    "context": "Four collections of data:\nA: 6, 7, 8\nB: 3, 6, 9\nC: 2, 4, 9\nD: 4, 11, 15",
+    "stem": "Calculate and mark the mean of each collection of data below.",
+    "solution": "Add the values and divide by how many there are. Then draw a number line with a dot for each value and mark the mean with a vertical line.\nA: \\((6+7+8) \\div 3 = 21 \\div 3 = 7\\)\nB: \\((3+6+9) \\div 3 = 18 \\div 3 = 6\\)\nC: \\((2+4+9) \\div 3 = 15 \\div 3 = 5\\)\nD: \\((4+11+15) \\div 3 = 30 \\div 3 = 10\\)\n**Answer:** The means are 7, 6, 5 and 10. Mark each one on its number line."
+  },
+  {
+    "ref": "IT p.104 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "context": "Four collections of data:\nA: 6, 7, 8\nB: 3, 6, 9\nC: 2, 4, 9\nD: 4, 11, 15",
+    "stem": "Can you explain how the mean is the centre of each collection?",
+    "solution": "For each collection, find how far every value is from the mean. Add the distances on each side.\n\n| Collection | Mean | Distances below | Distances above |\n|---|---|---|---|\n| 6, 7, 8 | 7 | 1 | 1 |\n| 3, 6, 9 | 6 | 3 | 3 |\n| 2, 4, 9 | 5 | 3 + 1 = 4 | 4 |\n| 4, 11, 15 | 10 | 6 | 1 + 5 = 6 |\n\n**Answer:** In every collection the total distance of the values below the mean equals the total distance of the values above it. So the mean is the balancing point, or centre."
+  },
+  {
+    "ref": "IT p.104 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "EASY",
+    "context": "Four collections of data:\nE: 11, 13, 17, 19\nF: 5, 6, 15, 16\nG: 10, 10, 11, 17\nH: 3, 5, 10, 12",
+    "stem": "Mark the mean for the collections below.",
+    "solution": "Add the values and divide by 4. Mark each mean on a number line with the data.\nE: \\((11+13+17+19) \\div 4 = 60 \\div 4 = 15\\)\nF: \\((5+6+15+16) \\div 4 = 42 \\div 4 = 10.5\\)\nG: \\((10+10+11+17) \\div 4 = 48 \\div 4 = 12\\)\nH: \\((3+5+10+12) \\div 4 = 30 \\div 4 = 7.5\\)\n**Answer:** The means are 15, 10.5, 12 and 7.5."
+  },
+  {
+    "ref": "IT p.104 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "context": "Four collections of data:\nE: 11, 13, 17, 19\nF: 5, 6, 15, 16\nG: 10, 10, 11, 17\nH: 3, 5, 10, 12",
+    "stem": "Can you explain how the mean is the centre of each collection?",
+    "solution": "Find the distance of every value from the mean and add the two sides separately.\n\n| Collection | Mean | Distances below | Distances above |\n|---|---|---|---|\n| 11, 13, 17, 19 | 15 | 4 + 2 = 6 | 2 + 4 = 6 |\n| 5, 6, 15, 16 | 10.5 | 5.5 + 4.5 = 10 | 4.5 + 5.5 = 10 |\n| 10, 10, 11, 17 | 12 | 2 + 2 + 1 = 5 | 5 |\n| 3, 5, 10, 12 | 7.5 | 4.5 + 2.5 = 7 | 2.5 + 4.5 = 7 |\n\n**Answer:** The two totals are equal each time. The mean balances the values on its two sides, even when it is not halfway between the smallest and the largest value."
+  },
+  {
+    "ref": "IT p.104 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "context": "Collections of data: (6, 7, 8), (3, 6, 9), (2, 4, 9), (4, 11, 15), (11, 13, 17, 19), (5, 6, 15, 16), (10, 10, 11, 17) and (3, 5, 10, 12).",
+    "stem": "Verify that this holds for all the collections of data: the total distances of the values from the mean are equal on both sides.",
+    "solution": "Find each mean, then add the distances on the left (LHS) and on the right (RHS).\n\n| Collection | Mean | LHS | RHS |\n|---|---|---|---|\n| 6, 7, 8 | 7 | 1 | 1 |\n| 3, 6, 9 | 6 | 3 | 3 |\n| 2, 4, 9 | 5 | 4 | 4 |\n| 4, 11, 15 | 10 | 6 | 6 |\n| 11, 13, 17, 19 | 15 | 6 | 6 |\n| 5, 6, 15, 16 | 10.5 | 10 | 10 |\n| 10, 10, 11, 17 | 12 | 5 | 5 |\n| 3, 5, 10, 12 | 7.5 | 7 | 7 |\n\n**Answer:** LHS = RHS for every collection, so the statement is verified."
+  },
+  {
+    "ref": "IT p.104 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "stem": "Can there be more than one such ‘centre’? In other words, is there any other value such that the sum of the distances to the values lower than it and the values higher than it will still be equal?",
+    "solution": "Start at the mean and think what happens if the centre moves.\nIf it moves to the right, it gets farther from the lower values and nearer to the higher values. So the left total grows and the right total shrinks.\nIf it moves to the left, the opposite happens.\nEither way the two totals stop being equal.\nFor 10, 10, 11, 17, the point 12.5 gives 6.5 on the left and 4.5 on the right.\n**Answer:** No. There is only one such centre, the mean."
+  },
+  {
+    "ref": "IT p.105 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "EASY",
+    "stem": "Will including a new value in the data increase or decrease the mean?",
+    "solution": "It depends on where the new value lies.\nA value greater than the mean adds distance on the right, so the mean moves up.\nA value less than the mean adds distance on the left, so the mean moves down.\nA value equal to the mean changes nothing.\n**Answer:** The mean increases if the new value is greater than the mean, decreases if it is smaller, and stays the same if it is equal."
+  },
+  {
+    "ref": "IT p.105 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "stem": "What happens to the mean when an existing value is removed? When will the mean increase, decrease, or stay the same?",
+    "solution": "Removing a value takes away its distance from one side, so the mean shifts to balance again.\nTake 2, 4, 9 with mean 5.\nRemove 9 (greater than the mean): the mean of 2, 4 is 3. It went down.\nRemove 2 (less than the mean): the mean of 4, 9 is 6.5. It went up.\n**Answer:** The mean increases when a value smaller than the mean is removed, decreases when a value larger than the mean is removed, and stays the same when a value equal to the mean is removed."
+  },
+  {
+    "ref": "IT p.105 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "stem": "What happens to the mean if a value equal to the mean is included or removed?",
+    "solution": "Think of the mean as the fair share: what each one gets if the total is shared equally.\nA new person who brings exactly one fair share does not change what each person gets.\nA person who leaves taking exactly one fair share also does not change it.\n**Answer:** The mean stays the same."
+  },
+  {
+    "ref": "IT p.106 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "context": "Data: 2.5, 5, 6.5, 7, 7.5, 8, 8, 8, 8, 9, 10, 10.5, 11, 12, 12, 13, 15. The mean of this data is 9.",
+    "stem": "Explore if it is possible to include or remove 2 values such that the mean is unchanged.",
+    "solution": "The mean stays 9 if the 2 values themselves have mean 9, that is, their sum is 18.\nIncluding: add 7 and 11. New sum \\(= 153 + 18 = 171\\), and \\(171 \\div 19 = 9\\).\nRemoving: take out 8 and 10. New sum \\(= 153 - 18 = 135\\), and \\(135 \\div 15 = 9\\).\n**Answer:** Yes. Include or remove any two values that add up to 18, such as 7 and 11 (include) or 8 and 10 (remove)."
+  },
+  {
+    "ref": "IT p.106 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "context": "Data: 2.5, 5, 6.5, 7, 7.5, 8, 8, 8, 8, 9, 10, 10.5, 11, 12, 12, 13, 15. The mean of this data is 9.",
+    "stem": "How about including or removing 3 values without changing the mean? Is it possible?",
+    "solution": "The 3 values must have mean 9, so their sum must be \\(3 \\times 9 = 27\\).\nIncluding: add 8, 9 and 10. Then \\((153 + 27) \\div 20 = 180 \\div 20 = 9\\).\nRemoving: take out 5, 9 and 13. Then \\((153 - 27) \\div 14 = 126 \\div 14 = 9\\).\n**Answer:** Yes. Any three values with a sum of 27 can be included or removed."
+  },
+  {
+    "ref": "IT p.106 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "context": "Data: 2.5, 5, 6.5, 7, 7.5, 8, 8, 8, 8, 9, 10, 10.5, 11, 12, 12, 13, 15. The mean of this data is 9.",
+    "stem": "Can we include 2 values less than the mean and 1 value greater than the mean, so that the mean remains the same?",
+    "solution": "The total distance below the mean must equal the distance above it.\nChoose 7 and 7. Each is 2 below 9, so the total is 4.\nThe third value must be 4 above 9, which is 13.\nCheck: \\(7 + 7 + 13 = 27 = 3 \\times 9\\).\n**Answer:** Yes, for example 7, 7 and 13. Many other choices also work."
+  },
+  {
+    "ref": "IT p.106 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "context": "Data: 2.5, 5, 6.5, 7, 7.5, 8, 8, 8, 8, 9, 10, 10.5, 11, 12, 12, 13, 15. The mean of this data is 9.",
+    "stem": "Try to include 2 values greater than the mean and 1 value less than the mean, so that the mean stays the same.",
+    "solution": "The two distances above 9 must add up to the one distance below 9.\nChoose 11 and 11. Each is 2 above, so the total is 4.\nThe third value is 4 below 9, which is 5.\nCheck: \\(11 + 11 + 5 = 27 = 3 \\times 9\\).\n**Answer:** 11, 11 and 5 is one choice. Many other choices also work."
+  },
+  {
+    "ref": "IT p.106 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "EASY",
+    "stem": "What happens to the mean if every value in the collection increases by some fixed number?",
+    "solution": "If every value goes up by \\(k\\), the sum of \\(n\\) values goes up by \\(nk\\).\nDividing by \\(n\\), the mean goes up by \\(k\\).\nFor 2, 4, 9 the mean is 5. Adding 3 gives 5, 7, 12 with mean 8.\n**Answer:** The mean increases by the same fixed number."
+  },
+  {
+    "ref": "IT p.106 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "EASY",
+    "stem": "Consider the data: 8, 3, 10, 13, 4, 6, 7, 7, 8, 8, 5. Calculate its mean.",
+    "solution": "Add the values and divide by how many there are.\nSum \\(= 8+3+10+13+4+6+7+7+8+8+5 = 79\\)\nNumber of values \\(= 11\\)\nMean \\(= 79 \\div 11 \\approx 7.18\\)\n**Answer:** The mean is about 7.18."
+  },
+  {
+    "ref": "IT p.106 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "EASY",
+    "context": "The old data was 8, 3, 10, 13, 4, 6, 7, 7, 8, 8, 5.",
+    "stem": "Now, consider this data with every value increased by 10: 18, 13, 20, 23, 14, 16, 17, 17, 18, 18, 15. What is its mean? Is there a quicker way to find out?",
+    "solution": "Every value is 10 more than before, so the mean is also 10 more.\nThe mean of the old data (8, 3, 10, 13, 4, 6, 7, 7, 8, 8, 5) is \\(79 \\div 11 \\approx 7.18\\).\nNew mean \\(\\approx 7.18 + 10 = 17.18\\)\nCheck: the new sum is \\(79 + 110 = 189\\), and \\(189 \\div 11 \\approx 17.18\\).\n**Answer:** About 17.18. The quick way is to add 10 to the old mean."
+  },
+  {
+    "ref": "IT p.107 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "stem": "Try to explain, using algebra, what the average is when a fixed number, e.g., 2 is subtracted from every value in the collection.",
+    "solution": "Let the values be \\(x_1, x_2, \\ldots, x_n\\) with average \\(a\\).\nNew average \\(= \\dfrac{(x_1-2)+(x_2-2)+\\ldots+(x_n-2)}{n}\\)\n\\(= \\dfrac{x_1+x_2+\\ldots+x_n - 2n}{n}\\)\n\\(= \\dfrac{x_1+x_2+\\ldots+x_n}{n} - \\dfrac{2n}{n}\\)\n\\(= a - 2\\)\n**Answer:** The new average is 2 less than the old average."
+  },
+  {
+    "ref": "IT p.107 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "stem": "Try to explain using the fair-share interpretation of average: what happens to the average when a fixed number is added to, or subtracted from, every value in the collection?",
+    "solution": "The average is what each one gets when the total is shared equally.\nSuppose everyone first has their fair share.\nIf each person is now given 3 more, every share becomes 3 bigger. No sharing is needed again.\nIf 2 is taken from each person, every share becomes 2 smaller.\n**Answer:** The average goes up or down by exactly the number that is added to or taken from every value."
+  },
+  {
+    "ref": "IT p.107 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "EASY",
+    "stem": "What happens to the average if every value in the collection is doubled?",
+    "solution": "Let the values be \\(x_1, \\ldots, x_n\\) with average \\(a\\).\nNew average \\(= \\dfrac{2x_1+2x_2+\\ldots+2x_n}{n}\\)\n\\(= 2 \\times \\dfrac{x_1+x_2+\\ldots+x_n}{n}\\)\n\\(= 2a\\)\n**Answer:** The average is also doubled."
+  },
+  {
+    "ref": "IT p.108 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Consider the data 4, 7, 8, 12, 14. Its median is 8.",
+    "stem": "Will including a new value to the data increase or decrease the median?",
+    "solution": "The median is the middle value of the sorted data.\nTake 4, 7, 8, 12, 14, whose median is 8.\nInclude 11 (more than 8): the data is 4, 7, 8, 11, 12, 14. Median \\(= (8+11) \\div 2 = 9.5\\). It went up.\nInclude 3 (less than 8): the data is 3, 4, 7, 8, 12, 14. Median \\(= (7+8) \\div 2 = 7.5\\). It went down.\n**Answer:** A value above the median usually raises it and a value below usually lowers it. If equal values sit in the middle, or the new value equals the median, it can stay the same."
+  },
+  {
+    "ref": "IT p.109 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "EASY",
+    "context": "Weights in kg: 42, 40, 39, 33, 48, 38, 42, 35, 32 and one smudged value (10 players). The mean is 39.2 kg.",
+    "stem": "Coach Balwan noted down the weights of the kushti players (wrestlers) and the mean. But one value that was written down got smudged. Can you find out the missing value?",
+    "solution": "Mean \\(\\times\\) number of players gives the total weight.\nTotal of the 10 weights \\(= 39.2 \\times 10 = 392\\) kg.\nTotal of the 9 known weights \\(= 349\\) kg.\nMissing weight \\(= 392 - 349 = 43\\) kg.\nCheck: \\((349 + 43) \\div 10 = 39.2\\).\n**Answer:** 43 kg"
+  },
+  {
+    "ref": "IT p.109 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "MODERATE",
+    "stem": "Venkayya keeps track of the coconut harvest in his farm. He calculates the average harvest per tree as 25.6. His son verifies the counts and finds that one tree’s harvest count is incorrectly noted as 3 more than the actual number. Can you find the correct average if the number of trees is 15?",
+    "solution": "Find the total first, then correct it.\nNoted total \\(= 25.6 \\times 15 = 384\\) coconuts.\nCorrect total \\(= 384 - 3 = 381\\).\nCorrect average \\(= 381 \\div 15 = 25.4\\).\n**Answer:** 25.4 coconuts per tree"
+  },
+  {
+    "ref": "IT p.110 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "MODERATE",
+    "context": "Family sizes of the students of a class:\n\n| Number | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|\n| Frequency | 3 | 11 | 9 | 7 | 3 | 1 | 1 | 1 |",
+    "stem": "What is the average family size of this class?",
+    "solution": "Each family size must be counted as many times as its frequency.\nTotal \\(= 3\\times3 + 4\\times11 + 5\\times9 + 6\\times7 + 7\\times3 + 8\\times1 + 9\\times1 + 10\\times1\\)\n\\(= 9+44+45+42+21+8+9+10 = 188\\)\nNumber of students \\(= 3+11+9+7+3+1+1+1 = 36\\)\nAverage \\(= 188 \\div 36 \\approx 5.22\\)\n**Answer:** About 5.22 members"
+  },
+  {
+    "ref": "IT p.110 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "MODERATE",
+    "context": "Family sizes of the students of a class:\n\n| Number | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|\n| Frequency | 3 | 11 | 9 | 7 | 3 | 1 | 1 | 1 |",
+    "stem": "What is the median family size of this class?",
+    "solution": "There are 36 values, so the median is the average of the 18th and 19th values.\n3 occurs 3 times: positions 1 to 3.\n4 occurs 11 times: positions 4 to 14.\n5 occurs 9 times: positions 15 to 23.\nThe 18th and 19th values are both 5.\n**Answer:** The median family size is 5."
+  },
+  {
+    "ref": "IT p.110 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "MODERATE",
+    "context": "Family sizes of the students of a class:\n\n| Number | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|\n| Frequency | 3 | 11 | 9 | 7 | 3 | 1 | 1 | 1 |",
+    "stem": "Do we need to write all the 36 numbers in order to find the median? Is there a quicker way to find out?",
+    "solution": "No. Add the frequencies one after another until you pass the middle positions, 18 and 19.\n\\(3\\), then \\(3+11 = 14\\), then \\(14+9 = 23\\).\nPositions 15 to 23 all hold the value 5, so positions 18 and 19 are 5.\n**Answer:** Keep a running total of the frequencies. It shows that the median is 5."
+  },
+  {
+    "ref": "IT p.112 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Spreadsheets",
+    "difficulty": "EASY",
+    "context": "Part of a spreadsheet of marks:\n\n|  | A | B | C | D | E | F | G |\n|---|---|---|---|---|---|---|---|\n| 1 | Name | Odia | Telugu | English | Maths | Social | Science |\n| 2 | Ratna | 25 | 39 | 29 | 36 | 34 | 37 |\n| 3 | Nagesh | 41 | 43 | 48 | 39 | 40 | 39 |\n| 4 | Ashwin | 29 | 31 | 33 | 34 | 30 | 28 |\n| 5 | Farooq | 47 | 46 | 38 | 42 | 49 | 44 |\n| 6 | Mrinal | 33 | 35 | 28 | 32 | 30 | 36 |\n| 7 | Gowri | 27 | 29 | 34 | 31 | 32 | 30 |\n| 8 | Pankaj | 16 | 19 | 22 | 17 | 18 | 20 |",
+    "stem": "Can you tell which cell has the marks obtained by Farooq in Mathematics?",
+    "solution": "A cell is named by its column letter and row number.\nMathematics is in column E. Farooq is in row 5.\n**Answer:** Cell E5"
+  },
+  {
+    "ref": "IT p.112 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Spreadsheets",
+    "difficulty": "EASY",
+    "context": "Part of a spreadsheet of marks:\n\n|  | A | B | C | D | E | F | G |\n|---|---|---|---|---|---|---|---|\n| 1 | Name | Odia | Telugu | English | Maths | Social | Science |\n| 2 | Ratna | 25 | 39 | 29 | 36 | 34 | 37 |\n| 3 | Nagesh | 41 | 43 | 48 | 39 | 40 | 39 |\n| 4 | Ashwin | 29 | 31 | 33 | 34 | 30 | 28 |\n| 5 | Farooq | 47 | 46 | 38 | 42 | 49 | 44 |\n| 6 | Mrinal | 33 | 35 | 28 | 32 | 30 | 36 |\n| 7 | Gowri | 27 | 29 | 34 | 31 | 32 | 30 |\n| 8 | Pankaj | 16 | 19 | 22 | 17 | 18 | 20 |",
+    "stem": "Can you tell what data is in column B7?",
+    "solution": "B7 is one cell: column B, row 7. (The question says “column”, but B7 names a cell.)\nColumn B holds Odia marks and row 7 is Gowri.\n**Answer:** B7 holds 27, Gowri's marks in Odia."
+  },
+  {
+    "ref": "IT p.112 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Spreadsheets",
+    "difficulty": "EASY",
+    "context": "Part of a spreadsheet of marks:\n\n|  | A | B | C | D | E | F | G |\n|---|---|---|---|---|---|---|---|\n| 1 | Name | Odia | Telugu | English | Maths | Social | Science |\n| 2 | Ratna | 25 | 39 | 29 | 36 | 34 | 37 |\n| 3 | Nagesh | 41 | 43 | 48 | 39 | 40 | 39 |\n| 4 | Ashwin | 29 | 31 | 33 | 34 | 30 | 28 |\n| 5 | Farooq | 47 | 46 | 38 | 42 | 49 | 44 |\n| 6 | Mrinal | 33 | 35 | 28 | 32 | 30 | 36 |\n| 7 | Gowri | 27 | 29 | 34 | 31 | 32 | 30 |\n| 8 | Pankaj | 16 | 19 | 22 | 17 | 18 | 20 |",
+    "stem": "In which subjects has Ashwin scored more than 30 marks?",
+    "solution": "Read row 4: Odia 29, Telugu 31, English 33, Maths 34, Social 30, Science 28.\n30 is not more than 30, so Social does not count.\n**Answer:** Telugu, English and Mathematics"
+  },
+  {
+    "ref": "IT p.113 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Spreadsheets",
+    "difficulty": "EASY",
+    "context": "In a spreadsheet, row 1 has the headings and rows 2 to 23 have the marks of 22 students. Columns B to G hold Odia, Telugu, English, Maths, Social Science and Science marks.",
+    "stem": "What formula would you type to find out the class average marks in Science?",
+    "solution": "Science marks are in column G, from row 2 to row 23.\nThe function for the mean is AVERAGE.\n**Answer:** =AVERAGE(G2:G23)"
+  },
+  {
+    "ref": "IT p.113 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Spreadsheets",
+    "difficulty": "MODERATE",
+    "context": "Mid-term marks of the class in a spreadsheet (column A has names, columns B to G have the six subjects, rows 2 to 23 have the students):\n\n| Row | Name | Odia (B) | Telugu (C) | English (D) | Maths (E) | Social (F) | Science (G) |\n|---|---|---|---|---|---|---|---|\n| 2 | Ratna | 25 | 39 | 29 | 36 | 34 | 37 |\n| 3 | Nagesh | 41 | 43 | 48 | 39 | 40 | 39 |\n| 4 | Ashwin | 29 | 31 | 33 | 34 | 30 | 28 |\n| 5 | Farooq | 47 | 46 | 38 | 42 | 49 | 44 |\n| 6 | Mrinal | 33 | 35 | 28 | 32 | 30 | 36 |\n| 7 | Gowri | 27 | 29 | 34 | 31 | 32 | 30 |\n| 8 | Pankaj | 16 | 19 | 22 | 17 | 18 | 20 |\n| 9 | Jaya | 31 | 38 | 40 | 50 | 43 | 46 |\n| 10 | Ganesh | 39 | 37 | 35 | 38 | 36 | 40 |\n| 11 | Shravan | 12 | 17 | 21 | 20 | 14 | 18 |\n| 12 | Aishwarya | 48 | 45 | 46 | 47 | 44 | 43 |\n| 13 | Hari | 25 | 28 | 24 | 21 | 23 | 26 |\n| 14 | Trupti | 29 | 36 | 30 | 33 | 27 | 33 |\n| 15 | Veeresh | 23 | 25 | 28 | 31 | 19 | 22 |\n| 16 | Vidhya | 34 | 36 | 37 | 40 | 32 | 34 |\n| 17 | Sanskruti | 35 | 42 | 41 | 46 | 38 | 40 |\n| 18 | Shanker | 42 | 45 | 39 | 36 | 31 | 39 |\n| 19 | Vyshnavi | 37 | 32 | 29 | 33 | 31 | 35 |\n| 20 | Govind | 15 | 18 | 12 | 20 | 20 | 18 |\n| 21 | Shiva | 29 | 24 | 32 | 34 | 28 | 30 |\n| 22 | Tarun | 41 | 44 | 39 | 43 | 37 | 42 |\n| 23 | Jyothi | 29 | 30 | 33 | 28 | 34 | 29 |",
+    "stem": "Find out if the class average marks in Odia is greater than the class average marks in Telugu.",
+    "solution": "Type =AVERAGE(B2:B23) for Odia and =AVERAGE(C2:C23) for Telugu, or add the columns.\nOdia: total 687, average \\(687 \\div 22 \\approx 31.23\\)\nTelugu: total 739, average \\(739 \\div 22 \\approx 33.59\\)\n**Answer:** No. The Odia average is less than the Telugu average."
+  },
+  {
+    "ref": "IT p.113 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Spreadsheets",
+    "difficulty": "MODERATE",
+    "context": "Mid-term marks of the class in a spreadsheet (column A has names, columns B to G have the six subjects, rows 2 to 23 have the students):\n\n| Row | Name | Odia (B) | Telugu (C) | English (D) | Maths (E) | Social (F) | Science (G) |\n|---|---|---|---|---|---|---|---|\n| 2 | Ratna | 25 | 39 | 29 | 36 | 34 | 37 |\n| 3 | Nagesh | 41 | 43 | 48 | 39 | 40 | 39 |\n| 4 | Ashwin | 29 | 31 | 33 | 34 | 30 | 28 |\n| 5 | Farooq | 47 | 46 | 38 | 42 | 49 | 44 |\n| 6 | Mrinal | 33 | 35 | 28 | 32 | 30 | 36 |\n| 7 | Gowri | 27 | 29 | 34 | 31 | 32 | 30 |\n| 8 | Pankaj | 16 | 19 | 22 | 17 | 18 | 20 |\n| 9 | Jaya | 31 | 38 | 40 | 50 | 43 | 46 |\n| 10 | Ganesh | 39 | 37 | 35 | 38 | 36 | 40 |\n| 11 | Shravan | 12 | 17 | 21 | 20 | 14 | 18 |\n| 12 | Aishwarya | 48 | 45 | 46 | 47 | 44 | 43 |\n| 13 | Hari | 25 | 28 | 24 | 21 | 23 | 26 |\n| 14 | Trupti | 29 | 36 | 30 | 33 | 27 | 33 |\n| 15 | Veeresh | 23 | 25 | 28 | 31 | 19 | 22 |\n| 16 | Vidhya | 34 | 36 | 37 | 40 | 32 | 34 |\n| 17 | Sanskruti | 35 | 42 | 41 | 46 | 38 | 40 |\n| 18 | Shanker | 42 | 45 | 39 | 36 | 31 | 39 |\n| 19 | Vyshnavi | 37 | 32 | 29 | 33 | 31 | 35 |\n| 20 | Govind | 15 | 18 | 12 | 20 | 20 | 18 |\n| 21 | Shiva | 29 | 24 | 32 | 34 | 28 | 30 |\n| 22 | Tarun | 41 | 44 | 39 | 43 | 37 | 42 |\n| 23 | Jyothi | 29 | 30 | 33 | 28 | 34 | 29 |",
+    "stem": "Show the average marks in other subjects after the last row by typing the appropriate formulae.",
+    "solution": "The last student is in row 23, so type the formulae in row 24.\n\n| Subject | Formula | Average |\n|---|---|---|\n| English | =AVERAGE(D2:D23) | 32.64 |\n| Maths | =AVERAGE(E2:E23) | 34.14 |\n| Social | =AVERAGE(F2:F23) | 31.36 |\n| Science | =AVERAGE(G2:G23) | 33.14 |\n\nOdia and Telugu are =AVERAGE(B2:B23) and =AVERAGE(C2:C23).\n\n**Answer:** Use AVERAGE on rows 2 to 23 of each subject column, as shown."
+  },
+  {
+    "ref": "IT p.113 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Spreadsheets",
+    "difficulty": "MODERATE",
+    "context": "Mid-term marks of the class in a spreadsheet (column A has names, columns B to G have the six subjects, rows 2 to 23 have the students):\n\n| Row | Name | Odia (B) | Telugu (C) | English (D) | Maths (E) | Social (F) | Science (G) |\n|---|---|---|---|---|---|---|---|\n| 2 | Ratna | 25 | 39 | 29 | 36 | 34 | 37 |\n| 3 | Nagesh | 41 | 43 | 48 | 39 | 40 | 39 |\n| 4 | Ashwin | 29 | 31 | 33 | 34 | 30 | 28 |\n| 5 | Farooq | 47 | 46 | 38 | 42 | 49 | 44 |\n| 6 | Mrinal | 33 | 35 | 28 | 32 | 30 | 36 |\n| 7 | Gowri | 27 | 29 | 34 | 31 | 32 | 30 |\n| 8 | Pankaj | 16 | 19 | 22 | 17 | 18 | 20 |\n| 9 | Jaya | 31 | 38 | 40 | 50 | 43 | 46 |\n| 10 | Ganesh | 39 | 37 | 35 | 38 | 36 | 40 |\n| 11 | Shravan | 12 | 17 | 21 | 20 | 14 | 18 |\n| 12 | Aishwarya | 48 | 45 | 46 | 47 | 44 | 43 |\n| 13 | Hari | 25 | 28 | 24 | 21 | 23 | 26 |\n| 14 | Trupti | 29 | 36 | 30 | 33 | 27 | 33 |\n| 15 | Veeresh | 23 | 25 | 28 | 31 | 19 | 22 |\n| 16 | Vidhya | 34 | 36 | 37 | 40 | 32 | 34 |\n| 17 | Sanskruti | 35 | 42 | 41 | 46 | 38 | 40 |\n| 18 | Shanker | 42 | 45 | 39 | 36 | 31 | 39 |\n| 19 | Vyshnavi | 37 | 32 | 29 | 33 | 31 | 35 |\n| 20 | Govind | 15 | 18 | 12 | 20 | 20 | 18 |\n| 21 | Shiva | 29 | 24 | 32 | 34 | 28 | 30 |\n| 22 | Tarun | 41 | 44 | 39 | 43 | 37 | 42 |\n| 23 | Jyothi | 29 | 30 | 33 | 28 | 34 | 29 |",
+    "stem": "Get the total scores of each student by typing the appropriate formulae.",
+    "solution": "Add across each student's row from column B to column G. In H2 type =SUM(B2:G2). Copy it down to H23 (H3 is =SUM(B3:G3), and so on).\n\n| Name | Total |\n|---|---|\n| Ratna | 200 |\n| Nagesh | 250 |\n| Ashwin | 185 |\n| Farooq | 266 |\n| Mrinal | 194 |\n| Gowri | 183 |\n| Pankaj | 112 |\n| Jaya | 248 |\n| Ganesh | 225 |\n| Shravan | 102 |\n| Aishwarya | 273 |\n| Hari | 147 |\n| Trupti | 188 |\n| Veeresh | 148 |\n| Vidhya | 213 |\n| Sanskruti | 242 |\n| Shanker | 232 |\n| Vyshnavi | 197 |\n| Govind | 103 |\n| Shiva | 177 |\n| Tarun | 246 |\n| Jyothi | 183 |\n\n**Answer:** Use =SUM(B2:G2) to =SUM(B23:G23). The totals are in the table."
+  },
+  {
+    "ref": "FiO 5.1 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "EASY",
+    "context": "Find the mean of the following data and share your observations.",
+    "setLabel": "FiO 5.1 Q1",
+    "stem": "The first 50 natural numbers.",
+    "solution": "The numbers 1 to 50 are equally spaced, so pair them from the two ends.\nEach pair adds to 51, and there are 25 pairs.\nSum \\(= 25 \\times 51 = 1275\\)\nMean \\(= 1275 \\div 50 = 25.5\\)\n**Answer:** 25.5, which is halfway between 1 and 50."
+  },
+  {
+    "ref": "FiO 5.1 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "context": "Find the mean of the following data and share your observations.",
+    "setLabel": "FiO 5.1 Q1",
+    "stem": "The first 50 odd numbers.",
+    "solution": "The first 50 odd numbers are 1, 3, 5, ..., 99.\nThe sum of the first \\(n\\) odd numbers is \\(n^2\\), so the sum is \\(50^2 = 2500\\).\nMean \\(= 2500 \\div 50 = 50\\)\n**Answer:** 50. The mean of the first 50 odd numbers is 50 itself, halfway between 1 and 99."
+  },
+  {
+    "ref": "FiO 5.1 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "context": "Find the mean of the following data and share your observations.",
+    "setLabel": "FiO 5.1 Q1",
+    "stem": "The first 50 multiples of 4.",
+    "solution": "The multiples are \\(4 \\times 1, 4 \\times 2, \\ldots, 4 \\times 50\\).\nEach value is 4 times a natural number, so the mean is 4 times the mean of 1 to 50.\nMean \\(= 4 \\times 25.5 = 102\\)\n**Answer:** 102, which is halfway between 4 and 200."
+  },
+  {
+    "ref": "FiO 5.1 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "MODERATE",
+    "stem": "The dot plot below shows a collection of data and its average; but one dot is missing. Mark the missing value so that the mean is 9.",
+    "solution": "The dots show 4, 7, 8, 8, 9, 9, 9, 9, 9, 11. With the missing dot there are 11 values.\nTotal needed \\(= 9 \\times 11 = 99\\)\nSum of the 10 values shown \\(= 83\\)\nMissing value \\(= 99 - 83 = 16\\)\n**Answer:** Put the dot at 16."
+  },
+  {
+    "ref": "FiO 5.1 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "context": "Sudhakar, the class teacher, asks Shreyas to measure the heights of all 24 students in his class and calculate the average height. Shreyas informs the teacher that the average height is 150.2 cm. Sudhakar discovers that the students were wearing uniform shoes when the measurements were taken and the shoes add 1 cm to the height.",
+    "setLabel": "FiO 5.1 Q3",
+    "stem": "Should the teacher get all the heights measured again without the shoes to find the correct average height? Or is there a simpler way?",
+    "solution": "Every height is 1 cm too big.\nWhen every value goes down by the same number, the average goes down by that number too.\n**Answer:** No need to measure again. Just subtract 1 cm from the average."
+  },
+  {
+    "ref": "FiO 5.1 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "EASY",
+    "context": "Sudhakar, the class teacher, asks Shreyas to measure the heights of all 24 students in his class and calculate the average height. Shreyas informs the teacher that the average height is 150.2 cm. Sudhakar discovers that the students were wearing uniform shoes when the measurements were taken and the shoes add 1 cm to the height.",
+    "setLabel": "FiO 5.1 Q3",
+    "stem": "What is the correct average height of the class?\n(a) 174.2 cm (b) 126.2 cm (c) 150.2 cm (d) 149.2 cm (e) 151.2 cm (f) None of the above (g) Insufficient information",
+    "solution": "Each of the 24 heights is 1 cm too big, so the average is 1 cm too big.\nCorrect average \\(= 150.2 - 1 = 149.2\\) cm\n**Answer:** (d) 149.2 cm"
+  },
+  {
+    "ref": "FiO 5.1 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "stem": "The three dot plots below show the lengths, in minutes, of songs of different albums. Which of these has a mean of 5.57 minutes? Explain how you arrived at the answer.",
+    "solution": "The mean lies between the smallest and the largest value.\nB: all songs are 5 minutes or shorter, so its mean is below 5.\nC: all songs are 4.5 minutes or shorter, so its mean is below 4.5.\nOnly A can have a mean of 5.57.\nCheck A: \\((5+5+5.25+5.5+5.75+6+6.5) \\div 7 = 39 \\div 7 \\approx 5.57\\)\n**Answer:** Album A"
+  },
+  {
+    "ref": "FiO 5.1 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "EASY",
+    "stem": "Find the median of 8, 10, 19, 23, 26, 34, 40, 41, 41, 48, 51, 55, 70, 84, 91, 92.",
+    "solution": "The data is already in order. There are 16 values.\nThe median is the average of the 8th and 9th values.\nBoth are 41.\n**Answer:** 41"
+  },
+  {
+    "ref": "FiO 5.1 Q5 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Data: 8, 10, 19, 23, 26, 34, 40, 41, 41, 48, 51, 55, 70, 84, 91, 92.",
+    "setLabel": "FiO 5.1 Q5",
+    "stem": "If we include one value to the data (in the given list) without affecting the median, what could that value be?",
+    "solution": "With 17 values the median is the 9th value.\nThe 8th and 9th values are now both 41.\nIf the new value is below 41, the old 8th value (41) moves to the 9th place.\nIf it is above 41, the 9th value stays 41.\n**Answer:** Any value at all. For example 5, 41 or 100."
+  },
+  {
+    "ref": "FiO 5.1 Q5 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "HARD",
+    "context": "Data: 8, 10, 19, 23, 26, 34, 40, 41, 41, 48, 51, 55, 70, 84, 91, 92.",
+    "setLabel": "FiO 5.1 Q5",
+    "stem": "If we include two values to the data without affecting the median what could the two values be?",
+    "solution": "With 18 values the median is the average of the 9th and 10th values.\nPut one value on each side of the middle: one at most 41 and the other at least 41.\nThen the 9th and 10th values are both 41.\nIf both new values are below 41, the median becomes \\((40+41) \\div 2 = 40.5\\).\nIf both are above 41, it becomes \\((41+48) \\div 2 = 44.5\\).\n**Answer:** One value less than or equal to 41 and one greater than or equal to 41, for example 30 and 60."
+  },
+  {
+    "ref": "FiO 5.1 Q5 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Data: 8, 10, 19, 23, 26, 34, 40, 41, 41, 48, 51, 55, 70, 84, 91, 92.",
+    "setLabel": "FiO 5.1 Q5",
+    "stem": "If we remove one value from the data without affecting the median what could the value be?",
+    "solution": "With 15 values the median is the 8th value.\nThe list has two 41s in the middle.\nRemoving a smaller value moves a 41 into the 8th place.\nRemoving a larger value leaves a 41 in the 8th place.\nRemoving one 41 still leaves the other in the 8th place.\n**Answer:** Any one value of the list can be removed."
+  },
+  {
+    "ref": "FiO 5.1 Q6 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Examine the statement and justify if it is always true, sometimes true, or never true.",
+    "setLabel": "FiO 5.1 Q6",
+    "stem": "Removing a value less than the median will decrease the median.",
+    "solution": "Removing a small value leaves more of the larger values, so the middle can only move up or stay.\nTake 1, 2, 3, 4, 5 with median 3. Remove 1: the median of 2, 3, 4, 5 is 3.5. It went up.\nTake 1, 3, 3, 3 with median 3. Remove 1: the median stays 3.\n**Answer:** Never true."
+  },
+  {
+    "ref": "FiO 5.1 Q6 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "context": "Examine the statement and justify if it is always true, sometimes true, or never true.",
+    "setLabel": "FiO 5.1 Q6",
+    "stem": "Including a value less than the mean will decrease the mean.",
+    "solution": "The new value is below the fair share.\nIt adds distance on the left of the mean, so the balancing point must move left.\nFor 4, 6 (mean 5), include 2: the new mean is \\(12 \\div 3 = 4\\).\n**Answer:** Always true."
+  },
+  {
+    "ref": "FiO 5.1 Q6 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Examine the statement and justify if it is always true, sometimes true, or never true.",
+    "setLabel": "FiO 5.1 Q6",
+    "stem": "Including any 4 values will not affect the median.",
+    "solution": "Try two cases with the data 1, 2, 3, 4, 5, whose median is 3.\nInclude 1, 2, 4, 5: the median is still 3.\nInclude 10, 11, 12, 13: the data is 1, 2, 3, 4, 5, 10, 11, 12, 13 and the median is 5.\n**Answer:** Sometimes true."
+  },
+  {
+    "ref": "FiO 5.1 Q6 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Examine the statement and justify if it is always true, sometimes true, or never true.",
+    "setLabel": "FiO 5.1 Q6",
+    "stem": "Including 4 values less than the median will increase the median.",
+    "solution": "Adding only small values gives more values on the lower side.\nSo the middle can only move down or stay the same.\nFor 1, 2, 3, 4, 5, including four 1s gives a median of 1, lower than 3.\n**Answer:** Never true."
+  },
+  {
+    "ref": "FiO 5.1 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "EASY",
+    "stem": "The mean of the numbers 8, 13, 10, 4, 5, 20, \\(y\\), 10 is 10.375. Find the value of \\(y\\).",
+    "solution": "There are 8 numbers.\nTotal \\(= 10.375 \\times 8 = 83\\)\nSum of the known numbers \\(= 8+13+10+4+5+20+10 = 70\\)\n\\(y = 83 - 70 = 13\\)\n**Answer:** \\(y = 13\\)"
+  },
+  {
+    "ref": "FiO 5.1 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "EASY",
+    "stem": "The mean of a set of data with 15 values is 134. Find the sum of the data.",
+    "solution": "Sum \\(=\\) mean \\(\\times\\) number of values\n\\(= 134 \\times 15 = 2010\\)\n**Answer:** 2010"
+  },
+  {
+    "ref": "FiO 5.1 Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "HARD",
+    "stem": "Consider the data: 12, 47, 8, 73, 18, 35, 39, 8, 29, 25, \\(p\\). Which of the following number(s) could be \\(p\\) if the median of this data is 29?\n(i) 10 (ii) 25 (iii) 40 (iv) 100 (v) 29 (vi) 47 (vii) 30",
+    "solution": "Without \\(p\\), the sorted data is 8, 8, 12, 18, 25, 29, 35, 39, 47, 73.\nWith \\(p\\) there are 11 values, so the median is the 6th value.\nFor 29 to be 6th, there must be 5 values before it. 8, 8, 12, 18, 25 are already those five.\nSo \\(p\\) must not come before 29: \\(p \\ge 29\\).\n**Answer:** (iii) 40, (iv) 100, (v) 29, (vi) 47 and (vii) 30."
+  },
+  {
+    "ref": "FiO 5.1 Q10 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "MODERATE",
+    "context": "The number of times students rode their cycles in a week is shown in the dot plot. Four students rode their cycles twice in that week.",
+    "setLabel": "FiO 5.1 Q10",
+    "stem": "Find the average number of times students rode their cycles.",
+    "solution": "Multiply each number by its count of dots.\n\n| Times | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Students | 3 | 1 | 4 | 7 | 7 | 5 | 4 | 6 | 3 | 2 |\n\nNumber of students \\(= 42\\)\nTotal rides \\(= 0+1+8+21+28+25+24+42+24+20 = 193\\)\nAverage \\(= 193 \\div 42 \\approx 4.6\\)\n**Answer:** About 4.6 times"
+  },
+  {
+    "ref": "FiO 5.1 Q10 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "The number of times students rode their cycles in a week is shown in the dot plot. Four students rode their cycles twice in that week.",
+    "setLabel": "FiO 5.1 Q10",
+    "stem": "Find the median number of times students rode their cycles.",
+    "solution": "There are 42 students, so the median is the average of the 21st and 22nd values.\nRunning totals of students: 0 rides 3, 1 ride 4, 2 rides 8, 3 rides 15, 4 rides 22.\nThe 21st and 22nd values are both 4.\n**Answer:** 4 times"
+  },
+  {
+    "ref": "FiO 5.1 Q10 (iii)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "Line Graphs",
+    "difficulty": "HARD",
+    "context": "The number of times students rode their cycles in a week is shown in the dot plot. Four students rode their cycles twice in that week.",
+    "setLabel": "FiO 5.1 Q10",
+    "stem": "Which of the following statements are valid? Why?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Everyone used their cycle at least once."
+      },
+      {
+        "label": "B",
+        "text": "Almost everyone used their cycle a few times."
+      },
+      {
+        "label": "C",
+        "text": "There are some students who cycled more than once on some days."
+      },
+      {
+        "label": "D",
+        "text": "Exactly 5 students have used their cycles more than once on some days."
+      }
+    ],
+    "answer": "B, C",
+    "solution": "(a) Not valid. 3 students are shown at 0, so they did not cycle at all.\n(b) Valid. Only 3 rode 0 times and 1 rode once. The other 38 of 42 rode at least twice.\n(c) Valid. A week has 7 days. A student with 8 or 10 rides must have cycled more than once on some day.\n(d) Not valid. 5 students (3 with 8 rides and 2 with 10) surely did so. Others with 7 or fewer rides may also have ridden twice in a day, so we cannot say “exactly 5”.\n**Answer:** B and C, that is, statements (b) and (c)."
+  },
+  {
+    "ref": "FiO 5.1 Q10 (iii)(e)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "EASY",
+    "context": "The number of times students rode their cycles in a week is shown in the dot plot. Four students rode their cycles twice in that week.",
+    "setLabel": "FiO 5.1 Q10",
+    "stem": "The following week, if all of them cycled 1 more time than they did the previous week, what would be the average and median of the next week’s data?",
+    "solution": "When every value goes up by 1, the average and the median also go up by 1.\nThis week's average is about 4.6 and the median is 4.\n**Answer:** Average about 5.6 and median 5."
+  },
+  {
+    "ref": "FiO 5.1 Q11",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "MODERATE",
+    "stem": "A dart-throwing competition was organised in a school. The number of throws participants took to hit the bull’s eye (the centre circle) is given in the table below. Describe the data using its minimum, maximum, mean and median.\n\n| No. of trials | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| No. of students | 1 | 0 | 0 | 1 | 4 | 9 | 12 | 15 | 10 | 10 |",
+    "solution": "Each trial number counts as many times as its number of students.\nNumber of students \\(= 1+0+0+1+4+9+12+15+10+10 = 62\\)\nTotal trials \\(= 1+4+20+54+84+120+90+100 = 473\\)\nMean \\(= 473 \\div 62 \\approx 7.63\\)\nThe median is the average of the 31st and 32nd values. The running total reaches 27 at 7 trials and 42 at 8 trials, so both are 8.\n**Answer:** Minimum 1, maximum 10, mean about 7.63 and median 8 throws."
+  },
+  {
+    "ref": "IT p.116 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "context": "Graph 1 is a clustered-column graph and Graph 2 is a line graph.",
+    "stem": "Now, observe the following graph. Do both these graphs represent the same information?",
+    "solution": "Compare the two month by month.\nBoth show Kerala and Punjab, the same 12 months and the same temperatures on a scale from 0 to 40 °C.\nGraph 1 uses columns. Graph 2 uses points joined by lines.\n**Answer:** Yes. Both show the same data in two different ways."
+  },
+  {
+    "ref": "IT p.117 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "stem": "How do we get the maximum temperature over a month in a state?",
+    "solution": "A state has a few weather stations that record the temperature regularly.\nCollect all the readings from all the stations for the month.\nThe largest of these values is the monthly maximum.\n**Answer:** Take the highest value among all temperatures recorded across the state in that month."
+  },
+  {
+    "ref": "IT p.117 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "Graphs of the monthly maximum temperature in Kerala and Punjab in 2023.",
+    "stem": "Notice how the graph is organised, what scale is used, and what patterns the data shows.",
+    "solution": "The horizontal line shows the months from January to December.\nThe vertical line shows temperature in °C, from 0 to 40.\nKerala is shown by blue circles and Punjab by red squares, each joined by lines.\nPunjab's line rises from January to June, then dips, stays nearly level till September and falls till December.\nKerala's line is nearly flat all year.\n**Answer:** A line graph with months across and temperature up, where Punjab changes a lot and Kerala very little."
+  },
+  {
+    "ref": "IT p.118 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "Graphs of the monthly maximum temperature in Kerala and Punjab in 2023.",
+    "stem": "Analyse and interpret each of the observations you made. Share appropriate summary/conclusion statements.",
+    "solution": "Punjab: the maximum temperature rises from about 19 °C in January to about 38 °C in June.\nIt drops to about 34 °C in July, stays nearly the same till September and then falls to about 23 °C in December.\nKerala: it stays nearly the same all year, between about 29 °C (July) and 33 °C (April).\nSummer and winter are similar in Kerala.\n**Answer:** Punjab's temperature varies much more. It gets both colder and hotter than Kerala."
+  },
+  {
+    "ref": "IT p.119 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "A line graph shows the annual number of objects (satellites, probes, spacecraft and so on) launched into space from 2012 to 2024, for the World, the United States, China and Russia. Source: United Nations Office for Outer Space Affairs.",
+    "stem": "What could be the possible method used to derive this data? Discuss.",
+    "solution": "Countries report the objects they launch to an international body. Here that is the United Nations Office for Outer Space Affairs.\nEach object is recorded with its launching country and launch date.\nThe records are then counted year by year and country by country.\n**Answer:** By collecting launch records from countries and space agencies and counting the objects for each year."
+  },
+  {
+    "ref": "IT p.119 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "A line graph shows the annual number of objects (satellites, probes, spacecraft and so on) launched into space from 2012 to 2024, for the World, the United States, China and Russia. Source: United Nations Office for Outer Space Affairs.",
+    "stem": "Notice how the graph is organised, what scale is used, and what patterns the data shows.",
+    "solution": "The horizontal line shows the years 2012 to 2024.\nThe vertical line shows the number of objects, with a big mark every 500.\nThere are four lines: World, United States, China and Russia.\nThe World and United States lines stay low till about 2019 and then climb steeply.\nChina rises slowly and Russia stays low.\n**Answer:** Launches grew very fast after 2019, mostly because of the United States."
+  },
+  {
+    "ref": "IT p.119 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "A line graph shows the annual number of objects (satellites, probes, spacecraft and so on) launched into space from 2012 to 2024, for the World, the United States, China and Russia. Source: United Nations Office for Outer Space Affairs.",
+    "stem": "Analyse and interpret each of the observations you made. Once all interpretations are made, summarising/concluding statements can be made.",
+    "solution": "In 2023 the World count was the highest, about 2900. In 2024 it fell a little, to about 2800.\nThe three countries do not add up to the World count, so other countries also launched objects.\nThe United States rose more from 2022 to 2023 than from 2023 to 2024, as the steeper line shows.\n**Answer:** Space launches have risen very sharply since 2019, and the United States makes most of them. This can lead to crowding in space."
+  },
+  {
+    "ref": "IT p.120 Q1",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "Line Graphs",
+    "difficulty": "HARD",
+    "context": "A line graph shows the annual number of objects (satellites, probes, spacecraft and so on) launched into space from 2012 to 2024, for the World, the United States, China and Russia. Source: United Nations Office for Outer Space Affairs.",
+    "stem": "Which of the following statements are valid inferences?",
+    "options": [
+      {
+        "label": "A",
+        "text": "From 2012 till 2024, the worldwide count of space object launches increased every year."
+      },
+      {
+        "label": "B",
+        "text": "USA is a major contributor in the years 2022 – 24, launching about \\(\\dfrac{3}{4}\\)th of the worldwide count."
+      },
+      {
+        "label": "C",
+        "text": "Nepal did not launch any object in the period 2012 – 24."
+      },
+      {
+        "label": "D",
+        "text": "The combined count of object launches by China and Russia in 2024 is about 400."
+      }
+    ],
+    "answer": "B, D",
+    "solution": "A: not valid. The count fell in some years, for example from 2023 to 2024.\nB: valid. For 2022 to 2024 the United States is about 1940 of 2480, 2230 of 2900 and 2260 of 2860. Each is about \\(\\dfrac{3}{4}\\).\nC: not valid. The graph does not show Nepal at all, so we cannot tell.\nD: valid. China is about 290 and Russia about 125 in 2024, about 400 together.\n**Answer:** B and D"
+  },
+  {
+    "ref": "IT p.120 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "A line graph shows the annual number of objects (satellites, probes, spacecraft and so on) launched into space from 2012 to 2024, for the World, the United States, China and Russia. Source: United Nations Office for Outer Space Affairs.",
+    "stem": "Identify two consecutive years where the worldwide count increased by 2 times or more.",
+    "solution": "Compare each year's World value with the year before it.\n2016 to 2017: about 230 to about 475, which is more than 2 times.\n2019 to 2020: about 600 to about 1270, which is also more than 2 times.\n**Answer:** 2016 and 2017, and also 2019 and 2020."
+  },
+  {
+    "ref": "IT p.121 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "Line graphs show the monthly average rainfall of six Indian cities.",
+    "stem": "What could be the possible method to compile this data?",
+    "solution": "Rainfall is measured every day with a rain gauge at a weather station in each city.\nThe daily readings are added to get the total for a month, say June.\nThis is done for several years, and the June totals are averaged.\n**Answer:** Record the monthly rainfall in each city for many years and take the average for each month."
+  },
+  {
+    "ref": "IT p.121 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "Two line graphs show the monthly average rainfall (in mm) of Kovalam, Udupi and Mumbai (first graph) and of Rameswaram, Chennai and Puri (second graph). The name of the coast is left blank in each title.",
+    "stem": "What is common to how they are grouped in the graphs? Share your observations and inferences about the graphs.",
+    "solution": "Kovalam, Udupi and Mumbai are on the west coast of India.\nRameswaram, Chennai and Puri are on the east coast.\nSo the first blank is “West” and the second is “East”.\nThe west coast cities get much more rain, up to about 880 mm in a month at Udupi.\n**Answer:** Each graph groups cities of the same coast. The west coast cities shown here receive more rain than the east coast ones."
+  },
+  {
+    "ref": "IT p.121 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "Two line graphs show the monthly average rainfall (in mm) of Kovalam, Udupi and Mumbai (first graph) and of Rameswaram, Chennai and Puri (second graph). The name of the coast is left blank in each title.",
+    "stem": "Identify the peak months and low months of rainfall for each city.",
+    "solution": "Find the highest and lowest points on each line. The values are approximate.\n\n| City | Peak months | Low months |\n|---|---|---|\n| Kovalam | June (also October) | January, February |\n| Udupi | July (June to August) | January to March |\n| Mumbai | July (June to August) | December to April |\n| Rameswaram | November (October to December) | June to August |\n| Chennai | November (October, November) | January to April |\n| Puri | July, August | January to April |\n\n**Answer:** The west coast cities peak in June to August. Puri peaks in July to September. Chennai and Rameswaram peak in October to December."
+  },
+  {
+    "ref": "FiO 5.2 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "stem": "The average number of customers visiting a shop and the average number of customers actually purchasing items over different days of the week is shown in the table below. Visualise this data on a line graph.\n\n|  | Mon | Tue | Wed | Thu | Fri | Sat | Sun |\n|---|---|---|---|---|---|---|---|\n| Visiting | 16 | 19 | 10 | 14 | 20 | 22 | 35 |\n| Purchasing | 10 | 8 | 7 | 11 | 12 | 16 | 26 |",
+    "solution": "Draw two lines on the same axes.\nStep 1: draw the horizontal line and mark Mon to Sun at equal gaps.\nStep 2: draw the vertical line for the number of customers, from 0 to 40 in steps of 5.\nStep 3: plot Visiting: 16, 19, 10, 14, 20, 22, 35. Join the points in order.\nStep 4: plot Purchasing: 10, 8, 7, 11, 12, 16, 26. Join them with a different colour.\nStep 5: add a title and a key for the two lines.\n**Answer:** The graph has two lines. The Visiting line is always above the Purchasing line, and both are highest on Sunday."
+  },
+  {
+    "ref": "FiO 5.2 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "context": "The average number of days of rainfall in each month for a few cities is shown in the table. The New Delhi row is blank.\n\n|  | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Mangaluru | 0.1 | 0 | 0.1 | 1.8 | 6.2 | 24.1 | 27.7 | 24.5 | 14 | 8.8 | 3.9 | 0.9 |\n| New Delhi |  |  |  |  |  |  |  |  |  |  |  |  |\n| Port Blair | 2.4 | 1.3 | 0.9 | 3.3 | 15.5 | 18.7 | 17.3 | 18.8 | 16.8 | 14.1 | 11.3 | 5.4 |\n| Rameswaram | 2.6 | 1.3 | 1.9 | 3.4 | 2.5 | 0.4 | 1 | 1 | 1.9 | 8.1 | 10.4 | 7.8 |",
+    "setLabel": "FiO 5.2 Q2",
+    "stem": "What could be the possible method to compile this data?",
+    "solution": "A weather station in each city notes every day whether it rained.\nThe rainy days of each month are counted.\nThis is done for many years, and the average for each month is taken. That is why we get decimals such as 24.1.\n**Answer:** Count the rainy days in each month over many years and take the average."
+  },
+  {
+    "ref": "FiO 5.2 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The average number of days of rainfall in each month for a few cities is shown in the table. The New Delhi row is blank.\n\n|  | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Mangaluru | 0.1 | 0 | 0.1 | 1.8 | 6.2 | 24.1 | 27.7 | 24.5 | 14 | 8.8 | 3.9 | 0.9 |\n| New Delhi |  |  |  |  |  |  |  |  |  |  |  |  |\n| Port Blair | 2.4 | 1.3 | 0.9 | 3.3 | 15.5 | 18.7 | 17.3 | 18.8 | 16.8 | 14.1 | 11.3 | 5.4 |\n| Rameswaram | 2.6 | 1.3 | 1.9 | 3.4 | 2.5 | 0.4 | 1 | 1 | 1.9 | 8.1 | 10.4 | 7.8 |",
+    "setLabel": "FiO 5.2 Q2",
+    "stem": "Mark the data for Mangaluru, Port Blair, and Rameswaram in the line graph shown below. You can round off the values to the nearest integer.",
+    "solution": "Round each value, then plot a point above its month and join each city's points with its own colour.\n\n|  | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Mangaluru | 0 | 0 | 0 | 2 | 6 | 24 | 28 | 25 | 14 | 9 | 4 | 1 |\n| Port Blair | 2 | 1 | 1 | 3 | 16 | 19 | 17 | 19 | 17 | 14 | 11 | 5 |\n| Rameswaram | 3 | 1 | 2 | 3 | 3 | 0 | 1 | 1 | 2 | 8 | 10 | 8 |\n\n**Answer:** Plot the values above on the graph. Mangaluru's line rises to 28 in July, Port Blair's stays high from May to November, and Rameswaram's is highest in October to December."
+  },
+  {
+    "ref": "FiO 5.2 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "context": "The average number of days of rainfall in each month for a few cities is shown in the table. The New Delhi row is blank.\n\n|  | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Mangaluru | 0.1 | 0 | 0.1 | 1.8 | 6.2 | 24.1 | 27.7 | 24.5 | 14 | 8.8 | 3.9 | 0.9 |\n| New Delhi |  |  |  |  |  |  |  |  |  |  |  |  |\n| Port Blair | 2.4 | 1.3 | 0.9 | 3.3 | 15.5 | 18.7 | 17.3 | 18.8 | 16.8 | 14.1 | 11.3 | 5.4 |\n| Rameswaram | 2.6 | 1.3 | 1.9 | 3.4 | 2.5 | 0.4 | 1 | 1 | 1.9 | 8.1 | 10.4 | 7.8 |",
+    "setLabel": "FiO 5.2 Q2",
+    "stem": "Based on the line for New Delhi in the graph fill the data in the table.",
+    "solution": "Read the height of each point against the number of days.\n\n| Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| about 1 | about 1.5 | about 1.5 | about 1 | about 1.5 | about 4 | about 10 | about 10 | about 4 | about 1 | about 0 | about 1 |\n\n**Answer:** The values are in the table. Small differences in reading are fine."
+  },
+  {
+    "ref": "FiO 5.2 Q2 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The average number of days of rainfall in each month for a few cities is shown in the table. The New Delhi row is blank.\n\n|  | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Mangaluru | 0.1 | 0 | 0.1 | 1.8 | 6.2 | 24.1 | 27.7 | 24.5 | 14 | 8.8 | 3.9 | 0.9 |\n| New Delhi |  |  |  |  |  |  |  |  |  |  |  |  |\n| Port Blair | 2.4 | 1.3 | 0.9 | 3.3 | 15.5 | 18.7 | 17.3 | 18.8 | 16.8 | 14.1 | 11.3 | 5.4 |\n| Rameswaram | 2.6 | 1.3 | 1.9 | 3.4 | 2.5 | 0.4 | 1 | 1 | 1.9 | 8.1 | 10.4 | 7.8 |",
+    "setLabel": "FiO 5.2 Q2",
+    "stem": "Which city among these receives the most number of days of rainfall per year? Which city gets the least number of days of rainfall per year?",
+    "solution": "Add the 12 monthly values for each city. New Delhi's values are read from the graph.\nMangaluru: 112.1 days\nPort Blair: 125.8 days\nRameswaram: 42.3 days\nNew Delhi: about 36 days\n**Answer:** Port Blair gets the most rainy days and New Delhi the fewest."
+  },
+  {
+    "ref": "FiO 5.2 Q2 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The average number of days of rainfall in each month for a few cities is shown in the table. The New Delhi row is blank.\n\n|  | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Mangaluru | 0.1 | 0 | 0.1 | 1.8 | 6.2 | 24.1 | 27.7 | 24.5 | 14 | 8.8 | 3.9 | 0.9 |\n| New Delhi |  |  |  |  |  |  |  |  |  |  |  |  |\n| Port Blair | 2.4 | 1.3 | 0.9 | 3.3 | 15.5 | 18.7 | 17.3 | 18.8 | 16.8 | 14.1 | 11.3 | 5.4 |\n| Rameswaram | 2.6 | 1.3 | 1.9 | 3.4 | 2.5 | 0.4 | 1 | 1 | 1.9 | 8.1 | 10.4 | 7.8 |",
+    "setLabel": "FiO 5.2 Q2",
+    "stem": "Looking at the table, when is the rainy season in New Delhi and Rameswaram?",
+    "solution": "The rainy season is the run of months with the most rainy days.\nNew Delhi: the values are highest from June to September, especially July and August (about 10 days).\nRameswaram: the values are highest in October, November and December (8.1, 10.4 and 7.8 days).\n**Answer:** New Delhi from June to September, and Rameswaram from October to December."
+  },
+  {
+    "ref": "FiO 5.2 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The line graph shows the number of births in every month in India over a time period.",
+    "setLabel": "FiO 5.2 Q3",
+    "stem": "What are your observations?",
+    "solution": "The line goes up and down in a pattern that repeats every year.\nBirths are highest around August to October, close to 2 million a month.\nBirths are lowest around April to June, about 1.5 million a month.\n**Answer:** Births follow a yearly cycle, with a high in August to October and a low in April to June."
+  },
+  {
+    "ref": "FiO 5.2 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "context": "The line graph shows the number of births in every month in India over a time period.",
+    "setLabel": "FiO 5.2 Q3",
+    "stem": "What was the approximate number of births in July 2017?",
+    "solution": "Find Jul 2017 on the horizontal line and go up to the point.\nIt lies a little more than halfway from 1.5M to 2M.\n**Answer:** About 1.77 million (about 17.7 lakh) births"
+  },
+  {
+    "ref": "FiO 5.2 Q3 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The line graph shows the number of births in every month in India over a time period.",
+    "setLabel": "FiO 5.2 Q3",
+    "stem": "What time period does the graph capture?",
+    "solution": "Count the dots before Jul 2017: there are 3, so the first dot is April 2017.\nCount the dots after Jan 2020: there are 2, so the last dot is March 2020.\n**Answer:** April 2017 to March 2020, that is, 3 years."
+  },
+  {
+    "ref": "FiO 5.2 Q3 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "context": "The line graph shows the number of births in every month in India over a time period.",
+    "setLabel": "FiO 5.2 Q3",
+    "stem": "Compare the number of births in the month of January in the years 2018, 2019, and 2020.",
+    "solution": "Read the three January points.\nJanuary 2018: about 1.68 million\nJanuary 2019: about 1.75 million\nJanuary 2020: about 1.77 million\n**Answer:** January births rose a little each year, with 2018 the lowest and 2020 the highest."
+  },
+  {
+    "ref": "FiO 5.2 Q3 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "HARD",
+    "context": "The line graph shows the number of births in every month in India over a time period.",
+    "setLabel": "FiO 5.2 Q3",
+    "stem": "Estimate the number of births in the year 2019.",
+    "solution": "Read the 12 monthly values for January to December 2019 (in millions) and add them.\n1.75, 1.56, 1.80, 1.50, 1.64, 1.64, 1.80, 2.00, 1.96, 1.99, 1.93, 1.87\nSum \\(\\approx 21.4\\) million\nA quicker estimate: about 1.8 million a month for 12 months is about 21.6 million.\n**Answer:** About 21.5 million (about 2.15 crore) births"
+  },
+  {
+    "ref": "IT p.124 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "MODERATE",
+    "context": "An infographic titled “Wheat vs Rice” shows each state's preference on a scale from -100 (mostly wheat) through 0 (prefers both) to +100 (mostly rice). On the map, a darker purple means a stronger preference for rice. Karnataka's shade is a medium purple, lighter than Undivided Andhra and Tamil Nadu and close to the shade of Goa. National preference: +13.48. Data: National Sample Survey, 2011-12.\n\n| State | Value |\n|---|---|\n| Undivided Jammu and Kashmir | +41 |\n| Himachal | -19 |\n| Punjab | -78 |\n| Haryana | -81 |\n| Uttarakhand | -18 |\n| Delhi | -45 |\n| Rajasthan | -93 |\n| Uttar Pradesh | -30 |\n| Bihar | +3 |\n| Sikkim | +86 |\n| Arunachal | +93 |\n| Assam | +91 |\n| Nagaland | +99 |\n| Meghalaya | +95 |\n| Manipur | +100 |\n| Tripura | +96 |\n| Mizoram | +97 |\n| Gujarat | -37 |\n| Madhya Pradesh | -60 |\n| Jharkhand | +45 |\n| Bengal | +68 |\n| Chhattisgarh | +80 |\n| Odisha | +86 |\n| Maharashtra | -15 |\n| Undivided Andhra | +92 |\n| Goa | +57 |\n| Karnataka | hidden |\n| Tamil Nadu | +85 |\n| Kerala | +79 |\n| Lakshadweep | +80 |\n| Puducherry | +80 |\n| Andaman and Nicobar | +65 |",
+    "stem": "The value of Karnataka is hidden. Can you guess what it could be?",
+    "solution": "Look at Karnataka's shade and its neighbours.\nIt is a rice-preferring state, so the value is positive.\nIts shade is lighter than Undivided Andhra (+92) and Tamil Nadu (+85), and close to Goa (+57).\n**Answer:** A value of about +60 to +70 is a sensible guess."
+  },
+  {
+    "ref": "IT p.124 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "EASY",
+    "context": "An infographic titled “Wheat vs Rice” shows each state's preference on a scale from -100 (mostly wheat) through 0 (prefers both) to +100 (mostly rice). On the map, a darker purple means a stronger preference for rice. Karnataka's shade is a medium purple, lighter than Undivided Andhra and Tamil Nadu and close to the shade of Goa. National preference: +13.48. Data: National Sample Survey, 2011-12.\n\n| State | Value |\n|---|---|\n| Undivided Jammu and Kashmir | +41 |\n| Himachal | -19 |\n| Punjab | -78 |\n| Haryana | -81 |\n| Uttarakhand | -18 |\n| Delhi | -45 |\n| Rajasthan | -93 |\n| Uttar Pradesh | -30 |\n| Bihar | +3 |\n| Sikkim | +86 |\n| Arunachal | +93 |\n| Assam | +91 |\n| Nagaland | +99 |\n| Meghalaya | +95 |\n| Manipur | +100 |\n| Tripura | +96 |\n| Mizoram | +97 |\n| Gujarat | -37 |\n| Madhya Pradesh | -60 |\n| Jharkhand | +45 |\n| Bengal | +68 |\n| Chhattisgarh | +80 |\n| Odisha | +86 |\n| Maharashtra | -15 |\n| Undivided Andhra | +92 |\n| Goa | +57 |\n| Karnataka | hidden |\n| Tamil Nadu | +85 |\n| Kerala | +79 |\n| Lakshadweep | +80 |\n| Puducherry | +80 |\n| Andaman and Nicobar | +65 |",
+    "stem": "Which are the top 5 states where rice is the most popular?",
+    "solution": "The most positive values show the strongest preference for rice.\n**Answer:** Manipur (+100), Nagaland (+99), Mizoram (+97), Tripura (+96) and Meghalaya (+95)."
+  },
+  {
+    "ref": "IT p.124 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "EASY",
+    "context": "An infographic titled “Wheat vs Rice” shows each state's preference on a scale from -100 (mostly wheat) through 0 (prefers both) to +100 (mostly rice). On the map, a darker purple means a stronger preference for rice. Karnataka's shade is a medium purple, lighter than Undivided Andhra and Tamil Nadu and close to the shade of Goa. National preference: +13.48. Data: National Sample Survey, 2011-12.\n\n| State | Value |\n|---|---|\n| Undivided Jammu and Kashmir | +41 |\n| Himachal | -19 |\n| Punjab | -78 |\n| Haryana | -81 |\n| Uttarakhand | -18 |\n| Delhi | -45 |\n| Rajasthan | -93 |\n| Uttar Pradesh | -30 |\n| Bihar | +3 |\n| Sikkim | +86 |\n| Arunachal | +93 |\n| Assam | +91 |\n| Nagaland | +99 |\n| Meghalaya | +95 |\n| Manipur | +100 |\n| Tripura | +96 |\n| Mizoram | +97 |\n| Gujarat | -37 |\n| Madhya Pradesh | -60 |\n| Jharkhand | +45 |\n| Bengal | +68 |\n| Chhattisgarh | +80 |\n| Odisha | +86 |\n| Maharashtra | -15 |\n| Undivided Andhra | +92 |\n| Goa | +57 |\n| Karnataka | hidden |\n| Tamil Nadu | +85 |\n| Kerala | +79 |\n| Lakshadweep | +80 |\n| Puducherry | +80 |\n| Andaman and Nicobar | +65 |",
+    "stem": "Which are the top 5 states where wheat is the most popular?",
+    "solution": "The most negative values show the strongest preference for wheat.\n**Answer:** Rajasthan (-93), Haryana (-81), Punjab (-78), Madhya Pradesh (-60) and Delhi (-45)."
+  },
+  {
+    "ref": "IT p.124 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "EASY",
+    "context": "An infographic titled “Wheat vs Rice” shows each state's preference on a scale from -100 (mostly wheat) through 0 (prefers both) to +100 (mostly rice). On the map, a darker purple means a stronger preference for rice. Karnataka's shade is a medium purple, lighter than Undivided Andhra and Tamil Nadu and close to the shade of Goa. National preference: +13.48. Data: National Sample Survey, 2011-12.\n\n| State | Value |\n|---|---|\n| Undivided Jammu and Kashmir | +41 |\n| Himachal | -19 |\n| Punjab | -78 |\n| Haryana | -81 |\n| Uttarakhand | -18 |\n| Delhi | -45 |\n| Rajasthan | -93 |\n| Uttar Pradesh | -30 |\n| Bihar | +3 |\n| Sikkim | +86 |\n| Arunachal | +93 |\n| Assam | +91 |\n| Nagaland | +99 |\n| Meghalaya | +95 |\n| Manipur | +100 |\n| Tripura | +96 |\n| Mizoram | +97 |\n| Gujarat | -37 |\n| Madhya Pradesh | -60 |\n| Jharkhand | +45 |\n| Bengal | +68 |\n| Chhattisgarh | +80 |\n| Odisha | +86 |\n| Maharashtra | -15 |\n| Undivided Andhra | +92 |\n| Goa | +57 |\n| Karnataka | hidden |\n| Tamil Nadu | +85 |\n| Kerala | +79 |\n| Lakshadweep | +80 |\n| Puducherry | +80 |\n| Andaman and Nicobar | +65 |",
+    "stem": "List a few states where the preference between rice and wheat is more or less balanced.",
+    "solution": "A balanced state has a value close to 0.\nBihar is +3, Maharashtra is -15, Uttarakhand is -18 and Himachal is -19.\n**Answer:** Bihar, Maharashtra, Uttarakhand and Himachal."
+  },
+  {
+    "ref": "IT p.125 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "HARD",
+    "context": "Manoj records what he does in a day by colouring a strip of 48 boxes, one box for each 30 minutes from midnight to midnight. He records these activities: sleeping; eating; meeting friends, hobbies, media, time with family; attending classes, studying and homework; showering and getting dressed, yoga or exercise; travelling. The three strips are for Friday, Saturday and Sunday in some order. On a weekday his school starts at 9:30 am and ends at 4:30 pm. The numbers show the hour of the day.",
+    "setLabel": "IT p.125",
+    "stem": "What activity does each colour stand for?",
+    "solution": "Use what must happen at certain times of the day.\nLight blue fills the night, so it is sleep.\nPurple comes just after waking, so it is showering, dressing and exercise.\nGreen comes three times a day, in the morning, around midday and in the evening, so it is eating.\nGrey is a short slot before or after going somewhere, so it is travelling.\nOrange fills the school hours from 9:30 am to 4:30 pm on Strip 1, so it is classes, study and homework.\nYellow is what is left: friends, hobbies, media and family time.\n**Answer:** Blue: sleeping. Purple: getting ready or exercise. Green: eating. Grey: travelling. Orange: classes and homework. Yellow: friends, hobbies, media and family."
+  },
+  {
+    "ref": "IT p.125 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "HARD",
+    "context": "Manoj records what he does in a day by colouring a strip of 48 boxes, one box for each 30 minutes from midnight to midnight. He records these activities: sleeping; eating; meeting friends, hobbies, media, time with family; attending classes, studying and homework; showering and getting dressed, yoga or exercise; travelling. The three strips are for Friday, Saturday and Sunday in some order. On a weekday his school starts at 9:30 am and ends at 4:30 pm. The numbers show the hour of the day.",
+    "setLabel": "IT p.125",
+    "stem": "The three strips correspond to the days Friday – Sunday in some order. Which day do you think each strip represents?",
+    "solution": "Friday is a school day. Strip 1 has study from 9:30 am to 4:30 pm, the school hours, and he wakes early.\nStrips 2 and 3 have no school hours, so they are Saturday and Sunday.\nOn Sunday night he would sleep early for school. Strip 2 has sleep from 8:30 pm and Strip 3 from 9:30 pm.\n**Answer:** Strip 1 is Friday. Strip 3 is most likely Saturday and Strip 2 Sunday, though the two could be the other way round."
+  },
+  {
+    "ref": "IT p.125 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "HARD",
+    "context": "Manoj records what he does in a day by colouring a strip of 48 boxes, one box for each 30 minutes from midnight to midnight. He records these activities: sleeping; eating; meeting friends, hobbies, media, time with family; attending classes, studying and homework; showering and getting dressed, yoga or exercise; travelling. The three strips are for Friday, Saturday and Sunday in some order. On a weekday his school starts at 9:30 am and ends at 4:30 pm. The numbers show the hour of the day.",
+    "setLabel": "IT p.125",
+    "stem": "On one of these days, he went out with friends to watch a long movie. When do you think this happened?",
+    "solution": "A long movie with friends shows as a long yellow block, with travel before and after it.\nOn Strip 3 he travels from 8:30 to 9:00 am, has a long yellow block from 9:00 am to 12:30 pm, and travels again at 1:00 pm.\n**Answer:** Most likely on the day of Strip 3, from about 9 am to 12:30 pm."
+  },
+  {
+    "ref": "IT p.125 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "MODERATE",
+    "context": "Manoj records what he does in a day by colouring a strip of 48 boxes, one box for each 30 minutes from midnight to midnight. He records these activities: sleeping; eating; meeting friends, hobbies, media, time with family; attending classes, studying and homework; showering and getting dressed, yoga or exercise; travelling. The three strips are for Friday, Saturday and Sunday in some order. On a weekday his school starts at 9:30 am and ends at 4:30 pm. The numbers show the hour of the day.",
+    "setLabel": "IT p.125",
+    "stem": "At what time does his school break for lunch?",
+    "solution": "Look at Strip 1, the school day.\nThe study colour stops at 12:30 pm and starts again at 1:30 pm.\nHe eats from 12:30 to 1:00 pm.\n**Answer:** At 12:30 pm (the break lasts till 1:30 pm)."
+  },
+  {
+    "ref": "IT p.125 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "MODERATE",
+    "context": "Manoj records what he does in a day by colouring a strip of 48 boxes, one box for each 30 minutes from midnight to midnight. He records these activities: sleeping; eating; meeting friends, hobbies, media, time with family; attending classes, studying and homework; showering and getting dressed, yoga or exercise; travelling. The three strips are for Friday, Saturday and Sunday in some order. On a weekday his school starts at 9:30 am and ends at 4:30 pm. The numbers show the hour of the day.",
+    "setLabel": "IT p.125",
+    "stem": "What more can the strips tell us?",
+    "solution": "Count the boxes of each colour.\nHe sleeps about 10 to 11 hours a day.\nHe wakes at 6:30 am on the school day and at 7:00 am on the other two days.\nHe eats three times a day.\nHe gets the most free time on the day of Strip 2.\n**Answer:** The strips show his routine, how long he sleeps, when he eats and how his free time changes from day to day."
+  },
+  {
+    "ref": "IT p.127 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Infographics and Data Stories",
+    "difficulty": "MODERATE",
+    "context": "The line graphs show typical night sleep of Indians from age 6 upwards. The second graph is a zoomed-in version of the first. Source: National Time Use Survey 2024.",
+    "stem": "Share your observations on this graph. What do you find interesting?",
+    "solution": "Children of about 6 years sleep about 9.5 hours a night.\nSleep time falls through the teenage years and early adult life.\nIt is lowest, about 8 hours, between ages 30 and 50.\nAfter 50 it rises again, to about 8.5 hours or more.\nThe zoomed graph makes the change easier to see, though the whole change is less than 2 hours.\n**Answer:** Sleep falls with age till middle age and then rises again, giving a U-shaped curve."
+  },
+  {
+    "ref": "FiO 5.3 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "HARD",
+    "context": "Mean Grids.",
+    "setLabel": "FiO 5.3 Q1",
+    "stem": "Fill the \\(3 \\times 3\\) grid with 9 distinct numbers such that the average along each row, column, and diagonal is 10.",
+    "solution": "An average of 10 for 3 numbers means each line must add to 30.\nPut 10 in the middle. Then the two numbers on opposite sides of it must add to 20.\nOne filling:\n\n| 13 | 6 | 11 |\n|---|---|---|\n| 8 | 10 | 12 |\n| 9 | 14 | 7 |\n\nCheck: rows 13+6+11, 8+10+12, 9+14+7 are each 30. Columns and both diagonals are also 30.\n**Answer:** The grid above. Other fillings are also possible."
+  },
+  {
+    "ref": "FiO 5.3 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "HARD",
+    "context": "A \\(3 \\times 3\\) grid is filled with 9 distinct numbers so that the average along each row, column and diagonal is 10. For example:\n\n| 13 | 6 | 11 |\n|---|---|---|\n| 8 | 10 | 12 |\n| 9 | 14 | 7 |",
+    "setLabel": "FiO 5.3 Q1",
+    "stem": "Can we fill the grid by changing a few numbers and still get 10 as the average in all directions?",
+    "solution": "Start from a grid that works:\n\n| 13 | 6 | 11 |\n|---|---|---|\n| 8 | 10 | 12 |\n| 9 | 14 | 7 |\n\nChanging only one number would spoil its row. So several numbers must change together.\nChange 13 to 15, 6 to 4, 8 to 6, 12 to 14, 14 to 16 and 7 to 5:\n\n| 15 | 4 | 11 |\n|---|---|---|\n| 6 | 10 | 14 |\n| 9 | 16 | 5 |\n\nEvery row, column and diagonal still adds to 30.\n**Answer:** Yes, if a group of numbers is changed so that each line keeps the same total."
+  },
+  {
+    "ref": "FiO 5.3 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "EASY",
+    "context": "Give two examples of data that satisfy the condition.",
+    "setLabel": "FiO 5.3 Q2",
+    "stem": "3 numbers whose mean is 8.",
+    "solution": "The sum must be \\(3 \\times 8 = 24\\).\n**Answer:** 6, 8, 10 and 5, 9, 10."
+  },
+  {
+    "ref": "FiO 5.3 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Give two examples of data that satisfy the condition.",
+    "setLabel": "FiO 5.3 Q2",
+    "stem": "4 numbers whose median is 15.5.",
+    "solution": "The two middle numbers must add to \\(2 \\times 15.5 = 31\\).\n**Answer:** 10, 15, 16, 20 and 1, 14, 17, 30."
+  },
+  {
+    "ref": "FiO 5.3 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "context": "Give two examples of data that satisfy the condition.",
+    "setLabel": "FiO 5.3 Q2",
+    "stem": "5 numbers whose mean is 13.6.",
+    "solution": "The sum must be \\(5 \\times 13.6 = 68\\).\n**Answer:** 10, 12, 14, 15, 17 and 13, 13, 14, 14, 14."
+  },
+  {
+    "ref": "FiO 5.3 Q2 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Give two examples of data that satisfy the condition.",
+    "setLabel": "FiO 5.3 Q2",
+    "stem": "6 numbers whose mean = median.",
+    "solution": "Numbers spread evenly around the middle have equal mean and median.\n2, 4, 6, 8, 10, 12: mean 7, median 7.\n5, 5, 10, 10, 15, 15: mean 10, median 10.\n**Answer:** 2, 4, 6, 8, 10, 12 and 5, 5, 10, 10, 15, 15."
+  },
+  {
+    "ref": "FiO 5.3 Q2 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "MODERATE",
+    "context": "Give two examples of data that satisfy the condition.",
+    "setLabel": "FiO 5.3 Q2",
+    "stem": "6 numbers whose mean > median.",
+    "solution": "One very large value pulls the mean up but barely moves the median.\n1, 2, 3, 4, 5, 15: mean 5, median 3.5.\n10, 10, 10, 10, 10, 40: mean 15, median 10.\n**Answer:** 1, 2, 3, 4, 5, 15 and 10, 10, 10, 10, 10, 40."
+  },
+  {
+    "ref": "FiO 5.3 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "HARD",
+    "stem": "Fill in the blanks such that the median of the collection is 13: 5, 21, 14, ______, ______, ______. How many possibilities exist if only counting numbers are allowed?",
+    "solution": "There are 6 numbers, so the 3rd and 4th numbers in order must add to \\(2 \\times 13 = 26\\).\nOne filling is 13, 13, 13: the order is 5, 13, 13, 13, 14, 21 and the median is 13.\nAnother is 4, 12 and any number \\(n\\) that is 14 or more. With 4 and 12, the 3rd number is 12 and the 4th is 14, so the median is 13.\nSince \\(n\\) can be any counting number from 14 upwards, the choices never end.\n**Answer:** For example 13, 13, 13 or 4, 12, 20. There are infinitely many possibilities."
+  },
+  {
+    "ref": "FiO 5.3 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Unknown Values and Frequencies",
+    "difficulty": "MODERATE",
+    "stem": "Fill in the blanks such that the mean of the collection is 6.5: 3, 11, ____, ______, 15, 6. How many possibilities exist if only counting numbers are allowed?",
+    "solution": "There are 6 numbers, so the total must be \\(6 \\times 6.5 = 39\\).\nKnown numbers: \\(3+11+15+6 = 35\\)\nThe two blanks add to \\(39 - 35 = 4\\).\nWith counting numbers: (1, 3), (2, 2) or (3, 1).\n**Answer:** 3 ways to fill the blanks in order. As pairs of numbers there are 2: 1 and 3, or 2 and 2."
+  },
+  {
+    "ref": "FiO 5.3 Q5 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "context": "Check whether the statement is true. Justify your reasoning, using algebra if necessary.",
+    "setLabel": "FiO 5.3 Q5",
+    "stem": "The average of two even numbers is even.",
+    "solution": "Let the even numbers be \\(2a\\) and \\(2b\\).\nAverage \\(= \\dfrac{2a+2b}{2} = a + b\\)\n\\(a+b\\) can be odd. For example, 2 and 4 have average 3.\n**Answer:** False. It is true only when \\(a+b\\) is even."
+  },
+  {
+    "ref": "FiO 5.3 Q5 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "context": "Check whether the statement is true. Justify your reasoning, using algebra if necessary.",
+    "setLabel": "FiO 5.3 Q5",
+    "stem": "The average of any two multiples of 5 will be a multiple of 5.",
+    "solution": "Let the numbers be \\(5a\\) and \\(5b\\).\nAverage \\(= \\dfrac{5a+5b}{2} = \\dfrac{5(a+b)}{2}\\)\nThis is a multiple of 5 only when \\(a+b\\) is even.\nFor 5 and 10 the average is 7.5.\n**Answer:** False."
+  },
+  {
+    "ref": "FiO 5.3 Q5 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "HARD",
+    "context": "Check whether the statement is true. Justify your reasoning, using algebra if necessary.",
+    "setLabel": "FiO 5.3 Q5",
+    "stem": "The average of any 5 multiples of 5 will also be a multiple of 5.",
+    "solution": "Let the numbers be \\(5a, 5b, 5c, 5d, 5e\\).\nAverage \\(= \\dfrac{5(a+b+c+d+e)}{5} = a+b+c+d+e\\)\nThe average is a whole number, but it need not be a multiple of 5.\nFor 5, 5, 5, 5, 10 the average is 6.\n**Answer:** False."
+  },
+  {
+    "ref": "FiO 5.3 Q6 (i)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "context": "There were 2 new admissions to Sudhakar’s class just a couple of days after the class average height was found to be 150.2 cm.",
+    "setLabel": "FiO 5.3 Q6",
+    "stem": "Which of the following statements are correct? Why?",
+    "options": [
+      {
+        "label": "A",
+        "text": "The average height of the class will increase as there are 2 new values."
+      },
+      {
+        "label": "B",
+        "text": "The average height of the class will remain the same."
+      },
+      {
+        "label": "C",
+        "text": "The heights of the new students have to be measured to find out the new average height."
+      },
+      {
+        "label": "D",
+        "text": "The heights of everyone in the class has to be measured again to calculate the new average height."
+      }
+    ],
+    "answer": "C",
+    "solution": "Adding values changes the average only according to how big they are.\nWe do not know the two new heights, so we cannot say the average goes up or stays the same.\nWe know the old average and the number of students, so the old total is known. Only the two new heights are needed.\n**Answer:** C"
+  },
+  {
+    "ref": "FiO 5.3 Q6 (ii)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "MODERATE",
+    "context": "There were 2 new admissions to Sudhakar’s class just a couple of days after the class average height was found to be 150.2 cm.",
+    "setLabel": "FiO 5.3 Q6",
+    "stem": "The heights of the two new joinees are 149 cm and 152 cm. Which of the following statements about the class’ average height are correct? Why?",
+    "options": [
+      {
+        "label": "A",
+        "text": "The average will remain the same."
+      },
+      {
+        "label": "B",
+        "text": "The average will increase."
+      },
+      {
+        "label": "C",
+        "text": "The average will decrease."
+      },
+      {
+        "label": "D",
+        "text": "The information is not sufficient to make a claim about the average."
+      }
+    ],
+    "answer": "B",
+    "solution": "The average of the two new heights is \\((149+152) \\div 2 = 150.5\\) cm.\nThis is more than the class average of 150.2 cm.\nAdding values whose average is higher raises the class average.\n**Answer:** B"
+  },
+  {
+    "ref": "FiO 5.3 Q6 (iii)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "Median and How It Changes",
+    "difficulty": "HARD",
+    "context": "There were 2 new admissions to Sudhakar’s class just a couple of days after the class average height was found to be 150.2 cm. The heights of the two new joinees are 149 cm and 152 cm.",
+    "setLabel": "FiO 5.3 Q6",
+    "stem": "Which of the following statements about the new class average height are correct? Why?",
+    "options": [
+      {
+        "label": "A",
+        "text": "The median will remain the same."
+      },
+      {
+        "label": "B",
+        "text": "The median will increase."
+      },
+      {
+        "label": "C",
+        "text": "The median will decrease."
+      },
+      {
+        "label": "D",
+        "text": "The information is not sufficient to make a claim about median."
+      }
+    ],
+    "answer": "D",
+    "solution": "The median depends on the heights in the middle of the list.\nWe know only the average of the class, not those middle heights or the old median.\nSo we cannot say whether the median goes up, down or stays.\n**Answer:** D"
+  },
+  {
+    "ref": "FiO 5.3 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Mean as the Centre of Data",
+    "difficulty": "MODERATE",
+    "stem": "Is 17 the average of the data shown in the dot plot below? Share the method you used to answer this question.",
+    "solution": "The average balances the distances on its two sides. Check this for 17.\nBelow 17: two values are 3 away, two are 2 away and three are 1 away. Total \\(= 6+4+3 = 13\\).\nAbove 17: four are 1 away, four are 2 away, three are 3 away, one is 4 away and one is 6 away. Total \\(= 4+8+9+4+6 = 31\\).\nThe totals are not equal. The right side is heavier, so the average is more than 17.\nIn fact it is \\(17 + (31-13) \\div 25 = 17.72\\).\n**Answer:** No, the average is 17.72."
+  },
+  {
+    "ref": "FiO 5.3 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "How the Mean Changes",
+    "difficulty": "HARD",
+    "stem": "The weights of people in a group were measured every month. The average weight for the previous month was 65.3 kg and the median weight was 67 kg. The data for this month showed that one person has lost 2 kg and two have gained 1 kg. What can we say about the change in mean weight and median weight this month?",
+    "solution": "Take it that the group has the same people and everyone else is unchanged.\nChange in total weight \\(= -2 + 1 + 1 = 0\\) kg.\nThe total and the number of people are the same, so the mean is the same.\nThe median depends on the middle weights. It changes only if one of the changes affects the middle, and we do not know who changed.\n**Answer:** The mean stays 65.3 kg. The median may stay the same or change, so it cannot be decided."
+  },
+  {
+    "ref": "FiO 5.3 Q9 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "Retail price (in ₹) of iodised salt in January in a few states:\n\n| Year | Andaman and Nicobar Islands | Assam | Gujarat | Mizoram | Uttar Pradesh | West Bengal |\n|---|---|---|---|---|---|---|\n| 2016 | 16 | 6 | 16.5 | 20 | 16.15 | 9.47 |\n| 2017 | 12 | 12 | 14.75 | 20 | 16.97 | 11.65 |\n| 2018 | 12 | 12 | 14.75 | 22 | 16.18 | 11.63 |\n| 2019 | 12 | 12 | 14.75 | 22 | 18.24 | 11.43 |\n| 2020 | 13.88 | 12 | 13 | 20 | 18.96 | 11.11 |\n| 2021 | 18.22 | 15 | 14.45 | 22 | 20.63 | 12.79 |\n| 2022 | 18.73 | 14 | 14.28 | 25 | 21.3 | 16.14 |\n| 2023 | 20.63 | 12.02 | 14.54 | 27.65 | 25.39 | 18.43 |\n| 2024 | 19.73 | 13.72 | 14.8 | 29.03 | 26.9 | 21.66 |\n| 2025 | 20.99 | 12.35 | 19.2 | 29.8 | 24.81 | 23.99 |\n\nValues may be rounded to the nearest counting number.",
+    "setLabel": "FiO 5.3 Q9",
+    "stem": "Choose data from any 3 states you find interesting and present it through a line graph using an appropriate scale.",
+    "solution": "Take Mizoram, Uttar Pradesh and West Bengal.\nRounded prices for 2016 to 2025:\nMizoram: 20, 20, 22, 22, 20, 22, 25, 28, 29, 30\nUttar Pradesh: 16, 17, 16, 18, 19, 21, 21, 25, 27, 25\nWest Bengal: 9, 12, 12, 11, 11, 13, 16, 18, 22, 24\nPut the years on the horizontal line and price on the vertical line, from 0 to 35 in steps of 5.\nPlot each state in its own colour, join the points in order and add a key.\n**Answer:** Three rising lines, with Mizoram on top. Any three states are fine."
+  },
+  {
+    "ref": "FiO 5.3 Q9 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "Retail price (in ₹) of iodised salt in January in a few states:\n\n| Year | Andaman and Nicobar Islands | Assam | Gujarat | Mizoram | Uttar Pradesh | West Bengal |\n|---|---|---|---|---|---|---|\n| 2016 | 16 | 6 | 16.5 | 20 | 16.15 | 9.47 |\n| 2017 | 12 | 12 | 14.75 | 20 | 16.97 | 11.65 |\n| 2018 | 12 | 12 | 14.75 | 22 | 16.18 | 11.63 |\n| 2019 | 12 | 12 | 14.75 | 22 | 18.24 | 11.43 |\n| 2020 | 13.88 | 12 | 13 | 20 | 18.96 | 11.11 |\n| 2021 | 18.22 | 15 | 14.45 | 22 | 20.63 | 12.79 |\n| 2022 | 18.73 | 14 | 14.28 | 25 | 21.3 | 16.14 |\n| 2023 | 20.63 | 12.02 | 14.54 | 27.65 | 25.39 | 18.43 |\n| 2024 | 19.73 | 13.72 | 14.8 | 29.03 | 26.9 | 21.66 |\n| 2025 | 20.99 | 12.35 | 19.2 | 29.8 | 24.81 | 23.99 |\n\nValues may be rounded to the nearest counting number.",
+    "setLabel": "FiO 5.3 Q9",
+    "stem": "What do you find interesting in this data? Share your observations.",
+    "solution": "Most states paid more in 2025 than in 2016.\nMizoram had the highest price in every year.\nAssam started very low at ₹6 and doubled to ₹12 in one year.\nWest Bengal's price rose from about ₹9 to about ₹24.\nGujarat stayed almost flat till 2024 and then jumped in 2025.\n**Answer:** Salt prices mostly rose, but by very different amounts in different states."
+  },
+  {
+    "ref": "FiO 5.3 Q9 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "Retail price (in ₹) of iodised salt in January in a few states:\n\n| Year | Andaman and Nicobar Islands | Assam | Gujarat | Mizoram | Uttar Pradesh | West Bengal |\n|---|---|---|---|---|---|---|\n| 2016 | 16 | 6 | 16.5 | 20 | 16.15 | 9.47 |\n| 2017 | 12 | 12 | 14.75 | 20 | 16.97 | 11.65 |\n| 2018 | 12 | 12 | 14.75 | 22 | 16.18 | 11.63 |\n| 2019 | 12 | 12 | 14.75 | 22 | 18.24 | 11.43 |\n| 2020 | 13.88 | 12 | 13 | 20 | 18.96 | 11.11 |\n| 2021 | 18.22 | 15 | 14.45 | 22 | 20.63 | 12.79 |\n| 2022 | 18.73 | 14 | 14.28 | 25 | 21.3 | 16.14 |\n| 2023 | 20.63 | 12.02 | 14.54 | 27.65 | 25.39 | 18.43 |\n| 2024 | 19.73 | 13.72 | 14.8 | 29.03 | 26.9 | 21.66 |\n| 2025 | 20.99 | 12.35 | 19.2 | 29.8 | 24.81 | 23.99 |\n\nValues may be rounded to the nearest counting number.",
+    "setLabel": "FiO 5.3 Q9",
+    "stem": "Compare the price variation in Gujarat and Uttar Pradesh.",
+    "solution": "Look at the lowest and highest prices.\nGujarat: from ₹13 to ₹19.20. It stayed between about ₹13 and ₹17 till 2024, then jumped in 2025.\nUttar Pradesh: from ₹16.15 to ₹26.90. It rose almost every year till 2024, then fell a little in 2025.\n**Answer:** Prices varied more in Uttar Pradesh (a range of ₹10.75) than in Gujarat (a range of ₹6.20)."
+  },
+  {
+    "ref": "FiO 5.3 Q9 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "context": "Retail price (in ₹) of iodised salt in January in a few states:\n\n| Year | Andaman and Nicobar Islands | Assam | Gujarat | Mizoram | Uttar Pradesh | West Bengal |\n|---|---|---|---|---|---|---|\n| 2016 | 16 | 6 | 16.5 | 20 | 16.15 | 9.47 |\n| 2017 | 12 | 12 | 14.75 | 20 | 16.97 | 11.65 |\n| 2018 | 12 | 12 | 14.75 | 22 | 16.18 | 11.63 |\n| 2019 | 12 | 12 | 14.75 | 22 | 18.24 | 11.43 |\n| 2020 | 13.88 | 12 | 13 | 20 | 18.96 | 11.11 |\n| 2021 | 18.22 | 15 | 14.45 | 22 | 20.63 | 12.79 |\n| 2022 | 18.73 | 14 | 14.28 | 25 | 21.3 | 16.14 |\n| 2023 | 20.63 | 12.02 | 14.54 | 27.65 | 25.39 | 18.43 |\n| 2024 | 19.73 | 13.72 | 14.8 | 29.03 | 26.9 | 21.66 |\n| 2025 | 20.99 | 12.35 | 19.2 | 29.8 | 24.81 | 23.99 |\n\nValues may be rounded to the nearest counting number.",
+    "setLabel": "FiO 5.3 Q9",
+    "stem": "In which state has the price increased the most from 2016 to 2025?",
+    "solution": "Subtract the 2016 price from the 2025 price.\nAndaman and Nicobar: \\(20.99 - 16 = 4.99\\)\nAssam: \\(12.35 - 6 = 6.35\\)\nGujarat: \\(19.2 - 16.5 = 2.7\\)\nMizoram: \\(29.8 - 20 = 9.8\\)\nUttar Pradesh: \\(24.81 - 16.15 = 8.66\\)\nWest Bengal: \\(23.99 - 9.47 = 14.52\\)\n**Answer:** West Bengal, by ₹14.52"
+  },
+  {
+    "ref": "FiO 5.3 Q10",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The graphs show the primary source of energy used for household lighting over time, as a share of households, in rural and urban areas of India.",
+    "stem": "Referring to the graph, which of the following statements are valid? Why?",
+    "options": [
+      {
+        "label": "A",
+        "text": "In 1983, the majority in rural areas used kerosene as a primary lighting source while the majority in urban areas used electricity."
+      },
+      {
+        "label": "B",
+        "text": "The use of kerosene as a primary lighting source has decreased over time in both rural and urban areas."
+      },
+      {
+        "label": "C",
+        "text": "In the year 2000, 10% of the urban households used electricity as a primary lighting source."
+      },
+      {
+        "label": "D",
+        "text": "In 2023, there were no power cuts."
+      }
+    ],
+    "answer": "A, B",
+    "solution": "(i) Valid. In 1983 about 84% of rural households used kerosene, and about 64% of urban households used electricity.\n(ii) Valid. Both kerosene lines keep falling.\n(iii) Not valid. Around 2000 about 90% of urban households used electricity. About 10% used kerosene.\n(iv) Not valid. The graph shows the main source of lighting. It says nothing about power cuts.\n**Answer:** A and B, that is, statements (i) and (ii)."
+  },
+  {
+    "ref": "FiO 5.3 Q11 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "context": "The line graph shows the average daily time spent on hobbies and games by urban and rural children of different ages.",
+    "setLabel": "FiO 5.3 Q11",
+    "stem": "How long do children aged 10 in urban areas spend each day on hobbies and games?",
+    "solution": "Go up from age 10 to the urban (solid) line and read across.\nIt is just above the 2 hour mark.\n**Answer:** About 2.1 hours (a little over 2 hours)"
+  },
+  {
+    "ref": "FiO 5.3 Q11 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The line graph shows the average daily time spent on hobbies and games by urban and rural children of different ages.",
+    "setLabel": "FiO 5.3 Q11",
+    "stem": "At what age is the average time spent daily on hobbies and games by rural kids 1.5 hours?\n(a) 8 years (b) 10 years (c) 12 years (d) 14 years (e) 18 years",
+    "solution": "Find 1.5 hours on the vertical line and go across to the rural (dashed) line.\nThen come down to the age line. It is close to 14.\n**Answer:** (d) 14 years"
+  },
+  {
+    "ref": "FiO 5.3 Q11 (iii)(a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The line graph shows the average daily time spent on hobbies and games by urban and rural children of different ages. Are the following statements correct?",
+    "setLabel": "FiO 5.3 Q11",
+    "stem": "The average time spent daily on hobbies and games by kids aged 15 is twice that of kids aged 10.",
+    "solution": "Read the graph at both ages.\nAt 10 years: about 2.1 to 2.4 hours.\nAt 15 years: about 1.1 to 1.3 hours.\nThe 15-year-olds spend less time, only about half.\n**Answer:** Not correct. It is the other way round."
+  },
+  {
+    "ref": "FiO 5.3 Q11 (iii)(b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "HARD",
+    "context": "The line graph shows the average daily time spent on hobbies and games by urban and rural children of different ages. Are the following statements correct?",
+    "setLabel": "FiO 5.3 Q11",
+    "stem": "All rural kids aged 15 spend at least 1 hour on hobbies and games everyday.",
+    "solution": "The graph shows the average time, about 1.3 hours, for rural children aged 15.\nAn average does not tell what each child does.\nSome may spend much less than 1 hour and others much more.\n**Answer:** Not correct. We cannot say this about every child."
+  },
+  {
+    "ref": "FiO 5.3 Q14",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "EASY",
+    "context": "The graphs show the sunrise and sunset times through the year at four places in India: Kibithu and Ghuar Moti (first graph), Srinagar and Kanyakumari (second graph).",
+    "stem": "Observe how the graphs are organised. Are you able to identify which lines indicate the sunrise and which indicate the sunset?",
+    "solution": "The vertical line shows the time of day on a 24-hour clock.\nEach place has two lines.\nThe lower lines lie between about 04:00 and 08:00, which is morning.\nThe upper lines lie between about 16:00 and 20:00, which is evening.\n**Answer:** The lower lines show sunrise and the upper lines show sunset."
+  },
+  {
+    "ref": "FiO 5.3 Q14 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "HARD",
+    "context": "The graphs show the sunrise and sunset times through the year at four places in India: Kibithu and Ghuar Moti (first graph), Srinagar and Kanyakumari (second graph).",
+    "setLabel": "FiO 5.3 Q14",
+    "stem": "At which place does the sun rise the earliest in January? What is the approximate day length at this place in January?",
+    "solution": "Look at the lower lines at January. Kibithu's point is the lowest.\nSunrise is about 05:55 and sunset about 16:25.\nDay length \\(=\\) 16:25 \\(-\\) 05:55 \\(=\\) 10 hours 30 minutes\n**Answer:** Kibithu, with a day of about 10.5 hours."
+  },
+  {
+    "ref": "FiO 5.3 Q14 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "HARD",
+    "context": "The graphs show the sunrise and sunset times through the year at four places in India: Kibithu and Ghuar Moti (first graph), Srinagar and Kanyakumari (second graph).",
+    "setLabel": "FiO 5.3 Q14",
+    "stem": "Which place has the longest day length over the year?",
+    "solution": "Day length is the gap between a place's two lines. Look for the widest gap.\nSrinagar in June: about 05:20 to 19:40, which is about 14.4 hours.\nKibithu in June is about 14 hours, Ghuar Moti about 13.6 hours and Kanyakumari about 12.6 hours.\n**Answer:** Srinagar has the longest day, in June."
+  },
+  {
+    "ref": "FiO 5.3 Q14 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The graphs show the sunrise and sunset times through the year at four places in India: Kibithu and Ghuar Moti (first graph), Srinagar and Kanyakumari (second graph).",
+    "setLabel": "FiO 5.3 Q14",
+    "stem": "Share your observations. What do you find interesting? What are you curious to find out?",
+    "solution": "Days are longest around June and shortest around December.\nSrinagar, in the north, changes the most. Kanyakumari, in the far south, hardly changes.\nKibithu, in the far east, sees the sun rise and set much earlier than Ghuar Moti in the far west, by about 2 hours.\nOne thing to find out: why does India use one clock time for both east and west?\n**Answer:** Day length changes more in the north than in the south, and the east gets sunrise earlier than the west."
+  },
+  {
+    "ref": "FiO 5.3 Q15 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "HARD",
+    "context": "The graph shows the moonrise and moonset times on each date of a month (31 days).",
+    "setLabel": "FiO 5.3 Q15",
+    "stem": "Find out on what dates amavasya (new moon) and purnima (full moon) were in this month.",
+    "solution": "On purnima the full moon rises near sunset (about 18:00) and sets near sunrise (about 06:00).\nOn the graph this happens around the 13th.\nOn amavasya the moon rises and sets with the sun: it rises about 06:00 and sets about 18:00.\nOn the graph this happens around the 28th.\nThe two are about 15 days apart, as expected.\n**Answer:** Purnima is about the 13th and amavasya about the 28th. A day either way is fine."
+  },
+  {
+    "ref": "FiO 5.3 Q15 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Line Graphs",
+    "difficulty": "MODERATE",
+    "context": "The graph shows the moonrise and moonset times on each date of a month (31 days).",
+    "setLabel": "FiO 5.3 Q15",
+    "stem": "What do you notice? What do you wonder?",
+    "solution": "The moon rises later each day, by about 50 minutes on average.\nIt sets later each day too.\nOn some days there is no moonrise (the 21st) or no moonset (the 6th), because the time has moved past midnight.\nOne thing to wonder: why does the moon rise later each day while sunrise hardly changes?\n**Answer:** Moonrise and moonset shift by under an hour or so every day, unlike the sun's timings."
+  }
+]

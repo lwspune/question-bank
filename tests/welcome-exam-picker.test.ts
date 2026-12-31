@@ -35,7 +35,7 @@ describe("WELCOME_SHORTLISTS", () => {
   });
 
   it("puts board exams only in the board row, and only the class's own boards", () => {
-    const std: Record<Stage, number[]> = { "class-9-10": [9, 10], "class-11": [11], "class-12": [12], dropper: [], college: [] };
+    const std: Record<Stage, number[]> = { "class-9-10": [6, 7, 8, 9, 10], "class-11": [11], "class-12": [12], dropper: [], college: [] };
     for (const stage of STAGES) {
       const { boards, exams } = WELCOME_SHORTLISTS[stage];
       for (const slug of boards) {

@@ -98,13 +98,13 @@ describe("examChipsForStage", () => {
     expect(values(shown)).toEqual(expect.arrayContaining(["nda", "jee-mains", "mht-cet", "neet"]));
   });
 
-  it("Class 9-10: all its boards in the Board exam row, each with its class (9 and 10 share one answer)", () => {
+  it("Class 4-10: all its boards in the Board exam row, each with its class (6 to 10 share one answer)", () => {
     const { shown } = examChipsForStage("class-9-10", [], EXAM_REGISTRY);
     const boards = shown.filter((c) => c.group === "Board exam");
-    expect(values(boards).sort()).toEqual(["bihar-10", "cbse-10", "icse-10", "karnataka-10", "mh-sb-9", "mh-ssc-10", "mp-10", "rajasthan-10", "up-board-10"]);
-    expect(boards.every((c) => /Class (9|10)/.test(c.label))).toBe(true);
+    expect(values(boards).sort()).toEqual(["bihar-10", "cbse-10", "cbse-6", "cbse-7", "cbse-8", "cbse-9", "icse-10", "karnataka-10", "mh-sb-9", "mh-ssc-10", "mp-10", "rajasthan-10", "up-board-10"]);
+    expect(boards.every((c) => /Class (6|7|8|9|10)/.test(c.label))).toBe(true);
     // By board, then class: Bihar (2026-12-07), CBSE, CISCE, Karnataka (2026-12-08), Maharashtra Class 9 before 10, MP and Rajasthan (2026-12-07), then UP (2026-11-17).
-    expect(values(boards)).toEqual(["bihar-10", "cbse-10", "icse-10", "karnataka-10", "mh-sb-9", "mh-ssc-10", "mp-10", "rajasthan-10", "up-board-10"]);
+    expect(values(boards)).toEqual(["bihar-10", "cbse-6", "cbse-7", "cbse-8", "cbse-9", "cbse-10", "icse-10", "karnataka-10", "mh-sb-9", "mh-ssc-10", "mp-10", "rajasthan-10", "up-board-10"]);
     expect(boards.find((c) => c.value === "mh-ssc-10")?.label).toBe("Maharashtra Class 10 (SSC)");
     // CBSE Class 10 used to sit alone in the entrance-exam row.
     expect(shown.filter((c) => !c.group).map((c) => c.value)).not.toContain("cbse-10");

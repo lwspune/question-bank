@@ -1,0 +1,865 @@
+[
+  {
+    "ref": "IT p.148 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "EASY",
+    "stem": "How many different ways can you divide a square into 4 parts of equal area?",
+    "solution": "Start with a square cut into 4 equal small squares.\nNow change the shape of one edge: push a bump into one part and take the same bump away from its neighbour.\nDo this in the same way for all 4 parts. Each part loses as much as it gains, so the areas stay equal.\nThe bump can have any size and any shape.\n**Answer:** There are infinitely many ways."
+  },
+  {
+    "ref": "IT p.148 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "EASY",
+    "stem": "Try to think of different creative ways to divide a square into 4 parts of equal area.",
+    "solution": "Here are some ways.\n1. Draw 3 equally spaced lines parallel to one side. You get 4 equal strips.\n2. Draw both diagonals. You get 4 identical triangles.\n3. Join the midpoints of opposite sides. You get 4 small squares.\n4. Draw any line from the centre to the boundary, even a zigzag one. Turn it through \\(90^\\circ\\), \\(180^\\circ\\) and \\(270^\\circ\\) about the centre. The 4 lines cut the square into 4 identical pieces.\n**Answer:** Any of these gives 4 parts of equal area, and many other designs are possible."
+  },
+  {
+    "ref": "IT p.149 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "EASY",
+    "context": "One rectangle has sides 7 cm and 4 cm. Another rectangle has sides 8 cm and 3 cm.",
+    "stem": "Which of these rectangles requires more rangoli powder to be coloured, if the colouring is done evenly?",
+    "solution": "The powder needed depends on the area. Area of a rectangle = length × width.\nFirst rectangle: \\(7 \\times 4 = 28 \\text{ cm}^2\\).\nSecond rectangle: \\(8 \\times 3 = 24 \\text{ cm}^2\\).\n**Answer:** The rectangle with sides 7 cm and 4 cm needs more powder."
+  },
+  {
+    "ref": "IT p.150 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "EASY",
+    "context": "A rectangle has sides 7 cm and 4 cm. One of its diagonals is drawn, which makes two triangles.",
+    "stem": "What is the area of each triangle in this rectangle?",
+    "solution": "A diagonal cuts a rectangle into two congruent triangles. So each triangle is half the rectangle.\nArea of rectangle \\(= 7 \\times 4 = 28 \\text{ cm}^2\\).\nArea of each triangle \\(= \\frac{1}{2} \\times 28 = 14 \\text{ cm}^2\\).\n**Answer:** 14 cm²"
+  },
+  {
+    "ref": "IT p.150 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area and Perimeter",
+    "difficulty": "MODERATE",
+    "stem": "Why do we count the number of unit squares to assign measures for area? Couldn't we have just used the perimeter of a region, i.e., the length of its boundary as a measure of its area?",
+    "solution": "Area tells how much surface a region covers. Unit squares fill that surface, so counting them measures it.\nPerimeter measures only the length of the boundary, not what is inside.\nFor example, a 6 by 2 rectangle and a 4 by 4 square both have perimeter 16 units.\nBut their areas are 12 and 16 square units.\n**Answer:** No. Perimeter cannot measure area, because regions with the same perimeter can have different areas."
+  },
+  {
+    "ref": "IT p.150 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area and Perimeter",
+    "difficulty": "MODERATE",
+    "stem": "If two regions have the same perimeter, can't we conclude that they have the same area? Or, if one region has a larger perimeter than another region, can't we conclude that it also has a larger area?",
+    "solution": "One example against a statement is enough to show it is not always true.\nSame perimeter: a 4 by 4 square and a 6 by 2 rectangle both have perimeter 16. Their areas are 16 and 12.\nLarger perimeter: a 10 by 1 rectangle has perimeter 22 but area 10. A 4 by 4 square has perimeter 16 but area 16.\n**Answer:** No, we cannot conclude either of these."
+  },
+  {
+    "ref": "IT p.150 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area and Perimeter",
+    "difficulty": "MODERATE",
+    "context": "We can find two regions, Region 1 and Region 2, such that the perimeter of Region 1 is more than the perimeter of Region 2, but the area of Region 1 is less than the area of Region 2.",
+    "setLabel": "IT p.150 Q4",
+    "stem": "Find two rectangles that are examples of such regions. If needed, use a grid paper for this.",
+    "solution": "A long thin rectangle has a big perimeter but a small area.\nRegion 1: 10 by 1. Perimeter \\(= 2(10+1) = 22\\) units, area \\(= 10\\) sq. units.\nRegion 2: 4 by 4. Perimeter \\(= 4 \\times 4 = 16\\) units, area \\(= 16\\) sq. units.\n**Answer:** A 10 by 1 rectangle and a 4 by 4 square. Other pairs also work."
+  },
+  {
+    "ref": "IT p.150 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area and Perimeter",
+    "difficulty": "MODERATE",
+    "context": "We can find two regions, Region 1 and Region 2, such that the perimeter of Region 1 is more than the perimeter of Region 2, but the area of Region 1 is less than the area of Region 2.",
+    "setLabel": "IT p.150 Q4",
+    "stem": "Also give an example of two regions of other shapes, where the region with the larger perimeter has the smaller area! This property should be visually clear in your example.",
+    "solution": "Cutting a deep narrow slot into a shape takes away area but adds boundary.\nRegion 2: a square of side 5 units. Area \\(= 25\\) sq. units, perimeter \\(= 20\\) units.\nRegion 1: the same square with a slot 1 unit wide and 4 units deep cut in from the middle of the top side.\nArea \\(= 25 - 4 = 21\\) sq. units.\nThe two long sides of the slot add \\(4 + 4 = 8\\) units, so the perimeter is \\(28\\) units.\n**Answer:** The slotted square has a larger perimeter (28) but a smaller area (21) than the full square (20 and 25)."
+  },
+  {
+    "ref": "FiO 7.1 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "MODERATE",
+    "context": "Identify the missing sidelengths. The figure is made of rectangles.",
+    "setLabel": "FiO 7.1 Q1",
+    "stem": "Find the side marked ? in the figure.",
+    "solution": "Use: side = area ÷ other side, one rectangle at a time.\n21 in² rectangle: height \\(= 21 \\div 7 = 3\\) in.\n28 in² rectangle: height \\(= 4 + 3 = 7\\) in, so width \\(= 28 \\div 7 = 4\\) in.\n35 in² rectangle: width \\(= 3 + 4 = 7\\) in, so height \\(= 35 \\div 7 = 5\\) in.\n14 in² rectangle: height \\(= 5 + 2 = 7\\) in, so width \\(= 14 \\div 7 = 2\\) in.\n**Answer:** ? = 2 in"
+  },
+  {
+    "ref": "FiO 7.1 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "HARD",
+    "context": "Identify the missing sidelengths. The figure is made of rectangles.",
+    "setLabel": "FiO 7.1 Q1",
+    "stem": "Find the three sides marked ? in the figure. The rectangle with the thick boundary has area 50 m².",
+    "solution": "Use: side = area ÷ other side.\nTop left rectangle: width \\(= 29 \\div 4 = 7.25\\) m.\nTop right rectangle: width \\(= 11 \\div 4 = 2.75\\) m.\nLower part of the thick rectangle: area \\(= 50 - 29 = 21 \\text{ m}^2\\).\nIts height \\(= 21 \\div 7.25 = \\frac{84}{29}\\) m, which is about 2.9 m.\n**Answer:** 7.25 m, 2.75 m and \\(\\frac{84}{29}\\) m (about 2.9 m)"
+  },
+  {
+    "ref": "FiO 7.1 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "MODERATE",
+    "context": "The figure shows a path (the shaded portion) laid around a rectangular park EFGH. The outer boundary is the rectangle ABCD.",
+    "setLabel": "FiO 7.1 Q2",
+    "stem": "What measurements do you need to find the area of the path? Once you identify the lengths to be measured, assign possible values of your choice to these measurements and find the area of the path. Give a formula for the area.\n[Hint: There is a relation between the areas of EFGH, the path, and ABCD.]",
+    "solution": "Path = outer rectangle minus park.\nMeasure the length and width of ABCD and of EFGH.\n**Formula:** Area of path = AB × BC − EF × FG\nTake AB = 30 m, BC = 20 m, EF = 26 m, FG = 16 m.\nArea \\(= 30 \\times 20 - 26 \\times 16 = 600 - 416 = 184 \\text{ m}^2\\).\n**Answer:** 184 m² for these values. Other values give other areas."
+  },
+  {
+    "ref": "FiO 7.1 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "HARD",
+    "context": "The figure shows a path (the shaded portion) laid around a rectangular park EFGH. The outer boundary is the rectangle ABCD.",
+    "setLabel": "FiO 7.1 Q2",
+    "stem": "If the width of the path along each side is given, can you find its area? If not, what other measurements do you need? Assign values of your choice to these measurements and find the area of the path. Give a formula for the area using these measurements.\n[Hint: Break the path into rectangles.]",
+    "solution": "The width alone is not enough. We also need the length \\(l\\) and breadth \\(b\\) of the park.\nLet the path be \\(w\\) wide on every side. Break it into:\ntwo strips along the length, each \\(l \\times w\\),\ntwo strips along the breadth, each \\(b \\times w\\),\nand four corner squares, each \\(w \\times w\\).\n**Formula:** Area of path \\(= 2lw + 2bw + 4w^2\\)\nTake \\(l = 20\\) m, \\(b = 10\\) m, \\(w = 2\\) m.\nArea \\(= 80 + 40 + 16 = 136 \\text{ m}^2\\).\nCheck: \\(24 \\times 14 - 20 \\times 10 = 336 - 200 = 136\\).\n**Answer:** 136 m² for these values."
+  },
+  {
+    "ref": "FiO 7.1 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "EASY",
+    "context": "The figure shows a path (the shaded portion) laid around a rectangular park EFGH. The outer boundary is the rectangle ABCD.",
+    "setLabel": "FiO 7.1 Q2",
+    "stem": "Does the area of the path change when the outer rectangle is moved while keeping the inner rectangular park EFGH inside it, as shown?",
+    "solution": "Area of path = area of ABCD − area of EFGH.\nMoving the outer rectangle does not change the size of ABCD or of EFGH.\nSo the difference stays the same, even though the path becomes wider on one side and narrower on the other.\n**Answer:** No, the area of the path does not change."
+  },
+  {
+    "ref": "FiO 7.1 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "MODERATE",
+    "stem": "The figure shows a plot with sides 14m and 12m, and with a crosspath. What other measurements do you need to find the area of the crosspath? Once you identify the lengths to be measured, assign some possible values of your choice and find the area of the path. Give a formula for the area based on the measurements you choose.",
+    "solution": "The crosspath is two strips that overlap in a small rectangle in the middle.\nWe need the width of each strip. Let the strip along the 14 m side be \\(a\\) m wide and the strip along the 12 m side be \\(b\\) m wide.\nAdd the two strips and subtract the overlap once.\n**Formula:** Area \\(= 14a + 12b - ab\\)\nTake \\(a = 1\\) and \\(b = 1\\).\nArea \\(= 14 + 12 - 1 = 25 \\text{ m}^2\\).\n**Answer:** 25 m² when both strips are 1 m wide."
+  },
+  {
+    "ref": "FiO 7.1 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "HARD",
+    "stem": "Find the area of the spiral tube shown in the figure. The tube has the same width throughout.\n[Hint: There are different ways of finding the area. Here is one method. Take a bent tube of width 1 shaped like an L, whose two arms measure 5 each along the outer side. What should be the length of a straight tube of width 1 if it is to have the same area as the bent tube?]",
+    "solution": "A bent tube can be unrolled into a straight one. At each bend the two arms share one 1 by 1 square.\nThe L with arms 5 and 5 has area \\(5 + 5 - 1 = 9\\). So the straight tube must be 9 long.\nThe spiral has arms of length 20, 20, 20, 15, 15, 10, 10, 5 and 5.\nTheir total is \\(120\\).\nThere are 8 bends, so 8 squares have been counted twice.\nArea \\(= (120 - 8) \\times 1 = 112\\).\n**Answer:** 112 square units"
+  },
+  {
+    "ref": "FiO 7.1 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "context": "The line drawn from one corner of the square meets the diagonal at its midpoint.",
+    "stem": "In this figure, if the sidelength of the square is doubled, what is the increase in the areas of the regions 1, 2 and 3? Give reasons.",
+    "solution": "Let the side be \\(s\\). The diagonal cuts the square into two halves.\nRegion 3 is one half: \\(\\frac{s^2}{2}\\).\nRegions 1 and 2 share the other half. The marked parts of the diagonal are equal, so the two triangles have equal bases and the same height. Each is \\(\\frac{s^2}{4}\\).\nWhen the side becomes \\(2s\\), every area becomes 4 times as big, because \\((2s)^2 = 4s^2\\).\nSo the increase is 3 times the old area.\n**Answer:** Region 1 increases by \\(\\frac{3s^2}{4}\\), region 2 by \\(\\frac{3s^2}{4}\\) and region 3 by \\(\\frac{3s^2}{2}\\)."
+  },
+  {
+    "ref": "FiO 7.1 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rectangles and Squares",
+    "difficulty": "HARD",
+    "stem": "Divide a square into 4 parts by drawing two perpendicular lines inside the square as shown in the figure. Rearrange the pieces to get a larger square, with a hole inside.",
+    "solution": "Each piece has a right angle where the two cuts cross. Use these four right angles as the corners of the new square.\nCut out the 4 pieces. Without turning any piece, move them like this:\nthe top left piece goes to the bottom right,\nthe top right piece goes to the bottom left,\nthe bottom right piece goes to the top left,\nthe bottom left piece goes to the top right.\nNow push them together so that the cut edges form the outside.\nEach side of the new shape is as long as one whole cut, which is longer than the side of the old square.\nThe old outer edges are now inside, and they leave a small square gap.\n**Answer:** A larger square, with side equal to the length of a cut, and a square hole in the middle."
+  },
+  {
+    "ref": "IT p.153 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "EASY",
+    "stem": "In the given figure, which triangle has a greater area: \\(\\triangle XDC\\) or \\(\\triangle YDC\\), if both the rectangles are identical?",
+    "solution": "Both triangles stand on the base DC and reach the opposite side of the rectangle.\nSo both have base DC and height equal to the width of the rectangle.\nEach is half the area of the rectangle.\n**Answer:** Their areas are equal."
+  },
+  {
+    "ref": "IT p.153 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "stem": "In the given figure, which triangle has a greater area: \\(\\triangle XDC\\) or \\(\\triangle YBC\\), if both the rectangles are identical?",
+    "solution": "\\(\\triangle XDC\\) has base DC and height AD. Its area is \\(\\frac{1}{2} \\times DC \\times AD\\), half the rectangle.\n\\(\\triangle YBC\\) has base BC and height DC, because Y is on the opposite side AD. Its area is \\(\\frac{1}{2} \\times BC \\times DC\\), also half the rectangle.\n**Answer:** Their areas are equal."
+  },
+  {
+    "ref": "IT p.153 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "EASY",
+    "context": "ABCD is a rectangle with AD = 4 and DC = 5. X is a point on AB and XY is perpendicular to DC.",
+    "stem": "Find the area of \\(\\triangle XDC\\).",
+    "solution": "The base is DC = 5. The height XY is equal to AD = 4.\nArea \\(= \\frac{1}{2} \\times 5 \\times 4 = 10\\).\n**Answer:** 10 square units"
+  },
+  {
+    "ref": "IT p.153 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "EASY",
+    "stem": "To find the area of a triangle, what measurements do we need?",
+    "solution": "A triangle fills half of the rectangle drawn around it on one of its sides.\nThe sides of that rectangle are the base of the triangle and its height.\n**Answer:** We need one side (the base) and the height drawn to that side."
+  },
+  {
+    "ref": "IT p.155 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "context": "In triangle ABC, AX is perpendicular to BC and BY is perpendicular to AC. AX = 3, BC = 5 and AC = 4 units.",
+    "stem": "Find BY.",
+    "solution": "Write the area of the triangle in two ways.\nWith base BC and height AX: \\(\\frac{1}{2} \\times 3 \\times 5 = \\frac{15}{2}\\).\nWith base AC and height BY: \\(\\frac{1}{2} \\times 4 \\times BY = 2\\,BY\\).\nSo \\(2\\,BY = \\frac{15}{2}\\), which gives \\(BY = \\frac{15}{4}\\).\n**Answer:** BY = 3.75 units"
+  },
+  {
+    "ref": "IT p.155 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "stem": "Are the 4 triangles obtained by drawing the diagonals of a rectangle (regions 1 to 4 in the figure) of equal areas?",
+    "solution": "The diagonals of a rectangle bisect each other, so OB = OD.\nTake triangles 1 (AOD) and 2 (AOB). Their bases OD and OB lie on the same line and are equal.\nBoth have the same height, the perpendicular from A to BD.\nSo triangles 1 and 2 have equal areas. The same reasoning works for every pair of neighbours.\n**Answer:** Yes, all 4 triangles have equal areas, although they are not all congruent."
+  },
+  {
+    "ref": "IT p.156 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "EASY",
+    "context": "Line \\(l\\) is parallel to BC. Consider the different triangles that have BC as their base, with their third vertex lying anywhere on \\(l\\).",
+    "setLabel": "IT p.156 Q1",
+    "stem": "Which of these triangles has the maximum area, and which has the minimum area?",
+    "solution": "All the triangles have the same base BC.\nTheir height is the distance between the parallel lines, which is the same everywhere.\n**Answer:** All of them have the same area. None is larger or smaller."
+  },
+  {
+    "ref": "IT p.156 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "HARD",
+    "context": "Line \\(l\\) is parallel to BC. Consider the different triangles that have BC as their base, with their third vertex lying anywhere on \\(l\\).",
+    "setLabel": "IT p.156 Q1",
+    "stem": "Which of these triangles has the maximum perimeter, and which has the minimum perimeter?",
+    "solution": "BC is the same in all of them, so compare the sum of the other two sides, BA + AC.\nReflect C in the line \\(l\\) to get C'. Then AC = AC', so BA + AC = BA + AC'.\nThe shortest path from B to C' is a straight line. So A should be where BC' crosses \\(l\\).\nThis point is exactly above the midpoint of BC.\nAs A moves farther along \\(l\\), both sides keep getting longer without any limit.\n**Answer:** The minimum perimeter is for the isosceles triangle with AB = AC. There is no maximum."
+  },
+  {
+    "ref": "IT p.157 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "HARD",
+    "context": "Line \\(l\\) is parallel to BC. B' and C' are the reflections of B and C in \\(l\\). A is the point where the straight line BC' crosses \\(l\\).",
+    "stem": "Analyse whether A lies on the perpendicular bisector of BC.",
+    "solution": "Let X and Y be the points where BB' and CC' cross \\(l\\).\nSince \\(l\\) is parallel to BC, XB = YC. Reflection gives YC = YC', so XB = YC'.\nIn triangles AXB and AYC': XB = YC', \\(\\angle X = \\angle Y = 90^\\circ\\), and the angles at A are vertically opposite.\nSo the triangles are congruent and AX = AY.\nA is midway between BB' and CC', so it is directly above the midpoint of BC.\n**Answer:** Yes, A lies on the perpendicular bisector of BC, so AB = AC."
+  },
+  {
+    "ref": "FiO 7.2 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "EASY",
+    "context": "Find the areas of the following triangles:",
+    "setLabel": "FiO 7.2 Q1",
+    "stem": "Triangle ABC in the figure.",
+    "solution": "Area \\(= \\frac{1}{2} \\times\\) base \\(\\times\\) height.\nBase BC = 4 cm, height AE = 3 cm.\nArea \\(= \\frac{1}{2} \\times 4 \\times 3 = 6\\).\n**Answer:** 6 cm²"
+  },
+  {
+    "ref": "FiO 7.2 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "EASY",
+    "context": "Find the areas of the following triangles:",
+    "setLabel": "FiO 7.2 Q1",
+    "stem": "Triangle DEF in the figure.",
+    "solution": "Take EF as the base. The height to it is DN.\nArea \\(= \\frac{1}{2} \\times 5 \\times 3.2 = 8\\).\n**Answer:** 8 cm²"
+  },
+  {
+    "ref": "FiO 7.2 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "EASY",
+    "context": "Find the areas of the following triangles:",
+    "setLabel": "FiO 7.2 Q1",
+    "stem": "Triangle NAT in the figure.",
+    "solution": "The angle at A is a right angle, so AT is the base and AN is the height.\nArea \\(= \\frac{1}{2} \\times 3 \\times 4 = 6\\).\n**Answer:** 6 cm²"
+  },
+  {
+    "ref": "FiO 7.2 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "context": "In triangle ABC, BC = 6 units and AC = 8 units. AX, the altitude from A to line CB produced, is 4 units. BY is perpendicular to AC.",
+    "stem": "Find the length of the altitude BY.",
+    "solution": "Write the area of triangle ABC in two ways.\nWith base BC and height AX: \\(\\frac{1}{2} \\times 6 \\times 4 = 12\\).\nWith base AC and height BY: \\(\\frac{1}{2} \\times 8 \\times BY = 4\\,BY\\).\nSo \\(4\\,BY = 12\\).\n**Answer:** BY = 3 units"
+  },
+  {
+    "ref": "FiO 7.2 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "stem": "Find the area of \\(\\triangle SUB\\), given that it is isosceles, SE is perpendicular to UB, and the area of \\(\\triangle SEB\\) is 24 sq. units.",
+    "solution": "SU = SB, so the height SE cuts the base UB into two equal parts.\nTriangles SEU and SEB have equal bases and the same height. So their areas are equal.\nArea of SUB \\(= 24 + 24 = 48\\).\n**Answer:** 48 sq. units"
+  },
+  {
+    "ref": "FiO 7.2 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "stem": "[Śulba-Sūtras] Give a method to transform a rectangle into a triangle of equal area.",
+    "solution": "A triangle with the same base needs double the height.\n1. Take rectangle ABCD with base DC.\n2. Extend DA upwards to E so that AE = DA.\n3. Join E to C.\nTriangle EDC has area \\(\\frac{1}{2} \\times DC \\times (2 \\times AD) = DC \\times AD\\).\n**Answer:** Triangle EDC has the same area as the rectangle."
+  },
+  {
+    "ref": "FiO 7.2 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "stem": "[Śulba-Sūtras] Give a method to transform a triangle into a rectangle of equal area.",
+    "solution": "A rectangle with the same base needs half the height.\n1. Take triangle ABC with base BC and draw its height AD.\n2. Mark the midpoint of AD and draw a line through it parallel to BC.\n3. Draw perpendiculars to BC at B and at C up to this line.\nThe rectangle has area \\(BC \\times \\frac{AD}{2} = \\frac{1}{2} \\times BC \\times AD\\).\n**Answer:** This rectangle has the same area as the triangle."
+  },
+  {
+    "ref": "FiO 7.2 Q6 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "MODERATE",
+    "context": "ABCD, BCEF, and BFGH are identical squares.",
+    "setLabel": "FiO 7.2 Q6",
+    "stem": "If the area of the red region is 49 sq. units, then what is the area of the blue region?",
+    "solution": "Let each side be \\(s\\). The red region is triangle DCH, with base DC = \\(s\\) and height CH = \\(2s\\).\nRed area \\(= \\frac{1}{2} \\times s \\times 2s = s^2 = 49\\), so \\(s = 7\\).\nLine DH crosses AB at its midpoint, because at half the height CH it has moved half of DC.\nBlue area \\(= \\frac{1}{2} \\times \\frac{7}{2} \\times 7 = \\frac{49}{4}\\).\n**Answer:** 12.25 sq. units"
+  },
+  {
+    "ref": "FiO 7.2 Q6 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "HARD",
+    "context": "ABCD, BCEF, and BFGH are identical squares.",
+    "setLabel": "FiO 7.2 Q6",
+    "stem": "In another version of this figure, if the total area enclosed by the blue and red regions is 180 sq. units, then what is the area of each square?",
+    "solution": "Let each side be \\(s\\). Red area is \\(s^2\\). Blue area is \\(\\frac{s^2}{4}\\).\nTogether: \\(s^2 + \\frac{s^2}{4} = \\frac{5s^2}{4} = 180\\).\nSo \\(s^2 = 180 \\times \\frac{4}{5} = 144\\).\nCheck: \\(144 + 36 = 180\\).\n**Answer:** Each square has area 144 sq. units."
+  },
+  {
+    "ref": "FiO 7.2 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "HARD",
+    "stem": "If M and N are the midpoints of XY and XZ, what fraction of the area of \\(\\triangle XYZ\\) is the area of \\(\\triangle XMN\\)? [Hint: Join NY]",
+    "solution": "A line from a vertex to the midpoint of the opposite side halves a triangle.\nJoin NY. N is the midpoint of XZ, so triangle XYN is \\(\\frac{1}{2}\\) of XYZ.\nM is the midpoint of XY, so triangle XMN is \\(\\frac{1}{2}\\) of XYN.\n\\(\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}\\).\n**Answer:** One fourth"
+  },
+  {
+    "ref": "FiO 7.2 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Triangles",
+    "difficulty": "HARD",
+    "stem": "Gopal needs to carry water from the river to his water tank. He starts from his house. What is the shortest path he can take from his house to the river and then to the water tank? Roughly recreate the map in your notebook and trace the shortest path.",
+    "solution": "Use a mirror image. The river bank nearer to the house is the mirror line.\n1. Reflect the water tank T in this bank to get the point T'.\n2. Join the house H to T' with a straight line.\n3. Mark the point P where this line meets the bank.\nSince PT = PT', the path H to P to T is as long as the straight line HT'.\n**Answer:** Gopal should walk straight from his house to P, then straight from P to the tank."
+  },
+  {
+    "ref": "IT p.159 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Polygons and Quadrilaterals",
+    "difficulty": "EASY",
+    "stem": "How do we find the area of a quadrilateral ABCD? What measurements do we need for this?",
+    "solution": "Cut it into triangles.\nJoin the diagonal BD. This gives triangles ABD and CBD.\nWe need the length of BD and the heights from A and from C to BD.\n**Answer:** Area of ABCD \\(= \\frac{1}{2} \\times BD \\times\\) (height from A + height from C)."
+  },
+  {
+    "ref": "IT p.159 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Polygons and Quadrilaterals",
+    "difficulty": "EASY",
+    "stem": "How do we find the area of a pentagon?",
+    "solution": "Cut it into triangles.\nFrom one corner, draw the two diagonals. This gives 3 triangles.\nFor each triangle, measure a base and the height to it.\n**Answer:** Add the areas of the 3 triangles."
+  },
+  {
+    "ref": "IT p.159 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Polygons and Quadrilaterals",
+    "difficulty": "EASY",
+    "stem": "Can any polygon be divided into triangles?",
+    "solution": "Draw diagonals that stay inside the polygon and do not cross each other.\nIn a polygon that bulges outward, all diagonals from one corner do this. A polygon with \\(n\\) sides gives \\(n - 2\\) triangles.\nA polygon that bends inward can also be cut up by choosing suitable diagonals.\n**Answer:** Yes. So knowing the area of a triangle lets us find the area of any polygon."
+  },
+  {
+    "ref": "FiO 7.3 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Polygons and Quadrilaterals",
+    "difficulty": "EASY",
+    "stem": "Find the area of the quadrilateral ABCD given that AC = 22 cm, BM = 3 cm, DN = 3 cm, BM is perpendicular to AC, and DN is perpendicular to AC.",
+    "solution": "AC cuts ABCD into two triangles.\nArea of ABC \\(= \\frac{1}{2} \\times 22 \\times 3 = 33\\).\nArea of ADC \\(= \\frac{1}{2} \\times 22 \\times 3 = 33\\).\nTotal \\(= 66\\).\n**Answer:** 66 cm²"
+  },
+  {
+    "ref": "FiO 7.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Polygons and Quadrilaterals",
+    "difficulty": "MODERATE",
+    "stem": "Find the area of the shaded region given that ABCD is a rectangle.",
+    "solution": "Shaded area = rectangle minus the two white triangles.\nRectangle: \\(18 \\times 10 = 180\\).\nTriangle AEF: \\(\\frac{1}{2} \\times 10 \\times 6 = 30\\).\nTriangle EBC: \\(\\frac{1}{2} \\times 8 \\times 10 = 40\\).\nShaded \\(= 180 - 30 - 40 = 110\\).\n**Answer:** 110 cm²"
+  },
+  {
+    "ref": "FiO 7.3 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Polygons and Quadrilaterals",
+    "difficulty": "MODERATE",
+    "stem": "What measurements would you need to find the area of a regular hexagon?",
+    "solution": "Join the centre to all 6 corners. This gives 6 identical triangles.\nEach triangle has a side of the hexagon as base. Its height is the distance from the centre to that side.\nArea \\(= 6 \\times \\frac{1}{2} \\times\\) side \\(\\times\\) height \\(= 3 \\times\\) side \\(\\times\\) height.\n**Answer:** The side length and the distance from the centre to a side."
+  },
+  {
+    "ref": "FiO 7.3 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Polygons and Quadrilaterals",
+    "difficulty": "MODERATE",
+    "context": "The blue region is made of two triangles. One has the top side of the rectangle as its base, the other has the bottom side, and they meet at one point inside the rectangle.",
+    "stem": "What fraction of the total area of the rectangle is the area of the blue region?",
+    "solution": "The blue region is two triangles with a common top corner inside the rectangle.\nLet the rectangle have length \\(l\\). Let the point be \\(p\\) from the top side and \\(q\\) from the bottom side. Then \\(p + q\\) is the breadth \\(b\\).\nBlue area \\(= \\frac{1}{2}lp + \\frac{1}{2}lq = \\frac{1}{2}l(p+q) = \\frac{1}{2}lb\\).\n**Answer:** One half"
+  },
+  {
+    "ref": "FiO 7.3 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Polygons and Quadrilaterals",
+    "difficulty": "HARD",
+    "stem": "Give a method to obtain a quadrilateral whose area is half that of a given quadrilateral.",
+    "solution": "Join the midpoints of the four sides of quadrilateral ABCD, in order.\nThis cuts off 4 corner triangles.\nA triangle cut off by joining two midpoints is \\(\\frac{1}{4}\\) of the whole triangle.\nCorners B and D: together \\(\\frac{1}{4}\\) of (ABC + ADC) = \\(\\frac{1}{4}\\) of ABCD.\nCorners A and C: together \\(\\frac{1}{4}\\) of (DAB + BCD) = \\(\\frac{1}{4}\\) of ABCD.\nSo the 4 corners make up half of ABCD, and the middle part is the other half.\n**Answer:** The quadrilateral joining the midpoints of the sides has half the area."
+  },
+  {
+    "ref": "IT p.161 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "Give a method to convert a parallelogram into a rectangle of equal area.",
+    "solution": "1. In parallelogram ABCD, draw AX perpendicular to CD.\n2. Cut along AX. You get triangle AXD and trapezium ABCX.\n3. Slide the triangle to the other end so that AD lies on BC.\nThe new shape has all right angles, so it is a rectangle.\n**Answer:** The rectangle has sides AB and AX, and the same area as the parallelogram."
+  },
+  {
+    "ref": "IT p.162 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "Can the area of a parallelogram be determined by taking another side as the base and its corresponding height?",
+    "solution": "Any side of a parallelogram can be turned to the bottom.\nIn parallelogram ABCD, take AD as the base. Draw CZ perpendicular to AD.\nThen area = AD × CZ.\n**Answer:** Yes. Area = any side × the height drawn to that side."
+  },
+  {
+    "ref": "IT p.162 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "In a parallelogram ABCD, CZ is drawn from C perpendicular to AD. Can the parallelogram be cut along CZ and rearranged to form a rectangle?",
+    "solution": "Cut along CZ to remove triangle CZD.\nSlide this triangle so that side DC lies exactly on AB. They are equal and parallel.\nThe shape now has right angles at all corners.\n**Answer:** Yes. It becomes a rectangle with sides AD and CZ."
+  },
+  {
+    "ref": "FiO 7.4 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "EASY",
+    "context": "Observe the parallelograms in the figure.",
+    "setLabel": "FiO 7.4 Q1",
+    "stem": "What can we say about the areas of all these parallelograms?",
+    "solution": "Count squares. Each parallelogram has a base of 5 units and a height of 3 units.\nArea \\(= 5 \\times 3 = 15\\).\n**Answer:** All of them have the same area, 15 square units."
+  },
+  {
+    "ref": "FiO 7.4 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "Observe the parallelograms in the figure.",
+    "setLabel": "FiO 7.4 Q1",
+    "stem": "What can we say about their perimeters? Which figure appears to have the maximum perimeter, and which has the minimum perimeter?",
+    "solution": "All have the same base, 5 units. Only the slanting sides differ.\nThe more a side leans, the longer it is.\n**Answer:** The perimeters are different. (g) leans the most and has the maximum perimeter. (a) leans the least and has the minimum perimeter."
+  },
+  {
+    "ref": "FiO 7.4 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "EASY",
+    "context": "Find the areas of the following parallelograms:",
+    "setLabel": "FiO 7.4 Q2",
+    "stem": "The parallelogram with base 7 cm and height 4 cm.",
+    "solution": "Area = base × height.\n\\(7 \\times 4 = 28\\).\n**Answer:** 28 cm²"
+  },
+  {
+    "ref": "FiO 7.4 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "EASY",
+    "context": "Find the areas of the following parallelograms:",
+    "setLabel": "FiO 7.4 Q2",
+    "stem": "The parallelogram in the figure, with one diagonal drawn.",
+    "solution": "Area = base × height. The diagonal does not change it.\n\\(5 \\times 3 = 15\\).\n**Answer:** 15 cm²"
+  },
+  {
+    "ref": "FiO 7.4 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "Find the areas of the following parallelograms:",
+    "setLabel": "FiO 7.4 Q2",
+    "stem": "The parallelogram with a side of 5 cm and the height of 4.8 cm drawn to it.",
+    "solution": "Take the slanting side of 5 cm as the base. The height to it is 4.8 cm.\n\\(5 \\times 4.8 = 24\\).\n**Answer:** 24 cm²"
+  },
+  {
+    "ref": "FiO 7.4 Q2 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "Find the areas of the following parallelograms:",
+    "setLabel": "FiO 7.4 Q2",
+    "stem": "The parallelogram with a side of 2 cm and the height of 4.4 cm drawn to it.",
+    "solution": "Take the slanting side of 2 cm as the base. The height to it is 4.4 cm.\n\\(2 \\times 4.4 = 8.8\\).\n**Answer:** 8.8 cm²"
+  },
+  {
+    "ref": "FiO 7.4 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "PQRS is a parallelogram with SR = 12 cm and PS = 7.6 cm. QM is perpendicular to SR and QM = 6 cm. QN is perpendicular to PS.",
+    "stem": "Find QN.",
+    "solution": "Find the area using one base, then use it with the other.\nBase SR = 12 cm, height QM = 6 cm. Area \\(= 12 \\times 6 = 72 \\text{ cm}^2\\).\nBase PS = 7.6 cm, height QN. So \\(7.6 \\times QN = 72\\).\n\\(QN = 72 \\div 7.6 = \\frac{180}{19}\\).\n**Answer:** QN = \\(\\frac{180}{19}\\) cm, about 9.47 cm"
+  },
+  {
+    "ref": "FiO 7.4 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "Consider a rectangle and a parallelogram of the same sidelengths: 5 cm and 4 cm. Which has the greater area? [Hint: Imagine constructing them on the same base.]",
+    "solution": "Draw both on the base of 5 cm.\nThe rectangle has height 4 cm, so its area is \\(5 \\times 4 = 20 \\text{ cm}^2\\).\nIn the parallelogram the 4 cm side is slanting. The height is less than the slanting side.\nSo its area is less than 20 cm².\n**Answer:** The rectangle has the greater area."
+  },
+  {
+    "ref": "FiO 7.4 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "Give a method to obtain a rectangle whose area is twice that of a given triangle. What are the different methods that you can think of?",
+    "solution": "A triangle has area \\(\\frac{1}{2}bh\\), so we need a rectangle of area \\(bh\\).\nMethod 1: make a rectangle on the base \\(b\\) with height \\(h\\).\nMethod 2: make two copies of the triangle and join them into a parallelogram. Then cut off an end triangle and move it to the other side to get a rectangle.\nMethod 3: take sides \\(2b\\) and \\(\\frac{h}{2}\\). The area is still \\(bh\\).\n**Answer:** Any of these rectangles has twice the area of the triangle."
+  },
+  {
+    "ref": "FiO 7.4 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "[Śulba-Sūtras] Give a method to obtain a rectangle of the same area as a given triangle.",
+    "solution": "1. Take triangle ABC with the longest side BC as base.\n2. Mark the midpoints P of AB and Q of AC, and join PQ.\n3. Cut along PQ. From the small top triangle draw the height and cut it into two right triangles.\n4. Turn one right triangle about P and the other about Q, so that they fill the gaps at the two ends.\nThe rectangle has base BC and half the height of the triangle.\n**Answer:** Its area is \\(\\frac{1}{2} \\times\\) base \\(\\times\\) height, the same as the triangle."
+  },
+  {
+    "ref": "FiO 7.4 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "context": "ABC is an isosceles triangle with AB = AC, and AD is perpendicular to BC.",
+    "stem": "[Śulba-Sūtras] An isosceles triangle can be converted into a rectangle by dissection in a simpler way. Can you find out how to do it?\n[Hint: Show that triangles \\(\\triangle ADB\\) and \\(\\triangle ADC\\) can be made into halves of a rectangle. Figure out how they should be assembled to get a rectangle. Use cut-outs if necessary.]",
+    "solution": "AD is the height, and it cuts the triangle into two identical right triangles.\n1. Cut along AD.\n2. Turn triangle ADC and fit its slanting side AC along AB, with C at A and A at B.\nThe two right triangles now make a rectangle with sides BD and AD.\n**Answer:** The rectangle has area BD × AD, which equals \\(\\frac{1}{2} \\times BC \\times AD\\)."
+  },
+  {
+    "ref": "FiO 7.4 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "MODERATE",
+    "stem": "[Śulba-Sūtras] Give a method to convert a rectangle into an isosceles triangle by dissection.",
+    "solution": "This is the reverse of turning an isosceles triangle into a rectangle.\n1. Cut the rectangle along a diagonal. You get two identical right triangles.\n2. Turn one over and join them along their equal upright sides, with the right angles together.\nThe two slanting sides are equal, so the new triangle is isosceles.\n**Answer:** The triangle has base twice the width and the same height as the rectangle, so the area is unchanged."
+  },
+  {
+    "ref": "FiO 7.4 Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Parallelograms",
+    "difficulty": "HARD",
+    "stem": "Which has greater area: an equilateral triangle or a square of the same sidelength as the triangle? Which has greater area: two identical equilateral triangles together or a square of the same sidelength as the triangle? Give reasons.",
+    "solution": "Let the side be \\(a\\) and the height of the triangle be \\(h\\).\nThe height is a leg of a right triangle whose longest side is \\(a\\). So \\(h < a\\).\nOne triangle: \\(\\frac{1}{2}ah\\), which is less than \\(a^2\\).\nTwo triangles: \\(ah\\), which is still less than \\(a^2\\).\n**Answer:** The square has the greater area in both cases."
+  },
+  {
+    "ref": "IT p.164 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "HARD",
+    "stem": "Give a method to transform a rhombus into a rectangle of the same area by dissection.",
+    "solution": "The diagonals of a rhombus bisect each other at right angles.\n1. Cut the rhombus ABCD along both diagonals. You get 4 identical right triangles.\n2. Join the two top triangles along their slanting sides to make a small rectangle.\n3. Do the same with the two bottom triangles.\n4. Put the two small rectangles one above the other.\n**Answer:** The result is a rectangle with sides AC and half of BD, with the same area as the rhombus."
+  },
+  {
+    "ref": "IT p.165 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "ABCD is a rhombus whose diagonals AC and BD meet at O.",
+    "stem": "The area of rhombus ABCD can also be determined by finding the areas of \\(\\triangle ADB\\) and \\(\\triangle CDB\\). What formula does this give us? Simplify the expression to show that we get the same formula for the area of a rhombus in terms of its diagonals.",
+    "solution": "The diagonals meet at O at right angles.\nArea of ADB \\(= \\frac{1}{2} \\times AO \\times BD\\).\nArea of CDB \\(= \\frac{1}{2} \\times CO \\times BD\\).\nAdding: \\(\\frac{1}{2} \\times BD \\times (AO + CO) = \\frac{1}{2} \\times BD \\times AC\\).\n**Answer:** Area of a rhombus \\(= \\frac{1}{2} \\times\\) product of the diagonals."
+  },
+  {
+    "ref": "IT p.166 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "Each small square of the grid has side 1 unit.",
+    "stem": "Find the areas of the following trapeziums by breaking them into figures whose areas can be computed.",
+    "solution": "Break each into a rectangle and triangles. Count the squares for the lengths.\nABCD: rectangle \\(4 \\times 4 = 16\\), triangle \\(\\frac{1}{2} \\times 2 \\times 4 = 4\\). Total \\(20\\).\nPQRS: rectangle \\(6 \\times 3 = 18\\), two triangles \\(\\frac{1}{2} \\times 2 \\times 3 = 3\\) each. Total \\(24\\).\nWXYZ: rectangle \\(5 \\times 4 = 20\\), two triangles \\(\\frac{1}{2} \\times 2 \\times 4 = 4\\) each. Total \\(28\\).\n**Answer:** ABCD = 20, PQRS = 24 and WXYZ = 28 square units."
+  },
+  {
+    "ref": "IT p.167 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "HARD",
+    "context": "ABCD is a trapezium with AB parallel to DC, AB = a, DC = b and height h. Both slanting sides lean the same way, so that the foot F of the perpendicular from A falls outside DC. Show that its area is \\(\\frac{1}{2}h(a+b)\\) by completing this argument.",
+    "stem": "Approach 1 (rectangle and triangles): Area ABCD = Area ABED + Area \\(\\triangle BEC\\), and Area ABED = Area ABEF − Area \\(\\triangle AFD\\). Here BE is perpendicular to DC.",
+    "solution": "Let FD = \\(x\\) and EC = \\(y\\).\nABEF is a rectangle: area \\(ah\\). Triangle AFD: \\(\\frac{1}{2}xh\\).\nSo ABED \\(= ah - \\frac{1}{2}xh\\). Triangle BEC \\(= \\frac{1}{2}yh\\).\nArea ABCD \\(= ah + \\frac{1}{2}h(y - x)\\).\nAlso DE = \\(a - x\\), so \\(b = a - x + y\\), which gives \\(y - x = b - a\\).\nArea \\(= ah + \\frac{1}{2}h(b - a) = \\frac{1}{2}h(a + b)\\).\n**Answer:** The same formula holds."
+  },
+  {
+    "ref": "IT p.167 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "ABCD is a trapezium with AB parallel to DC, AB = a, DC = b and height h. Both slanting sides lean the same way, so that the foot F of the perpendicular from A falls outside DC. Show that its area is \\(\\frac{1}{2}h(a+b)\\) by completing this argument.",
+    "stem": "Approach 2 (parallelogram and triangle): Draw BG parallel to AD, meeting DC at G.",
+    "solution": "ABGD has both pairs of opposite sides parallel, so it is a parallelogram. DG = \\(a\\).\nArea of ABGD \\(= ah\\).\nTriangle BGC has base \\(b - a\\) and height \\(h\\). Area \\(= \\frac{1}{2}h(b - a)\\).\nTotal \\(= ah + \\frac{1}{2}h(b - a) = \\frac{1}{2}h(a + b)\\).\n**Answer:** The area is \\(\\frac{1}{2}h(a+b)\\)."
+  },
+  {
+    "ref": "IT p.167 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "stem": "A trapezium ABCD with AB parallel to DC can be split by drawing BG parallel to AD, which gives a parallelogram and a triangle. Will this approach work for any type of trapezium?",
+    "solution": "Take the shorter parallel side as AB.\nThen DC is longer, so the point G with DG = AB always lies on DC.\nABGD is a parallelogram and BGC is a triangle, whatever the slant of the sides.\nIf the two parallel sides are equal, the triangle has no area and the formula still holds.\n**Answer:** Yes, it works for every trapezium."
+  },
+  {
+    "ref": "FiO 7.5 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "EASY",
+    "stem": "Find the area of a rhombus whose diagonals are 20 cm and 15 cm.",
+    "solution": "Area of a rhombus \\(= \\frac{1}{2} \\times\\) product of the diagonals.\n\\(\\frac{1}{2} \\times 20 \\times 15 = 150\\).\n**Answer:** 150 cm²"
+  },
+  {
+    "ref": "FiO 7.5 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "stem": "Give a method to convert a rectangle into a rhombus of equal area using dissection.",
+    "solution": "Do the rhombus to rectangle cutting backwards.\n1. Cut the rectangle (length \\(l\\), breadth \\(b\\)) into two equal strips, each \\(l\\) by \\(\\frac{b}{2}\\).\n2. Cut each strip along a diagonal. You get 4 identical right triangles.\n3. Place them so that the four right angles meet at one point, with the slanting sides on the outside.\nAll four outer sides are equal, so it is a rhombus with diagonals \\(2l\\) and \\(b\\).\n**Answer:** Its area is \\(\\frac{1}{2} \\times 2l \\times b = lb\\), the same as the rectangle."
+  },
+  {
+    "ref": "FiO 7.5 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "Find the areas of the following figures:",
+    "setLabel": "FiO 7.5 Q3",
+    "stem": "The figure with sides 10 ft and 7 ft, which are parallel to each other.",
+    "solution": "It is a trapezium. The 16 ft line is at right angles to the parallel sides, so it is the height.\nArea \\(= \\frac{1}{2} \\times 16 \\times (10 + 7) = 136\\).\n**Answer:** 136 ft²"
+  },
+  {
+    "ref": "FiO 7.5 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "EASY",
+    "context": "Find the areas of the following figures:",
+    "setLabel": "FiO 7.5 Q3",
+    "stem": "The trapezium with parallel sides 24 m and 36 m.",
+    "solution": "Area \\(= \\frac{1}{2} \\times\\) height \\(\\times\\) sum of the parallel sides.\n\\(\\frac{1}{2} \\times 14 \\times (24 + 36) = 420\\).\n**Answer:** 420 m²"
+  },
+  {
+    "ref": "FiO 7.5 Q3 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "context": "Find the areas of the following figures:",
+    "setLabel": "FiO 7.5 Q3",
+    "stem": "The trapezium with parallel sides 14 in and 6 in.",
+    "solution": "The parallel sides stand upright, so the 10 in line is the height.\nArea \\(= \\frac{1}{2} \\times 10 \\times (14 + 6) = 100\\).\n**Answer:** 100 in²"
+  },
+  {
+    "ref": "FiO 7.5 Q3 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "EASY",
+    "context": "Find the areas of the following figures:",
+    "setLabel": "FiO 7.5 Q3",
+    "stem": "The trapezium with parallel sides 12 ft and 18 ft.",
+    "solution": "Area \\(= \\frac{1}{2} \\times 8 \\times (12 + 18)\\).\n\\(= 4 \\times 30 = 120\\).\n**Answer:** 120 ft²"
+  },
+  {
+    "ref": "FiO 7.5 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "stem": "[Śulba-Sūtras] Give a method to convert an isosceles trapezium to a rectangle using dissection.",
+    "solution": "Let ABCD be the trapezium with the shorter side AB on top.\n1. Draw AF perpendicular to DC.\n2. Cut off the right triangle AFD.\n3. Turn it upside down and fit its side AD along BC.\nSince AD = BC, it fits exactly and all four corners become right angles.\n**Answer:** The rectangle has the same height and length equal to half the sum of the parallel sides."
+  },
+  {
+    "ref": "FiO 7.5 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "HARD",
+    "stem": "Here is one of the ways to convert trapezium ABCD into a rectangle EFGH of equal area. Given the trapezium ABCD, how do we find the vertices of the rectangle EFGH?\n[Hint: If \\(\\triangle AHI \\cong \\triangle DGI\\) and \\(\\triangle BEJ \\cong \\triangle CFJ\\), then the trapezium and rectangle have equal areas.]",
+    "solution": "1. Mark the midpoint I of AD and the midpoint J of BC.\n2. Through I, draw a line perpendicular to DC. It meets DC at G and line AB (extended) at H.\n3. Through J, draw a line perpendicular to DC. It meets DC at F and line AB (extended) at E.\nTriangles AHI and DGI are congruent: AI = DI, the angles at I are vertically opposite, and \\(\\angle H = \\angle G = 90^\\circ\\). The same holds at J.\n**Answer:** E, F, G and H are where the perpendiculars through I and J meet lines AB and DC."
+  },
+  {
+    "ref": "FiO 7.5 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "HARD",
+    "stem": "Using the idea of converting a trapezium into a rectangle of equal area, and vice versa, construct a trapezium of area 144 cm².",
+    "solution": "Start with a rectangle of area 144 cm², say 16 cm by 9 cm.\n1. Draw rectangle EFGH with length HE = 16 cm and height EF = 9 cm.\n2. Mark the midpoints I of GH and J of EF.\n3. Draw a line through I that meets HE at A, 2 cm to the right of H. It meets line GF at D, 2 cm to the left of G.\n4. Draw a line through J that meets HE at B, 2 cm to the left of E. It meets line GF at C, 2 cm to the right of F.\nThen AB = 12 cm and DC = 20 cm.\nCheck: \\(\\frac{1}{2} \\times 9 \\times (12 + 20) = 144\\).\n**Answer:** A trapezium with parallel sides 12 cm and 20 cm and height 9 cm."
+  },
+  {
+    "ref": "FiO 7.5 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "MODERATE",
+    "stem": "A regular hexagon is divided into a trapezium, an equilateral triangle, and a rhombus, as shown. Find the ratio of their areas.",
+    "solution": "A regular hexagon is made of 6 identical equilateral triangles around its centre.\nThe long diagonal cuts off the trapezium, which is half the hexagon: 3 small triangles.\nThe equilateral triangle is 1 small triangle.\nThe rhombus is made of 2 small triangles.\n**Answer:** Trapezium : triangle : rhombus = 3 : 1 : 2"
+  },
+  {
+    "ref": "FiO 7.5 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Area of Rhombuses and Trapeziums",
+    "difficulty": "HARD",
+    "context": "B is the point where the line ZA meets the line WX extended.",
+    "stem": "ZYXW is a trapezium with ZY ∥ WX. A is the midpoint of XY. Show that the area of the trapezium ZYXW is equal to the area of \\(\\triangle ZWB\\).",
+    "solution": "Compare triangles ZYA and BXA.\nAY = AX, since A is the midpoint.\n\\(\\angle ZAY = \\angle BAX\\) (vertically opposite).\n\\(\\angle ZYA = \\angle BXA\\) (alternate angles, as ZY ∥ WB).\nSo the triangles are congruent (ASA) and have equal areas.\nTrapezium ZYXW = ZAXW + ZYA = ZAXW + BXA = triangle ZWB.\n**Answer:** The two areas are equal."
+  },
+  {
+    "ref": "IT p.170 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "EASY",
+    "stem": "The sidelengths of an A4 sheet are 21 cm and 29.7 cm. Find its area.",
+    "solution": "An A4 sheet is a rectangle.\n\\(21 \\times 29.7 = 623.7\\).\n**Answer:** 623.7 cm²"
+  },
+  {
+    "ref": "IT p.170 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "EASY",
+    "context": "Express the following lengths in centimetres. (1 in = 2.54 cm)",
+    "setLabel": "IT p.170 Q2",
+    "stem": "5 in",
+    "solution": "1 in = 2.54 cm, so multiply by 2.54.\n\\(5 \\times 2.54 = 12.7\\).\n**Answer:** 12.7 cm"
+  },
+  {
+    "ref": "IT p.170 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "EASY",
+    "context": "Express the following lengths in centimetres. (1 in = 2.54 cm)",
+    "setLabel": "IT p.170 Q2",
+    "stem": "7.4 in",
+    "solution": "Multiply by 2.54.\n\\(7.4 \\times 2.54 = 18.796\\).\n**Answer:** 18.796 cm"
+  },
+  {
+    "ref": "IT p.170 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "EASY",
+    "context": "Express the following lengths in inches. (1 in = 2.54 cm)",
+    "setLabel": "IT p.170 Q3",
+    "stem": "5.08 cm",
+    "solution": "Every 2.54 cm makes 1 in, so divide by 2.54.\n\\(5.08 \\div 2.54 = 2\\).\n**Answer:** 2 in"
+  },
+  {
+    "ref": "IT p.170 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "EASY",
+    "context": "Express the following lengths in inches. (1 in = 2.54 cm)",
+    "setLabel": "IT p.170 Q3",
+    "stem": "11.43 cm",
+    "solution": "Divide by 2.54.\n\\(11.43 \\div 2.54 = 4.5\\).\n**Answer:** 4.5 in"
+  },
+  {
+    "ref": "IT p.170 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "MODERATE",
+    "stem": "How many \\(\\text{cm}^2\\) is \\(1 \\text{ in}^2\\)?",
+    "solution": "1 in² is a square of side 1 in, and 1 in = 2.54 cm.\n\\(2.54 \\times 2.54 = 6.4516\\).\n**Answer:** 6.4516 cm²"
+  },
+  {
+    "ref": "IT p.171 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "EASY",
+    "stem": "How many \\(\\text{cm}^2\\) is \\(10 \\text{ in}^2\\)?",
+    "solution": "1 in² = 6.4516 cm².\n\\(10 \\times 6.4516 = 64.516\\).\n**Answer:** 64.516 cm²"
+  },
+  {
+    "ref": "IT p.171 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "MODERATE",
+    "stem": "Convert \\(161.29 \\text{ cm}^2\\) to \\(\\text{in}^2\\).",
+    "solution": "Every 6.4516 cm² makes 1 in², so divide.\n\\(161.29 \\div 6.4516 = 25\\).\n**Answer:** 25 in²"
+  },
+  {
+    "ref": "IT p.171 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "EASY",
+    "stem": "How many \\(\\text{in}^2\\) is \\(1 \\text{ ft}^2\\)?",
+    "solution": "1 ft = 12 in.\n\\(12 \\times 12 = 144\\).\n**Answer:** 144 in²"
+  },
+  {
+    "ref": "IT p.171 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Units of Area",
+    "difficulty": "EASY",
+    "stem": "How many \\(\\text{m}^2\\) is a \\(\\text{km}^2\\)?",
+    "solution": "1 km = 1000 m.\n\\(1000 \\times 1000 = 10{,}00{,}000\\).\n**Answer:** 10,00,000 m² (ten lakh)"
+  }
+]

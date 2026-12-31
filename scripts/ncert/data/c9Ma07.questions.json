@@ -1,0 +1,774 @@
+[
+  {
+    "ref": "IT p.156 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Randomness and the Probability Scale",
+    "difficulty": "EASY",
+    "stem": "Such unpredictability can be useful sometimes! For example, in a cricket match, the fact that a coin is tossed to decide which team will bat first is considered to be a fair method. Can you explain why?",
+    "solution": "A fair coin has two outcomes, heads and tails, and both are equally likely.\nSo each captain has the same chance, \\(\\frac{1}{2}\\), of winning the toss.\nNobody can know or control the result before the coin lands.\n\n**Answer:** The toss is fair because it is random and gives both teams an equal chance."
+  },
+  {
+    "ref": "IT p.157 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Randomness and the Probability Scale",
+    "difficulty": "EASY",
+    "stem": "What makes an event like rain random?",
+    "solution": "A random event is one whose result we cannot say for sure in advance.\nRain depends on many things together, such as temperature, humidity, wind and air pressure.\nA small change in any of them can change what happens.\nWe can estimate how likely rain is from past patterns and data, but we cannot be certain.\n\n**Answer:** Rain is random because it depends on many changing factors, so it cannot be predicted with total certainty."
+  },
+  {
+    "ref": "ES 7.1 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Randomness and the Probability Scale",
+    "difficulty": "EASY",
+    "context": "Rank the following event on a scale from 0 (Impossible) to 1 (Certain). Label it: impossible, less likely, equally likely (even chance), more likely or certain. Give a reason for your ranking.",
+    "setLabel": "ES 7.1 Q1",
+    "stem": "The next Monday will come after Sunday.",
+    "solution": "The days of the week always come in the same order.\nMonday always follows Sunday, so this must happen.\n\n**Answer:** Certain, with probability 1."
+  },
+  {
+    "ref": "ES 7.1 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Randomness and the Probability Scale",
+    "difficulty": "EASY",
+    "context": "Rank the following event on a scale from 0 (Impossible) to 1 (Certain). Label it: impossible, less likely, equally likely (even chance), more likely or certain. Give a reason for your ranking.",
+    "setLabel": "ES 7.1 Q1",
+    "stem": "It will snow in Mumbai in July.",
+    "solution": "Mumbai is a warm city by the sea.\nJuly is in the rainy season, and the air is far too warm for snow.\n\n**Answer:** Impossible, with probability 0."
+  },
+  {
+    "ref": "ES 7.1 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Randomness and the Probability Scale",
+    "difficulty": "EASY",
+    "context": "Rank the following event on a scale from 0 (Impossible) to 1 (Certain). Label it: impossible, less likely, equally likely (even chance), more likely or certain. Give a reason for your ranking.",
+    "setLabel": "ES 7.1 Q1",
+    "stem": "An elephant will walk through your classroom today.",
+    "solution": "Elephants do not live in classrooms, and one could hardly get through a classroom door.\nSo we do not expect this to happen at all.\n\n**Answer:** Impossible, with probability 0. (If your school is near a forest with elephants, you may call it less likely, very close to 0.)"
+  },
+  {
+    "ref": "ES 7.1 Q1 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Randomness and the Probability Scale",
+    "difficulty": "EASY",
+    "context": "Rank the following event on a scale from 0 (Impossible) to 1 (Certain). Label it: impossible, less likely, equally likely (even chance), more likely or certain. Give a reason for your ranking.",
+    "setLabel": "ES 7.1 Q1",
+    "stem": "You will greet at least one friend at school tomorrow.",
+    "solution": "On a normal school day you meet your friends and say hello.\nIt can still fail, for example if tomorrow is a holiday or you are ill.\n\n**Answer:** More likely, with a probability close to 1 but less than 1."
+  },
+  {
+    "ref": "Eg 3 (p.161)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "stem": "If you roll a standard 6-sided die, what is the theoretical probability of getting a 4?",
+    "solution": "All six faces are equally likely.\n\\(\\text{Probability} = \\frac{\\text{favourable outcomes}}{\\text{possible outcomes}}\\)\nFavourable outcomes: 1 (only the number 4).\nPossible outcomes: 6 (the numbers 1 to 6).\n\n**Answer:** \\(\\frac{1}{6} \\approx 0.167\\), or about 16.7%."
+  },
+  {
+    "ref": "Eg 4 (p.161)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "stem": "A letter is picked at random from the word 'PROBABILITY'. What is the probability of picking the letter B?",
+    "solution": "Count every letter, including repeated ones.\nPROBABILITY has 11 letters.\nThe letter B comes 2 times.\n\n**Answer:** \\(P(\\text{B}) = \\frac{2}{11} \\approx 0.182\\), or about 18.2%."
+  },
+  {
+    "ref": "Eg 5 (p.162)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "EASY",
+    "stem": "Suppose you anonymously collect information about the favourite fruit of 50 students in your class. The results are: 20 students like mango, 15 students like apples, 10 students like bananas, and 5 students like grapes. One student is picked at random from the class. What is the probability that the student's favourite fruit is mango?",
+    "solution": "We use the data collected.\nStudents who like mango: 20.\nTotal students: \\(20 + 15 + 10 + 5 = 50\\).\n\\(P(\\text{mango}) = \\frac{20}{50} = 0.4\\)\n\n**Answer:** 0.4, or 40%."
+  },
+  {
+    "ref": "ES 7.2 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "EASY",
+    "context": "A teacher mixes a large bag of sweets of different colours and randomly selects a sample of 30 sweets. She counts the number of sweets of each colour: 10 red sweets, 8 green sweets, 7 yellow sweets and 5 blue sweets.",
+    "setLabel": "ES 7.2 Q1",
+    "stem": "Calculate the probability that a randomly picked sweet from the sample is green.",
+    "solution": "Green sweets: 8. Sweets in the sample: 30.\n\\(P(\\text{green}) = \\frac{8}{30} = \\frac{4}{15}\\)\n\n**Answer:** \\(\\frac{4}{15} \\approx 0.27\\)"
+  },
+  {
+    "ref": "ES 7.2 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "MODERATE",
+    "context": "A teacher mixes a large bag of sweets of different colours and randomly selects a sample of 30 sweets. She counts the number of sweets of each colour: 10 red sweets, 8 green sweets, 7 yellow sweets and 5 blue sweets.",
+    "setLabel": "ES 7.2 Q1",
+    "stem": "If there are 600 sweets in total in the large bag, estimate how many are likely to be yellow, based on the sample results.",
+    "solution": "We expect the bag to have about the same share of yellow sweets as the sample.\nShare of yellow in the sample \\(= \\frac{7}{30}\\).\nEstimated yellow sweets \\(= \\frac{7}{30} \\times 600 = 7 \\times 20 = 140\\).\n\n**Answer:** About 140 yellow sweets."
+  },
+  {
+    "ref": "ES 7.2 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "EASY",
+    "context": "A survey is conducted at a school where a random sample of 40 students is asked about their favourite club. The responses are: 14 students: Science Club, 11 students: Arts Club, 9 students: Sports Club, 6 students: Debate Club. Assume there are 800 students in the whole school.",
+    "setLabel": "ES 7.2 Q2",
+    "stem": "What is the probability that a randomly chosen student from the sample prefers the Arts Club?",
+    "solution": "Students who prefer the Arts Club: 11. Students in the sample: 40.\n\n**Answer:** \\(P(\\text{Arts Club}) = \\frac{11}{40} = 0.275\\)"
+  },
+  {
+    "ref": "ES 7.2 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "MODERATE",
+    "context": "A survey is conducted at a school where a random sample of 40 students is asked about their favourite club. The responses are: 14 students: Science Club, 11 students: Arts Club, 9 students: Sports Club, 6 students: Debate Club. Assume there are 800 students in the whole school.",
+    "setLabel": "ES 7.2 Q2",
+    "stem": "Using the sample results, estimate how many students in the whole school are likely to prefer the Sports Club.",
+    "solution": "We expect the whole school to have about the same share as the sample.\nShare for the Sports Club \\(= \\frac{9}{40}\\).\nEstimated number \\(= \\frac{9}{40} \\times 800 = 9 \\times 20 = 180\\).\n\n**Answer:** About 180 students."
+  },
+  {
+    "ref": "ES 7.2 Q3 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "MODERATE",
+    "context": "You have already tossed a fair coin 20 times and recorded the result each time.",
+    "stem": "If you toss the coin once more, what is the probability of getting tails?",
+    "solution": "A coin has no memory. Earlier tosses do not change the next one.\nA fair coin has two equally likely outcomes, heads and tails.\n\n**Answer:** \\(\\frac{1}{2}\\), whatever happened in the first 20 tosses."
+  },
+  {
+    "ref": "ES 7.2 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "stem": "What is the probability of getting an even number when rolling a fair 6-sided die?",
+    "solution": "Possible outcomes: 1, 2, 3, 4, 5, 6 (6 outcomes).\nEven numbers: 2, 4, 6 (3 outcomes).\n\n**Answer:** \\(\\frac{3}{6} = \\frac{1}{2}\\)"
+  },
+  {
+    "ref": "ES 7.2 Q6 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "EASY",
+    "context": "Suppose you roll a 6-sided die 12 times and get a '3' three times.",
+    "setLabel": "ES 7.2 Q6",
+    "stem": "What is the experimental probability of rolling a '3'?",
+    "solution": "\\(\\text{Experimental probability} = \\frac{\\text{times the event happened}}{\\text{number of trials}}\\)\n\\(= \\frac{3}{12} = \\frac{1}{4}\\)\n\n**Answer:** \\(\\frac{1}{4} = 0.25\\)"
+  },
+  {
+    "ref": "ES 7.2 Q6 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Suppose you roll a 6-sided die 12 times and get a '3' three times.",
+    "setLabel": "ES 7.2 Q6",
+    "stem": "What is the theoretical probability of rolling a '3'?",
+    "solution": "On a fair die all 6 faces are equally likely, and only one face shows 3.\n\n**Answer:** \\(\\frac{1}{6} \\approx 0.167\\)"
+  },
+  {
+    "ref": "ES 7.2 Q6 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "MODERATE",
+    "context": "Suppose you roll a 6-sided die 12 times and get a '3' three times.",
+    "setLabel": "ES 7.2 Q6",
+    "stem": "Why might these probabilities be different? What would you expect to happen if you roll the die 60, 600, or 6000 times?",
+    "solution": "The experimental probability here is \\(\\frac{3}{12} = 0.25\\) and the theoretical probability is \\(\\frac{1}{6} \\approx 0.167\\).\n12 rolls is a very small number of trials, so chance can easily give a few extra 3s.\nWith more rolls, the experimental probability usually gets closer to \\(\\frac{1}{6}\\). This is the Law of Large Numbers.\nWe would expect about 10 threes in 60 rolls, 100 in 600 rolls and 1000 in 6000 rolls. The actual counts will not be exactly these.\n\n**Answer:** They differ because there are only a few trials. With more trials the experimental value tends to come close to \\(\\frac{1}{6}\\)."
+  },
+  {
+    "ref": "ES 7.3 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "EASY",
+    "stem": "When a single 6-sided die is rolled, what is the total number of possible outcomes in the sample space?",
+    "solution": "The sample space is \\(S = \\{1, 2, 3, 4, 5, 6\\}\\).\n\n**Answer:** There are 6 possible outcomes."
+  },
+  {
+    "ref": "ES 7.3 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "EASY",
+    "context": "For the following experiment write down the sample space S.",
+    "setLabel": "ES 7.3 Q2",
+    "stem": "Rolling a die and tossing a coin together.",
+    "solution": "Pair every die number with H (heads) and with T (tails).\n\\(S = \\{\\)1H, 1T, 2H, 2T, 3H, 3T, 4H, 4T, 5H, 5T, 6H, 6T\\(\\}\\)\n\n**Answer:** The sample space has \\(6 \\times 2 = 12\\) outcomes, listed above."
+  },
+  {
+    "ref": "ES 7.3 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "MODERATE",
+    "context": "For the following experiment write down the sample space S.",
+    "setLabel": "ES 7.3 Q2",
+    "stem": "Choosing a random integer between – 5 and + 5.",
+    "solution": "'Between' means the two end numbers are not counted.\n\\(S = \\{-4, -3, -2, -1, 0, 1, 2, 3, 4\\}\\)\n\n**Answer:** The 9 integers from \\(-4\\) to \\(4\\). (If the ends are meant to be included, there are 11 integers from \\(-5\\) to \\(5\\).)"
+  },
+  {
+    "ref": "ES 7.3 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "MODERATE",
+    "context": "For the following experiment write down the sample space S.",
+    "setLabel": "ES 7.3 Q2",
+    "stem": "A box containing 5 green and 7 red balls. One ball is drawn at random.",
+    "solution": "Think of each ball as different, so that every outcome is equally likely.\nCall the green balls \\(G_1\\) to \\(G_5\\) and the red balls \\(R_1\\) to \\(R_7\\).\n\\(S = \\{G_1, G_2, G_3, G_4, G_5, R_1, R_2, R_3, R_4, R_5, R_6, R_7\\}\\)\n\n**Answer:** 12 outcomes, listed above. (If only the colour is noted, \\(S = \\{\\text{Green}, \\text{Red}\\}\\), but these two are not equally likely.)"
+  },
+  {
+    "ref": "ES 7.3 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "EASY",
+    "context": "In a village fair, there are 3 popular snacks available: Samosa, Pakora, and Bhaji. For drinks, villagers can choose either Chai or Lassi.",
+    "setLabel": "ES 7.3 Q3",
+    "stem": "List the sample space of all possible snack and drink combinations a person could choose at the fair.",
+    "solution": "Pair each snack with each drink.\n\\(S = \\{\\)(Samosa, Chai), (Samosa, Lassi), (Pakora, Chai), (Pakora, Lassi), (Bhaji, Chai), (Bhaji, Lassi)\\(\\}\\)\n\n**Answer:** \\(3 \\times 2 = 6\\) combinations, listed above."
+  },
+  {
+    "ref": "ES 7.3 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "EASY",
+    "context": "In a village fair, there are 3 popular snacks available: Samosa, Pakora, and Bhaji. For drinks, villagers can choose either Chai or Lassi.",
+    "setLabel": "ES 7.3 Q3",
+    "stem": "List the event 'Selecting Samosa as a snack.'",
+    "solution": "Take only the combinations that have Samosa.\n\\(E = \\{\\)(Samosa, Chai), (Samosa, Lassi)\\(\\}\\)\n\n**Answer:** The event has 2 outcomes: (Samosa, Chai) and (Samosa, Lassi)."
+  },
+  {
+    "ref": "IT p.169 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "EASY",
+    "context": "A fair coin is tossed two times.",
+    "stem": "Can you calculate the probability of getting one head and one tail?",
+    "solution": "The sample space is \\(S = \\{HH, HT, TH, TT\\}\\). All four are equally likely.\nOne head and one tail happens in HT and in TH.\n\n**Answer:** \\(\\frac{2}{4} = \\frac{1}{2}\\), or 50%."
+  },
+  {
+    "ref": "ES 7.4 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "MODERATE",
+    "context": "There are two fruit baskets A and B. Basket A has one apple and two oranges. Basket B has one banana and one mango. You randomly pick one fruit from each basket.",
+    "setLabel": "ES 7.4 Q1",
+    "stem": "Draw a tree diagram showing all possible pairs of fruits.",
+    "solution": "Show each fruit as its own branch, so the two oranges get two branches.\n1. From a starting point draw 3 branches for basket A: Apple, Orange 1, Orange 2.\n2. From the end of each of these draw 2 branches for basket B: Banana, Mango.\n3. Read each path from start to end. This gives the 6 pairs:\n\n| Basket A | Basket B |\n|---|---|\n| Apple | Banana |\n| Apple | Mango |\n| Orange 1 | Banana |\n| Orange 1 | Mango |\n| Orange 2 | Banana |\n| Orange 2 | Mango |\n\n**Answer:** The tree has 3 first branches, each splitting into 2, giving 6 paths."
+  },
+  {
+    "ref": "ES 7.4 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "EASY",
+    "context": "There are two fruit baskets A and B. Basket A has one apple and two oranges. Basket B has one banana and one mango. You randomly pick one fruit from each basket.",
+    "setLabel": "ES 7.4 Q1",
+    "stem": "List the sample space.",
+    "solution": "Call the oranges \\(O_1\\) and \\(O_2\\), the apple A, the banana B and the mango M.\n\\(S = \\{AB, AM, O_1B, O_1M, O_2B, O_2M\\}\\)\n\n**Answer:** 6 equally likely outcomes. (By fruit type only, the pairs are apple-banana, apple-mango, orange-banana and orange-mango, but these are not all equally likely.)"
+  },
+  {
+    "ref": "ES 7.4 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "MODERATE",
+    "context": "There are two fruit baskets A and B. Basket A has one apple and two oranges. Basket B has one banana and one mango. You randomly pick one fruit from each basket.",
+    "setLabel": "ES 7.4 Q1",
+    "stem": "What is the probability of picking one apple and one banana?",
+    "solution": "There are 6 equally likely outcomes.\nOnly one of them is apple with banana.\n\n**Answer:** \\(\\frac{1}{6}\\)"
+  },
+  {
+    "ref": "ES 7.4 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "MODERATE",
+    "context": "Let us say that you have a box containing 3 red pens, 4 black pens and 2 green pens. You pick a pen (without looking) from the box and put it back. Then your friend does the same.",
+    "setLabel": "ES 7.4 Q2",
+    "stem": "What are the possible outcomes of the pen colours? Can you draw a tree diagram representing the possible outcomes?",
+    "solution": "Write R for red, B for black and G for green. Your colour comes first, then your friend's.\nTo draw the tree:\n1. From a starting point draw 3 branches for your pick: R \\(\\left(\\frac{3}{9}\\right)\\), B \\(\\left(\\frac{4}{9}\\right)\\), G \\(\\left(\\frac{2}{9}\\right)\\).\n2. The pen is put back, so from each of these draw the same 3 branches with the same probabilities for your friend.\n3. Read the 9 paths.\n\n**Answer:** The colour outcomes are RR, RB, RG, BR, BB, BG, GR, GB and GG."
+  },
+  {
+    "ref": "ES 7.4 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "HARD",
+    "context": "Let us say that you have a box containing 3 red pens, 4 black pens and 2 green pens. You pick a pen (without looking) from the box and put it back. Then your friend does the same.",
+    "setLabel": "ES 7.4 Q2",
+    "stem": "Can you use the tree diagram to guess the probability that both you and your friend pick pens of the same colour?",
+    "solution": "Count pen by pen. You have 9 choices and your friend has 9 choices, so there are \\(9 \\times 9 = 81\\) equally likely pairs.\nBoth red: \\(3 \\times 3 = 9\\) pairs.\nBoth black: \\(4 \\times 4 = 16\\) pairs.\nBoth green: \\(2 \\times 2 = 4\\) pairs.\nSame colour: \\(9 + 16 + 4 = 29\\) pairs.\n\n**Answer:** \\(\\frac{29}{81} \\approx 0.36\\)"
+  },
+  {
+    "ref": "EoC Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Randomness and the Probability Scale",
+    "difficulty": "EASY",
+    "context": "Fill in the blank.",
+    "setLabel": "EoC Q1",
+    "stem": "The probability of an impossible event is _______.",
+    "solution": "An impossible event can never happen.\n\n**Answer:** 0"
+  },
+  {
+    "ref": "EoC Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "EASY",
+    "context": "Fill in the blank.",
+    "setLabel": "EoC Q1",
+    "stem": "The set of all possible outcomes of a random experiment is called the __________.",
+    "solution": "This is the list of everything that can happen.\n\n**Answer:** sample space"
+  },
+  {
+    "ref": "EoC Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Randomness and the Probability Scale",
+    "difficulty": "EASY",
+    "context": "Fill in the blank.",
+    "setLabel": "EoC Q1",
+    "stem": "The probability of an event that is certain to happen is _______.",
+    "solution": "A certain event always happens, so it is at the top of the scale.\n\n**Answer:** 1"
+  },
+  {
+    "ref": "EoC Q1 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Fill in the blank.",
+    "setLabel": "EoC Q1",
+    "stem": "Tossing a fair coin has a probability of ______ for getting heads.",
+    "solution": "There are two equally likely outcomes, and one of them is heads.\n\n**Answer:** \\(\\frac{1}{2}\\) (or 0.5)"
+  },
+  {
+    "ref": "EoC Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "EASY",
+    "context": "Fill in the blank.",
+    "stem": "In a survey of 50 students, 15 students said they liked football. The number of students who like football is 15, and the ________ (frequency/relative frequency) is __________ (fill in the fraction or decimal).",
+    "solution": "The count 15 is the frequency.\nThe count divided by the total is the relative frequency.\n\\(\\frac{15}{50} = \\frac{3}{10} = 0.3\\)\n\n**Answer:** The **relative frequency** is \\(\\frac{3}{10}\\) (or 0.3)."
+  },
+  {
+    "ref": "EoC Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Does the following experiment have equally likely outcomes? Explain.",
+    "setLabel": "EoC Q3",
+    "stem": "A driver attempts to start a car. The car starts or does not start.",
+    "solution": "There are two outcomes, but two outcomes need not have the same chance.\nA car in good condition starts almost every time.\n\n**Answer:** No, the outcomes are not equally likely."
+  },
+  {
+    "ref": "EoC Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Does the following experiment have equally likely outcomes? Explain.",
+    "setLabel": "EoC Q3",
+    "stem": "Tossing a fair coin once.",
+    "solution": "A fair coin is the same on both sides, so neither side is favoured.\n\n**Answer:** Yes. Heads and tails each have probability \\(\\frac{1}{2}\\)."
+  },
+  {
+    "ref": "EoC Q3 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Does the following experiment have equally likely outcomes? Explain.",
+    "setLabel": "EoC Q3",
+    "stem": "Rolling a fair 6-sided die.",
+    "solution": "A fair die has no face that is favoured.\n\n**Answer:** Yes. Each number from 1 to 6 has probability \\(\\frac{1}{6}\\)."
+  },
+  {
+    "ref": "EoC Q3 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Does the following experiment have equally likely outcomes? Explain.",
+    "setLabel": "EoC Q3",
+    "stem": "Choosing a marble randomly from a bag that contains 3 red marbles and 7 blue marbles.",
+    "solution": "There are 10 marbles.\n\\(P(\\text{red}) = \\frac{3}{10}\\) and \\(P(\\text{blue}) = \\frac{7}{10}\\).\n\n**Answer:** No. Blue is more likely than red. (Each single marble is equally likely, but the two colours are not.)"
+  },
+  {
+    "ref": "EoC Q3 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "MODERATE",
+    "context": "Does the following experiment have equally likely outcomes? Explain.",
+    "setLabel": "EoC Q3",
+    "stem": "A baby is born. It is a boy or a girl.",
+    "solution": "Boys and girls are born in nearly equal numbers.\nSo in school problems we treat the two as equally likely, each with probability about \\(\\frac{1}{2}\\).\nIn real birth records the two numbers are very close but not exactly equal.\n\n**Answer:** Yes, they are taken as equally likely."
+  },
+  {
+    "ref": "EoC Q4 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "EASY",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q4",
+    "stem": "Two coins are tossed at the same time. What is the probability of getting at least one head?",
+    "solution": "\\(S = \\{HH, HT, TH, TT\\}\\)\nAt least one head means one head or two heads: HH, HT, TH.\n\n**Answer:** \\(\\frac{3}{4}\\)"
+  },
+  {
+    "ref": "EoC Q4 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q4",
+    "stem": "Ten identical cards numbered 1 to 10 are placed in a box. One card is drawn at random. What is the probability of drawing a card with an even number?",
+    "solution": "\\(S = \\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\\}\\)\nEven numbers: 2, 4, 6, 8, 10 (5 cards).\n\n**Answer:** \\(\\frac{5}{10} = \\frac{1}{2}\\)"
+  },
+  {
+    "ref": "EoC Q4 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q4",
+    "stem": "A die is rolled once. What is the probability of getting a number greater than 4?",
+    "solution": "\\(S = \\{1, 2, 3, 4, 5, 6\\}\\)\nNumbers greater than 4: 5 and 6.\n\n**Answer:** \\(\\frac{2}{6} = \\frac{1}{3}\\)"
+  },
+  {
+    "ref": "EoC Q4 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q4",
+    "stem": "A bag contains 3 red balls, 2 blue balls, and 1 green ball. One ball is picked at random. What is the probability that it is not red?",
+    "solution": "\\(S = \\{R_1, R_2, R_3, B_1, B_2, G\\}\\), 6 equally likely outcomes.\nNot red means blue or green: \\(B_1, B_2, G\\) (3 outcomes).\n\n**Answer:** \\(\\frac{3}{6} = \\frac{1}{2}\\)"
+  },
+  {
+    "ref": "EoC Q4 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "MODERATE",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q4",
+    "stem": "Three coins are tossed simultaneously. What is the probability of getting exactly two heads?",
+    "solution": "\\(S = \\{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\\}\\)\nExactly two heads: HHT, HTH, THH.\n\n**Answer:** \\(\\frac{3}{8}\\)"
+  },
+  {
+    "ref": "EoC Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "stem": "A bag has 3 candies: strawberry, lemon, and mint. One is picked at random. What is the probability of picking a strawberry candy?",
+    "solution": "There are 3 equally likely outcomes, and one of them is strawberry.\n\n**Answer:** \\(\\frac{1}{3}\\)"
+  },
+  {
+    "ref": "EoC Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "EASY",
+    "stem": "A child has 2 shirts (one red and one blue) and 3 types of pants (jeans, khakis, and shorts). List all the possible combinations of outfits consisting of one shirt and one pair of pants. Display your answer in a table format.",
+    "solution": "Pair each shirt with each type of pants.\n\n| Outfit | Shirt | Pants |\n|---|---|---|\n| 1 | Red | Jeans |\n| 2 | Red | Khakis |\n| 3 | Red | Shorts |\n| 4 | Blue | Jeans |\n| 5 | Blue | Khakis |\n| 6 | Blue | Shorts |\n\n**Answer:** There are \\(2 \\times 3 = 6\\) outfits."
+  },
+  {
+    "ref": "EoC Q7 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "EASY",
+    "context": "A tyre company records distances before replacement in 1000 cases.\n\n| Distance (km) | Less than 4000 | 4001 to 9000 | 9001 to 14000 | More than 14000 |\n|---|---|---|---|---|\n| Number of cases | 20 | 210 | 325 | 445 |\n\nFind the probability that a randomly chosen tyre lasts the given distance.",
+    "setLabel": "EoC Q7",
+    "stem": "Less than 4000 km.",
+    "solution": "Cases lasting less than 4000 km: 20, out of 1000.\n\n**Answer:** \\(\\frac{20}{1000} = 0.02\\)"
+  },
+  {
+    "ref": "EoC Q7 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "MODERATE",
+    "context": "A tyre company records distances before replacement in 1000 cases.\n\n| Distance (km) | Less than 4000 | 4001 to 9000 | 9001 to 14000 | More than 14000 |\n|---|---|---|---|---|\n| Number of cases | 20 | 210 | 325 | 445 |\n\nFind the probability that a randomly chosen tyre lasts the given distance.",
+    "setLabel": "EoC Q7",
+    "stem": "Between 4000 and 14000 km.",
+    "solution": "This covers two columns of the table: 4001 to 9000 and 9001 to 14000.\nNumber of cases \\(= 210 + 325 = 535\\).\n\n**Answer:** \\(\\frac{535}{1000} = 0.535\\)"
+  },
+  {
+    "ref": "EoC Q7 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Experimental Probability and Samples",
+    "difficulty": "EASY",
+    "context": "A tyre company records distances before replacement in 1000 cases.\n\n| Distance (km) | Less than 4000 | 4001 to 9000 | 9001 to 14000 | More than 14000 |\n|---|---|---|---|---|\n| Number of cases | 20 | 210 | 325 | 445 |\n\nFind the probability that a randomly chosen tyre lasts the given distance.",
+    "setLabel": "EoC Q7",
+    "stem": "More than 14000 km.",
+    "solution": "Cases lasting more than 14000 km: 445, out of 1000.\n\n**Answer:** \\(\\frac{445}{1000} = 0.445\\)"
+  },
+  {
+    "ref": "EoC Q8 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "MODERATE",
+    "context": "The letters of the word 'PEACE' are placed on cards, one letter on each card: P, E, A, C, E. Leela draws a card without looking.",
+    "setLabel": "EoC Q8",
+    "stem": "What is the probability that it is a P, E or C?",
+    "solution": "There are 5 cards.\nCards with P, E or C: one P, two Es and one C, which makes 4 cards.\n\n**Answer:** \\(\\frac{4}{5}\\)"
+  },
+  {
+    "ref": "EoC Q8 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "The letters of the word 'PEACE' are placed on cards, one letter on each card: P, E, A, C, E. Leela draws a card without looking.",
+    "setLabel": "EoC Q8",
+    "stem": "What is the probability that it is not an E?",
+    "solution": "Cards that are not E: P, A and C (3 cards out of 5).\n\n**Answer:** \\(\\frac{3}{5}\\)"
+  },
+  {
+    "ref": "EoC Q9 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "A game of chance consists of spinning an arrow which comes to rest pointing at one of the numbers 1, 2, 3, 4, 5, 6, 7, 8, and these are equally likely outcomes. Find the probability that it will point at the following.",
+    "setLabel": "EoC Q9",
+    "stem": "8?",
+    "solution": "Only one number is 8.\nThere are 8 equally likely outcomes.\n\n**Answer:** \\(\\frac{1}{8}\\)"
+  },
+  {
+    "ref": "EoC Q9 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "A game of chance consists of spinning an arrow which comes to rest pointing at one of the numbers 1, 2, 3, 4, 5, 6, 7, 8, and these are equally likely outcomes. Find the probability that it will point at the following.",
+    "setLabel": "EoC Q9",
+    "stem": "An odd number?",
+    "solution": "The odd numbers are 1, 3, 5, 7.\nThere are 8 equally likely outcomes.\n\n**Answer:** \\(\\frac{4}{8} = \\frac{1}{2}\\)"
+  },
+  {
+    "ref": "EoC Q9 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "A game of chance consists of spinning an arrow which comes to rest pointing at one of the numbers 1, 2, 3, 4, 5, 6, 7, 8, and these are equally likely outcomes. Find the probability that it will point at the following.",
+    "setLabel": "EoC Q9",
+    "stem": "A number greater than 2?",
+    "solution": "The numbers greater than 2 are 3, 4, 5, 6, 7, 8.\nThere are 8 equally likely outcomes.\n\n**Answer:** \\(\\frac{6}{8} = \\frac{3}{4}\\)"
+  },
+  {
+    "ref": "EoC Q9 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "A game of chance consists of spinning an arrow which comes to rest pointing at one of the numbers 1, 2, 3, 4, 5, 6, 7, 8, and these are equally likely outcomes. Find the probability that it will point at the following.",
+    "setLabel": "EoC Q9",
+    "stem": "A number less than 9?",
+    "solution": "All the numbers 1 to 8 are less than 9, so this is certain.\nThere are 8 equally likely outcomes.\n\n**Answer:** \\(\\frac{8}{8} = 1\\)"
+  },
+  {
+    "ref": "EoC Q9 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "EASY",
+    "context": "A game of chance consists of spinning an arrow which comes to rest pointing at one of the numbers 1, 2, 3, 4, 5, 6, 7, 8, and these are equally likely outcomes. Find the probability that it will point at the following.",
+    "setLabel": "EoC Q9",
+    "stem": "A multiple of 3?",
+    "solution": "The multiples of 3 are 3 and 6.\nThere are 8 equally likely outcomes.\n\n**Answer:** \\(\\frac{2}{8} = \\frac{1}{4}\\)"
+  },
+  {
+    "ref": "EoC Q10 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "HARD",
+    "context": "A basket contains 4 red balls and 5 blue balls. One ball is drawn and laid aside, and a second ball is drawn. Draw a tree diagram to represent the possible outcomes and probabilities. Use the tree diagram to answer the question.",
+    "setLabel": "EoC Q10",
+    "stem": "What is the probability of drawing a red ball and then a blue ball?",
+    "solution": "The tree diagram:\n1. First draw: two branches, Red \\(\\left(\\frac{4}{9}\\right)\\) and Blue \\(\\left(\\frac{5}{9}\\right)\\).\n2. The first ball is not put back, so 8 balls remain.\n3. After Red: Red \\(\\left(\\frac{3}{8}\\right)\\) and Blue \\(\\left(\\frac{5}{8}\\right)\\).\n4. After Blue: Red \\(\\left(\\frac{4}{8}\\right)\\) and Blue \\(\\left(\\frac{4}{8}\\right)\\).\n\nCount ball by ball: there are \\(9 \\times 8 = 72\\) equally likely ordered pairs.\nRed then blue: \\(4 \\times 5 = 20\\) pairs.\n\n**Answer:** \\(\\frac{20}{72} = \\frac{5}{18}\\)"
+  },
+  {
+    "ref": "EoC Q10 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "HARD",
+    "context": "A basket contains 4 red balls and 5 blue balls. One ball is drawn and laid aside, and a second ball is drawn. Draw a tree diagram to represent the possible outcomes and probabilities. Use the tree diagram to answer the question.",
+    "setLabel": "EoC Q10",
+    "stem": "What is the probability of drawing 2 blue balls?",
+    "solution": "The tree diagram:\n1. First draw: two branches, Red \\(\\left(\\frac{4}{9}\\right)\\) and Blue \\(\\left(\\frac{5}{9}\\right)\\).\n2. The first ball is not put back, so 8 balls remain.\n3. After Red: Red \\(\\left(\\frac{3}{8}\\right)\\) and Blue \\(\\left(\\frac{5}{8}\\right)\\).\n4. After Blue: Red \\(\\left(\\frac{4}{8}\\right)\\) and Blue \\(\\left(\\frac{4}{8}\\right)\\).\n\nCount ball by ball: there are \\(9 \\times 8 = 72\\) equally likely ordered pairs.\nBlue then blue: \\(5 \\times 4 = 20\\) pairs.\n\n**Answer:** \\(\\frac{20}{72} = \\frac{5}{18}\\)"
+  },
+  {
+    "ref": "EoC Q11",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "MODERATE",
+    "stem": "I throw a pair of 6-sided dice. Write down an event that has a probability of 0 and an outcome with probability 1.",
+    "solution": "A probability of 0 means it can never happen. A probability of 1 means it must happen.\nThe largest total on two dice is \\(6 + 6 = 12\\). So getting a total of 13 is impossible.\nEvery total lies from 2 to 12. So getting such a total is certain.\nNo single pair such as \\((3, 4)\\) can have probability 1, because each has probability \\(\\frac{1}{36}\\). So the second part must mean an event with probability 1.\n\n**Answer:** Probability 0: the total is 13. Probability 1: the total is from 2 to 12."
+  },
+  {
+    "ref": "EoC Q12 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "HARD",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q12",
+    "stem": "Two dice are rolled. What is the probability that the sum is a prime number greater than 5?",
+    "solution": "The sample space is all pairs \\((a, b)\\) with \\(a\\) and \\(b\\) from 1 to 6: \\(6 \\times 6 = 36\\) outcomes, from \\((1, 1)\\) to \\((6, 6)\\).\nThe largest sum is 12, so the prime sums greater than 5 are 7 and 11.\nSum 7: \\((1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\\), which is 6 outcomes.\nSum 11: \\((5,6), (6,5)\\), which is 2 outcomes.\n\n**Answer:** \\(\\frac{8}{36} = \\frac{2}{9}\\)"
+  },
+  {
+    "ref": "EoC Q12 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "HARD",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q12",
+    "stem": "A bag contains 4 red, 3 green, and 2 blue balls. Two balls are drawn without replacement. What is the probability that both are of different colours?",
+    "solution": "Name the balls \\(R_1\\) to \\(R_4\\), \\(G_1\\) to \\(G_3\\), \\(B_1\\) and \\(B_2\\). The sample space is every pair of two different balls, such as \\(R_1R_2, R_1G_1, \\ldots, B_1B_2\\).\nOrdered or not gives the same answer, so count unordered pairs: \\(\\frac{9 \\times 8}{2} = 36\\).\nRed and green: \\(4 \\times 3 = 12\\) pairs.\nRed and blue: \\(4 \\times 2 = 8\\) pairs.\nGreen and blue: \\(3 \\times 2 = 6\\) pairs.\nDifferent colours: \\(12 + 8 + 6 = 26\\) pairs.\n\n**Answer:** \\(\\frac{26}{36} = \\frac{13}{18}\\)"
+  },
+  {
+    "ref": "EoC Q12 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "MODERATE",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q12",
+    "stem": "Three coins are tossed. What is the probability that the first coin shows heads and exactly two heads occur in total?",
+    "solution": "\\(S = \\{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT\\}\\)\nFirst coin heads and exactly two heads: HHT, HTH.\n\n**Answer:** \\(\\frac{2}{8} = \\frac{1}{4}\\)"
+  },
+  {
+    "ref": "EoC Q12 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "HARD",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q12",
+    "stem": "A four-digit number is formed using the digits 1, 2, 3, and 4 with no repetition. What is the probability that the number is even?",
+    "solution": "The sample space is every arrangement of 1, 2, 3, 4, such as 1234, 1243, ..., 4321.\nThere are \\(4 \\times 3 \\times 2 \\times 1 = 24\\) numbers.\nAn even number ends in 2 or 4.\nFor each choice of last digit, the other 3 digits can be arranged in \\(3 \\times 2 \\times 1 = 6\\) ways.\nEven numbers: \\(2 \\times 6 = 12\\).\n\n**Answer:** \\(\\frac{12}{24} = \\frac{1}{2}\\)"
+  },
+  {
+    "ref": "EoC Q12 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "HARD",
+    "context": "Write the sample space and calculate the probability based on the given information.",
+    "setLabel": "EoC Q12",
+    "stem": "A student takes a multiple-choice test with 3 questions, each having 4 options (A, B, C, D), with only one correct answer. What is the probability that the student guesses and gets exactly 2 answers correct?",
+    "solution": "Each question has 4 choices, so the sample space has \\(4 \\times 4 \\times 4 = 64\\) answer sets, from AAA to DDD. All are equally likely.\nFor each question there is 1 correct choice (C) and 3 wrong choices (W).\nExactly 2 correct can happen as CCW, CWC or WCC.\nEach of these has \\(1 \\times 1 \\times 3 = 3\\) answer sets.\nTotal favourable: \\(3 \\times 3 = 9\\).\n\n**Answer:** \\(\\frac{9}{64}\\)"
+  },
+  {
+    "ref": "EoC Q13 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "MODERATE",
+    "context": "A box contains 4 balls numbered 1 to 4. Record a sample space using a tree diagram for the following experiments.",
+    "setLabel": "EoC Q13",
+    "stem": "A ball is drawn, and the number is recorded. Then the ball is returned, and a second ball is drawn and recorded.",
+    "solution": "Tree: draw 4 branches (1, 2, 3, 4) for the first ball. The ball goes back, so from each branch draw 4 branches (1, 2, 3, 4) again.\nReading the paths gives:\n\\(S = \\{\\)(1, 1), (1, 2), (1, 3), (1, 4), (2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3), (3, 4), (4, 1), (4, 2), (4, 3), (4, 4)\\(\\}\\)\n\n**Answer:** The 16 pairs listed above."
+  },
+  {
+    "ref": "EoC Q13 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "MODERATE",
+    "context": "A box contains 4 balls numbered 1 to 4. Record a sample space using a tree diagram for the following experiments.",
+    "setLabel": "EoC Q13",
+    "stem": "A ball is drawn and recorded. Without replacing the first ball, the experimenter draws and records a second ball.",
+    "solution": "Tree: draw 4 branches (1, 2, 3, 4) for the first ball. That ball stays out, so from each branch draw only 3 branches, for the other numbers.\nReading the paths gives:\n\\(S = \\{\\)(1, 2), (1, 3), (1, 4), (2, 1), (2, 3), (2, 4), (3, 1), (3, 2), (3, 4), (4, 1), (4, 2), (4, 3)\\(\\}\\)\n\n**Answer:** The 12 pairs listed above."
+  },
+  {
+    "ref": "EoC Q13 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Tree Diagrams and Multi-Step Experiments",
+    "difficulty": "EASY",
+    "context": "A box contains 4 balls numbered 1 to 4. In experiment 1, a ball is drawn and its number recorded, the ball is returned, and a second ball is drawn and recorded. In experiment 2, a ball is drawn and recorded and, without replacing it, a second ball is drawn and recorded.",
+    "setLabel": "EoC Q13",
+    "stem": "What are the sizes of these two sample spaces?",
+    "solution": "With the ball returned: \\(4 \\times 4 = 16\\).\nWithout returning it: \\(4 \\times 3 = 12\\).\n\n**Answer:** 16 and 12."
+  },
+  {
+    "ref": "EoC Q14",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "EASY",
+    "stem": "List the elements of a sample space for the simultaneous tossing of a coin and drawing of a card from a set of 6 cards numbered 1 through 6.",
+    "solution": "Pair each side of the coin with each card.\n\\(S = \\{\\)H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6\\(\\}\\)\n\n**Answer:** \\(2 \\times 6 = 12\\) elements, listed above."
+  },
+  {
+    "ref": "EoC Q15",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "Sample Spaces and Events",
+    "difficulty": "MODERATE",
+    "stem": "Three coins are tossed, and the number of heads is recorded. Which of the following lists is a sample space for this experiment? Why do the other lists fail to qualify as a sample space?",
+    "options": [
+      {
+        "label": "A",
+        "text": "\\(\\{1, 2, 3\\}\\)"
+      },
+      {
+        "label": "B",
+        "text": "\\(\\{0, 1, 2\\}\\)"
+      },
+      {
+        "label": "C",
+        "text": "\\(\\{0, 1, 2, 3, 4\\}\\)"
+      },
+      {
+        "label": "D",
+        "text": "\\(\\{0, 1, 2, 3\\}\\)"
+      }
+    ],
+    "answer": "D",
+    "solution": "With three coins, the number of heads can be 0, 1, 2 or 3.\nA sample space must list every possible outcome, and nothing that cannot happen.\n- \\(\\{1, 2, 3\\}\\) leaves out 0 (all tails).\n- \\(\\{0, 1, 2\\}\\) leaves out 3 (all heads).\n- \\(\\{0, 1, 2, 3, 4\\}\\) includes 4, which cannot happen with three coins.\n\n**Answer:** D, \\(\\{0, 1, 2, 3\\}\\)."
+  },
+  {
+    "ref": "EoC Q16",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Theoretical Probability",
+    "difficulty": "HARD",
+    "context": "A rectangular region is 3 m long and 2 m wide. A circle of diameter 1 m is drawn inside it.",
+    "stem": "Suppose you drop a dye at random on the rectangular region described. What is the probability that it will land inside the circle with a diameter of 1 m?",
+    "solution": "For a point dropped at random, \\(\\text{Probability} = \\frac{\\text{area of the circle}}{\\text{area of the rectangle}}\\).\nArea of the rectangle \\(= 3 \\times 2 = 6 \\text{ m}^2\\).\nRadius of the circle \\(= \\frac{1}{2}\\) m.\nArea of the circle \\(= \\pi \\times \\left(\\frac{1}{2}\\right)^2 = \\frac{\\pi}{4} \\text{ m}^2\\).\nProbability \\(= \\frac{\\pi}{4} \\div 6 = \\frac{\\pi}{24}\\).\n\n**Answer:** \\(\\frac{\\pi}{24} \\approx 0.13\\)"
+  }
+]

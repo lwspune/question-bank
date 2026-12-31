@@ -1,0 +1,707 @@
+[
+  {
+    "ref": "IT p.33 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "EASY",
+    "stem": "How can one construct a square having double the area of a given square?",
+    "solution": "The idea: use the diagonal of the given square as the side of the new square.\nDraw the given square and one of its diagonals.\nDraw a new square on that diagonal.\nThe new square is made of 4 equal triangles, while the given square is made of only 2 of them.\n**Answer:** The square drawn on the diagonal has double the area of the given square."
+  },
+  {
+    "ref": "IT p.33 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "EASY",
+    "stem": "Suppose we simply double the length of each side of a square. Will this new square have double the area of the original square?",
+    "solution": "Let the side of the square be \\(s\\). Its area is \\(s \\times s = s^2\\).\nThe new side is \\(2s\\). The new area is \\(2s \\times 2s = 4s^2\\).\n**Answer:** No. The new square has 4 times the area of the original square, not 2 times."
+  },
+  {
+    "ref": "IT p.34 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "MODERATE",
+    "context": "A square is drawn. Then a dotted square is drawn on one of its diagonals, as in the figure.",
+    "stem": "Why does the new dotted square have double the area of the original square?",
+    "solution": "The idea: cut both squares into equal small triangles and count them.\nExtend the top side and the right side of the original square. These lines reach the corners of the dotted square.\nThe dotted square is now cut into 4 equal right triangles.\nThe original square is cut by its diagonal into 2 triangles of the same size.\n**Answer:** The dotted square has 4 such triangles and the original has 2, so its area is double."
+  },
+  {
+    "ref": "IT p.34 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "HARD",
+    "context": "A square is drawn, and then a dotted square on one of its diagonals. The top side and the right side of the original square are extended, as in the figure.",
+    "stem": "Why should the extension of the vertical and horizontal sides of the original square pass through the vertices of the dotted square?",
+    "solution": "The idea: in a square, the line that halves a corner angle goes to the opposite corner.\nA diagonal of a square makes \\(45^\\circ\\) with each side. So the angle between the original side and the dotted square's side (the diagonal) is \\(45^\\circ\\).\nEach corner of the dotted square is \\(90^\\circ\\). So the original side splits that corner into \\(45^\\circ\\) and \\(45^\\circ\\).\nA line that halves a corner angle of a square is its diagonal, so it passes through the opposite corner.\nThis is true for the top side and also for the right side.\n**Answer:** The extended sides are the diagonals of the dotted square, so they pass through its vertices."
+  },
+  {
+    "ref": "IT p.34 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "MODERATE",
+    "context": "A square is drawn, and then a dotted square on one of its diagonals. The top side and the right side of the original square are extended, as in the figure.",
+    "stem": "All the small triangles in the figure are congruent to each other. Can you explain why?",
+    "solution": "The two extended lines are the diagonals of the dotted square.\nThe diagonals of a square are equal, cut each other in half and meet at \\(90^\\circ\\).\nSo each of the 4 triangles inside the dotted square has two equal short sides and a right angle between them. They are congruent by SAS.\nThe half of the original square below its diagonal has sides equal to the side of the original square and a right angle between them. That side is also a half diagonal of the dotted square.\n**Answer:** All the small triangles are right triangles with the same two short sides, so they are congruent (SAS)."
+  },
+  {
+    "ref": "IT p.35 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "MODERATE",
+    "context": "Two identical squares of paper are cut along both diagonals. Square 1 has pieces 1, 2, 3 and 4. The identical Square 2 has pieces 5, 6, 7 and 8.",
+    "stem": "Now place the pieces 5, 6, 7 and 8 around Square 1 to get a square with double the area. How will you place them?",
+    "solution": "Each piece is a right triangle. Its longest side is a side of the square.\nPut the longest side of each of the pieces 5, 6, 7 and 8 against one side of Square 1, one piece on each side.\nThe right angle of each piece points outward.\nAt each corner of Square 1 the angles add to \\(45^\\circ + 90^\\circ + 45^\\circ = 180^\\circ\\), so the outer edges are straight.\n**Answer:** Fit one piece outward on each of the 4 sides of Square 1. The result is a square made of 8 pieces, double the area of Square 1."
+  },
+  {
+    "ref": "IT p.36 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "EASY",
+    "stem": "Suppose we are given a square, and we want to construct a square whose area is half that of the original square. How would you do it?",
+    "solution": "The idea: reverse the way we doubled a square.\nMark the midpoint of each side of the given square.\nJoin the four midpoints in order.\n**Answer:** The tilted square made by joining the midpoints has half the area of the given square."
+  },
+  {
+    "ref": "IT p.36 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "EASY",
+    "context": "A smaller square is drawn inside a larger square by joining the midpoints of its sides, as in the figure.",
+    "stem": "Why is the smaller inside square half the area of the larger square?",
+    "solution": "Join the opposite corners of the inner square. This cuts the large square into 4 small squares.\nEach small square is cut into 2 equal triangles by a side of the inner square.\nSo the large square has 8 equal triangles, and the inner square has 4 of them.\n**Answer:** \\(4\\) out of \\(8\\) triangles is one half, so the inner square has half the area."
+  },
+  {
+    "ref": "IT p.36 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "EASY",
+    "stem": "Will the square having half the sidelength have half the area? Why not? How many such squares will fill the original square?",
+    "solution": "Let the side of the original square be \\(s\\). Its area is \\(s^2\\).\nA square of side \\(\\frac{s}{2}\\) has area \\(\\frac{s}{2} \\times \\frac{s}{2} = \\frac{s^2}{4}\\).\nThis is one fourth of the area, not one half, because both the length and the breadth are halved.\n**Answer:** No. Its area is one fourth, so 4 such squares fill the original square."
+  },
+  {
+    "ref": "IT p.37 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "HARD",
+    "context": "The four corners of a square paper are folded inward so that the crease lines pass through the midpoints of the sides. This gives the figure PQRS.",
+    "stem": "Why is PQRS a square? Why is its area half that of the original paper?",
+    "solution": "Join \\(QS\\) and \\(PR\\). They meet at the centre \\(O\\) and cut each other at \\(90^\\circ\\).\n\\(OP = OQ = OR = OS\\), because each is half the side of the paper.\nSo the triangles \\(POQ, QOR, ROS, SOP\\) are congruent by SAS. Hence \\(PQ = QR = RS = SP\\).\nIn each triangle the other two angles are \\(45^\\circ\\) each. So each angle of PQRS is \\(45^\\circ + 45^\\circ = 90^\\circ\\).\nThe four folded corners are congruent to these four triangles and cover PQRS exactly.\n**Answer:** PQRS has 4 equal sides and 4 right angles, so it is a square. The paper is PQRS plus an equal area of folded corners, so PQRS has half the area."
+  },
+  {
+    "ref": "IT p.37 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "EASY",
+    "stem": "Find the hypotenuse of an isosceles right triangle whose two equal sides are each 1 unit long.",
+    "solution": "The square drawn on the hypotenuse has double the area of the square of side 1.\nSo \\(c^2 = 2 \\times 1 = 2\\).\n**Answer:** The hypotenuse is \\(\\sqrt{2}\\) units."
+  },
+  {
+    "ref": "IT p.38 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "The Square Root of 2",
+    "difficulty": "EASY",
+    "stem": "What is the value of \\(\\sqrt{2}\\)?",
+    "solution": "\\(\\sqrt{2}\\) is the number whose square is 2.\nWe have \\(1.414^2 = 1.999396\\) and \\(1.415^2 = 2.002225\\).\nSo \\(\\sqrt{2}\\) lies between \\(1.414\\) and \\(1.415\\). Its decimal form never ends.\n**Answer:** \\(\\sqrt{2} = 1.41421356\\ldots\\)"
+  },
+  {
+    "ref": "IT p.38 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "The Square Root of 2",
+    "difficulty": "EASY",
+    "stem": "Is \\(\\sqrt{2}\\) less than or greater than 1?",
+    "solution": "Compare the squares: \\(1^2 = 1\\) and \\((\\sqrt{2})^2 = 2\\).\nA bigger square area means a longer side, and \\(2 > 1\\).\n**Answer:** \\(\\sqrt{2}\\) is greater than 1."
+  },
+  {
+    "ref": "IT p.38 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "The Square Root of 2",
+    "difficulty": "EASY",
+    "stem": "Is \\(\\sqrt{2}\\) less than or greater than 2?",
+    "solution": "Compare the squares: \\((\\sqrt{2})^2 = 2\\) and \\(2^2 = 4\\).\nSince \\(2 < 4\\), the side of area 2 is shorter than the side of area 4.\n**Answer:** \\(\\sqrt{2}\\) is less than 2."
+  },
+  {
+    "ref": "IT p.38 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "The Square Root of 2",
+    "difficulty": "MODERATE",
+    "stem": "Can we find closer bounds for \\(\\sqrt{2}\\)?",
+    "solution": "We know \\(1 < \\sqrt{2} < 2\\). Now try squares of decimals.\n\\(1.4^2 = 1.96\\) and \\(1.5^2 = 2.25\\), so \\(1.4 < \\sqrt{2} < 1.5\\).\n\\(1.41^2 = 1.9881\\) and \\(1.42^2 = 2.0164\\), so \\(1.41 < \\sqrt{2} < 1.42\\).\n\\(1.414^2 = 1.999396\\) and \\(1.415^2 = 2.002225\\), so \\(1.414 < \\sqrt{2} < 1.415\\).\n**Answer:** Yes. For example, \\(1.414 < \\sqrt{2} < 1.415\\), and we can go on to get closer bounds."
+  },
+  {
+    "ref": "IT p.38 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "The Square Root of 2",
+    "difficulty": "HARD",
+    "stem": "Will we ever get a number with a terminating decimal representation whose square is 2?",
+    "solution": "Suppose a decimal that ends has square 2. Take its last digit after the point to be not 0.\nThat digit is one of 1 to 9. Its square ends in 1, 4, 9, 6 or 5, never in 0.\nSo the square also has a non-zero last digit after the decimal point.\nBut \\(2 = 2.000\\ldots\\) has only zeros after the point.\n**Answer:** No. No terminating decimal has square 2, so the decimal form of \\(\\sqrt{2}\\) goes on forever."
+  },
+  {
+    "ref": "IT p.39 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "The Square Root of 2",
+    "difficulty": "HARD",
+    "stem": "Can \\(\\sqrt{2}\\) be expressed as a fraction \\(\\frac{m}{n}\\), where \\(m\\) and \\(n\\) are counting numbers?",
+    "solution": "Suppose \\(\\sqrt{2} = \\frac{m}{n}\\). Squaring gives \\(2 = \\frac{m^2}{n^2}\\), so \\(2n^2 = m^2\\).\nIn the prime factorisation of a square, every prime comes an even number of times.\nSo on the right side, 2 comes an even number of times.\nOn the left side, \\(n^2\\) has an even number of 2s and there is one more 2. That is an odd number.\nBoth sides cannot be equal.\n**Answer:** No. \\(\\sqrt{2}\\) cannot be written as a fraction."
+  },
+  {
+    "ref": "FiO 2.1 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Doubling and Halving a Square",
+    "difficulty": "MODERATE",
+    "context": "There is another method to make a square with double the area of a given square paper. Two identical square papers are each cut along a diagonal, giving the pieces 1, 2, 3 and 4.",
+    "stem": "Can you arrange these pieces to create a square with double the area of either square?",
+    "solution": "Each piece is an isosceles right triangle. Its longest side is the diagonal of the small square.\nTurn the four pieces so that their right angles meet at one point.\nThe four right angles make \\(4 \\times 90^\\circ = 360^\\circ\\), so they fit without a gap.\nThe longest sides are now on the outside and form a square whose side is the diagonal of the small square.\n**Answer:** Yes. Put the four right angles together at the centre. The square formed has 4 pieces, double the 2 pieces of either square."
+  },
+  {
+    "ref": "FiO 2.1 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "MODERATE",
+    "context": "The length of the two equal sides of an isosceles right triangle is given. Find the length of the hypotenuse. Find bounds on the length of the hypotenuse such that they have at least one digit after the decimal point.",
+    "setLabel": "FiO 2.1 Q2",
+    "stem": "Equal sides \\(= 3\\)",
+    "solution": "For an isosceles right triangle, \\(c^2 = 2a^2\\).\n\\(c^2 = 2 \\times 3^2 = 18\\), so \\(c = \\sqrt{18}\\).\n\\(4.2^2 = 17.64\\) and \\(4.3^2 = 18.49\\).\n**Answer:** The hypotenuse is \\(\\sqrt{18}\\), and \\(4.2 < \\sqrt{18} < 4.3\\)."
+  },
+  {
+    "ref": "FiO 2.1 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "MODERATE",
+    "context": "The length of the two equal sides of an isosceles right triangle is given. Find the length of the hypotenuse. Find bounds on the length of the hypotenuse such that they have at least one digit after the decimal point.",
+    "setLabel": "FiO 2.1 Q2",
+    "stem": "Equal sides \\(= 4\\)",
+    "solution": "For an isosceles right triangle, \\(c^2 = 2a^2\\).\n\\(c^2 = 2 \\times 4^2 = 32\\), so \\(c = \\sqrt{32}\\).\n\\(5.6^2 = 31.36\\) and \\(5.7^2 = 32.49\\).\n**Answer:** The hypotenuse is \\(\\sqrt{32}\\), and \\(5.6 < \\sqrt{32} < 5.7\\)."
+  },
+  {
+    "ref": "FiO 2.1 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "MODERATE",
+    "context": "The length of the two equal sides of an isosceles right triangle is given. Find the length of the hypotenuse. Find bounds on the length of the hypotenuse such that they have at least one digit after the decimal point.",
+    "setLabel": "FiO 2.1 Q2",
+    "stem": "Equal sides \\(= 6\\)",
+    "solution": "For an isosceles right triangle, \\(c^2 = 2a^2\\).\n\\(c^2 = 2 \\times 6^2 = 72\\), so \\(c = \\sqrt{72}\\).\n\\(8.4^2 = 70.56\\) and \\(8.5^2 = 72.25\\).\n**Answer:** The hypotenuse is \\(\\sqrt{72}\\), and \\(8.4 < \\sqrt{72} < 8.5\\)."
+  },
+  {
+    "ref": "FiO 2.1 Q2 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "MODERATE",
+    "context": "The length of the two equal sides of an isosceles right triangle is given. Find the length of the hypotenuse. Find bounds on the length of the hypotenuse such that they have at least one digit after the decimal point.",
+    "setLabel": "FiO 2.1 Q2",
+    "stem": "Equal sides \\(= 8\\)",
+    "solution": "For an isosceles right triangle, \\(c^2 = 2a^2\\).\n\\(c^2 = 2 \\times 8^2 = 128\\), so \\(c = \\sqrt{128}\\).\n\\(11.3^2 = 127.69\\) and \\(11.4^2 = 129.96\\).\n**Answer:** The hypotenuse is \\(\\sqrt{128}\\), and \\(11.3 < \\sqrt{128} < 11.4\\)."
+  },
+  {
+    "ref": "FiO 2.1 Q2 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "MODERATE",
+    "context": "The length of the two equal sides of an isosceles right triangle is given. Find the length of the hypotenuse. Find bounds on the length of the hypotenuse such that they have at least one digit after the decimal point.",
+    "setLabel": "FiO 2.1 Q2",
+    "stem": "Equal sides \\(= 9\\)",
+    "solution": "For an isosceles right triangle, \\(c^2 = 2a^2\\).\n\\(c^2 = 2 \\times 9^2 = 162\\), so \\(c = \\sqrt{162}\\).\n\\(12.7^2 = 161.29\\) and \\(12.8^2 = 163.84\\).\n**Answer:** The hypotenuse is \\(\\sqrt{162}\\), and \\(12.7 < \\sqrt{162} < 12.8\\)."
+  },
+  {
+    "ref": "FiO 2.1 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "MODERATE",
+    "stem": "The hypotenuse of an isosceles right triangle is 10. What are its other two sidelengths? [Hint: Find the area of the square composed of two such right triangles.]",
+    "solution": "Let each equal side be \\(a\\). Two such triangles make a square of side \\(a\\).\nThe square on the hypotenuse has double this area: \\(10^2 = 2a^2\\).\nSo \\(a^2 = 50\\), which gives \\(a = \\sqrt{50}\\).\n\\(7.0^2 = 49\\) and \\(7.1^2 = 50.41\\), so \\(a\\) is between \\(7.0\\) and \\(7.1\\).\n**Answer:** Each of the other two sides is \\(\\sqrt{50}\\) units (a little more than 7)."
+  },
+  {
+    "ref": "Eg 1 (p.40)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "EASY",
+    "stem": "Find the hypotenuse of an isosceles right triangle whose equal sides have length 12.",
+    "solution": "Use \\(c^2 = 2a^2\\) with \\(a = 12\\).\n\\(c^2 = 2 \\times 12^2 = 288\\), so \\(c = \\sqrt{288}\\).\n\\(16^2 = 256\\) and \\(17^2 = 289\\).\n**Answer:** The hypotenuse is \\(\\sqrt{288}\\) units, which is between 16 and 17 units."
+  },
+  {
+    "ref": "Eg 2 (p.40)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Hypotenuse of an Isosceles Right Triangle",
+    "difficulty": "EASY",
+    "stem": "If the hypotenuse of an isosceles right triangle is \\(\\sqrt{72}\\), find its other two sides.",
+    "solution": "Use \\(c^2 = 2a^2\\) with \\(c = \\sqrt{72}\\).\n\\(72 = 2a^2\\), so \\(a^2 = 36\\).\n\\(a = \\sqrt{36} = 6\\).\n**Answer:** Each of the other two sides is 6 units long."
+  },
+  {
+    "ref": "IT p.41 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Combining Squares and the Theorem",
+    "difficulty": "MODERATE",
+    "stem": "What if we wish to combine two squares of 'different' sizes to make a large square whose area is the sum of the two smaller squares?",
+    "solution": "Let the sides of the two squares be \\(a\\) and \\(b\\).\nDraw a right triangle whose two perpendicular sides are \\(a\\) and \\(b\\).\nDraw a square on its hypotenuse.\nIf the hypotenuse is \\(c\\), then \\(c^2 = a^2 + b^2\\).\n**Answer:** The square on the hypotenuse of this right triangle has area equal to the sum of the two squares."
+  },
+  {
+    "ref": "IT p.42 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Combining Squares and the Theorem",
+    "difficulty": "MODERATE",
+    "context": "Baudhāyana's method to combine two squares: make a right-angled triangle whose perpendicular sides are the sidelengths of the two squares. The square on its hypotenuse has area equal to the sum of the two areas.",
+    "stem": "Can you see why the method works in the case where the two squares are the same size? Does it agree with the method we used earlier to combine two same sized squares into a bigger square?",
+    "solution": "Let both squares have side \\(a\\). The right triangle then has two equal sides \\(a\\).\nIts hypotenuse is the diagonal of a square of side \\(a\\).\nThe square on this diagonal is made of 4 small equal triangles, while each given square is made of 2.\nSo its area is \\(a^2 + a^2 = 2a^2\\).\n**Answer:** Yes, it works, and it is the same as the earlier method of drawing a square on the diagonal."
+  },
+  {
+    "ref": "FiO 2.2 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "stem": "If a right-angled triangle has shorter sides of lengths 5 cm and 12 cm, then what is the length of its hypotenuse? First draw the right-angled triangle with these sidelengths and measure the hypotenuse, then check your answer using Baudhāyana's Theorem.",
+    "solution": "To draw: draw a 12 cm line. At one end draw a line at \\(90^\\circ\\) and mark 5 cm on it. Join the two free ends and measure. It comes to about 13 cm.\nCheck: \\(c^2 = 5^2 + 12^2 = 25 + 144 = 169\\).\n\\(c = 13\\).\n**Answer:** The hypotenuse is 13 cm."
+  },
+  {
+    "ref": "FiO 2.2 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "stem": "If a right-angled triangle has a short side of length 8 cm and hypotenuse of length 17 cm, what is the length of the third side? Again, try drawing the triangle and measuring, and then check your answer using Baudhāyana's Theorem.",
+    "solution": "To draw: draw an 8 cm line. At one end draw a line at \\(90^\\circ\\). From the other end, cut this line with an arc of radius 17 cm. Measure the third side. It comes to about 15 cm.\nCheck: \\(8^2 + b^2 = 17^2\\), so \\(b^2 = 289 - 64 = 225\\).\n\\(b = 15\\).\n**Answer:** The third side is 15 cm."
+  },
+  {
+    "ref": "FiO 2.2 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Combining Squares and the Theorem",
+    "difficulty": "HARD",
+    "stem": "Using the constructions you have now seen, how would you construct a square whose area is triple the area of a given square? Five times the area of a given square? (Baudhāyana's Śulba-Sūtra, Verse 1.10)",
+    "solution": "The idea: the square on the hypotenuse adds the areas of the squares on the other two sides.\nLet the given square have side \\(s\\).\nTriple: its diagonal \\(d\\) has \\(d^2 = 2s^2\\). Draw a right triangle with perpendicular sides \\(d\\) and \\(s\\). The square on its hypotenuse has area \\(2s^2 + s^2 = 3s^2\\).\nFive times: draw a right triangle with perpendicular sides \\(2s\\) and \\(s\\). The square on its hypotenuse has area \\(4s^2 + s^2 = 5s^2\\).\n**Answer:** For triple, use sides \\(s\\) and the diagonal. For five times, use sides \\(s\\) and \\(2s\\). Draw the square on the hypotenuse each time."
+  },
+  {
+    "ref": "FiO 2.2 Q4 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "context": "Let \\(a\\), \\(b\\) and \\(c\\) denote the length of the sides of a right triangle, with \\(c\\) being the length of the hypotenuse. Find the missing sidelength.",
+    "setLabel": "FiO 2.2 Q4",
+    "stem": "\\(a = 5, b = 7\\)",
+    "solution": "\\(c^2 = a^2 + b^2 = 25 + 49 = 74\\).\n\\(8.6^2 = 73.96\\) and \\(8.7^2 = 75.69\\).\n**Answer:** \\(c = \\sqrt{74}\\), which is between 8.6 and 8.7."
+  },
+  {
+    "ref": "FiO 2.2 Q4 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "context": "Let \\(a\\), \\(b\\) and \\(c\\) denote the length of the sides of a right triangle, with \\(c\\) being the length of the hypotenuse. Find the missing sidelength.",
+    "setLabel": "FiO 2.2 Q4",
+    "stem": "\\(a = 8, b = 12\\)",
+    "solution": "\\(c^2 = a^2 + b^2 = 64 + 144 = 208\\).\n\\(14.4^2 = 207.36\\) and \\(14.5^2 = 210.25\\).\n**Answer:** \\(c = \\sqrt{208}\\), which is between 14.4 and 14.5."
+  },
+  {
+    "ref": "FiO 2.2 Q4 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "context": "Let \\(a\\), \\(b\\) and \\(c\\) denote the length of the sides of a right triangle, with \\(c\\) being the length of the hypotenuse. Find the missing sidelength.",
+    "setLabel": "FiO 2.2 Q4",
+    "stem": "\\(a = 9, c = 15\\)",
+    "solution": "Here \\(b\\) is missing: \\(b^2 = c^2 - a^2\\).\n\\(b^2 = 225 - 81 = 144\\).\n**Answer:** \\(b = 12\\)."
+  },
+  {
+    "ref": "FiO 2.2 Q4 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "context": "Let \\(a\\), \\(b\\) and \\(c\\) denote the length of the sides of a right triangle, with \\(c\\) being the length of the hypotenuse. Find the missing sidelength.",
+    "setLabel": "FiO 2.2 Q4",
+    "stem": "\\(a = 7, b = 12\\)",
+    "solution": "\\(c^2 = a^2 + b^2 = 49 + 144 = 193\\).\n\\(13.8^2 = 190.44\\) and \\(13.9^2 = 193.21\\).\n**Answer:** \\(c = \\sqrt{193}\\), which is between 13.8 and 13.9."
+  },
+  {
+    "ref": "FiO 2.2 Q4 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "MODERATE",
+    "context": "Let \\(a\\), \\(b\\) and \\(c\\) denote the length of the sides of a right triangle, with \\(c\\) being the length of the hypotenuse. Find the missing sidelength.",
+    "setLabel": "FiO 2.2 Q4",
+    "stem": "\\(a = 1.5, b = 3.5\\)",
+    "solution": "\\(c^2 = a^2 + b^2 = 2.25 + 12.25 = 14.5\\).\n\\(3.8^2 = 14.44\\) and \\(3.9^2 = 15.21\\).\n**Answer:** \\(c = \\sqrt{14.5}\\), which is between 3.8 and 3.9."
+  },
+  {
+    "ref": "IT p.48 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "stem": "List down all the Baudhāyana triples with numbers less than or equal to 20.",
+    "solution": "A Baudhāyana triple \\((a, b, c)\\) has \\(a^2 + b^2 = c^2\\).\nCheck which sums of two squares up to \\(20^2\\) are squares.\nPrimitive ones: \\((3, 4, 5)\\), \\((5, 12, 13)\\), \\((8, 15, 17)\\).\nScaled ones: \\((6, 8, 10)\\), \\((9, 12, 15)\\), \\((12, 16, 20)\\).\n**Answer:** \\((3,4,5), (6,8,10), (5,12,13), (9,12,15), (8,15,17), (12,16,20)\\)."
+  },
+  {
+    "ref": "IT p.48 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "stem": "Is there an unending sequence of Baudhāyana triples?",
+    "solution": "Start with \\((3, 4, 5)\\) and multiply each number by any counting number \\(k\\).\n\\((3k)^2 + (4k)^2 = 9k^2 + 16k^2 = 25k^2 = (5k)^2\\).\nSo every \\((3k, 4k, 5k)\\) is a triple, and \\(k\\) never runs out.\n**Answer:** Yes. There are infinitely many Baudhāyana triples."
+  },
+  {
+    "ref": "IT p.48 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "EASY",
+    "stem": "Is \\((30, 40, 50)\\) a Baudhāyana triple? Is \\((300, 400, 500)\\) a Baudhāyana triple?",
+    "solution": "\\(30^2 + 40^2 = 900 + 1600 = 2500 = 50^2\\).\n\\(300^2 + 400^2 = 90000 + 160000 = 250000 = 500^2\\).\n**Answer:** Yes, both are Baudhāyana triples."
+  },
+  {
+    "ref": "IT p.48 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "EASY",
+    "context": "Some Baudhāyana triples are \\((3, 4, 5)\\), \\((6, 8, 10)\\), \\((9, 12, 15)\\) and \\((12, 16, 20)\\).",
+    "stem": "Do you see any pattern among them?",
+    "solution": "\\((6, 8, 10) = 2 \\times (3, 4, 5)\\).\n\\((9, 12, 15) = 3 \\times (3, 4, 5)\\).\n\\((12, 16, 20) = 4 \\times (3, 4, 5)\\).\n**Answer:** Each triple is \\((3, 4, 5)\\) multiplied by a positive integer."
+  },
+  {
+    "ref": "IT p.48 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "EASY",
+    "context": "The triples \\((3, 4, 5)\\), \\((6, 8, 10)\\), \\((9, 12, 15)\\) and \\((12, 16, 20)\\) are each \\((3, 4, 5)\\) multiplied by a positive integer.",
+    "stem": "Can we form a conjecture on Baudhāyana triples based on this observation?",
+    "solution": "A conjecture is a guess that we have not yet proved.\nAll the triples here are \\((3, 4, 5)\\) multiplied by 1, 2, 3 and 4.\n**Answer:** Conjecture: \\((3k, 4k, 5k)\\) is a Baudhāyana triple for every positive integer \\(k\\)."
+  },
+  {
+    "ref": "IT p.48 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "stem": "Is it true that \\((3k, 4k, 5k)\\) is a Baudhāyana triple, where \\(k\\) is any positive integer?",
+    "solution": "We check whether \\((3k)^2 + (4k)^2 = (5k)^2\\).\n\\((3k)^2 + (4k)^2 = 9k^2 + 16k^2 = 25k^2\\).\n\\((5k)^2 = 25k^2\\).\n**Answer:** Yes, it is true."
+  },
+  {
+    "ref": "IT p.49 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "stem": "If \\((a, b, c)\\) is a Baudhāyana triple, then \\((ka, kb, kc)\\) is also a Baudhāyana triple where \\(k\\) is any positive integer. Is this statement true?",
+    "solution": "Since \\((a, b, c)\\) is a triple, \\(a^2 + b^2 = c^2\\).\n\\((ka)^2 + (kb)^2 = k^2a^2 + k^2b^2 = k^2(a^2 + b^2)\\).\n\\(= k^2c^2 = (kc)^2\\).\n**Answer:** Yes, the statement is true."
+  },
+  {
+    "ref": "IT p.49 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "stem": "Is \\((5, 12, 13)\\) a primitive Baudhāyana triple? What are the other primitive Baudhāyana triples with numbers less than or equal to 20?",
+    "solution": "A primitive triple has no common factor greater than 1.\n\\(5^2 + 12^2 = 169 = 13^2\\), and 5, 12, 13 have no common factor. So it is primitive.\nThe other primitive ones up to 20 are \\((3, 4, 5)\\) and \\((8, 15, 17)\\).\n**Answer:** Yes. The others are \\((3, 4, 5)\\) and \\((8, 15, 17)\\)."
+  },
+  {
+    "ref": "IT p.49 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "EASY",
+    "context": "The primitive Baudhāyana triples with numbers up to 20 are \\((3, 4, 5)\\), \\((5, 12, 13)\\) and \\((8, 15, 17)\\).",
+    "stem": "Generate 5 scaled versions of each of these primitive triples. Are these scaled versions primitive?",
+    "solution": "Multiply each triple by 2, 3, 4, 5 and 6.\nFrom \\((3,4,5)\\): \\((6,8,10), (9,12,15), (12,16,20), (15,20,25), (18,24,30)\\).\nFrom \\((5,12,13)\\): \\((10,24,26), (15,36,39), (20,48,52), (25,60,65), (30,72,78)\\).\nFrom \\((8,15,17)\\): \\((16,30,34), (24,45,51), (32,60,68), (40,75,85), (48,90,102)\\).\nEach new triple has the multiplier as a common factor.\n**Answer:** No, the scaled versions are not primitive."
+  },
+  {
+    "ref": "IT p.49 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "stem": "If \\((a, b, c)\\) is non-primitive, and the integers have \\(f\\) (greater than 1) as a common factor, then is \\(\\left(\\frac{a}{f}, \\frac{b}{f}, \\frac{c}{f}\\right)\\) a Baudhāyana triple? Check this statement for \\((9, 12, 15)\\). Justify this statement.",
+    "solution": "Check: \\((9, 12, 15)\\) has common factor 3. Dividing gives \\((3, 4, 5)\\), and \\(3^2 + 4^2 = 5^2\\). It works.\nJustify: \\(a^2 + b^2 = c^2\\).\nDivide both sides by \\(f^2\\): \\(\\frac{a^2}{f^2} + \\frac{b^2}{f^2} = \\frac{c^2}{f^2}\\).\nSo \\(\\left(\\frac{a}{f}\\right)^2 + \\left(\\frac{b}{f}\\right)^2 = \\left(\\frac{c}{f}\\right)^2\\).\nThe three numbers are whole numbers because \\(f\\) divides each one.\n**Answer:** Yes, it is a Baudhāyana triple."
+  },
+  {
+    "ref": "IT p.49 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "EASY",
+    "context": "Baudhāyana triples can be found from the sums of consecutive odd numbers \\(1 + 3 + 5 + \\ldots\\)",
+    "stem": "What is the \\(n\\)th odd number?",
+    "solution": "The odd numbers are \\(1, 3, 5, 7, \\ldots\\)\nEach is one less than the even numbers \\(2, 4, 6, 8, \\ldots\\)\nThe \\(n\\)th even number is \\(2n\\).\n**Answer:** The \\(n\\)th odd number is \\(2n - 1\\)."
+  },
+  {
+    "ref": "IT p.50 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "stem": "What is the sum of the first \\((n - 1)\\) odd numbers?",
+    "solution": "The sum of the first \\(n\\) odd numbers is \\(n^2\\). For example, \\(1 + 3 + 5 = 3^2\\).\nPut \\(n - 1\\) in place of \\(n\\).\n**Answer:** The sum of the first \\((n - 1)\\) odd numbers is \\((n - 1)^2\\)."
+  },
+  {
+    "ref": "IT p.50 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "context": "9 is an odd square and it is the 5th odd number. So \\(1 + 3 + 5 + 7 + 9 = 5^2\\), which gives \\(4^2 + 3^2 = 5^2\\).",
+    "stem": "Could we have obtained the triple \\((3, 4, 5)\\) using the equation \\((n - 1)^2 + (2n - 1) = n^2\\)?",
+    "solution": "9 is the 5th odd number, so take \\(n = 5\\).\n\\((5 - 1)^2 + 9 = 5^2\\).\n\\(4^2 + 3^2 = 5^2\\).\n**Answer:** Yes. Putting \\(n = 5\\) gives the triple \\((3, 4, 5)\\)."
+  },
+  {
+    "ref": "FiO 2.3 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "context": "\\((n - 1)^2 + (2n - 1) = n^2\\). When the \\(n\\)th odd number \\(2n - 1\\) is itself a square, this gives a Baudhāyana triple. For example, \\(2n - 1 = 9\\) gives \\((3, 4, 5)\\) and \\(2n - 1 = 25\\) gives \\((5, 12, 13)\\).",
+    "stem": "Find 5 more Baudhāyana triples using this idea.",
+    "solution": "Take an odd square \\(m^2 = 2n - 1\\). Then \\(n = \\frac{m^2 + 1}{2}\\), and the triple is \\((m, n - 1, n)\\).\n\\(m^2 = 49\\): \\(n = 25\\), giving \\((7, 24, 25)\\).\n\\(m^2 = 81\\): \\(n = 41\\), giving \\((9, 40, 41)\\).\n\\(m^2 = 121\\): \\(n = 61\\), giving \\((11, 60, 61)\\).\n\\(m^2 = 169\\): \\(n = 85\\), giving \\((13, 84, 85)\\).\n\\(m^2 = 225\\): \\(n = 113\\), giving \\((15, 112, 113)\\).\n**Answer:** \\((7,24,25), (9,40,41), (11,60,61), (13,84,85), (15,112,113)\\)."
+  },
+  {
+    "ref": "FiO 2.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "HARD",
+    "context": "\\((n - 1)^2 + (2n - 1) = n^2\\). When the \\(n\\)th odd number \\(2n - 1\\) is itself a square, this gives a Baudhāyana triple. For example, \\(2n - 1 = 9\\) gives \\((3, 4, 5)\\) and \\(2n - 1 = 25\\) gives \\((5, 12, 13)\\).",
+    "stem": "Does this method yield non-primitive Baudhāyana triples? [Hint: Observe that among the triples generated, one of the smaller sidelengths is one less than the hypotenuse.]",
+    "solution": "The method gives triples with sides \\(n - 1\\) and hypotenuse \\(n\\).\nA common factor of all three sides must divide both \\(n\\) and \\(n - 1\\).\nSo it must divide their difference, which is 1.\nThe only such factor is 1.\n**Answer:** No. Every triple from this method is primitive."
+  },
+  {
+    "ref": "FiO 2.3 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "HARD",
+    "context": "\\((n - 1)^2 + (2n - 1) = n^2\\). When the \\(n\\)th odd number \\(2n - 1\\) is itself a square, this gives a Baudhāyana triple. For example, \\(2n - 1 = 9\\) gives \\((3, 4, 5)\\) and \\(2n - 1 = 25\\) gives \\((5, 12, 13)\\).",
+    "stem": "Are there primitive triples that cannot be obtained through this method? If yes, give examples.",
+    "solution": "Every triple from this method has the hypotenuse exactly 1 more than one of the other sides.\n\\((8, 15, 17)\\): \\(17 - 15 = 2\\) and \\(17 - 8 = 9\\).\n\\((20, 21, 29)\\): \\(29 - 21 = 8\\) and \\(29 - 20 = 9\\).\n\\((12, 35, 37)\\): \\(37 - 35 = 2\\) and \\(37 - 12 = 25\\).\nAll three are primitive.\n**Answer:** Yes. For example, \\((8, 15, 17)\\), \\((20, 21, 29)\\) and \\((12, 35, 37)\\)."
+  },
+  {
+    "ref": "IT p.52 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "HARD",
+    "stem": "\"In a lake surrounded by chakra and krauñcha birds, there is a lotus flower peeping out of the water, with the tip of its stem 1 unit above the water. On being swayed by a gentle breeze, the tip touches the water 3 units away from its original position. Quickly tell the depth of the lake.\" (From Bhāskarāchārya's Līlāvatī)",
+    "solution": "Let the depth of the lake be \\(x\\). The stem is upright at first, so its length is \\(x + 1\\).\nWhen it sways, the stem becomes the hypotenuse of a right triangle with sides \\(x\\) and 3.\n\\(3^2 + x^2 = (x + 1)^2\\).\n\\(9 + x^2 = x^2 + 2x + 1\\).\n\\(9 = 2x + 1\\), so \\(x = 4\\).\nCheck: \\(3^2 + 4^2 = 5^2\\).\n**Answer:** The lake is 4 units deep."
+  },
+  {
+    "ref": "FiO 2.4 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "EASY",
+    "stem": "Find the diagonal of a square with sidelength 5 cm.",
+    "solution": "The diagonal is the hypotenuse of a right triangle with both other sides 5 cm.\n\\(d^2 = 5^2 + 5^2 = 50\\).\n**Answer:** The diagonal is \\(\\sqrt{50}\\) cm, which is a little more than 7 cm."
+  },
+  {
+    "ref": "FiO 2.4 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "context": "Find the missing sidelengths in the following right triangle.",
+    "setLabel": "FiO 2.4 Q2",
+    "stem": "In the figure, the two sides at the right angle are \\(7\\) and \\(9\\). Find the third side.",
+    "solution": "The missing side is the hypotenuse.\n\\(c^2 = 7^2 + 9^2 = 49 + 81 = 130\\).\n**Answer:** \\(c = \\sqrt{130}\\), a little more than 11.4."
+  },
+  {
+    "ref": "FiO 2.4 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "context": "Find the missing sidelengths in the following right triangle.",
+    "setLabel": "FiO 2.4 Q2",
+    "stem": "In the figure, the two sides at the right angle are \\(4\\) and \\(10\\). Find the third side.",
+    "solution": "The missing side is the hypotenuse.\n\\(c^2 = 4^2 + 10^2 = 16 + 100 = 116\\).\n**Answer:** \\(c = \\sqrt{116}\\), a little more than 10.7."
+  },
+  {
+    "ref": "FiO 2.4 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "context": "Find the missing sidelengths in the following right triangle.",
+    "setLabel": "FiO 2.4 Q2",
+    "stem": "In the figure, one side at the right angle is \\(40\\) and the hypotenuse is \\(41\\). Find the third side.",
+    "solution": "\\(a^2 = 41^2 - 40^2 = 1681 - 1600 = 81\\).\n**Answer:** The third side is 9."
+  },
+  {
+    "ref": "FiO 2.4 Q2 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "MODERATE",
+    "context": "Find the missing sidelengths in the following right triangle.",
+    "setLabel": "FiO 2.4 Q2",
+    "stem": "In the figure, one side at the right angle is \\(10\\) and the hypotenuse is \\(\\sqrt{200}\\). Find the third side.",
+    "solution": "\\(b^2 = (\\sqrt{200})^2 - 10^2 = 200 - 100 = 100\\).\n**Answer:** The third side is 10."
+  },
+  {
+    "ref": "FiO 2.4 Q2 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "MODERATE",
+    "context": "Find the missing sidelengths in the following right triangle.",
+    "setLabel": "FiO 2.4 Q2",
+    "stem": "In the figure, the two sides at the right angle are \\(10\\) and \\(\\sqrt{150}\\). Find the third side.",
+    "solution": "\\(c^2 = 10^2 + (\\sqrt{150})^2 = 100 + 150 = 250\\).\n**Answer:** The third side is \\(\\sqrt{250}\\), a little more than 15.8."
+  },
+  {
+    "ref": "FiO 2.4 Q2 (vi)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Finding Missing Sides",
+    "difficulty": "EASY",
+    "context": "Find the missing sidelengths in the following right triangle.",
+    "setLabel": "FiO 2.4 Q2",
+    "stem": "In the figure, one side at the right angle is \\(27\\) and the hypotenuse is \\(45\\). Find the third side.",
+    "solution": "\\(b^2 = 45^2 - 27^2 = 2025 - 729 = 1296\\).\n\\(36^2 = 1296\\).\n**Answer:** The third side is 36."
+  },
+  {
+    "ref": "FiO 2.4 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "MODERATE",
+    "stem": "Find the sidelength of a rhombus whose diagonals are of length 24 units and 70 units.",
+    "solution": "The diagonals of a rhombus cut each other in half at \\(90^\\circ\\).\nThe half diagonals are \\(12\\) and \\(35\\).\nA side is the hypotenuse: \\(s^2 = 12^2 + 35^2 = 144 + 1225 = 1369\\).\n\\(37^2 = 1369\\).\n**Answer:** Each side of the rhombus is 37 units."
+  },
+  {
+    "ref": "FiO 2.4 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Combining Squares and the Theorem",
+    "difficulty": "MODERATE",
+    "stem": "Is the hypotenuse the longest side of a right triangle? Justify your answer.",
+    "solution": "Let the sides be \\(a\\), \\(b\\) and hypotenuse \\(c\\). Then \\(c^2 = a^2 + b^2\\).\n\\(b^2\\) is positive, so \\(c^2 > a^2\\), which means \\(c > a\\).\n\\(a^2\\) is positive, so \\(c^2 > b^2\\), which means \\(c > b\\).\n**Answer:** Yes, the hypotenuse is always the longest side."
+  },
+  {
+    "ref": "FiO 2.4 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Baudhāyana Triples",
+    "difficulty": "MODERATE",
+    "stem": "True or False: Every Baudhāyana triple is either a primitive triple or a scaled version of a primitive triple.",
+    "solution": "Take any triple \\((a, b, c)\\). If it has no common factor above 1, it is primitive.\nIf not, let \\(f\\) be the highest common factor. Then \\(\\left(\\frac{a}{f}, \\frac{b}{f}, \\frac{c}{f}\\right)\\) is also a triple.\nThis new triple has no common factor above 1, so it is primitive.\nThe first triple is \\(f\\) times this primitive triple.\n**Answer:** True."
+  },
+  {
+    "ref": "FiO 2.4 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "EASY",
+    "stem": "Give 5 examples of rectangles whose sidelengths and diagonals are all integers.",
+    "solution": "The diagonal of a rectangle is the hypotenuse of a right triangle made by its length and breadth.\nSo each Baudhāyana triple gives one rectangle.\n\\(3 \\times 4\\), diagonal 5.\n\\(6 \\times 8\\), diagonal 10.\n\\(5 \\times 12\\), diagonal 13.\n\\(8 \\times 15\\), diagonal 17.\n\\(7 \\times 24\\), diagonal 25.\n**Answer:** \\(3 \\times 4\\), \\(6 \\times 8\\), \\(5 \\times 12\\), \\(8 \\times 15\\) and \\(7 \\times 24\\) (other answers are also fine)."
+  },
+  {
+    "ref": "FiO 2.4 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Combining Squares and the Theorem",
+    "difficulty": "HARD",
+    "stem": "Construct a square whose area is equal to the difference of the areas of squares of sidelengths 5 units and 7 units.",
+    "solution": "The area needed is \\(7^2 - 5^2 = 49 - 25 = 24\\) square units.\nSo we need a side \\(x\\) with \\(x^2 + 5^2 = 7^2\\).\nSteps:\n1. Draw \\(AB = 5\\) units.\n2. At \\(B\\), draw a line at \\(90^\\circ\\) to \\(AB\\).\n3. With centre \\(A\\) and radius 7 units, draw an arc that cuts this line at \\(C\\).\n4. Draw a square on \\(BC\\).\n**Answer:** The square on \\(BC\\) has area 24 square units, so its side is \\(\\sqrt{24}\\) units."
+  },
+  {
+    "ref": "FiO 2.4 Q8 (i) (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "MODERATE",
+    "context": "Use the dots of a grid as the vertices of a square. Neighbouring dots are 1 unit apart.",
+    "setLabel": "FiO 2.4 Q8 (i)",
+    "stem": "Can you create a square that has an area of 2 sq. units?",
+    "solution": "A side of the square can go \\(p\\) units across and \\(q\\) units up. Its area is \\(p^2 + q^2\\).\n\\(2 = 1^2 + 1^2\\).\n**Answer:** Yes. Join dots so that each side goes 1 across and 1 up (the diagonal of a unit square)."
+  },
+  {
+    "ref": "FiO 2.4 Q8 (i) (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "HARD",
+    "context": "Use the dots of a grid as the vertices of a square. Neighbouring dots are 1 unit apart.",
+    "setLabel": "FiO 2.4 Q8 (i)",
+    "stem": "Can you create a square that has an area of 3 sq. units?",
+    "solution": "A side of the square can go \\(p\\) units across and \\(q\\) units up. Its area is \\(p^2 + q^2\\).\nThe squares up to 3 are 0 and 1.\nThe possible sums are \\(0 + 1 = 1\\) and \\(1 + 1 = 2\\), and the next one is \\(0 + 4 = 4\\).\n**Answer:** No. 3 is not a sum of two square numbers."
+  },
+  {
+    "ref": "FiO 2.4 Q8 (i) (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "EASY",
+    "context": "Use the dots of a grid as the vertices of a square. Neighbouring dots are 1 unit apart.",
+    "setLabel": "FiO 2.4 Q8 (i)",
+    "stem": "Can you create a square that has an area of 4 sq. units?",
+    "solution": "\\(4 = 2^2 + 0^2\\).\nEach side goes 2 units straight across or straight up.\n**Answer:** Yes. It is the ordinary square of side 2 units."
+  },
+  {
+    "ref": "FiO 2.4 Q8 (i) (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "MODERATE",
+    "context": "Use the dots of a grid as the vertices of a square. Neighbouring dots are 1 unit apart.",
+    "setLabel": "FiO 2.4 Q8 (i)",
+    "stem": "Can you create a square that has an area of 5 sq. units?",
+    "solution": "A side of the square can go \\(p\\) units across and \\(q\\) units up. Its area is \\(p^2 + q^2\\).\n\\(5 = 2^2 + 1^2\\).\n**Answer:** Yes. Make each side go 2 units one way and 1 unit the other way."
+  },
+  {
+    "ref": "FiO 2.4 Q8 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "HARD",
+    "context": "Use the dots of a grid as the vertices of a square. Neighbouring dots are 1 unit apart.",
+    "stem": "Suppose the grid extends indefinitely. What are the possible integer-valued areas of squares you can create in this manner?",
+    "solution": "A side goes \\(p\\) dots across and \\(q\\) dots up, where \\(p\\) and \\(q\\) are whole numbers, not both 0.\nThe area of the square is the square of the side: \\(p^2 + q^2\\).\nSo the areas are the sums of two square numbers, where one of them may be 0.\nThe first few are \\(1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20, 25, \\ldots\\)\nNumbers like 3, 6 and 7 are not possible.\n**Answer:** Exactly the numbers that can be written as \\(p^2 + q^2\\)."
+  },
+  {
+    "ref": "FiO 2.4 Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Applications of the Theorem",
+    "difficulty": "HARD",
+    "stem": "Find the area of an equilateral triangle with sidelength 6 units. [Hint: Show that an altitude bisects the opposite side. Use this to find the height.]",
+    "solution": "Draw altitude \\(AD\\) on side \\(BC\\).\nIn triangles \\(ADB\\) and \\(ADC\\): the angles at \\(D\\) are \\(90^\\circ\\), \\(AB = AC\\) and \\(AD\\) is common. So they are congruent (RHS).\nSo \\(BD = DC = 3\\).\n\\(AD^2 + 3^2 = 6^2\\), so \\(AD^2 = 27\\) and \\(AD = \\sqrt{27}\\).\nArea \\(= \\frac{1}{2} \\times 6 \\times \\sqrt{27} = 3\\sqrt{27}\\).\n**Answer:** The area is \\(3\\sqrt{27}\\) square units, about 15.6 square units."
+  },
+  {
+    "ref": "PT Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Logic Puzzle",
+    "difficulty": "MODERATE",
+    "stem": "There are 3 closed boxes: one containing only red balls, the second containing only blue balls and the third containing only green balls. The boxes are labelled RED, BLUE and GREEN such that 'no' box has the correct label. We need to find which label goes with which box. How can this be done if we are allowed to open only one box?",
+    "solution": "Open any one box, say the one labelled RED. It cannot hold red balls.\nIf it holds blue balls: the box labelled GREEN cannot hold green, so it holds red. Then the box labelled BLUE holds green.\nIf it holds green balls: the box labelled BLUE cannot hold blue, so it holds red. Then the box labelled GREEN holds blue.\n**Answer:** Open one box, see its colour, and use the fact that every label is wrong to fix the other two."
+  }
+]

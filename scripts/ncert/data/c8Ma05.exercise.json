@@ -1,0 +1,1317 @@
+[
+ {
+  "ref": "IT p.112 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Consecutive Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Can I write every natural number as a sum of consecutive numbers?",
+  "solution": "The idea: try the small numbers one by one, using two or more consecutive natural numbers.\n\\(3 = 1 + 2\\), \\(5 = 2 + 3\\), \\(6 = 1 + 2 + 3\\), \\(7 = 3 + 4\\), \\(9 = 4 + 5\\), \\(10 = 1 + 2 + 3 + 4\\).\nThe numbers \\(1, 2, 4, 8, 16\\) cannot be written in this way.\nThese are the numbers whose only odd factor is 1. Every other natural number can be written this way.\n**Answer:** No. The numbers 1, 2, 4, 8, 16, 32 and so on (1 and the numbers made only of factors of 2) cannot be written as such a sum."
+ },
+ {
+  "ref": "IT p.112 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Consecutive Numbers",
+  "difficulty": "HARD",
+  "stem": "Which numbers can I write as the sum of consecutive numbers in more than one way?",
+  "solution": "The idea: list the ways for small numbers and look at their odd factors.\n\\(9 = 4 + 5 = 2 + 3 + 4\\). This is two ways.\n\\(15 = 7 + 8 = 4 + 5 + 6 = 1 + 2 + 3 + 4 + 5\\). This is three ways.\n\\(18 = 5 + 6 + 7 = 3 + 4 + 5 + 6\\). This is two ways.\n9 has the odd factors 3 and 9. 15 has the odd factors 3, 5 and 15. 18 has 3 and 9.\nA number like 7 or 12 has only one odd factor bigger than 1, and it has only one way.\n**Answer:** The numbers that have at least two odd factors bigger than 1, such as 9, 15, 18, 21 and 25."
+ },
+ {
+  "ref": "IT p.112 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Consecutive Numbers",
+  "difficulty": "MODERATE",
+  "stem": "All odd numbers (greater than 1) can be written as a sum of two consecutive numbers. Can we write all even numbers as a sum of consecutive numbers?",
+  "solution": "The idea: a sum of two consecutive numbers is always odd, so we need three or more numbers.\nSome even numbers work: \\(6 = 1 + 2 + 3\\), \\(10 = 1 + 2 + 3 + 4\\), \\(12 = 3 + 4 + 5\\), \\(14 = 2 + 3 + 4 + 5\\).\nBut \\(2, 4, 8, 16\\) cannot be written with consecutive natural numbers.\n**Answer:** No. Many even numbers can be written this way, but 2, 4, 8, 16, 32 and so on cannot."
+ },
+ {
+  "ref": "IT p.112 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Consecutive Numbers",
+  "difficulty": "EASY",
+  "stem": "Can I write 0 as a sum of consecutive numbers? Maybe I should use negative numbers.",
+  "solution": "The idea: a number and its negative add to 0.\n\\(-1 + 0 + 1 = 0\\)\n\\(-2 + (-1) + 0 + 1 + 2 = 0\\)\n\\(-3 + (-2) + (-1) + 0 + 1 + 2 + 3 = 0\\)\n**Answer:** Yes, if negative numbers are allowed. For example, \\(0 = -1 + 0 + 1\\)."
+ },
+ {
+  "ref": "IT p.112 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Consecutive Numbers",
+  "difficulty": "EASY",
+  "stem": "Take any 4 consecutive numbers. For example, 3, 4, 5, and 6. Place ‘+’ and ‘−’ signs in between the numbers. How many different possibilities exist? Write all of them.",
+  "solution": "The idea: there are 3 gaps, and each gap can take 2 signs.\nNumber of possibilities \\(= 2 \\times 2 \\times 2 = 8\\).\n\\(3 + 4 + 5 + 6\\)\n\\(3 + 4 + 5 - 6\\)\n\\(3 + 4 - 5 + 6\\)\n\\(3 + 4 - 5 - 6\\)\n\\(3 - 4 + 5 + 6\\)\n\\(3 - 4 + 5 - 6\\)\n\\(3 - 4 - 5 + 6\\)\n\\(3 - 4 - 5 - 6\\)\n**Answer:** There are 8 possibilities."
+ },
+ {
+  "ref": "IT p.113 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "EASY",
+  "context": "The 8 expressions are made by placing ‘+’ or ‘−’ in the three gaps between the numbers 3, 4, 5 and 6, for example \\(3 + 4 - 5 + 6\\).",
+  "stem": "Evaluate each expression and write the result next to it. Do you notice anything interesting?",
+  "solution": "The idea: work each expression from left to right.\n\\(3 + 4 + 5 + 6 = 18\\)\n\\(3 + 4 + 5 - 6 = 6\\)\n\\(3 + 4 - 5 + 6 = 8\\)\n\\(3 + 4 - 5 - 6 = -4\\)\n\\(3 - 4 + 5 + 6 = 10\\)\n\\(3 - 4 + 5 - 6 = -2\\)\n\\(3 - 4 - 5 + 6 = 0\\)\n\\(3 - 4 - 5 - 6 = -12\\)\n**Answer:** The results are 18, 6, 8, −4, 10, −2, 0 and −12. All of them are even."
+ },
+ {
+  "ref": "IT p.113 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "EASY",
+  "context": "Signs are placed between four consecutive numbers such as 3, 4, 5, 6 to get 8 expressions, for example \\(3 + 4 - 5 + 6\\).",
+  "stem": "Now, take four other consecutive numbers. Place the ‘+’ and ‘−’ signs in all the possible ways. Find out the results of each expression. What do you observe?",
+  "solution": "The idea: take 5, 6, 7 and 8 and write all 8 expressions.\n\\(5 + 6 + 7 + 8 = 26\\)\n\\(5 + 6 + 7 - 8 = 10\\)\n\\(5 + 6 - 7 + 8 = 12\\)\n\\(5 + 6 - 7 - 8 = -4\\)\n\\(5 - 6 + 7 + 8 = 14\\)\n\\(5 - 6 + 7 - 8 = -2\\)\n\\(5 - 6 - 7 + 8 = 0\\)\n\\(5 - 6 - 7 - 8 = -16\\)\n**Answer:** All the results are even. The results −4, −2 and 0 appear again, just as they did for 3, 4, 5, 6."
+ },
+ {
+  "ref": "IT p.113 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "HARD",
+  "context": "With ‘+’ and ‘−’ signs placed between four consecutive numbers, 8 expressions are formed. For 3, 4, 5, 6 and for 5, 6, 7, 8 all results are even, and the results −4, −2 and 0 appear in both.",
+  "stem": "Do these patterns occur no matter which 4 consecutive numbers are chosen? Is there a way to find out through reasoning?",
+  "solution": "The idea: call the numbers \\(n, n+1, n+2, n+3\\) and simplify all 8 expressions.\n\\(n + (n+1) + (n+2) + (n+3) = 4n + 6\\)\n\\(n + (n+1) + (n+2) - (n+3) = 2n\\)\n\\(n + (n+1) - (n+2) + (n+3) = 2n + 2\\)\n\\(n + (n+1) - (n+2) - (n+3) = -4\\)\n\\(n - (n+1) + (n+2) + (n+3) = 2n + 4\\)\n\\(n - (n+1) + (n+2) - (n+3) = -2\\)\n\\(n - (n+1) - (n+2) + (n+3) = 0\\)\n\\(n - (n+1) - (n+2) - (n+3) = -2n - 6\\)\nThe results \\(-4\\), \\(-2\\) and \\(0\\) have no \\(n\\), so they appear every time.\nEvery result is a multiple of 2.\n**Answer:** Yes. For any 4 consecutive numbers, the results always include −4, −2 and 0, and all 8 results are even."
+ },
+ {
+  "ref": "IT p.114 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "MODERATE",
+  "stem": "Now take any 4 numbers, place ‘+’ and ‘−’ signs in the eight different ways, and evaluate the resulting expression. What do you observe about their parities?",
+  "solution": "The idea: parity means whether a number is even or odd. Try two sets.\nFor 1, 2, 3, 5: \\(1+2+3+5 = 11\\), \\(1+2+3-5 = 1\\), \\(1+2-3+5 = 5\\), \\(1+2-3-5 = -5\\), \\(1-2+3+5 = 7\\), \\(1-2+3-5 = -3\\), \\(1-2-3+5 = 1\\), \\(1-2-3-5 = -9\\). All are odd.\nFor 2, 4, 7, 9: \\(2+4+7+9 = 22\\), \\(2+4+7-9 = 4\\), \\(2+4-7+9 = 8\\), \\(2+4-7-9 = -10\\), \\(2-4+7+9 = 14\\), \\(2-4+7-9 = -4\\), \\(2-4-7+9 = 0\\), \\(2-4-7-9 = -18\\). All are even.\n**Answer:** For any 4 numbers, all 8 results have the same parity: all even or all odd."
+ },
+ {
+  "ref": "IT p.114 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "MODERATE",
+  "stem": "Replace any negative sign in the expression \\(a + b - c - d\\) with a positive sign and find the difference between the two numbers.",
+  "solution": "The idea: subtract the old expression from the new one.\nReplace \\(-c\\) by \\(+c\\). The new expression is \\(a + b + c - d\\).\nDifference \\(= (a + b + c - d) - (a + b - c - d)\\)\n\\(= a + b + c - d - a - b + c + d\\)\n\\(= 2c\\)\nIf \\(-d\\) is replaced by \\(+d\\) instead, the difference is \\(2d\\).\n**Answer:** The difference is \\(2c\\) (or \\(2d\\)), which is an even number."
+ },
+ {
+  "ref": "IT p.114 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "MODERATE",
+  "context": "In the expression \\(a + b - c - d\\), if one negative sign is replaced by a positive sign, the value changes by twice the number after that sign (for example by \\(2c\\)).",
+  "stem": "What do you conclude from this observation?",
+  "solution": "The idea: if two numbers differ by an even number, they have the same parity.\nChanging \\(-c\\) to \\(+c\\) changes the value by \\(2c\\).\n\\(2c\\) is even, so the old value and the new value are both even or both odd.\n**Answer:** Changing a sign never changes the parity. So all the expressions \\(a \\pm b \\pm c \\pm d\\) have the same parity."
+ },
+ {
+  "ref": "IT p.115 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "MODERATE",
+  "context": "When ‘+’ and ‘−’ signs are placed between four numbers in all 8 ways, all the results are either even or all are odd.",
+  "stem": "Is the phenomenon of all the expressions having the same parity limited to taking 4 numbers? What do you think?",
+  "solution": "The idea: changing one sign changes the value by twice a number.\nIf \\(+x\\) becomes \\(-x\\), the value changes by \\(2x\\), which is even.\nThis is true however many numbers there are.\nExample with 3 numbers, 1, 2, 4: \\(1+2+4 = 7\\), \\(1+2-4 = -1\\), \\(1-2+4 = 3\\), \\(1-2-4 = -5\\). All are odd.\n**Answer:** No. It works for any number of numbers, not just 4."
+ },
+ {
+  "ref": "IT p.115 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "EASY",
+  "stem": "Without computing them, find out which of the following arithmetic expressions are even.\n\\(43 + 37\\), \\(672 - 348\\), \\(4 \\times 347 \\times 3\\), \\(708 - 477\\), \\(809 + 214\\), \\(119 \\times 303\\), \\(543 - 479\\), \\(513^3\\)",
+  "solution": "The idea: odd ± odd and even ± even are even. Odd ± even is odd. A product with an even factor is even.\n\\(43 + 37\\): odd + odd, so even.\n\\(672 - 348\\): even − even, so even.\n\\(4 \\times 347 \\times 3\\): has the factor 4, so even.\n\\(708 - 477\\): even − odd, so odd.\n\\(809 + 214\\): odd + even, so odd.\n\\(119 \\times 303\\): odd × odd, so odd.\n\\(543 - 479\\): odd − odd, so even.\n\\(513^3\\): odd × odd × odd, so odd.\n**Answer:** \\(43 + 37\\), \\(672 - 348\\), \\(4 \\times 347 \\times 3\\) and \\(543 - 479\\) are even."
+ },
+ {
+  "ref": "IT p.115 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "MODERATE",
+  "stem": "Using our understanding of how parity behaves under different operations, identify which of the following algebraic expressions give an even number for any integer values for the letter-numbers.\n\\(2a + 2b\\), \\(3g + 5h\\), \\(4m + 2n\\), \\(2u - 4v\\), \\(13k - 5k\\), \\(6m - 3n\\), \\(x^2 + 2\\), \\(b^2 + 1\\), \\(4k \\times 3j\\)",
+  "solution": "The idea: an expression is always even if 2 is a factor of it.\n\\(2a + 2b = 2(a + b)\\), always even.\n\\(3g + 5h\\): for \\(g = 1, h = 0\\) it is 3, so not always even.\n\\(4m + 2n = 2(2m + n)\\), always even.\n\\(2u - 4v = 2(u - 2v)\\), always even.\n\\(13k - 5k = 8k\\), always even.\n\\(6m - 3n\\): for \\(n = 1, m = 0\\) it is \\(-3\\), so not always even.\n\\(x^2 + 2\\): for \\(x = 3\\) it is 11, so not always even.\n\\(b^2 + 1\\): for \\(b = 2\\) it is 5, so not always even.\n\\(4k \\times 3j = 12kj\\), always even.\n**Answer:** \\(2a + 2b\\), \\(4m + 2n\\), \\(2u - 4v\\), \\(13k - 5k\\) and \\(4k \\times 3j\\) are always even."
+ },
+ {
+  "ref": "IT p.116 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "MODERATE",
+  "context": "The expressions are \\(2a + 2b\\), \\(3g + 5h\\), \\(2u - 4v\\), \\(13k - 5k\\), \\(6m - 3n\\), \\(b^2 + 1\\) and \\(4k \\times 3j\\), where the letters stand for integers.",
+  "stem": "Similarly, determine and explain which of the other expressions always give even numbers. Write a couple of examples and non-examples, as appropriate, for each expression.",
+  "solution": "The idea: look for a factor of 2. A non-example is a choice of values that gives an odd number.\n\n| Expression | Always even? | Examples | Non-examples |\n|---|---|---|---|\n| \\(2a + 2b\\) | Yes, \\(2(a+b)\\) | \\(a=1, b=2\\): 6. \\(a=3, b=3\\): 12 | none |\n| \\(3g + 5h\\) | No | \\(g=1, h=1\\): 8 | \\(g=1, h=2\\): 13 |\n| \\(2u - 4v\\) | Yes, \\(2(u-2v)\\) | \\(u=5, v=1\\): 6. \\(u=2, v=3\\): −8 | none |\n| \\(13k - 5k\\) | Yes, \\(8k\\) | \\(k=1\\): 8. \\(k=3\\): 24 | none |\n| \\(6m - 3n\\) | No | \\(m=1, n=2\\): 0 | \\(m=1, n=1\\): 3 |\n| \\(b^2 + 1\\) | No | \\(b=3\\): 10 | \\(b=2\\): 5 |\n| \\(4k \\times 3j\\) | Yes, \\(12kj\\) | \\(k=1, j=1\\): 12. \\(k=2, j=3\\): 72 | none |\n\n**Answer:** \\(2a + 2b\\), \\(2u - 4v\\), \\(13k - 5k\\) and \\(4k \\times 3j\\) always give even numbers. \\(3g + 5h\\), \\(6m - 3n\\) and \\(b^2 + 1\\) do not."
+ },
+ {
+  "ref": "IT p.116 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "EASY",
+  "stem": "Write a few algebraic expressions which always give an even number.",
+  "solution": "The idea: make sure 2 is a factor of the whole expression.\n\\(2n\\)\n\\(4a + 6b = 2(2a + 3b)\\)\n\\(10m - 8 = 2(5m - 4)\\)\n\\(n(n + 1)\\), because one of two consecutive numbers is even.\n**Answer:** For example \\(2n\\), \\(4a + 6b\\), \\(10m - 8\\) and \\(n(n+1)\\). Many other answers are correct too."
+ },
+ {
+  "ref": "IT p.116 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "stem": "Take a pair of even numbers. Add them. Is the sum divisible by 4? Try this with different pairs of even numbers. When is the sum a multiple of 4, and when is it not? Is there a general rule or a pattern?",
+  "solution": "The idea: an even number is either \\(4p\\) or \\(4p + 2\\).\n\\(4 + 8 = 12\\), a multiple of 4.\n\\(2 + 6 = 8\\), a multiple of 4.\n\\(4 + 6 = 10\\), not a multiple of 4.\nIn general:\n\\(4p + 4q = 4(p + q)\\), a multiple of 4.\n\\((4p + 2) + (4q + 2) = 4(p + q + 1)\\), a multiple of 4.\n\\(4p + (4q + 2) = 4(p + q) + 2\\), not a multiple of 4.\n**Answer:** The sum is a multiple of 4 when both numbers are multiples of 4, or both are not. It is not when exactly one of them is a multiple of 4."
+ },
+ {
+  "ref": "IT p.117 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "stem": "What happens when we add a multiple of 4 to an even number that is not a multiple of 4? Is it similar to the case of the parity of the sum of an even and an odd number?",
+  "solution": "The idea: write the two numbers as \\(4p\\) and \\(4q + 2\\).\n\\(4p + (4q + 2) = 4(p + q) + 2\\)\nThe sum leaves a remainder of 2 when divided by 4. Example: \\(8 + 6 = 14\\).\nFor parity, even + odd is odd: the \"extra 1\" of the odd number stays.\nHere the \"extra 2\" stays in the same way.\n**Answer:** The sum is not a multiple of 4. It is like even + odd = odd."
+ },
+ {
+  "ref": "IT p.117 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "\\(4p\\) and \\((4q + 2)\\):\n\\(= 4p + (4q + 2)\\)\n\\(= 4p + 4q + 2\\)\n\\(= 4(p + q) + 2\\)\nThe figure shows these numbers as rows of 4 dots.",
+  "stem": "Look at the following expressions and the visualisation. Write the corresponding explanation and examples.",
+  "solution": "The idea: the picture puts the two sets of dots together, row by row, with 4 dots in a row.\n**Explanation:** Add a multiple of 4 to an even number that is not a multiple of 4. The full rows of both numbers together make \\(p + q\\) rows of 4. The 2 extra dots cannot fill a row. So the sum is never a multiple of 4. It leaves a remainder of 2.\n**Examples:**\n\\(4 + 6 = 10 = 4 \\times 2 + 2\\)\n\\(12 + 10 = 22 = 4 \\times 5 + 2\\)\n\\(16 + 2 = 18 = 4 \\times 4 + 2\\)\n**Answer:** A multiple of 4 plus an even number that is not a multiple of 4 gives a number with remainder 2 when divided by 4."
+ },
+ {
+  "ref": "IT p.118 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "EASY",
+  "context": "Determine whether the statement is ‘Always True’, ‘Sometimes True’, or ‘Never True’.",
+  "setLabel": "IT p.118 Statements",
+  "stem": "If 8 exactly divides two numbers separately, it must exactly divide their sum.",
+  "solution": "The idea: write both numbers as multiples of 8.\nLet the numbers be \\(8a\\) and \\(8b\\).\n\\(8a + 8b = 8(a + b)\\)\nThis is a multiple of 8. Example: \\(16 + 56 = 72 = 8 \\times 9\\).\n**Answer:** Always True."
+ },
+ {
+  "ref": "IT p.118 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "EASY",
+  "context": "Statement: if 8 exactly divides two numbers separately, it must exactly divide their sum. This is always true.",
+  "stem": "Determine if it is true with subtraction.",
+  "solution": "The idea: write both numbers as multiples of 8 and subtract.\n\\(8a - 8b = 8(a - b)\\)\nThis is a multiple of 8. Example: \\(56 - 16 = 40 = 8 \\times 5\\).\n**Answer:** Yes, it is always true: if 8 divides two numbers, it also divides their difference."
+ },
+ {
+  "ref": "IT p.119 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "Determine whether the statement is ‘Always True’, ‘Sometimes True’, or ‘Never True’.",
+  "setLabel": "IT p.118 Statements",
+  "stem": "If a number is divisible by 8, then 8 also divides any two numbers (separately) that add up to the number.",
+  "solution": "The idea: find one case where it works and one where it fails.\n\\(72 = 48 + 24\\). Here 8 divides 72, 48 and 24.\n\\(72 = 50 + 22\\). Here 8 divides 72 but neither 50 nor 22.\n**Answer:** Sometimes True."
+ },
+ {
+  "ref": "IT p.119 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "EASY",
+  "context": "Determine whether the statement is ‘Always True’, ‘Sometimes True’, or ‘Never True’.",
+  "setLabel": "IT p.118 Statements",
+  "stem": "If a number is divisible by 7, then all multiples of that number will be divisible by 7.",
+  "solution": "The idea: a number divisible by 7 is \\(7j\\).\nA multiple of it is \\(7j \\times m = 7 \\times (jm)\\).\nThis has 7 as a factor. Example: \\(14 \\times 5 = 70 = 7 \\times 10\\).\n**Answer:** Always True."
+ },
+ {
+  "ref": "IT p.120 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "Determine whether the statement is ‘Always True’, ‘Sometimes True’, or ‘Never True’.",
+  "setLabel": "IT p.118 Statements",
+  "stem": "If a number is divisible by 12, then the number is also divisible by all the factors of 12.",
+  "solution": "The idea: a number divisible by 12 is \\(12m\\).\nThe factors of 12 are 1, 2, 3, 4, 6 and 12.\n\\(12m = 2 \\times 6m = 3 \\times 4m = 1 \\times 12m\\)\nSo each factor of 12 divides \\(12m\\). Example: 24 is divisible by 1, 2, 3, 4, 6 and 12.\n**Answer:** Always True."
+ },
+ {
+  "ref": "IT p.120 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "Determine whether the statement is ‘Always True’, ‘Sometimes True’, or ‘Never True’.",
+  "setLabel": "IT p.118 Statements",
+  "stem": "If a number is divisible by 7, then it is also divisible by any multiple of 7.",
+  "solution": "The idea: find one case where it works and one where it fails.\n42 is divisible by 7. It is also divisible by 14 and 21, which are multiples of 7.\nBut 42 is not divisible by 28, which is also a multiple of 7.\n**Answer:** Sometimes True."
+ },
+ {
+  "ref": "IT p.121 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "Determine whether the statement is ‘Always True’, ‘Sometimes True’, or ‘Never True’.",
+  "setLabel": "IT p.118 Statements",
+  "stem": "If a number is divisible by both 9 and 4, it must be divisible by 36.",
+  "solution": "The idea: the number must be a multiple of the LCM of 9 and 4.\n\\(9 = 3 \\times 3\\) and \\(4 = 2 \\times 2\\) have no common factor.\nLCM \\(= 3 \\times 3 \\times 2 \\times 2 = 36\\)\nSo the number is a multiple of 36. Examples: 36, 72, 108.\n**Answer:** Always True."
+ },
+ {
+  "ref": "IT p.121 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "Determine whether the statement is ‘Always True’, ‘Sometimes True’, or ‘Never True’.",
+  "setLabel": "IT p.118 Statements",
+  "stem": "If a number is divisible by both 6 and 4, it must be divisible by 24.",
+  "solution": "The idea: the number must be a multiple of the LCM of 6 and 4, which is 12.\n12 is divisible by 6 and 4 but not by 24.\n24 is divisible by 6, 4 and 24.\n**Answer:** Sometimes True."
+ },
+ {
+  "ref": "IT p.121 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Expressions",
+  "difficulty": "MODERATE",
+  "context": "Determine whether the statement is ‘Always True’, ‘Sometimes True’, or ‘Never True’.",
+  "setLabel": "IT p.118 Statements",
+  "stem": "When you add an odd number to an even number we get a multiple of 6.",
+  "solution": "The idea: compare the parity of both sides.\nEven + odd is always odd.\nEvery multiple of 6 is even.\nSo the sum can never be a multiple of 6. Example: \\(8 + 7 = 15\\).\n**Answer:** Never True."
+ },
+ {
+  "ref": "IT p.121 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "EASY",
+  "stem": "Find a number that has a remainder of 3 when divided by 5. Write more such numbers.",
+  "solution": "The idea: add 3 to any multiple of 5.\n\\(5 + 3 = 8\\), and \\(8 = 5 \\times 1 + 3\\).\nMore numbers: \\(3, 13, 18, 23, 28, 33\\).\n**Answer:** 8 is one such number. Others are 3, 13, 18, 23 and 28."
+ },
+ {
+  "ref": "IT p.121 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "MODERATE",
+  "context": "The numbers meant are those that have a remainder of 3 when divided by 5.",
+  "stem": "Which algebraic expression(s) capture all such numbers?\n(i) \\(3k + 5\\)  (ii) \\(3k - 5\\)  (iii) \\(\\dfrac{3k}{5}\\)  (iv) \\(5k + 3\\)  (v) \\(5k - 2\\)  (vi) \\(5k - 3\\)",
+  "solution": "The idea: the numbers wanted are 3 more than a multiple of 5, that is \\(3, 8, 13, 18, \\ldots\\)\n\\(5k + 3\\) with \\(k = 0, 1, 2, \\ldots\\) gives \\(3, 8, 13, 18\\).\n\\(5k - 2\\) with \\(k = 1, 2, 3, \\ldots\\) gives \\(3, 8, 13, 18\\).\nThe others fail: for example \\(3k + 5\\) gives 11 when \\(k = 2\\), and \\(5k - 3\\) gives 2 when \\(k = 1\\).\n**Answer:** (iv) \\(5k + 3\\) (with \\(k \\ge 0\\)) and (v) \\(5k - 2\\) (with \\(k \\ge 1\\))."
+ },
+ {
+  "ref": "IT p.122 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "MODERATE",
+  "stem": "Are there other expressions that generate numbers that are 3 more than a multiple of 5?",
+  "solution": "The idea: \\(3\\) more than a multiple of 5 can also be written by moving 5s around.\n\\(5k + 8\\) gives \\(8, 13, 18, \\ldots\\) for \\(k = 0, 1, 2\\).\n\\(5k - 7\\) gives \\(3, 8, 13, \\ldots\\) for \\(k = 2, 3, 4\\).\n\\(5(k + 1) + 3\\) also works.\n**Answer:** Yes, for example \\(5k + 8\\) and \\(5k - 7\\). Any expression \\(5k + c\\), where \\(c\\) leaves remainder 3 on division by 5, works for suitable values of \\(k\\)."
+ },
+ {
+  "ref": "FiO 5.1 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Consecutive Numbers",
+  "difficulty": "EASY",
+  "stem": "The sum of four consecutive numbers is 34. What are these numbers?",
+  "solution": "The idea: call the numbers \\(n, n+1, n+2, n+3\\).\n\\(n + (n+1) + (n+2) + (n+3) = 34\\)\n\\(4n + 6 = 34\\)\n\\(4n = 28\\)\n\\(n = 7\\)\nCheck: \\(7 + 8 + 9 + 10 = 34\\).\n**Answer:** 7, 8, 9 and 10."
+ },
+ {
+  "ref": "FiO 5.1 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Consecutive Numbers",
+  "difficulty": "EASY",
+  "stem": "Suppose \\(p\\) is the greatest of five consecutive numbers. Describe the other four numbers in terms of \\(p\\).",
+  "solution": "The idea: consecutive numbers differ by 1.\nGoing down from \\(p\\), each number is 1 less than the one before.\n**Answer:** The other four numbers are \\(p - 1\\), \\(p - 2\\), \\(p - 3\\) and \\(p - 4\\)."
+ },
+ {
+  "ref": "FiO 5.1 Q3 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "For the statement below, determine whether it is always true, sometimes true, or never true. Explain your answer. Mention examples and non-examples as appropriate. Justify your claim using algebra.",
+  "setLabel": "FiO 5.1 Q3",
+  "stem": "The sum of two even numbers is a multiple of 3.",
+  "solution": "The idea: write the even numbers as \\(2a\\) and \\(2b\\).\n\\(2a + 2b = 2(a + b)\\)\nThis is a multiple of 3 only when \\(a + b\\) is a multiple of 3.\nExample: \\(2 + 4 = 6\\), a multiple of 3.\nNon-example: \\(2 + 6 = 8\\), not a multiple of 3.\n**Answer:** Sometimes true."
+ },
+ {
+  "ref": "FiO 5.1 Q3 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "For the statement below, determine whether it is always true, sometimes true, or never true. Explain your answer. Mention examples and non-examples as appropriate. Justify your claim using algebra.",
+  "setLabel": "FiO 5.1 Q3",
+  "stem": "If a number is not divisible by 18, then it is also not divisible by 9.",
+  "solution": "The idea: \\(18 = 2 \\times 9\\), so an odd multiple of 9 is not divisible by 18.\n\\(27 = 9 \\times 3\\) is not divisible by 18, but it is divisible by 9.\n\\(20\\) is not divisible by 18 and not divisible by 9.\nIn algebra, \\(9(2k + 1) = 18k + 9\\) leaves remainder 9 on division by 18, yet 9 divides it.\n**Answer:** Sometimes true."
+ },
+ {
+  "ref": "FiO 5.1 Q3 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "For the statement below, determine whether it is always true, sometimes true, or never true. Explain your answer. Mention examples and non-examples as appropriate. Justify your claim using algebra.",
+  "setLabel": "FiO 5.1 Q3",
+  "stem": "If two numbers are not divisible by 6, then their sum is not divisible by 6.",
+  "solution": "The idea: two remainders can add up to 6.\nNon-example of the claim: 2 and 4 are not divisible by 6, but \\(2 + 4 = 6\\) is.\nExample of the claim: 1 and 2 are not divisible by 6, and \\(1 + 2 = 3\\) is not.\nIn algebra, \\((6a + 2) + (6b + 4) = 6(a + b + 1)\\), a multiple of 6.\n**Answer:** Sometimes true."
+ },
+ {
+  "ref": "FiO 5.1 Q3 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "EASY",
+  "context": "For the statement below, determine whether it is always true, sometimes true, or never true. Explain your answer. Mention examples and non-examples as appropriate. Justify your claim using algebra.",
+  "setLabel": "FiO 5.1 Q3",
+  "stem": "The sum of a multiple of 6 and a multiple of 9 is a multiple of 3.",
+  "solution": "The idea: 3 is a factor of both 6 and 9.\n\\(6a + 9b = 3(2a + 3b)\\)\nSo the sum always has 3 as a factor. Example: \\(12 + 18 = 30 = 3 \\times 10\\).\n**Answer:** Always true."
+ },
+ {
+  "ref": "FiO 5.1 Q3 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "For the statement below, determine whether it is always true, sometimes true, or never true. Explain your answer. Mention examples and non-examples as appropriate. Justify your claim using algebra.",
+  "setLabel": "FiO 5.1 Q3",
+  "stem": "The sum of a multiple of 6 and a multiple of 3 is a multiple of 9.",
+  "solution": "The idea: take out the common factor 3.\n\\(6a + 3b = 3(2a + b)\\)\nThis is a multiple of 9 only when \\(2a + b\\) is a multiple of 3.\nExample: \\(6 + 3 = 9\\), a multiple of 9.\nNon-example: \\(6 + 6 = 12\\), not a multiple of 9.\n**Answer:** Sometimes true."
+ },
+ {
+  "ref": "FiO 5.1 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "MODERATE",
+  "stem": "Find a few numbers that leave a remainder of 2 when divided by 3 and a remainder of 2 when divided by 4. Write an algebraic expression to describe all such numbers.",
+  "solution": "The idea: the number minus 2 must be a multiple of both 3 and 4.\nSo the number minus 2 is a multiple of 12.\nNumbers: \\(2, 14, 26, 38, 50\\).\nCheck 26: \\(26 = 3 \\times 8 + 2\\) and \\(26 = 4 \\times 6 + 2\\).\n**Answer:** 2, 14, 26, 38 and so on. All of them are \\(12k + 2\\), where \\(k = 0, 1, 2, \\ldots\\)"
+ },
+ {
+  "ref": "FiO 5.1 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "MODERATE",
+  "stem": "“I hold some pebbles, not too many,\nWhen I group them in 3’s, one stays with me.\nTry pairing them up, it simply won’t do,\nA stubborn odd pebble remains in my view.\nGroup them by 5, yet one’s still around,\nBut grouping by seven, perfection is found.\nMore than one hundred would be far too bold,\nCan you tell me the number of pebbles I hold?”",
+  "solution": "The idea: turn each line into a remainder.\nDividing by 3, by 2 and by 5 leaves remainder 1.\nSo the number is 1 more than a multiple of \\(3 \\times 2 \\times 5 = 30\\).\nUp to 100, these are \\(1, 31, 61, 91\\).\nThe number must also be a multiple of 7. Only \\(91 = 7 \\times 13\\) is.\n**Answer:** 91 pebbles."
+ },
+ {
+  "ref": "FiO 5.1 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "MODERATE",
+  "stem": "Tathagat has written several numbers that leave a remainder of 2 when divided by 6. He claims, “If you add any three such numbers, the sum will always be a multiple of 6.” Is Tathagat’s claim true?",
+  "solution": "The idea: write the three numbers as \\(6a + 2\\), \\(6b + 2\\) and \\(6c + 2\\).\nSum \\(= 6a + 6b + 6c + 6\\)\n\\(= 6(a + b + c + 1)\\)\nThis is always a multiple of 6. Example: \\(8 + 14 + 20 = 42 = 6 \\times 7\\).\n**Answer:** Yes, his claim is true."
+ },
+ {
+  "ref": "FiO 5.1 Q7 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "MODERATE",
+  "context": "When divided by 7, the number 661 leaves a remainder of 3, and 4779 leaves a remainder of 5. Without calculating, can you say what remainder the following expression will leave when divided by 7? Show the solution both algebraically and visually.",
+  "setLabel": "FiO 5.1 Q7",
+  "stem": "\\(4779 + 661\\)",
+  "solution": "The idea: add the remainders.\n**Algebra:** \\(4779 = 7a + 5\\) and \\(661 = 7b + 3\\).\n\\(4779 + 661 = 7a + 7b + 8 = 7(a + b + 1) + 1\\)\n**Picture:** Draw each number as rows of 7 dots. 4779 has full rows and 5 extra dots. 661 has full rows and 3 extra dots. The 5 and 3 extra dots together make one more full row of 7, with 1 dot left over.\n**Answer:** The remainder is 1."
+ },
+ {
+  "ref": "FiO 5.1 Q7 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "MODERATE",
+  "context": "When divided by 7, the number 661 leaves a remainder of 3, and 4779 leaves a remainder of 5. Without calculating, can you say what remainder the following expression will leave when divided by 7? Show the solution both algebraically and visually.",
+  "setLabel": "FiO 5.1 Q7",
+  "stem": "\\(4779 - 661\\)",
+  "solution": "The idea: subtract the remainders.\n**Algebra:** \\(4779 = 7a + 5\\) and \\(661 = 7b + 3\\).\n\\(4779 - 661 = 7(a - b) + 2\\)\n**Picture:** Draw each number as rows of 7 dots. 4779 has full rows and 5 extra dots. 661 has full rows and 3 extra dots. Remove the full rows of 661 and 3 of the 5 extra dots. Full rows and 2 dots are left.\n**Answer:** The remainder is 2."
+ },
+ {
+  "ref": "FiO 5.1 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "HARD",
+  "stem": "Find a number that leaves a remainder of 2 when divided by 3, a remainder of 3 when divided by 4, and a remainder of 4 when divided by 5. What is the smallest such number? Can you give a simple explanation of why it is the smallest?",
+  "solution": "The idea: each remainder is 1 less than the divisor.\nSo if we add 1 to the number, it can be divided exactly by 3, 4 and 5.\nThe smallest number divisible by 3, 4 and 5 is their LCM, \\(60\\).\nSo the number is \\(60 - 1 = 59\\).\nCheck: \\(59 = 3 \\times 19 + 2\\), \\(59 = 4 \\times 14 + 3\\), \\(59 = 5 \\times 11 + 4\\).\nIt is the smallest because the number plus 1 must be a multiple of 60, and 60 is the first such multiple.\n**Answer:** 59."
+ },
+ {
+  "ref": "IT p.123 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "A number can be written as the sum of its place values, \\(\\ldots + 1000d + 100c + 10b + a\\), where \\(a\\) is the units digit. A number is divisible by 10 only if \\(a = 0\\), because every other place is a multiple of 10.",
+  "stem": "Similarly, explain using algebra why the divisibility shortcuts for 5, 2, 4, and 8 work.",
+  "solution": "The idea: write the number by place value, \\(\\ldots + 1000d + 100c + 10b + a\\).\n**For 5 and 2:** \\(10b, 100c, 1000d, \\ldots\\) are all multiples of 10, so they are multiples of 5 and of 2. So only the units digit \\(a\\) matters. The number is divisible by 2 if \\(a\\) is 0, 2, 4, 6 or 8, and by 5 if \\(a\\) is 0 or 5.\n**For 4:** \\(100c, 1000d, \\ldots\\) are multiples of 100, and \\(100 = 4 \\times 25\\). So only the last two digits \\(10b + a\\) matter.\n**For 8:** \\(1000d, \\ldots\\) are multiples of 1000, and \\(1000 = 8 \\times 125\\). So only the last three digits \\(100c + 10b + a\\) matter.\n**Answer:** 2 and 5 depend on the last digit, 4 on the last two digits, and 8 on the last three digits, because all the other places are already multiples of that number."
+ },
+ {
+  "ref": "IT p.123 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Can you say, without actually calculating, which of these numbers are divisible by 9: 999, 909, 900, 90, 990?",
+  "solution": "The idea: every digit here is 0 or 9, so each place value part is a multiple of 9.\n\\(909 = 9 \\times 100 + 9 \\times 1\\), for example.\nThe sum of multiples of 9 is a multiple of 9.\n**Answer:** All of them are divisible by 9."
+ },
+ {
+  "ref": "IT p.124 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Can we say that any number made up of only the digits ‘0’ and ‘9’, in any order, will always be divisible by 9?",
+  "solution": "The idea: look at the expanded form.\nEach term is \\(9 \\times\\) a place value or \\(0 \\times\\) a place value.\nEach term is a multiple of 9, so the sum is too.\nExample: \\(99009 = 9 \\times 10000 + 9 \\times 1000 + 0 \\times 100 + 0 \\times 10 + 9 \\times 1\\).\n**Answer:** Yes, such a number is always divisible by 9."
+ },
+ {
+  "ref": "IT p.124 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "EASY",
+  "stem": "Is 10 divisible by 9? If not, what is the remainder? Check the divisibility of other multiples of 10 (10, 20, 30, ...) by 9.",
+  "solution": "The idea: \\(10 = 9 + 1\\).\n10 is not divisible by 9. The remainder is 1.\n\\(20 = 18 + 2\\), remainder 2. \\(30 = 27 + 3\\), remainder 3.\nThis goes on up to \\(80\\), with remainder 8.\n\\(90 = 9 \\times 10\\) has remainder 0. In \\(90\\) the 9 tens make one more group of 9.\n**Answer:** 10 leaves remainder 1. The remainder of a multiple of 10 is the number of tens, after removing any groups of 9."
+ },
+ {
+  "ref": "IT p.124 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "EASY",
+  "stem": "Similarly, look at the remainder when the multiples of 100 (100, 200, 300, …) are divided by 9. What do you notice?",
+  "solution": "The idea: \\(100 = 99 + 1\\), and 99 is a multiple of 9.\n\\(100\\) leaves remainder 1, \\(200\\) leaves 2, \\(300\\) leaves 3, and so on up to \\(800\\), which leaves 8.\n\\(900\\) is divisible by 9, so it leaves 0.\n**Answer:** The remainder is the same as the number of hundreds, after removing any groups of 9."
+ },
+ {
+  "ref": "IT p.124 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "MODERATE",
+  "context": "When 100, 200, 300, … are divided by 9, the remainder is the number of hundreds. When 10, 20, 30, … are divided by 9, the remainder is the number of tens.",
+  "stem": "Using this observation, find the remainder when 427 is divided by 9.",
+  "solution": "The idea: each hundred, ten and unit gives its own remainder.\n4 hundreds give remainder 4.\n2 tens give remainder 2.\n7 units give remainder 7.\n\\(4 + 2 + 7 = 13\\), and \\(13 = 9 + 4\\).\nCheck: \\(427 = 9 \\times 47 + 4\\).\n**Answer:** The remainder is 4."
+ },
+ {
+  "ref": "IT p.125 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "To find the remainder when 427 is divided by 9, we add \\(4 + 2 + 7\\), because \\(100 = 99 + 1\\), \\(10 = 9 + 1\\) and 99 and 9 are multiples of 9.",
+  "stem": "Will this work with bigger numbers?",
+  "solution": "The idea: every place value is 1 more than a number made of 9s.\n\\(1000 = 999 + 1\\)\n\\(10000 = 9999 + 1\\)\n999 and 9999 are multiples of 9. So each digit gives its own value as the remainder.\nThen we add all the digits.\n**Answer:** Yes. It works for numbers of any size: the remainder on division by 9 comes from the sum of the digits."
+ },
+ {
+  "ref": "IT p.125 Q2 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Is the statement below correct? Why?",
+  "setLabel": "IT p.125 Q2",
+  "stem": "If a number is divisible by 9, then the sum of its digits is divisible by 9.",
+  "solution": "The statement is correct.\nThe idea: a number and the sum of its digits leave the same remainder when divided by 9.\nExample: \\(3, 2, 4\\) add to 9, and \\(324 = 9 \\times 36\\).\nSince the number is a multiple of 9, the digit sum is also a multiple of 9.\n**Answer:** Correct."
+ },
+ {
+  "ref": "IT p.125 Q2 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Is the statement below correct? Why?",
+  "setLabel": "IT p.125 Q2",
+  "stem": "If the sum of the digits of a number is divisible by 9, then the number is divisible by 9.",
+  "solution": "The statement is correct.\nThe idea: a number and the sum of its digits leave the same remainder when divided by 9.\nExample: the digits of 729 add to 18, and \\(729 = 9 \\times 81\\).\nThe number is a multiple of 9 plus its digit sum, so it is a multiple of 9.\n**Answer:** Correct."
+ },
+ {
+  "ref": "IT p.125 Q2 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Is the statement below correct? Why?",
+  "setLabel": "IT p.125 Q2",
+  "stem": "If a number is not divisible by 9, then the sum of its digits is not divisible by 9.",
+  "solution": "The statement is correct.\nThe idea: a number and the sum of its digits leave the same remainder when divided by 9.\nExample: 124 is not divisible by 9, and \\(1 + 2 + 4 = 7\\) is not either.\nIf the digit sum were divisible by 9, the number would be too.\n**Answer:** Correct."
+ },
+ {
+  "ref": "IT p.125 Q2 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Is the statement below correct? Why?",
+  "setLabel": "IT p.125 Q2",
+  "stem": "If the sum of the digits of a number is not divisible by 9, then the number is not divisible by 9.",
+  "solution": "The statement is correct.\nThe idea: a number and the sum of its digits leave the same remainder when divided by 9.\nExample: \\(5 + 0 + 2 = 7\\), and 502 is not divisible by 9.\nIf the number were divisible by 9, its digit sum would be too.\n**Answer:** Correct."
+ },
+ {
+  "ref": "FiO 5.2 Q1 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Find, without dividing, whether the following number is divisible by 9.",
+  "setLabel": "FiO 5.2 Q1",
+  "stem": "\\(123\\)",
+  "solution": "The idea: add the digits. The number is divisible by 9 only if the sum is.\n\\(1 + 2 + 3 = 6\\)\n6 is not divisible by 9. It leaves remainder 6.\n**Answer:** No, 123 is not divisible by 9."
+ },
+ {
+  "ref": "FiO 5.2 Q1 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Find, without dividing, whether the following number is divisible by 9.",
+  "setLabel": "FiO 5.2 Q1",
+  "stem": "\\(405\\)",
+  "solution": "The idea: add the digits. The number is divisible by 9 only if the sum is.\n\\(4 + 0 + 5 = 9\\)\n9 is divisible by 9.\n**Answer:** Yes, 405 is divisible by 9."
+ },
+ {
+  "ref": "FiO 5.2 Q1 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Find, without dividing, whether the following number is divisible by 9.",
+  "setLabel": "FiO 5.2 Q1",
+  "stem": "\\(8888\\)",
+  "solution": "The idea: add the digits. The number is divisible by 9 only if the sum is.\n\\(8 + 8 + 8 + 8 = 32\\)\n32 is not divisible by 9. It leaves remainder 5.\n**Answer:** No, 8888 is not divisible by 9."
+ },
+ {
+  "ref": "FiO 5.2 Q1 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Find, without dividing, whether the following number is divisible by 9.",
+  "setLabel": "FiO 5.2 Q1",
+  "stem": "\\(93547\\)",
+  "solution": "The idea: add the digits. The number is divisible by 9 only if the sum is.\n\\(9 + 3 + 5 + 4 + 7 = 28\\)\n28 is not divisible by 9. It leaves remainder 1.\n**Answer:** No, 93547 is not divisible by 9."
+ },
+ {
+  "ref": "FiO 5.2 Q1 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Find, without dividing, whether the following number is divisible by 9.",
+  "setLabel": "FiO 5.2 Q1",
+  "stem": "\\(358095\\)",
+  "solution": "The idea: add the digits. The number is divisible by 9 only if the sum is.\n\\(3 + 5 + 8 + 0 + 9 + 5 = 30\\)\n30 is not divisible by 9. It leaves remainder 3.\n**Answer:** No, 358095 is not divisible by 9."
+ },
+ {
+  "ref": "FiO 5.2 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "HARD",
+  "stem": "Find the smallest multiple of 9 with no odd digits.",
+  "solution": "The idea: the digit sum must be a multiple of 9, and a sum of even digits is even.\nSo the digit sum must be at least 18.\nA 2-digit number with even digits has a sum of at most \\(8 + 8 = 16\\). So we need 3 digits.\nTo keep the number small, take 2 as the first digit. The other two must add to 16, so they are 8 and 8.\nCheck: \\(2 + 8 + 8 = 18\\).\n**Answer:** 288."
+ },
+ {
+  "ref": "FiO 5.2 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Find the multiple of 9 that is closest to the number 6000.",
+  "solution": "The idea: find the remainder of 6000 when divided by 9.\nDigit sum \\(= 6\\), so 6000 is 6 more than a multiple of 9.\nThe multiple below is \\(6000 - 6 = 5994\\).\nThe multiple above is \\(5994 + 9 = 6003\\).\n6003 is 3 away and 5994 is 6 away.\n**Answer:** 6003."
+ },
+ {
+  "ref": "FiO 5.2 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "How many multiples of 9 are there between the numbers 4300 and 4400?",
+  "solution": "The idea: find the first and last multiple, then count the steps of 9.\nFirst multiple above 4300: \\(4302\\) (digit sum 9).\nLast multiple below 4400: \\(4392\\) (digit sum 18).\nNumber of multiples \\(= (4392 - 4302) \\div 9 + 1 = 10 + 1 = 11\\).\n**Answer:** 11."
+ },
+ {
+  "ref": "IT p.126 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "The shortcut to find the divisibility by 3 is similar to the method for 9. A number is divisible by 3 if the sum of its digits is divisible by 3. Explore the remainders when powers of 10 are divided by 3. Explain why this method works.",
+  "solution": "The idea: see what each place value leaves.\n\\(1 = 0 + 1\\), \\(10 = 9 + 1\\), \\(100 = 99 + 1\\), \\(1000 = 999 + 1\\).\n9, 99 and 999 are multiples of 3. So every power of 10 leaves remainder 1.\nFor a number \\(100c + 10b + a\\):\n\\(100c + 10b + a = (99c + 9b) + (a + b + c)\\)\nThe first bracket is a multiple of 3.\n**Answer:** The number and its digit sum leave the same remainder on division by 3, so the number is divisible by 3 exactly when the digit sum is."
+ },
+ {
+  "ref": "IT p.127 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "1 is one more than a multiple of 11, 10 is one less than a multiple of 11, 100 is one more, 1000 is one less, and this pattern goes on alternately.",
+  "stem": "Using these observations, can you tell whether the number 462 is divisible by 11?",
+  "solution": "The idea: hundreds are 1 more and tens are 1 less than a multiple of 11.\n400 is 4 more than a multiple of 11.\n60 is 6 less than a multiple of 11.\n2 is 2 more than a multiple of 11.\nTotal extra \\(= 4 - 6 + 2 = 0\\).\nCheck: \\(462 = 11 \\times 42\\).\n**Answer:** Yes, 462 is divisible by 11."
+ },
+ {
+  "ref": "IT p.127 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "1 is one more than a multiple of 11, 10 is one less, 100 is one more, 1000 is one less, and this pattern goes on alternately.",
+  "stem": "What could be a general method or shortcut to check divisibility by 11?",
+  "solution": "The idea: the places are alternately 1 more and 1 less than a multiple of 11.\nStart from the units digit.\nAdd the digits in the 1st, 3rd, 5th … places.\nAdd the digits in the 2nd, 4th, 6th … places.\nSubtract the second sum from the first.\nIf the result is 0 or a multiple of 11, the number is divisible by 11.\n**Answer:** Find the difference between the two sums of alternate digits. The number is divisible by 11 only if this difference is 0 or a multiple of 11."
+ },
+ {
+  "ref": "IT p.128 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "To test a number for 11, add the digits in places that are 1 more than a multiple of 11 (units, hundreds, ten thousands, …). Add the digits in places that are 1 less (tens, thousands, lakhs, …). Subtract the second sum from the first.",
+  "stem": "If this difference is 11 or a multiple of 11, what does that say about the remainder obtained when the number is divisible by 11?",
+  "solution": "The idea: the difference is the extra amount over a multiple of 11.\nA difference of 11, 22 or \\(-11\\) is itself made of whole groups of 11.\nSo nothing is left over.\n**Answer:** The remainder is 0, so the number is divisible by 11."
+ },
+ {
+  "ref": "IT p.128 Q2 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Using the alternate digits shortcut for 11, find out whether the following number is divisible by 11. Find the remainder if the number is not divisible by 11.",
+  "setLabel": "IT p.128 Q2",
+  "stem": "\\(158\\)",
+  "solution": "The idea: subtract the sum of the digits in places 2, 4, 6 from the sum in places 1, 3, 5, counting from the right.\nPlaces 1, 3, 5: \\(8 + 1 = 9\\)\nPlaces 2, 4, 6: \\(5 = 5\\)\nDifference \\(= 9 - 5 = 4\\)\n**Answer:** 158 is not divisible by 11. The remainder is 4."
+ },
+ {
+  "ref": "IT p.128 Q2 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Using the alternate digits shortcut for 11, find out whether the following number is divisible by 11. Find the remainder if the number is not divisible by 11.",
+  "setLabel": "IT p.128 Q2",
+  "stem": "\\(841\\)",
+  "solution": "The idea: subtract the sum of the digits in places 2, 4, 6 from the sum in places 1, 3, 5, counting from the right.\nPlaces 1, 3, 5: \\(1 + 8 = 9\\)\nPlaces 2, 4, 6: \\(4 = 4\\)\nDifference \\(= 9 - 4 = 5\\)\n**Answer:** 841 is not divisible by 11. The remainder is 5."
+ },
+ {
+  "ref": "IT p.128 Q2 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Using the alternate digits shortcut for 11, find out whether the following number is divisible by 11. Find the remainder if the number is not divisible by 11.",
+  "setLabel": "IT p.128 Q2",
+  "stem": "\\(481\\)",
+  "solution": "The idea: subtract the sum of the digits in places 2, 4, 6 from the sum in places 1, 3, 5, counting from the right.\nPlaces 1, 3, 5: \\(1 + 4 = 5\\)\nPlaces 2, 4, 6: \\(8 = 8\\)\nDifference \\(= 5 - 8 = -3\\)\nThe remainder is found by adding or removing 11: \\(-3 + 11 = 8\\).\n**Answer:** 481 is not divisible by 11. The remainder is 8."
+ },
+ {
+  "ref": "IT p.128 Q2 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Using the alternate digits shortcut for 11, find out whether the following number is divisible by 11. Find the remainder if the number is not divisible by 11.",
+  "setLabel": "IT p.128 Q2",
+  "stem": "\\(5529\\)",
+  "solution": "The idea: subtract the sum of the digits in places 2, 4, 6 from the sum in places 1, 3, 5, counting from the right.\nPlaces 1, 3, 5: \\(9 + 5 = 14\\)\nPlaces 2, 4, 6: \\(2 + 5 = 7\\)\nDifference \\(= 14 - 7 = 7\\)\n**Answer:** 5529 is not divisible by 11. The remainder is 7."
+ },
+ {
+  "ref": "IT p.128 Q2 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Using the alternate digits shortcut for 11, find out whether the following number is divisible by 11. Find the remainder if the number is not divisible by 11.",
+  "setLabel": "IT p.128 Q2",
+  "stem": "\\(90904\\)",
+  "solution": "The idea: subtract the sum of the digits in places 2, 4, 6 from the sum in places 1, 3, 5, counting from the right.\nPlaces 1, 3, 5: \\(4 + 9 + 9 = 22\\)\nPlaces 2, 4, 6: \\(0 + 0 = 0\\)\nDifference \\(= 22 - 0 = 22\\)\n**Answer:** 90904 is divisible by 11."
+ },
+ {
+  "ref": "IT p.128 Q2 (vi)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Using the alternate digits shortcut for 11, find out whether the following number is divisible by 11. Find the remainder if the number is not divisible by 11.",
+  "setLabel": "IT p.128 Q2",
+  "stem": "\\(857076\\)",
+  "solution": "The idea: subtract the sum of the digits in places 2, 4, 6 from the sum in places 1, 3, 5, counting from the right.\nPlaces 1, 3, 5: \\(6 + 0 + 5 = 11\\)\nPlaces 2, 4, 6: \\(7 + 7 + 8 = 22\\)\nDifference \\(= 11 - 22 = -11\\)\n**Answer:** 857076 is divisible by 11."
+ },
+ {
+  "ref": "IT p.129 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Method 1 for 11: add the digits in places 1, 3, 5 (counting from the right), add the digits in places 2, 4, 6, and subtract. Method 2: put ‘+’ and ‘−’ alternately before the digits, starting with ‘+’ at the units digit, and work out the value. For 328105 it is \\(-3 + 2 - 8 + 1 - 0 + 5 = -3\\).",
+  "stem": "Is this method similar or different from the method we saw just before?",
+  "solution": "The idea: compare the two calculations for 328105.\nThe earlier method added \\(5 + 1 + 2 = 8\\) and \\(0 + 8 + 3 = 11\\), then found \\(8 - 11 = -3\\).\nThis method writes \\(-3 + 2 - 8 + 1 - 0 + 5 = -3\\) in one line.\nThe ‘+’ digits are those of the first sum and the ‘−’ digits are those of the second.\n**Answer:** It is the same method. Only the way of writing it is different."
+ },
+ {
+  "ref": "IT p.129 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Fill in the following table (divisible by 2, 3, 4, 5, 6, 8, 9, 10, 11). Find a quick way to do this.\n\n| Number | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | 11 |\n|---|---|---|---|---|---|---|---|---|---|\n| 128 | Yes | No | No | No | No | Yes | No | No | No |\n| 990 |  |  |  |  |  |  |  |  |  |\n| 1586 |  |  |  |  |  |  |  |  |  |\n| 275 |  |  |  |  |  |  |  |  |  |\n| 6686 |  |  |  |  |  |  |  |  |  |\n| 639210 |  |  |  |  |  |  |  |  |  |\n| 429714 |  |  |  |  |  |  |  |  |  |\n| 2856 |  |  |  |  |  |  |  |  |  |\n| 3060 |  |  |  |  |  |  |  |  |  |\n| 406839 |  |  |  |  |  |  |  |  |  |",
+  "solution": "The idea: use the shortcuts and let one answer give others.\nQuick way: check 2, 3, 4, 5, 9 and 11 first. Then 6 means 2 and 3, 10 means 2 and 5, and 8 can only be Yes if 4 is Yes. If 9 is Yes, then 3 is also Yes.\n\n| Number | 2 | 3 | 4 | 5 | 6 | 8 | 9 | 10 | 11 |\n|---|---|---|---|---|---|---|---|---|---|\n| 990 | Yes | Yes | No | Yes | Yes | No | Yes | Yes | Yes |\n| 1586 | Yes | No | No | No | No | No | No | No | No |\n| 275 | No | No | No | Yes | No | No | No | No | Yes |\n| 6686 | Yes | No | No | No | No | No | No | No | No |\n| 639210 | Yes | Yes | No | Yes | Yes | No | No | Yes | Yes |\n| 429714 | Yes | Yes | No | No | Yes | No | Yes | No | No |\n| 2856 | Yes | Yes | Yes | No | Yes | Yes | No | No | No |\n| 3060 | Yes | Yes | Yes | Yes | Yes | No | Yes | Yes | No |\n| 406839 | No | Yes | No | No | No | No | No | No | No |\n\n**Answer:** The completed table is above."
+ },
+ {
+  "ref": "IT p.129 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "How can we find out if a number is divisible by 6?",
+  "solution": "The idea: \\(6 = 2 \\times 3\\), and 2 and 3 have no common factor.\nCheck that the number is even.\nCheck that the sum of its digits is divisible by 3.\n**Answer:** A number is divisible by 6 if it is divisible by both 2 and 3."
+ },
+ {
+  "ref": "IT p.129 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "We want to find out whether a number is divisible by 6.",
+  "stem": "Will checking its divisibility by its factors 2 and 3 work? Use the shortcuts for 2 and 3 on these numbers and divide each number by 6 to verify: 38, 225, 186, 64.",
+  "solution": "| Number | By 2? | By 3? | ÷ 6 | By 6? |\n|---|---|---|---|---|\n| 38 | Yes | No (\\(3+8=11\\)) | 6, remainder 2 | No |\n| 225 | No | Yes (\\(2+2+5=9\\)) | 37, remainder 3 | No |\n| 186 | Yes | Yes (\\(1+8+6=15\\)) | 31 | Yes |\n| 64 | Yes | No (\\(6+4=10\\)) | 10, remainder 4 | No |\n\n**Answer:** Yes, it works. Only 186 passes both tests, and only 186 is divisible by 6."
+ },
+ {
+  "ref": "IT p.130 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "How about checking divisibility by 24? Will checking the divisibility by its factors, 4 and 6, work? Why or why not?",
+  "solution": "The idea: test a small number.\n12 is divisible by 4 and by 6, but not by 24.\n4 and 6 share the factor 2. Being divisible by both only makes sure of the LCM of 4 and 6, which is 12.\n**Answer:** No. Use 3 and 8 instead, because they have no common factor and \\(3 \\times 8 = 24\\)."
+ },
+ {
+  "ref": "IT p.130 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "HARD",
+  "stem": "Explain using prime factorisation why checking divisibility by 3 and 8 works for checking divisibility by 24, but checking divisibility by 4 and 6 is not sufficient for checking divisibility by 24.",
+  "solution": "The idea: \\(24 = 2 \\times 2 \\times 2 \\times 3\\).\nA number divisible by 8 has \\(2 \\times 2 \\times 2\\) in its prime factorisation.\nA number divisible by 3 has 3 in it.\nTogether they give \\(2 \\times 2 \\times 2 \\times 3 = 24\\).\nNow \\(4 = 2 \\times 2\\) and \\(6 = 2 \\times 3\\). The 2 in 6 can be one of the 2s already in 4.\nSo we are only sure of \\(2 \\times 2 \\times 3 = 12\\).\n**Answer:** 3 and 8 together guarantee all the prime factors of 24. 4 and 6 guarantee only 12, for example 36 is divisible by 4 and 6 but not by 24."
+ },
+ {
+  "ref": "IT p.130 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Add the digits of a number again and again till one digit is left. That digit is the digital root. For example, the digital root of 489710 is 2.",
+  "stem": "What property do you think this digital root will have?",
+  "solution": "The idea: the digit sum and the number leave the same remainder on division by 9.\nAdding the digits again keeps this remainder.\nSo the digital root tells us the remainder when the number is divided by 9.\nA digital root of 9 means the number is divisible by 9.\n**Answer:** The digital root is the remainder on division by 9 (with 9 standing for remainder 0)."
+ },
+ {
+  "ref": "IT p.130 Q4 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Between the numbers 600 and 700, which numbers have the given digital root? The digital root of a number is the single digit got by adding its digits again and again.",
+  "setLabel": "IT p.130 Q4",
+  "stem": "Digital root 5",
+  "solution": "The idea: numbers with the same digital root differ by 9.\nThe first number above 600 with digital root 5 is 608.\nKeep adding 9.\n**Answer:** 608, 617, 626, 635, 644, 653, 662, 671, 680, 689, 698."
+ },
+ {
+  "ref": "IT p.130 Q4 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Between the numbers 600 and 700, which numbers have the given digital root? The digital root of a number is the single digit got by adding its digits again and again.",
+  "setLabel": "IT p.130 Q4",
+  "stem": "Digital root 7",
+  "solution": "The idea: numbers with the same digital root differ by 9.\nThe first number above 600 with digital root 7 is 601.\nKeep adding 9.\n**Answer:** 601, 610, 619, 628, 637, 646, 655, 664, 673, 682, 691.\n700 also has digital root 7, if the end numbers are counted."
+ },
+ {
+  "ref": "IT p.130 Q4 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Between the numbers 600 and 700, which numbers have the given digital root? The digital root of a number is the single digit got by adding its digits again and again.",
+  "setLabel": "IT p.130 Q4",
+  "stem": "Digital root 3",
+  "solution": "The idea: numbers with the same digital root differ by 9.\nThe first number above 600 with digital root 3 is 606.\nKeep adding 9.\n**Answer:** 606, 615, 624, 633, 642, 651, 660, 669, 678, 687, 696."
+ },
+ {
+  "ref": "IT p.130 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "EASY",
+  "context": "The digital root of a number is the single digit got by adding its digits again and again.",
+  "stem": "Write the digital roots of any 12 consecutive numbers. What do you observe?",
+  "solution": "The idea: take the numbers 20 to 31 and add their digits.\n\n| Number | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Digital root | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 1 | 2 | 3 | 4 |\n\n**Answer:** The digital roots go up by 1 each time, and after 9 they start again from 1. So they repeat every 9 numbers."
+ },
+ {
+  "ref": "IT p.130 Q6 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Find the digital roots of some consecutive multiples of the given number. The digital root is the single digit got by adding the digits again and again.",
+  "setLabel": "IT p.130 Q6",
+  "stem": "Multiples of 3",
+  "solution": "The idea: write the first 9 multiples and find each digital root.\nMultiples: 3, 6, 9, 12, 15, 18, 21, 24, 27\nDigital roots: 3, 6, 9, 3, 6, 9, 3, 6, 9\n**Answer:** The digital roots are 3, 6, 9 again and again."
+ },
+ {
+  "ref": "IT p.130 Q6 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Find the digital roots of some consecutive multiples of the given number. The digital root is the single digit got by adding the digits again and again.",
+  "setLabel": "IT p.130 Q6",
+  "stem": "Multiples of 4",
+  "solution": "The idea: write the first 9 multiples and find each digital root.\nMultiples: 4, 8, 12, 16, 20, 24, 28, 32, 36\nDigital roots: 4, 8, 3, 7, 2, 6, 1, 5, 9\n**Answer:** The digital roots are 4, 8, 3, 7, 2, 6, 1, 5, 9 and then repeat. All the digits 1 to 9 appear."
+ },
+ {
+  "ref": "IT p.130 Q6 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Find the digital roots of some consecutive multiples of the given number. The digital root is the single digit got by adding the digits again and again.",
+  "setLabel": "IT p.130 Q6",
+  "stem": "Multiples of 6",
+  "solution": "The idea: write the first 9 multiples and find each digital root.\nMultiples: 6, 12, 18, 24, 30, 36, 42, 48, 54\nDigital roots: 6, 3, 9, 6, 3, 9, 6, 3, 9\n**Answer:** The digital roots are 6, 3, 9 again and again."
+ },
+ {
+  "ref": "IT p.130 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "stem": "What are the digital roots of numbers that are 1 more than a multiple of 6? What do you notice?",
+  "solution": "The idea: list such numbers and find their digital roots.\nNumbers: \\(1, 7, 13, 19, 25, 31, 37, 43, 49\\)\nDigital roots: \\(1, 7, 4, 1, 7, 4, 1, 7, 4\\)\nEach step adds 6, and 3 steps add 18, which is a multiple of 9. So the roots repeat after 3 numbers.\n**Answer:** The digital roots are 1, 7 and 4, repeating in that order."
+ },
+ {
+  "ref": "IT p.130 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "HARD",
+  "stem": "I’m made of digits, each tiniest and odd,\nNo shared ground with root #1, how odd!\nMy digits count, their sum, my root,\nAll point to one bold number’s pursuit,\nThe largest odd single-digit I proudly claim.\nWhat’s my number? What’s my name?",
+  "solution": "The idea: read the clues one by one.\nThe tiniest odd digit is 1, so every digit is 1.\nThe largest odd single digit is 9.\nThe count of digits is 9, so there are nine 1s.\nTheir sum is \\(9\\), and the digital root is \\(9\\). So the root is not 1.\n**Answer:** The number is 11,11,11,111. Its name is eleven crore eleven lakh eleven thousand one hundred and eleven."
+ },
+ {
+  "ref": "FiO 5.3 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "EASY",
+  "stem": "The digital root of an 8-digit number is 5. What will be the digital root of 10 more than that number?",
+  "solution": "The idea: adding a number adds its digital root too.\nThe digital root of 10 is \\(1\\).\n\\(5 + 1 = 6\\)\n**Answer:** 6."
+ },
+ {
+  "ref": "FiO 5.3 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "stem": "Write any number. Generate a sequence of numbers by repeatedly adding 11. What would be the digital roots of this sequence of numbers? Share your observations.",
+  "solution": "The idea: take 4 as the starting number.\nSequence: \\(4, 15, 26, 37, 48, 59, 70, 81, 92, 103\\)\nDigital roots: \\(4, 6, 8, 1, 3, 5, 7, 9, 2, 4\\)\nThe digital root of 11 is 2. So each root is 2 more than the one before (after 9, subtract 9).\n**Answer:** The digital roots increase by 2 each time and repeat after 9 numbers, passing through all of 1 to 9."
+ },
+ {
+  "ref": "FiO 5.3 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "stem": "What will be the digital root of the number \\(9a + 36b + 13\\)?",
+  "solution": "The idea: separate the multiple of 9.\n\\(9a + 36b + 13 = 9a + 36b + 9 + 4\\)\n\\(= 9(a + 4b + 1) + 4\\)\nThe first part is a multiple of 9, so the remainder on division by 9 is 4.\nHere \\(a\\) and \\(b\\) are whole numbers.\n**Answer:** 4."
+ },
+ {
+  "ref": "FiO 5.3 Q4 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Make conjectures by examining if there are any patterns or relations between the two things below. (The digital root is the single digit got by adding the digits again and again.)",
+  "setLabel": "FiO 5.3 Q4",
+  "stem": "the parity of a number and its digital root.",
+  "solution": "The idea: try some numbers.\n\\(13\\): odd, root 4 (even).\n\\(14\\): even, root 5 (odd).\n\\(15\\): odd, root 6 (even).\n\\(20\\): even, root 2 (even).\n**Answer:** There is no fixed relation. The parity of the digital root can be the same as that of the number or different."
+ },
+ {
+  "ref": "FiO 5.3 Q4 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Digital Roots",
+  "difficulty": "MODERATE",
+  "context": "Make conjectures by examining if there are any patterns or relations between the two things below. (The digital root is the single digit got by adding the digits again and again.)",
+  "setLabel": "FiO 5.3 Q4",
+  "stem": "the digital root of a number and the remainder obtained when the number is divided by 3 or 9.",
+  "solution": "The idea: the number and its digital root leave the same remainder on division by 9.\n\\(25\\): root 7, and \\(25 \\div 9\\) leaves 7.\n\\(36\\): root 9, and \\(36 \\div 9\\) leaves 0.\nFor 3, divide the root by 3. \\(25\\): \\(7 \\div 3\\) leaves 1, and \\(25 \\div 3\\) also leaves 1.\n**Answer:** The digital root is the remainder on division by 9 (root 9 means remainder 0). The digital root and the number leave the same remainder on division by 3."
+ },
+ {
+  "ref": "IT p.131 Q1 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "EASY",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0. The sum is written in columns as addition.",
+  "setLabel": "IT p.131 Q1",
+  "stem": "\\(\\text{A1} + \\text{1B} = \\text{B0}\\)",
+  "solution": "The idea: start with the units column.\n\\(1 + B\\) ends in 0, so \\(B = 9\\), and 1 is carried.\nTens column: \\(A + 1 + 1 = B = 9\\), so \\(A = 7\\).\nCheck: \\(71 + 19 = 90\\).\n**Answer:** A = 7, B = 9."
+ },
+ {
+  "ref": "IT p.131 Q1 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0. The sum is written in columns as addition.",
+  "setLabel": "IT p.131 Q1",
+  "stem": "\\(\\text{AB} + 37 = \\text{6A}\\)",
+  "solution": "The idea: look at the tens column.\n\\(A + 3\\), plus any carry, is 6. So \\(A\\) is 3 or 2.\nIf \\(A = 3\\) there is no carry, but then \\(B + 7 = 3\\), which is not possible.\nSo \\(A = 2\\) with a carry. Then \\(B + 7 = 12\\), so \\(B = 5\\).\nCheck: \\(25 + 37 = 62\\).\n**Answer:** A = 2, B = 5."
+ },
+ {
+  "ref": "IT p.131 Q1 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0. The sum is written in columns as addition.",
+  "setLabel": "IT p.131 Q1",
+  "stem": "\\(\\text{ON} + \\text{ON} + \\text{ON} = \\text{PO}\\)",
+  "solution": "The idea: \\(3 \\times \\text{ON} = \\text{PO}\\). The units digit of \\(3 \\times N\\) is \\(O\\).\nThe product has 2 digits, so ON is at most 33. So \\(O\\) is 1, 2 or 3.\n\\(O = 1\\): \\(3N\\) ends in 1, so \\(N = 7\\). \\(17 \\times 3 = 51\\).\n\\(O = 2\\): \\(3N\\) ends in 2, so \\(N = 4\\). \\(24 \\times 3 = 72\\).\n\\(O = 3\\): \\(3N\\) ends in 3, so \\(N = 1\\). \\(31 \\times 3 = 93\\).\n**Answer:** There are three solutions: \\(17 + 17 + 17 = 51\\), \\(24 + 24 + 24 = 72\\) and \\(31 + 31 + 31 = 93\\)."
+ },
+ {
+  "ref": "IT p.131 Q1 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0. The sum is written in columns as addition.",
+  "setLabel": "IT p.131 Q1",
+  "stem": "\\(\\text{QR} + \\text{QR} + \\text{QR} = \\text{PRR}\\)",
+  "solution": "The idea: \\(3 \\times \\text{QR} = \\text{PRR}\\).\nUnits: \\(3R\\) ends in \\(R\\), so \\(R = 0\\) or \\(5\\).\nTens: \\(3Q\\) plus the carry ends in \\(R\\).\nIf \\(R = 0\\), there is no carry and \\(3Q\\) ends in 0, so \\(Q = 0\\). This is not allowed.\nIf \\(R = 5\\), the carry is 1. So \\(3Q + 1\\) ends in 5 and \\(3Q\\) ends in 4. So \\(Q = 8\\).\nCheck: \\(85 \\times 3 = 255\\).\n**Answer:** Q = 8, R = 5, P = 2."
+ },
+ {
+  "ref": "IT p.131 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "stem": "\\(\\text{PQ} \\times 8 = \\text{RS}\\)",
+  "solution": "The idea: the product has 2 digits.\n\\(\\text{PQ} \\times 8 \\le 98\\), so PQ is at most 12.\n10 gives 80: Q and S are both 0, not allowed.\n11 has P and Q equal, not allowed.\n12 gives \\(12 \\times 8 = 96\\). All letters are different.\n**Answer:** P = 1, Q = 2, R = 9, S = 6, that is \\(12 \\times 8 = 96\\)."
+ },
+ {
+  "ref": "IT p.132 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "stem": "Try this now: \\(\\text{GH} \\times \\text{H} = \\text{9K}\\).\nPick the solution to this question from these: \\(11 \\times 9 = 99\\), \\(12 \\times 8 = 96\\), \\(46 \\times 2 = 92\\), \\(24 \\times 4 = 96\\), \\(47 \\times 2 = 94\\), \\(31 \\times 3 = 93\\), \\(16 \\times 6 = 96\\).",
+  "solution": "The idea: the multiplier must be the same as the units digit of the 2-digit number.\nThis removes \\(11 \\times 9\\), \\(12 \\times 8\\), \\(46 \\times 2\\), \\(47 \\times 2\\) and \\(31 \\times 3\\).\n\\(16 \\times 6 = 96\\) makes H = 6 and K = 6. Two letters cannot be the same digit.\n\\(24 \\times 4 = 96\\) has G = 2, H = 4 and K = 6.\n**Answer:** \\(24 \\times 4 = 96\\)."
+ },
+ {
+  "ref": "IT p.132 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "stem": "Here is one more: \\(\\text{BYE} \\times 6 = \\text{RAY}\\).",
+  "solution": "The idea: the product has only 3 digits.\n\\(\\text{BYE} \\le 166\\), so \\(B = 1\\).\n\\(Y\\) is the units digit of \\(6 \\times E\\), so \\(Y\\) is even. Also \\(Y \\le 6\\).\n\\(Y\\) is also the tens digit of BYE.\nTry each value of \\(Y\\), with \\(6 \\times E\\) ending in \\(Y\\).\n\\(Y = 0\\): \\(E = 5\\). \\(105 \\times 6 = 630\\). All letters are different, so it works.\n\\(Y = 2\\): \\(E = 2\\) is the same as Y. \\(E = 7\\) gives \\(127 \\times 6 = 762\\), where R and E are both 7.\n\\(Y = 4\\): \\(E = 4\\) is the same as Y. \\(E = 9\\) gives \\(149 \\times 6 = 894\\), where A and E are both 9.\n\\(Y = 6\\): \\(E = 6\\) is the same as Y, and \\(E = 1\\) is the same as B.\n**Answer:** B = 1, Y = 0, E = 5, R = 6, A = 3, that is \\(105 \\times 6 = 630\\)."
+ },
+ {
+  "ref": "IT p.132 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "In the cryptarithm \\(\\text{BYE} \\times 6 = \\text{RAY}\\), each letter is a different digit and B = 1.",
+  "stem": "What can you say about ‘Y’? What digits are possible/not possible?",
+  "solution": "The idea: use the size of the product and the units digit.\nIf \\(Y = 7\\), then BYE is at least 170 and \\(170 \\times 6 = 1020\\). This has 4 digits.\nSo \\(Y\\) cannot be 7, 8 or 9.\n\\(Y\\) is the units digit of \\(6 \\times E\\), which is always even. So \\(Y\\) is even.\n\\(Y\\) cannot be 1, the digit of B.\n**Answer:** Y can only be 0, 2, 4 or 6. It cannot be odd or bigger than 6."
+ },
+ {
+  "ref": "IT p.132 Q4 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "setLabel": "IT p.132 Q4",
+  "stem": "\\(\\text{UT} \\times 3 = \\text{PUT}\\)",
+  "solution": "The idea: \\(3 \\times T\\) ends in \\(T\\), so \\(T = 0\\) or \\(5\\).\n\\(3 \\times \\text{UT} - \\text{UT} = 100P\\), so \\(2 \\times \\text{UT} = 100P\\) and \\(\\text{UT} = 50P\\).\nUT has 2 digits, so \\(P = 1\\) and \\(\\text{UT} = 50\\).\nCheck: \\(50 \\times 3 = 150\\).\n**Answer:** U = 5, T = 0, P = 1."
+ },
+ {
+  "ref": "IT p.132 Q4 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "setLabel": "IT p.132 Q4",
+  "stem": "\\(\\text{AB} \\times 5 = \\text{BC}\\)",
+  "solution": "The idea: the product has 2 digits, so AB is at most 19. So \\(A = 1\\).\n\\(C\\) is the units digit of \\(5 \\times B\\), so \\(C\\) is 0 or 5.\nThe tens digit of \\(5 \\times \\text{AB}\\) must be \\(B\\).\nFor B from 0 to 9 the products are 50, 55, 60, 65, 70, 75, 80, 85, 90, 95.\nTheir tens digits are 5, 5, 6, 6, 7, 7, 8, 8, 9, 9.\nThe tens digit equals B only for \\(B = 9\\).\n**Answer:** A = 1, B = 9, C = 5, that is \\(19 \\times 5 = 95\\)."
+ },
+ {
+  "ref": "IT p.132 Q4 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "setLabel": "IT p.132 Q4",
+  "stem": "\\(\\text{L2N} \\times 2 = \\text{2NP}\\)",
+  "solution": "The idea: the product is in the 200s, so L2N is in the 100s. So \\(L = 1\\).\nWith \\(L = 1\\), the number is \\(120 + N\\). So \\(240 + 2N = 200 + 10N + P\\).\nSo \\(40 = 8N + P\\).\n\\(N = 5\\) gives \\(P = 0\\). \\(N = 4\\) gives \\(P = 8\\).\n**Answer:** Two solutions: \\(125 \\times 2 = 250\\) and \\(124 \\times 2 = 248\\)."
+ },
+ {
+  "ref": "IT p.132 Q4 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "setLabel": "IT p.132 Q4",
+  "stem": "\\(\\text{XY} \\times 4 = \\text{ZX}\\)",
+  "solution": "The idea: the product has 2 digits, so XY is at most 24. So \\(X\\) is 1 or 2.\n\\(X\\) is the units digit of \\(4 \\times Y\\), so \\(X\\) is even. So \\(X = 2\\).\n\\(4Y\\) ends in 2, so \\(Y = 3\\) or \\(8\\).\n\\(28 \\times 4 = 112\\) has 3 digits, so \\(Y = 3\\).\nCheck: \\(23 \\times 4 = 92\\).\n**Answer:** X = 2, Y = 3, Z = 9."
+ },
+ {
+  "ref": "IT p.132 Q4 (v)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "setLabel": "IT p.132 Q4",
+  "stem": "\\(\\text{PP} \\times \\text{QQ} = \\text{PRP}\\)",
+  "solution": "The idea: \\(\\text{PP} = 11P\\) and \\(\\text{QQ} = 11Q\\), so the product is \\(121PQ\\).\nIt has 3 digits, so \\(PQ \\le 8\\). It ends in the units digit of \\(PQ\\), which must be \\(P\\). So \\(PQ = P\\) and \\(Q = 1\\).\nP and Q are different, so \\(P\\) is not 1.\n\\(P = 2\\): 242. \\(P = 3\\): 363. \\(P = 4\\): 484. Each has the form PRP.\n\\(P = 5\\) to 8 give 605, 726, 847 and 968, whose first digit is not P.\n**Answer:** Three solutions: \\(22 \\times 11 = 242\\), \\(33 \\times 11 = 363\\) and \\(44 \\times 11 = 484\\)."
+ },
+ {
+  "ref": "IT p.132 Q4 (vi)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Solve the cryptarithm. Each letter stands for a digit, each digit is represented by at most one letter, and the first digit of a number is never 0.",
+  "setLabel": "IT p.132 Q4",
+  "stem": "\\(\\text{JK} \\times 6 = \\text{KKK}\\)",
+  "solution": "The idea: \\(\\text{KKK} = 111 \\times K\\).\n\\(6 \\times \\text{JK} = 111K\\), so \\(\\text{JK} = 111K \\div 6 = 37K \\div 2\\).\nSo \\(K\\) is even.\n\\(K = 2\\): 37, units digit 7, not 2.\n\\(K = 4\\): 74, units digit 4. It works.\n\\(K = 6\\): 111, which has 3 digits.\n**Answer:** J = 7, K = 4, that is \\(74 \\times 6 = 444\\)."
+ },
+ {
+  "ref": "FiO 5.4 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "If \\(31z5\\) is a multiple of 9, where \\(z\\) is a digit, what is the value of \\(z\\)? Explain why there are two answers to this problem.",
+  "solution": "The idea: the digit sum must be a multiple of 9.\n\\(3 + 1 + z + 5 = 9 + z\\)\n\\(z\\) is from 0 to 9, so \\(9 + z\\) is from 9 to 18.\nThe multiples of 9 in this range are 9 and 18.\nSo \\(z = 0\\) or \\(z = 9\\).\nThere are two answers because the digit range is exactly as wide as the gap of 9 between 9 and 18.\n**Answer:** \\(z = 0\\) or \\(z = 9\\), giving 3105 and 3195."
+ },
+ {
+  "ref": "FiO 5.4 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "HARD",
+  "stem": "“I take a number that leaves a remainder of 8 when divided by 12. I take another number which is 4 short of a multiple of 12. Their sum will always be a multiple of 8”, claims Snehal. Examine his claim and justify your conclusion.",
+  "solution": "The idea: write both numbers with letters.\nFirst number \\(= 12a + 8\\).\nSecond number \\(= 12b - 4\\), and it also leaves remainder 8.\nSum \\(= 12a + 12b + 4 = 4(3a + 3b + 1)\\)\nThis is a multiple of 8 only if \\(3a + 3b + 1\\) is even, that is, when \\(a + b\\) is odd.\nWorks: \\(a = 0, b = 1\\): \\(8 + 8 = 16\\).\nFails: \\(a = 1, b = 1\\): \\(20 + 8 = 28\\), not a multiple of 8.\n**Answer:** The claim is false. The sum is always a multiple of 4, but only sometimes a multiple of 8."
+ },
+ {
+  "ref": "FiO 5.4 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "stem": "When is the sum of two multiples of 3, a multiple of 6 and when is it not? Explain the different possible cases, and generalise the pattern.",
+  "solution": "The idea: let the numbers be \\(3a\\) and \\(3b\\).\n\\(3a + 3b = 3(a + b)\\)\nThis is a multiple of 6 only when \\(a + b\\) is even.\n\\(a\\) and \\(b\\) both even: \\(6 + 12 = 18\\), a multiple of 6.\n\\(a\\) and \\(b\\) both odd: \\(3 + 9 = 12\\), a multiple of 6.\nOne even, one odd: \\(3 + 6 = 9\\), not a multiple of 6.\n**Answer:** The sum is a multiple of 6 when both multiples of 3 are even or both are odd. It is not when one is even and the other is odd. In general, for multiples of any number \\(k\\), the sum of \\(ka\\) and \\(kb\\) is a multiple of \\(2k\\) exactly when \\(a\\) and \\(b\\) have the same parity."
+ },
+ {
+  "ref": "FiO 5.4 Q4 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Sreelatha says, “I have a number that is divisible by 9. If I reverse its digits, it will still be divisible by 9”.",
+  "setLabel": "FiO 5.4 Q4",
+  "stem": "Examine if her conjecture is true for any multiple of 9.",
+  "solution": "The idea: reversing the digits does not change their sum.\nA number is divisible by 9 exactly when its digit sum is.\nExample: 729 and 927 both have digit sum 18, and both are divisible by 9.\n**Answer:** Yes, her conjecture is true for every multiple of 9."
+ },
+ {
+  "ref": "FiO 5.4 Q4 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Sreelatha has a number that is divisible by 9, and she reverses or rearranges its digits.",
+  "setLabel": "FiO 5.4 Q4",
+  "stem": "Are any other digit shuffles possible such that the number formed is still a multiple of 9?",
+  "solution": "The idea: any rearrangement has the same digits, so the same digit sum.\nExample: 2, 7, 9 can make 279, 297, 729, 792, 927 and 972. All are divisible by 9.\n**Answer:** Yes. Every shuffle of the digits of a multiple of 9 is also a multiple of 9."
+ },
+ {
+  "ref": "FiO 5.4 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "HARD",
+  "stem": "If \\(48a23b\\) is a multiple of 18, list all possible pairs of values for \\(a\\) and \\(b\\).",
+  "solution": "The idea: a multiple of 18 is even and divisible by 9.\nEven: \\(b\\) is 0, 2, 4, 6 or 8.\nDigit sum \\(= 4 + 8 + a + 2 + 3 + b = 17 + a + b\\)\nThis must be a multiple of 9, so \\(a + b = 1\\) or \\(10\\).\n\\(b = 0\\): \\(a = 1\\).\n\\(b = 2\\): \\(a = 8\\).\n\\(b = 4\\): \\(a = 6\\).\n\\(b = 6\\): \\(a = 4\\).\n\\(b = 8\\): \\(a = 2\\).\n**Answer:** \\((a, b) = (1, 0), (8, 2), (6, 4), (4, 6), (2, 8)\\)."
+ },
+ {
+  "ref": "FiO 5.4 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "HARD",
+  "stem": "If \\(3p7q8\\) is divisible by 44, list all possible pairs of values for \\(p\\) and \\(q\\).",
+  "solution": "The idea: \\(44 = 4 \\times 11\\), so check 4 and 11.\n**By 4:** the last two digits \\(q8\\) must be divisible by 4. \\(10q + 8\\) is divisible by 4 when \\(q\\) is even.\n**By 11:** from the right, \\((8 + 7 + 3) - (q + p) = 18 - p - q\\) must be a multiple of 11.\nSo \\(p + q = 7\\), or \\(p + q = 18\\).\n\\(p + q = 18\\) needs \\(p = q = 9\\), but \\(q\\) is even. So \\(p + q = 7\\).\nWith \\(q = 0, 2, 4, 6\\): \\(p = 7, 5, 3, 1\\).\n**Answer:** \\((p, q) = (7, 0), (5, 2), (3, 4), (1, 6)\\)."
+ },
+ {
+  "ref": "FiO 5.4 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "HARD",
+  "stem": "Find three consecutive numbers such that the first number is a multiple of 2, the second number is a multiple of 3, and the third number is a multiple of 4.\nAre there more such numbers? How often do they occur?",
+  "solution": "The idea: call the numbers \\(n, n+1, n+2\\).\n\\(n\\) is even, and \\(n + 2\\) is a multiple of 4, so \\(n\\) is 2 more than a multiple of 4.\n\\(n + 1\\) is a multiple of 3, so \\(n\\) is 2 more than a multiple of 3.\nSo \\(n - 2\\) is a multiple of 3 and of 4, that is, of 12.\nFirst: \\(2, 3, 4\\). Next: \\(14, 15, 16\\). Then \\(26, 27, 28\\).\n**Answer:** 2, 3, 4 is one set. There are infinitely many, \\(12k + 2, 12k + 3, 12k + 4\\), and they occur once in every 12 numbers."
+ },
+ {
+  "ref": "FiO 5.4 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Write five multiples of 36 between 45,000 and 47,000.",
+  "solution": "The idea: find one multiple of 36 and keep adding 36.\n\\(36 \\times 1250 = 45000\\).\nKeep adding 36 to stay above 45,000.\n\\(45036, 45072, 45108, 45144, 45180\\)\n**Answer:** 45,036, 45,072, 45,108, 45,144 and 45,180. Many other answers are possible."
+ },
+ {
+  "ref": "FiO 5.4 Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Consecutive Numbers",
+  "difficulty": "MODERATE",
+  "stem": "The middle number in the sequence of 5 consecutive even numbers is \\(5p\\). Express the other four numbers in sequence in terms of \\(p\\).",
+  "solution": "The idea: consecutive even numbers differ by 2.\nThe two numbers before \\(5p\\) are \\(5p - 4\\) and \\(5p - 2\\).\nThe two numbers after are \\(5p + 2\\) and \\(5p + 4\\).\nNote that \\(5p\\) must be even, so \\(p\\) is even.\n**Answer:** \\(5p - 4, 5p - 2, 5p, 5p + 2, 5p + 4\\)."
+ },
+ {
+  "ref": "FiO 5.4 Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "HARD",
+  "stem": "Write a 6-digit number that it is divisible by 15, such that when the digits are reversed, it is divisible by 6.",
+  "solution": "The idea: for 15, the number ends in 0 or 5 and its digit sum is a multiple of 3. For 6, the reversed number is even and its digit sum is a multiple of 3.\nReversing keeps the digit sum. So only the first digit must be even and not 0.\nTake last digit 5 and first digit 2.\n\\(200025\\): digit sum \\(9\\), ends in 5, so divisible by 15.\nReversed: \\(520002\\). It is even with digit sum 9, so divisible by 6.\nCheck: \\(200025 = 15 \\times 13335\\) and \\(520002 = 6 \\times 86667\\).\n**Answer:** 200025 is one such number. Many others are possible."
+ },
+ {
+  "ref": "FiO 5.4 Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "stem": "Deepak claims, “There are some multiples of 11 which, when doubled, are still multiples of 11. But other multiples of 11 don’t remain multiples of 11 when doubled”. Examine if his conjecture is true; explain your conclusion.",
+  "solution": "The idea: write any multiple of 11 as \\(11k\\).\nDouble it: \\(2 \\times 11k = 11 \\times 2k\\)\nThis always has 11 as a factor. Examples: \\(22 \\to 44\\), \\(121 \\to 242\\).\n**Answer:** His conjecture is false. Every multiple of 11, when doubled, is still a multiple of 11."
+ },
+ {
+  "ref": "FiO 5.4 Q12 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "Determine whether the statement below is ‘Always True’, ‘Sometimes True’, or ‘Never True’. Explain your reasoning.",
+  "setLabel": "FiO 5.4 Q12",
+  "stem": "The product of a multiple of 6 and a multiple of 3 is a multiple of 9.",
+  "solution": "The idea: write the numbers as \\(6a\\) and \\(3b\\).\n\\(6a \\times 3b = 18ab = 9 \\times 2ab\\)\nSo 9 is always a factor.\n**Answer:** Always True."
+ },
+ {
+  "ref": "FiO 5.4 Q12 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "context": "Determine whether the statement below is ‘Always True’, ‘Sometimes True’, or ‘Never True’. Explain your reasoning.",
+  "setLabel": "FiO 5.4 Q12",
+  "stem": "The sum of three consecutive even numbers will be divisible by 6.",
+  "solution": "The idea: write the numbers as \\(2n, 2n + 2, 2n + 4\\).\nSum \\(= 6n + 6 = 6(n + 1)\\)\nThis is always divisible by 6.\n**Answer:** Always True."
+ },
+ {
+  "ref": "FiO 5.4 Q12 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "HARD",
+  "context": "Determine whether the statement below is ‘Always True’, ‘Sometimes True’, or ‘Never True’. Explain your reasoning.",
+  "setLabel": "FiO 5.4 Q12",
+  "stem": "If \\(abcdef\\) is a multiple of 6, then \\(badcef\\) will be a multiple of 6.",
+  "solution": "The idea: a multiple of 6 is even and divisible by 3.\n\\(badcef\\) has the same digits, so the same digit sum. It is still divisible by 3.\nThe units digit \\(f\\) stays the same, so it is still even.\n**Answer:** Always True. (If \\(b\\) is 0, the new number starts with 0, but it is still a multiple of 6.)"
+ },
+ {
+  "ref": "FiO 5.4 Q12 (iv)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "HARD",
+  "context": "Determine whether the statement below is ‘Always True’, ‘Sometimes True’, or ‘Never True’. Explain your reasoning.",
+  "setLabel": "FiO 5.4 Q12",
+  "stem": "\\(8(7b - 3) - 4(11b + 1)\\) is a multiple of 12.",
+  "solution": "The idea: open the brackets and simplify.\n\\(8(7b - 3) - 4(11b + 1) = 56b - 24 - 44b - 4\\)\n\\(= 12b - 28\\)\n\\(= 12(b - 3) + 8\\)\nThe remainder on division by 12 is always 8.\n**Answer:** Never True."
+ },
+ {
+  "ref": "FiO 5.4 Q13",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Remainders",
+  "difficulty": "HARD",
+  "stem": "Choose any 3 numbers. When is their sum divisible by 3? Explore all possible cases and generalise.",
+  "solution": "The idea: only the remainders on division by 3 matter. Each is 0, 1 or 2.\nThe sum is divisible by 3 when the three remainders add to 0, 3 or 6.\nAll remainders 0: \\(3 + 6 + 9 = 18\\). Yes.\nAll remainders 1: \\(1 + 4 + 7 = 12\\). Yes.\nAll remainders 2: \\(2 + 5 + 8 = 15\\). Yes.\nOne each of 0, 1, 2: \\(3 + 4 + 5 = 12\\). Yes.\nTwo the same and one different, for example 0, 0, 1: \\(3 + 6 + 4 = 13\\). No.\n**Answer:** The sum is divisible by 3 exactly when the three numbers all leave the same remainder on division by 3, or all leave different remainders."
+ },
+ {
+  "ref": "FiO 5.4 Q14",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "HARD",
+  "stem": "Is the product of two consecutive integers always multiple of 2? Why? What about the product of these consecutive integers? Is it always a multiple of 6? Why or why not? What can you say about the product of 4 consecutive integers? What about the product of five consecutive integers?",
+  "solution": "The idea: among consecutive integers, some are multiples of 2, 3 and 4.\n(The question says \"these\" where it means \"three\".)\n**Two:** one of two consecutive integers is even, so the product is a multiple of 2.\n**Three:** there is at least one even number and exactly one multiple of 3. So the product is a multiple of 6.\n**Four:** there are two even numbers, one of them a multiple of 4, and at least one multiple of 3. So the product is a multiple of \\(2 \\times 4 \\times 3 = 24\\).\n**Five:** as above, there is also a multiple of 5. So the product is a multiple of \\(24 \\times 5 = 120\\).\n**Answer:** The products are always multiples of 2, 6, 24 and 120."
+ },
+ {
+  "ref": "FiO 5.4 Q15 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Solve the cryptarithm. Each letter stands for a different digit, and the first digit of a number is never 0.",
+  "setLabel": "FiO 5.4 Q15",
+  "stem": "\\(\\text{EF} \\times \\text{E} = \\text{GGG}\\)",
+  "solution": "The idea: \\(\\text{GGG} = 111 \\times G = 37 \\times 3 \\times G\\).\n37 is a prime, so EF must be 37 or 74 (a multiple of 37 with 2 digits).\nE is the first digit of EF.\n\\(37 \\times 3 = 111\\). E = 3, F = 7, G = 1. It works.\n\\(74 \\times 7 = 518\\), not of the form GGG.\n**Answer:** \\(37 \\times 3 = 111\\)."
+ },
+ {
+  "ref": "FiO 5.4 Q15 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Solve the cryptarithm. Each letter stands for a different digit, and the first digit of a number is never 0.",
+  "setLabel": "FiO 5.4 Q15",
+  "stem": "\\(\\text{WOW} \\times 5 = \\text{MEOW}\\)",
+  "solution": "The idea: \\(5 \\times W\\) ends in \\(W\\), so \\(W = 5\\) (W cannot be 0).\nThen \\(\\text{WOW} = 505 + 10 \\times O\\).\n\\(5 \\times \\text{WOW} = 2525 + 50 \\times O\\)\nThe last two digits of this must be OW, that is \\(10 \\times O + 5\\).\n\\(25 + 50 \\times O\\) must end in \\(10 \\times O + 5\\), so \\(40 \\times O + 20\\) ends in 00.\n\\(O = 2\\) or \\(7\\).\n\\(O = 2\\): \\(525 \\times 5 = 2625\\). Then M and O are both 2. This is not allowed.\n\\(O = 7\\): \\(575 \\times 5 = 2875\\). M = 2, E = 8.\n**Answer:** \\(575 \\times 5 = 2875\\), so W = 5, O = 7, M = 2, E = 8."
+ },
+ {
+  "ref": "FiO 5.4 Q16",
+  "bucket": "exercise-mcq",
+  "format": "mcq",
+  "subtopic": "Factors, Multiples and Divisibility",
+  "difficulty": "MODERATE",
+  "stem": "Which of the following Venn diagrams captures the relationship between the multiples of 4, 8, and 32?",
+  "solution": "The idea: see which set lies inside which.\n\\(32 = 8 \\times 4\\), so every multiple of 32 is a multiple of 8.\n\\(8 = 4 \\times 2\\), so every multiple of 8 is a multiple of 4.\nBut 12 is a multiple of 4 and not of 8, and 16 is a multiple of 8 and not of 32.\nSo the multiples of 32 lie inside the multiples of 8, which lie inside the multiples of 4.\n**Answer:** Diagram (iv).",
+  "options": [
+   {
+    "label": "A",
+    "text": "Diagram (i)"
+   },
+   {
+    "label": "B",
+    "text": "Diagram (ii)"
+   },
+   {
+    "label": "C",
+    "text": "Diagram (iii)"
+   },
+   {
+    "label": "D",
+    "text": "Diagram (iv)"
+   }
+  ],
+  "answer": "D"
+ }
+]

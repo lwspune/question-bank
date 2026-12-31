@@ -1,0 +1,1060 @@
+[
+ {
+  "ref": "IT p.127 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "MODERATE",
+  "context": "Seven children of different heights stand in a line. Each child calls out a number by a fixed rule. The same children then change places and call out numbers again.",
+  "stem": "What do the numbers in the figure below tell us?",
+  "solution": "**Answer:** Each child says how many children standing in front of them are taller than them.\nHere the front of the line is the left end.\nThe first child has nobody in front, so says 0.\nThe tallest child also says 0, because nobody is taller.\nA short child at the back says a big number, because many taller children stand in front."
+ },
+ {
+  "ref": "IT p.128 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "EASY",
+  "context": "The rule: each child calls out the number of children in front of them who are taller than them.",
+  "stem": "Write down the number each child should say based on this rule for the arrangement shown below.",
+  "solution": "The idea: for each child, count the taller children standing in front (to the left).\nCall 1 the shortest height and 7 the tallest. From the front the heights are 1, 5, 3, 6, 2, 7, 4.\nChildren 1, 2, 4 and 6 have nobody taller in front, so each says 0.\nChild 3 has one taller child in front (height 5).\nChild 5 has three taller children in front (5, 3 and 6).\nChild 7 has three taller children in front (5, 6 and 7).\n**Answer:** \\(0, 0, 1, 0, 3, 0, 3\\)"
+ },
+ {
+  "ref": "FiO 6.1 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "MODERATE",
+  "context": "Seven children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Arrange cutouts of the children, or draw their heights, such that the sequence reads:",
+  "setLabel": "FiO 6.1 Q1",
+  "stem": "\\(0, 1, 1, 2, 4, 1, 5\\)",
+  "solution": "The idea: start from the last child and work towards the front.\nCall the heights 1 (shortest) to 7 (tallest).\nIf the last child says \\(k\\), exactly \\(k\\) of the heights still left are taller than this child. Pick that height and cross it out. Then move one place forward.\nChild 7 says 5: height 2.\nChild 6 says 1: height 6.\nChild 5 says 4: height 1.\nChild 4 says 2: height 4.\nChild 3 says 1: height 5.\nChild 2 says 1: height 3.\nChild 1 says 0: height 7.\n**Answer:** Heights from front to back: 7, 3, 5, 4, 1, 6, 2"
+ },
+ {
+  "ref": "FiO 6.1 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "EASY",
+  "context": "Seven children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Arrange cutouts of the children, or draw their heights, such that the sequence reads:",
+  "setLabel": "FiO 6.1 Q1",
+  "stem": "\\(0, 0, 0, 0, 0, 0, 0\\)",
+  "solution": "The idea: start from the last child and work towards the front.\nCall the heights 1 (shortest) to 7 (tallest).\nIf the last child says \\(k\\), exactly \\(k\\) of the heights still left are taller than this child. Pick that height and cross it out. Then move one place forward.\nChild 7 says 0: height 7.\nChild 6 says 0: height 6.\nChild 5 says 0: height 5.\nChild 4 says 0: height 4.\nChild 3 says 0: height 3.\nChild 2 says 0: height 2.\nChild 1 says 0: height 1.\n**Answer:** Heights from front to back: 1, 2, 3, 4, 5, 6, 7"
+ },
+ {
+  "ref": "FiO 6.1 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "EASY",
+  "context": "Seven children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Arrange cutouts of the children, or draw their heights, such that the sequence reads:",
+  "setLabel": "FiO 6.1 Q1",
+  "stem": "\\(0, 1, 2, 3, 4, 5, 6\\)",
+  "solution": "The idea: start from the last child and work towards the front.\nCall the heights 1 (shortest) to 7 (tallest).\nIf the last child says \\(k\\), exactly \\(k\\) of the heights still left are taller than this child. Pick that height and cross it out. Then move one place forward.\nChild 7 says 6: height 1.\nChild 6 says 5: height 2.\nChild 5 says 4: height 3.\nChild 4 says 3: height 4.\nChild 3 says 2: height 5.\nChild 2 says 1: height 6.\nChild 1 says 0: height 7.\n**Answer:** Heights from front to back: 7, 6, 5, 4, 3, 2, 1"
+ },
+ {
+  "ref": "FiO 6.1 Q1 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "MODERATE",
+  "context": "Seven children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Arrange cutouts of the children, or draw their heights, such that the sequence reads:",
+  "setLabel": "FiO 6.1 Q1",
+  "stem": "\\(0, 1, 0, 1, 0, 1, 0\\)",
+  "solution": "The idea: start from the last child and work towards the front.\nCall the heights 1 (shortest) to 7 (tallest).\nIf the last child says \\(k\\), exactly \\(k\\) of the heights still left are taller than this child. Pick that height and cross it out. Then move one place forward.\nChild 7 says 0: height 7.\nChild 6 says 1: height 5.\nChild 5 says 0: height 6.\nChild 4 says 1: height 3.\nChild 3 says 0: height 4.\nChild 2 says 1: height 1.\nChild 1 says 0: height 2.\n**Answer:** Heights from front to back: 2, 1, 4, 3, 6, 5, 7"
+ },
+ {
+  "ref": "FiO 6.1 Q1 (e)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "MODERATE",
+  "context": "Seven children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Arrange cutouts of the children, or draw their heights, such that the sequence reads:",
+  "setLabel": "FiO 6.1 Q1",
+  "stem": "\\(0, 1, 1, 1, 1, 1, 1\\)",
+  "solution": "The idea: start from the last child and work towards the front.\nCall the heights 1 (shortest) to 7 (tallest).\nIf the last child says \\(k\\), exactly \\(k\\) of the heights still left are taller than this child. Pick that height and cross it out. Then move one place forward.\nChild 7 says 1: height 6.\nChild 6 says 1: height 5.\nChild 5 says 1: height 4.\nChild 4 says 1: height 3.\nChild 3 says 1: height 2.\nChild 2 says 1: height 1.\nChild 1 says 0: height 7.\n**Answer:** Heights from front to back: 7, 1, 2, 3, 4, 5, 6"
+ },
+ {
+  "ref": "FiO 6.1 Q1 (f)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "MODERATE",
+  "context": "Seven children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Arrange cutouts of the children, or draw their heights, such that the sequence reads:",
+  "setLabel": "FiO 6.1 Q1",
+  "stem": "\\(0, 0, 0, 3, 3, 3, 3\\)",
+  "solution": "The idea: start from the last child and work towards the front.\nCall the heights 1 (shortest) to 7 (tallest).\nIf the last child says \\(k\\), exactly \\(k\\) of the heights still left are taller than this child. Pick that height and cross it out. Then move one place forward.\nChild 7 says 3: height 4.\nChild 6 says 3: height 3.\nChild 5 says 3: height 2.\nChild 4 says 3: height 1.\nChild 3 says 0: height 7.\nChild 2 says 0: height 6.\nChild 1 says 0: height 5.\n**Answer:** Heights from front to back: 5, 6, 7, 1, 2, 3, 4"
+ },
+ {
+  "ref": "FiO 6.1 Q2 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "MODERATE",
+  "context": "Children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Identify if the statement is Always True, Only Sometimes True, or Never True. Share your reasoning.",
+  "setLabel": "FiO 6.1 Q2",
+  "stem": "If a person says '0', then they are the tallest in the group.",
+  "solution": "**Answer:** Only Sometimes True.\nA person says 0 when nobody **in front** is taller. Someone behind may still be taller.\nFor example, the first person always says 0, even if they are the shortest.\nIf the tallest person says 0, then the statement is true for them."
+ },
+ {
+  "ref": "FiO 6.1 Q2 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "EASY",
+  "context": "Children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Identify if the statement is Always True, Only Sometimes True, or Never True. Share your reasoning.",
+  "setLabel": "FiO 6.1 Q2",
+  "stem": "If a person is the tallest, then their number is '0'.",
+  "solution": "**Answer:** Always True.\nNobody is taller than the tallest person.\nSo the count of taller people in front is 0, wherever they stand."
+ },
+ {
+  "ref": "FiO 6.1 Q2 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "EASY",
+  "context": "Children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Identify if the statement is Always True, Only Sometimes True, or Never True. Share your reasoning.",
+  "setLabel": "FiO 6.1 Q2",
+  "stem": "The first person's number is '0'.",
+  "solution": "**Answer:** Always True.\nThere is nobody in front of the first person.\nSo there is nobody taller in front."
+ },
+ {
+  "ref": "FiO 6.1 Q2 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "MODERATE",
+  "context": "Children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Identify if the statement is Always True, Only Sometimes True, or Never True. Share your reasoning.",
+  "setLabel": "FiO 6.1 Q2",
+  "stem": "If a person is not first or last in line (i.e., if they are standing somewhere in between), then they cannot say '0'.",
+  "solution": "**Answer:** Only Sometimes True.\nA person in between says 0 if they are taller than everyone in front.\nIf even one taller person stands in front, they cannot say 0."
+ },
+ {
+  "ref": "FiO 6.1 Q2 (e)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "HARD",
+  "context": "Children of different heights stand in a line. Each child calls out the number of children in front of them who are taller than them. Identify if the statement is Always True, Only Sometimes True, or Never True. Share your reasoning.",
+  "setLabel": "FiO 6.1 Q2",
+  "stem": "The person who calls out the largest number is the shortest.",
+  "solution": "**Answer:** Only Sometimes True.\nTrue case: heights 3, 2, 1 from the front give 0, 1, 2. The shortest says the largest number.\nFalse case: heights 1, 3, 2 give 0, 0, 1. The largest number is said by the person of height 2, not by the shortest."
+ },
+ {
+  "ref": "FiO 6.1 Q2 (f)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Height Sequences",
+  "difficulty": "EASY",
+  "context": "Each person in a line calls out the number of people in front of them who are taller than them.",
+  "stem": "What is the largest number possible in a group of 8 people?",
+  "solution": "The idea: a person can count only the people in front of them.\nThe last person has 7 people in front.\nIf all 7 are taller, the last person says 7.\n**Answer:** 7"
+ },
+ {
+  "ref": "IT p.129 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "MODERATE",
+  "context": "Kishor has several cards of each of these numbers: 1, 3, 5, 7, 9, 11 and 13.",
+  "stem": "There are 5 boxes, and each box should contain exactly 1 number card. The numbers in the boxes should sum to 30. Can you help Kishor find a way to do it?",
+  "solution": "**Answer:** No, it is not possible.\nEvery card has an odd number.\nTwo odd numbers add up to an even number. So 4 odd numbers add up to an even number.\nAdding the fifth odd number makes the total odd.\n30 is even, so 5 odd cards can never add up to 30."
+ },
+ {
+  "ref": "IT p.129 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "stem": "Add a few even numbers together. What kind of number do you get? Does it matter how many numbers are added?",
+  "solution": "**Answer:** The sum is always even. It does not matter how many even numbers are added.\nFor example, \\(2 + 4 + 6 = 12\\) and \\(8 + 10 + 12 + 14 = 44\\).\nEach even number can be arranged in pairs with nothing left over. Putting them together still gives only pairs."
+ },
+ {
+  "ref": "IT p.129 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "stem": "Now, add a few odd numbers together. What kind of number do you get? Does it matter how many odd numbers are added?",
+  "solution": "**Answer:** It depends on how many odd numbers are added.\nAn **even** count of odd numbers gives an even sum, as in \\(3 + 5 = 8\\).\nAn **odd** count of odd numbers gives an odd sum, as in \\(3 + 5 + 7 = 15\\).\nEach odd number has one dot left over after pairing. The left over dots pair up with each other."
+ },
+ {
+  "ref": "IT p.130 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "stem": "Can we also think of an odd number as one less than a collection of pairs?",
+  "solution": "**Answer:** Yes.\nAn odd number is one more than some pairs. Add one more dot and every dot has a partner.\nSo an odd number is also one less than a collection of pairs.\nFor example, \\(7 = 3 \\times 2 + 1\\) and \\(7 = 4 \\times 2 - 1\\)."
+ },
+ {
+  "ref": "IT p.130 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "stem": "What about adding 3 odd numbers? Can the resulting sum be arranged in pairs?",
+  "solution": "**Answer:** No. The sum of 3 odd numbers is odd.\nThe first two odd numbers add up to an even number.\nAn even number plus the third odd number is odd.\nFor example, \\(1 + 3 + 5 = 9\\)."
+ },
+ {
+  "ref": "IT p.130 Q3 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Explore what happens to the sum of:",
+  "setLabel": "IT p.130 Q3",
+  "stem": "4 odd numbers",
+  "solution": "**Answer:** The sum is always even.\nThe odd numbers can be grouped into pairs. Each pair has an even sum.\nFor example, \\(1 + 3 + 5 + 7 = 16\\)."
+ },
+ {
+  "ref": "IT p.130 Q3 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Explore what happens to the sum of:",
+  "setLabel": "IT p.130 Q3",
+  "stem": "5 odd numbers",
+  "solution": "**Answer:** The sum is always odd.\nFour of them have an even sum. One odd number is left, and even plus odd is odd.\nFor example, \\(1 + 3 + 5 + 7 + 9 = 25\\)."
+ },
+ {
+  "ref": "IT p.130 Q3 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Explore what happens to the sum of:",
+  "setLabel": "IT p.130 Q3",
+  "stem": "6 odd numbers",
+  "solution": "**Answer:** The sum is always even.\nThe odd numbers can be grouped into pairs. Each pair has an even sum.\nFor example, \\(1 + 3 + 5 + 7 + 9 + 11 = 36\\)."
+ },
+ {
+  "ref": "IT p.130 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "MODERATE",
+  "stem": "Two siblings, Martin and Maria, were born exactly one year apart. Today they are celebrating their birthday. Maria exclaims that the sum of their ages is 112. Is this possible? Why or why not?",
+  "solution": "**Answer:** No, it is not possible.\nThey were born one year apart, so their ages are consecutive numbers.\nOf two consecutive numbers, one is even and the other is odd.\nEven plus odd is always odd.\n112 is even, so it cannot be the sum of their ages."
+ },
+ {
+  "ref": "IT p.130 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "stem": "What would be the resulting sum of an even number and an odd number?",
+  "solution": "**Answer:** The sum is always odd.\nThe even number is made only of pairs.\nThe odd number is some pairs and one extra.\nTogether there is still one extra, so the sum is odd. For example, \\(6 + 3 = 9\\)."
+ },
+ {
+  "ref": "FiO 6.2 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sum.",
+  "setLabel": "FiO 6.2 Q1",
+  "stem": "Sum of 2 even numbers and 2 odd numbers (e.g., even + even + odd + odd)",
+  "solution": "The 2 even numbers add up to an even number.\nThe 2 odd numbers also add up to an even number.\nEven plus even is even.\n**Answer:** Even"
+ },
+ {
+  "ref": "FiO 6.2 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sum.",
+  "setLabel": "FiO 6.2 Q1",
+  "stem": "Sum of 2 odd numbers and 3 even numbers",
+  "solution": "The 2 odd numbers add up to an even number.\nThe 3 even numbers add up to an even number.\nEven plus even is even.\n**Answer:** Even"
+ },
+ {
+  "ref": "FiO 6.2 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sum.",
+  "setLabel": "FiO 6.2 Q1",
+  "stem": "Sum of 5 even numbers",
+  "solution": "Every even number is made of pairs.\nPutting 5 of them together still gives only pairs.\n**Answer:** Even"
+ },
+ {
+  "ref": "FiO 6.2 Q1 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Using your understanding of the pictorial representation of odd and even numbers, find out the parity of the following sum.",
+  "setLabel": "FiO 6.2 Q1",
+  "stem": "Sum of 8 odd numbers",
+  "solution": "The 8 odd numbers make 4 groups of two.\nEach group has an even sum.\nAdding even numbers gives an even number.\n**Answer:** Even"
+ },
+ {
+  "ref": "FiO 6.2 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "MODERATE",
+  "stem": "Lakpa has an odd number of ₹1 coins, an odd number of ₹5 coins and an even number of ₹10 coins in his piggy bank. He calculated the total and got ₹205. Did he make a mistake? If he did, explain why. If he didn't, how many coins of each type could he have?",
+  "solution": "The idea: check whether the total should be odd or even.\nMoney in ₹1 coins: odd number of 1s, which is odd.\nMoney in ₹5 coins: odd number of 5s, which is odd.\nMoney in ₹10 coins: tens always make an even amount.\nTotal = odd + odd + even = even.\n₹205 is odd.\n**Answer:** Yes, he made a mistake. The total must be an even amount, so it cannot be ₹205."
+ },
+ {
+  "ref": "FiO 6.2 Q3 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "We know that even + even = even, odd + odd = even and even + odd = odd. Similarly, find out the parity for the scenario below.",
+  "setLabel": "FiO 6.2 Q3",
+  "stem": "even − even = ______",
+  "solution": "Taking pairs away from pairs leaves only pairs.\nFor example, \\(10 - 4 = 6\\).\n**Answer:** even"
+ },
+ {
+  "ref": "FiO 6.2 Q3 (e)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "We know that even + even = even, odd + odd = even and even + odd = odd. Similarly, find out the parity for the scenario below.",
+  "setLabel": "FiO 6.2 Q3",
+  "stem": "odd − odd = ______",
+  "solution": "Each number has one extra. The two extras cancel, so only pairs are left.\nFor example, \\(9 - 3 = 6\\).\n**Answer:** even"
+ },
+ {
+  "ref": "FiO 6.2 Q3 (f)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "We know that even + even = even, odd + odd = even and even + odd = odd. Similarly, find out the parity for the scenario below.",
+  "setLabel": "FiO 6.2 Q3",
+  "stem": "even − odd = ______",
+  "solution": "Taking away the odd number breaks one pair and leaves one extra.\nFor example, \\(8 - 3 = 5\\).\n**Answer:** odd"
+ },
+ {
+  "ref": "FiO 6.2 Q3 (g)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "We know that even + even = even, odd + odd = even and even + odd = odd. Similarly, find out the parity for the scenario below.",
+  "setLabel": "FiO 6.2 Q3",
+  "stem": "odd − even = ______",
+  "solution": "Taking away pairs does not touch the one extra.\nFor example, \\(9 - 4 = 5\\).\n**Answer:** odd"
+ },
+ {
+  "ref": "IT p.131 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "MODERATE",
+  "context": "A grid of small squares has a given number of rows and columns. A 3 × 3 grid has 9 small squares and a 3 × 4 grid has 12.",
+  "stem": "Given the dimensions of a grid, can you tell the parity of the number of small squares without calculating the product?",
+  "solution": "**Answer:** Yes. Just look at whether each side is odd or even.\nIf at least one side is even, the number of small squares is even, because the squares can be paired along that side.\nIf both sides are odd, the number of small squares is odd. For example, a \\(3 \\times 3\\) grid has 9 squares."
+ },
+ {
+  "ref": "IT p.132 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "context": "Find the parity of the number of small squares in this grid:",
+  "setLabel": "IT p.132 Q1",
+  "stem": "\\(27 \\times 13\\)",
+  "solution": "27 and 13 are both odd, and odd × odd is odd.\n**Answer:** Odd"
+ },
+ {
+  "ref": "IT p.132 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "context": "Find the parity of the number of small squares in this grid:",
+  "setLabel": "IT p.132 Q1",
+  "stem": "\\(42 \\times 78\\)",
+  "solution": "42 and 78 are both even, so the product is even.\n**Answer:** Even"
+ },
+ {
+  "ref": "IT p.132 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "context": "Find the parity of the number of small squares in this grid:",
+  "setLabel": "IT p.132 Q1",
+  "stem": "\\(135 \\times 654\\)",
+  "solution": "654 is even, so the product is even.\n**Answer:** Even"
+ },
+ {
+  "ref": "IT p.132 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "stem": "Come up with an expression that always has even parity.",
+  "solution": "The idea: a multiple of 2 is always even.\nTake \\(4n + 6\\). It equals \\(2 \\times (2n + 3)\\).\n**Answer:** \\(4n + 6\\). Others such as \\(2n\\), \\(100p\\) and \\(48w - 2\\) also work."
+ },
+ {
+  "ref": "IT p.132 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "stem": "Come up with expressions that always have odd parity.",
+  "solution": "The idea: one more or one less than an even number is odd.\n\\(2n\\) is always even, so \\(2n + 1\\) is always odd.\n**Answer:** \\(2n + 1\\), \\(4m - 1\\) and \\(10k + 3\\). Other answers are possible."
+ },
+ {
+  "ref": "IT p.132 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "MODERATE",
+  "stem": "Come up with other expressions, like \\(3n + 4\\), which could have either odd or even parity.",
+  "solution": "The idea: use an odd number of \\(n\\)'s, so the parity changes with \\(n\\).\nFor \\(n + 1\\): \\(n = 1\\) gives 2 (even) and \\(n = 2\\) gives 3 (odd).\nFor \\(5n + 2\\): \\(n = 1\\) gives 7 (odd) and \\(n = 2\\) gives 12 (even).\n**Answer:** \\(n + 1\\), \\(5n + 2\\) and \\(7n - 3\\). Other answers are possible."
+ },
+ {
+  "ref": "IT p.132 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "MODERATE",
+  "context": "The expression \\(6k + 2\\) gives 8, 14, 20, ... for \\(k = 1, 2, 3, \\dots\\). Many even numbers are missing.",
+  "stem": "Are there expressions using which we can list all the even numbers?",
+  "solution": "The idea: all even numbers have a factor 2.\nPut \\(n = 1, 2, 3, \\dots\\) in \\(2n\\).\nWe get \\(2, 4, 6, 8, \\dots\\) with none missing.\n**Answer:** Yes, \\(2n\\)."
+ },
+ {
+  "ref": "IT p.132 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "MODERATE",
+  "stem": "Are there expressions using which we can list all odd numbers?",
+  "solution": "The idea: every odd number is one less than an even number.\nPut \\(n = 1, 2, 3, \\dots\\) in \\(2n - 1\\).\nWe get \\(1, 3, 5, 7, \\dots\\).\n**Answer:** Yes, \\(2n - 1\\)."
+ },
+ {
+  "ref": "IT p.132 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "stem": "What would be the \\(n\\)th term for multiples of 2? Or, what is the \\(n\\)th even number?",
+  "solution": "The even numbers are \\(2, 4, 6, 8, \\dots\\)\nThe 1st is \\(2 \\times 1\\), the 2nd is \\(2 \\times 2\\), the 3rd is \\(2 \\times 3\\).\n**Answer:** The \\(n\\)th even number is \\(2n\\)."
+ },
+ {
+  "ref": "IT p.132 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "stem": "What is the 100th odd number?",
+  "solution": "The idea: each odd number is 1 less than the even number at the same place.\n100th even number \\(= 2 \\times 100 = 200\\).\n100th odd number \\(= 200 - 1 = 199\\).\n**Answer:** 199"
+ },
+ {
+  "ref": "IT p.133 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "stem": "What is the 100th even number?",
+  "solution": "The \\(n\\)th even number is \\(2n\\).\n\\(2 \\times 100 = 200\\)\n**Answer:** 200"
+ },
+ {
+  "ref": "IT p.133 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "MODERATE",
+  "stem": "Write a formula to find the \\(n\\)th odd number.",
+  "solution": "Find the even number at that place: \\(2n\\).\nThe odd number at that place is 1 less.\nCheck: \\(n = 3\\) gives \\(2 \\times 3 - 1 = 5\\), the 3rd odd number.\n**Answer:** \\(2n - 1\\)"
+ },
+ {
+  "ref": "IT p.133 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "EASY",
+  "context": "The 3 × 3 grid is filled using the numbers 1 to 9 without repeating any of them. There are circled numbers outside the grid.",
+  "stem": "Are you able to see what the circled numbers represent?",
+  "solution": "**Answer:** Each circled number is the sum of the numbers in that row or column.\nRows: \\(4 + 7 + 5 = 16\\), \\(6 + 1 + 2 = 9\\), \\(3 + 9 + 8 = 20\\).\nColumns: \\(4 + 6 + 3 = 13\\), \\(7 + 1 + 9 = 17\\), \\(5 + 2 + 8 = 15\\)."
+ },
+ {
+  "ref": "IT p.133 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "Fill the grid using the numbers 1 to 9 without repeating any of them. Each circled number is the sum of its row or column. This grid has 9 in the top left box and 5 in the bottom right box.",
+  "stem": "Fill the grid based on the rule.",
+  "solution": "The idea: start with a line that has very few choices.\nThe first column adds to 24, so it must be 9, 8 and 7.\nThe first row is \\(9 + \\square + \\square = 13\\), so the other two add to 4: they are 1 and 3.\nTry 1 in the top middle and 3 at the top right.\nThird column: middle right \\(= 12 - 3 - 5 = 4\\).\nMiddle row: the other two add to \\(14 - 4 = 10\\), so they are 8 and 2.\nThe bottom row then has 7 and 6 with 5.\n**Answer:**\n\n| 9 | 1 | 3 |\n|---|---|---|\n| 8 | 2 | 4 |\n| 7 | 6 | 5 |"
+ },
+ {
+  "ref": "IT p.133 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "Fill the grid using the numbers 1 to 9 without repeating any of them. Each circled number is the sum of its row or column. This grid has 4 at the start of the middle row and 3 in the bottom right box.",
+  "stem": "Fill the grid based on the rule.",
+  "solution": "The idea: start with the biggest and smallest sums.\nThe first row adds to 24, so it is 7, 8 and 9.\nThe third row adds to 6, so it is 1, 2 and 3. It already has 3 at the end, so the other two are 1 and 2.\nThe second row has 4, and two more numbers adding to 11: they are 5 and 6.\nFirst column: the top and bottom numbers add to \\(12 - 4 = 8\\), so they are 7 and 1.\nThen the bottom middle is 2, and the top middle and centre add to \\(16 - 2 = 14\\).\n**Answer:**\n\n| 7 | 8 | 9 |\n|---|---|---|\n| 4 | 6 | 5 |\n| 1 | 2 | 3 |\n\nThis grid has one more correct answer:\n\n| 7 | 9 | 8 |\n|---|---|---|\n| 4 | 5 | 6 |\n| 1 | 2 | 3 |"
+ },
+ {
+  "ref": "IT p.134 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "The grid is to be filled using the numbers 1 to 9 without repeating any of them. Each circled number is the sum of its row or column.",
+  "stem": "You might have realised that it is not possible to find a solution for this grid. Why is this the case?",
+  "solution": "**Answer:** Some circled sums are too small or too big.\nThe smallest sum of 3 different numbers from 1 to 9 is \\(1 + 2 + 3 = 6\\).\nThe largest is \\(7 + 8 + 9 = 24\\).\nThe grid asks for sums of 5 and 26, so it cannot be filled."
+ },
+ {
+  "ref": "IT p.134 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A 3 × 3 grid is filled using the numbers 1 to 9 without repeating any of them.",
+  "stem": "Why should the row sums and column sums always add to 45?",
+  "solution": "**Answer:** Adding the three row sums adds every number in the grid exactly once.\nThe grid holds the numbers 1 to 9.\n\\(1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45\\)\nThe same is true for the three column sums."
+ },
+ {
+  "ref": "IT p.134 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A magic square is a square grid in which each row, each column and each diagonal adds up to the same number, called the magic sum. A 3 × 3 magic square is made using the numbers 1 to 9 without repetition.",
+  "stem": "What can the magic sum be? Can it be any number?",
+  "solution": "The three rows together hold all the numbers 1 to 9, so they add to 45.\nIn a magic square the three rows have equal sums.\n\\(45 \\div 3 = 15\\)\n**Answer:** The magic sum must be 15. It cannot be any other number."
+ },
+ {
+  "ref": "IT p.135 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "HARD",
+  "context": "A magic square is a square grid in which each row, each column and each diagonal adds up to the same number, called the magic sum. A 3 × 3 magic square is made using the numbers 1 to 9 without repetition.",
+  "stem": "What are the possible numbers that could occur at the centre of a magic square?",
+  "solution": "The centre lies on 4 lines: one row, one column and two diagonals.\nSo the centre needs 4 different pairs that complete the sum 15.\nOnly 5 has 4 such pairs: \\(1 + 9, 2 + 8, 3 + 7, 4 + 6\\).\n**Answer:** Only 5 can be at the centre."
+ },
+ {
+  "ref": "IT p.135 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "HARD",
+  "context": "A magic square is a square grid in which each row, each column and each diagonal adds up to the same number, called the magic sum. A 3 × 3 magic square is made using the numbers 1 to 9 without repetition. It has already been shown that 1 and 9 cannot be at the centre.",
+  "stem": "Using such reasoning, find out which other numbers 1 to 9 cannot occur at the centre.",
+  "solution": "If 8 is at the centre, 9 must share a line with it. But \\(8 + 9 = 17\\) is already more than 15.\nIf 7 is at the centre, then \\(7 + 9 = 16\\) is too big. If 6 is at the centre, \\(6 + 9 = 15\\) leaves 0 for the third number.\nIf 2 is at the centre, the line with 1 needs 12, which is not allowed.\nIf 3 is at the centre, the line with 1 needs 11. If 4 is at the centre, the line with 1 needs 10.\n**Answer:** 2, 3, 4, 6, 7 and 8 also cannot be at the centre (besides 1 and 9). So the centre is always 5."
+ },
+ {
+  "ref": "IT p.136 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "HARD",
+  "context": "A magic square is a square grid in which each row, each column and each diagonal adds up to the same number, called the magic sum. A 3 × 3 magic square is made using the numbers 1 to 9 without repetition. The centre number is 5.",
+  "stem": "Can 1 occur in a corner position of a magic square?",
+  "solution": "A corner lies on 3 lines: one row, one column and one diagonal.\nSo 1 would need 3 different ways of making 15.\nThe only ways are \\(1 + 5 + 9\\) and \\(1 + 6 + 8\\). There is no third way.\n**Answer:** No, 1 cannot be in a corner."
+ },
+ {
+  "ref": "IT p.136 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "HARD",
+  "context": "A magic square is a square grid in which each row, each column and each diagonal adds up to the same number, called the magic sum. A 3 × 3 magic square is made using the numbers 1 to 9 without repetition. The centre number is 5.",
+  "stem": "Similarly, can 9 be placed in a corner position?",
+  "solution": "A corner lies on 3 lines, so 9 would need 3 ways of making 15.\nThe only ways are \\(9 + 5 + 1\\) and \\(9 + 4 + 2\\).\n**Answer:** No, 9 cannot be in a corner."
+ },
+ {
+  "ref": "IT p.136 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A magic square is a square grid in which each row, each column and each diagonal adds up to the same number, called the magic sum. A 3 × 3 magic square is made using the numbers 1 to 9 without repetition. The centre number is 5.",
+  "stem": "Can you find the other possible positions for 1 and 9?",
+  "solution": "1 and 9 cannot be at the centre or in a corner. So they sit in middle positions of the sides.\nThey share a line with the centre 5, so they are opposite each other.\n**Answer:** 1 can be at the middle of the top, bottom, left or right side. 9 then goes on the opposite side."
+ },
+ {
+  "ref": "IT p.136 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A magic square is a square grid in which each row, each column and each diagonal adds up to the same number, called the magic sum. A 3 × 3 magic square is made using the numbers 1 to 9 without repetition.",
+  "stem": "We have one full row or column of the magic square. Try completing it. (Hint: first fill the rows or columns containing 1 and 9.)",
+  "solution": "The magic sum is 15.\nThe line through 1 (across the given one) needs two numbers adding to 14: they are 8 and 6.\nThe line through 9 needs two numbers adding to 6: they are 4 and 2.\nThen fill the last two cells so that every line adds to 15.\n**Answer:** For the first grid:\n\n| 8 | 3 | 4 |\n|---|---|---|\n| 1 | 5 | 9 |\n| 6 | 7 | 2 |\n\nFor the second grid:\n\n| 8 | 1 | 6 |\n|---|---|---|\n| 3 | 5 | 7 |\n| 4 | 9 | 2 |\n\nSwapping the two sides also works."
+ },
+ {
+  "ref": "FiO 6.3 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "HARD",
+  "context": "A magic square is a square grid in which each row, each column and each diagonal adds up to the same number, called the magic sum. A 3 × 3 magic square is made using the numbers 1 to 9 without repetition.",
+  "stem": "How many different magic squares can be made using the numbers 1 to 9?",
+  "solution": "The centre is 5. 1 can go in any of the 4 side middles, and 9 goes opposite.\nIn the line containing 1, the other numbers are 6 and 8. They can be placed in 2 ways.\nAfter that every other cell is fixed.\n\\(4 \\times 2 = 8\\)\n**Answer:** 8. All of them are turns or mirror images of one square."
+ },
+ {
+  "ref": "FiO 6.3 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "stem": "Create a magic square using the numbers 2 to 10. What strategy would you use for this? Compare it with the magic squares made using 1 to 9.",
+  "solution": "The idea: each number from 2 to 10 is 1 more than a number from 1 to 9.\nSo take a magic square of 1 to 9 and add 1 to every cell.\n\n| 9 | 2 | 7 |\n|---|---|---|\n| 4 | 6 | 8 |\n| 5 | 10 | 3 |\n\nThe pattern of places is the same. The centre changes from 5 to 6.\n**Answer:** The square above, with magic sum 18 instead of 15."
+ },
+ {
+  "ref": "FiO 6.3 Q3 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "EASY",
+  "context": "Take a magic square and change it as given. Is the resulting grid also a magic square? How does the magic sum change?",
+  "setLabel": "FiO 6.3 Q3",
+  "stem": "Increase each number by 1.",
+  "solution": "Every line has 3 numbers, so every line sum grows by 3.\nAll the sums stay equal.\n**Answer:** Yes, it is a magic square. The magic sum increases by 3 (15 becomes 18)."
+ },
+ {
+  "ref": "FiO 6.3 Q3 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "EASY",
+  "context": "Take a magic square and change it as given. Is the resulting grid also a magic square? How does the magic sum change?",
+  "setLabel": "FiO 6.3 Q3",
+  "stem": "Double each number.",
+  "solution": "Every number is doubled, so every line sum is doubled.\nAll the sums stay equal.\n**Answer:** Yes, it is a magic square. The magic sum doubles (15 becomes 30)."
+ },
+ {
+  "ref": "FiO 6.3 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "stem": "What other operations can be performed on a magic square to yield another magic square?",
+  "solution": "**Answer:** These keep it magic:\nAdd the same number to every cell.\nSubtract the same number from every cell.\nMultiply or divide every cell by the same number (not zero).\nTurn the square, or take its mirror image.\nAdd two magic squares cell by cell."
+ },
+ {
+  "ref": "FiO 6.3 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "stem": "Discuss ways of creating a magic square using any set of 9 consecutive numbers (like 2 to 10, 3 to 11, 9 to 17, etc.).",
+  "solution": "The idea: start with the square of 1 to 9 and add the same number to every cell.\nFor 3 to 11 add 2. For 9 to 17 add 8.\nIf the smallest number is \\(s\\), add \\(s - 1\\) to every cell.\nThe middle number of the nine goes at the centre, and the magic sum is 3 times the centre.\n**Answer:** Add \\(s - 1\\) to each cell of a 1 to 9 magic square."
+ },
+ {
+  "ref": "IT p.137 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "HARD",
+  "stem": "Choose any magic square that you have made using consecutive numbers. If \\(m\\) is the letter-number of the number in the centre, express how other numbers are related to \\(m\\), how much more or less than \\(m\\).",
+  "solution": "Take the magic square of 1 to 9 with rows 8, 1, 6; 3, 5, 7; 4, 9, 2.\nHere the centre is \\(m = 5\\).\nWrite each number as its difference from 5. For example, \\(8 = m + 3\\) and \\(1 = m - 4\\).\n**Answer:**\n\n| \\(m+3\\) | \\(m-4\\) | \\(m+1\\) |\n|---|---|---|\n| \\(m-2\\) | \\(m\\) | \\(m+2\\) |\n| \\(m-1\\) | \\(m+4\\) | \\(m-3\\) |"
+ },
+ {
+  "ref": "FiO 6.4 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A generalised 3 × 3 magic square with centre \\(m\\) is:\n\n| \\(m+3\\) | \\(m-4\\) | \\(m+1\\) |\n|---|---|---|\n| \\(m-2\\) | \\(m\\) | \\(m+2\\) |\n| \\(m-1\\) | \\(m+4\\) | \\(m-3\\) |",
+  "stem": "Using this generalised form, find a magic square if the centre number is 25.",
+  "solution": "Put \\(m = 25\\) in every cell.\nFor example, \\(m + 3 = 28\\) and \\(m - 4 = 21\\).\n**Answer:**\n\n| 28 | 21 | 26 |\n|---|---|---|\n| 23 | 25 | 27 |\n| 24 | 29 | 22 |\n\nThe magic sum is 75."
+ },
+ {
+  "ref": "FiO 6.4 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A generalised 3 × 3 magic square with centre \\(m\\) is:\n\n| \\(m+3\\) | \\(m-4\\) | \\(m+1\\) |\n|---|---|---|\n| \\(m-2\\) | \\(m\\) | \\(m+2\\) |\n| \\(m-1\\) | \\(m+4\\) | \\(m-3\\) |",
+  "stem": "What is the expression obtained by adding the 3 terms of any row, column or diagonal?",
+  "solution": "Take the first row.\n\\((m + 3) + (m - 4) + (m + 1) = 3m + 0 = 3m\\)\nEvery other line also gives \\(3m\\).\n**Answer:** \\(3m\\), three times the centre number."
+ },
+ {
+  "ref": "FiO 6.4 Q3 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A generalised 3 × 3 magic square with centre \\(m\\) is:\n\n| \\(m+3\\) | \\(m-4\\) | \\(m+1\\) |\n|---|---|---|\n| \\(m-2\\) | \\(m\\) | \\(m+2\\) |\n| \\(m-1\\) | \\(m+4\\) | \\(m-3\\) |\n\nWrite the result obtained by:",
+  "setLabel": "FiO 6.4 Q3",
+  "stem": "Adding 1 to every term in the generalised form.",
+  "solution": "Add 1 to each cell.\n\n| \\(m+4\\) | \\(m-3\\) | \\(m+2\\) |\n|---|---|---|\n| \\(m-1\\) | \\(m+1\\) | \\(m+3\\) |\n| \\(m\\) | \\(m+5\\) | \\(m-2\\) |\n\nEach line now adds to \\(3m + 3\\).\n**Answer:** It is still a magic square, with magic sum \\(3m + 3\\)."
+ },
+ {
+  "ref": "FiO 6.4 Q3 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A generalised 3 × 3 magic square with centre \\(m\\) is:\n\n| \\(m+3\\) | \\(m-4\\) | \\(m+1\\) |\n|---|---|---|\n| \\(m-2\\) | \\(m\\) | \\(m+2\\) |\n| \\(m-1\\) | \\(m+4\\) | \\(m-3\\) |\n\nWrite the result obtained by:",
+  "setLabel": "FiO 6.4 Q3",
+  "stem": "Doubling every term in the generalised form.",
+  "solution": "Multiply each cell by 2.\n\n| \\(2m+6\\) | \\(2m-8\\) | \\(2m+2\\) |\n|---|---|---|\n| \\(2m-4\\) | \\(2m\\) | \\(2m+4\\) |\n| \\(2m-2\\) | \\(2m+8\\) | \\(2m-6\\) |\n\nEach line now adds to \\(6m\\).\n**Answer:** It is still a magic square, with magic sum \\(6m\\)."
+ },
+ {
+  "ref": "FiO 6.4 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "A generalised 3 × 3 magic square with centre \\(m\\) is:\n\n| \\(m+3\\) | \\(m-4\\) | \\(m+1\\) |\n|---|---|---|\n| \\(m-2\\) | \\(m\\) | \\(m+2\\) |\n| \\(m-1\\) | \\(m+4\\) | \\(m-3\\) |",
+  "stem": "Create a magic square whose magic sum is 60.",
+  "solution": "The magic sum is \\(3m\\).\n\\(3m = 60\\), so \\(m = 20\\).\nPut \\(m = 20\\) in the generalised form.\n**Answer:**\n\n| 23 | 16 | 21 |\n|---|---|---|\n| 18 | 20 | 22 |\n| 19 | 24 | 17 |"
+ },
+ {
+  "ref": "FiO 6.4 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "stem": "Is it possible to get a magic square by filling nine non-consecutive numbers?",
+  "solution": "Double every number in a magic square of 1 to 9.\nThe new numbers are 2, 4, 6, ..., 18, which are not consecutive.\n\n| 16 | 2 | 12 |\n|---|---|---|\n| 6 | 10 | 14 |\n| 8 | 18 | 4 |\n\nEvery line adds to 30.\n**Answer:** Yes, it is possible."
+ },
+ {
+  "ref": "IT p.137 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "EASY",
+  "context": "This 4 × 4 magic square is found in a 10th century inscription at Khajuraho:\n\n| 7 | 12 | 1 | 14 |\n|---|---|---|---|\n| 2 | 13 | 8 | 11 |\n| 16 | 3 | 10 | 5 |\n| 9 | 6 | 15 | 4 |",
+  "stem": "Chautīs means 34. Why do you think they called it the Chautīsā Yantra?",
+  "solution": "**Answer:** Because its magic sum is 34.\nEvery row, column and diagonal adds up to 34.\nFor example, the first row is \\(7 + 12 + 1 + 14 = 34\\)."
+ },
+ {
+  "ref": "IT p.137 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "context": "This 4 × 4 magic square is found in a 10th century inscription at Khajuraho:\n\n| 7 | 12 | 1 | 14 |\n|---|---|---|---|\n| 2 | 13 | 8 | 11 |\n| 16 | 3 | 10 | 5 |\n| 9 | 6 | 15 | 4 |",
+  "stem": "Can you find other patterns of four numbers in the square that add up to 34?",
+  "solution": "**Answer:** Yes, for example:\nFour corners: \\(7 + 14 + 9 + 4 = 34\\)\nMiddle 2 × 2 block: \\(13 + 8 + 3 + 10 = 34\\)\nTop left 2 × 2 block: \\(7 + 12 + 2 + 13 = 34\\)\nBottom right 2 × 2 block: \\(10 + 5 + 15 + 4 = 34\\)\nMiddle two of the top and bottom rows: \\(12 + 1 + 6 + 15 = 34\\)\nMiddle two of the left and right columns: \\(2 + 16 + 11 + 5 = 34\\)"
+ },
+ {
+  "ref": "IT p.139 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "HARD",
+  "context": "A short syllable takes 1 beat of time and a long syllable takes 2 beats.",
+  "stem": "How many rhythms are there with 8 beats consisting of short syllables (1 beat) and long syllables (2 beats)? That is, in how many ways can one fill 8 beats with short and long syllables?",
+  "solution": "The idea: a rhythm starts with a short or a long syllable.\nSo the number of rhythms of \\(n\\) beats = number for \\(n - 1\\) beats + number for \\(n - 2\\) beats.\n1 beat: 1 way. 2 beats: 2 ways.\nThen 3, 5, 8, 13, 21 and 34 ways for 3 to 8 beats.\n**Answer:** 34"
+ },
+ {
+  "ref": "IT p.140 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Try writing the number 5 as a sum of 1s and 2s in all possible ways. How many ways did you find? Can you figure out the answer without listing down all the possibilities?",
+  "solution": "The ways are:\n1 + 1 + 1 + 1 + 1\n1 + 1 + 1 + 2\n1 + 1 + 2 + 1\n1 + 2 + 1 + 1\n1 + 2 + 2\n2 + 1 + 1 + 1\n2 + 1 + 2\n2 + 2 + 1\nWithout listing: a way for 5 starts with 1 (then make 4) or with 2 (then make 3).\nThere are 5 ways to make 4 and 3 ways to make 3.\n\\(5 + 3 = 8\\)\n**Answer:** 8 ways"
+ },
+ {
+  "ref": "IT p.141 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Use the systematic method to write down all 6-beat rhythms, i.e., write 6 as the sum of 1's and 2's in all possible ways. Did you get 13 ways?",
+  "solution": "Write 1 + before each 5-beat rhythm, and 2 + before each 4-beat rhythm.\n1 + 1 + 1 + 1 + 1 + 1\n1 + 1 + 1 + 1 + 2\n1 + 1 + 1 + 2 + 1\n1 + 1 + 2 + 1 + 1\n1 + 1 + 2 + 2\n1 + 2 + 1 + 1 + 1\n1 + 2 + 1 + 2\n1 + 2 + 2 + 1\n2 + 1 + 1 + 1 + 1\n2 + 1 + 1 + 2\n2 + 1 + 2 + 1\n2 + 2 + 1 + 1\n2 + 2 + 2\nThere are \\(8 + 5 = 13\\) of them.\n**Answer:** Yes, there are 13 ways."
+ },
+ {
+  "ref": "IT p.142 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "EASY",
+  "context": "The Virahāṅka sequence is 1, 2, 3, 5, 8, 13, 21, 34, 55, ... Each number is the sum of the two numbers before it.",
+  "stem": "Write the next number in the sequence, after 55.",
+  "solution": "Add the two numbers before it.\n\\(34 + 55 = 89\\)\n**Answer:** 89"
+ },
+ {
+  "ref": "IT p.142 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "EASY",
+  "context": "The Virahāṅka sequence is 1, 2, 3, 5, 8, 13, 21, 34, 55, ... Each number is the sum of the two numbers before it.",
+  "stem": "Write the next 3 numbers in the sequence: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, ____, ____, ____, ...",
+  "solution": "\\(55 + 89 = 144\\)\n\\(89 + 144 = 233\\)\n\\(144 + 233 = 377\\)\n**Answer:** 144, 233, 377"
+ },
+ {
+  "ref": "IT p.142 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "MODERATE",
+  "context": "The sequence so far is 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377. Each number is the sum of the two numbers before it.",
+  "stem": "If you have to write one more number in the sequence above, can you tell whether it will be an odd number or an even number (without adding the two previous numbers)?",
+  "solution": "The two numbers before it are 233 and 377.\nBoth are odd, and odd + odd is even.\n**Answer:** It will be even."
+ },
+ {
+  "ref": "IT p.142 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "MODERATE",
+  "context": "The Virahāṅka sequence is 1, 2, 3, 5, 8, 13, 21, 34, 55, ... Each number is the sum of the two numbers before it.",
+  "stem": "What is the parity of each number in the sequence? Do you notice any pattern in the sequence of parities?",
+  "solution": "1 is odd, 2 is even, 3 is odd, 5 is odd, 8 is even, 13 is odd, 21 is odd, 34 is even.\nThis happens because odd + even = odd and odd + odd = even.\n**Answer:** The parities repeat in blocks of three: odd, even, odd."
+ },
+ {
+  "ref": "IT p.143 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Each letter stands for a digit. In the sum T + T + T = UT, the answer UT is a 2-digit number.",
+  "stem": "What could U and T be? Can T be 2? Can it be 3?",
+  "solution": "Here \\(T + T + T\\) is a 2-digit number ending in \\(T\\).\nIf \\(T = 2\\), the sum is 6, which has only one digit. So \\(T\\) is not 2.\nIf \\(T = 3\\), the sum is 9. So \\(T\\) is not 3.\nIf \\(T = 5\\), the sum is 15, which ends in 5.\n**Answer:** \\(T = 5\\) and \\(U = 1\\). \\(T\\) cannot be 2 or 3."
+ },
+ {
+  "ref": "IT p.143 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Each letter stands for a digit. In the sum K2 + K2 = HMM, K2 is a 2-digit number and HMM is a 3-digit number.",
+  "stem": "What digit should the letter M correspond to?",
+  "solution": "Look at the units place.\n\\(2 + 2 = 4\\)\nSo the units digit of the sum is 4.\n**Answer:** \\(M = 4\\)"
+ },
+ {
+  "ref": "IT p.143 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Each letter stands for a digit. In the sum K2 + K2 = HMM, K2 is a 2-digit number and HMM is a 3-digit number.",
+  "stem": "What about H? Can it be 2? Can it be 3?",
+  "solution": "The largest 2-digit number ending in 2 is 92.\n\\(92 + 92 = 184\\), which is less than 200.\nSo \\(H\\) can only be 1. The sum is 144, and \\(72 + 72 = 144\\).\n**Answer:** \\(H = 1\\). It cannot be 2 or 3."
+ },
+ {
+  "ref": "IT p.143 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Each letter stands for a particular digit (0 to 9). Find out what each letter stands for.",
+  "stem": "YY + Z = ZOO",
+  "solution": "A 2-digit number plus a 1-digit number is at most \\(99 + 9 = 108\\).\nSo the 3-digit answer starts with \\(Z = 1\\).\nThen \\(YY + 1\\) is at least 100, so \\(YY = 99\\).\n\\(99 + 1 = 100\\)\n**Answer:** \\(Y = 9\\), \\(Z = 1\\), \\(O = 0\\)"
+ },
+ {
+  "ref": "IT p.143 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Each letter stands for a particular digit (0 to 9). Find out what each letter stands for.",
+  "stem": "B5 + 3D = ED5",
+  "solution": "Units place: \\(5 + D\\) ends in 5, so \\(D = 0\\).\nNow \\(B5 + 30 = E05\\).\nTens place: \\(B + 3\\) ends in 0, so \\(B = 7\\), and 1 is carried. So \\(E = 1\\).\nCheck: \\(75 + 30 = 105\\)\n**Answer:** \\(B = 7\\), \\(D = 0\\), \\(E = 1\\)"
+ },
+ {
+  "ref": "IT p.143 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "MODERATE",
+  "context": "Each letter stands for a particular digit (0 to 9). Find out what each letter stands for.",
+  "stem": "KP + KP = PRR",
+  "solution": "Two 2-digit numbers add to less than 200, so \\(P = 1\\).\nUnits place: \\(1 + 1 = 2\\), so \\(R = 2\\).\nThe sum is 122, so \\(KP = 122 \\div 2 = 61\\).\n**Answer:** \\(K = 6\\), \\(P = 1\\), \\(R = 2\\)"
+ },
+ {
+  "ref": "IT p.143 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Each letter stands for a particular digit (0 to 9). Find out what each letter stands for.",
+  "stem": "C1 + C = 1FF",
+  "solution": "The sum is at least 100, so the tens digit of \\(C1\\) must be 9. So \\(C = 9\\).\n\\(91 + 9 = 100\\)\nSo \\(F = 0\\).\n**Answer:** \\(C = 9\\), \\(F = 0\\)"
+ },
+ {
+  "ref": "FiO 6.5 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "stem": "A light bulb is ON. Dorjee toggles its switch 77 times. Will the bulb be on or off? Why?",
+  "solution": "Each toggle changes ON to OFF or OFF to ON.\nAfter 2 toggles the bulb is ON again.\nSo after an even number of toggles it is ON, and after an odd number it is OFF.\n77 is odd.\n**Answer:** The bulb will be OFF."
+ },
+ {
+  "ref": "FiO 6.5 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "HARD",
+  "stem": "Liswini has a large old encyclopaedia. When she opened it, several loose pages fell out of it. She counted 50 sheets in total, each printed on both sides. Can the sum of the page numbers of the loose sheets be 6000? Why or why not?",
+  "solution": "The idea: in a book, one sheet has an odd page number on the front and the next number on the back.\nSuch pairs are (1, 2), (3, 4), (5, 6) and so on. Their sums are 3, 7, 11, ...\nEach sum is 1 less than a multiple of 4.\nSo the sum for 50 sheets is 50 less than a multiple of 4.\nIf the total were 6000, then \\(6000 + 50 = 6050\\) would be a multiple of 4.\nBut \\(6050 = 4 \\times 1512 + 2\\), so it is not.\n**Answer:** No, the sum cannot be 6000."
+ },
+ {
+  "ref": "FiO 6.5 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "HARD",
+  "stem": "Here is a 2 × 3 grid. For each row and column, the parity of the sum is written in the circle; 'e' for even and 'o' for odd. Fill the 6 boxes with 3 odd numbers ('o') and 3 even numbers ('e') to satisfy the parity of the row and column sums.",
+  "solution": "In the first two columns the sum is even, so both boxes have the same parity.\nIn the third column the sum is odd, so one box is odd and one is even.\nTo have 3 odd numbers in all, one of the first two columns is odd and the other is even.\nThe top row must have an odd sum.\n**Answer:** One way:\n\n| 1 | 2 | 4 |\n|---|---|---|\n| 3 | 6 | 5 |\n\nHere the top row is o, e, e and the bottom row is o, e, o."
+ },
+ {
+  "ref": "FiO 6.5 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Grid Sums and Magic Squares",
+  "difficulty": "MODERATE",
+  "stem": "Make a 3 × 3 magic square with 0 as the magic sum. All numbers can not be zero. Use negative numbers, as needed.",
+  "solution": "The magic sum is 3 times the centre, so the centre is 0.\nTake the square of 1 to 9 and subtract 5 from every number.\n**Answer:**\n\n| 3 | -4 | 1 |\n|---|---|---|\n| -2 | 0 | 2 |\n| -1 | 4 | -3 |"
+ },
+ {
+  "ref": "FiO 6.5 Q5 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Fill in the blank with 'odd' or 'even'.",
+  "setLabel": "FiO 6.5 Q5",
+  "stem": "Sum of an odd number of even numbers is ______",
+  "solution": "Even numbers are made of pairs, so any count of them gives an even sum.\nFor example, \\(2 + 4 + 6 = 12\\).\n**Answer:** even"
+ },
+ {
+  "ref": "FiO 6.5 Q5 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Fill in the blank with 'odd' or 'even'.",
+  "setLabel": "FiO 6.5 Q5",
+  "stem": "Sum of an even number of odd numbers is ______",
+  "solution": "The odd numbers can be grouped two at a time, and each group has an even sum.\nFor example, \\(1 + 3 = 4\\).\n**Answer:** even"
+ },
+ {
+  "ref": "FiO 6.5 Q5 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Fill in the blank with 'odd' or 'even'.",
+  "setLabel": "FiO 6.5 Q5",
+  "stem": "Sum of an even number of even numbers is ______",
+  "solution": "Even numbers are made of pairs, so any count of them gives an even sum.\nFor example, \\(2 + 4 = 6\\).\n**Answer:** even"
+ },
+ {
+  "ref": "FiO 6.5 Q5 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "context": "Fill in the blank with 'odd' or 'even'.",
+  "setLabel": "FiO 6.5 Q5",
+  "stem": "Sum of an odd number of odd numbers is ______",
+  "solution": "After grouping two at a time, one odd number is left over.\nFor example, \\(1 + 3 + 5 = 9\\).\n**Answer:** odd"
+ },
+ {
+  "ref": "FiO 6.5 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "MODERATE",
+  "stem": "What is the parity of the sum of the numbers from 1 to 100?",
+  "solution": "From 1 to 100 there are 50 odd numbers and 50 even numbers.\nThe sum of 50 odd numbers is even, because 50 is even.\nThe sum of the even numbers is even.\nEven + even = even. (The sum is 5050.)\n**Answer:** Even"
+ },
+ {
+  "ref": "FiO 6.5 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "MODERATE",
+  "context": "The Virahāṅka sequence is 1, 2, 3, 5, 8, 13, 21, 34, 55, ... Each number is the sum of the two numbers before it.",
+  "stem": "Two consecutive numbers in the Virahāṅka sequence are 987 and 1597. What are the next 2 numbers in the sequence? What are the previous 2 numbers in the sequence?",
+  "solution": "Next numbers: add the last two.\n\\(987 + 1597 = 2584\\)\n\\(1597 + 2584 = 4181\\)\nPrevious numbers: subtract.\n\\(1597 - 987 = 610\\)\n\\(987 - 610 = 377\\)\n**Answer:** Next: 2584 and 4181. Previous: 377 and 610."
+ },
+ {
+  "ref": "FiO 6.5 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "HARD",
+  "stem": "Angaan wants to climb an 8-step staircase. His playful rule is that he can take either 1 step or 2 steps at a time. For example, one of his paths is 1, 2, 2, 1, 2. In how many different ways can he reach the top?",
+  "solution": "His first move is 1 step or 2 steps.\nSo ways for \\(n\\) steps = ways for \\(n - 1\\) steps + ways for \\(n - 2\\) steps.\nFor 1 to 8 steps the ways are 1, 2, 3, 5, 8, 13, 21, 34.\n**Answer:** 34 ways"
+ },
+ {
+  "ref": "FiO 6.5 Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Virahāṅka-Fibonacci Numbers",
+  "difficulty": "MODERATE",
+  "context": "The Virahāṅka sequence is 1, 2, 3, 5, 8, 13, 21, 34, 55, ... Each number is the sum of the two numbers before it.",
+  "stem": "What is the parity of the 20th term of the Virahāṅka sequence?",
+  "solution": "The parities repeat in threes: odd, even, odd.\n\\(20 = 3 \\times 6 + 2\\)\nSo the 20th term matches the 2nd in the block.\n**Answer:** Even"
+ },
+ {
+  "ref": "FiO 6.5 Q10 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "context": "Identify whether the statement is true.",
+  "setLabel": "FiO 6.5 Q10",
+  "stem": "The expression \\(4m - 1\\) always gives odd numbers.",
+  "solution": "\\(4m\\) is always even. One less than an even number is odd.\n**Answer:** True"
+ },
+ {
+  "ref": "FiO 6.5 Q10 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "MODERATE",
+  "context": "Identify whether the statement is true.",
+  "setLabel": "FiO 6.5 Q10",
+  "stem": "All even numbers can be expressed as \\(6j - 4\\).",
+  "solution": "\\(6j - 4\\) gives 2, 8, 14, 20, ... for \\(j = 1, 2, 3, 4\\).\nThe even numbers 4 and 6 are missing.\n**Answer:** False"
+ },
+ {
+  "ref": "FiO 6.5 Q10 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "MODERATE",
+  "context": "Identify whether the statement is true.",
+  "setLabel": "FiO 6.5 Q10",
+  "stem": "Both expressions \\(2p + 1\\) and \\(2q - 1\\) describe all odd numbers.",
+  "solution": "For \\(p = 0, 1, 2, \\dots\\), \\(2p + 1\\) gives 1, 3, 5, ...\nFor \\(q = 1, 2, 3, \\dots\\), \\(2q - 1\\) gives 1, 3, 5, ...\n**Answer:** True"
+ },
+ {
+  "ref": "FiO 6.5 Q10 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Products and Expressions",
+  "difficulty": "EASY",
+  "context": "Identify whether the statement is true.",
+  "setLabel": "FiO 6.5 Q10",
+  "stem": "The expression \\(2f + 3\\) gives both even and odd numbers.",
+  "solution": "\\(2f\\) is even and 3 is odd.\nEven + odd is always odd.\n**Answer:** False. It gives only odd numbers."
+ },
+ {
+  "ref": "FiO 6.5 Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cryptarithms",
+  "difficulty": "HARD",
+  "context": "Each letter stands for a particular digit (0 to 9).",
+  "stem": "Solve this cryptarithm: UT + TA = TAT",
+  "solution": "Two 2-digit numbers add to less than 200, so \\(T = 1\\).\nNow \\(U1 + 1A = 1A1\\).\nUnits place: \\(1 + A\\) ends in 1, so \\(A = 0\\).\nThen \\(U1 + 10 = 101\\), so \\(U1 = 91\\).\nCheck: \\(91 + 10 = 101\\)\n**Answer:** \\(U = 9\\), \\(T = 1\\), \\(A = 0\\)"
+ },
+ {
+  "ref": "IT p.145 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Parity of Sums and Differences",
+  "difficulty": "EASY",
+  "stem": "Someone says that 14,70,369 people got married last year. Shouldn't it be an even number?",
+  "solution": "**Answer:** Yes, it should be even.\nEach marriage has two people.\nSo the number of people married is 2 times the number of marriages.\n14,70,369 is odd, so this figure cannot be exact."
+ }
+]

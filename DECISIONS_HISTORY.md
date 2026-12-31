@@ -15,6 +15,15 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-31 (second) — CBSE Classes 6 to 9 from NCERT's new books. Branch `feat/cbse-6-9`, no migration.**
+
+- **What it is.** 167 chapters of NCERT's new-syllabus books: Class 6 (36 chapters, 1,806 q), Class 7 (47, 2,548), Class 8 (42, 2,218), Class 9 (42, 2,404). 8,976 questions, 1,182 figures. Class 5 is out: it has no Science or Social Science book. Owner: questions only, no notes, revision sheets or chapter tests; paid like the other exams.
+- **Only what can be answered.** "Explain why" and "give your view" are in, with one good answer. Projects, surveys, visits and posters are out, listed per chapter as `skipped` in `scripts/ncert/data/middle/*.json`.
+- **Figures are redrawn, never cropped.** The owner asked for no watermarks, and NCERT's pictures carry a copyright notice as well, so each needed figure is our own SVG drawn to scale from computed coordinates. A question that needs a photograph, a painting or a real map is left out. Classes 10 to 12 still carry cropped figures with the mark blanked; redrawing them is the owner's decision.
+- **The 2026-27 Maths books print solutions.** Drafts were written without them and compared afterwards. The book's key was wrong in seven Class 6 and 7 places and ours stands; the misprints are in the drafts' notes.
+- **ncert.nic.in stops answering after parallel downloads.** One file at a time, or DIKSHA, which carries the same new books.
+- **Sections are filed by a prefix match on the ref.** A whole ref listed with a space at its end matches nothing, so its row fell into the wrong section with every check green. Two identical stems in one book collide on the hash, so each needs its own context. Both are in `scripts/ncert/CLASS_6_9.md`.
+
 **2026-12-31 — BITSAT: papers, mocks and notes. Branch `feat/bitsat`, no migration.**
 
 - **What a paper is here.** BITS Pilani publishes no paper and no key. The five papers (2022-2026) are whole 130-question sets saved by the owner, filed as past-year questions on the owner's word. Where they came from is written only in `scripts/inst/BITSAT.md`, never on a student page.

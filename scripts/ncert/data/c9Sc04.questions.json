@@ -1,0 +1,704 @@
+[
+  {
+    "ref": "TIO Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "MODERATE",
+    "context": "You are travelling in a car behind a truck on a highway.",
+    "setLabel": "TIO",
+    "stem": "How much distance should we maintain from the truck ahead to avoid a collision if it suddenly applies the brakes?",
+    "solution": "**We should keep at least as much distance as our vehicle needs to stop, and a little more for safety.**\n\n1. The driver takes a short time to react. The vehicle keeps moving in that time.\n2. After the brakes are pressed, the vehicle still travels some distance before it stops.\n3. The faster we go, or the more slippery the road, the bigger this distance must be.",
+    "groundedIn": "§ bridging science and society — stopping distance depends on velocity, road, brakes and reaction time"
+  },
+  {
+    "ref": "TIO Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "EASY",
+    "context": "You are travelling in a car behind a truck. The truck may suddenly apply its brakes, so you keep a distance from it.",
+    "setLabel": "TIO",
+    "stem": "Does this distance depend upon the speed with which we are moving?",
+    "solution": "**Yes. The faster we move, the longer the safe distance must be.**\n\n1. During the reaction time, a faster vehicle covers more distance.\n2. After braking, \\(v^2 = u^2 + 2as\\) gives the stopping distance \\(s = \\dfrac{u^2}{2 \\times \\text{braking rate}}\\).\n3. So if the speed is doubled, the braking distance becomes four times.",
+    "groundedIn": "§ 4 3 kinematic equations for motion in a straight — v squared = u squared + 2as; § bridging science and society — safe distance changes with initial velocity"
+  },
+  {
+    "ref": "IT p.49 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "EASY",
+    "stem": "How do we describe the position of an object?",
+    "solution": "**We give its distance and direction from a fixed reference point at that instant.**\n\n1. First choose a fixed point, called the reference point.\n2. Say how far the object is from it.\n3. Say in which direction it is from that point, for example 40 m to the right.",
+    "groundedIn": "§ 4 1 1 describing position — distance and direction from a reference point give the position"
+  },
+  {
+    "ref": "IT p.49 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "EASY",
+    "stem": "When do we say that an object is in motion?",
+    "solution": "**An object is in motion when its position with respect to a reference point changes with time.**\n\n1. If the position does not change with time, the object is at rest.\n2. So motion and rest depend on the reference point chosen.",
+    "groundedIn": "§ 4 1 1 describing position — changing position means motion, unchanged position means rest"
+  },
+  {
+    "ref": "IT p.50 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "EASY",
+    "context": "An athlete starts from point O at \\(t = 0\\) s, reaches point B (40 m from O) at \\(t = 4\\) s, then reaches point A (100 m from O) at \\(t = 10\\) s, and then runs back along the same straight path to B, reaching it at \\(t = 16\\) s.",
+    "stem": "How much is the total distance travelled by the athlete between the starting and stopping positions?",
+    "solution": "**Total distance travelled = 160 m**\n\n1. From O to A she runs 100 m.\n2. From A back to B she runs 100 m − 40 m = 60 m.\n3. Total = 100 m + 60 m = 160 m.",
+    "groundedIn": "§ 4 1 2 distance travelled and displacement — OA + AB = 100 m + 60 m"
+  },
+  {
+    "ref": "IT p.51 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "MODERATE",
+    "context": "An athlete runs 100 m straight from O to A and then 60 m back to B. The total distance is 160 m but the magnitude of displacement is only 40 m.",
+    "stem": "The total distance travelled and the magnitude of displacement are not equal here. Can these quantities ever be equal?",
+    "solution": "**Yes. They are equal when the object moves in a straight line without turning back.**\n\n1. Then the path covered is the same as the straight gap between start and end.\n2. For example, if the athlete only runs from O to A, both are 100 m.\n3. If the object turns back, the distance becomes more than the displacement.",
+    "groundedIn": "§ 4 1 2 distance travelled and displacement — equal only if the object moves in one direction"
+  },
+  {
+    "ref": "IT p.51 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "EASY",
+    "setLabel": "Activity 4.1",
+    "stem": "A ball is thrown vertically upwards from O. It moves up straight till B and then falls back to O. Can this be considered a motion in a straight line?",
+    "solution": "**Yes, it is motion in a straight line.**\n\n1. The ball goes up and comes down along the same vertical line.\n2. It only changes direction, from upward to downward.\n3. So its position can be shown on a single vertical line with O as the reference point.",
+    "groundedIn": "§ activity 4 1 let us analyse — ball goes up and falls back in the same straight line"
+  },
+  {
+    "ref": "IT p.51 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "MODERATE",
+    "context": "A ball is thrown vertically upwards from O. It moves straight up to B and then falls back to O, as shown in the figure. It passes A on the way up and C on the way down.",
+    "setLabel": "Activity 4.1",
+    "stem": "For this motion, fill up the values in the table.\n\n| S. No. | Position | Total distance travelled by the ball from O till that position | Displacement of the ball from O till that position |\n|---|---|---|---|\n| 1 | O | 0 cm | 0 cm |\n| 2 | A | 40 cm | 40 cm in upward direction |\n| 3 | B | | |\n| 4 | C | | |\n| 5 | O | | |",
+    "solution": "The distance adds up the whole path. The displacement is only the change in position from O.\n\n1. B is the top, 140 cm high.\n2. C is on the way down, 80 cm high. The ball has gone 140 cm up and 60 cm down.\n3. At the end the ball is back at O. It has gone 140 cm up and 140 cm down.\n\n| Position | Total distance travelled | Displacement from O |\n|---|---|---|\n| B | 140 cm | 140 cm upward |\n| C | 200 cm | 80 cm upward |\n| O | 280 cm | 0 cm |",
+    "groundedIn": "§ activity 4 1 let us analyse — ball rises from O to B and falls back; § 4 1 2 distance travelled and displacement — distance is the path, displacement is the net change"
+  },
+  {
+    "ref": "IT p.51 Q4",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "MODERATE",
+    "context": "A ball is thrown vertically upwards from O. It passes A (40 cm high), reaches the top B (140 cm high), and falls back past C (80 cm high) to O.",
+    "setLabel": "Activity 4.1",
+    "stem": "Analyse the data of distance travelled and displacement for this motion and choose which of the following is true for displacement.",
+    "options": [
+      {
+        "label": "A",
+        "text": "It is never zero."
+      },
+      {
+        "label": "B",
+        "text": "Its magnitude can be greater than the total distance travelled."
+      },
+      {
+        "label": "C",
+        "text": "Its magnitude is less than or equal to the total distance travelled."
+      },
+      {
+        "label": "D",
+        "text": "Its magnitude is less than the total distance travelled in all cases."
+      }
+    ],
+    "answer": "C",
+    "solution": "**Answer: C. Its magnitude is less than or equal to the total distance travelled.**\n\n1. It is equal while the ball moves only upward: at A both are 40 cm.\n2. It is less after the ball turns back: at C it is 80 cm but the distance is 200 cm.\n3. Displacement can be zero, as at the end. So A is wrong.\n4. It can never be more than the distance, so B is wrong. D is wrong because the two can be equal.",
+    "groundedIn": "§ activity 4 1 let us analyse — data for O, A, B, C; § 4 1 2 distance travelled and displacement — distance and displacement compared"
+  },
+  {
+    "ref": "PP Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "MODERATE",
+    "context": "An athlete starts from O, runs along a straight track to point A, 100 m away, and then runs back along the same path.",
+    "stem": "In the example of an athlete running back and forth on a straight track, when will the displacement of the athlete be zero? What will be the total distance travelled in that case?",
+    "solution": "**The displacement is zero when the athlete comes back to the starting point O.**\n\n1. Then the start and end positions are the same.\n2. She runs 100 m from O to A and 100 m from A back to O.\n3. **Total distance travelled = 200 m** (if she turns back at A).",
+    "groundedIn": "§ pause and ponder — back and forth run; § 4 1 2 distance travelled and displacement — displacement is net change in position"
+  },
+  {
+    "ref": "PP Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "EASY",
+    "stem": "Fuel used up in a vehicle depends on which of the following? Justify your answer.\n\n(i) Total distance travelled\n(ii) Displacement",
+    "solution": "**(i) Fuel used depends on the total distance travelled.**\n\n1. The engine burns fuel for every metre the vehicle moves, in any direction.\n2. A round trip has zero displacement, but it still uses fuel.",
+    "groundedIn": "§ pause and ponder — fuel and distance; § 4 1 2 distance travelled and displacement — a path that returns has zero displacement"
+  },
+  {
+    "ref": "PP Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "MODERATE",
+    "stem": "A ball rolls down an inclined track as shown in the figure. Is its motion a straight line motion? Assuming the starting point of the ball (O) to be the origin, can its motion from O to D be depicted using a horizontal line with distances marked on it? Are the values of total distance travelled and magnitude of displacement from O equal or different at positions A, B, C and D?",
+    "solution": "1. **Yes, it is straight line motion.** The ball moves along one straight slope in one direction.\n2. **Yes, it can be shown on a horizontal line.** Mark O as the origin and mark the distances measured along the track. The line only records positions along the path.\n3. **The two values are equal at every point**, because the ball never turns back.\n\n| Position | Distance travelled | Magnitude of displacement |\n|---|---|---|\n| A | 40 cm | 40 cm |\n| B | 50 cm | 50 cm |\n| C | 70 cm | 70 cm |\n| D | 100 cm | 100 cm |",
+    "groundedIn": "§ pause and ponder — ball on inclined track; § 4 1 2 distance travelled and displacement — equal in one direction straight motion"
+  },
+  {
+    "ref": "Eg 1 (p.52)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Speed and Velocity",
+    "difficulty": "MODERATE",
+    "stem": "Consider two postmen. They start walking towards each other from a distance of 210 yojanas (Yojana is a unit of distance used in ancient India). One travels 9 yojanas per day and the other covers 5 yojanas per day. Can you determine in how many days they will meet each other?",
+    "solution": "They walk towards each other, so their daily distances add up.\n\n1. Distance closed in one day = 9 + 5 = 14 yojanas.\n2. They must cover 210 yojanas together.\n3. Time = 210 ÷ 14 = 15 days.\n4. Check: 9 × 15 = 135 and 5 × 15 = 75, and 135 + 75 = 210.\n\n**Answer: They meet after 15 days.**",
+    "groundedIn": "§ india s scientific contributions — two postmen problem; § 4 1 3 average speed and average velocity — time = distance divided by speed"
+  },
+  {
+    "ref": "IT p.53 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Speed and Velocity",
+    "difficulty": "EASY",
+    "stem": "How do we associate direction with velocity when the motion is in a straight line?",
+    "solution": "**The direction of velocity is the same as the direction of displacement.**\n\n1. It is shown by a plus (+) or a minus (−) sign.\n2. One direction is chosen as positive. The opposite direction is then negative.",
+    "groundedIn": "§ 4 1 3 average speed and average velocity — direction of velocity follows displacement and uses + or − sign"
+  },
+  {
+    "ref": "Eg 2 (p.53)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Speed and Velocity",
+    "difficulty": "EASY",
+    "stem": "Sarang takes 50 seconds to swim from one end to the other end and back in a swimming pool that is 25 m long. Find his average speed and average velocity within the time interval of 50 s.",
+    "solution": "Speed uses the whole distance. Velocity uses only the displacement.\n\n1. Total distance = 25 m + 25 m = 50 m.\n2. He ends where he started, so displacement = 0 m.\n3. Average speed = 50 m ÷ 50 s = 1 m/s.\n4. Average velocity = 0 m ÷ 50 s = 0 m/s.\n\n**Answer: Average speed = \\(1\\ \\text{m s}^{-1}\\), average velocity = \\(0\\ \\text{m s}^{-1}\\).**",
+    "groundedIn": "§ 4 1 3 average speed and average velocity — speed from distance, velocity from displacement"
+  },
+  {
+    "ref": "PP Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Speed and Velocity",
+    "difficulty": "MODERATE",
+    "stem": "During a family road trip, you drive 200 km north in three hours. Afterwards, you drive 200 km south in two hours. Find the average speed and average velocity for your entire trip.",
+    "solution": "1. Total distance = 200 km + 200 km = 400 km.\n2. Total time = 3 h + 2 h = 5 h.\n3. Average speed = 400 km ÷ 5 h = 80 km/h.\n4. You drive 200 km north and then 200 km south, so you are back at the start. Displacement = 0.\n5. Average velocity = 0 ÷ 5 h = 0.\n\n**Answer: Average speed = \\(80\\ \\text{km h}^{-1}\\), average velocity = \\(0\\ \\text{km h}^{-1}\\).**",
+    "groundedIn": "§ 4 1 3 average speed and average velocity — formulas for average speed and velocity"
+  },
+  {
+    "ref": "PP Q5 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Speed and Velocity",
+    "difficulty": "MODERATE",
+    "context": "Under what condition(s) is the",
+    "setLabel": "PP Q5",
+    "stem": "magnitude of average velocity of an object equal to its average speed?",
+    "solution": "**When the object moves in a straight line in one direction, without turning back.**\n\n1. Then the total distance equals the magnitude of displacement.\n2. The time is the same for both, so the two values are equal.",
+    "groundedIn": "§ 4 1 3 average speed and average velocity — equal if the object moves in one direction"
+  },
+  {
+    "ref": "PP Q5 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Speed and Velocity",
+    "difficulty": "MODERATE",
+    "context": "Under what condition(s) is the",
+    "setLabel": "PP Q5",
+    "stem": "magnitude of average velocity of an object zero while its average speed is not zero?",
+    "solution": "**When the object moves and comes back to its starting point.**\n\n1. The displacement is zero, so the average velocity is zero.\n2. The distance travelled is not zero, so the average speed is not zero.\n3. Example: swimming one length of a pool and back, or one full round of a circle.",
+    "groundedIn": "§ 4 1 3 average speed and average velocity — zero displacement gives zero velocity"
+  },
+  {
+    "ref": "Eg 3 (i)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Acceleration",
+    "difficulty": "MODERATE",
+    "context": "A bus is moving on a long straight highway with a velocity of \\(36\\ \\text{km h}^{-1}\\). The driver presses the accelerator for a time interval of 10 s and the velocity of the bus increases to \\(54\\ \\text{km h}^{-1}\\). For some time, the bus moves at a constant velocity. Then, the driver notices an obstacle on the road ahead and presses the brake. The bus comes to a stop in a time interval of 5 s.",
+    "setLabel": "Eg 3",
+    "stem": "Find the average acceleration when the accelerator was pressed.",
+    "solution": "Change the speeds to m/s, then use \\(a = \\dfrac{v - u}{t}\\).\n\n1. \\(u = 36 \\times \\dfrac{1000}{3600} = 10\\ \\text{m s}^{-1}\\)\n2. \\(v = 54 \\times \\dfrac{1000}{3600} = 15\\ \\text{m s}^{-1}\\)\n3. \\(a = \\dfrac{15 - 10}{10} = 0.5\\ \\text{m s}^{-2}\\)\n\n**Answer: \\(0.5\\ \\text{m s}^{-2}\\), in the direction of motion.**",
+    "groundedIn": "§ 4 1 4 average acceleration — a = (v − u) / time; along velocity when speed increases"
+  },
+  {
+    "ref": "Eg 3 (ii)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Acceleration",
+    "difficulty": "MODERATE",
+    "context": "A bus is moving on a long straight highway with a velocity of \\(36\\ \\text{km h}^{-1}\\). The driver presses the accelerator for a time interval of 10 s and the velocity of the bus increases to \\(54\\ \\text{km h}^{-1}\\). For some time, the bus moves at a constant velocity. Then, the driver notices an obstacle on the road ahead and presses the brake. The bus comes to a stop in a time interval of 5 s.",
+    "setLabel": "Eg 3",
+    "stem": "Find the average acceleration when the brakes were pressed.",
+    "solution": "Use \\(a = \\dfrac{v - u}{t}\\). The bus stops, so \\(v = 0\\).\n\n1. \\(u = 54\\ \\text{km h}^{-1} = 15\\ \\text{m s}^{-1}\\)\n2. \\(v = 0\\), \\(t = 5\\ \\text{s}\\)\n3. \\(a = \\dfrac{0 - 15}{5} = -3\\ \\text{m s}^{-2}\\)\n\nThe minus sign shows that it acts against the motion.\n\n**Answer: \\(-3\\ \\text{m s}^{-2}\\)**",
+    "groundedIn": "§ 4 1 4 average acceleration — opposite to velocity when speed decreases"
+  },
+  {
+    "ref": "Eg 4 (p.56)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Acceleration",
+    "difficulty": "MODERATE",
+    "context": "An object is dropped from a height and falls straight down. Its velocity increases while coming down:\n\n| Time (s) | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| Velocity \\((\\text{m s}^{-1})\\) | 0 | 9.8 | 19.6 | 29.4 | 39.2 |",
+    "stem": "Find the magnitude of the average acceleration of the object in every successive interval of a second. Is the average acceleration constant across all intervals? What is the direction of this average acceleration?",
+    "solution": "Use \\(a = \\dfrac{\\text{change in velocity}}{\\text{time}}\\) for each second.\n\n| Interval | Change in velocity | Average acceleration |\n|---|---|---|\n| 0 s to 1 s | \\(9.8 - 0 = 9.8\\ \\text{m s}^{-1}\\) | \\(9.8\\ \\text{m s}^{-2}\\) |\n| 1 s to 2 s | \\(19.6 - 9.8 = 9.8\\ \\text{m s}^{-1}\\) | \\(9.8\\ \\text{m s}^{-2}\\) |\n| 2 s to 3 s | \\(29.4 - 19.6 = 9.8\\ \\text{m s}^{-1}\\) | \\(9.8\\ \\text{m s}^{-2}\\) |\n| 3 s to 4 s | \\(39.2 - 29.4 = 9.8\\ \\text{m s}^{-1}\\) | \\(9.8\\ \\text{m s}^{-2}\\) |\n\n**Answer: The acceleration is constant at \\(9.8\\ \\text{m s}^{-2}\\). It points downward, the direction of motion.**",
+    "groundedIn": "§ 4 1 4 average acceleration — change in velocity per second; Fig. 4.10 — velocities of a dropped object"
+  },
+  {
+    "ref": "IT p.59 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position-Time Graphs",
+    "difficulty": "MODERATE",
+    "stem": "What does the shape of the position-time graph indicate about the nature of motion?",
+    "solution": "**The shape tells us whether the velocity is constant or changing.**\n\n| Shape of the graph | Meaning |\n|---|---|\n| Straight line, sloping | Equal displacements in equal times. Constant velocity. |\n| Curve | Unequal displacements in equal times. Changing velocity, so the motion is accelerated. |\n| Line parallel to the time axis | Position does not change. The object is at rest. |",
+    "groundedIn": "§ what does the shape of the position time graph indicate about the — straight line means constant velocity, curve means changing velocity; Fig. 4.15 — flat line means rest"
+  },
+  {
+    "ref": "IT p.59 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position-Time Graphs",
+    "difficulty": "MODERATE",
+    "stem": "Which physical quantities can be obtained from a position-time graph?",
+    "solution": "**We can get the position at any instant and the velocity of the object.**\n\n1. Position: read it from the graph at the given time.\n2. Displacement: subtract the positions at two instants.\n3. Velocity: find the slope of the line, which is change in position divided by change in time.",
+    "groundedIn": "§ which physical quantities can be obtained from a position time graph — position at each instant and velocity from slope"
+  },
+  {
+    "ref": "IT p.59 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position-Time Graphs",
+    "difficulty": "MODERATE",
+    "context": "On a straight line position-time graph, A is the point (2 s, 40 m) and B is the point (4 s, 80 m). A horizontal line from A meets the vertical line from B at C, forming triangle ABC.",
+    "stem": "What do the sides BC and CA of the triangle represent?",
+    "solution": "**BC is the change in position and CA is the change in time.**\n\n1. BC = 80 m − 40 m = 40 m, the change in position \\(s_2 - s_1\\).\n2. CA = 4 s − 2 s = 2 s, the change in time \\(t_2 - t_1\\).\n3. So \\(\\dfrac{BC}{CA} = 20\\ \\text{m s}^{-1}\\) is the velocity, which is the slope of AB.",
+    "groundedIn": "§ activity 4 4 let us calculate — BC is change in position and CA change in time"
+  },
+  {
+    "ref": "Eg 5 (p.58)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Position-Time Graphs",
+    "difficulty": "MODERATE",
+    "context": "| Time (s) | 0 | 2 | 4 | 6 | 8 | 10 | 12 |\n|---|---|---|---|---|---|---|---|\n| Position (m) | 0 | 1 | 4 | 9 | 16 | 25 | 36 |",
+    "stem": "For a vehicle starting from rest and speeding up, the data for position and time are given in the table. Plot the position-time graph corresponding to it.",
+    "solution": "1. Take time on the x-axis and position on the y-axis.\n2. Choose the scale: x-axis 5 divisions = 2 s, y-axis 5 divisions = 5 m.\n3. Plot the points (0, 0), (2, 1), (4, 4), (6, 9), (8, 16), (10, 25) and (12, 36).\n4. Join them with a smooth line.\n\n**Answer: The graph is a curve that gets steeper with time, not a straight line. This shows that the velocity is increasing.**",
+    "groundedIn": "§ 4 2 1 plotting graph — steps to plot; Table 4.4 — data of the speeding vehicle; Fig. 4.12 — points join into a curve"
+  },
+  {
+    "ref": "Eg 6 (p.60)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Position-Time Graphs",
+    "difficulty": "EASY",
+    "stem": "What does the graph shown in the figure indicate about the nature of motion of the vehicle?",
+    "solution": "**The vehicle is at rest, 40 m from the origin.**\n\n1. The line is parallel to the time axis.\n2. So the position stays 40 m at every instant.\n3. A position that does not change with time means the object is not moving.",
+    "groundedIn": "§ 4 2 2 position time graphs — line parallel to the time axis means a stationary object"
+  },
+  {
+    "ref": "Eg 7 (p.60)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Position-Time Graphs",
+    "difficulty": "EASY",
+    "stem": "The position-time graphs of two objects A and B are given in the figure. Which object of the magnitude of average velocity is higher?",
+    "solution": "The question means: which object has the higher magnitude of average velocity?\n\n1. In the same time interval, B has a larger displacement than A.\n2. So the line for B is steeper than the line for A.\n3. The slope of a position-time graph gives the velocity.\n\n**Answer: B has the higher average velocity.**",
+    "groundedIn": "§ 4 2 2 position time graphs — steeper slope means higher velocity; Fig. 4.16 — B moves farther than A in the same time"
+  },
+  {
+    "ref": "IT p.61 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "MODERATE",
+    "stem": "What does the shape of the velocity-time graph indicate about the nature of motion?",
+    "solution": "**It tells us how the velocity is changing, so it tells us about the acceleration.**\n\n| Shape of the graph | Meaning |\n|---|---|\n| Straight line parallel to the time axis | Constant velocity. Acceleration is zero. |\n| Straight line going up | Velocity increases equally in equal times. Constant acceleration along the motion. |\n| Straight line going down | Velocity decreases equally in equal times. Constant acceleration against the motion. |",
+    "groundedIn": "§ what does the shape of the velocity time graph indicate about — flat, rising and falling lines"
+  },
+  {
+    "ref": "IT p.62 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "MODERATE",
+    "stem": "Apart from finding the magnitude of velocity of the object at each instant of time, what other physical quantities can be calculated from the velocity-time graph?",
+    "solution": "**We can find the acceleration and the displacement.**\n\n1. The slope of the line gives the acceleration.\n2. The area between the line and the time axis gives the displacement.",
+    "groundedIn": "§ slope of the straight line on graph — slope gives acceleration; § area enclosed by the line on graph and time axis — area gives displacement"
+  },
+  {
+    "ref": "IT p.62 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "EASY",
+    "stem": "What can you find from the slope of the straight line on a velocity-time graph?",
+    "solution": "**The slope gives the acceleration.**\n\n1. Slope = change in velocity ÷ change in time.\n2. This is how fast the velocity changes, which is acceleration.\n3. A flat line has zero slope, so the acceleration is zero.",
+    "groundedIn": "§ slope of the straight line on graph — slope of the velocity time line is acceleration"
+  },
+  {
+    "ref": "IT p.62 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "MODERATE",
+    "stem": "In a velocity-time graph, the part between the line on the graph and the time axis is shaded. Does the area of the shaded part represent some physical quantity?",
+    "solution": "**Yes. The area gives the displacement in that time interval.**\n\n1. For a constant velocity, the shaded part is a rectangle.\n2. Its area = velocity × time = displacement.\n3. For example, \\(20\\ \\text{m s}^{-1} \\times 6\\ \\text{s} = 120\\ \\text{m}\\).",
+    "groundedIn": "§ area enclosed by the line on graph and time axis — area of rectangle equals displacement"
+  },
+  {
+    "ref": "IT p.63 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "MODERATE",
+    "stem": "How can you determine the displacement between 10 s and 20 s, corresponding to the graph points A and B, from the velocity-time graph given in the figure?",
+    "solution": "Find the area under the line AB. It is a rectangle plus a triangle.\n\n1. Rectangle ACDE = \\(5\\ \\text{m s}^{-1} \\times 10\\ \\text{s} = 50\\ \\text{m}\\)\n2. Triangle ABC = \\(\\dfrac{1}{2} \\times 10\\ \\text{s} \\times 5\\ \\text{m s}^{-1} = 25\\ \\text{m}\\)\n3. Total = 50 m + 25 m = 75 m\n\n**Answer: Displacement = 75 m**",
+    "groundedIn": "§ area enclosed by the line on graph and time axis — rectangle plus triangle under AB"
+  },
+  {
+    "ref": "Eg 8 (i)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "MODERATE",
+    "context": "A car is moving on a highway and brakes are applied, which cause an acceleration of \\(-4\\ \\text{m s}^{-2}\\).",
+    "setLabel": "Eg 8",
+    "stem": "How much will be the distance travelled by the car before coming to a stop, if it was moving with a velocity of \\(54\\ \\text{km h}^{-1}\\) when the brakes were applied?",
+    "solution": "Use \\(v^2 = u^2 + 2as\\), with \\(v = 0\\).\n\n1. \\(u = 54 \\times \\dfrac{1000}{3600} = 15\\ \\text{m s}^{-1}\\)\n2. \\(0 = 15^2 + 2 \\times (-4) \\times s\\)\n3. \\(s = \\dfrac{225}{8} \\approx 28.1\\ \\text{m}\\)\n\n**Answer: 28.1 m**",
+    "groundedIn": "§ 4 3 kinematic equations for motion in a straight — v squared = u squared + 2as"
+  },
+  {
+    "ref": "Eg 8 (ii)",
+    "bucket": "solved",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "MODERATE",
+    "context": "A car is moving on a highway and brakes are applied, which cause an acceleration of \\(-4\\ \\text{m s}^{-2}\\).",
+    "setLabel": "Eg 8",
+    "stem": "How much will be the distance travelled by the car before coming to a stop, if it was moving with a velocity of \\(108\\ \\text{km h}^{-1}\\) when the brakes were applied?",
+    "solution": "Use \\(v^2 = u^2 + 2as\\), with \\(v = 0\\).\n\n1. \\(u = 108 \\times \\dfrac{1000}{3600} = 30\\ \\text{m s}^{-1}\\)\n2. \\(0 = 30^2 + 2 \\times (-4) \\times s\\)\n3. \\(s = \\dfrac{900}{8} \\approx 112.5\\ \\text{m}\\)\n\n**Answer: 112.5 m**",
+    "groundedIn": "§ 4 3 kinematic equations for motion in a straight — v squared = u squared + 2as"
+  },
+  {
+    "ref": "IT p.65 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "MODERATE",
+    "stem": "Why is it important to maintain a safe distance from the vehicle moving ahead of you, and how does this distance need to be adjusted given your initial velocity?",
+    "solution": "**A vehicle cannot stop at once, so a gap is needed to stop without hitting the one ahead.**\n\n1. The driver needs some time to react, and the vehicle moves on in that time.\n2. It also travels some distance after the brakes are applied.\n3. A higher initial velocity needs a longer gap. The braking distance \\(\\dfrac{u^2}{2 \\times \\text{braking rate}}\\) grows with the square of the speed.\n4. Wet roads and weak brakes need an even bigger gap.",
+    "groundedIn": "§ bridging science and society — stopping distance depends on velocity, road, brakes and reaction time; § 4 3 kinematic equations for motion in a straight — v squared = u squared + 2as"
+  },
+  {
+    "ref": "IT p.66 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "EASY",
+    "context": "A child sitting on a moving merry-go-round travels on a circular path from A to B to C, as shown in the figure.",
+    "stem": "What is the distance travelled by the child? What is their displacement from their original position?",
+    "solution": "**Distance is the length of the curve ABC. Displacement is the straight line AC, directed from A to C.**\n\n1. Distance is measured along the path actually covered.\n2. Displacement is the straight gap from start to end.\n3. The curve is longer than the straight line, so the two are not equal.",
+    "groundedIn": "§ 4 4 1 uniform circular motion — distance is curve ABC and displacement is line AC"
+  },
+  {
+    "ref": "IT p.66 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "EASY",
+    "context": "A child is sitting on a merry-go-round, moving on a circular path of radius \\(R\\).",
+    "stem": "What is the distance travelled by the child in making one revolution (going round the circle once)?",
+    "solution": "**The distance is the circumference of the circle, \\(2\\pi R\\).**\n\n1. \\(R\\) is the radius of the circular path.\n2. The child is back at the start, so the displacement is zero.",
+    "groundedIn": "§ 4 4 1 uniform circular motion — one revolution covers 2 pi R and has zero displacement"
+  },
+  {
+    "ref": "IT p.66 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "MODERATE",
+    "stem": "In the case of uniform circular motion, the speed is constant but what about the direction of velocity at an instant? Is it changing?",
+    "solution": "**Yes, the direction of velocity changes all the time.**\n\n1. At each point the velocity is along the tangent to the circle.\n2. The tangent points a different way at every point.\n3. So the velocity changes even though the speed does not. The motion is accelerated.",
+    "groundedIn": "§ 4 4 1 uniform circular motion — constant speed, changing direction of velocity"
+  },
+  {
+    "ref": "IT p.67 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "MODERATE",
+    "context": "An athlete runs at a uniform speed round a closed track. On a rectangular track the direction changes four times in one round. On a hexagonal track it changes six times.",
+    "stem": "What happens if we keep increasing the number of sides indefinitely?",
+    "solution": "**The track comes closer and closer to a circle.**\n\n1. The athlete has to turn more and more often.\n2. Each side becomes smaller, almost a point.\n3. In the end the direction of the velocity changes continuously.",
+    "groundedIn": "§ 4 4 1 uniform circular motion — more sides make the path approach a circle"
+  },
+  {
+    "ref": "IT p.67 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "MODERATE",
+    "context": "A ring is placed flat on a smooth surface. A marble is thrown inside it so that it goes round along the inner boundary of the ring.",
+    "stem": "Predict what will happen if you lift the ring while the marble is moving.",
+    "solution": "**The marble will leave the circular path and move in a straight line.**\n\n1. It goes in the direction it was moving at the instant the ring was lifted.\n2. That direction is along the tangent to the circle at that point.\n3. The ring was what kept turning the marble. Without it, the direction stops changing.",
+    "groundedIn": "§ activity 4 5 let us investigate — released marble moves in a straight line along its direction at that instant"
+  },
+  {
+    "ref": "EoC Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "EASY",
+    "stem": "My father went to a shop from home which is located at a distance of 250 m on a straight road. On reaching there, he discovered that he forgot to carry a cloth bag. He came home to take it, went to the shop again, bought provisions and came back home. How much was the total distance travelled by him? What was his displacement from home?",
+    "solution": "He walks the 250 m road four times: go, return, go, return.\n\n1. Total distance = 4 × 250 m = 1000 m.\n2. He finishes at home, where he started. So displacement = 0.\n\n**Answer: Distance = 1000 m, displacement = 0 m**",
+    "groundedIn": "§ 4 1 2 distance travelled and displacement — distance adds the path, displacement is net change"
+  },
+  {
+    "ref": "EoC Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "EASY",
+    "context": "A student runs from the ground floor to the fourth floor of a school building to collect a book and then comes down to their classroom on the second floor. The height of each floor is 3 m. Find:",
+    "setLabel": "EoC Q2",
+    "stem": "the total vertical distance travelled",
+    "solution": "1. Going up 4 floors: 4 × 3 m = 12 m.\n2. Coming down from the fourth to the second floor: 2 × 3 m = 6 m.\n3. Total = 12 m + 6 m = 18 m.\n\n**Answer: 18 m**",
+    "groundedIn": "§ 4 1 2 distance travelled and displacement — total distance is the whole path"
+  },
+  {
+    "ref": "EoC Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "EASY",
+    "context": "A student runs from the ground floor to the fourth floor of a school building to collect a book and then comes down to their classroom on the second floor. The height of each floor is 3 m. Find:",
+    "setLabel": "EoC Q2",
+    "stem": "their displacement from the starting point.",
+    "solution": "Displacement is the straight change from start to end.\n\n1. Start: ground floor. End: second floor.\n2. Height = 2 × 3 m = 6 m.\n\n**Answer: 6 m vertically upward**",
+    "groundedIn": "§ 4 1 2 distance travelled and displacement — displacement has size and direction"
+  },
+  {
+    "ref": "EoC Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Acceleration",
+    "difficulty": "MODERATE",
+    "stem": "A girl is riding her scooter and finds that its speedometer reading is constant. Is it possible for her scooter to be accelerating and if so, how?",
+    "solution": "**Yes, it is possible if the scooter is changing its direction.**\n\n1. The speedometer shows only the speed.\n2. Velocity has both speed and direction.\n3. On a curve or a roundabout the direction changes, so the velocity changes. That is acceleration.",
+    "groundedIn": "§ 4 4 1 uniform circular motion — constant speed with changing direction is accelerated motion; § 4 1 4 average acceleration — change in direction gives acceleration"
+  },
+  {
+    "ref": "EoC Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "MODERATE",
+    "stem": "A car starts from rest and its velocity reaches \\(24\\ \\text{m s}^{-1}\\) in 6 s. Find the average acceleration and the distance travelled in these 6 s.",
+    "solution": "Take \\(u = 0\\), \\(v = 24\\ \\text{m s}^{-1}\\), \\(t = 6\\ \\text{s}\\).\n\n1. \\(a = \\dfrac{v - u}{t} = \\dfrac{24}{6} = 4\\ \\text{m s}^{-2}\\)\n2. \\(s = ut + \\dfrac{1}{2}at^2 = 0 + \\dfrac{1}{2} \\times 4 \\times 36 = 72\\ \\text{m}\\)\n\nWe take the acceleration to be constant.\n\n**Answer: \\(4\\ \\text{m s}^{-2}\\) and 72 m**",
+    "groundedIn": "§ 4 3 kinematic equations for motion in a straight — v = u + at and s = ut + half a t squared"
+  },
+  {
+    "ref": "EoC Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "MODERATE",
+    "stem": "A motorbike moving with initial velocity \\(28\\ \\text{m s}^{-1}\\) and constant acceleration stops after travelling 98 m. Find the acceleration of the motorbike and the time taken to come to a stop.",
+    "solution": "Take \\(u = 28\\ \\text{m s}^{-1}\\), \\(v = 0\\), \\(s = 98\\ \\text{m}\\).\n\n1. \\(v^2 = u^2 + 2as\\) gives \\(0 = 784 + 196a\\), so \\(a = -4\\ \\text{m s}^{-2}\\).\n2. \\(v = u + at\\) gives \\(0 = 28 - 4t\\), so \\(t = 7\\ \\text{s}\\).\n\n**Answer: Acceleration \\(= -4\\ \\text{m s}^{-2}\\) (against the motion), time = 7 s**",
+    "groundedIn": "§ 4 3 kinematic equations for motion in a straight — v squared = u squared + 2as and v = u + at"
+  },
+  {
+    "ref": "EoC Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position-Time Graphs",
+    "difficulty": "MODERATE",
+    "stem": "The figure shows a position-time graph of two objects A and B that are moving along parallel tracks in the same direction. Do objects A and B ever have equal velocity? Justify your answer.",
+    "solution": "**No, A and B never have equal velocity.**\n\n1. The velocity is the slope of a position-time graph.\n2. Both graphs are straight lines, so each velocity stays constant.\n3. The line for A is steeper than the line for B at all times. So A is always faster.\n4. At 5 s the lines cross. There they have the same position, not the same velocity.",
+    "groundedIn": "§ 4 2 2 position time graphs — slope gives velocity and a straight line means constant velocity"
+  },
+  {
+    "ref": "EoC Q7",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "Position-Time Graphs",
+    "difficulty": "HARD",
+    "stem": "A graph in the figure shows the change in position with time for two objects A and B moving in a straight line from 0 to 10 seconds. Choose the correct option(s).",
+    "options": [
+      {
+        "label": "A",
+        "text": "The average velocity of both over the 10 s time interval is equal since they have the same initial and final positions."
+      },
+      {
+        "label": "B",
+        "text": "The average speeds of both over the 10 s time interval are equal since both cover equal distance in equal time."
+      },
+      {
+        "label": "C",
+        "text": "The average speed of A over the 10 s time interval is lower than that of B since it covers a shorter distance than B in 10 seconds."
+      },
+      {
+        "label": "D",
+        "text": "The average speed of A over the 10 s time interval is greater than that of B since B’s speed is lower than A’s in some segments."
+      }
+    ],
+    "answer": "A, B",
+    "solution": "**Answer: A and B are correct.**\n\n1. Both start at the same position and end at the same position after 10 s. So their displacements and average velocities are equal.\n2. Both graphs only go up, so neither object turns back. Distance equals displacement for each.\n3. So both cover the same distance in 10 s and have equal average speeds.\n4. C is wrong: A does not cover a shorter distance.\n5. D is wrong: B being slower in some parts does not change its average speed over the whole 10 s.",
+    "groundedIn": "§ 4 1 3 average speed and average velocity — averages use only total distance, displacement and time; § 4 2 2 position time graphs — reading position from the graph"
+  },
+  {
+    "ref": "EoC Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "MODERATE",
+    "stem": "A truck driver driving at the speed of \\(54\\ \\text{km h}^{-1}\\) notices a road sign with a speed limit of \\(40\\ \\text{km h}^{-1}\\) for trucks. He slows down to \\(36\\ \\text{km h}^{-1}\\) in 36 s. What was the distance travelled by him during this time? Assume the acceleration to be constant while slowing down.",
+    "solution": "1. \\(u = 54\\ \\text{km h}^{-1} = 15\\ \\text{m s}^{-1}\\)\n2. \\(v = 36\\ \\text{km h}^{-1} = 10\\ \\text{m s}^{-1}\\)\n3. With constant acceleration, distance = average velocity × time.\n4. \\(s = \\dfrac{15 + 10}{2} \\times 36 = 450\\ \\text{m}\\)\n\n**Answer: 450 m**",
+    "groundedIn": "§ 4 3 kinematic equations for motion in a straight — constant acceleration; § area enclosed by the line on graph and time axis — area under a sloping velocity line is the displacement"
+  },
+  {
+    "ref": "EoC Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "HARD",
+    "stem": "A car starts from rest and accelerates uniformly to \\(20\\ \\text{m s}^{-1}\\) in 5 seconds. It then travels at \\(20\\ \\text{m s}^{-1}\\) for 10 seconds and finally applies the brake (with uniform acceleration) to stop in 6 seconds. Find the total distance travelled.",
+    "solution": "Find the distance in each part and add. Each is an area under the velocity-time graph.\n\n1. Speeding up: \\(\\dfrac{1}{2} \\times 5 \\times 20 = 50\\ \\text{m}\\)\n2. Steady speed: \\(20 \\times 10 = 200\\ \\text{m}\\)\n3. Braking: \\(\\dfrac{1}{2} \\times 6 \\times 20 = 60\\ \\text{m}\\)\n4. Total = 50 + 200 + 60 = 310 m\n\n**Answer: 310 m**",
+    "groundedIn": "§ area enclosed by the line on graph and time axis — area gives distance in one direction motion"
+  },
+  {
+    "ref": "EoC Q10",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "HARD",
+    "stem": "A bus is travelling at \\(36\\ \\text{km h}^{-1}\\) when the driver sees an obstacle 30 m ahead. The driver takes 0.5 seconds to react before pressing the brake. Once the brake is applied, the velocity of the bus reduces with constant acceleration of \\(2.5\\ \\text{m s}^{-2}\\). Will the bus be able to stop before reaching the obstacle?",
+    "solution": "Add the distance covered while reacting to the distance covered while braking. The \\(2.5\\ \\text{m s}^{-2}\\) acts against the motion.\n\n1. \\(u = 36\\ \\text{km h}^{-1} = 10\\ \\text{m s}^{-1}\\)\n2. Reaction distance = \\(10 \\times 0.5 = 5\\ \\text{m}\\)\n3. Braking: \\(0 = 10^2 + 2 \\times (-2.5) \\times s\\), so \\(s = 20\\ \\text{m}\\)\n4. Total = 5 m + 20 m = 25 m, which is less than 30 m.\n\n**Answer: Yes. The bus stops 5 m before the obstacle.**",
+    "groundedIn": "§ 4 3 kinematic equations for motion in a straight — v squared = u squared + 2as; § bridging science and society — reaction time adds to stopping distance"
+  },
+  {
+    "ref": "EoC Q11",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Position, Distance and Displacement",
+    "difficulty": "MODERATE",
+    "stem": "A student said, “The Earth moves around the Sun”. In this context, discuss whether an object kept on the Earth can be considered to be at rest.",
+    "solution": "**It depends on the reference point.**\n\n1. Take a point on the Earth, such as the floor or a table, as reference. The object's position does not change, so it is at rest.\n2. Take the Sun as reference. The object moves with the Earth around the Sun, so it is in motion.\n3. So rest and motion are always described with respect to a chosen reference point.",
+    "groundedIn": "§ 4 1 1 describing position — rest and motion are with respect to a reference point"
+  },
+  {
+    "ref": "EoC Q12",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "HARD",
+    "stem": "The velocity-time graph from 0 s to 120 s for a cyclist is shown in the figure. Shade the areas (in different colours) representing the displacement of the cyclist\n(i) while cyclist is moving with constant velocity.\n(ii) when the velocity of cyclist is decreasing.\nAlso, calculate the displacement and average acceleration in the 120 s time interval.",
+    "solution": "**Shading**\n\n(i) Colour the rectangle under the flat line, from 20 s to 100 s, between the line and the time axis. Its area is \\(80 \\times 3 = 240\\ \\text{m}\\).\n\n(ii) In another colour, shade the trapezium under the falling line, from 100 s to 120 s. Its area is \\(\\dfrac{3 + 2}{2} \\times 20 = 50\\ \\text{m}\\).\n\n**Displacement in 120 s**\n\n1. 0 s to 20 s: \\(\\dfrac{1}{2} \\times 20 \\times 3 = 30\\ \\text{m}\\)\n2. 20 s to 100 s: 240 m\n3. 100 s to 120 s: 50 m\n4. Total = 30 + 240 + 50 = 320 m\n\n**Average acceleration**\n\n\\(a = \\dfrac{v - u}{t} = \\dfrac{2 - 0}{120} = \\dfrac{1}{60} \\approx 0.017\\ \\text{m s}^{-2}\\)\n\n**Answer: Displacement = 320 m, average acceleration \\(\\approx 0.017\\ \\text{m s}^{-2}\\)**",
+    "groundedIn": "§ area enclosed by the line on graph and time axis — area gives displacement; § 4 1 4 average acceleration — change in velocity divided by time"
+  },
+  {
+    "ref": "EoC Q13",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "HARD",
+    "stem": "A girl is preparing for her first marathon by running on a straight road. She uses a smartwatch to calculate her running speed at different intervals. The graph in the figure depicts her velocity versus time. Estimate the running distance based on the graph.",
+    "solution": "The distance is the area under the velocity-time graph. Split it at each marked point. For a sloping part, use the average of the two velocities.\n\n| Time (h) | Velocity (km/h) | Distance (km) |\n|---|---|---|\n| 0 to 0.6 | 7 | \\(7 \\times 0.6 = 4.2\\) |\n| 0.6 to 1.6 | 7 to 7.5 | \\(7.25 \\times 1.0 = 7.25\\) |\n| 1.6 to 3.0 | 7.5 | \\(7.5 \\times 1.4 = 10.5\\) |\n| 3.0 to 4.6 | 7.5 to 7 | \\(7.25 \\times 1.6 = 11.6\\) |\n| 4.6 to 5.6 | 7 to 6.5 | \\(6.75 \\times 1.0 = 6.75\\) |\n| 5.6 to 6.6 | 6.5 | \\(6.5 \\times 1.0 = 6.5\\) |\n\nTotal = 46.8 km\n\n**Answer: about 47 km**",
+    "groundedIn": "§ area enclosed by the line on graph and time axis — area between the line and time axis is the displacement"
+  },
+  {
+    "ref": "EoC Q14",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "HARD",
+    "stem": "On entering a state highway, a car continues to move with a constant velocity of \\(6\\ \\text{m s}^{-1}\\) for 2 minutes and then accelerates with a constant acceleration \\(1\\ \\text{m s}^{-2}\\) for 6 seconds. Find the displacement of the car on the state highway in the 2 min 6 s time interval by drawing a velocity-time graph for its motion.",
+    "solution": "**The graph** (time on the x-axis, velocity on the y-axis):\n\n1. A flat line at \\(6\\ \\text{m s}^{-1}\\) from 0 s to 120 s.\n2. Velocity after 6 more seconds: \\(v = 6 + 1 \\times 6 = 12\\ \\text{m s}^{-1}\\).\n3. A straight rising line from (120 s, 6 m/s) to (126 s, 12 m/s).\n\n**Displacement = area under the graph**\n\n1. Rectangle: \\(6 \\times 120 = 720\\ \\text{m}\\)\n2. Trapezium: \\(\\dfrac{6 + 12}{2} \\times 6 = 54\\ \\text{m}\\)\n3. Total = 720 + 54 = 774 m\n\n**Answer: 774 m**",
+    "groundedIn": "§ area enclosed by the line on graph and time axis — area gives displacement; § 4 3 kinematic equations for motion in a straight — v = u + at"
+  },
+  {
+    "ref": "EoC Q15",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Velocity-Time Graphs",
+    "difficulty": "HARD",
+    "stem": "Two cars A and B start moving with a constant acceleration from rest in a straight line. Car A attains a velocity of \\(5\\ \\text{m s}^{-1}\\) in 5 s. Car B attains a velocity of \\(3\\ \\text{m s}^{-1}\\) in 10 s. Plot the velocity-time graphs for both the cars in the same graph. Using the graph, calculate the displacement mentioned in the two time intervals (Hint: Calculate the acceleration in both cases. Then calculate their velocities at five instants of time to plot the graph).",
+    "solution": "**Accelerations**\n\nA: \\(\\dfrac{5}{5} = 1\\ \\text{m s}^{-2}\\). B: \\(\\dfrac{3}{10} = 0.3\\ \\text{m s}^{-2}\\).\n\n**Velocities at five instants**\n\n| Time (s) for A | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Velocity of A (m/s) | 1 | 2 | 3 | 4 | 5 |\n\n| Time (s) for B | 2 | 4 | 6 | 8 | 10 |\n|---|---|---|---|---|---|\n| Velocity of B (m/s) | 0.6 | 1.2 | 1.8 | 2.4 | 3 |\n\n**Graph:** Put time on the x-axis and velocity on the y-axis. Both are straight lines from the origin. A goes to (5, 5) and B goes to (10, 3). The line for A is steeper.\n\n**Displacement = area of the triangle under each line**\n\n1. A in 5 s: \\(\\dfrac{1}{2} \\times 5 \\times 5 = 12.5\\ \\text{m}\\)\n2. B in 10 s: \\(\\dfrac{1}{2} \\times 10 \\times 3 = 15\\ \\text{m}\\)\n\n**Answer: A moves 12.5 m in 5 s and B moves 15 m in 10 s.**",
+    "groundedIn": "§ slope of the straight line on graph — slope is acceleration; § area enclosed by the line on graph and time axis — area gives displacement"
+  },
+  {
+    "ref": "EoC Q16 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "MODERATE",
+    "context": "Rohan studies science from 6 PM to 7:30 PM at home. Consider the tip of the minute hand of the wall clock. The length of the minute hand is 7 cm. During the given time interval, what is its:",
+    "setLabel": "EoC Q16",
+    "stem": "distance travelled",
+    "solution": "The minute hand goes once round in 60 minutes.\n\n1. 90 minutes = 1.5 revolutions.\n2. One revolution = \\(2\\pi r = 2 \\times \\dfrac{22}{7} \\times 7 = 44\\ \\text{cm}\\).\n3. Distance = \\(1.5 \\times 44 = 66\\ \\text{cm}\\).\n\n**Answer: 66 cm**",
+    "groundedIn": "§ 4 4 1 uniform circular motion — one revolution covers 2 pi R"
+  },
+  {
+    "ref": "EoC Q16 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "MODERATE",
+    "context": "Rohan studies science from 6 PM to 7:30 PM at home. Consider the tip of the minute hand of the wall clock. The length of the minute hand is 7 cm. During the given time interval, what is its:",
+    "setLabel": "EoC Q16",
+    "stem": "displacement",
+    "solution": "1. At 6 PM the minute hand points to 12.\n2. At 7:30 PM it points to 6, the opposite side.\n3. The straight distance between these points is the diameter: \\(2 \\times 7 = 14\\ \\text{cm}\\).\n\n**Answer: 14 cm, from the 12 mark towards the 6 mark**",
+    "groundedIn": "§ 4 4 1 uniform circular motion — displacement is the straight line between start and end"
+  },
+  {
+    "ref": "EoC Q16 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "MODERATE",
+    "context": "Rohan studies science from 6 PM to 7:30 PM at home. Consider the tip of the minute hand of the wall clock. The length of the minute hand is 7 cm. During the given time interval, what is its:",
+    "setLabel": "EoC Q16",
+    "stem": "speed",
+    "solution": "Average speed = distance ÷ time.\n\n1. Distance = 1.5 revolutions of 44 cm = 66 cm.\n2. Time = 90 minutes = 5400 s.\n3. Speed = \\(\\dfrac{66}{5400} \\approx 0.012\\ \\text{cm s}^{-1}\\).\n\n**Answer: about \\(0.012\\ \\text{cm s}^{-1}\\)**",
+    "groundedIn": "§ 4 4 1 uniform circular motion — speed is circumference covered divided by time"
+  },
+  {
+    "ref": "EoC Q16 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "MODERATE",
+    "context": "Rohan studies science from 6 PM to 7:30 PM at home. Consider the tip of the minute hand of the wall clock. The length of the minute hand is 7 cm. During the given time interval, what is its:",
+    "setLabel": "EoC Q16",
+    "stem": "velocity.",
+    "solution": "Average velocity = displacement ÷ time.\n\n1. Displacement = 14 cm, from the 12 mark towards the 6 mark.\n2. Time = 90 minutes = 5400 s.\n3. Velocity = \\(\\dfrac{14}{5400} \\approx 0.0026\\ \\text{cm s}^{-1}\\).\n\n**Answer: about \\(0.0026\\ \\text{cm s}^{-1}\\), from the 12 mark towards the 6 mark**",
+    "groundedIn": "§ 4 1 3 average speed and average velocity — velocity is displacement divided by time"
+  },
+  {
+    "ref": "JB Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Uniform Circular Motion",
+    "difficulty": "HARD",
+    "context": "On a cardboard disc, the numbers 1 to 12 are written 7 cm from the centre and the letters A to F are written 4 cm from the centre, in the same font size. The disc is spun about its centre.",
+    "stem": "Why do the numbers fade or disappear while the letters remain visible? Are the speeds of the numbers and letters the same or different? Justify your answer.",
+    "solution": "**The speeds are different. The numbers move faster than the letters.**\n\n1. In one spin, a number travels \\(2\\pi \\times 7 = 44\\ \\text{cm}\\). A letter travels only \\(2\\pi \\times 4 \\approx 25\\ \\text{cm}\\).\n2. Both take the same time, so the numbers have the greater speed.\n3. Our eyes cannot follow something that moves very fast. So the numbers blur and seem to fade, while the slower letters can still be seen.",
+    "groundedIn": "§ 4 4 1 uniform circular motion — speed is 2 pi R divided by T; § y take a cardboard disc radius 8 cm — numbers at 7 cm and letters at 4 cm; outside: the eye blurs fast moving marks"
+  },
+  {
+    "ref": "JB Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Kinematic Equations",
+    "difficulty": "HARD",
+    "stem": "For motion in a straight line with constant acceleration, we derived two primary equations, \\(v = u + at\\) and \\(s = ut + \\dfrac{1}{2}at^2\\). Using these two equations, three more equations can be derived, out of which we derived \\(v^2 = u^2 + 2as\\). Derive the remaining two equations given below:\n\n\\(s = vt - \\dfrac{1}{2}at^2\\) and \\(s = \\dfrac{1}{2}(u + v)\\,t\\)\n\nIn mathematics, you have learnt the formula for calculating the area of a trapezium. Using that formula, derive the second equation given above.",
+    "solution": "**First equation**\n\n1. From \\(v = u + at\\), we get \\(u = v - at\\).\n2. Put this in \\(s = ut + \\dfrac{1}{2}at^2\\).\n3. \\(s = (v - at)t + \\dfrac{1}{2}at^2 = vt - at^2 + \\dfrac{1}{2}at^2\\)\n4. \\(s = vt - \\dfrac{1}{2}at^2\\)\n\n**Second equation, from the trapezium**\n\n1. Draw the velocity-time graph. It is a straight line from velocity \\(u\\) at time 0 to velocity \\(v\\) at time \\(t\\).\n2. The area under it is a trapezium. Its parallel sides are \\(u\\) and \\(v\\), and the distance between them is \\(t\\).\n3. Area = \\(\\dfrac{1}{2} \\times (\\text{sum of parallel sides}) \\times \\text{distance between them}\\).\n4. The area is the displacement, so \\(s = \\dfrac{1}{2}(u + v)\\,t\\).",
+    "groundedIn": "§ 4 3 kinematic equations for motion in a straight — primary equations v = u + at and s = ut + half a t squared; § y for motion in a straight line with constant acceleration we derived — the two equations to derive"
+  }
+]
