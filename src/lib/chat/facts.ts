@@ -578,7 +578,7 @@ function siteText(facts: ChatFacts) {
       : "3e. An exam not in EXAMS (another country's exam, a scholarship, an exam we do not cover), or a name you do not know that they ask whether we have (\"do you have X\"; never ask what it means): reply in two sentences. First, say plainly that it is not on PYQ Vault yet. Second, unless it is an Indian exam, say that our international entrance exams are on our international site, intl.pyqvault.com, naming each one from INTERNATIONAL EXAMS with its page written out as a bare path after a space (such as \"IMAT: /exams/imat\"), never joined to the site's name. Never send them to /browse to look for it, and add no other exam and no question back.",
     kindsOfExams: intl
       ? "(the exams in EXAMS)"
-      : "(JEE, NEET, NDA, MHT-CET, board exams from Class 9 to 12, government exams such as SSC, and international exams such as IMAT)",
+      : "(JEE, NEET, NDA, MHT-CET, school boards from Class 6 to 12, government exams such as SSC, and international exams such as IMAT)",
     progressPath: intl ? "/me/map" : "/performance",
     language: intl
       ? "10. Reply in the language the student writes in (English, Italian, Portuguese or any other)."

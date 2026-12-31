@@ -74,7 +74,7 @@ export const EXAM_CHIP_OPTIONS: readonly ChipOption[] = buildExamChips(PYQVAULT_
 
 /** The classes whose board exams fit each stage; null = no narrowing. */
 const BOARD_STDS: Record<Stage, readonly number[]> = {
-  "class-9-10": [9, 10],
+  "class-9-10": [6, 7, 8, 9, 10], // the school answer, "Class 4–10"
   "class-11": [11],
   "class-12": [12],
   dropper: [], // boards are done; they are re-sitting an entrance exam
@@ -139,8 +139,8 @@ export function examChipsForStage(
 
   const entrance = buildExamChips(exams.filter((e) => !e.board && inView(e)));
   const boards = exams.filter((e) => e.board && inView(e));
-  // One class (11 or 12): the board alone. Class 9-10: board + class, since
-  // the answer covers two classes. Either way all of them share one row.
+  // One class (11 or 12): the board alone. School: board + class, since
+  // the answer covers several classes. Either way all of them share one row.
   const oneClass = stds.length === 1;
   const boardChips = [
     ...boards
@@ -150,7 +150,7 @@ export function examChipsForStage(
       .sort((a, b) => String(a.board).localeCompare(String(b.board)) || Number(a.std) - Number(b.std))
       .map((e) => ({
         value: e.slug,
-        // Two classes share one chip row, so the class stays; the board is
+        // Several classes share one chip row, so the class stays; the board is
         // shortened so "Maharashtra Class 10 (SSC)" fits one line on a phone.
         label: oneClass ? boardOnlyLabel(e) : `${shortBoard(e)} ${classLabelFor(e)}`,
         group: "Board exam",
