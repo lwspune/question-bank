@@ -1,0 +1,200 @@
+[
+ {
+  "id": "0876bba4-ddcd-425f-bacb-85975b69c1c2",
+  "before": "dd2fbd3a",
+  "solution": "Let the curves meet at \\((x_1,y_1)\\). Their slopes there are \\(m_1=-\\frac{bx_1}{ay_1}\\) and \\(m_2=-\\frac{dx_1}{cy_1}\\), and meeting at right angles means \\(m_1m_2=-1\\): \\(\\frac{bd\\,x_1^2}{ac\\,y_1^2}=-1\\). Subtracting the two equations gives \\(x_1^2\\left(\\frac1a-\\frac1c\\right)=-y_1^2\\left(\\frac1b-\\frac1d\\right)\\), so \\(\\frac{x_1^2}{y_1^2}=-\\frac{ac(d-b)}{bd(c-a)}\\). Substituting, \\(\\frac{d-b}{c-a}=1\\), i.e. \\(a-c=b-d\\), which is \\(a-b=c-d\\). Answer (B).",
+  "note": "A note about the source is removed."
+ },
+ {
+  "id": "0e7d30ef-3dfd-48e5-8724-63cd3348413c",
+  "before": "a79e55ef",
+  "solution": "\\[\\begin{matrix} & \\frac{x^{2}}{a^{2}} + \\frac{y^{2}}{{\\text{ }b}^{2}} = 1\\text{~foci are~}(ae,0)\\text{~and~}( - ae,0) \\\\ & \\frac{x^{2}}{{\\text{ }A}^{2}} - \\frac{y^{2}}{{\\text{ }B}^{2}} = 1\\text{~foci are~}\\left( {Ae}',0 \\right)\\text{~and~}\\left( - {Ae}',0 \\right) \\\\ & \\ \\Rightarrow 2ae = 2\\sqrt{3} \\Rightarrow ae = \\sqrt{3} \\\\ & \\text{~and~}2{Ae}' = 2\\sqrt{3} \\Rightarrow {Ae}' = \\sqrt{3} \\\\ & \\ \\Rightarrow ae = {Ae}' \\Rightarrow \\frac{e}{e'} = \\frac{A}{a} \\\\ & \\ \\Rightarrow \\frac{1}{3} = \\frac{A}{a} \\Rightarrow a = 3\\text{ }A \\end{matrix}\\] Now \\(a - A = 2 \\Rightarrow a - \\frac{a}{3} = 2 \\Rightarrow a = 3\\) and \\(A = 1\\) \\(ae = \\sqrt{3} \\Rightarrow e = \\frac{1}{\\sqrt{3}}\\) and \\(e' = \\sqrt{3}\\) \\(b^{2} = a^{2}\\left( 1 - e^{2} \\right)\\) \\(b^{2} = 6\\) and \\(B^{2} = A^{2}\\left( \\left( e' \\right)^{2} - 1 \\right) = (2) \\Rightarrow B^{2} = 2\\) sum of \\(LR = \\frac{2b^{2}}{a} + \\frac{2B^{2}}{A} = 8\\)",
+  "note": "Wrong signs in the hyperbola and in one line of working."
+ },
+ {
+  "id": "43bc98e3-62b5-4b16-828c-1eabf51b5f0b",
+  "before": "010832a9",
+  "solution": "\\[\\begin{matrix} & T = S_{1} \\\\ & \\frac{x \\cdot 1}{4} + \\frac{y \\cdot 1/2}{2} = \\frac{1}{4} + \\frac{1}{8} \\\\ & x + y = \\frac{3}{2} \\end{matrix}\\] solve with ellipse \\[\\begin{matrix} PR & \\ = \\sqrt{\\left( x_{2} - x_{1} \\right)^{2} + \\left( y_{2} - y_{1} \\right)^{2}} \\\\ & \\ = \\sqrt{2}\\left| x_{2} - x_{1} \\right| \\end{matrix}\\] \\[\\begin{matrix} & y_{2} = \\frac{3}{2} - x_{2} \\\\ & y_{1} = \\frac{3}{2} - x_{1} \\\\ & y_{2} - y_{1} = - \\left( x_{2} - x_{1} \\right) \\\\ & x^{2} + 2y^{2} = 4 \\\\ & x^{2} + 2\\left( \\frac{3}{2} - x \\right)^{2} = 4 \\\\ & 6x^{2} - 12x + 1 = 0 \\\\ & x_{1} + x_{2} = 2 \\\\ & x_{1}x_{2} = 1/6 \\\\ & \\left| x_{2} - x_{1} \\right| = \\sqrt{\\left( x_{2} + x_{1} \\right)^{2} - 4x_{1}x_{2}} \\\\ & \\ = \\sqrt{4 - 4/6} \\\\ & PR = \\sqrt{2} \\cdot 2 \\cdot \\frac{\\sqrt{5}}{\\sqrt{2}\\sqrt{3}} = \\frac{2}{3}\\sqrt{15} \\end{matrix}\\]",
+  "note": "A minus sign was missing in one line."
+ },
+ {
+  "id": "60031572-d5a5-48e8-a52b-84afd02e3289",
+  "before": "12dffba3",
+  "solution": "For standard parabola For three distinct normals through a point on the axis, \\(x > \\frac{L}{2}\\) (where \\(L\\) is length of L.R.) For \\(y^{2} = 2x\\) L.R. \\(= 2\\) for \\((a,0)\\) \\[a > \\frac{L \\cdot R.}{2} \\Rightarrow a > 1\\]",
+  "note": "It said more than 3 normals; there can be at most 3."
+ },
+ {
+  "id": "619d2ad1-9f50-415b-b53e-8835e7bf258a",
+  "before": "7700378a",
+  "solution": "\\(y^{2} = 16x;a = 4\\) focus \\(S \\equiv (4,0)\\) \\[2{at}_{1} = - 4\\] \\[\\Rightarrow 2(4)t_{1} = - 4\\] \\[\\Rightarrow t_{1} = - \\frac{1}{2}\\] \\[\\because t_{1}t_{2} = - 1\\] \\[\\Rightarrow t_{2} = 2\\] \\[\\therefore Q\\left( {at}_{2}^{2},2{at}_{2} \\right) = (16,16)\\] Let, S divides PQ internally in \\(\\lambda:1\\) ratio \\[\\therefore\\frac{16\\lambda - 4}{\\lambda + 1} = 0\\] \\[\\Rightarrow \\lambda = \\frac{1}{4} = \\frac{m}{n}\\] \\[\\ \\therefore{\\text{ }m}^{2} + n^{2} = 1 + 16 = 17\\]",
+  "note": "One line of the working was broken in two."
+ },
+ {
+  "id": "62cfd7f4-2e68-4e9e-9b92-17c311e33d3e",
+  "before": "6964e65a",
+  "solution": "Equation of tangent to \\(y^{2} = 30x\\) \\[y = mx + \\frac{30}{4m}\\] It passes through \\(( - 30,0): 0 = - 30m + \\frac{30}{4m} \\Rightarrow m^{2} = 1/4\\) \\(\\Rightarrow m = \\frac{1}{2}\\) or \\(m = - \\frac{1}{2}\\) At \\(m = \\frac{1}{2}:y = \\frac{x}{2} + 15 \\Rightarrow x - 2y + 30 = 0\\) \\[\\mathcal{l}_{AB} = 2\\sqrt{R^{2} - P^{2}} = 2\\sqrt{\\frac{225}{4} - \\frac{225}{5}}\\] \\[\\Rightarrow \\mathcal{l}_{AB} = 30 \\cdot \\sqrt{\\frac{1}{20}} = \\frac{15}{\\sqrt{5}} = 3\\sqrt{5}\\]",
+  "note": "The left side of one line should be 0, not a."
+ },
+ {
+  "id": "7fe56ca3-52eb-4d19-b2cb-68d01f43bc40",
+  "before": "8255599b",
+  "solution": "> \\[\\begin{matrix} & x - y + 1 = 0 \\\\ & p = r \\\\ & \\left| \\frac{\\alpha - 0 + 1}{\\sqrt{2}} \\right| = r \\Rightarrow (\\alpha + 1)^{2} = 2r^{2}\\ldots.(1) \\end{matrix}\\] \\[\\begin{matrix} & \\text{~now~}\\left( \\frac{- 3\\alpha + 0 - 1}{\\sqrt{9 + 4}} \\right)^{2} + \\left( \\frac{2}{\\sqrt{13}} \\right)^{2} = r^{2} \\\\ & \\ \\Rightarrow (3\\alpha + 1)^{2} + 4 = 13r^{2}\\ldots\\ldots.(2) \\\\ & \\text{~(1) \\&~}(2) \\Rightarrow (3\\alpha + 1)^{2} + 4 = 13\\frac{(\\alpha + 1)^{2}}{2} \\\\ & \\ \\Rightarrow 18\\alpha^{2} + 12\\alpha + 2 + 8 = 13\\alpha^{2} + 26\\alpha + 13 \\\\ & \\ \\Rightarrow 5\\alpha^{2} - 14\\alpha - 3 = 0 \\\\ & \\ \\Rightarrow 5\\alpha^{2} - 15\\alpha + \\alpha - 3 = 0 \\\\ & \\ \\Rightarrow \\alpha = \\frac{- 1}{5},3 \\\\ & \\ \\therefore r = 2\\sqrt{2} \\end{matrix}\\] Now \\(\\alpha e = 3\\) and \\(2\\alpha = 4\\sqrt{2}\\) \\[\\begin{matrix} & \\alpha^{2}e^{2} = 9 \\Rightarrow \\alpha = 2\\sqrt{2} \\Rightarrow \\alpha^{2} = 8 \\\\ & \\alpha^{2}\\left( 1 + \\frac{\\beta^{2}}{\\alpha^{2}} \\right) = 9 \\\\ & \\alpha^{2} + \\beta^{2} = 9 \\\\ & \\ \\therefore\\beta^{2} = 1 \\\\ & \\ \\therefore 2\\alpha^{2} + 3\\beta^{2} = 2(8) + 3(1) = 19 \\end{matrix}\\]",
+  "note": "A repeated line and an empty line are removed, and a typing slip is corrected."
+ },
+ {
+  "id": "8d40643f-f962-4032-86b9-84e90310f9e8",
+  "before": "7d84806a",
+  "solution": "Centre (a, 0) \\[\\begin{matrix} & r = \\left| \\frac{a - 0 - 3}{\\sqrt{2}} \\right| \\\\ & circle(x - a)^{2} + y^{2} = \\left( \\frac{a - 3}{\\sqrt{2}} \\right)^{2} \\end{matrix}\\] passes through \\(( - 9,4)\\) \\[2\\left( a^{2} + 18a + 81 + 16 \\right) = \\left( a^{2} - 6a + 9 \\right)\\] \\[a^{2} + 42a + 185 = 0\\] \\[(a + 37)(a + 5) = 0\\] \\[\\Rightarrow a = - 37, - 5\\] \\[r_{1} = \\left| \\frac{- 37 - 3}{\\sqrt{2}} \\right| = 20\\sqrt{2}\\] \\[r_{2} = \\left| \\frac{- 5 - 3}{\\sqrt{2}} \\right| = 4\\sqrt{2}\\] \\[\\left| r_{1}^{2} - r_{2}^{2} \\right| = |800 - 32| = 768\\]",
+  "note": "A stray heading at the end is removed."
+ },
+ {
+  "id": "a0156480-dc8b-41f2-aa7b-416909f8bb4b",
+  "before": "8e7588d4",
+  "solution": "Equation of axis\\(\\begin{matrix} & y - 3 = 2\\left( x - \\frac{3}{2} \\right) \\\\ & y - 2x = 0 \\end{matrix}\\) foot of directrix \\[y - 2x = 0\\] & \\(\\Rightarrow (0,0)\\) \\[2y + x = 0\\] \\[\\begin{matrix} & \\text{~Focus~} = (3,6) \\\\ & {PS}^{2} = {PM}^{2} \\\\ & \\ (x - 3)^{2} + (y - 6)^{2} = \\left( \\frac{x + 2y}{\\sqrt{5}} \\right)^{2} \\\\ & 4x^{2} + y^{2} - 4xy - 30x - 60y + 225 = 0 \\\\ & \\ \\Rightarrow \\alpha = 4,\\beta = 1,\\gamma = 4 \\Rightarrow \\alpha + \\beta + \\gamma = 9 \\end{matrix}\\]",
+  "note": "A stray heading at the end is removed."
+ },
+ {
+  "id": "9e64b0a2-c2e3-4503-8804-cce925349809",
+  "before": "193a8876",
+  "solution": "Equation of chord with given middle point. \\[T = S_{1}\\] \\[\\frac{x}{25} + \\frac{y}{40} = \\frac{1}{25} + \\frac{1}{100}\\] \\[\\frac{8x + 5y}{200} = \\frac{8 + 2}{200}\\] \\[y = \\frac{10 - 8x}{5} \\]\\(\\frac{x^{2}}{25} + \\frac{(10 - 8x)^{2}}{400} = 1\\) (put in original equation) \\[\\frac{16x^{2} + 100 + 64x^{2} - 160x}{400} = 1\\] \\[4x^{2} - 8x - 15 = 0\\] \\[x = \\frac{8 \\pm \\sqrt{304}}{8}\\] \\[x_{1} = \\frac{8 + \\sqrt{304}}{8};x_{2} = \\frac{8 - \\sqrt{304}}{8}\\] Similarly, \\(y = \\frac{10 - \\left( 8 \\pm \\sqrt{304} \\right)}{5} = \\frac{2 \\mp \\sqrt{304}}{5}\\) \\[y_{1} = \\frac{2 - \\sqrt{304}}{5};y_{2} = \\frac{2 + \\sqrt{304}}{5}\\] Distance \\(= \\sqrt{\\left( x_{1} - x_{2} \\right)^{2} + \\left( y_{1} - y_{2} \\right)^{2}}\\) \\[= \\sqrt{\\frac{4 \\times 304}{64} + \\frac{4 \\times 304}{25}} = \\frac{\\sqrt{1691}}{5}\\]",
+  "note": "18 should be 8, and the signs in that line are corrected."
+ },
+ {
+  "id": "9b6a113a-afdc-41d3-9d1f-d7c106f6ba48",
+  "before": "561a4e59",
+  "solution": "\\[\\begin{matrix} & \\text{~Product of focal distances~} = \\left( a + {ex}_{1} \\right)\\left( a - {ex}_{1} \\right) \\\\ & \\ = a^{2} - e^{2}x_{1}^{2} = a^{2} - e^{2}(3) \\\\ & \\ = a^{2} - 3e^{2} = \\frac{7}{4} \\Rightarrow a^{2} = \\frac{7}{4} + 3e^{2} \\\\ & \\ \\Rightarrow 4a^{2} = 7 + 12e^{2} \\\\ & \\&\\left( \\sqrt{3},\\frac{1}{2} \\right)\\text{~lies on~}\\frac{x^{2}}{a^{2}} + \\frac{y^{2}}{{\\text{ }b}^{2}} = 1 \\\\ & \\ \\therefore\\frac{3}{a^{2}} + \\frac{1}{4{\\text{ }b}^{2}} = 1 \\\\ & \\frac{3}{a^{2}} + \\frac{1}{4\\left( a^{2} \\right)\\left( 1 - e^{2} \\right)} = 1 \\\\ & 12\\left( 1 - e^{2} \\right) + 1 = 4a^{2}\\left( 1 - e^{2} \\right) \\\\ & 13 - 12e^{2} = \\left( 7 + 12e^{2} \\right)\\left( 1 - e^{2} \\right) \\\\ & \\ \\Rightarrow 13 - 12e^{2} = 7 - 7e^{2} + 12e^{2} - 12e^{4} \\\\ & \\ \\Rightarrow 12e^{4} - 17e^{2} + 6 = 0 \\\\ & \\ \\therefore e^{2} = \\frac{17 \\pm \\sqrt{289 - 288}}{24} = \\frac{17 \\pm 1}{24} = \\frac{3}{4}\\&\\frac{2}{3} \\\\ & \\ \\therefore e = \\frac{\\sqrt{3}}{2}\\&\\sqrt{\\frac{2}{3}} \\\\ & \\ \\therefore\\text{~difference~} = \\frac{\\sqrt{3}}{2} - \\sqrt{\\frac{2}{3}} = \\frac{3 - 2\\sqrt{2}}{2\\sqrt{3}} \\end{matrix}\\]",
+  "note": "Two typing slips are corrected."
+ },
+ {
+  "id": "39760be7-7b8f-44b3-ab3e-c9535d1024bf",
+  "before": "6e0bc99a",
+  "solution": "Divide by \\(36\\): centre \\(\\big(\\tfrac32,-\\tfrac53\\big)\\) and \\(r^2=\\tfrac{9}{4}+\\tfrac{25}{9}-\\tfrac{C}{36}=\\frac{181-C}{36}\\). Not meeting either axis needs \\(0<r<\\min(\\tfrac53,\\tfrac32)=\\tfrac32\\), i.e. \\(0<\\frac{181-C}{36}<\\tfrac94\\Rightarrow 100<C<181\\). So \\(C\\in(100,181)\\).",
+  "note": "A note about how the question was read is removed."
+ },
+ {
+  "id": "b8f4796b-9bc1-4b0c-af8b-be342f63d397",
+  "before": "9e813c25",
+  "solution": "Both centres should lie on either side of the line as well as line can be tangent to circle. \\[(3 + 4 - \\alpha) \\cdot (27 + 4 - \\alpha) < 0\\] \\[(7 - \\alpha).(31 - \\alpha) < 0 \\Rightarrow \\alpha \\in (7,31)\\] \\(d_{1} =\\) distance of \\((1,1)\\) from line \\(d_{2} =\\) distance of \\((9,1)\\) from line \\[d_{1} \\geq r_{1} \\Rightarrow \\frac{|7 - \\alpha|}{5} \\geq 1 \\Rightarrow \\alpha \\in ( - \\infty,2\\rbrack \\cup \\lbrack 12,\\infty)\\] \\[d_{2} \\geq r_{2} \\Rightarrow \\frac{|31 - \\alpha|}{5} \\geq 2 \\Rightarrow \\alpha \\in ( - \\infty,21\\rbrack \\cup \\lbrack 41,\\infty)\\] \\[(1) \\cap (2) \\cap (3) \\Rightarrow \\alpha \\in \\lbrack 12,21\\rbrack\\] Sum of integers \\(= 165\\)",
+  "note": "A missing sign is put back."
+ },
+ {
+  "id": "c876e7f6-4d40-4484-b481-e9bf664624de",
+  "before": "23fad114",
+  "solution": "\\[\\frac{x^{2}}{9} - \\frac{y^{2}}{4} = 1\\] \\[a^{2} = 9,b^{2} = 4\\] \\[b^{2} = a^{2}\\left( e^{2} - 1 \\right) \\Rightarrow e^{2} = 1 + \\frac{b^{2}}{a^{2}}\\] \\[e^{2} = 1 + \\frac{4}{9} = \\frac{13}{9}\\] \\[e = \\frac{\\sqrt{13}}{3} \\Rightarrow S_{1}S_{2} = 2ae = 2 \\times 3 \\times \\frac{\\sqrt{13}}{3} = 2\\sqrt{13}\\] Area of \\(\\Delta{PS}_{1}{\\text{ }S}_{2} = \\frac{1}{2} \\times \\beta \\times S_{1}{\\text{ }S}_{2} = 2\\sqrt{13}\\) \\[\\Rightarrow \\frac{1}{2} \\times \\beta \\times (2\\sqrt{13}) = 2\\sqrt{13} \\Rightarrow \\beta = 2\\] \\[\\frac{\\alpha^{2}}{9} - \\frac{\\beta^{2}}{4} = 1 \\Rightarrow \\frac{\\alpha^{2}}{9} - 1 = 1 \\Rightarrow \\alpha^{2} = 18 \\Rightarrow \\alpha = 3\\sqrt{2}\\] Distance of \\(P\\) from origin \\(= \\sqrt{\\alpha^{2} + \\beta^{2}}\\) \\[= \\sqrt{18 + 4} = \\sqrt{22}\\] So the square of this distance is \\(22\\).",
+  "note": "It stopped at the distance; the question asks for its square."
+ },
+ {
+  "id": "e85279fe-61a9-4a07-9ad8-cb6b8d10a11c",
+  "before": "309ffec9",
+  "solution": "\\[\\begin{matrix} P(\\text{~Red from~}C) & \\ = \\frac{\\frac{1}{3} \\times \\frac{\\lambda}{\\lambda + 4}}{\\frac{1}{3} \\cdot \\frac{\\lambda}{\\lambda + 4} + \\frac{1}{3} \\cdot \\frac{4}{10} + \\frac{1}{3} \\cdot \\frac{5}{10}} \\\\ & \\ = \\frac{\\frac{\\lambda}{\\lambda + 4}}{\\frac{\\lambda}{\\lambda + 4} + \\frac{9}{10}} \\end{matrix}\\] \\[\\begin{matrix} & \\ \\Rightarrow \\frac{10\\lambda}{10\\lambda + 9(\\lambda + 4)} = \\frac{4}{10} \\\\ & \\ \\Rightarrow 100\\lambda = 40\\lambda + 36\\lambda + 144 \\\\ & 24\\lambda = 144 \\\\ & \\lambda = 6 \\end{matrix}\\] \n\\[\\begin{matrix} m & \\ = \\frac{2}{t} = \\frac{1}{\\sqrt{3}} \\\\ t & \\ = 2\\sqrt{3} \\\\ & P(12a,4\\sqrt{3}a) \\\\ (\\text{~Side~})^{2} & \\ = 144a^{2} + 48a^{2} \\\\ = & 192 \\times \\frac{9}{4} = 432 \\end{matrix}\\]",
+  "note": "A garbled fraction and a misplaced root are corrected."
+ },
+ {
+  "id": "f5f9a22b-bf7a-4a72-bbaa-5f7bf23ba911",
+  "before": "84f94fed",
+  "solution": "Equation of tangent be \\[\\frac{x\\cos\\theta}{3\\sqrt{3}} + \\frac{y \\cdot \\sin\\theta}{1} = 1,\\ \\theta \\in \\left( 0,\\frac{\\pi}{2} \\right)\\] intercept on \\(x\\)-axis \\[OA = 3\\sqrt{3}sec\\theta\\] intercept on \\(y\\)-axis \\[OB = \\csc\\theta\\] Now, sum of intercept \\(= 3\\sqrt{3}sec\\theta + \\csc\\theta = f(\\theta)\\) let \\[f'(\\theta) = 3\\sqrt{3}sec\\theta \\tan\\theta - \\csc\\theta \\cot\\theta\\] \\[= 3\\sqrt{3}\\frac{\\sin\\theta}{\\cos^{2}\\theta} - \\frac{\\cos\\theta}{\\sin^{2}\\theta}\\] \\[= \\underbrace{\\frac{\\cos\\theta}{\\sin^{2}\\theta} \\cdot 3\\sqrt{3}}_{\\oplus}\\left\\lbrack \\tan^{3}\\theta - \\frac{1}{3\\sqrt{3}} \\right\\rbrack = 0 \\Rightarrow \\theta = \\frac{\\pi}{6}\\] \\(f^{\\prime}(\\theta)\\) changes from negative to positive at \\(\\theta = \\frac{\\pi}{6}\\). \\(\\Rightarrow\\) at \\(\\theta = \\frac{\\pi}{6},f(\\theta)\\) is minimum",
+  "note": "The power of tan should be 3, and a broken sign diagram is put into words."
+ },
+ {
+  "id": "2dd0eaf6-fd97-43cf-8320-bd9f609e2b4f",
+  "before": "fc9d3cce",
+  "solution": "\\(A(1,2,3),B(2,3,1),C(2,4,2),O(0,0,0)\\) Equation of plane passing through \\(A,B,C\\) will be \\[\\begin{matrix} & \\left| \\begin{matrix} x - 1 & y - 2 & z - 3 \\\\ 2 - 1 & 3 - 2 & 1 - 3 \\\\ 2 - 1 & 4 - 2 & 2 - 3 \\end{matrix} \\right| = 0 \\\\ \\Rightarrow & \\left| \\begin{matrix} x - 1 & y - 2 & z - 3 \\\\ 1 & 1 & - 2 \\\\ 1 & 2 & - 1 \\end{matrix} \\right| = 0 \\\\ \\Rightarrow & \\ (x - 1)( - 1 + 4) - (y - 2)( - 1 + 2) + (z - 3)(2 - 1) = 0 \\\\ \\Rightarrow & \\ (x - 1)(3) - (y - 2)(1) + (z - 3)(1) = 0 \\\\ \\Rightarrow & 3x - 3 - y + 2 + z - 3 = 0 \\\\ \\Rightarrow & 3x - y + z - 4 = 0,\\text{~is the required plane.~} \\end{matrix}\\] Now, given \\(O(0,0,0)\\& P(2, - 1,1)\\) Plane is \\(3x - y + z - 4 = 0\\) \\(O'\\& P'\\) are foot of perpendiculars.\nfor \\(O'\\) \\[\\begin{matrix} & \\frac{x - 0}{3} = \\frac{y - 0}{- 1} = \\frac{z - 0}{1} = \\frac{- (0 - 0 + 0 - 4)}{9 + 1 + 1} \\\\ & \\frac{x}{3} = \\frac{y}{- 1} = \\frac{z}{1} = \\frac{4}{11} \\\\ \\Rightarrow & O'\\left( \\frac{12}{11},\\frac{- 4}{11},\\frac{4}{11} \\right) \\end{matrix}\\] for \\(P'\\) \\[\\begin{matrix} & \\frac{x - 2}{3} = \\frac{y + 1}{- 1} = \\frac{z - 1}{1} = \\frac{- (3(2) - ( - 1) + 1 - 4)}{9 + 1 + 1} \\\\ & \\frac{x - 2}{3} = \\frac{y + 1}{- 1} = \\frac{z - 1}{1} = \\left( \\frac{- 4}{11} \\right) \\\\ & P'\\left( \\frac{- 12}{11} + 2,\\frac{4}{11} - 1,\\frac{- 4}{11} + 1 \\right) \\\\ \\Rightarrow & P'\\left( \\frac{10}{11},\\frac{- 7}{11},\\frac{7}{11} \\right) \\\\ O' & P' = \\sqrt{\\left( \\frac{10}{11} - \\frac{12}{11} \\right)^{2} + \\left( \\frac{- 7}{11} + \\frac{4}{11} \\right)^{2} + \\left( \\frac{7}{11} - \\frac{4}{11} \\right)^{2}} \\\\ \\Rightarrow & O'P' = \\frac{1}{11}\\sqrt{4 + 9 + 9} \\\\ \\Rightarrow & O'P' = \\frac{\\sqrt{22}}{11} \\\\ \\Rightarrow & O'P' = \\frac{\\sqrt{2} \\times \\sqrt{11}}{11} \\\\ \\Rightarrow & O'P' = \\sqrt{\\frac{2}{11}} \\end{matrix}\\]",
+  "note": "Letters stood where the numbers 3, 1 and 2 belong."
+ },
+ {
+  "id": "5c66bc40-4b0f-4c61-a533-f8c389831189",
+  "before": "4549457b",
+  "solution": "\\[\\overrightarrow{AM} \\cdot (2\\widehat{i} + 3\\widehat{j} + 5\\widehat{k}) = 0\\] \\[(2\\lambda - 7)(2) + (3\\lambda - 6)(3) + (5\\lambda - 5)(5) = 0\\] \\[38\\lambda = 57\\] \\[\\lambda = \\frac{3}{2}\\] \\[M\\left( 4,\\frac{7}{2},\\frac{19}{2} \\right)\\] \\[A'(0,2,12)\\] So \\(\\alpha + \\beta + \\gamma = 0 + 2 + 12 = 14\\).",
+  "note": "Letters stood where the numbers 2 and 3 belong, and the last line is added."
+ },
+ {
+  "id": "68ed18e2-7729-4d73-83a8-72c4c625f390",
+  "before": "bdcb80b1",
+  "solution": "\\[\\overrightarrow{n} = \\widehat{j} \\times (\\widehat{i} + 2\\widehat{j} + 3\\widehat{k})\\] \\[= - 3\\widehat{i} + 0\\widehat{j} + \\widehat{k}\\] So, \\(( - 3)(x - 1) + 0(y - 2) + 1(z - 3) = 0\\) \\[\\Rightarrow - 3x + z = 0\\] Another way: Required plane is \\[\\left| \\begin{matrix} x & y & z \\\\ 0 & 1 & 0 \\\\ 1 & 2 & 3 \\end{matrix} \\right| = 0\\] \\[\\Rightarrow 3x - z = 0\\]",
+  "note": "A letter stood where the number 1 belongs."
+ },
+ {
+  "id": "46361195-0a3f-4cab-90c3-56a7cc687f06",
+  "before": "ec444b43",
+  "solution": "Point B \\[\\begin{matrix} & (3\\lambda + 1, - \\lambda + 1, - 1) \\equiv (2\\mu + 2,0,\\alpha\\mu - 4) \\\\ & 3\\lambda + 1 = 2\\mu + 2 \\\\ & \\ - \\lambda + 1 = 0 \\\\ & \\ - 1 = \\alpha\\mu - 4 \\\\ & \\lambda = 1,\\mu = 1,\\alpha = 3 \\\\ & \\text{ }B(4,0, - 1) \\end{matrix}\\] Let Point ' P ' is \\((2\\delta + 2,0,3\\delta - 4)\\)\nDr's of AP \\(< 2\\delta + 1, - 1,3\\delta - 3 >\\) \\[AP\\bot{\\text{ }L}_{2} \\Rightarrow \\delta = \\frac{7}{13}\\] \\[\\begin{matrix} & P\\left( \\frac{40}{13},0,\\frac{- 31}{13} \\right) \\\\ & 26\\alpha(\\text{ }PB)^{2} = 26 \\times 3 \\times \\left( \\frac{144}{169} + \\frac{324}{169} \\right) \\\\ & \\ = 216 \\end{matrix}\\]",
+  "note": "The last line should start with 26 alpha."
+ },
+ {
+  "id": "68e254f6-7dec-418b-8d43-0e3174503816",
+  "before": "4ee89434",
+  "solution": "\\[(\\lambda + 4,4,3\\lambda + 2)\\] \\(\\because\\) line PQ is parallel to line \\(\\frac{x - 9}{2} = \\frac{y - 13}{3} = \\frac{z - 17}{6}\\) \\[\\begin{matrix} & \\ \\therefore\\frac{\\lambda - 3}{2} = \\frac{- 6}{3} = \\frac{3\\lambda - 9}{6} \\Rightarrow \\lambda = - 1 \\\\ & Q = (3,4, - 1) \\\\ & \\ \\therefore PQ = \\sqrt{16 + 36 + 144} = 14 \\end{matrix}\\]",
+  "note": "The line in the question has y - 13."
+ },
+ {
+  "id": "365a5345-1a4c-4d1f-8ade-e6e2ae63eacf",
+  "before": "5e1e88d3",
+  "solution": "\\[L_{1}:\\frac{x + 1}{1} = \\frac{y}{1/2} = \\frac{z}{- 1/12},{\\text{ }L}_{2}:\\frac{x}{1} = \\frac{y + 2}{1} = \\frac{z - 1}{\\frac{1}{6}}\\] \\(d_{1} =\\) shortest distance between \\(L_{1}\\&{\\text{ }L}_{2}\\) \\[= \\left| \\frac{\\left( {\\overrightarrow{a}}_{2} - {\\overrightarrow{a}}_{1} \\right) \\cdot \\left( {\\overrightarrow{b}}_{1} \\times {\\overrightarrow{b}}_{2} \\right) }{\\left| \\left( {\\overrightarrow{b}}_{1} \\times {\\overrightarrow{b}}_{2} \\right) \\right|} \\right|\\] \\({\\overrightarrow{b}}_{1} \\times {\\overrightarrow{b}}_{2} = \\left( \\frac{1}{6}, - \\frac{1}{4},\\frac{1}{2} \\right)\\), of length \\(\\frac{7}{12}\\), and \\({\\overrightarrow{a}}_{2} - {\\overrightarrow{a}}_{1} = (1, - 2,1)\\). \\[d_{1} = \\frac{7/6}{7/12} = 2\\] \\[L_{3}:\\frac{x - 1}{2} = \\frac{y + 8}{- 7} = \\frac{z - 4}{5},{\\text{ }L}_{4}:\\frac{x - 1}{2} = \\frac{y - 2}{1} = \\frac{z - 6}{- 3}\\] \\(d_{2} =\\) shortest distance between \\(L_{3}\\&{\\text{ }L}_{4}\\) The cross product of their directions is \\((16,16,16)\\), of length \\(16\\sqrt{3}\\), and the points differ by \\((0,10,2)\\). So \\(d_{2} = \\frac{192}{16\\sqrt{3}} = \\frac{12}{\\sqrt{3}}\\) Hence \\[= \\frac{32\\sqrt{3}d_{1}}{{\\text{ }d}_{2}} = \\frac{32\\sqrt{3} \\times 2}{\\frac{12}{\\sqrt{3}}} = 16\\]",
+  "note": "The two distances were given with no working."
+ },
+ {
+  "id": "90a87846-4e82-49f1-9bb3-098a95910310",
+  "before": "38d067b0",
+  "solution": "\\[\\begin{matrix} & \\overrightarrow{PM} \\cdot (2,5, - 1) = 0 \\\\ & \\ (2\\lambda - 3,5\\lambda + 1, - \\lambda - 6) \\cdot (2,5, - 1) = 0 \\\\ & 4\\lambda - 6 + 25\\lambda + 5 + \\lambda + 6 = 0 \\\\ & \\lambda = - \\frac{1}{6} \\end{matrix}\\] Now, \\(\\alpha = 2\\left( - \\frac{1}{6} \\right) - 1 = - \\frac{4}{3}\\) \\[\\beta = \\frac{1}{6}\\] \\[\\gamma = - \\frac{5}{6}\\] So \\(\\frac{\\beta}{\\gamma} = - \\frac{1}{5}\\), not \\(- 5\\).",
+  "note": "A missing dot is put back, and the last line is added."
+ },
+ {
+  "id": "a42547dd-29c6-4e93-aee9-fe1025bb00fb",
+  "before": "fd20c431",
+  "solution": "Plane \\(P \\equiv P_{1} + \\lambda P_{2} = 0\\) \\[(2x + y - z - 3) + \\lambda(5x - 3y + 4z + 9) = 0\\] \\[(5\\lambda + 2)x + (1 - 3\\lambda)y + (4\\lambda - 1)z + 9\\lambda - 3 = 0\\] \\(\\overrightarrow{n}.\\overrightarrow{b} = 0\\) where \\(\\overrightarrow{b}(2,4,5)\\) \\[2(5\\lambda + 2) + 4(1 - 3\\lambda) + 5(4\\lambda - 1) = 0\\] \\[\\lambda = - \\frac{1}{6}\\] Plane \\(7x + 9y - 10z - 27 = 0\\) Equation of line \\(AB\\) is \\[\\frac{x - 8}{- 3} = \\frac{y + 1}{4} = \\frac{z + 19}{12} = \\lambda\\] Let \\(B = (8 - 3\\lambda, - 1 + 4\\lambda, - 19 + 12\\lambda)\\) lies on plane \\(P\\) \\[\\therefore 7(8 - 3\\lambda) + 9(4\\lambda - 1) - 10(12\\lambda - 19) = 27\\] \\[\\lambda = 2\\] \\(\\therefore\\) Point \\(B = (2,7,5)\\) \\[AB = \\sqrt{6^{2} + 8^{2} + 24^{2}} = 26\\]",
+  "note": "A bracket was closed too early."
+ },
+ {
+  "id": "bf2965ea-9cde-41bf-9e2d-70eac6a7e9a4",
+  "before": "e1f1272c",
+  "solution": "\\(P_{1}:2x + 3y + 2z = 0\\) \\[\\Rightarrow {\\overrightarrow{n}}_{1} = 2\\widehat{i} + 3\\widehat{j} + 2\\widehat{k}\\] \\[P_{2}:x - 2y + z = 0\\] \\[\\Rightarrow {\\overrightarrow{n}}_{2} = \\widehat{i} - 2\\widehat{j} + k\\] Direction vector of line \\(L\\) which is line of intersection of \\(P_{1}\\& P_{2}\\) \\[\\overrightarrow{r} = {\\overrightarrow{n}}_{1} \\times {\\overrightarrow{n}}_{2} = 7\\widehat{i} - 7\\widehat{k}\\] DR's of \\(L\\) are \\((1,0, - 1)\\) \\(\\Rightarrow\\) Equation of \\(L:\\frac{x}{1} = \\frac{y}{0} = \\frac{z}{- 1} = \\lambda\\) DR's of \\(\\overrightarrow{PQ} = (\\lambda + 1, - 2,2 - \\lambda)\\) \\[\\because\\overrightarrow{PQ}\\bot\\overrightarrow{r}\\] \\[\\Rightarrow (\\lambda + 1)(1) + ( - 2)(0) + (2 - \\lambda)( - 1) = 0\\] \\[\\Rightarrow \\lambda = \\frac{1}{2} \\Rightarrow Q\\left( \\frac{1}{2},0,\\frac{- 1}{2} \\right)\\] \\[\\Rightarrow PQ = \\frac{\\sqrt{34}}{2}\\]",
+  "note": "A letter stood where the number 1 belongs."
+ },
+ {
+  "id": "b6071e3e-5fe0-495f-bc26-031e906b65de",
+  "before": "43d85f44",
+  "solution": "\\(P_2\\) passes through \\((2,-3,2)\\), \\((2,-2,-3)\\) and \\((1,-4,2)\\). The edge vectors \\((0,1,-5)\\) and \\((-1,-1,0)\\) give the normal \\((-5,5,1)\\). The line of intersection has direction \\((2,1,-3)\\times(-5,5,1)=(16,13,15)\\), so \\(\\alpha+\\beta=28\\).",
+  "note": "A note about the printed paper is removed; the question already shows the right point."
+ },
+ {
+  "id": "d3d3e913-2f45-4c29-aef0-91b7c4869856",
+  "before": "9652848a",
+  "solution": "\\[\\begin{matrix} & P( - \\sqrt{6},\\sqrt{6},\\sqrt{6})\\ Q(\\lambda,2\\sqrt{6}, - 2\\sqrt{6}) \\\\ & {\\overline{n}}_{1} = (2,3,4)\\ {\\overline{n}}_{2} = (3,4,5) \\\\ & {\\overline{n}}_{1} \\times {\\overline{n}}_{2} \\Rightarrow \\left| \\begin{matrix} \\widehat{i} & \\widehat{j} & \\widehat{k} \\\\ 2 & 3 & 4 \\\\ 3 & 4 & 5 \\end{matrix} \\right| = \\widehat{i}( - 1) - \\widehat{j}( - 2) + \\widehat{k}( - 1) \\\\ & \\ = ( - 1,2, - 1) \\\\ & \\ \\therefore S_{d}\\left| \\frac{\\overline{PQ} \\cdot ( - 1,2, - 1)}{\\sqrt{6}} \\right| = \\frac{(\\lambda + \\sqrt{6},\\sqrt{6}, - 3\\sqrt{6}) \\cdot ( - 1,2, - 1)}{\\sqrt{6}} \\\\ & \\ \\Rightarrow | - \\lambda + 4\\sqrt{6}| = 6\\sqrt{6} \\\\ & \\ - \\lambda + 4\\sqrt{6} = 6\\sqrt{6}\\text{ or }\\lambda - 4\\sqrt{6} = 6\\sqrt{6} \\\\ & \\lambda = - 2\\sqrt{6}\\text{ or }\\lambda = 10\\sqrt{6} \\\\ & \\ \\therefore\\text{square of the sum} = (8\\sqrt{6})^{2} = 384 \\end{matrix}\\]",
+  "note": "The second value was left out, though its sum was used."
+ },
+ {
+  "id": "f8c318e9-1b76-4569-95bf-1ce4dce7a5f8",
+  "before": "6eff6421",
+  "solution": "Let \\(P(1,5,35),Q(7,5,5),R(1,\\lambda,7),S(2\\lambda,1,2)\\) \\[\\begin{bmatrix} \\overrightarrow{PQ} & \\overrightarrow{PR} & \\overrightarrow{PS} \\end{bmatrix} = 0\\] \\[\\left| \\begin{matrix} 6 & 0 & - 30 \\\\ 0 & \\lambda - 5 & - 28 \\\\ 2\\lambda - 1 & - 4 & - 33 \\end{matrix} \\right| = 0\\] \\[\\left| \\begin{matrix} 1 & 0 & - 5 \\\\ 0 & \\lambda - 5 & - 28 \\\\ 2\\lambda - 1 & - 4 & - 33 \\end{matrix} \\right| = 0\\] \\[\\{ - 33\\lambda + 165 - 112\\} + 5(\\lambda - 5)(2\\lambda - 1) = 0\\] \\[53 - 33\\lambda + 5\\left\\{ 2\\lambda^{2} - 11\\lambda + 5 \\right\\} = 0\\] \\[10\\lambda^{2} - 88\\lambda + 78 = 0\\] \\[5\\lambda^{2} - 44\\lambda + 39 = 0\\] \\[\\Rightarrow \\lambda_{1} + \\lambda_{2} = 44/5\\]",
+  "note": "16 should be 10, and a stray mark is removed."
+ },
+ {
+  "id": "c3910a5e-5cd6-418d-91e9-4b1f16a7716a",
+  "before": "678c266e",
+  "solution": "\\[\\begin{matrix} & {\\overline{n}}_{1} = (1,2,1){\\overline{n}}_{2} = (0,3, - 1) \\\\ & \\overline{P} = \\left| \\begin{matrix} \\widehat{i} & \\widehat{j} & \\widehat{k} \\\\ 1 & 2 & 1 \\\\ 0 & 3 & - 1 \\end{matrix} \\right| = \\widehat{i}( - 5) - \\widehat{j}( - 1) + \\widehat{k}(3) \\\\ & \\ = ( - 5,1,3) \\\\ & \\ \\therefore\\text{~line~}:\\frac{x - 3}{- 5} = \\frac{y - 2}{1} = \\frac{z - 1}{3} = \\lambda \\end{matrix}\\] \\[(2 - 5\\lambda) \\cdot - 5 + (\\lambda - 7) \\cdot 1 + (3\\lambda - 6) \\cdot 3 = 0\\] \\[25\\lambda - 10 + \\lambda - 7 + 9\\lambda - 18 = 0\\] \\[35\\lambda = 35\\] \\[\\lambda = 1\\] \\(\\therefore\\) Point is \\(( - 2,3,4)\\ \\alpha + \\beta + \\gamma = 5\\)",
+  "note": "A letter stood where the number 3 belongs."
+ },
+ {
+  "id": "ed06c7ed-7c7d-47f3-a816-cce931593a15",
+  "before": "7fc7bed2",
+  "solution": "Image of \\((1,3,5)\\) in the plane \\(4x - 5y + 2z = 8\\) is \\((\\alpha,\\beta,\\gamma)\\) \\[\\Rightarrow \\frac{\\alpha - 1}{4} = \\frac{\\beta - 3}{- 5} = \\frac{\\gamma - 5}{2} = - 2\\frac{(4(1) - 5(3) + 2(5) - 8)}{4^{2} + 5^{2} + 2^{2}} = \\frac{2}{5}\\] \\[\\therefore\\alpha = 1 + 4\\left( \\frac{2}{5} \\right) = \\frac{13}{5}\\] \\[\\beta = 3 - 5\\left( \\frac{2}{5} \\right) = 1 = \\frac{5}{5}\\] \\[\\gamma = 5 + 2\\left( \\frac{2}{5} \\right) = \\frac{29}{5}\\] Thus, \\(5(\\alpha + \\beta + \\gamma) = 5\\left( \\frac{13}{5} + \\frac{5}{5} + \\frac{29}{5} \\right) = 47\\)",
+  "note": "Letters stood where the numbers 1 and 3 belong."
+ },
+ {
+  "id": "cf3f9b33-619b-46e1-a134-9b69546495e0",
+  "before": "bd5ba261",
+  "solution": "Let the parallel line is \\[\\frac{x - 1}{1} = \\frac{y - 4}{2} = \\frac{z - 0}{3}\\] so their point of intersection is \\[\\begin{matrix} & (\\lambda + 1,2\\lambda + 4,3\\lambda) = (2t + 2,3t + 6,4t + 3) \\\\ & \\lambda = 2t + 1 \\end{matrix}\\] \\[2\\lambda + 4 = 3t + 6 \\Rightarrow t = 0 \\]so POI is \\((2,6,3)\\) \\[\\text{~so distance~} = \\sqrt{(2 - 1)^{2} + (6 - 4)^{2} + (3 - 0)^{2}} = \\sqrt{14}\\]",
+  "note": "A missing comma is put back."
+ },
+ {
+  "id": "27126d8b-299a-43f5-84f3-6245ed4d6cca",
+  "before": "205d3e20",
+  "solution": "The centre lies on the normal, so \\(4\\alpha+3\\beta=1\\). It is equally far from the two tangents, so \\(3\\alpha+4\\beta-24=\\pm(3\\alpha-4\\beta-32)\\).\n\nWith the plus sign, \\(8\\beta=-8\\), so \\(\\beta=-1\\) and \\(\\alpha=1\\). Then \\(r=\\frac{|3-4-24|}{5}=5<8\\).\n\nWith the minus sign, \\(6\\alpha=56\\), so \\(\\alpha=\\frac{28}{3}\\) and \\(\\beta=-\\frac{109}{9}\\). Then \\(r=\\frac{80}{9}>8\\), which is not allowed.\n\nSo \\(\\alpha-\\beta+r=1+1+5=7\\).",
+  "note": "It called the two tangents parallel, which they are not, and skipped the second case."
+ },
+ {
+  "id": "6a2cb80a-6378-4ae8-84b3-53072325d87d",
+  "before": "542a78fd",
+  "solution": "Call the given point \\(P(4,1,0)\\). Take \\(A(2p+1,\\,3p+2,\\,4p+3)\\) on \\(L_1\\) and \\(B(q+6,\\,q,\\,4-q)\\) on \\(L_2\\).\n\nThe direction ratios of \\(PA\\) are \\(2p-3,\\ 3p+1,\\ 4p+3\\), and those of \\(PB\\) are \\(q+2,\\ q-1,\\ 4-q\\). \\(P\\), \\(A\\) and \\(B\\) are on one line, so\n\\[\\frac{2p-3}{q+2}=\\frac{3p+1}{q-1}=\\frac{4p+3}{4-q}\\]\n\nFrom the first two: \\(pq+8p+4q-1=0\\) ...(1)\n\nFrom the last two: \\(7pq-16p+4q-7=0\\) ...(2)\n\nFrom the first and the third: \\(6pq=-18\\), so \\(pq=-3\\).\n\nPut \\(pq=-3\\) in (1): \\(2p+q=1\\). Put it in (2): \\(-4p+q=7\\). So \\(p=-1\\) and \\(q=3\\), which also gives \\(pq=-3\\).\n\nThen \\(A=(-1,-1,-1)\\) and \\(B=(9,3,1)\\), and\n\\[\\left|\\begin{matrix}1&0&1\\\\-1&-1&-1\\\\9&3&1\\end{matrix}\\right|=1(-1+3)+1(-3+9)=2+6=8\\]",
+  "note": "Several lines of the working were garbled. Same answer."
+ }
+]

@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { mustSignIn, SIGN_IN_TEST_TIMEOUT_MS } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
 import { DEFAULT_CHAT_SETTINGS, type ChatSettings } from "@/lib/chat/settings";
 import { solutionHash } from "@/lib/chat/boardAnswer";
@@ -192,9 +193,9 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
     expect((await anon.rpc("get_lesson_questions", { p_chapter: chapterId, p_concepts: [], p_topics: [] })).error).not.toBeNull();
     expect((await anon.from("v_lessons").select("id").limit(1)).error).not.toBeNull();
     const signed = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
-    expect((await signed.auth.signInWithPassword({ email: session.user!.email, password: `Pw-${STAMP}-study` })).error).toBeNull();
+    await mustSignIn("study student", signed, { email: session.user!.email, password: `Pw-${STAMP}-study` });
     expect((await signed.from("v_lessons").select("id").limit(1)).error).not.toBeNull();
-  });
+  }, SIGN_IN_TEST_TIMEOUT_MS);
 
   it("goes through a whole lesson from stored answers, and keeps a question for another day", async () => {
     const l = await start(20);
