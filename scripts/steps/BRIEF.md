@@ -109,6 +109,12 @@ Every question in the slice gets an entry, either a draft or a skip:
   on screen. A second reader answers every check blind; a check they get
   wrong is dropped, so a vague check is wasted.
 
+**Before you write a set, list its checks' answers, then read your earlier
+steps against that list.** Giving an answer away early is the commonest
+refusal. Two more traps of the checker: on a numeric question a check answer
+that begins with the keyed number is refused, and the word "times" between two
+numbers in any text is refused (write \(5 \times 3\), or "multiply 5 by 3").
+
 ## Shared checks from the chapter's bank
 
 Your prompt names a bank file for each chapter in your slice
