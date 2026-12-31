@@ -72,24 +72,31 @@ export function retextProblems(old: StoredStepSet, texts: readonly string[], ctx
 const bare = (t: string) => t.toLowerCase().replace(/[td]frac/g, "frac").replace(/frac\s*(\d)\s*(\d)/g, "frac{$1}{$2}").replace(/\\(?:left|right|[()[\],;:! ])|\s/g, "");
 const words = (t: string) => new Set(t.toLowerCase().replace(/\\[a-z]+/g, " ").match(/\d+(?:\.\d+)?|[a-z]{2,}/g) ?? []);
 
-/**
- * Steps (from 1) whose check's answer first shows in the step AFTER it. The student answers the check, then
- * reads this step, so this step must confirm the answer. A hint, not a verdict: a rephrased answer is not seen.
- */
-export function lateAnswers(old: StoredStepSet, texts: readonly string[], bank: ReadonlyMap<string, SharedCheck>): number[] {
-  const says = (text: string | undefined, answer: string) => {
-    if (text === undefined) return false;
-    if (bare(text).includes(bare(answer))) return true;
-    const want = [...words(answer)];
-    const have = words(text);
-    return want.length > 0 && want.filter((w) => have.has(w)).length / want.length >= 0.6;
-  };
+/** Does the text say the answer? A rough match: the same maths, or most of its words. A rephrased answer is not seen. */
+function says(text: string | undefined, answer: string): boolean {
+  if (text === undefined) return false;
+  if (bare(text).includes(bare(answer))) return true;
+  const want = [...words(answer)];
+  const have = words(text);
+  return want.length > 0 && want.filter((w) => have.has(w)).length / want.length >= 0.6;
+}
+
+const answerOf = (check: StoredStepSet["steps"][number]["check"], bank: ReadonlyMap<string, SharedCheck>): string | null => {
+  const c = isSharedRef(check) ? bank.get(check.use) : check;
+  return c ? c.options[c.right].text : null;
+};
+
+/** Steps (from 1) that do not confirm the answer of the check the student has just done. A hint, not a verdict. */
+export function unsaidAnswers(old: StoredStepSet, texts: readonly string[], bank: ReadonlyMap<string, SharedCheck>): number[] {
   return old.steps.flatMap((s, i) => {
-    const c = isSharedRef(s.check) ? bank.get(s.check.use) : s.check;
-    if (!c) return [];
-    const answer = c.options[c.right].text;
-    return !says(texts[i], answer) && says(texts[i + 1], answer) ? [i + 1] : [];
+    const answer = answerOf(s.check, bank);
+    return answer !== null && !says(texts[i], answer) ? [i + 1] : [];
   });
+}
+
+/** The unsaid ones whose answer shows in the step AFTER, one step too late. */
+export function lateAnswers(old: StoredStepSet, texts: readonly string[], bank: ReadonlyMap<string, SharedCheck>): number[] {
+  return unsaidAnswers(old, texts, bank).filter((n) => says(texts[n], answerOf(old.steps[n - 1].check, bank) ?? ""));
 }
 
 const numbers = (t: string) => (t.replace(/\{,\}|\\[,;:! ]/g, "").match(/\d+(?:\.\d+)?/g) ?? []).map((n) => String(Number(n)));

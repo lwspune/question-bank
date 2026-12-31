@@ -102,3 +102,11 @@ Solution: "\(V = \frac{4}{3}\pi R^3\), \(\frac{\Delta V}{V} = \frac{3\Delta R}{R
 | The answer is (C). | (none) | So the error in the volume is \(6\%\). The answer is (C) \(6\%\). |
 
 Step 1 stops before \(d^3\): the next check asks for that power.
+
+## Sets picked because a check is never answered (`--unsaid` batches)
+
+Many of these read fairly well already, but after a check the step never says
+its right answer. Keep what is good in the old words, and make every step with
+a check state `itsAnswer` (worked or explained, not only repeated). The checker
+prints `ANSWER NOT SAID?`: fix it, unless the step says the answer in other
+words. No step may stop in the middle of a sentence for the next one to finish.

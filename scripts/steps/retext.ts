@@ -9,6 +9,8 @@
  *         A set is picked when a step says nothing and has no check, or the steps keep under 40% of the solution.
  *         --ends: sets thin only in their last step ("The answer is (C)."), slices of 75, one string each (RETEXT_ENDS_BRIEF.md).
  *         --all: every other thin set, also where the empty step has a check (whole rewrite, slices of 25).
+ *         --unsaid: sets where a step never says the answer of the check the student has just done (whole rewrite);
+ *         --skip=a,b leaves out the sets those batches already rewrote.
  * check   every rule on drafts-NNN.json, and numbers that came from nowhere (read those).
  * apply   writes the clean drafts in one transaction, only over the very set each was made from.
  */
@@ -17,7 +19,7 @@ import { join } from "node:path";
 import { Client } from "pg";
 import { isSharedRef, type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
 import { thinProblem } from "./lib";
-import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, type RetextContext } from "./retext-lib";
+import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, unsaidAnswers, type RetextContext } from "./retext-lib";
 
 const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const batch = get("batch");
@@ -40,6 +42,11 @@ async function exportSets() {
   if (!exam) throw new Error("--exam is required");
   const ends = process.argv.includes("--ends");
   const all = process.argv.includes("--all");
+  const unsaid = process.argv.includes("--unsaid");
+  const done = new Set((get("skip")?.split(",") ?? []).flatMap((b) => {
+    const from = join(dir, "..", b);
+    return readdirSync(from).filter((x) => /^meta-\d{3}\.json$/.test(x)).flatMap((x) => (JSON.parse(readFileSync(join(from, x), "utf8")) as MetaFile).rows.map((m) => m.id));
+  }));
   const size = ends ? 75 : 25;
   if (existsSync(dir)) throw new Error(`${dir} exists: pick a new --batch`);
   const db = await open();
@@ -56,18 +63,18 @@ async function exportSets() {
        or exists (select 1 from jsonb_array_elements(steps -> 'steps') with ordinality x(v, o)
                    where o < jsonb_array_length(steps -> 'steps') and length(v ->> 'text') < 30 and coalesce(v -> 'check', 'null'::jsonb) = 'null'::jsonb)
      order by subject, chapter, id`,
-    [exam, ends || all]
+    [exam, ends || all || unsaid]
   );
   // With a full last step in place, is anything else wrong? Then it needs the whole rewrite, not only an ending.
   const onlyEnd = (set: StoredStepSet, solution: string) =>
     thinProblem({ steps: set.steps.map((s, i) => (i === set.steps.length - 1 ? { ...s, text: "x".repeat(60) } : s)) }, solution) === null;
-  const picked = rows.filter((r) => thinProblem(r.steps, r.solution) && !(ends && !onlyEnd(r.steps, r.solution)) && !(all && onlyEnd(r.steps, r.solution)));
-  const used = [...new Set(picked.flatMap((r) => (r.steps as StoredStepSet).steps.flatMap((s) => (isSharedRef(s.check) ? [s.check.use] : []))))];
-  const bankRows = (await db.query(`select id, kind, concept, concept_name, question, options, right_option from public.step_checks where id = any($1::uuid[])`, [used])).rows;
+  const thin = (r: { steps: StoredStepSet; solution: string }) => thinProblem(r.steps, r.solution) && !(ends && !onlyEnd(r.steps, r.solution)) && !(all && onlyEnd(r.steps, r.solution));
+  const bankRows = (await db.query(`select id, kind, concept, concept_name, question, options, right_option from public.step_checks`)).rows;
   await db.end();
   const bank = new Map<string, SharedCheck>(
     bankRows.map((b) => [b.id, { id: b.id, kind: b.kind, concept: b.concept, conceptName: b.concept_name, question: b.question, options: b.options, right: b.right_option }])
   );
+  const picked = rows.filter((r) => !done.has(r.id) && (unsaid ? unsaidAnswers(r.steps, (r.steps as StoredStepSet).steps.map((s) => s.text), bank).length > 0 : thin(r)));
   mkdirSync(dir, { recursive: true });
   let n = 0;
   for (let i = 0; i < picked.length; i += size) {
@@ -100,7 +107,7 @@ async function exportSets() {
     writeFileSync(join(dir, `questions-${nnn}.json`), JSON.stringify(forDrafter, null, 1));
     writeFileSync(join(dir, `meta-${nnn}.json`), JSON.stringify({ rows: metas, bank: [...bank.values()].filter((b) => ids.has(b.id)) } satisfies MetaFile));
   }
-  console.log(`${rows.length} by length, ${picked.length} thin -> ${n} slices in ${dir}`);
+  console.log(`${rows.length} by length, ${picked.length} picked -> ${n} slices in ${dir}`);
 }
 
 /** The clean rewrites of the chosen slices, printing what is wrong with the rest. */
@@ -126,6 +133,8 @@ function checked() {
       if (why.length) { bad++; console.log(`${nnn} ${m.id.slice(0, 8)} REFUSED ${why.join("; ")}`); continue; }
       const late = lateAnswers(m.set, texts, banks);
       if (late.length) { lateSets++; console.log(`${nnn} ${m.id.slice(0, 8)} ANSWER LATE? step ${late.join(", ")}`); }
+      const silent = unsaidAnswers(m.set, texts, banks).filter((k) => !late.includes(k));
+      if (silent.length && !quiet) console.log(`${nnn} ${m.id.slice(0, 8)} ANSWER NOT SAID? step ${silent.join(", ")}`);
       const checkText = m.set.steps.flatMap((s) => { const c = isSharedRef(s.check) ? banks.get(s.check.use) : s.check; return c ? [c.question, ...c.options.map((o) => o.text)] : []; });
       const fresh = newNumbers(texts, [m.ctx.stem, m.ctx.context ?? "", m.ctx.solution, ...m.ctx.options, ...m.set.steps.map((s) => s.text), ...checkText]);
       if (fresh.length) { odd++; if (!quiet) console.log(`${nnn} ${m.id.slice(0, 8)} NEW NUMBERS ${fresh.join(", ")}`); }

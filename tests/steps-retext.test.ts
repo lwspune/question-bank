@@ -1,6 +1,6 @@
 /** Rewording a stored step set (2026-12-31): the texts change, the checks and their places never do. */
 import { describe, expect, it } from "vitest";
-import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql } from "../scripts/steps/retext-lib";
+import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, unsaidAnswers } from "../scripts/steps/retext-lib";
 import type { SharedCheck, StoredStepSet } from "@/lib/steps/core";
 
 const ID = "11111111-1111-4111-8111-111111111111";
@@ -77,4 +77,11 @@ describe("retextSql", () => {
     expect(sql).toContain(`WHERE question_id = '${ID}' AND solution_hash = '${HASH}' AND md5(steps::text) = '${"b".repeat(32)}'`);
     expect(sql).not.toMatch(/INSERT|DELETE/);
   });
+});
+
+describe("unsaidAnswers", () => {
+  it("names a step that never confirms its check's answer, even when the next step does not either", () => {
+    expect(unsaidAnswers(old, ["Use the formula.", "Square the speed.", "So \\(K = 9\\) J."], ctx.bank)).toEqual([1, 2]);
+  });
+  it("passes steps that state their own check's answer", () => expect(unsaidAnswers(old, GOOD, ctx.bank)).toEqual([]));
 });
