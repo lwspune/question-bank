@@ -232,7 +232,8 @@ export const COEFFICIENTS_TERMS_NOTE: SubtopicNote = {
         "Simplify before counting:\n" +
         "- **Conjugate product:** \\((a+b)(a-b) = a^2 - b^2\\), so \\((a+b)^k(a-b)^k = (a^2-b^2)^k\\) has \\(k+1\\) terms.\n" +
         "- **Perfect-square trinomial:** \\(1 + 2x + x^2 = (1+x)^2\\); collapse, then count.\n" +
-        "- **Genuine trinomial** \\((a+b+c)^n\\): the number of distinct terms is \\(\\binom{n+2}{2}\\).\n" +
+        "- **Trinomial with unrelated terms** \\((a+b+c)^n\\): the number of distinct terms is \\(\\binom{n+2}{2}\\).\n" +
+        "- **Quadratic in \\(x\\) and \\(y\\)** \\((px^2+qxy+ry^2)^n\\): every term has total degree \\(2n\\), so like terms merge. At most \\(2n+1\\) terms are left, from \\(x^{2n}\\) to \\(y^{2n}\\).\n" +
         "- **Sum/difference of two expansions** \\((a+b)^n \\pm (a-b)^n\\): like powers either add or cancel — count only the survivors.\n" +
         "- **Expansions in DIFFERENT variables:** \\((1+x)^{10}+(1+y)^{10}\\) has \\(11+11-1=21\\) distinct terms, not 22 — the two constant terms are like terms and merge. Look for the shared \\(x^0\\) (and any other coincidence) before adding the counts.",
       formula: {
@@ -243,9 +244,10 @@ export const COEFFICIENTS_TERMS_NOTE: SubtopicNote = {
         prompt: "How many terms are in the expansion of \\((3x-y)^4 (x+3y)^4\\)?",
         steps: [
           "Combine the equal powers: \\((3x-y)^4(x+3y)^4 = [(3x-y)(x+3y)]^4 = (3x^2 + 8xy - 3y^2)^4\\).",
-          "That is a trinomial to the 4th power, so the number of distinct terms is \\(\\binom{4+2}{2} = \\binom{6}{2}\\).",
+          "Every term of this expansion has total degree 8 in \\(x\\) and \\(y\\), so the only possible terms are \\(x^8,\\ x^7y,\\ x^6y^2,\\ \\ldots,\\ y^8\\).",
+          "That is \\(8+1=9\\) terms. The coefficients are \\(81, 864, 3132, 3552, -2330, -3552, 3132, -864, 81\\), so none of them cancels.",
         ],
-        answer: "\\(15\\) terms.",
+        answer: "\\(9\\) terms.",
       },
       practiceSet: [
         { prompt: "How many distinct terms are in the expansion of \\((a+b+c)^5\\)?", answer: "21", method: "\\(\\binom{5+2}{2}=\\binom{7}{2}=21\\)." },
@@ -255,6 +257,11 @@ export const COEFFICIENTS_TERMS_NOTE: SubtopicNote = {
           title: "Multiply the bases before raising the power",
           body:
             "\\((3x-y)^4(x+3y)^4 \\ne\\) \"add the term-counts\". Combine the equal exponents into one base first — \\([(3x-y)(x+3y)]^4\\) — then count.",
+        },
+        {
+          title: "The trinomial formula needs unrelated terms",
+          body:
+            "\\(\\binom{n+2}{2}\\) gives 15 for \\((3x^2+8xy-3y^2)^4\\), but \\((xy)^2\\) and \\(x^2\\cdot y^2\\) are the same term. When the three terms are built from the same two letters, count the powers instead: 9 terms.",
         },
       ],
     },
