@@ -173,7 +173,7 @@ const FAMILY_META: Record<string, { Icon: typeof BookOpen; blurb: string }> = {
   CBSE: {
     Icon: Library,
     blurb:
-      "NCERT textbook solutions for Class 10, 11 and 12, plus CBSE board past papers.",
+      "NCERT textbook solutions for Class 6 to 12, plus CBSE board past papers.",
   },
   "Maharashtra State Board": {
     Icon: BookMarked,
