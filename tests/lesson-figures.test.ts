@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { areas, balls, clock, columns, figure, grid, level, line, pie, poly, squares, venn, words } from "@/lib/lessons/figures";
-import { equalParts, labelsThatDoNotFit, pictureAlt } from "@/lib/lessons/pictures";
+import { equalParts, labelsThatDoNotFit, pictureAlt, sale } from "@/lib/lessons/pictures";
 
 /** Pictures that are not a road or a bar: drawn from shapes that appear one after another. */
 describe("a figure", () => {
@@ -45,6 +45,12 @@ describe("a figure", () => {
     expect(p.shapes.some((s) => s.type === "words" && s.text === "avg 20")).toBe(true);
     expect(labelsThatDoNotFit(p)).toEqual([]);
   });
+  it("draws a gain on the end of the cost and a loss as an empty box", () => {
+    expect(sale(500, 750).rows[1]).toEqual({ name: "sold for ₹750", parts: [{ size: 500, label: "₹500", note: undefined, idle: false }, { size: 250, label: "+₹250", note: "", idle: false }] });
+    expect(sale(100, 80).rows[1].parts[1]).toMatchObject({ size: 20, label: "−₹20", idle: true });
+    expect(labelsThatDoNotFit(sale(1800, 1755))).toEqual([]);
+  });
+
   it("writes a ratio as rows of equal parts", () => {
     expect(equalParts(["a", 2, "5"], ["b", 3, "5"]).rows.map((r) => r.parts.map((x) => x.label))).toEqual([["5", "5"], ["5", "5", "5"]]);
   });

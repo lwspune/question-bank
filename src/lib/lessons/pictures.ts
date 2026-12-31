@@ -92,6 +92,18 @@ export function bars(...rows: [string, Part[]][]): BarsPicture {
 export const equalParts = (...rows: [string, number, string][]): BarsPicture =>
   bars(...rows.map(([name, n, one]): [string, Part[]] => [name, Array.from({ length: n }, (): Part => [1, one])]));
 
+export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+/** A cost under its selling price: the gain on the end, or the loss as an empty box. */
+export function sale(cost: number, sold: number): BarsPicture {
+  const longest = Math.max(cost, sold);
+  const gap = +Math.abs(sold - cost).toFixed(2);
+  const fit = (size: number, says: string) => (says.length * CHAR <= (PICTURE_WIDTH * size) / longest ? says : "");
+  const change: Part = [gap, fit(gap, `${sold > cost ? "+" : "−"}${rupees(gap)}`), "", sold > cost ? undefined : "idle"];
+  const kept = Math.min(cost, sold);
+  return bars(["cost", [[cost, rupees(cost)]]], [`sold for ${rupees(sold)}`, [[kept, rupees(kept)], change]]);
+}
+
 export const withAnswer = <P extends LessonPicture>(picture: P): P => ({ ...picture, withAnswer: true });
 
 /** Whether the slide's picture is on screen once `shown` parts are open. */

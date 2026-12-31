@@ -44,7 +44,7 @@ const LONG = 90;
           slides = Number(await ev("document.readyState==='complete'&&self.deckLength?self.deckLength():0"));
         }
         if (!slides) throw new Error(`${slug} did not open`);
-        await ev("Promise.all(['KaTeX_Main','KaTeX_Math','KaTeX_Size1','KaTeX_Size2'].map(f=>document.fonts.load('20px '+f))).then(()=>document.fonts.ready).then(()=>1)");
+        await ev("Promise.all(['KaTeX_Main','KaTeX_Math','KaTeX_Size1','KaTeX_Size2','KaTeX_Size3','KaTeX_Size4'].map(f=>document.fonts.load('20px '+f))).then(()=>document.fonts.ready).then(()=>1)");
         for (let n = 0; n < slides; n++) {
           const seen = String(await ev(`(()=>{self.deckTo(${n});const b=document.getElementById('body');return [b.scrollHeight-b.clientHeight,b.scrollWidth-b.clientWidth,b.querySelectorAll('.katex-error').length].join()})()`));
           const [over, side, maths] = seen.split(",").map(Number);
