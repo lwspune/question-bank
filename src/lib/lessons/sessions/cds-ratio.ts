@@ -92,7 +92,7 @@ export const CDS_RATIO = chapter(
       ],
       build: [
         ask("Which move together?", "x = 2y. Does x² ÷ y vary directly as y?", "Yes. It is 4y.", undefined, after(columns(["y = 1", [[4, "4"]]], ["y = 2", [[8, "8"]]], ["y = 3", [[12, "12"]]]))),
-        idea("Count the degree", r`x = ky`, ["An expression of degree n becomes a constant times yⁿ.", "x² + y² and xy are both degree 2.", "Degree −1 means inverse variation."], columns(["y = 2", [[2, "2"]]], ["y²", [[4, "4"]]], ["y³", [[8, "8"]]])),
+        idea("Count the degree", r`x = ky`, ["If every term has degree n, you get a constant times yⁿ.", "x² + y² and xy are both degree 2.", "Degree −1 means inverse variation."], columns(["y = 2", [[2, "2"]]], ["y²", [[4, "4"]]], ["y³", [[8, "8"]]])),
         q("a669e221-8245-4cc8-9ab8-79b2a73a033e", { faster: "Take x = y. Then x³ ÷ y⁴ = 1 ÷ y, which goes down when y goes up." }),
         q("036fbb55-a5b8-489b-906b-940275d6dc44", { faster: "Both statements give a = kb, so each side is a constant times b²." }),
         q("830595eb-a128-4e9e-aad5-2447a13ef478", { trap: "x/z is y itself. The question asks what y varies INVERSELY as." }),
@@ -127,7 +127,7 @@ export const CDS_RATIO = chapter(
       ],
       build: [
         ask("Cross the gaps", "Tea at ₹200 and ₹300 a kg is mixed to cost ₹240. In what ratio?", "3 : 2.", "Cheap gets 60, dear gets 40.", after(cross(["cheap", 200], 240, ["dear", 300], "₹"))),
-        idea("Alligation", r`\frac{\text{first}}{\text{second}} = \frac{c_2 - c}{c - c_1}`, ["Use the share of the SAME liquid in each.", "Spirit : water 1 : 4 means spirit 1/5.", "The first gets the far end's gap."], cross(["weak", 20], 25, ["strong", 80], "%")),
+        idea("Alligation", r`\frac{\text{first}}{\text{second}} = \frac{c_2 - c}{c - c_1}`, ["Use the share of the SAME liquid in each.", "Spirit : water 1 : 4 means spirit 1/5.", "The first gets the far end's gap."], cross(["weak", 20], 35, ["strong", 80], "%")),
         q("94700099-e144-4504-b032-d52bafb82e04", { trap: "5 : 6 is turned over. X gets the gap from Y to the mixture." }),
         q("f7461fbf-6284-454a-996a-3f3e87744fd2", after(cross(["spirit first", 20], 25, ["spirit second", 80], "%")), { trap: "Use spirit shares 1/5, 4/5 and 1/4, not the ratios 1 : 4 and 4 : 1." }),
         q("bc13746a-d6aa-4bc2-9d8f-4be421537206", after(tank(100, [[60, "kerosene 60 L"], [40, "turpentine 40 L"]])), { trap: "Adding kerosene can only raise its share above 60%." }),

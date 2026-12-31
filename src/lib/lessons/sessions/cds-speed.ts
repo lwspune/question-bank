@@ -130,7 +130,7 @@ export const CDS_SPEED = chapter(
         q("97dec004-ae8a-4f38-be64-228cd1adc592", after(motion(1080, { marks: [[540, "midway"]] }, ["passenger 45", 0, 540, 0, 12], ["express 60", 1080, 540, 3, 12])), { trap: "They meet in the middle, so each covers 540 km." }),
       ],
       exam: [
-        idea("After they meet", r`\frac uv = \sqrt{\frac{t_2}{t_1}}`, ["u takes t₁ hours after meeting, v takes t₂.", "The one who needs less time is slower.", "Check the order before the root."], motion(300, { marks: [[100, "meet"]] }, ["u", 0, 300, 0, 3], ["v", 300, 0, 0, 3])),
+        idea("After they meet", r`\frac uv = \sqrt{\frac{t_2}{t_1}}`, ["u takes t₁ hours after meeting, v takes t₂.", "The one who needs less time is faster.", "Check the order before the root."], motion(300, { marks: [[100, "meet"]] }, ["u", 0, 300, 0, 3], ["v", 300, 0, 0, 3])),
         q("0693d452-32b4-46ff-b356-93fe9ba658e4", after(motion(240, { marks: [[240, "240 km"]] }, ["A 60", 0, 240, 0, 4], ["B 80", 0, 240, 1, 4], ["C 120", 0, 240, 2, 4])), { faster: "A and B meet 4 hours after 5 pm. C has 2 hours for 240 km." }),
         challenge("970d9ac3-1183-458b-b0d2-5c99ef75a88f", { faster: r`$\frac{60}{v} = \sqrt{\frac14} = \frac12$, so $v = 120$.` }),
       ],
@@ -167,7 +167,7 @@ export const CDS_SPEED = chapter(
         q("7dff968b-4569-4d7f-b991-ccf9e9c38670", after(clock([[4, 40]])), { trap: "120° keeps the hour hand on 4. It has moved on towards 5." }),
         q("e52ffa35-34d8-4cef-afe8-26b5dc68f08e", { faster: "The gap at 3 is 90°. The minute hand gains 5.5° a minute." }),
         q("3958338e-9432-426f-acb9-2f483e6b1ed5", { trap: "He gains 3.2 laps, so he passes only 3 times." }),
-        challenge("22ba0b00-c16f-4d8e-bf84-5f5cb9d0a1fc", { faster: "A : B = 20 : 17 and C : D = 15 : 13, with B = D. A is faster." }),
+        challenge("22ba0b00-c16f-4d8e-bf84-5f5cb9d0a1fc", { faster: "A : C = 260 : 255 since B = D. So A wins by 6000 × 5 ÷ 260 = 115.38 m." }),
       ],
       close: [
         wrong("Halve the gap", "Down 10, up 2, so the stream is 10 − 2 = 8", "The stream is (10 − 2) ÷ 2 = 4 km/h.", road("A", "B", ["down 10", 1], ["up 2", 5])),

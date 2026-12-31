@@ -32,7 +32,7 @@ export const CDS_AVERAGES = chapter(
       exam: [
         q("d97685f6-de7f-4fc5-ac75-772655026c48", { faster: "The total rises by 100 + 50 = 150, so the mean rises by 1.5." }),
         q("80363019-0732-4982-a00a-47cbcbbb0866", { trap: "68.11 adds 27. The right mark is smaller, so subtract." }),
-        q("b9a122f3-3ac3-4d65-9743-6bc630d2b07c", after(bars(["sum 50", [[40, "father 40"], [10, "son"]]])), { faster: "Son is 17 − 7 = 10, so father is 50 − 10 = 40." }),
+        q("b9a122f3-3ac3-4d65-9743-6bc630d2b07c", after(bars(["sum 50", [[40, "father 40"], [10, "son"]]])), { faster: "Son is 10 now, so father is 40. After 10 years: 50." }),
         challenge("17bd38b1-2a20-4df6-a3c8-c8bcd83c6933", after(level([["Mon", 30], ["Tue", 30], ["Wed", 30], ["Thu", 30], ["Fri", 30], ["Sat", 30], ["Sun", 37]], "31")), { faster: "Six days at 30. Sunday takes the whole extra 7 × 1." }),
       ],
       close: [
@@ -56,11 +56,11 @@ export const CDS_AVERAGES = chapter(
         q("26e2a25a-8ac6-4777-855c-007c29027b42", after(cross(["A", 65], 67, ["B", 70])), { trap: "2 : 3 is turned over. 67 is nearer A, so A is the bigger class." }),
       ],
       build: [
-        idea("The ratio of the sizes", r`\frac{n_1}{n_2} = \frac{\bar x_2 - \bar x}{\bar x - \bar x_1}`, ["Each group gets the OTHER group's gap.", "Then share the total in that ratio."], cross(["girls", 24], 30, ["boys", 32])),
+        idea("The ratio of the sizes", r`\frac{n_1}{n_2} = \frac{\bar x_2 - \bar x}{\bar x - \bar x_1}`, ["Each group gets the OTHER group's gap.", "Then share the total in that ratio."], cross(["girls", 48], 58, ["boys", 62])),
         q("a4ab3ded-c501-488f-8763-7658eb4bf82b", after(cross(["girls", 55], 60, ["boys", 70])), { trap: "2 : 1 is turned over. Boys are the smaller group." }),
         q("4cb0d4b1-b8f2-4a7e-a03d-d73d92e47e5a", after(cross(["girls", 24], 30, ["boys", 32])), { faster: "Girls : boys = 2 : 6 = 1 : 3. So 25 girls." }),
         q("986ab707-c6f7-4c49-a911-8da5e33ef641", after(cross(["girls", 40], 46, ["boys", 50])), { faster: "Boys : girls = 3 : 2, so 60 and 40." }),
-        q("416ba14b-be21-446f-9204-1b9aa903fb50", { faster: "Gaps from 58: +120 + 1100 − 900 = 320. School IV is 8 below." }),
+        q("416ba14b-be21-446f-9204-1b9aa903fb50", { faster: "Gaps from 58: +120 + 1100 − 900 = 320. School IV is 8 below, so x = 320 ÷ 8 = 40." }),
       ],
       exam: [
         q("2bffac93-d8ab-4d7e-a9bb-386321ee329a", after(bars(["1st six", [[5, "five"], [1, "6th"]]], ["last six", [[5, "five"], [1, "6th"]]])), { faster: "6 × 10.5 + 6 × 11.5 − 11 × 11 = 11." }),

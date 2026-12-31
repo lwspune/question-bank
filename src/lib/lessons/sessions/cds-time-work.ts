@@ -32,7 +32,7 @@ export const CDS_TIME_WORK = chapter(
         q("9b485aec-48b6-41a8-9c6a-a677e558cfd1", after(columns(["C", [[2, "1"]]], ["B", [[3, "1.5"]]], ["A", [[6, "3"]]])), { faster: "C 1, B 1.5, A 3 units a day: 5.5 × 12 = 66 units." }),
       ],
       exam: [
-        q("37baec3a-c178-41eb-8a1b-c80b66a0c8c3", { trap: "8 days is for the whole job. Half takes 4.", faster: "Job 60: pairs give 6 + 5 + 4 = 15, so all three give 7.5." }),
+        q("37baec3a-c178-41eb-8a1b-c80b66a0c8c3", { trap: "8 days is for the whole job. Half takes 4.", faster: "Job 60: pairs give 6 + 5 + 4 = 15, so all three give 7.5. Half is 30: 4 days." }),
         challenge("d6ecd1b3-1dff-424e-b3c9-7a4207fbf56b", { faster: "Take the total as 6 a day: A = 3, B = 2, C = 1." }),
       ],
       close: [
@@ -58,12 +58,12 @@ export const CDS_TIME_WORK = chapter(
       build: [
         ask("Two teams", "4 men take 6 days. 6 boys take 8 days. Who works faster, a man or a boy?", "A man, twice as fast.", "24 man-days = 48 boy-days.", after(columns(["man-days", [[24, "24"]]], ["boy-days", [[48, "48"]]]))),
         idea("Two mixed teams", r`d_1(a_1M + b_1W) = d_2(a_2M + b_2W)`, ["Both sides are the same whole job.", "Solve for M : W."], areas([["job", 10, 4, "team 1", "10 days"], ["job", 8, 5, "team 2", "8 days"]])),
-        q("da294972-9c4c-4d07-8c93-163045eea675", { faster: "6 women give 1/20 a day, 3 men give 3/40." }),
+        q("da294972-9c4c-4d07-8c93-163045eea675", { faster: "6 women give 1/20 a day, 3 men give 3/40. Sum 1/8: 8 days." }),
         q("6d8cf05c-a322-48da-b5a3-631a78cd75da", { faster: "60m + 80w = 52m + 96w gives 8m = 16w." }),
         q("0f542654-4545-4322-8642-4d6e3a401dce", { faster: "Do 5(17w + 24m) = 6(12w + 23m): 13w = 18m." }),
       ],
       exam: [
-        q("93301e67-0160-46bc-aeb7-5e355d9cdb40", { faster: "One woman = 2 men. The job is 200 man-days." }),
+        q("93301e67-0160-46bc-aeb7-5e355d9cdb40", { faster: "One woman = 2 men. The job is 200 man-days, 25 + 50 is 100 men: 2 days." }),
         q("5a6f6652-3216-4cfc-916a-97c326a2dec2", { trap: "3 days multiplies the time by 3. Three times the workers need a third.", faster: "24 men and 72 women are three of the first team." }),
       ],
       close: [
@@ -93,7 +93,7 @@ export const CDS_TIME_WORK = chapter(
         ask("Behind time", "Half the job took 10 days with 10 men. The other half is due in 5 days. Men needed?", "20 men.", "Half the time, double the men.", after(areas([["half", 10, 10, "10 men", "10 days"], ["half", 20, 5, "20 men", "5 days"]]))),
         idea("Part done, part left", r`\frac{M_1 D_1}{\text{part done}} = \frac{M_2 D_2}{\text{part left}}`, ["Use only the part that is left.", "Additional = needed − already there."], columns(["done", [[1, "1/4"]]], ["left", [[3, "3/4"]]])),
         q("9542ba8c-3614-437f-ad9d-bd931ad8637e", after(columns(["working", [[20, "20"]]], ["needed", [[60, "60"]]])), { trap: "20 is the number already there. 60 are needed, so 40 more." }),
-        q("3fdf5831-82fa-4d23-b5f3-8d3baad7768c", { faster: "3 times the work in 2 times the days: 300 men." }),
+        q("3fdf5831-82fa-4d23-b5f3-8d3baad7768c", { faster: "3 times the work in 2 times the days: 300 men, so 100 more." }),
         q("1b719e62-0f5d-477a-be1e-86903a952107", { trap: "900 are needed in all. Additional is 900 − 480." }),
       ],
       exam: [
@@ -118,13 +118,13 @@ export const CDS_TIME_WORK = chapter(
         idea("Stages", r`r_1 t_1 + r_2 t_2 = 1`, ["Work of each stage = rate × time.", "All the stages add to the whole job.", "A leak takes away."], bars(["job", [[5, "stage 1"], [3, "stage 2"]]])),
         q("32f489d6-e89a-4983-b96d-514f45a0ce3e", after(bars(["360 units", [[153, "X + Y"], [207, "Y alone"]]])), { faster: "Units 360: Y does 23 × 9 = 207. The other 153 is 17 a day." }),
         q("0c74a152-778a-4bd4-a8c4-f6572bd2660f", { trap: "12 hours is A alone on the rest. Both work, so 5 units an hour.", faster: "B 2 a hour, A 3. 60 units, 24 done, 36 ÷ 5 = 7.2." }),
-        q("3688a762-5045-47e5-acaa-7307eb391423", after(tank(6, [[3, "by 11 a.m."], [3, "after 11"]])), { faster: "Half is full by 11. Then 4 a hour of 6: 45 minutes." }),
+        q("3688a762-5045-47e5-acaa-7307eb391423", after(tank(6, [[3, "by 11 a.m."], [3, "after 11"]])), { faster: "Tank 6 units: 3 in by 11. Then 4 an hour: 45 minutes." }),
       ],
       build: [
         ask("In turns", "A takes 2 days, B takes 4. They work one day each, A first. Days?", "2 and a half.", "A day 1: half. B: a quarter. A: the last quarter.", after(bars(["4 units", [[2, "A"], [1, "B"], [1, "A"]]]))),
         idea("Turns", undefined, ["Count one full round first.", "Then give the last part to the next person.", "The last turn may be only a part."], bars(["job", [[3, "X"], [2, "Y"], [3, "X"], [2, "Y"]]])),
         q("6ebd173b-b771-47fe-ae37-c5cefc328681", { faster: "A + B = 1/12. So 1/6 × t + 1/12 × 8 = 1." }),
-        q("1a941aaf-eaeb-4783-8210-f8b137a20058", after(bars(["X first", [[3, "X"], [2, "Y"], [3, "X"], [2, "Y"], [2, "X"]]], ["Y first", [[2, "Y"], [3, "X"], [2, "Y"], [3, "X"], [2, "Y"]]])), { faster: "Job 12 units: X 3 and Y 2 a day." }),
+        q("1a941aaf-eaeb-4783-8210-f8b137a20058", after(bars(["X first", [[3, "X"], [2, "Y"], [3, "X"], [2, "Y"], [2, "X"]]], ["Y first", [[2, "Y"], [3, "X"], [2, "Y"], [3, "X"], [2, "Y"]]])), { faster: "Job 12: 10 done in 4 days. Day 5: X needs part of it, Y all of it, not less." }),
         q("8b843679-96f8-4b35-b65f-1ed2a2b41f3f", after(bars(["2000 man-days", [[500, "50"], [450, "45"], [400, "40"], [350, "35"], [300, "30"]]])), { faster: "Add 500, 450, 400, 350, 300 = 2000 after 50 days." }),
       ],
       exam: [
