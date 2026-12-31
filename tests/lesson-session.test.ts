@@ -183,6 +183,10 @@ describe.each(LESSON_SESSIONS.map((s) => [s.slug, s] as const))("session %s", (_
 });
 
 describe("the list", () => {
+  it("has the average speed class after the first one", () => {
+    expect(findSession("afcat-speed-time-distance-2")?.title).toBe("Average speed");
+  });
+
   it("has unique slugs and finds a session by its slug", () => {
     const slugs = LESSON_SESSIONS.map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -190,10 +194,10 @@ describe("the list", () => {
     expect(findSession("nope")).toBeNull();
   });
 
-  it("groups by chapter in teaching order", () => {
+  it("groups by chapter in teaching order, numbered 1, 2, 3 with no gap", () => {
     for (const g of sessionsByChapter()) {
       const n = g.sessions.map((s) => s.number);
-      expect(n).toEqual([...n].sort((a, b) => a - b));
+      expect(n).toEqual(n.map((_, i) => i + 1));
     }
   });
 });
