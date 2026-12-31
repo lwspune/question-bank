@@ -12,6 +12,8 @@ export function slideName(slide: Slide, past: string | null): string {
       return `Example: ${lowerFirst(slide.title)}`;
     case "try":
       return `Your turn: ${lowerFirst(slide.title)}`;
+    case "check":
+      return `Quick check: ${lowerFirst(slide.skill)}`;
     case "question":
       if (slide.challenge) return "Harder question";
       return past ? `Past question, ${past}` : "Practice question";

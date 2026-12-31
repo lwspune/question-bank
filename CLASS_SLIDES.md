@@ -17,6 +17,13 @@ exam or subject. Owner's rules, 2026-12-31. "Test" marks a rule a test enforces.
 - Slides open one step at a time. At most four points or steps a slide (test). Simple English, short lines, no dashes.
 - 60 minutes, five stages in order, homework last with its options shown (test).
 
+**Chapter opener** (owner, 2026-12-31): ten minutes before session 1, once a chapter, its own short deck (`sessions/cds-openers.ts`).
+Why it matters (2 min): the chapter in every past paper, drawn and worked out from the paper table by `chapterHistory.ts`, then up to
+four types the paper repeats with the session that teaches each. Say what happened, never what the next paper will ask. Ready for
+it? (8 min): four or five skills from *other* chapters, one easy question each by show of hands, with a one-line reminder and the
+session that teaches it (test). No bank question, and nothing the sessions ask themselves (test). The daily live test compares the
+"in 9 papers" counts with the homework plan. An exam without full past papers (AFCAT) gets only the second part.
+
 ## 2. Start from evidence, in this order
 
 Run the brief for the chapter before writing (section 6). It gives all four.

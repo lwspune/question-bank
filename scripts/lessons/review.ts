@@ -9,11 +9,11 @@ import { createClient } from "@supabase/supabase-js";
 import type { LessonQuestion } from "../../src/components/lessons/LessonSlide";
 import { pictureAlt } from "../../src/lib/lessons/pictures";
 import { loadLessonQuestions } from "../../src/lib/lessons/questions";
-import { LESSON_SESSIONS } from "../../src/lib/lessons/registry";
+import { LESSON_OPENERS, LESSON_SESSIONS } from "../../src/lib/lessons/registry";
 
 const [name, out] = process.argv.slice(2);
 if (!name || !out) throw new Error("usage: review.ts <chapter name, or the start of its slugs> <out.txt>");
-const sessions = LESSON_SESSIONS.filter((s) => s.chapter === name || s.slug.startsWith(name));
+const sessions = [...LESSON_OPENERS, ...LESSON_SESSIONS].filter((s) => s.chapter === name || s.slug.startsWith(name));
 if (!sessions.length) throw new Error(`no session for "${name}"`);
 
 function said(id: string, q: LessonQuestion | undefined): string {

@@ -23,13 +23,13 @@ const icon = (d: string) => `<svg width="22" height="22" viewBox="0 0 24 24" fil
   const L = await import("../../src/lib/lessons/session");
   const { slideName } = await import("../../src/lib/lessons/slideName");
   const { STAGE_LABEL } = await import("../../src/lib/lessons/types");
-  const { LESSON_SESSIONS, sessionsByChapter } = await import("../../src/lib/lessons/registry");
+  const { LESSON_OPENERS, LESSON_SESSIONS, sessionsByChapter } = await import("../../src/lib/lessons/registry");
   const { loadLessonQuestions } = await import("../../src/lib/lessons/questions");
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   const db = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
   mkdirSync(`${out}/s`, { recursive: true });
 
-  for (const s of LESSON_SESSIONS.filter((x) => !only.length || only.some((p) => x.slug.startsWith(p)))) {
+  for (const s of [...LESSON_OPENERS, ...LESSON_SESSIONS].filter((x) => !only.length || only.some((p) => x.slug.startsWith(p)))) {
     const questions = new Map((await loadLessonQuestions(db, s)).map((q) => [q.questionId!, q]));
     const missing = L.bankQuestionIds(s).filter((id) => !questions.get(id)?.answer?.correctLabel);
     if (missing.length) throw new Error(`${s.slug}: not public, or no key: ${missing.join(", ")}`);
@@ -48,8 +48,8 @@ const icon = (d: string) => `<svg width="22" height="22" viewBox="0 0 24 24" fil
   execFileSync("npx", ["tailwindcss", "-i", "src/app/globals.css", "-o", `${out}/page.css`, "--minify", "--content", "./src/components/lessons/*.tsx,./src/components/math/*.tsx,./scripts/lessons/page.tsx"], { shell: true, stdio: "ignore" });
   const katex = JSON.parse(readFileSync("node_modules/katex/package.json", "utf8")).version;
   // A page made for one exam names and lists only that exam.
-  const exam = LESSON_SESSIONS.find((x) => x.slug.startsWith(only[0] ?? ""))!.exam;
-  const chapters = sessionsByChapter().filter((g) => g.exam === exam).map((g) => ({ name: g.chapter, sessions: g.sessions.map((s) => ({ slug: s.slug, n: s.number, title: s.title })) }));
+  const exam = [...LESSON_OPENERS, ...LESSON_SESSIONS].find((x) => x.slug.startsWith(only[0] ?? ""))!.exam;
+  const chapters = sessionsByChapter().filter((g) => g.exam === exam).map((g) => ({ name: g.chapter, sessions: [...(g.opener ? [g.opener] : []), ...g.sessions].map((s) => ({ slug: s.slug, n: s.number, title: s.title })) }));
   writeFileSync(
     `${out}/index.html`,
     `<!DOCTYPE html>
@@ -75,7 +75,7 @@ const $=i=>document.getElementById(i);let slides=[],i=0,k=0,last=-1;
 const dark=()=>{const t=document.documentElement.dataset.theme;document.documentElement.classList.toggle('dark',t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)};
 dark();new MutationObserver(dark).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 for(const c of chapters){const d=document.createElement('details');d.className='rounded-lg border';d.open=chapters.length<3;const s=document.createElement('summary');s.className='cursor-pointer px-4 py-3 font-semibold';s.textContent=c.name+' ('+c.sessions.length+')';d.append(s);
-for(const x of c.sessions){const a=document.createElement('a');a.href='#'+x.slug;a.className='block border-t px-4 py-3 text-sm hover:bg-accent';a.textContent=x.n+'. '+x.title;d.append(a)}$('chapters').append(d)}
+for(const x of c.sessions){const a=document.createElement('a');a.href='#'+x.slug;a.className='block border-t px-4 py-3 text-sm hover:bg-accent';a.textContent=(x.n?x.n+'. ':'Chapter opener: ')+x.title;d.append(a)}$('chapters').append(d)}
 const list=open=>{$('list').hidden=!open;$('body').hidden=open;$('menu').setAttribute('aria-expanded',open)};
 // Keeps what did not change, so a picture is not started again by the next tap.
 const patch=(o,n)=>{const a=[...o.childNodes],b=[...n.childNodes];b.forEach((y,j)=>{const x=a[j];if(!x)o.append(y);else if(x.isEqualNode(y));else if(x.nodeType===1&&y.nodeType===1&&x.tagName===y.tagName&&x.querySelector('[data-picture]')&&y.querySelector('[data-picture]')){x.className=y.className;patch(x,y)}else x.replaceWith(y)});a.slice(b.length).forEach(x=>x.remove())};
