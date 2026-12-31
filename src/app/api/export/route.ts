@@ -37,6 +37,7 @@ import {
 import { buildQuestionSlides } from "@/lib/export/pptxBuilder";
 import { buildKeyHtml, buildPaperHtml } from "@/lib/export/pdf/paperHtml";
 import { pdfHead } from "@/lib/export/pdf/assets";
+import { pdfLayoutFor } from "@/lib/export/staffFormat";
 import { printPdf } from "@/lib/export/pdf/printPdf";
 import { imageDataUris } from "@/lib/export/pdf/images";
 import { PPTX_CONTENT_TYPE } from "@/lib/export/pptxParts";
@@ -723,6 +724,7 @@ export async function POST(request: NextRequest) {
           brandingParts: brandParts,
           head: pdfHead(),
           onlineLink,
+          layout: pdfLayoutFor({ isStaff, teacherSite }),
         };
         const html =
           kind === "paper"
