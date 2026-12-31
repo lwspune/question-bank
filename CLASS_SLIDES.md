@@ -71,4 +71,19 @@ Run the brief for the chapter before writing (section 6). It gives all four.
    nothing sideways, no maths errors) and look at the sheets.
 5. **Merge** to local main only after the checks pass, chapter by chapter. Never push without the owner's word.
 
+## 7. A whole subject with agents
+
+Used for CDS Maths (2026-12-31). Agents only when the owner has said so, and as many as the owner said.
+
+1. **Write one or two chapters yourself first.** They are the example every agent copies.
+2. **One writer per group of close chapters**, so its new pictures serve the whole group. The brief: this file, the example
+   chapter, the chapter list with session counts, "keep tool output small". A writer edits only its own session files and its own
+   `<topic>Figures.ts` with a test; never `registry.ts`, git or the database.
+3. **A checker who did not write the chapter** reads it through `scripts/lessons/review.ts` (every slide as text) and works out each
+   answer, trap, faster line and number. For "try a value" it works out every option at that value. It fixes small things and reports.
+4. **The main session** commits each group, looks at every sheet, reads what the checkers changed, and settles every doubtful
+   question itself before it goes on the owner's list: most turn out to be right.
+5. **One heavy job at a time** (typecheck, tests, the slide walk) through a lock: several at once run this laptop out of memory.
+6. The full gate runs once, at the end. The registry lists chapters in teaching order, not in the order they were finished.
+
 A new lesson learnt goes into this file, and into a test when a test can hold it.
