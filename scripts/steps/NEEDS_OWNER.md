@@ -929,3 +929,98 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Physics, Thermodynamics | 783de0c0 | stored solution aside: heat delivered to the hot side is 298 J/s (option B); key reads transfer as heat removed, 263 |
 | JEE Mains Physics, Work, Energy and Power | 6c1afa43 | stored solution ends with a cross-check through kinetic energy |
 | JEE Mains Physics, Work, Energy and Power | 79fc5f43 | stored solution Note: the bob mass is misprinted as 00 g and does not affect the answer |
+
+## JEE Mains full run, groups 24-27 (2026-12-31 to 2027-01-01)
+
+The last 10 chapters. Drafted by helpers, each slice checked blind by a different helper. 2,331 sets written.
+
+### Skipped, needs a decision
+
+| Where | Question | Why |
+|---|---|---|
+| JEE Mains Chemistry, Some Basic Concepts of Chemistry | 318a18bf | the exact value is 392.52, which rounds to 393; the key is 392 |
+| JEE Mains Chemistry, Some Basic Concepts of Chemistry | 89a109ea | the options are in M but molality is asked; the key needs an unstated assumption |
+| JEE Mains Chemistry, Some Basic Concepts of Chemistry | acfbeb3c | the keyed set prints MnO4-, where MnO4 2- is needed (misprint) |
+| JEE Mains Maths, Relations and Functions | 217d8af1 | as printed l + mn = 32; the key 17 is l + m + n; the stored solution carries a Note |
+| JEE Mains Maths, Relations and Functions | 2a779371 | the key (D) keeps x = 3, where x^2 - 9 = 0; the stored solution carries a Note |
+| JEE Mains Maths, Relations and Functions | 48fda0b0 | the condition is an inequality, and the key 135 does not follow from it; the stored solution carries a Note |
+| JEE Mains Chemistry, The d- and f-Block Elements | 7d300fe2 | Cu2I2 and CuI are the same compound, so two options say the same thing |
+| JEE Mains Chemistry, The d- and f-Block Elements | 8ca52034 | the Reason names the lanthanoid contraction for actinoids; key (C), possibly (D) |
+| JEE Mains Chemistry, The d- and f-Block Elements | 908d073c | the electron count is not stated (12 or 4) |
+| JEE Mains Chemistry, The d- and f-Block Elements | 9ee25a0c | hydration enthalpy sign; key (C) in doubt |
+| JEE Mains Chemistry, The d- and f-Block Elements | 0f8cd591 | a green bead in the reducing flame is Fe2+, spin count 5; the key is 6 |
+| JEE Mains Chemistry, The d- and f-Block Elements | 23168f0b | options (C) and (D) are printed the same |
+| JEE Mains Chemistry, The d- and f-Block Elements | 2d2c8245 | H2S also turns dichromate green, so (C) and (D) are both right |
+| JEE Mains Chemistry, The d- and f-Block Elements | d829be38 | VO2 2+ is printed; the key (C) needs VO 2+ |
+| JEE Mains Chemistry, The d- and f-Block Elements | fcbf2c7c | two options fit (Sm2+ and Er3+ too) |
+| JEE Mains Chemistry, Coordination Compounds | 4240840c | Hg[Co(SCN)4] is (2, 4) like B, so no option is right |
+| JEE Mains Chemistry, Coordination Compounds | 4da00b13 | [Co(CO3)3]3- is low spin, so Statement I is false; key (C) |
+| JEE Mains Chemistry, Coordination Compounds | e117d2db | CFSE order: the true answer is (A), the key is (B) |
+| JEE Mains Chemistry, Coordination Compounds | 688a6bf5 | the stem asks for delta0, the key needs the CFSE |
+| JEE Mains Chemistry, Coordination Compounds | 794702fa | the stem asks for delta0, the key needs the CFSE |
+| JEE Mains Chemistry, Coordination Compounds | 9fa9710d | intensity of colour and ligand field strength are mixed up |
+| JEE Mains Maths, Sequences and Series | 10b44539 | the common difference comes to 6 one way and 7 the other |
+| JEE Mains Maths, Sequences and Series | 148fb538 | the data are inconsistent as printed |
+| JEE Mains Maths, Sequences and Series | 2c67d084 | n^3 and n^2 are mixed up; the stored solution has the same slip |
+| JEE Mains Maths, Sequences and Series | 30def02b | 16a + b is printed where 16a + 12b is needed |
+| JEE Mains Maths, Sequences and Series | 3971bdbb | option (D) is misprinted (4^101) |
+| JEE Mains Maths, Sequences and Series | 5719230f | a18 is printed for a78 |
+| JEE Mains Maths, Sequences and Series | 785e6700 | T1 does not match the data: the true value is 26/35, the key is 2/3 |
+| JEE Mains Physics, Current Electricity | 137a6c38 | the voltmeter reads 40, the key is 45 |
+| JEE Mains Physics, Current Electricity | a7426a42 | alpha is positive from the numbers given, the key makes it negative |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 115275c8 | 7 counts the solution's own structure; the figure and the booklet's working show different rings |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 3097710a | the stem does not name the product |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 3c8a7890 | C4H5N also fits isomers with no sp3 carbon |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 5530613b | the key does not follow from the figure |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 5b516fc5 | the figure's answer is not among the options |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 91841791 | there are 6 nucleophiles, the key is 5 |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | e370decb | the figure shows a di-tert-butyl cation: 5, the key is 4 |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | e71a58ef | B and C are drawn the same, and the keyed order is wrong |
+| JEE Mains Physics, Electrostatics | 2513ae61 | the stem does not say which of C1 and C2 has air |
+| JEE Mains Physics, Electrostatics | 268d8d94 | the distance is not stated |
+| JEE Mains Physics, Electrostatics | 421d4cea | the true flux is about q/28 epsilon0, which is not an option |
+| JEE Mains Physics, Electrostatics | 7afda126 | the flux through the flat face is 0; the key is q/2 epsilon0 |
+| JEE Mains Physics, Electrostatics | 897fc969 | no point gives zero field |
+| JEE Mains Physics, Electrostatics | b7869642 | with the axis through the centre of mass no option is right |
+| JEE Mains Physics, Electrostatics | b7af15e6 | the letters in the figure contradict the stem |
+| JEE Mains Maths, Conic Sections | 5beeecf6 | the circle crosses the parabola, so it does not touch it as stated |
+| JEE Mains Maths, Conic Sections | 61fb6e71 | k = 3 and k = -3 both work, so two options are right |
+| JEE Mains Maths, Conic Sections | 911b3bf6 | four circles touch the lines, so option (A) is also possible |
+| JEE Mains Maths, Conic Sections | 38223cc2 | the key needs the vertex and focus to be in line with the origin, which is not stated |
+| JEE Mains Maths, Conic Sections | adaece92 | the stem does not say the circle passes through the meeting point of the two lines |
+| JEE Mains Maths, Conic Sections | f3eb2b0b | A and B are not on the hyperbola as printed; the stored solution says so |
+| JEE Mains Maths, Three Dimensional Geometry | 2007f0ed | (A) and (B) are both right; the stored solution says so |
+| JEE Mains Maths, Three Dimensional Geometry | 9103a6e7 | no value of a gives the printed angle with the plane |
+
+### Stepped, worth a look
+
+| Where | Question | What |
+|---|---|---|
+| JEE Mains Chemistry, The d- and f-Block Elements | 632cf9eb | aqueous Co3+ is low spin; the key 5 is for the free ion |
+| JEE Mains Chemistry, The d- and f-Block Elements | 202903ae | Nessler's reagent and its oxygen |
+| JEE Mains Chemistry, Some Basic Concepts of Chemistry | 5b6edd69 | the density is taken as 1 without saying so |
+| JEE Mains Chemistry, Some Basic Concepts of Chemistry | c7c6b945 | worth a second look |
+| JEE Mains Chemistry, The d- and f-Block Elements | b227b350 | worth a second look |
+| JEE Mains Chemistry, The d- and f-Block Elements | ad85a7f3 | worth a second look |
+| JEE Mains Chemistry, Some Basic Concepts of Chemistry | d609c6d5 | worth a second look |
+| JEE Mains Chemistry, The d- and f-Block Elements | f602a345 | worth a second look |
+| JEE Mains Maths, Relations and Functions | 86dfeb53 | stem typo: "integral" should be "interval" |
+| JEE Mains Maths, Relations and Functions | ae6cd4b6 | the range should be closed at alpha (harmless) |
+| JEE Mains Chemistry, Coordination Compounds | c8e12471 | worth a second look (CFSE wording) |
+| JEE Mains Chemistry, Coordination Compounds | ccf7943d | worth a second look (CFSE wording) |
+| JEE Mains Chemistry, Coordination Compounds | e741d2dd | worth a second look |
+| JEE Mains Chemistry, Coordination Compounds | edd8a61e | worth a second look |
+| JEE Mains Chemistry, Coordination Compounds | fd452586 | worth a second look |
+| JEE Mains Maths, Sequences and Series | ef2e4331 | "greatest value" is used for a local maximum |
+| JEE Mains Physics, Current Electricity | 54db723e | worth a second look |
+| JEE Mains Chemistry, Coordination Compounds | 6e15b64f | stem misprint (Cl2) |
+| JEE Mains Chemistry, Coordination Compounds | 8e94ae3b | stem misprint (delta0 = 0) |
+| JEE Mains Maths, Sequences and Series | 6d2d5da9 | worth a second look |
+| JEE Mains Physics, Current Electricity | 5972fa44 | "diagram" is printed for "diagonal"; the stored solution mentions the official key |
+| JEE Mains Physics, Current Electricity | e6011934 | the stem does not give the length of wire XY (100 cm is needed) |
+| JEE Mains Chemistry, Organic Chemistry - Some Basic Principles and Techniques | 1155b68e | the triol is drawn without stereochemistry and is counted as active |
+| JEE Mains Physics, Electrostatics | e017cd83 | the 2 C ring's push on itself is left out |
+| JEE Mains Maths, Conic Sections | 67f27a2b | the stem does not say "positive" x-axis |
+| JEE Mains Maths, Three Dimensional Geometry | 403f75bf | stem misprint: the first direction prints a unit vector a-hat where a times i-hat is meant |
+
+Skipped because the answer is one line, so there is nothing to split: 5d07bfc9, 9468c1fd, 363b0cd9, a7f3b9fc, 25dda592, 421a8740, f84c8294.
