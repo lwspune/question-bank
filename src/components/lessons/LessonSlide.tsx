@@ -99,7 +99,7 @@ function Question({
         />
       )}
       <Beside slide={slide} shown={shown}>
-        <ul className="mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2">
+        <ul className={cn("mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2", slide.picture && q.options.some((o) => longMaths(o.text)) && "lg:grid-cols-1")}>
           {q.options.map((o) => {
             const right = shown > 0 && o.label === q.answer?.correctLabel;
             return (
@@ -131,6 +131,11 @@ function Question({
       )}
     </>
   );
+}
+
+/** Maths does not break into lines, so a long piece needs the whole width beside a picture. */
+function longMaths(option: string): boolean {
+  return [...option.matchAll(/\\\((.*?)\\\)/g)].some(([, maths]) => maths.replace(/\\[a-z]+|[{}\s]/gi, "").length > 18);
 }
 
 /** Four lines or more. A table is never split between columns. */

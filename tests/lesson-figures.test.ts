@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areas, balls, clock, columns, cross, figure, grid, level, line, numberLine, numbers, pie, poly, ring, squareCut, squares, tank, tiles, tree, venn, words } from "@/lib/lessons/figures";
+import { areas, balls, clock, columns, cross, figure, grid, level, line, nest, numberLine, numbers, pie, poly, ring, squareCut, squares, tank, tiles, tree, venn, words } from "@/lib/lessons/figures";
 import { beats, equalParts, labelsThatDoNotFit, pictureAlt, sale } from "@/lib/lessons/pictures";
 
 /** Pictures that are not a road or a bar: drawn from shapes that appear one after another. */
@@ -87,6 +87,15 @@ describe("a figure", () => {
     expect(squareCut(8, 2, "sum").shapes.filter((s) => s.type === "poly")).toHaveLength(4);
     expect(pictureAlt(squareCut(256, 144, "difference"))).toBe("A square of side 256 with a square of side 144 cut from its corner.");
     expect(labelsThatDoNotFit(squareCut(8.7, 1.3, "sum"))).toEqual([]);
+  });
+  it("puts boxes inside boxes and opens the inside one first", () => {
+    const n = nest("√4 = 2", "√(7 + 2) = 3");
+    expect(pictureAlt(n)).toBe("Boxes inside boxes, worked from the inside out: √4 = 2; √(7 + 2) = 3.");
+    const [inner, outer] = n.shapes.filter((s) => s.type === "poly");
+    expect([inner.step, outer.step]).toEqual([1, 2]);
+    expect(inner.at[0][1]).toBeGreaterThan(outer.at[0][1]);
+    expect(inner.at[2][1]).toBeLessThan(outer.at[2][1]);
+    expect(labelsThatDoNotFit(n)).toEqual([]);
   });
   it("draws the average as a level line at the right height", () => {
     const p = level([["A", 10], ["B", 30], ["C", 20]]);

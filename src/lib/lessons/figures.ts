@@ -275,6 +275,22 @@ export function squareCut(a: number, b: number, kind: "sum" | "difference"): Fig
   );
 }
 
+/** Boxes inside boxes, the innermost first: brackets in brackets, roots in roots. */
+export function nest(...inside: string[]): FigurePicture {
+  const n = inside.length;
+  return figure(
+    `Boxes inside boxes, worked from the inside out: ${inside.join("; ")}.`,
+    42 * n + 4,
+    inside.map((_, at) => n - 1 - at).flatMap((deep, at) => {
+      const step = at + 1;
+      return [
+        box(4 + 18 * deep, 4 + 34 * deep, 552 - 50 * deep, 34 * (n - deep) + 8 * (n - 1 - deep), { step, fill: at === 0 ? 0 : undefined }),
+        words(16 + 18 * deep, 21 + 34 * deep, inside[at], { side: "start", step }),
+      ];
+    }),
+  );
+}
+
 /** Single values as columns, and their average as a dashed level line across them: [name, value]. */
 export function level(values: Counted[], says?: string): FigurePicture {
   const [ground, room, right] = [196, 160, 446];

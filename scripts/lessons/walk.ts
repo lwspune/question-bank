@@ -46,7 +46,7 @@ const LONG = 90;
         if (!slides) throw new Error(`${slug} did not open`);
         await ev("Promise.all(['KaTeX_Main','KaTeX_Math','KaTeX_Size1','KaTeX_Size2','KaTeX_Size3','KaTeX_Size4','KaTeX_AMS'].map(f=>document.fonts.load('20px '+f))).then(()=>document.fonts.ready).then(()=>1)");
         for (let n = 0; n < slides; n++) {
-          const seen = String(await ev(`(()=>{self.deckTo(${n});const b=document.getElementById('body');return [b.scrollHeight-b.clientHeight,b.scrollWidth-b.clientWidth,b.querySelectorAll('.katex-error').length].join()})()`));
+          const seen = String(await ev(`(()=>{self.deckTo(${n});const b=document.getElementById('body');return [b.scrollHeight-b.clientHeight,Math.max(b.scrollWidth-b.clientWidth,...[...b.querySelectorAll('li')].map(x=>x.scrollWidth-x.clientWidth-1)),b.querySelectorAll('.katex-error').length].join()})()`));
           const [over, side, maths] = seen.split(",").map(Number);
           if (side > 0 || maths > 0 || (size === "board" && over > LONG)) {
             faults++;
