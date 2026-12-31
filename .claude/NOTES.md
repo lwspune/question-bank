@@ -83,6 +83,7 @@ The repo is **public**: never add business figures, student data, emails, keys o
 - Every PDF download needs a pass.
 - `/play` games may use lives, game over, random drops and scores inside a round. Everything else follows the engagement principles in CLAUDE.md.
 - Exam-circle team replies end on the last useful line, with no closing question.
+- **Class slides (`/dashboard/lessons`):** read `CLASS_SLIDES.md` first, for any exam or subject. Start from evidence: how often a type is asked, what students get wrong, known traps, quick routes.
 - Cookie names use underscores (`qb_exam`), not colons.
 - **Feature previews (owner, 2026-12-26):** a student-facing feature that gets a first-time preview ships with an entry in `src/lib/featurePreview/catalog.ts`, a clip in `src/components/featurePreview/clips/` (added to `clips/index.ts`, CSS under its own prefix), and a `PreviewSpot` under the feature. The same list feeds the public `/features` page and V's line about it, so keep it current; a new entry rides `chat_settings.feature_previews` unless its feature has its own switch. Each preview shows once per account ever, never two on one visit.
 

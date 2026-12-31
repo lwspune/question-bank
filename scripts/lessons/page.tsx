@@ -47,19 +47,21 @@ const icon = (d: string) => `<svg width="22" height="22" viewBox="0 0 24 24" fil
 
   execFileSync("npx", ["tailwindcss", "-i", "src/app/globals.css", "-o", `${out}/page.css`, "--minify", "--content", "./src/components/lessons/*.tsx,./src/components/math/*.tsx,./scripts/lessons/page.tsx"], { shell: true, stdio: "ignore" });
   const katex = JSON.parse(readFileSync("node_modules/katex/package.json", "utf8")).version;
-  const chapters = sessionsByChapter().map((g) => ({ name: g.chapter, sessions: g.sessions.map((s) => ({ slug: s.slug, n: s.number, title: s.title })) }));
+  // A page made for one exam names and lists only that exam.
+  const exam = LESSON_SESSIONS.find((x) => x.slug.startsWith(only[0] ?? ""))!.exam;
+  const chapters = sessionsByChapter().filter((g) => g.exam === exam).map((g) => ({ name: g.chapter, sessions: g.sessions.map((s) => ({ slug: s.slug, n: s.number, title: s.title })) }));
   writeFileSync(
     `${out}/index.html`,
     `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>AFCAT Maths class slides</title>
-<meta name="claude:search" content="One-hour maths classes as tap-through slides for the AFCAT exam, by chapter. Pick a session, then each tap opens the next step, answer or slide. Pictures move to show the idea.">
+<html lang="en"><head><meta charset="utf-8"><title>${exam} Maths class slides</title>
+<meta name="claude:search" content="One-hour maths classes as tap-through slides for the ${exam} exam, by chapter. Pick a session, then each tap opens the next step, answer or slide. Pictures move to show the idea.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/${katex}/katex.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap">
 <link rel="stylesheet" href="page.css">
 <style>:root{--font-sans:Inter;--font-serif:"Source Serif 4";--font-devanagari:serif;--deck-size:32px}html,body{height:100%}[hidden]{display:none!important}</style></head>
 <body class="bg-card font-sans text-foreground antialiased">
-<div id="home" class="mx-auto max-w-2xl px-4 py-6"><h1 class="text-2xl font-semibold">AFCAT Maths class slides</h1><div id="chapters" class="mt-4 space-y-3"></div></div>
+<div id="home" class="mx-auto max-w-2xl px-4 py-6"><h1 class="text-2xl font-semibold">${exam} Maths class slides</h1><div id="chapters" class="mt-4 space-y-3"></div></div>
 <div id="deck" hidden class="flex flex-col overflow-hidden bg-card" style="height:100dvh">
 <div class="flex shrink-0 items-center gap-2 border-b px-3 py-2"><button id="menu" class="${BUTTON}" aria-label="Slide list" aria-expanded="false">${icon("M4 6h16M4 12h16M4 18h16")}</button>
 <p class="min-w-0 flex-1 truncate text-sm" id="stage"></p><span class="shrink-0 text-xs text-muted-foreground" id="count"></span><button id="leave" class="${BUTTON}" aria-label="All sessions">${icon("M18 6 6 18M6 6l12 12")}</button></div>

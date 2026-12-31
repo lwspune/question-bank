@@ -3,7 +3,7 @@
  * Maths goes between dollars (rupees are written ₹), and every session gets
  * the same hour: recall 5, basic 15, build 15, exam level 20, close 5.
  */
-import type { LessonPicture, LessonSession, Slide, StageId } from "./types";
+import type { LessonPicture, LessonSession, QuestionNotes, Slide, StageId } from "./types";
 
 export function maths(text: string): string {
   const parts = text.split("$");
@@ -43,9 +43,15 @@ export const wrong = (title: string, wrongWay: string, right: string, picture?: 
   right: maths(right),
   picture,
 });
-/** A bank question, by id. */
-export const q = (questionId: string, picture?: LessonPicture): Slide => ({ kind: "question", questionId, picture });
-export const challenge = (questionId: string, picture?: LessonPicture): Slide => ({ kind: "question", questionId, challenge: true, picture });
+type Beside = LessonPicture | QuestionNotes | undefined;
+const beside = (extras: Beside[]) => {
+  const picture = extras.find((x): x is LessonPicture => !!x && "kind" in x);
+  const { trap, faster } = extras.find((x): x is QuestionNotes => !!x && !("kind" in x)) ?? {};
+  return { picture, ...(trap && { trap: maths(trap) }), ...(faster && { faster: maths(faster) }) };
+};
+/** A bank question, by id, with its picture and its trap or faster way, in any order. */
+export const q = (questionId: string, ...extras: Beside[]): Slide => ({ kind: "question", questionId, ...beside(extras) });
+export const challenge = (questionId: string, ...extras: Beside[]): Slide => ({ kind: "question", questionId, challenge: true, ...beside(extras) });
 export const recap = (...points: string[]): Slide => ({ kind: "recap", points: points.map(maths) });
 /** Three to a slide. */
 export const homework = (...ids: string[]): Slide[] =>

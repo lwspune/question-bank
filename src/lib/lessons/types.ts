@@ -71,12 +71,15 @@ export type Shape =
 export type FigurePicture = Shown & { kind: "figure"; alt: string; height: number; shapes: Shape[] };
 export type LessonPicture = RoadPicture | BarsPicture | MotionPicture | DialPicture | FigurePicture;
 
+/** After the working: why a wrong option looks right, and a quicker route. One line each. */
+export type QuestionNotes = { trap?: string; faster?: string };
+
 export type Slide =
   | { kind: "idea"; title: string; formula?: string; points: string[]; picture?: LessonPicture }
   | { kind: "worked"; title: string; prompt: string; steps: string[]; answer: string; picture?: LessonPicture }
   /** A short question of our own the class answers aloud or on paper. */
   | { kind: "try"; title: string; prompt: string; answer: string; working?: string; picture?: LessonPicture }
-  | { kind: "question"; questionId: string; /** For students who finish first. */ challenge?: boolean; picture?: LessonPicture }
+  | ({ kind: "question"; questionId: string; /** For students who finish first. */ challenge?: boolean; picture?: LessonPicture } & QuestionNotes)
   | { kind: "mistake"; title: string; wrong: string; right: string; picture?: LessonPicture }
   | { kind: "recap"; points: string[] }
   | { kind: "homework"; questionIds: string[] };
