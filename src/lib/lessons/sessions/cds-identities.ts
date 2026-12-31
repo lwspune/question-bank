@@ -34,17 +34,17 @@ export const CDS_IDENTITIES = chapter(
       basic: [
         ask("No long multiplying", "Find $12 \\times 8$ using squares only.", r`$10^2 - 2^2 = 96$.`, undefined, after(differenceMove(10, 2, ["10", "2"]))),
         idea("Square of a sum", r`(a+b)^2 = a^2 + 2ab + b^2`, ["Two squares and two equal rectangles.", r`$(a-b)^2 = a^2 - 2ab + b^2$.`, r`Add them: $2(a^2 + b^2)$.`], squareCut(3, 2, "sum")),
-        q("aa29b834-0b85-4da0-962a-61f49bf2b7c1", after(squareCut(5, 4, "sum")), { faster: r`$(p+q)^2 + (p-q)^2 = 2(p^2 + q^2)$, so the answer is 2.` }),
+        q("aa29b834-0b85-4da0-962a-61f49bf2b7c1", after(areaGrid([[5, "p"], [4, "q"]], [[5, "p"], [4, "q"]], [["p²", "pq"], ["pq", "q²"]])), { faster: r`$(p+q)^2 + (p-q)^2 = 2(p^2 + q^2)$, so the answer is 2.` }),
         idea("Difference of squares", r`a^2 - b^2 = (a-b)(a+b)`, ["Cut the small square, move one strip.", "It becomes a rectangle.", r`Also $(a+b)^2 - (a-b)^2 = 4ab$.`], differenceMove(5, 2, ["a", "b"])),
         q("8d49a92e-96ba-4d1d-b667-0bc8bfa1f1fd", { faster: r`$x^4 - 1 = (x+1)(x-1)(x^2+1)$. So $p = -1$.` }),
-        q("4132c2e1-f3f0-40ab-b3a3-29c6a6c444fc", after(squareCut(3, 1, "difference")), { trap: r`The question asks $y : x$. The answer 3 : 1 is $x : y$.` }),
+        q("4132c2e1-f3f0-40ab-b3a3-29c6a6c444fc", after(numbers(["x = 3", "y = 1", "9 + 9 = 18"])), { trap: r`The question asks $y : x$. The answer 3 : 1 is $x : y$.` }),
       ],
       build: [
         ask("Two squares make zero", "$(x-3)^2 + (y-2)^2 = 0$. Find $x$ and $y$.", "3 and 2. A square is never below zero.", undefined, after(numberLine(0, 6, [2, "y = 2"], [3, "x = 3"]))),
         idea("A sum of squares that is zero", r`p^2 + q^2 = 0 \Rightarrow p = q = 0`, ["Each square is zero or more.", r`$a^2+b^2+c^2-ab-bc-ca$ is half of $(a-b)^2+(b-c)^2+(c-a)^2$.`, "So it is zero only when a = b = c."]),
         q("6dc06b0e-e7a7-4718-b50a-bde1abecebd2", after(numbers(["2", "3", "6", "8", "9"], () => false)), { trap: r`$\frac xy + \frac yx = 2$ means $(x-y)^2 = 0$, but the question says $x \ne y$.` }),
         q("1fd1c7d4-5626-4570-b778-5b50ab51c270", { faster: r`$(a+b+c)^2 - 3(ab+bc+ca)$ is a sum of squares, so every part is zero.` }),
-        q("149d3671-2254-40eb-8864-9873c821a7d1", after(squareCut(4, 1, "difference")), { faster: r`Try $a = 0, b = 1$: $x = \frac54$, $y = \frac14$, value 1. Only $b^2$ is 1.` }),
+        q("149d3671-2254-40eb-8864-9873c821a7d1", after(numbers(["x − a = 5/4", "y − b = −3/4", "value = 1"])), { faster: r`Try $a = 0, b = 1$: $x = \frac54$, $y = \frac14$, value 1. Only $b^2$ is 1.` }),
       ],
       exam: [
         q("1712600e-3f7b-4a75-b103-05f9d8370c7a", { trap: "One factor is negative, so the answer has a minus sign.", faster: r`Try 5, 4, 3: $12 \cdot 6 \cdot 4 \cdot (-2) = -576 = -4b^2c^2$.` }),
@@ -110,20 +110,20 @@ export const CDS_IDENTITIES = chapter(
         ask("Now the cubes", "$x + \\frac1x = 2$. Guess $x$, then find $x^3 + \\frac{1}{x^3}$.", "x = 1, so the value is 2.", undefined, after(cuboid(2, 2, 2, ["x", "x", "x"]))),
         idea("Cubes and sixth powers", r`x^3 + \tfrac1{x^3} = u^3 - 3u`, [r`Here $u = x + \frac1x$.`, r`With $v = x - \frac1x$: $x^3 - \frac1{x^3} = v^3 + 3v$.`, "A sixth power is a cube of x²."], cuboid(3, 3, 3, ["x", "x", "x"])),
         q("0b646e19-90c8-43aa-84d3-88ae8e538213", after(cuboid(2, 2, 2, ["x", "x", "x"])), { faster: r`$x = 2$ fits the line above: $8 + \frac18 = \frac{65}{8}$.` }),
-        q("e5727106-0f34-4345-92c3-5bf5c1ac9ee7", after(columns(["a³", [[125, "125"]]], ["3a", [[15, "15"]]])), { trap: r`125 is $5^3$. Add $3 \times 5$ for the difference of cubes.` }),
+        q("e5727106-0f34-4345-92c3-5bf5c1ac9ee7", after(columns(["5³", [[125, "125"]]], ["3 × 5", [[15, "15"]]])), { trap: r`125 is $5^3$. Add $3 \times 5$ for the difference of cubes.` }),
         q("ea0205d7-cb3b-4455-a979-50882ce77d82", after(numbers(["47", "7", "3", "18"])), { trap: "Go down step by step: 47 gives 7, then 7 gives 3. Add 2, then take the root." }),
         q("3176799f-5b85-4758-bec1-a73bf44ecc28", after(numberLine(0, 3, [0.5, "1/x"], [2, "x"])), { faster: r`$x = 2$: $16 - \frac1{16} = \frac{255}{16}$.` }),
         q("5baee729-cccc-40ed-ae09-4e5ebec51d1d", after(numbers(["p = 3/2", "q = 15/4"])), { faster: r`$x = 2$: $p = \frac32$, $q = \frac{15}{4}$. Then $p^4 + 4p^2 = q^2$.` }),
       ],
       exam: [
-        idea("Never below 2", r`t + \tfrac1t \ge 2 \quad (t > 0)`, ["The least value 2 comes at t = 1.", "It is true only for positive t.", r`Also $x + y \ge 2\sqrt{xy}$.`], columns(["t = 1/2", [[2.5, "2.5"]]], ["t = 1", [[2, "2"]]], ["t = 2", [[2.5, "2.5"]]])),
+        idea("Never below 2", r`t + \tfrac1t \ge 2 \quad (t > 0)`, ["The least value 2 comes at t = 1.", "It is true only for positive t.", r`For positive x, y: $x + y \ge 2\sqrt{xy}$.`], columns(["t = 1/2", [[2.5, "2.5"]]], ["t = 1", [[2, "2"]]], ["t = 2", [[2.5, "2.5"]]])),
         q("37857066-4399-4647-8d8a-980751ea4bbd", after(columns(["x = 1/2", [[3, "3"]]], ["x = 1", [[2.5, "2.5"]]], ["x = 2", [[3, "3"]]])), { trap: r`The expression is $x + \frac1x + \frac12$. Do not drop the $\frac12$.` }),
         q("d2d8d5e7-6aa4-4ac0-b251-047d0f7b1a3c", after(areaGrid([[5, "5"]], [[5, "5"]], [["25"]])), { faster: r`Both brackets are least at 1: $5 \times 5 = 25$.` }),
-        challenge("fb5aafe0-7175-4ec8-98cd-501cdd3a1cfd", { faster: r`Put $a = b = 1$: $3 \times 3 = 9$.` }),
+        challenge("fb5aafe0-7175-4ec8-98cd-501cdd3a1cfd", { faster: r`$t + \frac1t$ is least at $t = 1$. So put $a = b = 1$: $3 \times 3 = 9$.` }),
       ],
       close: [
         wrong("The wrong sign", r`$x^3 - \frac1{x^3} = v^3 - 3v$`, r`$x^3 - \frac1{x^3} = v^3 + 3v$. The difference takes plus.`, cuboid(3, 3, 3, ["v", "v", "v"])),
-        recap("Square: then take away or add 2.", "Cube of a sum: u³ − 3u.", "Cube of a difference: v³ + 3v.", "t + 1/t is at least 2 for t > 0."),
+        recap("Square, then take away 2 or add 2.", "u = x + 1/x gives x³ + 1/x³ = u³ − 3u.", "v = x − 1/x gives x³ − 1/x³ = v³ + 3v.", "t + 1/t is at least 2 for t > 0."),
         ...homework("b461a253-36c5-4c44-b700-1c9f9ca8f120", "94cf9c27-d594-415c-8a24-1f9ac59be95f", "e3d3374e-70c9-4581-8a63-308a397cc85b"),
       ],
     },
@@ -131,8 +131,8 @@ export const CDS_IDENTITIES = chapter(
       title: "Three terms and the cube rule",
       goal: "Use the square of three terms, and the rule when three numbers add to zero.",
       recall: [
-        ask("Three brackets", "What is $(a - b) + (b - c) + (c - a)$?", "0. Each letter comes once with plus and once with minus.", undefined, after(numberLine(-3, 3, [-2, "c − a"], [1, "a − b"], [2, "b − c"]))),
-        ask("Square of a sum", "What is $(1 + 2 + 3)^2$?", "36.", undefined, after(numberLine(0, 6, [1, "1"], [2, "+2"], [3, "+3"], [6, "6"]))),
+        ask("Three brackets", "What is $(a - b) + (b - c) + (c - a)$?", "0. Each letter comes once with plus and once with minus.", undefined, after(numberLine(-3, 3, [-3, "c − a"], [1, "a − b"], [2, "b − c"]))),
+        ask("Square of a sum", "What is $(1 + 2 + 3)^2$?", "36.", undefined, after(numberLine(0, 6, [1, "1"], [3, "+2"], [6, "+3"]))),
       ],
       basic: [
         ask("Nine pieces", "Open $(a + b + c)^2$.", r`$a^2 + b^2 + c^2 + 2(ab + bc + ca)$.`, undefined, after(nine())),
@@ -152,7 +152,7 @@ export const CDS_IDENTITIES = chapter(
       exam: [
         idea("The full identity", r`a^3+b^3+c^3-3abc = (a+b+c)(\sum a^2 - \sum ab)`, ["It is 0 when a + b + c = 0 or a = b = c.", "Second bracket = (a + b + c)² − 3(ab + bc + ca)."]),
         q("96ae7d0e-d07d-4fbe-a87a-6b9947cb61a4", after(columns(["(sum)²", [[100, "100"]]], ["3 × pairs", [[54, "54"]]], ["left", [[46, "46"]]])), { trap: "Second bracket is 100 − 3 × 18 = 46, not 100 − 18." }),
-        q("885fcec7-3ccd-4df2-895c-4d7a14090172", after(numbers(["−5", "1", "7"])), { faster: "Put 1, 2, 3: top 18, bottom 18. Only option 1 is left." }),
+        q("885fcec7-3ccd-4df2-895c-4d7a14090172", after(numbers(["α = −5", "β = 1", "γ = 7"])), { faster: "Put a, b, c = 1, 2, 3: top 18, bottom 18. Only the answer 1 fits." }),
         q("e6d6c74c-ae57-4a51-9d16-f71f23962dff", { faster: r`Try $x=1, y=2, z=0$: the value is 65. Only the first option gives 65.` }),
         challenge("e4e0e04a-3b4f-463a-9e2f-1716976a7126", { faster: r`Try $a = b = 1, c = 0$: the value is 16, which is $8(a^3+b^3+c^3)$.` }),
       ],
@@ -166,7 +166,7 @@ export const CDS_IDENTITIES = chapter(
       title: "Fractions and factors",
       goal: "Factorise first, cancel whole factors, and add fractions.",
       recall: [
-        ask("Factorise", "Factorise $x^2 - 9x + 14$.", "(x − 2)(x − 7).", undefined, after(areaGrid([[4, "x"], [3, "7"]], [[4, "x"], [2, "2"]], [["x²", "7x"], ["2x", "14"]]))),
+        ask("Factorise", "Factorise $x^2 - 9x + 14$.", "(x − 2)(x − 7).", undefined, after(numbers(["−2 × −7 = 14", "−2 − 7 = −9"]))),
         ask("Take away", "What is $\\frac12 - \\frac13$?", r`$\frac16$.`, undefined, after(equalParts(["1/2", 3, ""], ["1/3", 2, ""]))),
       ],
       basic: [
@@ -174,7 +174,7 @@ export const CDS_IDENTITIES = chapter(
         idea("Cancel factors only", r`\frac{(x-1)(x^2+x+1)}{x^2+x+1} = x - 1`, ["Factorise top and bottom first.", "Cancel a whole bracket, never one term.", "With x = 9999, simplify first."], areaGrid([[3, "x"], [2, "2"]], [[3, "x"]], [["x²", "2x"]])),
         q("d910d9d9-7e0e-4bc3-8f94-ea26ad3c00cc", after(columns(["x", [[9999, "9999"]]], ["x ÷ 3", [[3333, "3333"]]])), { faster: "After cancelling it is x ÷ 3." }),
         q("e6ddd1c0-f725-46cc-8fdc-783859c0d7b1", after(numberLine(0, 8, [1, "1"], [2, "2"], [7, "7"])), { faster: r`Put $x = 2$: the top is 0. Only $x - 2$ does that.` }),
-        q("9c95dae3-1d7f-4d58-aec8-88f1e18f17a4", after(squareCut(4, 2, "difference")), { faster: r`Put $x = 0$: the value is 0. Only $x^2$ does that.`, trap: r`The bottom is $(x^2 - 12)^2$, not $x^4 - 144$.` }),
+        q("9c95dae3-1d7f-4d58-aec8-88f1e18f17a4", after(numbers(["x = 0", "top = 0", "bottom = 144"])), { faster: r`Put $x = 0$: the value is 0. Only $x^2$ does that.`, trap: r`The bottom is $(x^2 - 12)^2$, not $x^4 - 144$.` }),
       ],
       build: [
         ask("What to add", "What do you add to $\\frac14$ to get $\\frac34$?", r`$\frac12$. Target minus given.`, undefined, after(equalParts(["1/4", 1, ""], ["3/4", 3, ""]))),
@@ -193,7 +193,7 @@ export const CDS_IDENTITIES = chapter(
       ],
       close: [
         wrong("Cancel a single term", r`$\frac{x^2 + 3x}{x + 3} = x^2 + x$`, "Factorise: x(x + 3) over (x + 3) is x.", areaGrid([[3, "x"], [3, "3"]], [[3, "x"]], [["x²", "3x"]])),
-        recap("Factorise before anything.", "Cancel whole brackets only.", "Add to get Q from P: Q − P.", "A small number can test the options."),
+        recap("Factorise before anything.", "Cancel whole brackets only.", "What to add = target minus given.", "A small number can test the options."),
         ...homework("63573a1c-7a1e-4d3a-bd81-c9fe5f2b6567", "ed89bd00-7e55-46b3-ba2b-235ccb339f8e", "6f2493c5-992b-477a-b673-73ce8ad16a81", "57d26538-b637-4cf0-ad73-11b91ba5fb7f", "e9e69d05-7cff-426f-bd47-ea86c5ccf49f"),
       ],
     },

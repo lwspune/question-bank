@@ -35,7 +35,7 @@ export const CDS_QUADRATIC = chapter(
       exam: [
         q("ab925a46-ce2b-4559-aaf8-1519ac7f327a", roots(1, 3, -70, -12, 9), { faster: r`Numbers near $\sqrt{294/4} \approx 8.6$: 7, 8, 9, 10.` }),
         q("bf2d2a0c-1718-433e-9748-39b59d0aac7b", roots(7, -34, -48, -2, 8), { faster: r`Sum 14 means 6 and 8: $\frac16 + \frac18 = \frac7{24}$.` }),
-        q("8bb94127-7577-439e-bd9b-5ac4bffcc808", roots(1, 2, -80, -12, 10), { trap: "Price per metre goes DOWN when the cloth is longer.", faster: r`Try 8 m: $1250 - 1000 = 250$.` }),
+        q("8bb94127-7577-439e-bd9b-5ac4bffcc808", { trap: "Price per metre goes DOWN when the cloth is longer.", faster: r`Try 8 m: $1250 - 1000 = 250$.` }),
         challenge("0d3c4f64-9604-4f92-b04e-47ca7d277e11", { faster: "x is about 1.37, so y is about 2.55. Only the first option is near 0." }),
       ],
       close: [
@@ -68,7 +68,7 @@ export const CDS_QUADRATIC = chapter(
       ],
       exam: [
         q("c6e8ed7f-7b3c-42ea-b5ee-017c4da66213", roots(1, -3, 2, 0, 3), { faster: r`Try $x^2 - 3x + 2$: value $-\frac32 = \frac{b}{ac}$.` }),
-        q("ea694306-bfd7-4188-a75a-4be0cf0c4fc3", after(curve(1, -2, 2, 0, 2)), { trap: "S = sin²θ lies from 0 to 1. Look only there.", faster: r`$S^2 - 2P = (1 - s)^2 + 1$, where $s = \sin^2\theta$.` }),
+        q("ea694306-bfd7-4188-a75a-4be0cf0c4fc3", after(curve(1, -2, 2, 0, 2)), { trap: "S = sin²θ lies from 0 to 1. Look only there.", faster: r`$S^2 - 2P = (1 - s)^2 + 1$, where $s = \sin^2\theta$. It is least, 1, at $s = 1$.` }),
         challenge("313b98a9-2583-4eb9-ad11-4fe37609af02", { faster: r`Put $n = 1$: $2(\alpha^3+\beta^3) = -2$. Only $-(n^3+1)$ gives $-2$.` }),
       ],
       close: [
@@ -90,13 +90,13 @@ export const CDS_QUADRATIC = chapter(
         q("33c115fb-70c9-4bcb-9207-91c86f206340", roots(1, -15, 56, 4, 11), { faster: "p − q = 1 and p + q = 15: 8 and 7, product 56." }),
         q("0d97f28d-fbf6-40a7-affc-142fc0128c9a", after(curve(1, -5, 0, -1, 6)), { trap: "The constant term is c − 5, not c." }),
         q("3728539f-f89d-45fe-865c-9da745acb285", roots(1, 2, -15, -7, 5), { faster: "3 and −5 have product −15 and differ by 8." }),
-        q("01ca51e4-962e-41f2-95db-db76ee8adee8", roots(2, -40 / 3, 128 / 9, 0, 6), { trap: "The roots are 2p and p/2, so the gap is 3p/2.", faster: "3p/2 = 4, so p = 8/3." }),
+        q("01ca51e4-962e-41f2-95db-db76ee8adee8", { trap: "The roots are 2p and p/2, so the gap is 3p/2.", faster: "3p/2 = 4, so p = 8/3." }),
       ],
       build: [
         ask("Ratio of roots", "Roots are in the ratio 3 : 2 and add to 10. What are they?", "6 and 4.", undefined, roots(1, -10, 24, 2, 8)),
         idea("Roots in a ratio", r`mn\,b^2 = (m+n)^2\,ac`, ["For 2 : 1 this is 2b² = 9ac.", "Reciprocal roots: c = a.", "Equal and opposite: b = 0."], curve(1, -10, 24, 2, 8)),
         q("6d1f88b5-367e-480b-a9eb-074a472bf8f4", roots(12, 5 * Math.sqrt(10), 5, -1.2, 0), { faster: r`Roots $3t, 2t$: $6t^2 = \frac5{12}$, and $m = 60|t|$.` }),
-        q("ad071226-9d7f-4d27-a1e2-08243e0b8bf9", after(curve(1, -3, 2, 0, 3)), { trap: "One root twice the other means 2b² = 9ac." }),
+        q("ad071226-9d7f-4d27-a1e2-08243e0b8bf9", after(curve(1, 9, 18, -8, 0)), { trap: "One root twice the other means 2b² = 9ac." }),
         q("09be60aa-1c51-43db-a1b3-0f1d1dd34ff5", roots(1, -4, 3, 0, 4), { faster: "Take c = 1: equal roots, b² = 4a. Only the first option gives it." }),
       ],
       exam: [
@@ -136,7 +136,7 @@ export const CDS_QUADRATIC = chapter(
       ],
       exam: [
         idea("Positive for every x", r`a > 0 \ \text{and} \ b^2 - 4ac < 0`, ["Perfect square: b² = 4ac.", "A perfect square is 0 somewhere, so it is not always positive."], curve(1, 1, 2, -3, 2)),
-        q("6b4fd333-7ab9-49ec-9659-f8d958005e65", after(curve(1, -2, 1, -1, 3)), { faster: "x = 1 is a root (coefficients add to 0), so both roots are 1." }),
+        q("6b4fd333-7ab9-49ec-9659-f8d958005e65", after(curve(1, -2, 1, -1, 3)), { faster: r`x = 1 is a root, as the coefficients add to 0. So the product $\frac{c(a - b)}{a(b - c)}$ is 1.` }),
         q("6c97f0fe-db09-4941-a6fe-91d972bab567", roots(36, 48, 16, -1.5, 0.5), { trap: "Both k = 6 and k = 2/3 make a square, so two values." }),
         challenge("7e772433-544f-40cb-87a8-fa7d4ea76189", { trap: "Use the SMALLEST cos²θ, at 45°, not the largest.", faster: r`$\cos^2\theta \ge 4p$ must hold at 45°, so $p \le \frac18$.` }),
       ],
@@ -165,8 +165,8 @@ export const CDS_QUADRATIC = chapter(
       build: [
         ask("Hidden quadratic", "$x^4 - 5x^2 + 4 = 0$. Put $u = x^2$. Solve.", r`$u = 1, 4$, so $x = \pm1, \pm2$.`, undefined, roots(1, -5, 4, 0, 5)),
         idea("Put t for the pattern", r`t = x - \tfrac1x \Rightarrow x^2 + \tfrac1{x^2} = t^2 + 2`, [r`With $t = x + \frac1x$: it is $t^2 - 2$.`, r`$u = x^2$ cannot be negative.`, "After squaring, test every root."]),
-        q("b87ff3d7-26ff-4bb4-a7ef-53a5da213301", roots(6, -25, 24, 0, 4), { trap: r`$x^2 + \frac1{x^2}$ is $t^2 + 2$ here, so the $t$ equation is $6t^2 - 25t + 24$.` }),
-        q("40f859d8-c41a-492f-80a5-26859f75dd30", roots(6, -25, 24, 0, 4), { trap: r`$x^2 + \frac1{x^2}$ is $t^2 + 2$, not $t^2 - 2$.` }),
+        q("b87ff3d7-26ff-4bb4-a7ef-53a5da213301", { trap: r`$x^2 + \frac1{x^2}$ is $t^2 + 2$ here, so the $t$ equation is $6t^2 - 25t + 24$.` }),
+        q("40f859d8-c41a-492f-80a5-26859f75dd30", { trap: r`$x^2 + \frac1{x^2}$ is $t^2 + 2$, not $t^2 - 2$.` }),
       ],
       exam: [
         q("e1a505f6-62f7-41cb-abfa-3e3c9341420c", roots(1, -1, -1, -2, 3), { faster: r`$x^2 = \frac{1+\sqrt5}{2}$, so $2x^4 = 3 + \sqrt5$.` }),

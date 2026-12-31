@@ -53,8 +53,8 @@ export const CDS_LINEAR_EQUATIONS = chapter(
         ask("Both change", "Ages 20 and 12. What is the gap 5 years ago?", "8. The gap never changes.", undefined, after(boxes("15", "−", "7", "= 8"))),
       ],
       basic: [
-        ask("Write it", "Five years ago, Ram was 3 times as old as Sam. Write it.", r`$R - 5 = 3(S - 5)$.`, undefined, after(lines([3, -1, 10], [2, -1, -4], 0, 40))),
-        idea("Ages", r`R - n = k(S - n)`, ["Take n from both ages.", "A group of 4 gets 4n younger in n years.", "The gap between two ages never changes."], lines([3, -1, 10], [2, -1, -4], 0, 40)),
+        ask("Write it", "Five years ago, Ram was 3 times as old as Sam. Write it.", r`$R - 5 = 3(S - 5)$.`, undefined, after(boxes("R − 5", "= 3 ×", "(S − 5)"))),
+        idea("Ages", r`R - n = k(S - n)`, ["Take n from both ages.", "A group of 4 gets 4n younger in n years.", "The gap between two ages never changes."], boxes("20 − 12 = 8", "15 − 7 = 8")),
         q("56593e57-0597-48bc-956a-9695f1d04363", after(lines([3, -1, 10], [2, -1, -4], 0, 40)), { faster: "Try 32: Sam 14. Then 27 = 3 × 9, and 36 = 2 × 18." }),
         q("af807878-de76-492e-beed-34909ea0cae8", { faster: "Try 40: 40 + 40 = 80, and 1.6 × 50 = 80." }),
         q("f1eddf14-93f4-4df4-91e4-f9d0e1838672", after(lines([1, -3, -10], [1, -2, -1], 0, 20)), { trap: "Take the years from both ages, not one." }),
