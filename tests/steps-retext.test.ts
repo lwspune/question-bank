@@ -1,6 +1,6 @@
 /** Rewording a stored step set (2026-12-31): the texts change, the checks and their places never do. */
 import { describe, expect, it } from "vitest";
-import { draftTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql } from "../scripts/steps/retext-lib";
+import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql } from "../scripts/steps/retext-lib";
 import type { SharedCheck, StoredStepSet } from "@/lib/steps/core";
 
 const ID = "11111111-1111-4111-8111-111111111111";
@@ -48,6 +48,12 @@ describe("draftTexts", () => {
   it("puts a lone last step after the stored ones", () => {
     expect(draftTexts(old, "So \\(K = 9\\) J. The answer is (B).")).toEqual(["Energy.", "Square v.", "So \\(K = 9\\) J. The answer is (B)."]);
   });
+});
+
+describe("fixedTexts", () => {
+  it("replaces only the steps it names", () => expect(fixedTexts(["a", "b", "c"], { "2": "B" })).toEqual(["a", "B", "c"]));
+  it("leaves the texts alone without fixes", () => expect(fixedTexts(["a", "b"], undefined)).toEqual(["a", "b"]));
+  it("refuses a step that is not there", () => expect(() => fixedTexts(["a"], { "2": "B" })).toThrow(/step 2/));
 });
 
 describe("lateAnswers", () => {

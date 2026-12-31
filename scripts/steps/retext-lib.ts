@@ -30,6 +30,16 @@ export function draftTexts(old: StoredStepSet, draft: readonly string[] | string
   return typeof draft === "string" ? [...old.steps.slice(0, -1).map((s) => s.text), draft] : [...draft];
 }
 
+/** The texts with single steps replaced, by number from 1: a repair to one middle step of a set that only got an ending. */
+export function fixedTexts(texts: readonly string[], fixes: Readonly<Record<string, string>> | undefined): string[] {
+  const out = [...texts];
+  for (const [n, text] of Object.entries(fixes ?? {})) {
+    if (out[Number(n) - 1] === undefined) throw new Error(`no step ${n}`);
+    out[Number(n) - 1] = text;
+  }
+  return out;
+}
+
 const ANY = "any/any";
 const draftCheck = (c: StepCheck) => ({
   kind: c.kind,

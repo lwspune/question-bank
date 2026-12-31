@@ -17,7 +17,7 @@ import { join } from "node:path";
 import { Client } from "pg";
 import { isSharedRef, type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
 import { thinProblem } from "./lib";
-import { draftTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, type RetextContext } from "./retext-lib";
+import { draftTexts, fixedTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, type RetextContext } from "./retext-lib";
 
 const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const batch = get("batch");
@@ -115,12 +115,13 @@ function checked() {
     if (!existsSync(join(dir, `drafts-${nnn}.json`))) continue;
     const { rows, bank } = read<MetaFile>(f);
     const drafts = read<Drafts>(`drafts-${nnn}.json`);
+    const fixes = existsSync(join(dir, `fixes-${nnn}.json`)) ? read<Record<string, Record<string, string>>>(`fixes-${nnn}.json`) : {};
     const banks = new Map(bank.map((b) => [b.id, b]));
     for (const m of rows) {
       const d = drafts[m.id];
       if (!d) { missing++; console.log(`${nnn} ${m.id.slice(0, 8)} MISSING`); continue; }
       if (!Array.isArray(d) && typeof d !== "string") { flagged++; console.log(`${nnn} ${m.id.slice(0, 8)} FLAG ${d.flag}`); continue; }
-      const texts = draftTexts(m.set, d);
+      const texts = fixedTexts(draftTexts(m.set, d), fixes[m.id]);
       const why = retextProblems(m.set, texts, { ...m.ctx, bank: banks });
       if (why.length) { bad++; console.log(`${nnn} ${m.id.slice(0, 8)} REFUSED ${why.join("; ")}`); continue; }
       const late = lateAnswers(m.set, texts, banks);
@@ -133,6 +134,24 @@ function checked() {
   }
   console.log(`${good.length} clean (${odd} with new numbers, ${lateSets} maybe answered late) · ${bad} refused · ${flagged} flagged · ${missing} missing`);
   return good;
+}
+
+/** Sets whose check is answered a step late, as stored: one middle step each to repair, written to fixes-NNN.json. */
+function late() {
+  let n = 0;
+  for (const f of readdirSync(dir).filter((x) => /^meta-\d{3}\.json$/.test(x)).sort()) {
+    const nnn = f.slice(5, 8);
+    const { rows, bank } = read<MetaFile>(f);
+    const banks = new Map(bank.map((b) => [b.id, b]));
+    const questions = new Map(read<{ id: string }[]>(`questions-${nnn}.json`).map((q) => [q.id, q]));
+    const out = rows.flatMap((m) => {
+      const steps = lateAnswers(m.set, m.set.steps.map((s) => s.text), banks);
+      return steps.length ? [{ fixSteps: steps, ...questions.get(m.id) }] : [];
+    });
+    n += out.length;
+    writeFileSync(join(dir, `late-${nnn}.json`), JSON.stringify(out, null, 1));
+  }
+  console.log(`${n} sets with a check maybe answered late`);
 }
 
 async function apply() {
@@ -158,6 +177,6 @@ async function apply() {
 }
 
 const mode = process.argv[2];
-const run = mode === "export" ? exportSets : mode === "check" ? async () => void checked() : mode === "apply" ? apply : null;
-if (!run) throw new Error("export | check | apply");
+const run = mode === "export" ? exportSets : mode === "check" ? async () => void checked() : mode === "late" ? async () => late() : mode === "apply" ? apply : null;
+if (!run) throw new Error("export | check | late | apply");
 run().catch((e) => { console.error(e); process.exit(1); });
