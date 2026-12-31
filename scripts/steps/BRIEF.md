@@ -50,6 +50,10 @@ Every question in the slice gets an entry, either a draft or a skip:
   `numericAnswer` to `numericAnswerMax`), like `So \(n = 12\).`: a set whose
   last step gives no such number is refused.
   Written: the steps together cover every point of the model answer.
+- **Every step says something by itself** (`thinProblem` refuses it otherwise):
+  never a bare topic or instruction ("Viscosity.", "Take the square root."),
+  never an end that only names the letter ("The answer is (C)."): write the
+  result with it. The steps keep the solution's working and numbers.
 - Each step at most 900 characters. Line breaks inside a step are fine.
 - **Maths in LaTeX inside `\( \)` or `\[ \]`**, never Unicode symbols
   (write `\times`, `\pi`, `^\circ`, `\leq`, `\rightarrow`, not × π ° ≤ →).
