@@ -72,6 +72,12 @@ function Points({ points, shown }: { points: string[]; shown: number }) {
   );
 }
 
+/** The figure printed with a bank question. */
+const Diagram = ({ url, supabaseUrl, tall }: { url: string; supabaseUrl: string; tall: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={publicImageUrl(supabaseUrl, url)} alt="Question diagram" className={cn("mt-[0.5em] w-auto max-w-full rounded border bg-white", tall)} />
+);
+
 function Question({
   q,
   slide,
@@ -98,14 +104,7 @@ function Question({
         </div>
       )}
       <BlockText text={tight(q.text)} />
-      {q.imageUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={publicImageUrl(supabaseUrl, q.imageUrl)}
-          alt="Question diagram"
-          className="mt-[0.5em] max-h-[30vh] w-auto max-w-full rounded border bg-white"
-        />
-      )}
+      {q.imageUrl && <Diagram url={q.imageUrl} supabaseUrl={supabaseUrl} tall="max-h-[30vh]" />}
       <Beside slide={slide} shown={shown}>
         <ul className={cn("mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2", slide.picture && q.options.some((o) => longOption(o.text)) && "lg:grid-cols-1")}>
           {options.map((o) => {
@@ -173,7 +172,7 @@ function isLong(q: LessonQuestion): boolean {
 
 /** Beside a picture there is room for two short options in a row, not for two long ones. */
 function longOption(option: string): boolean {
-  return plain(option).replace(/\s/g, "").length > 18;
+  return plain(option).replace(/\s/g, "").length > 14;
 }
 
 /** Four lines or more. A table is never split between columns. */
@@ -297,7 +296,9 @@ export default function LessonSlide({
                 <li key={id} className="flex gap-[0.6em]">
                   <span className="w-[1.1em] shrink-0 font-sans font-semibold text-muted-foreground">{homeworkFrom + i}.</span>
                   <div className="min-w-0">
+                    {q.context && <BlockText text={tight(q.context)} />}
                     <BlockText text={tight(q.text)} />
+                    {q.imageUrl && <Diagram url={q.imageUrl} supabaseUrl={supabaseUrl} tall="max-h-[24vh]" />}
                     <ul className="mt-[0.2em] flex list-none flex-wrap gap-x-[1.4em] text-[0.9em]">
                       {q.options.map((o) => (
                         <li key={o.label} className="flex gap-[0.35em]">
