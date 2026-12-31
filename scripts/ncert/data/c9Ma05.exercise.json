@@ -1,0 +1,568 @@
+[
+ {
+  "ref": "IT p.93 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circle Basics and Symmetry",
+  "difficulty": "EASY",
+  "stem": "Jamuna has a circular piece of paper. She is trying to locate its centre. Amina gives her a suggestion. She follows the instructions and is thrilled to find that it works. Can you guess what Amina told her?",
+  "solution": "The idea: a fold that makes the two halves of a circle fall on each other is a diameter, and every diameter passes through the centre.\nAmina may have said: fold the paper so that one half lies exactly on the other, then open it. The crease is a diameter.\nFold it again in a different direction in the same way and open it. This gives a second diameter.\nBoth creases pass through the centre.\n**Answer:** The point where the two creases cross is the centre."
+ },
+ {
+  "ref": "IT p.94 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circle Basics and Symmetry",
+  "difficulty": "MODERATE",
+  "stem": "What are the rotational symmetries of a square? How many lines of reflection symmetry does it have? What about a regular pentagon? A regular hexagon?",
+  "solution": "The idea: a regular shape with \\(n\\) sides looks the same after each turn of \\(360^\\circ \\div n\\), and it has \\(n\\) mirror lines.\nSquare: \\(360^\\circ \\div 4 = 90^\\circ\\). It looks the same after turns of \\(90^\\circ, 180^\\circ, 270^\\circ\\) and \\(360^\\circ\\). It has 4 mirror lines (2 diagonals and 2 lines joining midpoints of opposite sides).\nRegular pentagon: \\(360^\\circ \\div 5 = 72^\\circ\\). Turns of \\(72^\\circ, 144^\\circ, 216^\\circ, 288^\\circ\\) and \\(360^\\circ\\). It has 5 mirror lines.\nRegular hexagon: \\(360^\\circ \\div 6 = 60^\\circ\\). Turns of \\(60^\\circ, 120^\\circ, 180^\\circ, 240^\\circ, 300^\\circ\\) and \\(360^\\circ\\). It has 6 mirror lines.\n**Answer:** Square: 4 rotations and 4 lines. Pentagon: 5 rotations and 5 lines. Hexagon: 6 rotations and 6 lines."
+ },
+ {
+  "ref": "IT p.94 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circle Basics and Symmetry",
+  "difficulty": "EASY",
+  "stem": "What is the length of the longest chord in a circle of radius 5 units? Is there a smallest chord?",
+  "solution": "The idea: the longest chord is the one through the centre, that is, a diameter.\nDiameter \\(= 2 \\times 5 = 10\\) units.\nTwo points on the circle can be taken as close together as we like. The chord joining them can then be as short as we like, but its length is never 0.\n**Answer:** The longest chord is 10 units long. There is no smallest chord."
+ },
+ {
+  "ref": "IT p.94 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "MODERATE",
+  "stem": "The locus of points at a given distance from a given point is a circle. What can we say about the locus of points equidistant from two given points?",
+  "solution": "Let the two points be \\(A\\) and \\(B\\), and let \\(M\\) be the midpoint of \\(AB\\).\nFirst, take a point \\(P\\) with \\(PA = PB\\). Then \\(\\triangle PMA \\cong \\triangle PMB\\) by SSS. So \\(\\angle PMA = \\angle PMB = 90^\\circ\\), and \\(P\\) lies on the perpendicular bisector of \\(AB\\).\nNext, take any point \\(P\\) on the perpendicular bisector. Then \\(AM = BM\\), \\(PM\\) is common and both angles at \\(M\\) are \\(90^\\circ\\). So \\(\\triangle PMA \\cong \\triangle PMB\\) by SAS, and \\(PA = PB\\).\n**Answer:** The locus of points equidistant from \\(A\\) and \\(B\\) is the perpendicular bisector of \\(AB\\)."
+ },
+ {
+  "ref": "IT p.95 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "EASY",
+  "stem": "How many circles pass through two points on a plane?",
+  "solution": "Let the points be \\(A\\) and \\(B\\). The centre of a circle through them must be equally far from both.\nSo the centre can be any point on the perpendicular bisector of \\(AB\\).\nThere are endlessly many points on that line.\n**Answer:** Infinitely many circles pass through two points."
+ },
+ {
+  "ref": "IT p.95 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "MODERATE",
+  "stem": "Are there circles of all possible radii passing through A and B? What is the radius of the smallest circle passing through A and B? What is the radius of the largest circle passing through A and B?",
+  "solution": "The idea: a chord can never be longer than the diameter.\n\\(AB\\) is a chord of every such circle, so \\(AB \\le 2r\\). This gives \\(r \\ge \\tfrac{1}{2}AB\\).\nSo circles with radius less than half of \\(AB\\) cannot pass through both points.\nThe smallest circle has its centre at the midpoint of \\(AB\\). Then \\(AB\\) is its diameter.\nThe centre can be moved as far as we like along the perpendicular bisector, so the radius can be as large as we like.\n**Answer:** Not all radii are possible. The smallest radius is \\(\\tfrac{1}{2}AB\\). There is no largest circle."
+ },
+ {
+  "ref": "IT p.95 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "EASY",
+  "stem": "As you move away from segment AB along its perpendicular bisector, do the radii of the circles containing A and B increase or decrease?",
+  "solution": "Let \\(M\\) be the midpoint of \\(AB\\) and \\(O\\) a centre on the perpendicular bisector.\nIn the right triangle \\(OMA\\), \\(OA^2 = OM^2 + MA^2\\).\n\\(MA\\) stays the same. As \\(O\\) moves away, \\(OM\\) grows, so \\(OA\\) grows.\n**Answer:** The radii increase."
+ },
+ {
+  "ref": "IT p.95 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "EASY",
+  "context": "The centre of a circle through A and B moves along the perpendicular bisector of segment AB, away from AB.",
+  "stem": "As you go along the perpendicular bisector, will the circle drawn from that point through A and B appear more curved or less curved?",
+  "solution": "The radius of the circle then gets bigger.\nA bigger circle bends more gently, so the part of it between \\(A\\) and \\(B\\) looks closer to a straight line.\n**Answer:** It appears less curved."
+ },
+ {
+  "ref": "IT p.95 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "HARD",
+  "stem": "You are given two points A and B on a plane. How many squares can you draw on the same plane with A and B on the boundary? How many squares can you draw on the plane with A and B as the corners of the square?",
+  "solution": "On the boundary: we only need \\(A\\) and \\(B\\) to lie somewhere on the sides. A square can be made bigger, moved or turned and still touch both points. So there are endlessly many such squares.\nAs corners, \\(AB\\) can be a side of the square. Then the square can be drawn on either side of \\(AB\\). That gives 2 squares.\n\\(AB\\) can also be a diagonal. The other diagonal is equal to \\(AB\\) and is its perpendicular bisector. That gives 1 square.\n**Answer:** Infinitely many squares with \\(A\\) and \\(B\\) on the boundary, and 3 squares with \\(A\\) and \\(B\\) as corners."
+ },
+ {
+  "ref": "IT p.96 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "MODERATE",
+  "context": "Three distinct points A, B and C lie on a straight line, that is, they are collinear.",
+  "stem": "Can you explain why, in this case, there is no circle through A, B and C?",
+  "solution": "The idea: the centre of such a circle would lie on the perpendicular bisectors of both \\(AB\\) and \\(BC\\).\n\\(AB\\) and \\(BC\\) lie along the same straight line.\nSo both perpendicular bisectors are at \\(90^\\circ\\) to that line. This makes them parallel.\n\\(AB\\) and \\(BC\\) have different midpoints, so the two bisectors are different lines and never meet.\n**Answer:** There is no point equally far from \\(A\\), \\(B\\) and \\(C\\), so no circle passes through all three."
+ },
+ {
+  "ref": "ES 5.1 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "MODERATE",
+  "stem": "Draw \\(\\triangle ABC\\) with \\(AB = 5\\) cm, \\(\\angle A = 70^\\circ\\) and \\(\\angle B = 60^\\circ\\). Draw the circumcircle of \\(\\triangle ABC\\). Is the centre inside or outside the triangle?",
+  "solution": "Draw \\(AB = 5\\) cm. At \\(A\\) make an angle of \\(70^\\circ\\) and at \\(B\\) an angle of \\(60^\\circ\\). The two arms meet at \\(C\\).\nDraw the perpendicular bisectors of \\(AB\\) and \\(AC\\). They meet at \\(O\\).\nWith centre \\(O\\) and radius \\(OA\\), draw the circle. It passes through \\(A\\), \\(B\\) and \\(C\\).\n\\(\\angle C = 180^\\circ - 70^\\circ - 60^\\circ = 50^\\circ\\), so all three angles are less than \\(90^\\circ\\).\n**Answer:** The triangle is acute, so the centre lies inside it."
+ },
+ {
+  "ref": "ES 5.1 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "MODERATE",
+  "stem": "Draw \\(\\triangle ABC\\) with \\(AB = 5\\) cm, \\(\\angle A = 100^\\circ\\), \\(AC = 4\\) cm. Draw the circumcircle of \\(\\triangle ABC\\). Is the centre inside or outside the triangle?",
+  "solution": "Draw \\(AB = 5\\) cm. At \\(A\\) make an angle of \\(100^\\circ\\) and mark \\(C\\) on the new arm with \\(AC = 4\\) cm. Join \\(BC\\).\nDraw the perpendicular bisectors of \\(AB\\) and \\(AC\\). They meet at \\(O\\).\nWith centre \\(O\\) and radius \\(OA\\), draw the circle.\n\\(\\angle A = 100^\\circ\\) is more than \\(90^\\circ\\), so the triangle is obtuse.\n**Answer:** The centre lies outside the triangle, beyond the side \\(BC\\)."
+ },
+ {
+  "ref": "ES 5.1 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "MODERATE",
+  "stem": "Draw \\(\\triangle ABC\\), with \\(AB = 6\\) cm, \\(BC = 7\\) cm and \\(CA = 7\\) cm. Draw the circumcircle of \\(\\triangle ABC\\). Let the circumcentre be O. Measure OA, OB, OC.",
+  "solution": "Draw \\(AB = 6\\) cm. From \\(A\\) and \\(B\\) draw arcs of radius 7 cm. They meet at \\(C\\).\nDraw the perpendicular bisectors of \\(AB\\) and \\(BC\\). They meet at \\(O\\).\nWith centre \\(O\\) and radius \\(OA\\), draw the circle.\nOn measuring, \\(OA\\), \\(OB\\) and \\(OC\\) are each about 3.9 cm.\nCheck: the height from \\(C\\) is \\(\\sqrt{7^2 - 3^2} = \\sqrt{40}\\). With radius \\(R\\), \\(R^2 = 3^2 + (\\sqrt{40} - R)^2\\), so \\(R = \\dfrac{49}{2\\sqrt{40}} \\approx 3.87\\) cm.\n**Answer:** \\(OA = OB = OC \\approx 3.9\\) cm."
+ },
+ {
+  "ref": "ES 5.1 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "EASY",
+  "stem": "What is the least possible radius of a circle through two points A and B?",
+  "solution": "\\(AB\\) is a chord of the circle, and no chord is longer than the diameter.\nSo the diameter is at least \\(AB\\), and the radius is at least half of \\(AB\\).\nThis smallest value is reached when the centre is the midpoint of \\(AB\\).\n**Answer:** The least radius is \\(\\tfrac{1}{2}AB\\)."
+ },
+ {
+  "ref": "TDI Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "HARD",
+  "stem": "A, B and C are three collinear points. Can you find a point P such that PA = PB = PC? What can you say about the perpendicular bisectors of AB and BC? Draw and check. Can you show that for three collinear points A, B and C, the perpendicular bisector of AB and BC are parallel? Is it possible for a circle to pass through collinear points? Can you draw a line that cuts a given circle in three distinct points?",
+  "solution": "A point with \\(PA = PB\\) lies on the perpendicular bisector of \\(AB\\). A point with \\(PB = PC\\) lies on the perpendicular bisector of \\(BC\\).\n\\(AB\\) and \\(BC\\) are on one straight line. So each bisector makes \\(90^\\circ\\) with this same line.\nTwo lines at \\(90^\\circ\\) to the same line are parallel. They pass through different midpoints, so they never meet.\nSo there is no point \\(P\\) with \\(PA = PB = PC\\).\nA circle through \\(A\\), \\(B\\), \\(C\\) would need such a point as its centre. So no circle passes through three collinear points.\nIf a line cut a circle in three points, those would be three collinear points on a circle.\n**Answer:** There is no such \\(P\\). The two bisectors are parallel. No circle passes through three collinear points, and a line can cut a circle in at most two points."
+ },
+ {
+  "ref": "TDI Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Circles Through Points and the Circumcircle",
+  "difficulty": "MODERATE",
+  "stem": "The circumcircle of a given \\(\\triangle ABC\\) is drawn. Can there be other triangles congruent to \\(\\triangle ABC\\) that share the same circumcircle?",
+  "solution": "The idea: a circle looks the same after any turn about its centre.\nTurn \\(\\triangle ABC\\) about the centre \\(O\\) through any angle. Its corners stay on the circle.\nTurning does not change lengths, so the new triangle is congruent to \\(\\triangle ABC\\).\nWe can choose any angle of turn. We can also reflect the triangle in any diameter.\n**Answer:** Yes, there are infinitely many such triangles."
+ },
+ {
+  "ref": "ES 5.2 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chords and Angles at the Centre",
+  "difficulty": "EASY",
+  "stem": "Show that the triangle formed by a chord and the centre of the circle is isosceles.",
+  "solution": "Let \\(AB\\) be a chord that is not a diameter, and \\(O\\) the centre.\n\\(OA\\) and \\(OB\\) are both radii of the circle.\nSo \\(OA = OB\\).\nA triangle with two equal sides is isosceles.\n**Answer:** \\(\\triangle OAB\\) is isosceles, with base \\(AB\\)."
+ },
+ {
+  "ref": "ES 5.2 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chords and Angles at the Centre",
+  "difficulty": "EASY",
+  "context": "In a circle with centre O, a chord and the two radii to its ends form an isosceles triangle. Take two such triangles in the same circle.",
+  "stem": "Show that if two such isosceles triangles (occurring in the previous question) have equal base length, they are congruent to each other.",
+  "solution": "Let the triangles be \\(OAB\\) and \\(OCD\\), with \\(AB = CD\\).\n\\(OA = OC\\), as both are radii.\n\\(OB = OD\\), as both are radii.\n\\(AB = CD\\) is given.\n**Answer:** By SSS, \\(\\triangle OAB \\cong \\triangle OCD\\)."
+ },
+ {
+  "ref": "ES 5.3 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular from the Centre to a Chord",
+  "difficulty": "MODERATE",
+  "context": "Theorem 4: the line joining the centre of a circle and the midpoint of a chord is perpendicular to the chord. In the figure, C is the centre of the circle, AB is a chord and CM is drawn from C to AB.",
+  "stem": "Can you explain why the converse to Theorem 4 is true, i.e., why does the perpendicular from the centre of a circle to a chord of the circle bisect the chord? (Hint: Use the figure. You are told that \\(\\angle CMA = \\angle CMB = 90^\\circ\\). You need to show that \\(AM = BM\\).)",
+  "solution": "In \\(\\triangle CMA\\) and \\(\\triangle CMB\\):\n\\(\\angle CMA = \\angle CMB = 90^\\circ\\).\n\\(CA = CB\\), as both are radii. These are the hypotenuses.\n\\(CM\\) is common to both.\nSo \\(\\triangle CMA \\cong \\triangle CMB\\) by RHS.\nMatching sides are equal, so \\(AM = BM\\).\n**Answer:** The perpendicular from the centre bisects the chord."
+ },
+ {
+  "ref": "ES 5.3 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular from the Centre to a Chord",
+  "difficulty": "MODERATE",
+  "stem": "An isosceles triangle ABC is inscribed in a circle, with AB = AC. Show that the altitude from A to BC passes through the centre of the circle.",
+  "solution": "Let \\(AD\\) be the altitude from \\(A\\), so \\(\\angle ADB = \\angle ADC = 90^\\circ\\).\nIn \\(\\triangle ADB\\) and \\(\\triangle ADC\\), \\(AB = AC\\) and \\(AD\\) is common. So they are congruent by RHS.\nThen \\(BD = DC\\). So the line \\(AD\\) is the perpendicular bisector of \\(BC\\).\nThe centre \\(O\\) has \\(OB = OC\\), so \\(O\\) lies on the perpendicular bisector of \\(BC\\).\n**Answer:** The altitude from \\(A\\) lies along this bisector, so it passes through \\(O\\) (extended beyond \\(D\\) if needed)."
+ },
+ {
+  "ref": "ES 5.3 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular from the Centre to a Chord",
+  "difficulty": "MODERATE",
+  "stem": "Two parallel chords of lengths 6 cm and 8 cm are on opposite sides of the centre of a circle. If the radius of the circle is 5 cm, find the distance between the midpoints of the chords.",
+  "solution": "The perpendicular from the centre bisects a chord. So the half chords are 3 cm and 4 cm.\nDistance of the 6 cm chord from the centre \\(= \\sqrt{5^2 - 3^2} = 4\\) cm.\nDistance of the 8 cm chord from the centre \\(= \\sqrt{5^2 - 4^2} = 3\\) cm.\nThe chords are on opposite sides, so we add the distances: \\(4 + 3 = 7\\) cm.\n**Answer:** 7 cm"
+ },
+ {
+  "ref": "IT p.102 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chords and Angles at the Centre",
+  "difficulty": "EASY",
+  "context": "A chord AB has been drawn in a circle.",
+  "stem": "Now draw another chord of the same length. How will you do this?",
+  "solution": "Open the compasses to the length of the first chord \\(AB\\).\nPut the needle on any point \\(P\\) of the circle.\nDraw a small arc that cuts the circle at a point \\(Q\\).\nJoin \\(PQ\\).\n**Answer:** \\(PQ\\) is a chord with the same length as \\(AB\\)."
+ },
+ {
+  "ref": "ES 5.4 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "MODERATE",
+  "context": "Theorem 6: chords of a circle having the same length are all at the same distance from the centre of the circle.",
+  "stem": "Use the Baudhāyana–Pythagoras theorem to show why Theorem 6 must be true.",
+  "solution": "Take a chord of length \\(L\\) in a circle of radius \\(r\\). Let \\(d\\) be its distance from the centre.\nThe perpendicular from the centre bisects the chord. So we get a right triangle with sides \\(d\\) and \\(\\tfrac{L}{2}\\), and hypotenuse \\(r\\).\nThen \\(d^2 = r^2 - \\left(\\tfrac{L}{2}\\right)^2\\).\nTwo chords of the same length in this circle have the same \\(r\\) and the same \\(L\\).\nSo they have the same \\(d^2\\), and hence the same \\(d\\).\n**Answer:** Equal chords are at the same distance from the centre."
+ },
+ {
+  "ref": "ES 5.4 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "MODERATE",
+  "context": "In the figure, C is the centre of the circle, and AB and GF are chords. E is on AB and H is on GF.",
+  "stem": "Consider the figure. If CE is perpendicular to AB, CH is perpendicular to GH, and CE = CH, show that AB = GF.",
+  "solution": "In \\(\\triangle CEA\\) and \\(\\triangle CHF\\):\n\\(\\angle CEA = \\angle CHF = 90^\\circ\\).\n\\(CA = CF\\), as both are radii.\n\\(CE = CH\\) is given.\nSo \\(\\triangle CEA \\cong \\triangle CHF\\) by RHS, and \\(AE = FH\\).\nThe perpendicular from the centre bisects the chord, so \\(AB = 2AE\\) and \\(GF = 2FH\\).\n**Answer:** \\(AB = GF\\)."
+ },
+ {
+  "ref": "ES 5.4 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "MODERATE",
+  "context": "In the figure, C is the centre of the circle, and AB and GF are chords. E is on AB and H is on GF.",
+  "stem": "Solve this question using the Baudhāyana–Pythagoras theorem: if CE is perpendicular to AB, CH is perpendicular to GF, and CE = CH, show that AB = GF.",
+  "solution": "\\(CA\\) and \\(CF\\) are radii, so \\(CA = CF = r\\).\nIn right triangle \\(CEA\\): \\(AE^2 = r^2 - CE^2\\).\nIn right triangle \\(CHF\\): \\(FH^2 = r^2 - CH^2\\).\nSince \\(CE = CH\\), we get \\(AE^2 = FH^2\\), so \\(AE = FH\\).\nThe perpendicular from the centre bisects the chord, so \\(AB = 2AE\\) and \\(GF = 2FH\\).\n**Answer:** \\(AB = GF\\)."
+ },
+ {
+  "ref": "ES 5.5 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "EASY",
+  "stem": "Find the length of the chord of a circle where the radius is 7 cm and perpendicular distance is 6 cm.",
+  "solution": "The perpendicular from the centre bisects the chord.\nHalf chord \\(= \\sqrt{7^2 - 6^2} = \\sqrt{13}\\) cm.\nChord \\(= 2\\sqrt{13} \\approx 7.21\\) cm.\n**Answer:** \\(2\\sqrt{13}\\) cm, about 7.21 cm"
+ },
+ {
+  "ref": "ES 5.5 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "MODERATE",
+  "stem": "Explain why the following statement is true: If the perpendicular distance of a chord from the centre is \\(d\\) and the radius is \\(r\\), then the chord length is \\(2\\sqrt{r^2 - d^2}\\).",
+  "solution": "Let \\(AB\\) be the chord, \\(O\\) the centre and \\(OM\\) the perpendicular to \\(AB\\), so \\(OM = d\\).\nThe perpendicular from the centre bisects the chord, so \\(AB = 2AM\\).\nTriangle \\(OMA\\) has a right angle at \\(M\\), and \\(OA = r\\).\nSo \\(AM^2 = r^2 - d^2\\), which gives \\(AM = \\sqrt{r^2 - d^2}\\).\n**Answer:** Chord length \\(AB = 2\\sqrt{r^2 - d^2}\\)."
+ },
+ {
+  "ref": "ES 5.5 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "HARD",
+  "stem": "In a circle, if the distance of chord AB from the centre is twice the distance of another chord CD from the centre, then can we conclude that CD = 2 AB? Give reasons for your answer.",
+  "solution": "Let \\(CD\\) be at distance \\(d\\) from the centre, so \\(AB\\) is at distance \\(2d\\).\nThen \\(CD = 2\\sqrt{r^2 - d^2}\\) and \\(AB = 2\\sqrt{r^2 - 4d^2}\\).\nDistance and chord length are not in simple proportion, because squares and a square root are involved.\nExample: take \\(r = 5\\) and \\(d = 2\\).\n\\(AB = 2\\sqrt{25 - 16} = 6\\) and \\(CD = 2\\sqrt{25 - 4} = 2\\sqrt{21} \\approx 9.17\\).\nBut \\(2 \\times AB = 12\\).\n**Answer:** No. We can only say that \\(CD\\) is longer than \\(AB\\)."
+ },
+ {
+  "ref": "IT p.107 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Angles Subtended by an Arc",
+  "difficulty": "EASY",
+  "stem": "A circle with centre O is drawn, and A, B, C, D are points on the circle (see the figure). Measure the angles subtended by arc AKB and arc CLD at the centre O. If the angle at the centre is less than 180°, it is a minor arc. If the angle at the centre is greater than 180°, it is a major arc. State whether arcs AKB and CLD are minor arcs or major arcs.",
+  "solution": "Place the protractor at \\(O\\) and measure the angle swept along each arc.\nArc \\(AKB\\): going from \\(OA\\) to \\(OB\\) through \\(K\\), the angle is about \\(99^\\circ\\). This is less than \\(180^\\circ\\).\nArc \\(CLD\\): going from \\(OC\\) to \\(OD\\) through \\(L\\), the angle is about \\(204^\\circ\\). This is more than \\(180^\\circ\\).\n**Answer:** Arc \\(AKB\\) is a minor arc and arc \\(CLD\\) is a major arc."
+ },
+ {
+  "ref": "ES 5.6 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chords and Angles at the Centre",
+  "difficulty": "EASY",
+  "stem": "In a circle with centre O, the central angle AOB is \\(60^\\circ\\). If the radius of the circle is 12 cm, what is the length of the chord AB?",
+  "solution": "\\(OA = OB = 12\\) cm, so \\(\\angle OAB = \\angle OBA\\).\nThese two angles add to \\(180^\\circ - 60^\\circ = 120^\\circ\\), so each is \\(60^\\circ\\).\nAll angles of \\(\\triangle OAB\\) are \\(60^\\circ\\), so it is equilateral.\n**Answer:** \\(AB = 12\\) cm"
+ },
+ {
+  "ref": "ES 5.6 Q2 (i)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Angles Subtended by an Arc",
+  "difficulty": "MODERATE",
+  "context": "Let A and B be two points on a circle with centre O.",
+  "setLabel": "ES 5.6 Q2",
+  "stem": "Are there points X, Y on the circle, on the same side of AB, such that \\(\\angle AXB\\) is different from \\(\\angle AYB\\)?",
+  "solution": "Points \\(X\\) and \\(Y\\) on the same side of \\(AB\\) lie on the same arc.\nEach of \\(\\angle AXB\\) and \\(\\angle AYB\\) is half of the angle at the centre made by the other arc.\nSo the two angles are equal.\n**Answer:** No, there are no such points."
+ },
+ {
+  "ref": "ES 5.6 Q2 (ii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Angles Subtended by an Arc",
+  "difficulty": "HARD",
+  "context": "Let A and B be two points on a circle with centre O.",
+  "setLabel": "ES 5.6 Q2",
+  "stem": "Is it true that if \\(\\angle AXB = \\angle AYB\\), then X and Y lie on the same side of the circle?",
+  "solution": "Here the same side means the same side of chord \\(AB\\), with \\(X\\) and \\(Y\\) on the circle.\nIf they are on opposite sides, then \\(AXBY\\) is a cyclic quadrilateral, so \\(\\angle AXB + \\angle AYB = 180^\\circ\\).\nThe two angles can then be equal only when each is \\(90^\\circ\\). This happens when \\(AB\\) is a diameter.\n**Answer:** Not always. It is true when \\(AB\\) is not a diameter. When \\(AB\\) is a diameter, \\(X\\) and \\(Y\\) can be on opposite sides and both angles are \\(90^\\circ\\)."
+ },
+ {
+  "ref": "ES 5.6 Q2 (iii)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Angles Subtended by an Arc",
+  "difficulty": "HARD",
+  "context": "Let A and B be two points on a circle with centre O.",
+  "setLabel": "ES 5.6 Q2",
+  "stem": "If \\(\\angle AXB = \\angle AYB\\), and X and Y do not lie on the circle, does the circle through A, B and X also pass through Y?",
+  "solution": "If \\(X\\) and \\(Y\\) are on the same side of line \\(AB\\): \\(AB\\) makes equal angles at two points on the same side. So \\(A\\), \\(B\\), \\(X\\), \\(Y\\) lie on one circle.\nIf they are on opposite sides: on the circle through \\(A\\), \\(B\\), \\(X\\), the angle on the other side is \\(180^\\circ - \\angle AXB\\). So \\(Y\\) is on that circle only when \\(\\angle AXB = 90^\\circ\\).\n**Answer:** Yes, if \\(X\\) and \\(Y\\) are on the same side of \\(AB\\). If they are on opposite sides, it does not, unless both angles are \\(90^\\circ\\)."
+ },
+ {
+  "ref": "ES 5.6 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "EASY",
+  "context": "A, B, C and D are points on a circle. In the figure, \\(\\angle ADC = 100^\\circ\\) and \\(\\angle ABC = x\\).",
+  "stem": "Find \\(x\\) in the figure.",
+  "solution": "\\(A\\), \\(B\\), \\(C\\), \\(D\\) lie on a circle, so \\(ABCD\\) is a cyclic quadrilateral.\nOpposite angles of a cyclic quadrilateral add to \\(180^\\circ\\).\n\\(x + 100^\\circ = 180^\\circ\\)\n**Answer:** \\(x = 80^\\circ\\)"
+ },
+ {
+  "ref": "IT p.113 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "EASY",
+  "stem": "A cyclic quadrilateral has angles measuring \\(\\angle A = 80^\\circ\\), \\(\\angle B = 110^\\circ\\), \\(\\angle C = 100^\\circ\\), and \\(\\angle D = 70^\\circ\\). Can such a quadrilateral be drawn? Explain why or why not.",
+  "solution": "In a cyclic quadrilateral, each pair of opposite angles adds to \\(180^\\circ\\).\n\\(\\angle A + \\angle C = 80^\\circ + 100^\\circ = 180^\\circ\\)\n\\(\\angle B + \\angle D = 110^\\circ + 70^\\circ = 180^\\circ\\)\nThe four angles also add to \\(360^\\circ\\), as they must.\n**Answer:** Yes, such a cyclic quadrilateral can be drawn."
+ },
+ {
+  "ref": "EoC Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "EASY",
+  "stem": "In a circle, a chord is 5 cm away from the centre. If the radius of the circle is 13 cm, what is the length of the chord?",
+  "solution": "The perpendicular from the centre bisects the chord.\nHalf chord \\(= \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12\\) cm.\n**Answer:** 24 cm"
+ },
+ {
+  "ref": "EoC Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Angles Subtended by an Arc",
+  "difficulty": "EASY",
+  "stem": "An arc of a circle subtends an angle of \\(70^\\circ\\) at the centre. What is the measure of the angle subtended by the arc at a point on the circle?",
+  "solution": "The angle at the centre is double the angle at a point on the rest of the circle (outside the arc).\nSo the angle there \\(= \\tfrac{1}{2} \\times 70^\\circ = 35^\\circ\\).\n**Answer:** \\(35^\\circ\\)"
+ },
+ {
+  "ref": "EoC Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "EASY",
+  "stem": "The diameter of a circle is 26 cm. A chord of length 24 cm is drawn in the circle. Find the distance from the centre of the circle to the chord.",
+  "solution": "Radius \\(= 26 \\div 2 = 13\\) cm. Half chord \\(= 12\\) cm.\nDistance \\(= \\sqrt{13^2 - 12^2} = \\sqrt{25} = 5\\) cm.\n**Answer:** 5 cm"
+ },
+ {
+  "ref": "EoC Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "EASY",
+  "stem": "A circle has a radius of 15 cm. A chord is drawn. The distance from the centre of the circle to the chord is 9 cm. What is the length of the chord?",
+  "solution": "Half chord \\(= \\sqrt{15^2 - 9^2} = \\sqrt{144} = 12\\) cm.\nChord \\(= 2 \\times 12 = 24\\) cm.\n**Answer:** 24 cm"
+ },
+ {
+  "ref": "EoC Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular from the Centre to a Chord",
+  "difficulty": "MODERATE",
+  "stem": "Prove that the perpendicular bisector of a chord passes through the centre of the circle.",
+  "solution": "Let \\(AB\\) be a chord of a circle with centre \\(O\\).\n\\(OA = OB\\), as both are radii.\nEvery point equidistant from \\(A\\) and \\(B\\) lies on the perpendicular bisector of \\(AB\\).\nSo \\(O\\) lies on it.\n**Answer:** The perpendicular bisector of a chord passes through the centre."
+ },
+ {
+  "ref": "EoC Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Angles Subtended by an Arc",
+  "difficulty": "EASY",
+  "stem": "The diameter of a circle is AB. Point C is on the circumference. What is the measure of the \\(\\angle ACB\\)? Explain your reasoning.",
+  "solution": "Take \\(O\\), the centre, on the diameter \\(AB\\). Let \\(C\\) be different from \\(A\\) and \\(B\\).\nThe arc from \\(A\\) to \\(B\\) that does not contain \\(C\\) makes a straight angle, \\(180^\\circ\\), at \\(O\\).\nThe angle at \\(C\\) is half the angle at the centre.\n**Answer:** \\(\\angle ACB = 90^\\circ\\)"
+ },
+ {
+  "ref": "EoC Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "EASY",
+  "stem": "ABCD is a cyclic quadrilateral inscribed in a circle. If \\(\\angle A\\) measures \\(75^\\circ\\), what is the measure of \\(\\angle C\\)? If \\(\\angle B\\) measures \\(110^\\circ\\), what is the measure of \\(\\angle D\\)?",
+  "solution": "Opposite angles of a cyclic quadrilateral add to \\(180^\\circ\\).\n\\(\\angle C = 180^\\circ - 75^\\circ = 105^\\circ\\)\n\\(\\angle D = 180^\\circ - 110^\\circ = 70^\\circ\\)\n**Answer:** \\(\\angle C = 105^\\circ\\) and \\(\\angle D = 70^\\circ\\)"
+ },
+ {
+  "ref": "EoC Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "EASY",
+  "stem": "Quadrilateral PQRS is inscribed in a circle. If \\(\\angle P = (2x + 10)^\\circ\\) and \\(\\angle R = (3x - 20)^\\circ\\), find the value of \\(x\\) and the measures of \\(\\angle P\\) and \\(\\angle R\\).",
+  "solution": "\\(P\\) and \\(R\\) are opposite corners, so their angles add to \\(180^\\circ\\).\n\\((2x + 10) + (3x - 20) = 180\\)\n\\(5x - 10 = 180\\), so \\(x = 38\\).\n\\(\\angle P = 2 \\times 38 + 10 = 86^\\circ\\)\n\\(\\angle R = 3 \\times 38 - 20 = 94^\\circ\\)\n**Answer:** \\(x = 38\\), \\(\\angle P = 86^\\circ\\), \\(\\angle R = 94^\\circ\\)"
+ },
+ {
+  "ref": "EoC Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "EASY",
+  "stem": "The distance of a chord of length 16 cm from the centre of a circle is 6 cm. Find the radius of the circle.",
+  "solution": "Half chord \\(= 8\\) cm and distance \\(= 6\\) cm.\n\\(r^2 = 8^2 + 6^2 = 100\\)\n**Answer:** The radius is 10 cm."
+ },
+ {
+  "ref": "EoC Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "HARD",
+  "stem": "A cyclic quadrilateral has sides 5, 5, 12, 12 units. Find its area.",
+  "solution": "The sides can go round in two ways.\nCase 1, equal sides next to each other: \\(AB = AD = 5\\) and \\(CB = CD = 12\\). Then \\(\\triangle ABC \\cong \\triangle ADC\\) by SSS, so \\(\\angle B = \\angle D\\). They are opposite angles of a cyclic quadrilateral, so each is \\(90^\\circ\\).\nArea \\(= 2 \\times \\tfrac{1}{2} \\times 5 \\times 12 = 60\\).\nCase 2, equal sides opposite: it is a parallelogram in a circle, so it is a rectangle. Area \\(= 5 \\times 12 = 60\\).\n**Answer:** 60 square units"
+ },
+ {
+  "ref": "EoC Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "HARD",
+  "stem": "Consider a cyclic quadrilateral. Without drawing its circumcircle, how can we find out whether the centre of the circumcircle lies inside the quadrilateral or outside? What is the best way of finding out?",
+  "solution": "The idea: the centre is outside when all four corners lie on less than half of the circle. Then one side has an arc bigger than a semicircle with no other corner on it.\nDraw the two diagonals of quadrilateral \\(ABCD\\).\nMeasure the angle each side makes at one of the other corners: \\(\\angle ACB\\), \\(\\angle BDC\\), \\(\\angle CAD\\) and \\(\\angle DBA\\).\nEach is half the angle that the side's arc makes at the centre.\nIf one of them is more than \\(90^\\circ\\), the centre is outside, beyond that side.\nIf one is exactly \\(90^\\circ\\), that side is a diameter, so the centre is on it.\n**Answer:** If all four angles are less than \\(90^\\circ\\) the centre is inside. If any one is more than \\(90^\\circ\\) it is outside."
+ },
+ {
+  "ref": "EoC Q12",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular from the Centre to a Chord",
+  "difficulty": "HARD",
+  "stem": "When two chords intersect, each of them is divided into two line segments. Show that if the intersecting chords are of equal length, then the line segments of one chord are equal to the corresponding segments of the other.",
+  "solution": "Let equal chords \\(AB\\) and \\(CD\\) meet at \\(P\\). Let \\(O\\) be the centre, and \\(M\\), \\(N\\) the feet of the perpendiculars from \\(O\\) to \\(AB\\), \\(CD\\).\nName the ends so that \\(AP \\ge PB\\) and \\(CP \\ge PD\\).\nEqual chords are equally far from the centre, so \\(OM = ON\\).\n\\(\\triangle OMP \\cong \\triangle ONP\\) by RHS (\\(OP\\) common), so \\(PM = PN\\).\nThe perpendiculars bisect the chords, so \\(AM = CN = \\tfrac{1}{2}AB\\).\nThen \\(AP = AM + MP = CN + NP = CP\\).\nAlso \\(PB = AB - AP = CD - CP = PD\\).\n**Answer:** \\(AP = CP\\) and \\(PB = PD\\)."
+ },
+ {
+  "ref": "EoC Q13",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular from the Centre to a Chord",
+  "difficulty": "MODERATE",
+  "stem": "Draw a circle in which a chord of 6 cm length stands at a distance of 3 cm from the centre. (Hint: Is it a circumcircle of a suitable triangle?)",
+  "solution": "Draw \\(AB = 6\\) cm and mark its midpoint \\(M\\).\nAt \\(M\\) draw a line perpendicular to \\(AB\\). On it mark \\(O\\) with \\(MO = 3\\) cm.\nWith centre \\(O\\) and radius \\(OA\\), draw the circle. It passes through \\(B\\) too.\nThe radius is \\(\\sqrt{3^2 + 3^2} = 3\\sqrt{2} \\approx 4.24\\) cm.\nIt is the circumcircle of \\(\\triangle ABD\\), where \\(D\\) is the point where the circle meets line \\(MO\\) on the side of \\(O\\).\n**Answer:** The circle with centre \\(O\\) and radius about 4.2 cm has \\(AB\\) as a 6 cm chord at 3 cm from the centre."
+ },
+ {
+  "ref": "EoC Q14",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "MODERATE",
+  "stem": "Show that rectangle is the only parallelogram that can be inscribed in a circle.",
+  "solution": "Let parallelogram \\(ABCD\\) be inscribed in a circle.\nIn a parallelogram, opposite angles are equal: \\(\\angle A = \\angle C\\).\nIn a cyclic quadrilateral, opposite angles add to \\(180^\\circ\\): \\(\\angle A + \\angle C = 180^\\circ\\).\nSo \\(\\angle A = \\angle C = 90^\\circ\\).\nA parallelogram with a right angle is a rectangle.\n**Answer:** A parallelogram inscribed in a circle must be a rectangle (a square is a special rectangle)."
+ },
+ {
+  "ref": "EoC Q15",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "MODERATE",
+  "stem": "Show that if a rectangle is inscribed in a circle, then the point of intersection of its diagonals must lie at the centre of the circle.",
+  "solution": "Let rectangle \\(ABCD\\) be inscribed in a circle with centre \\(O\\).\n\\(\\angle ABC = 90^\\circ\\). So the arc \\(AC\\) not containing \\(B\\) makes \\(2 \\times 90^\\circ = 180^\\circ\\) at \\(O\\).\nSo \\(A\\), \\(O\\), \\(C\\) are in a straight line, and \\(AC\\) is a diameter.\nIn the same way, \\(\\angle BCD = 90^\\circ\\) shows that \\(BD\\) is a diameter.\nBoth diagonals pass through \\(O\\).\n**Answer:** The diagonals meet at the centre."
+ },
+ {
+  "ref": "EoC Q16",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "MODERATE",
+  "stem": "Consider all chords of a circle of a fixed length. What is the shape formed by the midpoints of all these chords?",
+  "solution": "Let the radius be \\(r\\) and the fixed chord length \\(L\\).\nEqual chords are at the same distance from the centre \\(O\\).\nSo each midpoint is at distance \\(\\sqrt{r^2 - \\left(\\tfrac{L}{2}\\right)^2}\\) from \\(O\\).\nTurning the chord about \\(O\\) takes its midpoint all the way round.\n**Answer:** A circle with the same centre and radius \\(\\sqrt{r^2 - \\tfrac{L^2}{4}}\\). If the chords are diameters, all the midpoints are the single point \\(O\\)."
+ },
+ {
+  "ref": "EoC Q17",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chords and Angles at the Centre",
+  "difficulty": "MODERATE",
+  "stem": "In a circle with centre O, chords AB and AC are congruent. Explain why this statement is true: “The centre of the circle lies on the angle bisector of \\(\\angle BAC\\)”.",
+  "solution": "Join \\(OA\\), \\(OB\\) and \\(OC\\).\nIn \\(\\triangle OAB\\) and \\(\\triangle OAC\\): \\(AB = AC\\) (given), \\(OB = OC\\) (radii), and \\(OA\\) is common.\nSo \\(\\triangle OAB \\cong \\triangle OAC\\) by SSS.\nThen \\(\\angle OAB = \\angle OAC\\).\n**Answer:** \\(AO\\) bisects \\(\\angle BAC\\), so \\(O\\) lies on the angle bisector."
+ },
+ {
+  "ref": "EoC Q18",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "HARD",
+  "stem": "Two parallel chords of lengths 10 cm and 24 cm are on the same side of the centre of a circle. The distance between the chords is 7 cm. Find the radius of the circle.",
+  "solution": "The half chords are 5 cm and 12 cm. The longer chord is nearer to the centre.\nLet the 24 cm chord be \\(d\\) cm from the centre. Then the 10 cm chord is \\(d + 7\\) cm from it.\n\\(r^2 = 12^2 + d^2\\) and \\(r^2 = 5^2 + (d + 7)^2\\).\n\\(144 + d^2 = 25 + d^2 + 14d + 49\\)\n\\(14d = 70\\), so \\(d = 5\\).\n\\(r^2 = 144 + 25 = 169\\)\nCheck: the other distance is \\(\\sqrt{169 - 25} = 12 = 5 + 7\\).\n**Answer:** The radius is 13 cm."
+ },
+ {
+  "ref": "EoC Q19",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chords and Angles at the Centre",
+  "difficulty": "MODERATE",
+  "stem": "A regular hexagon is inscribed in a circle of radius \\(r\\). Find the length of the sides of the hexagon and the distance of each side from the centre of the circle.",
+  "solution": "The six equal sides are equal chords, so each makes \\(360^\\circ \\div 6 = 60^\\circ\\) at the centre.\nA side and two radii form a triangle with two sides \\(r\\) and a \\(60^\\circ\\) angle between them. It is equilateral, so the side is \\(r\\).\nThe perpendicular from the centre bisects the side.\nDistance \\(= \\sqrt{r^2 - \\left(\\tfrac{r}{2}\\right)^2} = \\dfrac{\\sqrt{3}}{2}r\\)\n**Answer:** Side \\(= r\\) and distance from the centre \\(= \\dfrac{\\sqrt{3}}{2}r\\)."
+ },
+ {
+  "ref": "EoC Q20",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "MODERATE",
+  "stem": "A quadrilateral MNOP is inscribed in a circle. If MN is a diameter, what can you say about \\(\\angle MOP\\) and \\(\\angle MNP\\)? Explain your reasoning.",
+  "solution": "Here \\(O\\) is a corner of the quadrilateral, not the centre.\nJoin \\(MO\\) and \\(NP\\).\n\\(\\angle MOP\\) and \\(\\angle MNP\\) both stand on chord \\(MP\\).\n\\(N\\) and \\(O\\) lie on the same side of \\(MP\\), so these angles are in the same segment.\nAlso, since \\(MN\\) is a diameter, \\(\\angle MPN = 90^\\circ\\), so \\(\\angle MNP = 90^\\circ - \\angle NMP\\).\n**Answer:** \\(\\angle MOP = \\angle MNP\\), and each is less than \\(90^\\circ\\)."
+ },
+ {
+  "ref": "EoC Q21",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "MODERATE",
+  "stem": "Let ABCD be a cyclic quadrilateral. Explain why the exterior angle at any vertex is equal to the interior opposite angle (e.g., \\(\\angle CDE = \\angle ABC\\), where E is a point on the extension of side CD).",
+  "solution": "For \\(\\angle CDE\\) to be an exterior angle at \\(D\\), the point \\(E\\) must be on side \\(AD\\) extended beyond \\(D\\). (On side \\(CD\\) extended, \\(\\angle CDE\\) would not be an exterior angle.)\n\\(A\\), \\(D\\), \\(E\\) are in a straight line, so \\(\\angle CDE + \\angle ADC = 180^\\circ\\).\n\\(ABCD\\) is cyclic, so \\(\\angle ABC + \\angle ADC = 180^\\circ\\).\nComparing the two, \\(\\angle CDE = \\angle ABC\\).\n**Answer:** The exterior angle equals the interior opposite angle."
+ },
+ {
+  "ref": "EoC Q22",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chords and Angles at the Centre",
+  "difficulty": "MODERATE",
+  "stem": "“There is no chord of a circle that is longer than its diameter.” How do you justify this statement?",
+  "solution": "Let \\(AB\\) be a chord that does not pass through the centre \\(O\\).\nIn \\(\\triangle OAB\\), any side is shorter than the sum of the other two.\nSo \\(AB < OA + OB = r + r = 2r\\).\nA chord through \\(O\\) has length exactly \\(2r\\).\n**Answer:** No chord is longer than the diameter."
+ },
+ {
+  "ref": "EoC Q23",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Chord Length and Distance from the Centre",
+  "difficulty": "HARD",
+  "stem": "Let A be any point within a given circle with centre O. Show that the shortest chord of the circle that passes through point A is the one that is perpendicular to OA.",
+  "solution": "Take \\(A\\) different from \\(O\\). Draw any chord through \\(A\\), and let \\(M\\) be the foot of the perpendicular from \\(O\\) to it.\nIn the right triangle \\(OMA\\), \\(OA\\) is the hypotenuse, so \\(OM \\le OA\\).\n\\(OM = OA\\) only when \\(M\\) is \\(A\\), that is, when the chord is perpendicular to \\(OA\\).\nSo this chord is farther from the centre than every other chord through \\(A\\).\nA chord farther from the centre is shorter.\n**Answer:** The chord through \\(A\\) perpendicular to \\(OA\\) is the shortest."
+ },
+ {
+  "ref": "EoC Q24",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Angles Subtended by an Arc",
+  "difficulty": "MODERATE",
+  "context": "In the figure, BC is a diameter of a circle with centre O, and A is a point on the semicircle.",
+  "stem": "How would you use the following figure to justify the statement that the angle in a semicircle is \\(90^\\circ\\)?",
+  "solution": "\\(OA\\), \\(OB\\) and \\(OC\\) are radii, so they are equal.\nIn \\(\\triangle OAB\\), \\(OA = OB\\), so \\(\\angle OAB = a\\).\nIn \\(\\triangle OAC\\), \\(OA = OC\\), so \\(\\angle OAC = b\\).\nSo \\(\\angle BAC = a + b\\).\nThe angles of \\(\\triangle ABC\\) add to \\(180^\\circ\\): \\(a + b + (a + b) = 180^\\circ\\).\nSo \\(a + b = 90^\\circ\\).\n**Answer:** \\(\\angle BAC = 90^\\circ\\), so the angle in a semicircle is a right angle."
+ },
+ {
+  "ref": "EoC Q25",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Perpendicular from the Centre to a Chord",
+  "difficulty": "HARD",
+  "stem": "In a circle, two chords CC' and DD' are drawn perpendicular to a diameter AB. Prove that the segment MM' joining the midpoints of chords CD and C' D' is perpendicular to AB.",
+  "solution": "The perpendicular from the centre bisects a chord. So diameter \\(AB\\) bisects \\(CC'\\) and \\(DD'\\) at right angles.\nSo \\(C'\\) is the mirror image of \\(C\\) in line \\(AB\\), and \\(D'\\) is the mirror image of \\(D\\).\nThen segment \\(C'D'\\) is the mirror image of segment \\(CD\\).\nSo its midpoint \\(M'\\) is the mirror image of the midpoint \\(M\\).\nThe segment joining a point to its mirror image is perpendicular to the mirror line.\n**Answer:** \\(MM'\\) is perpendicular to \\(AB\\)."
+ },
+ {
+  "ref": "EoC Q26",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Cyclic Quadrilaterals",
+  "difficulty": "MODERATE",
+  "context": "In the figure, ABCD is a quadrilateral inscribed in a circle with centre O, and the marked angles are p, q, u and v.",
+  "stem": "How would you use the following figure to justify the statement that the sum of the opposite angles of a cyclic quadrilateral is \\(180^\\circ\\)?",
+  "solution": "\\(OA\\), \\(OB\\), \\(OC\\), \\(OD\\) are equal radii, so there are four isosceles triangles.\nSo the two base angles in each are equal: \\(\\angle OBA = p\\), \\(\\angle OCB = q\\), \\(\\angle ODC = u\\), \\(\\angle OAD = v\\).\nThen \\(\\angle A = p + v\\), \\(\\angle B = p + q\\), \\(\\angle C = q + u\\), \\(\\angle D = u + v\\).\nThe angles of a quadrilateral add to \\(360^\\circ\\), so \\(2(p + q + u + v) = 360^\\circ\\).\nSo \\(p + q + u + v = 180^\\circ\\).\nThen \\(\\angle A + \\angle C = p + v + q + u = 180^\\circ\\), and \\(\\angle B + \\angle D = 180^\\circ\\).\n**Answer:** Each pair of opposite angles adds to \\(180^\\circ\\)."
+ }
+]

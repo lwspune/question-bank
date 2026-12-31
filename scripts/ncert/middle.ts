@@ -99,7 +99,7 @@ export function middleSections(dataDir: string): Record<string, SectionSpec[]> {
 
 export type Figure = { ref: string; file: string };
 
-const FIGURE_WORDS = /\bfig(?:ure|s)?\b\.?|\bshown (?:below|above|alongside|here)\b|\b(?:given|following|adjoining|adjacent) (?:figure|diagram|picture|map|graph)\b/i;
+const FIGURE_WORDS = /\bfig(?:ures?|s)?\b(?!\s+(?:it\s+)?out)\.?|\bshown (?:below|above|alongside|here)\b|\b(?:given|following|adjoining|adjacent) (?:figure|diagram|picture|map|graph)\b/i;
 
 /** Everything a draft can get wrong that no later step would catch. Empty = clean. */
 export function draftProblems(q: SBQuestion[], figures: Figure[]): string[] {

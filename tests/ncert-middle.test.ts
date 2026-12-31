@@ -31,6 +31,10 @@ describe("draftProblems", () => {
     expect(draftProblems(r, [])).toHaveLength(1);
     expect(draftProblems(r, [{ ref: "ES 2.1 Q1", file: "a.svg" }])).toEqual([]);
   });
+  it("does not take \"figure out\" for a figure", () => {
+    expect(draftProblems([q({ stem: "Can you figure out the cost? Figure it out." })], [])).toEqual([]);
+    expect(draftProblems([q({ stem: "Look at the figure and find x." })], [])).toHaveLength(1);
+  });
   it("catches a missing solution, a stray figure, a dash and talk about the book", () => {
     expect(draftProblems([q({ solution: "" })], [])).toHaveLength(1);
     expect(draftProblems([q({})], [{ ref: "Q9", file: "a.svg" }])).toHaveLength(1);

@@ -13,7 +13,12 @@ Your message gives: chapter id (`c9Ma02`), book code and file (`iemh1`, 2), clas
 - Pages: `python scripts/ncert/middle-render.py <pdf> scripts/ncert/out/<id>` then READ the
   pictures `scripts/ncert/out/<id>/p-NN.jpg`, every page. The text layer mangles fractions,
   powers, tables and option order, so never transcribe maths or options from it.
-- The PDF is `C:/Vilas/PYQVault/PYQs/CBSE/NCERT_6_9/<book>/<book><NN>.pdf`.
+- The PDF is `C:/Vilas/PYQVault/PYQs/CBSE/NCERT_6_9/<book>/<book><NN>.pdf` unless your message
+  names another file. `p-00.jpg` is the first page; work out once how far the printed page
+  number is ahead of the file number, and use the PRINTED number in refs.
+- Some books print their own SOLUTIONS after the chapter. The renderer moves those pages to
+  `out/<id>-key/`. **Never open that folder, and never read solution pages in the PDF's text.**
+  Your answers are compared with them later, which only works if you have not seen them.
 
 ## 2. What goes in
 
@@ -31,11 +36,14 @@ Leave out, and list each under `skipped` with a reason:
   "discuss with your friends" with no question behind it, "write about your own family/village"
 - map marking and colouring on a printed map
 - a question that needs a photo or artwork you cannot fairly redraw (section 5)
-- rhetorical questions the next sentence answers
+- rhetorical questions the next sentence answers, and lesson questions the text right after answers
+- an "Example" that only states a fact or a definition, with nothing asked
 
+A question printed inside an Activity stays IN when it can be answered without doing it.
 "Why do you think…", "Give your view…" stays IN: write one well-argued answer.
 
 Split displayed sub-parts (i), (ii), (a), (b) into separate rows when each has its own answer.
+Split only at PRINTED labels: two questions run together in one sentence stay one row.
 Put the shared instruction in `context` and give the siblings one `setLabel`. Keep parts
 together in one row when they only make sense together (a short chain, a match-the-columns
 table, "arrange in order", a table to complete).
@@ -63,7 +71,8 @@ table, "arrange in order", a table to complete).
 - `subtopics`: 3 to 8 short topic names in teaching order, named for the idea a student would
   look for, not the book's playful heading. Every one must hold a question.
 - `sections`: the book's blocks in printed order. `group` is the section heading, `label` the
-  block. A block of worked examples is `solved_example` and holds only `solved` rows; every
+  block. Lesson boxes ("Think and Reflect", "Math Talk", "Let's Explore") get their own
+  `exercise` block, one per numbered heading. A block of worked examples is `solved_example` and holds only `solved` rows; every
   other block holds none.
 - `refPrefixes` match the start of a ref, longest wins. **End each with a space** so `Eg 1 `
   cannot catch `Eg 12 `; that means every ref has a space after its number (below).
@@ -88,7 +97,8 @@ go, section by section, never all at the end:
 
 - Refs, unique in the chapter: `Eg 1 (p.17)` worked example · `ES 2.1 Q1 (i)` exercise set ·
   `EoC Q3 (ii)` end of chapter · `FiO 3.2 Q1` = the 2nd "Figure it Out" of Chapter 3, by order ·
-  `IT p.14 Q1` a question inside the lesson, by printed page · `KC Q4` Keep the curiosity
+  `IT p.14 Q1` a question inside the lesson, by printed page (Q1, Q2 run down that page,
+  whatever box they sit in) · a named block takes its initials (`TDI Q1` Think, Draw and Infer) · `KC Q4` Keep the curiosity
   alive · `QA Q4` Questions and activities.
 - Four real rival options → `bucket: "exercise-mcq"`, `format: "mcq"`, `options`
   [{label,text}] A to D in PRINTED order, `answer`: the letter. Two or more right → `"msq"`,
@@ -106,11 +116,14 @@ go, section by section, never all at the end:
 - Stem: the printed wording, printed mistakes included (say what is wrong in the solution).
   Fix only layout damage. If the stem points at something elsewhere ("the table above",
   "Example 3", "the previous question"), carry the needed data in `context` so the question
-  stands alone. Do not cite figure numbers you do not attach.
+  stands alone. "In Fig. 5.26" becomes "In the figure"; never leave a figure number in.
 - Maths in `\( … \)`, never `$`. In JSON every backslash is doubled. Units in `\text{}`.
 - Tables: GFM pipe tables with the `|---|` row. Real line breaks via `\n` in JSON.
 - Rupees: `₹`.
-- Write JSON with the Write tool or a Python script file, never a shell heredoc with LaTeX.
+- Write both JSON files from ONE Python script, `scripts/ncert/out/<id>/gen.py`, using raw
+  strings (`r"""..."""`) and `json.dump(..., ensure_ascii=False, indent=1)`. Put the
+  arithmetic in it as `assert` lines. A fix is an edit to the script and a re-run. Create the
+  script with the Write tool, never a shell heredoc.
 
 **Solutions are for a child in this class.** Short sentences, everyday words.
 - Maths: a line on the idea, then each step on its own line, then `**Answer:** …` in bold.
