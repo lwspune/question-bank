@@ -57,14 +57,16 @@ export type Turner = { label: string; from: number; to: number; hand?: "hour" | 
 export type DialPicture = Shown & { kind: "dial"; marks: { at: number; label: string }[]; turners: Turner[] };
 /** The colour a ball is said to have. */
 export type Paint = "red" | "blue" | "green" | "yellow" | "white" | "black" | "purple" | "pink" | "orange";
-/** `fill` picks one of the three picture colours, or is a real colour by name; `step` is when it comes in (none or 0: there from the start). */
-type Look = { fill?: number | Paint; step?: number; dashed?: boolean };
+/** `step` is when it comes in (none or 0: there from the start); `away` is how far off it starts, for a shape that moves into place. */
+type Entrance = { step?: number; away?: [number, number] };
+/** `fill` picks one of the three picture colours, or is a real colour by name. */
+type Look = Entrance & { fill?: number | Paint; dashed?: boolean };
 export type Shape =
   | ({ type: "poly"; at: [number, number][]; /** Rises from its foot, for a column. */ grow?: boolean } & Look)
   | ({ type: "line"; at: [number, number][] } & Look)
   | ({ type: "circle"; x: number; y: number; r: number } & Look)
   | ({ type: "sector"; x: number; y: number; r: number; from: number; to: number } & Look)
-  | { type: "words"; x: number; y: number; text: string; side?: "start" | "middle" | "end"; bold?: boolean; step?: number };
+  | ({ type: "words"; x: number; y: number; text: string; side?: "start" | "middle" | "end"; bold?: boolean } & Entrance);
 /** Any other drawing, placed by its numbers: a shape, a chart, a table of dice. `alt` says it in words. */
 export type FigurePicture = Shown & { kind: "figure"; alt: string; height: number; shapes: Shape[] };
 export type LessonPicture = RoadPicture | BarsPicture | MotionPicture | DialPicture | FigurePicture;

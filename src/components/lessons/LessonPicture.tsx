@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { RotateCcw } from "lucide-react";
 import { DIAL_WORDS, LABEL_SIZE, PICTURE_WIDTH, PLAY_SECONDS, ROAD_LEFT, ROAD_RIGHT, barScale, barTiming, drives, moverTiming, pictureAlt, shapeDelay, type Drive } from "@/lib/lessons/pictures";
 import type { Paint, BarsPicture, DialPicture, FigurePicture, LessonPicture as Picture, MotionPicture, RoadPicture, Shape } from "@/lib/lessons/types";
@@ -302,11 +302,12 @@ function Figure({ picture: p }: { picture: FigurePicture }) {
       {p.shapes.map((s, i) => {
         const grows = s.type === "poly" && s.grow;
         const foot = grows ? { transformBox: "fill-box", transformOrigin: "bottom" } as const : {};
+        const way = s.away ? { "--from-x": `${s.away[0]}px`, "--from-y": `${s.away[1]}px` } : {};
         return (
           <g
             key={i}
-            style={s.step ? { ...foot, animationDelay: `${shapeDelay(p, s.step)}s` } : undefined}
-            className={cn(s.step && (grows ? "motion-safe:animate-lesson-rise" : "motion-safe:animate-lesson-appear"))}
+            style={s.step ? ({ ...foot, ...way, animationDelay: `${shapeDelay(p, s.step)}s` } as CSSProperties) : undefined}
+            className={cn(s.step && (s.away ? "motion-safe:animate-lesson-glide" : grows ? "motion-safe:animate-lesson-rise" : "motion-safe:animate-lesson-appear"))}
           >
             <Drawn shape={s} />
           </g>

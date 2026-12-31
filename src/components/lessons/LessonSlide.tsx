@@ -260,6 +260,14 @@ export default function LessonSlide({
                   <span className="w-[1.1em] shrink-0 font-sans font-semibold text-muted-foreground">{homeworkFrom + i}.</span>
                   <div className="min-w-0">
                     <BlockText text={q.text} />
+                    <ul className="mt-[0.2em] flex list-none flex-wrap gap-x-[1.4em] text-[0.9em]">
+                      {q.options.map((o) => (
+                        <li key={o.label} className="flex gap-[0.35em]">
+                          <span className="font-sans font-semibold">({o.label.toLowerCase()})</span>
+                          <KatexRenderer text={o.text} />
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </li>
               ) : null;
