@@ -1,6 +1,6 @@
 /** Rewording a stored step set (2026-12-31): the texts change, the checks and their places never do. */
 import { describe, expect, it } from "vitest";
-import { lateAnswers, newNumbers, retextProblems, retextSet, retextSql } from "../scripts/steps/retext-lib";
+import { draftTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql } from "../scripts/steps/retext-lib";
 import type { SharedCheck, StoredStepSet } from "@/lib/steps/core";
 
 const ID = "11111111-1111-4111-8111-111111111111";
@@ -40,6 +40,13 @@ describe("retextProblems", () => {
     expect(retextProblems(old, [GOOD[0], GOOD[1], "The answer is (C) 9 J."], ctx).join()).toMatch(/option \(B\)/);
     expect(retextProblems(old, [GOOD[0], GOOD[1], "The answer is (B)."], ctx).join()).toMatch(/only names/);
     expect(retextProblems(old, ["Energy.", GOOD[1], GOOD[2]], ctx).join()).toMatch(/says nothing/);
+  });
+});
+
+describe("draftTexts", () => {
+  it("takes a whole rewrite as it is", () => expect(draftTexts(old, GOOD)).toEqual(GOOD));
+  it("puts a lone last step after the stored ones", () => {
+    expect(draftTexts(old, "So \\(K = 9\\) J. The answer is (B).")).toEqual(["Energy.", "Square v.", "So \\(K = 9\\) J. The answer is (B)."]);
   });
 });
 

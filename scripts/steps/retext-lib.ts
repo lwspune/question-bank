@@ -25,6 +25,11 @@ export function retextSet(old: StoredStepSet, texts: readonly string[]): StoredS
   return { steps: old.steps.map((s, i) => ({ text: texts[i], check: s.check })) };
 }
 
+/** A draft is every step, or (export --ends) one string: the new last step, the others kept word for word. */
+export function draftTexts(old: StoredStepSet, draft: readonly string[] | string): string[] {
+  return typeof draft === "string" ? [...old.steps.slice(0, -1).map((s) => s.text), draft] : [...draft];
+}
+
 const ANY = "any/any";
 const draftCheck = (c: StepCheck) => ({
   kind: c.kind,

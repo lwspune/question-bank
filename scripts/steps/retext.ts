@@ -7,6 +7,7 @@
  *
  * export  slices of 25: questions-NNN.json (what a drafter reads) and meta-NNN.json (the stored set, for undo).
  *         A set is picked when a step says nothing and has no check, or the steps keep under 40% of the solution.
+ *         --ends: sets thin only in their last step ("The answer is (C)."), slices of 75, one string each (RETEXT_ENDS_BRIEF.md).
  * check   every rule on drafts-NNN.json, and numbers that came from nowhere (read those).
  * apply   writes the clean drafts in one transaction, only over the very set each was made from.
  */
@@ -15,7 +16,7 @@ import { join } from "node:path";
 import { Client } from "pg";
 import { isSharedRef, type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
 import { thinProblem } from "./lib";
-import { lateAnswers, newNumbers, retextProblems, retextSet, retextSql, type RetextContext } from "./retext-lib";
+import { draftTexts, lateAnswers, newNumbers, retextProblems, retextSet, retextSql, type RetextContext } from "./retext-lib";
 
 const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const batch = get("batch");
@@ -25,7 +26,7 @@ const read = <T>(f: string) => JSON.parse(readFileSync(join(dir, f), "utf8")) as
 
 type Meta = { id: string; chapter: string; set: StoredStepSet; hash: string; md5: string; ctx: Omit<RetextContext, "bank"> & { options: string[] } };
 type MetaFile = { rows: Meta[]; bank: SharedCheck[] };
-type Drafts = Record<string, string[] | { flag: string }>;
+type Drafts = Record<string, string[] | string | { flag: string }>;
 
 async function open(): Promise<Client> {
   const db = new Client({ connectionString: process.env.SUPABASE_DB_URL, ssl: { rejectUnauthorized: false } });
@@ -36,6 +37,8 @@ async function open(): Promise<Client> {
 async function exportSets() {
   const exam = get("exam");
   if (!exam) throw new Error("--exam is required");
+  const ends = process.argv.includes("--ends");
+  const size = ends ? 75 : 25;
   if (existsSync(dir)) throw new Error(`${dir} exists: pick a new --batch`);
   const db = await open();
   const { rows } = await db.query(
@@ -46,12 +49,12 @@ async function exportSets() {
          from public.question_steps qs join public.questions q on q.id = qs.question_id
          join public.exams e on e.id = q.exam_id join public.chapters c on c.id = q.chapter_id join public.subjects s2 on s2.id = q.subject_id
         where e.name = $1 and q.visibility = 'PUBLIC')
-     select * from s where
-       (select sum(length(x ->> 'text')) from jsonb_array_elements(steps -> 'steps') x) < 0.4 * length(solution)
+     select * from s where $2
+       or (select sum(length(x ->> 'text')) from jsonb_array_elements(steps -> 'steps') x) < 0.4 * length(solution)
        or exists (select 1 from jsonb_array_elements(steps -> 'steps') with ordinality x(v, o)
                    where o < jsonb_array_length(steps -> 'steps') and length(v ->> 'text') < 30 and coalesce(v -> 'check', 'null'::jsonb) = 'null'::jsonb)
      order by subject, chapter, id`,
-    [exam]
+    [exam, ends]
   );
   const picked = rows.filter((r) => thinProblem(r.steps, r.solution));
   const used = [...new Set(picked.flatMap((r) => (r.steps as StoredStepSet).steps.flatMap((s) => (isSharedRef(s.check) ? [s.check.use] : []))))];
@@ -62,8 +65,8 @@ async function exportSets() {
   );
   mkdirSync(dir, { recursive: true });
   let n = 0;
-  for (let i = 0; i < picked.length; i += 25) {
-    const part = picked.slice(i, i + 25);
+  for (let i = 0; i < picked.length; i += size) {
+    const part = picked.slice(i, i + size);
     const nnn = String(++n).padStart(3, "0");
     const metas: Meta[] = [];
     const forDrafter = part.map((r) => {
@@ -81,7 +84,7 @@ async function exportSets() {
         id: r.id, chapter: r.chapter, context: r.context ?? undefined, text: r.text,
         options: key ? r.options.map((o: { label: string; text: string }) => `(${o.label}) ${o.text}`) : undefined,
         answer: key ? `(${key.label}) ${key.text}` : num !== null ? `${num}` : undefined,
-        solution: r.solution,
+        solution: ends ? undefined : r.solution,
         steps: (r.steps as StoredStepSet).steps.map((s) => {
           const c = isSharedRef(s.check) ? bank.get(s.check.use) : s.check;
           return { old: s.text, ...(c ? { askedBefore: c.question, itsAnswer: c.options[c.right].text } : {}) };
@@ -111,15 +114,16 @@ function checked() {
     for (const m of rows) {
       const d = drafts[m.id];
       if (!d) { missing++; console.log(`${nnn} ${m.id.slice(0, 8)} MISSING`); continue; }
-      if (!Array.isArray(d)) { flagged++; console.log(`${nnn} ${m.id.slice(0, 8)} FLAG ${d.flag}`); continue; }
-      const why = retextProblems(m.set, d, { ...m.ctx, bank: banks });
+      if (!Array.isArray(d) && typeof d !== "string") { flagged++; console.log(`${nnn} ${m.id.slice(0, 8)} FLAG ${d.flag}`); continue; }
+      const texts = draftTexts(m.set, d);
+      const why = retextProblems(m.set, texts, { ...m.ctx, bank: banks });
       if (why.length) { bad++; console.log(`${nnn} ${m.id.slice(0, 8)} REFUSED ${why.join("; ")}`); continue; }
-      const late = lateAnswers(m.set, d, banks);
+      const late = lateAnswers(m.set, texts, banks);
       if (late.length) { lateSets++; console.log(`${nnn} ${m.id.slice(0, 8)} ANSWER LATE? step ${late.join(", ")}`); }
       const checkText = m.set.steps.flatMap((s) => { const c = isSharedRef(s.check) ? banks.get(s.check.use) : s.check; return c ? [c.question, ...c.options.map((o) => o.text)] : []; });
-      const fresh = newNumbers(d, [m.ctx.stem, m.ctx.context ?? "", m.ctx.solution, ...m.ctx.options, ...m.set.steps.map((s) => s.text), ...checkText]);
+      const fresh = newNumbers(texts, [m.ctx.stem, m.ctx.context ?? "", m.ctx.solution, ...m.ctx.options, ...m.set.steps.map((s) => s.text), ...checkText]);
       if (fresh.length) { odd++; if (!quiet) console.log(`${nnn} ${m.id.slice(0, 8)} NEW NUMBERS ${fresh.join(", ")}`); }
-      good.push({ ...m, next: retextSet(m.set, d)! });
+      good.push({ ...m, next: retextSet(m.set, texts)! });
     }
   }
   console.log(`${good.length} clean (${odd} with new numbers, ${lateSets} maybe answered late) · ${bad} refused · ${flagged} flagged · ${missing} missing`);
