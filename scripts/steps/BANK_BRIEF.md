@@ -54,7 +54,9 @@ Write `drafts.json` in the same folder: an array of checks.
   question: the check is asked inside many different questions. "What is the
   rms value here?" is wrong; "How is the rms value related to the peak
   value?" is right.
-- `question`: at most 300 characters, **one thing asked**. Not two
+- `question`: a whole question that **names what it asks about** ("What is
+  the spin-only magnetic moment for n unpaired electrons?", never "Its value
+  is"), at most 300 characters, **one thing asked**. Not two
   formulas or two facts at once ("the impedance of an RC and of an RL
   circuit"): a step that uses one of them cannot carry the check. Write two
   checks instead.
@@ -64,7 +66,7 @@ Write `drafts.json` in the same folder: an array of checks.
 - `wrongs`: **exactly 2**, each a mistake a real student makes (the inverted
   formula, the neighbouring definition, the wrong sign), each with a `why`:
   one sentence naming that mistake. Three different options of similar
-  length, each at most 200 characters.
+  length, each at most 200 characters, no two equal in value.
 - Use only what the samples and the textbook agree on. A second reader
   answers every check blind; a check they get wrong is dropped.
 

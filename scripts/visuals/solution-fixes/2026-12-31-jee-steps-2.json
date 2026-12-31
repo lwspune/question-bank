@@ -1,0 +1,104 @@
+[
+ {
+  "id": "43934a37-5c3b-4ce7-9ce1-75923f951a1b",
+  "before": "06c4877b",
+  "solution": "\\(SOCl_2\\) with methanol esterifies the carboxylic acid (via the acid chloride), converting the \\(-COOH\\) of tryptophan to its methyl ester \\(-COOCH_3\\); the indole group is untouched, and the amino group only picks up the \\(HCl\\) formed. So the major product is tryptophan methyl ester. Hence option (C).",
+  "note": "The amino group ends up as its hydrochloride salt."
+ },
+ {
+  "id": "10f1a36a-a65d-4306-9d5f-35924e216422",
+  "before": "af64ab5b",
+  "solution": "The two lines both pass through \\((0,25)\\), and for \\(x>0\\) the line \\(4x+3y=75\\) is the binding one, so the region is the triangle \\((0,0)\\), \\(\\left(\\frac{75}4,0\\right)\\), \\((0,25)\\). For fixed \\(y\\), \\(z=6xy+y^2\\) grows with \\(x\\), so the maximum is on \\(x=\\frac{75-3y}4\\): \\(z=\\frac{225}2y-\\frac72y^2\\), largest at \\(y=\\frac{225}{14}\\), where \\(z=\\frac{(225/2)^2}{14}\\approx904.02\\). To the nearest integer the maximum is \\(904\\).",
+  "note": "Wording."
+ },
+ {
+  "id": "008f05b2-da6b-4365-8f2a-61a9d70d22c4",
+  "before": "142a1817",
+  "solution": "\\(x + y + z = 4\\mu,x + 2y + 2\\lambda z = 10\\mu,x + 3y + 4\\lambda\\) \\(\\ ^{2}z = \\mu^{2} + 15\\), \\[\\Delta = \\left| \\begin{matrix} 1 & 1 & 1 \\\\ 1 & 2 & 2\\lambda \\\\ 1 & 3 & 4\\lambda^{2} \\end{matrix} \\right| = (2\\lambda - 1)^{2}\\] For unique solution \\(\\Delta \\neq 0,2\\lambda - 1 \\neq 0,\\left( \\lambda \\neq \\frac{1}{2} \\right)\\) Let \\(\\Delta = 0,\\lambda = \\frac{1}{2}\\) \\[\\Delta_{y} = 0,\\Delta_{x} = - \\Delta_{z} = \\left| \\begin{matrix} 4\\mu & 1 & 1 \\\\ 10\\mu & 2 & 1 \\\\ \\mu^{2} + 15 & 3 & 1 \\end{matrix} \\right|\\] \\[= - (\\mu - 15)(\\mu - 1)\\] For infinite solution \\(\\lambda = \\frac{1}{2},\\mu = 1\\) or 15",
+  "note": "Delta_z is the negative of Delta_x."
+ },
+ {
+  "id": "49129ce0-95ed-4637-baa7-03cfdf3cdea1",
+  "before": "69a8a032",
+  "solution": "\\[\\frac{dy}{dt} + \\alpha y = \\gamma e^{- \\beta t}\\] L.D.E (Linear differential equation) I.F. \\(= e^{\\int\\alpha \\cdot dt} = e^{\\alpha t}\\) \\[{y\\left( e^{\\alpha t} \\right) = \\int\\gamma e^{- \\beta t} \\cdot e^{\\alpha t} \\cdot dt }{\\Rightarrow {ye}^{\\alpha t} = \\gamma\\frac{e^{(\\alpha - \\beta)t}}{\\alpha - \\beta} + C}\\] \\[\\Rightarrow y(t) = \\frac{\\gamma}{\\alpha - \\beta}e^{- \\beta t} + C \\cdot e^{- \\alpha t}\\] \\[\\lim_{t \\rightarrow \\infty} y(t) = \\lim_{t \\rightarrow \\infty} \\left\\{ \\frac{\\gamma}{\\alpha - \\beta}e^{- \\beta t} + c \\cdot e^{- \\alpha t} \\right\\}\\] \\[= 0 + 0\\] \\[\\Rightarrow \\lim_{t \\rightarrow \\infty} y(t) = 0\\]\n\nThis working divides by \\(\\alpha - \\beta\\). If \\(\\alpha = \\beta\\), then \\(y = (\\gamma t + C)e^{- \\alpha t}\\), which also tends to \\(0\\).",
+  "note": "The case alpha = beta was left out."
+ },
+ {
+  "id": "3993a48a-1c0c-4e76-ac85-42d535f0216b",
+  "before": "d76d0665",
+  "solution": "\\(g = \\frac{GM}{R^{2}}\\) \\(M =\\) constant \\(g \\propto \\frac{1}{R^{2}}\\) \\[100\\frac{\\Delta g}{g} = - 2\\frac{\\Delta R}{R}100\\] \\(\\%\\) change \\(= - 2( - 2)\\) \\(\\%\\) change in \\(g = 4\\%\\) increase by \\(4\\%\\)",
+  "note": "Typo: proportional, not less than."
+ },
+ {
+  "id": "4bb58060-3cb4-48e1-a2ac-e92712268a0b",
+  "before": "bdd0468d",
+  "solution": "Area of \\(\\triangle ABC=\\frac12|4(1+3)+1(-3+2)+9(-2-1)|=\\frac12|16-1-27|=6\\). If \\(AF=k\\cdot AB\\), then \\(FD\\parallel AC\\) gives \\(AE=FD=(1-k)AC\\), so the parallelogram \\(AFDE\\) has area \\(2k(1-k)\\cdot[ABC]\\le\\frac12[ABC]\\), with equality at \\(k=\\frac12\\). Maximum area \\(=\\frac12\\cdot6=3\\).",
+  "note": "Wrong coordinates in the area line."
+ },
+ {
+  "id": "0c9320dc-eaa4-4a52-b115-7a34fb9c60e5",
+  "before": "42473fc1",
+  "solution": "\\(A_1=\\frac12|-1(4-0)+3(0-1)+2(1-4)|=\\frac{13}{2}\\). \\(AC: x+3y=2\\) and \\(BC: y=4x-8\\). The line \\(y=mx\\) meets them at \\(P\\) with \\(x_1=\\frac{2}{1+3m}\\) and at \\(Q\\) with \\(x_2=\\frac{8}{4-m}\\). With \\(C(2,0)\\), \\(A_2=\\frac12\\left|x_1\\cdot mx_2-x_2\\cdot mx_1+2mx_1-2mx_2\\right|=m|x_1-x_2|=\\frac{26m^2}{(1+3m)(4-m)}\\). \\(A_1=3A_2\\) gives \\(12m^2=(1+3m)(4-m)\\Rightarrow15m^2-11m-4=0\\Rightarrow(m-1)(15m+4)=0\\). As \\(m>0\\), \\(m=1\\).",
+  "note": "Wrong coordinates in the area line."
+ },
+ {
+  "id": "fc3f2c1b-2529-4365-a1aa-1afc07debaf5",
+  "before": "1ff847e1",
+  "solution": "\\(\\vec d=\\vec a\\times\\vec b=(-1,1,0)\\), \\(|\\vec d|=\\sqrt2\\), \\(|\\vec a|^{2}=3\\). From \\(|\\vec c-2\\vec a|^{2}=8\\): \\(|\\vec c|^{2}-4(\\vec a\\cdot\\vec c)+12=8\\); with \\(\\vec a\\cdot\\vec c=|\\vec c|\\) this gives \\((|\\vec c|-2)^{2}=0\\Rightarrow|\\vec c|=2,\\ \\vec a\\cdot\\vec c=2\\). Also \\(\\vec d\\cdot\\vec c=|\\vec d||\\vec c|\\cos\\tfrac{\\pi}{4}=2\\). Solving \\(\\vec a\\cdot\\vec c=2,\\ \\vec d\\cdot\\vec c=2,\\ |\\vec c|=2\\) gives \\(\\vec c=(0,2,0)\\) or \\(\\left(-\\frac23,\\frac43,\\frac43\\right)\\), so \\(\\vec b\\cdot\\vec c=4\\) or \\(\\frac83\\), and \\(|10-3(\\vec b\\cdot\\vec c)|=2\\) either way. Also \\(|\\vec d\\times\\vec c|^{2}=|\\vec d|^{2}|\\vec c|^{2}\\sin^{2}\\frac{\\pi}{4}=2\\cdot4\\cdot\\frac12=4\\). So the value is \\(2+4=6\\).",
+  "note": "A second vector c also fits; the value is the same."
+ },
+ {
+  "id": "70449a84-d529-4240-bd30-3cf3bb2439a1",
+  "before": "458aad10",
+  "solution": "Area \\(= \\frac{1}{2}|AC \\times BD|\\) \\[\\begin{matrix} & \\ = \\frac{1}{2}\\left| \\begin{matrix} \\widehat{i} & \\widehat{j} & \\widehat{k} \\\\ 5 & - 1 & 7 \\\\ 1 & 2 & 3 \\end{matrix} \\right| \\\\ & \\ = \\frac{1}{2}| - 17\\widehat{i} - 8\\widehat{j} + 11\\widehat{k}| = \\frac{1}{2}\\sqrt{474} \\end{matrix}\\]",
+  "note": "The half was missing."
+ },
+ {
+  "id": "01b060b9-98f7-4370-a6f1-2cabf3a255c4",
+  "before": "8837dc9a",
+  "solution": "\\(A(1, - 1,2)\\) \\[B(5,7, - 6)\\] \\[C(3,4, - 10)\\] \\[D( - 1, - 4, - 2)\\] Area \\(= \\frac{1}{2}|\\overrightarrow{AC} \\times \\overrightarrow{DB}| = \\frac{1}{2}|(2\\widehat{i} + 5\\widehat{j} - 12\\widehat{k}) \\times (6\\widehat{i} + 11\\widehat{j} - 4\\widehat{k})|\\) \\[= \\frac{1}{2}|112\\widehat{i} - 64\\widehat{j} - 8\\widehat{k}|\\] \\[= 4|14\\widehat{i} - 8\\widehat{j} - \\widehat{k}|\\] \\[= 4\\sqrt{196 + 64 + 1}\\] \\[= 4\\sqrt{261}\\] \\[= 12\\sqrt{29}\\]",
+  "note": "The vector used is DB."
+ },
+ {
+  "id": "a2c5f93b-8de1-48bd-b261-2f84aa8379d2",
+  "before": "d13277e8",
+  "solution": "\\(\\cot 78^\\circ=\\tan 12^\\circ\\) and \\(\\cot 57^\\circ=\\tan 33^\\circ\\).\nSince \\(12^\\circ+33^\\circ=45^\\circ\\), \\(\\tan 12^\\circ+\\tan 33^\\circ=1-\\tan 12^\\circ\\tan 33^\\circ\\), which gives \\((1+\\tan 12^\\circ)(1+\\tan 33^\\circ)=2\\).\nSo the answer is (C) \\(2\\).",
+  "note": "Cited a step that is not there."
+ },
+ {
+  "id": "4ef442c5-8299-405a-a226-466ce3cb7cf6",
+  "before": "511dde9d",
+  "solution": "\\(A \\rightarrow B,B \\rightarrow C\\) \\[\\frac{{dN}_{B}}{dt} = \\lambda N_{A} - \\lambda N_{B}\\] \\[\\frac{{dN}_{B}}{dt} = 2\\lambda N_{B_{0}}e^{- \\lambda t} - \\lambda N_{B}\\] \\[e^{\\lambda t}\\left( \\frac{dN_{B}}{dt} + \\lambda N_{B} \\right) = 2\\lambda N_{B_{0}}e^{- \\lambda t} \\times e^{\\lambda t}\\] \\(\\frac{d}{dt}\\left( N_{B}e^{\\lambda t} \\right) = 2\\lambda N_{B_{0}}\\), on integrating \\[N_{B}e^{\\lambda t} = 2\\lambda{tN}_{B_{0}} + N_{B_{0}}\\] \\[N_{B} = N_{B_{0}}\\lbrack 1 + 2\\lambda t\\rbrack e^{- \\lambda t}\\] \\(\\frac{{dN}_{B}}{dt} = 0\\) at \\(- \\lambda\\lbrack 1 + 2\\lambda t\\rbrack e^{- \\lambda t} + 2\\lambda e^{- \\lambda t} = 0\\) \\(N_{B_{\\max}}\\) at \\(t = \\frac{1}{2\\lambda}\\)",
+  "note": "Sign of the integrating factor. Bracket."
+ },
+ {
+  "id": "b0eef638-418f-40b4-9223-a1007d73f8d1",
+  "before": "1f6452bc",
+  "solution": "\\[\\begin{matrix} & \\frac{mv^{2}}{R} = qvB \\\\ & R = \\frac{mv}{qB} = \\frac{\\sqrt{2mE}}{qB} \\\\ & R_{d} = \\frac{\\sqrt{2m_{d}E}}{q_{d}B},R_{\\alpha} = \\frac{\\sqrt{2m_{\\alpha}E}}{q_{\\alpha}B} \\end{matrix}\\] \\[R_{\\alpha}:R_{d} = \\frac{\\sqrt{m_{\\alpha}}}{q_{\\alpha}}:\\frac{\\sqrt{m_{d}}}{q_{d}} = \\frac{\\sqrt{4}}{2}:\\frac{\\sqrt{2}}{1} = 1:\\sqrt{2}\\]",
+  "note": "E belongs under the root."
+ },
+ {
+  "id": "682340d3-4098-4865-a388-0f2f26eee729",
+  "before": "e6408003",
+  "solution": "By the work-energy theorem, the work done equals the change in kinetic energy. At \\(x = 0\\), \\(v = 0\\); at \\(x = 5\\) m, \\(v = 2(5)^{2} = 50\\) m/s.\n\n\\[W = \\frac{1}{2}m\\left( v_{f}^{2} - v_{i}^{2} \\right) = \\frac{1}{2} \\times 1 \\times \\left( 50^{2} - 0 \\right) = 1250\\text{ }J\\]",
+  "note": "Stray power and mismatched square in the working."
+ },
+ {
+  "id": "4f31f4d0-b59c-4e15-bf92-d904e0e7779e",
+  "before": "36e0a910",
+  "solution": "(A) \\(\\frac{\\pi pa^{4}}{8\\eta L}\\) is the volume flow rate \\(\\frac{dv}{dt}\\) (Poiseuille's law), with dimensions \\([L^{3}T^{-1}]\\), not a volume \\([L^{3}]\\). So (A) is dimensionally incorrect.\n\n(B) \\(h\\rho g = \\frac{2s}{r}\\cos\\theta\\) is the capillary rise formula. \\(\\sin\\theta\\) has no dimensions either, so (B) balances.\n\n(C) The field of a charge is \\(\\frac{1}{4\\pi\\epsilon}\\frac{q}{r^{2}}\\), so \\(\\epsilon\\frac{\\partial E}{\\partial t}\\) has the dimensions of \\(\\frac{q}{r^{2}t}\\), that is \\([IL^{-2}]\\). \\(J = \\frac{I}{A}\\) is also \\([IL^{-2}]\\), so (C) balances.\n\n(D) \\(W = \\Gamma\\theta\\): torque and work have the same dimensions, so (D) balances.",
+  "note": "Part (iii) was garbled and wrote T for J."
+ },
+ {
+  "id": "b808d26c-9b25-4ef2-9de4-3f2b960c3326",
+  "before": "68b06466",
+  "solution": "The volume decreases when ice melts, so the atmosphere does positive work on the ice-water system, and the work \\(\\Delta W\\) done by the system is negative. Heat is absorbed, so \\(\\Delta Q\\) is positive.\n\nBy the first law, \\(\\Delta U = \\Delta Q - \\Delta W\\) is positive, so the internal energy increases. Hence option (D).",
+  "note": "Sign of the work in the first law."
+ },
+ {
+  "id": "a5613674-00d4-4060-938b-edcd803ae58f",
+  "before": "326009d1",
+  "solution": "For an adiabatic process \\(PV^{\\gamma} =\\) constant. Differentiating, \\[\\frac{dP}{dV} = - \\frac{\\gamma P}{V}\\] \\[\\frac{dP}{P} = - \\gamma\\frac{dV}{V}\\]",
+  "note": "Gamma is a power."
+ }
+]

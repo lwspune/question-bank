@@ -24,7 +24,7 @@ import { join } from "node:path";
 import { hasMethodNote } from "../../src/lib/questions/methodNotes";
 import { buildStepSet, isSharedRef, type SharedCheck, type StepDraft, type StoredStepSet } from "../../src/lib/steps/core";
 import { solutionProblems } from "../lib/solutionText";
-import { blindItems, capProblem, chapterKey, plain, type BlindItem } from "./lib";
+import { blindItems, capProblem, chapterKey, plain, thinProblem, type BlindItem } from "./lib";
 
 type ExportQ = {
   id: string;
@@ -37,6 +37,7 @@ type ExportQ = {
   options: { label: string; text: string; correct: boolean }[];
   numericAnswer?: number | null;
   numericAnswerMax?: number | null;
+  solution: string;
   solutionHash: string;
   image: string | null;
   concepts: { key: string; name: string }[];
@@ -129,7 +130,8 @@ function main() {
         continue;
       }
       const over = capProblem(r.set);
-      const problems = [...(over ? [over] : []), ...textProblems(r.set)];
+      const thin = thinProblem(r.set, q.solution);
+      const problems = [...(over ? [over] : []), ...(thin ? [thin] : []), ...textProblems(r.set)];
       if (problems.length) {
         refused.push(`| ${slice} | ${q.id} | ${problems.join("; ").replace(/\|/g, "/")} |`);
         continue;

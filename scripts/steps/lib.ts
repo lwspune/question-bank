@@ -232,3 +232,26 @@ export function capProblem(set: StoredStepSet): string | null {
   if (shared > PIPELINE_SHARED_MAX) return `${shared} bank checks, at most ${PIPELINE_SHARED_MAX}`;
   return null;
 }
+
+/** Under this share of the stored solution's length, a set has dropped the working. */
+const WORKING_MIN = 0.4;
+/** A step under this many characters must state a relation, or it says nothing. */
+const STUB_MAX = 30;
+const RELATION = /[=<>]|\\(?:leq?|geq?|neq?|approx|propto|sim|equiv|in|to|rightarrow|Rightarrow|rightleftharpoons)(?![a-zA-Z])/;
+/** "The answer is (C).", "The value is 5": the letter or the number, and nothing about it. */
+const BARE_END = /^(?:so|hence|thus)?,?\s*(?:the\s+)?(?:correct\s+)?(?:answer|value|option)(?:\s+is)?\s*(?:\(?[A-Ha-h]\)?|\\?\(?\s*-?[\d.]+\s*\\?\)?)\s*\.?$/i;
+
+/**
+ * Why a set is too thin to teach, or null (2026-12-31): JEE Mains groups drifted into steps like
+ * "Viscosity." and "The answer is (C)." with the working left out, and passed every other rule.
+ */
+export function thinProblem(set: StoredStepSet, solution: string): string | null {
+  const texts = set.steps.map((s) => s.text.trim());
+  const last = texts[texts.length - 1];
+  if (BARE_END.test(last)) return "the last step only names the answer: say the result too";
+  const stub = texts.findIndex((t, i) => i < texts.length - 1 && t.length < STUB_MAX && !RELATION.test(t));
+  if (stub >= 0) return `step ${stub + 1} says nothing by itself: "${texts[stub]}"`;
+  const chars = texts.reduce((n, t) => n + t.length, 0);
+  if (solution.length > 200 && chars < WORKING_MIN * solution.length) return `the steps keep only ${Math.round((100 * chars) / solution.length)}% of the solution's working`;
+  return null;
+}
