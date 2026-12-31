@@ -368,7 +368,7 @@ The 274 rows found in the MHT-CET (153) and JEE Mains (121) animation runs were 
 | `4f8c7f9b` | NDA · Mathematics · Conics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** tangency condition is a m^2 = 4nl, so no option is right as printed |
 | `5bf78a16` | NDA · Mathematics · Conics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options A, B and C are all true as printed |
 | `7cda903e` | NDA · Mathematics · Conics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the question does not fix the major axis, so both the keyed ellipse and the y-axis one fit the given point and eccentricity |
-| `5bad7c5b` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the integral works out to 4, not 28/3 |
+| `5bad7c5b` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the integral works out to 4, not 28/3 **Settled 2027-01-01: stem read against the booklet: limits are -2 to 3, so 28/3 is right.** |
 | `6f4b78e9` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution shows the value (pi+2)/(pi-2) matches no option |
 | `c089eb5f` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** x = f'(x) = sqrt(4-x^2) forces x >= 0, so only sqrt 2 is a root, not both signs |
 | `d8ffab22` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** [x^2-28x+196] is [(x-14)^2], not [14-x]^2, so the king-rule pairing in the solution does not hold as printed |
@@ -448,7 +448,7 @@ The 274 rows found in the MHT-CET (153) and JEE Mains (121) animation runs were 
 | `5c6bf581` | NDA · Mathematics · Trigonometric Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stored note says p is undefined where 1/p would vanish, so the key may be none |
 | `630637a2` | NDA · Mathematics · Trigonometric Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed relation does not give the keyed result, the solution assumes a different relation |
 | `a283dd2d` | NDA · Mathematics · Trigonometric Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the quadratic gives c near 0.1238 so 4cos4theta is about -3.878, not exactly -31/8 |
-| `04da123f` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem names the vector x but the options use a, so the question as printed is inconsistent |
+| `04da123f` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem names the vector x but the options use a, so the question as printed is inconsistent **Settled 2027-01-01: stem fixed to the print.** |
 | `1f01e46d` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** expression as printed is ill-formed (scalar followed by cross product) |
 | `2fee9fbd` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** for the printed vector the projection is 1/3, not an option |
 | `63258511` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the angle is not fixed by magnitudes alone |

@@ -360,7 +360,7 @@ Flagged by the drafters and blind checkers of the MHT-CET (Physics, Chemistry, M
 | NDA Mathematics, Binomial Theorem | 2fc93b62 | key doubt: solution writes general term as x^(101-r), which would give 83/(19x), not 83x/19; key (D) is right, solution needs fixing |
 | NDA Mathematics, Binomial Theorem | 3c3da9e9 | key doubt: the two constants 2^15 and 3^18 combine into one term, so there are 34 terms, not the keyed 35 |
 | NDA Mathematics, Binomial Theorem | 437a4d34 | solution typos (key right, steps follow correct maths): 437a4d34 (sum from j=1, should be j=0), 45484f54 (second expansion should be (1-2)^50), 48a02249 and 52ca80fd (garbled exponents) |
-| NDA Mathematics, Binomial Theorem | 8d8ff22b | key doubt: product is homogeneous of degree 8 in x, y, so at most 9 terms; solution counts 15 trinomial terms (they merge), key C=15 looks wrong, 9 (A) expected |
+| NDA Mathematics, Binomial Theorem | 8d8ff22b | key doubt: product is homogeneous of degree 8 in x, y, so at most 9 terms; solution counts 15 trinomial terms (they merge), key C=15 looks wrong, 9 (A) expected **Settled 2027-01-01: key now A (9), solution rewritten.** |
 | NDA Mathematics, Binomial Theorem | 99d66d16 | key doubt: expression has only powers of 1/x, so it has 2n+1 terms, not (n+1)(n+2)/2; 28 terms is impossible as printed (defective question, solution counts it as a trinomial) |
 | NDA Mathematics, Binomial Theorem | e11de911 | key doubt: the solution drops the minus sign and ends at +C(18,9); the key (B) -C(18,9) is correct, so fix the solution |
 | NDA Mathematics, Circles | 58b5834c | defective stem: (1, 2) is not on the printed circle |
@@ -381,10 +381,10 @@ Flagged by the drafters and blind checkers of the MHT-CET (Physics, Chemistry, M
 | NDA Mathematics, Conics | 8b608c63 | key doubt: option B (focus (0,6)) is also true, as is keyed option A |
 | NDA Mathematics, Definite Integration | 12a3106a | key doubt: 2 pi holds only when a and b are non-zero whole numbers, which the question does not say |
 | NDA Mathematics, Definite Integration | 429d3f35 | key doubt: stored solution concludes B = sqrt(3) but the key is -sqrt(3); solution text also garbled |
-| NDA Mathematics, Definite Integration | 5bad7c5b | key doubt: the integral equals 4, which is not an option; keyed 28/3 is wrong |
-| NDA Mathematics, Definite Integration | 6f22751b | drafted to key 2, but the integrand's denominator vanishes inside [0,4]: defective question (owner check) |
+| NDA Mathematics, Definite Integration | 5bad7c5b | key doubt: the integral equals 4, which is not an option; keyed 28/3 is wrong **Settled 2027-01-01: stem read against the booklet: limits are -2 to 3, so 28/3 is right.** |
+| NDA Mathematics, Definite Integration | 6f22751b | drafted to key 2, but the integrand's denominator vanishes inside [0,4]: defective question (owner check) **Settled 2027-01-01: notice + grace.** |
 | NDA Mathematics, Definite Integration | 6f4b78e9 | key doubt: the value is (pi+2)/(pi-2), no option matches; stored solution says so but the key is B (pi) |
-| NDA Mathematics, Definite Integration | a5cc77c9 | drafted to key 2, but the integrand's denominator vanishes inside [0,4]: defective question (owner check) |
+| NDA Mathematics, Definite Integration | a5cc77c9 | drafted to key 2, but the integrand's denominator vanishes inside [0,4]: defective question (owner check) **Settled 2027-01-01: notice + grace.** |
 | NDA Mathematics, Definite Integration | b40c77b8 | key doubt: solution ends at -16/5 (limits not reversed) but key is (B) 16/5 |
 | NDA Mathematics, Definite Integration | c089eb5f | key doubt: f'(x)=sqrt(4-x^2) is not negative, so -sqrt(2) is not a root of x=f'(x); key (B) includes it |
 | NDA Mathematics, Definite Integration | c31eed35 | solution is cut off before any result |
@@ -570,7 +570,7 @@ Flagged by the drafters and blind checkers of the MHT-CET (Physics, Chemistry, M
 | NDA Mathematics, Trigonometric Identities | f63c7920 | question text lacks the condition A + B = pi/4 that the solution uses |
 | NDA Mathematics, Trigonometric Identities | fae67474 | key doubt: stored solution ends with -3/sqrt(13), a typo; keyed (D) -3/sqrt(130) is correct, solution needs a fix |
 | NDA Mathematics, Trigonometric Identities | fe0c452f | question text lacks the condition 4(A + B) = pi that the solution uses |
-| NDA Mathematics, Vectors | 04da123f | key doubt: stem defines vector x but every option uses vector a (misprint); needs stem fix |
+| NDA Mathematics, Vectors | 04da123f | key doubt: stem defines vector x but every option uses vector a (misprint); needs stem fix **Settled 2027-01-01: stem fixed to the print.** |
 | NDA Mathematics, Vectors | 2fee9fbd | key doubt: with the printed vectors the projection is 1/3; key 19/9 needs 4i-4j+7k |
 | NDA Mathematics, Vectors | 413bbef4 | key doubt: options B and C are both true as printed |
 | NDA Mathematics, Vectors | 580054b2 | key doubt: stem is defective (asks the value of a vector; resultant is minus OG, not OG, and key -1 is only a coefficient reading) |
