@@ -44,7 +44,7 @@ const LONG = 90;
           slides = Number(await ev("document.readyState==='complete'&&self.deckLength?self.deckLength():0"));
         }
         if (!slides) throw new Error(`${slug} did not open`);
-        await ev("Promise.all(['KaTeX_Main','KaTeX_Math','KaTeX_Size1','KaTeX_Size2','KaTeX_Size3','KaTeX_Size4','KaTeX_AMS'].map(f=>document.fonts.load('20px '+f))).then(()=>document.fonts.ready).then(()=>1)");
+        await ev("Promise.all(['KaTeX_Main','KaTeX_Math','KaTeX_Size1','KaTeX_Size2','KaTeX_Size3','KaTeX_Size4','KaTeX_AMS'].map(f=>document.fonts.load('20px '+f)).concat(document.fonts.load('bold 20px KaTeX_Main'))).then(()=>document.fonts.ready).then(()=>1)");
         for (let n = 0; n < slides; n++) {
           const seen = String(await ev(`(async()=>{self.deckTo(${n});const b=document.getElementById('body');await Promise.all([...b.querySelectorAll('img')].map(i=>i.decode().catch(()=>0)));return [b.scrollHeight-b.clientHeight,Math.max(b.scrollWidth-b.clientWidth,...[...b.querySelectorAll('li')].map(x=>x.scrollWidth-x.clientWidth-1)),b.querySelectorAll('.katex-error').length,[...b.querySelectorAll('img')].filter(i=>!i.naturalWidth).length].join()})()`));
           const [over, side, maths, blank] = seen.split(",").map(Number);
