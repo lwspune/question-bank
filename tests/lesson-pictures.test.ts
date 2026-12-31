@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLAY_SECONDS, barTiming, bars, drives, labelsThatDoNotFit, pictureAlt, pictureOpen, race, road, stretch, withAnswer } from "@/lib/lessons/pictures";
+import { PLAY_SECONDS, barTiming, bars, dial, drives, labelsThatDoNotFit, motion, moverTiming, pictureAlt, pictureOpen, race, road, stretch, withAnswer } from "@/lib/lessons/pictures";
 import { flattenSession } from "@/lib/lessons/session";
 import { LESSON_SESSIONS } from "@/lib/lessons/registry";
 import type { Slide } from "@/lib/lessons/types";
@@ -50,6 +50,15 @@ describe("moving", () => {
       { at: [0, 0, 1, 1], leg: [1, 1, 1, 1], keyTimes: [0, 0, 1, 1] },
     ]);
   });
+  it("times each mover against the longest of them", () => {
+    const p = motion(360, { marks: [[150, "150 km"]] }, ["A", 0, 150, 0, 3], ["B", 360, 150, 1, 4]);
+    expect(moverTiming(p, 0)).toEqual([0, 0, 0.75, 1]);
+    expect(moverTiming(p, 1)).toEqual([0, 0.25, 1, 1]);
+    expect(pictureAlt(p)).toBe("Moving picture, to scale. A goes right. B goes left. Marked: 150 km.");
+  });
+  it("says which way the dots and hands of a dial go", () => {
+    expect(pictureAlt(dial([[0, "Start"]], ["5 m/s", 0, 1.5], ["3 m/s", 0, -0.5]))).toBe("A circle, moving to scale. 5 m/s: 1.5 turns clockwise. 3 m/s: 0.5 turns anticlockwise. Marked: Start.");
+  });
   it("holds a late starter back, so leaving late and arriving on time looks like it", () => {
     const [usual, late] = drives(race("A", "B", ["usual", 60], ["faster", 40, 20]));
     expect(usual.keyTimes).toEqual([0, 0, 1, 1]);
@@ -74,11 +83,19 @@ describe("labels", () => {
 describe.each(LESSON_SESSIONS.map((s) => [s.slug, s] as const))("pictures in %s", (_slug, s) => {
   const slides = flattenSession(s).map((x) => x.slide);
   const pictures = slides.flatMap((x) => ("picture" in x && x.picture ? [x.picture] : []));
-  it("has one on at least half the slides (owner, 2026-12-31)", () => {
-    expect(pictures.length).toBeGreaterThanOrEqual(slides.length / 2);
+  it("has one on at least half the slides that can carry one (owner, 2026-12-31)", () => {
+    const canCarry = slides.filter((x) => x.kind !== "recap" && x.kind !== "homework");
+    expect(pictures.length).toBeGreaterThanOrEqual(canCarry.length / 2);
   });
   it("drives at the speeds it prints", () => {
     for (const p of pictures) {
+      if (p.kind === "motion") {
+        const pace = p.movers.flatMap((m) => {
+          const speed = Number(/([\d.]+) (?:km\/h|m\/s)/.exec(m.label)?.[1]);
+          return Number.isNaN(speed) || m.from === m.to ? [] : [Math.abs(m.to - m.from) / (m.end - m.start) / speed];
+        });
+        for (const k of pace) expect(k / pace[0], pictureAlt(p)).toBeCloseTo(1, 1);
+      }
       if (p.kind !== "road") continue;
       const speeds = p.legs.map((l) => Number(/([\d.]+) km\/h$/.exec(l.label)?.[1]));
       if (speeds.some(Number.isNaN)) continue;

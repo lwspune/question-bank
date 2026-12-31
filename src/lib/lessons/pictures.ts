@@ -1,11 +1,13 @@
 /** The pictures on class slides: short builders for the session files, and what the deck asks of them. */
-import type { BarPart, BarsPicture, LessonPicture, RoadPicture, Slide } from "./types";
+import type { BarPart, BarsPicture, DialPicture, LessonPicture, MotionPicture, RoadPicture, Slide } from "./types";
 
 /** The drawing's own units (the SVG viewBox), so a label's fit can be checked without a browser. */
 export const PICTURE_WIDTH = 560;
 export const ROAD_LEFT = 50;
 export const ROAD_RIGHT = 510;
 export const LABEL_SIZE = 24;
+/** Where the words beside a dial begin. */
+export const DIAL_WORDS = 270;
 /** A little over the average width of a character at LABEL_SIZE. */
 const CHAR = 12.5;
 
@@ -44,6 +46,33 @@ export function stretch(start: string, end: string, parts: [number, string, numb
 /** The same road, each trip on its own row, all at once: [what it says, time it takes, how late it starts]. */
 export function race(start: string, end: string, ...trips: [string, number, number?][]): RoadPicture {
   return { kind: "road", start, end, race: true, legs: trips.map(([label, time, wait]) => ({ label, time, wait, from: 0, to: 1 })) };
+}
+
+/** Movers on one clock: [what it says, from, to, starts at, stops at, its length if it is a train]. */
+export function motion(
+  length: number,
+  on: { marks?: [number, string][]; zones?: [number, number, string][] },
+  ...movers: [string, number, number, number, number, number?][]
+): MotionPicture {
+  return {
+    kind: "motion",
+    length,
+    marks: (on.marks ?? []).map(([at, label]) => ({ at, label })),
+    zones: (on.zones ?? []).map(([from, to, label]) => ({ from, to, label })),
+    movers: movers.map(([label, from, to, start, end, size]) => ({ label, from, to, start, end, size })),
+  };
+}
+
+/** The SMIL key times of [waiting, setting off, arriving, the end of the picture]. */
+export function moverTiming(p: MotionPicture, i: number): number[] {
+  const total = Math.max(...p.movers.map((m) => m.end));
+  const { start, end } = p.movers[i];
+  return [0, start / total, end / total, 1];
+}
+
+/** Runners on a round track: [what it says, starts at, stops at], in turns clockwise from the top. */
+export function dial(marks: [number, string][], ...turners: [string, number, number][]): DialPicture {
+  return { kind: "dial", marks: marks.map(([at, label]) => ({ at, label })), turners: turners.map(([label, from, to]) => ({ label, from, to })) };
 }
 
 type Part = [size: number, label: string, note?: string, idle?: "idle"];
@@ -112,6 +141,15 @@ export function barTiming(p: BarsPicture, row: number, part: number): { delay: n
 }
 
 export function labelsThatDoNotFit(p: LessonPicture): string[] {
+  // A dial's words stand beside it, on lines of their own.
+  if (p.kind === "dial") return p.turners.map((t) => t.label).filter((t) => t.length * CHAR > PICTURE_WIDTH - DIAL_WORDS - 24);
+  if (p.kind === "motion") {
+    const scale = PICTURE_WIDTH / p.length;
+    return [
+      ...p.movers.filter((m) => m.label.length * CHAR > PICTURE_WIDTH).map((m) => m.label),
+      ...p.zones.filter((z) => z.label.length * CHAR > (z.to - z.from) * scale).map((z) => z.label),
+    ];
+  }
   const boxes =
     p.kind === "bars"
       ? p.rows.flatMap((r) => r.parts.map((x) => ({ ...x, width: x.size * barScale(p) })))
@@ -124,6 +162,16 @@ const said = (x: { label: string; note?: string }) => (x.note ? `${x.label} (${x
 export function pictureAlt(p: LessonPicture): string {
   if (p.kind === "bars") {
     return `Bars drawn to scale. ${p.rows.map((r) => `${r.name ? `${r.name}: ` : ""}${r.parts.map(said).join(", ")}.`).join(" ")}`;
+  }
+  if (p.kind === "dial") {
+    const turns = p.turners.map((t) => `${t.label}: ${+Math.abs(t.to - t.from).toFixed(2)} turns ${t.to < t.from ? "anticlockwise" : "clockwise"}.`);
+    const marked = p.marks.map((m) => m.label).filter(Boolean);
+    return `A circle, moving to scale. ${turns.join(" ")}${marked.length ? ` Marked: ${marked.join(", ")}.` : ""}`;
+  }
+  if (p.kind === "motion") {
+    const marked = [...p.marks, ...p.zones].map((m) => m.label).filter(Boolean);
+    const moves = p.movers.map((m) => `${m.label}${m.from === m.to ? "" : m.to > m.from ? " goes right" : " goes left"}.`);
+    return `Moving picture, to scale. ${moves.join(" ")}${marked.length ? ` Marked: ${marked.join(", ")}.` : ""}`;
   }
   const where = `A road from ${p.start} to ${p.end}`;
   if (p.oneRow) return `${where} in ${p.legs.length} parts: ${p.legs.map(said).join(", ")}.`;
