@@ -161,7 +161,7 @@ export const CDS_MENSURATION_3D = chapter(
       ],
       exam: [
         q("d1116bc7-127a-49d3-9568-3a68c4e94f18", after(solids(cylinder(4, 10, ["4", "10"]))), { trap: "4 cm is the radius. The question asks the diameter." }),
-        challenge("72b8f1c8-0d21-428a-bebc-38bb3ddbbc40", figure("The end of a pipe: two circles with one centre.", 216, { type: "circle", x: 140, y: 108, r: 100, fill: 0 }, { type: "circle", x: 140, y: 108, r: 80, fill: 1 }, line([140, 108], [240, 108], { step: 1 }), line([140, 108], [140, 28], { step: 2 }), words(252, 108, "R", { side: "start", bold: true, step: 1 }), words(132, 60, "r", { side: "end", bold: true, step: 2 })), { faster: r`$R - r = 0.5$, then divide the metal by it.` }),
+        challenge("72b8f1c8-0d21-428a-bebc-38bb3ddbbc40", figure("The end of a pipe: two circles with one centre.", 216, { type: "circle", x: 140, y: 108, r: 100, fill: 0 }, { type: "circle", x: 140, y: 108, r: 80, fill: 1 }, line([140, 108], [240, 108], { step: 1 }), line([140, 108], [140, 28], { step: 2 }), words(252, 108, "R", { side: "start", bold: true, step: 1 }), words(132, 60, "r", { side: "end", bold: true, step: 2 })), { faster: r`$R - r = 0.5$. Then $99 = \pi \times 14 \times 0.5 \times (R + r)$.` }),
       ],
       close: [
         wrong("Diameter as radius", r`A well of diameter 2 m: volume $= \pi \times 2^2 \times h$`, r`Halve it first: $\pi \times 1^2 \times h$.`, solids(cylinder(1, 3, ["1", "h"]))),
@@ -215,7 +215,7 @@ export const CDS_MENSURATION_3D = chapter(
         ask("Half a ball", "Cut a solid ball in two. What is the total surface of one half?", "3πr²: curved 2πr² and a flat circle πr².", undefined, after(solids(dome(5, ["r"])))),
         idea("Sphere", r`V = \tfrac43\pi r^3, \quad S = 4\pi r^2`, [r`Hemisphere: $V = \tfrac23\pi r^3$.`, r`Curved $2\pi r^2$, total $3\pi r^2$.`], solids(ball(5, ["r"]), dome(5, ["r"]))),
         q("e0b2f80e-6567-41fa-8b0e-9cf70b72a569", after(solids(ball(3, ["3"])))),
-        q("c7bbda28-71c3-4617-85af-2e87248a68e8", figure("A ball cut into eight equal slices through one line.", 216, { type: "circle", x: 140, y: 108, r: 100, fill: 0 }, ...Array.from({ length: 4 }, (_, i) => line([140 + 100 * Math.sin((i * Math.PI) / 4), 108 - 100 * Math.cos((i * Math.PI) / 4)], [140 - 100 * Math.sin((i * Math.PI) / 4), 108 + 100 * Math.cos((i * Math.PI) / 4)], { step: i + 1 })), words(252, 108, "8 slices", { side: "start", step: 4 })), { faster: r`Curved $\tfrac18 \times 4\pi r^2$ and two half circles $\pi r^2$.` }),
+        q("c7bbda28-71c3-4617-85af-2e87248a68e8", figure("A ball cut into eight equal slices through one line.", 216, { type: "circle", x: 140, y: 108, r: 100, fill: 0 }, ...Array.from({ length: 4 }, (_, i) => line([140 + 100 * Math.sin((i * Math.PI) / 4), 108 - 100 * Math.cos((i * Math.PI) / 4)], [140 - 100 * Math.sin((i * Math.PI) / 4), 108 + 100 * Math.cos((i * Math.PI) / 4)], { step: i + 1 })), words(252, 108, "8 slices", { side: "start", step: 4 })), { faster: r`Curved $\tfrac18 \times 4\pi r^2$, plus two half circles that make $\pi r^2$.` }),
       ],
       build: [
         ask("Double it", "The radius of a ball is doubled. Surface and volume become?", "4 times and 8 times.", undefined, after(solids(ball(2, ["r"]), ball(4, ["2r"])))),
@@ -255,7 +255,7 @@ export const CDS_MENSURATION_3D = chapter(
       ],
       build: [
         ask("Add cubes", "Balls of radius 1 and 2 melt into one. Is the new radius 3?", "No. 1 + 8 = 9, and the cube root of 9 is about 2.08.", undefined, after(solids(ball(1, ["1"]), ball(2, ["2"]), ball(2.08, ["2.08"])))),
-        idea("Balls into balls", r`R^3 = r_1^3 + r_2^3 + r_3^3`, ["The 4/3 π cancels.", r`Surface of n equal balls: $\sqrt[3]{n}$ times the old one.`], solids(ball(3, ["r₁"]), ball(4, ["r₂"]), ball(5, ["r₃"]), ball(6, ["R"]))),
+        idea("Balls into balls", r`R^3 = r_1^3 + r_2^3 + r_3^3`, ["The 4/3 π cancels.", r`One ball into n equal balls: the total surface is $\sqrt[3]{n}$ times.`], solids(ball(3, ["r₁"]), ball(4, ["r₂"]), ball(5, ["r₃"]), ball(6, ["R"]))),
         q("41040a6e-078e-4c25-859f-5f0161556d8f", after(solids(ball(3, ["3"]), ball(4, ["4"]), ball(5, ["5"]), ball(6, ["6"]))), { trap: "12 cm adds the radii. Add their cubes." }),
         q("c647de6b-6d68-40df-8bc3-905f18f274e7", solids(ball(3, ["6"]), ball(1, ["2"]), ball(2, ["4"]), ball(2.62, ["x"])), { faster: r`Radius cubed is 18: between $2.6^3$ and $2.7^3$.` }),
         q("9781bc0c-983b-4bd3-8f9c-3c40de29171d", after(solids(ball(3, ["6"]), ball(4, ["8"]), ball(5, ["10"]), ball(6, ["12"]))), { faster: "Surfaces go as 9 + 16 + 25 = 50 and 36: down 14 in 50." }),

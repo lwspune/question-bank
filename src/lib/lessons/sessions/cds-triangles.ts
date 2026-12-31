@@ -63,7 +63,6 @@ export const CDS_TRIANGLES = chapter(
         ask("Finish the triple", "5, 12, ? and 8, 15, ? and 7, 24, ?", "13, 17, 25."),
         idea("Learn these", r`3,4,5 \quad 5,12,13 \quad 8,15,17 \quad 7,24,25`, ["Multiples work too: 6, 8, 10 and 9, 12, 15.", "Halves work: 2.5, 6, 6.5.", "Also 20, 21, 29 and 9, 40, 41."], triangleABC({ sides: [12, 13, 5], says: ["12", "13", "5"], right: true })),
         q("fb9f9baf-ebb7-47cc-8f3a-786da6686ddd", after(triangleABC({ sides: [8, 10, 6], says: ["8", "10", "6"], right: true })), { trap: "60 is 3 × 4 × 5. Those are not all even." }),
-        q("7d94427f-4da8-4186-80c8-b8579845c4c2", { trap: "The ratio is meant as the sides themselves. x = 13 makes one side negative.", faster: "Two sides differ by 1 and the third is 7 for x = 25: that is 7, 24, 25." }),
         q("6ef00d33-ae53-4b35-a1a4-f5d75db5e2e3", after(triangleABC({ sides: [12, 15, 9], says: ["12", "15", "9"], right: true })), { faster: "36 is 3 × 12, so try 3 × (3, 4, 5) = 9, 12, 15. Area 54 fits." }),
       ],
       exam: [
@@ -89,7 +88,7 @@ export const CDS_TRIANGLES = chapter(
       basic: [
         ask("Same area, new base", "Area 24, longest side 10. How high is the triangle standing on that side?", "4.8, because half of 10 × h is 24.", undefined, after(triangleABC({ sides: [10, 8, 6], foot: "altitude", footSays: ["", "", "h"], right: true }))),
         idea("Height to the longest side", r`p = \frac{ab}{c}`, ["Two ways to write the same area.", "First find the right angle. The side facing it is c."], triangleABC({ sides: [25, 20, 15], says: ["", "b", "a"], foot: "altitude", footSays: ["", "", "p"], right: true })),
-        q("2b64b02d-8425-4926-bee1-1ab5565bd594", { trap: "Halve nothing: both areas carry the same half.", faster: r`$6 \times 8 \div 10$.` }),
+        q("2b64b02d-8425-4926-bee1-1ab5565bd594", { trap: "The half is on both sides of 6 × 8 ÷ 2 = 10 × p ÷ 2, so it cancels.", faster: r`$6 \times 8 \div 10$.` }),
         q("92668e68-f5ce-494e-ac71-2a84ec903043", { faster: "13p is just the short sides multiplied: 5 × 12." }),
         q("ea8b7410-25a1-4729-b47b-ac2900657eca", { trap: "12 is the longest side here. The missing side is √(144 − 100), not √(144 + 100)." }),
       ],
@@ -170,7 +169,7 @@ export const CDS_TRIANGLES = chapter(
       ],
       exam: [
         idea("Crossing height", r`h = \frac{ab}{a+b}`, ["Two pairs of same-shape triangles.", r`$\frac ha + \frac hb = 1$.`, "The gap between the poles does not matter."], crossedPoles(12, 24)),
-        q("5a19e35d-f9cb-4497-9220-47bb900f1df0", after(crossedPoles(10, 15)), { trap: "25 m apart is extra. It cancels.", faster: r`$150 \div 25 = 6$.` }),
+        q("5a19e35d-f9cb-4497-9220-47bb900f1df0", after(crossedPoles(10, 15)), { trap: "25 m apart is extra. It cancels.", faster: r`$\frac{10 \times 15}{10 + 15} = 6$.` }),
         q("bea06596-16db-4489-90d2-361f00e9f07e", after(triangleABC({ sides: [12, 6, 8], says: ["", "6", ""], foot: 0.75, footSays: ["9", "3", ""] })), { trap: "Use DC = 12 − 9 = 3, not BD.", faster: r`The shared angle C gives $AC^2 = DC \times BC = 3 \times 12$.` }),
         q("6bc4e429-b85b-4563-9895-8b845f06ae71", { faster: "ADX is BAY turned by 90°, so DX and AY cross at 90°. 3 and 4 are false." }),
         q("9a87b985-fa1e-4c7d-aab4-6ebdc4107d46", { trap: "Same shape alone is not equal. But same area too makes the scale 1." }),
@@ -192,7 +191,7 @@ export const CDS_TRIANGLES = chapter(
       basic: [
         ask("Move the top", "The top of a triangle slides along a line parallel to the base. Does the area change?", "No. Same base, same height.", undefined, after(triangleABC({ sides: [10, 8, 7], foot: "altitude", footSays: ["", "", "h"] }))),
         idea("Same height", r`\frac{[ABD]}{[ADC]} = \frac{BD}{DC}`, ["Compare the bases. They must lie on one line.", "A line to the midpoint cuts the area in half."], triangleABC({ sides: [12, 10, 9], foot: 5 / 12, footSays: ["5", "7", ""] })),
-        q("1fff82f4-45c1-499f-8efa-080c094a8de1", after(triangleABC({ sides: [12, 10, 9], foot: "median" })), { faster: "Let P slide to A: both areas are half. Let it slide to D: both are 0." }),
+        q("1fff82f4-45c1-499f-8efa-080c094a8de1", after(triangleABC({ sides: [12, 10, 9], foot: "median" })), { faster: "Let P slide to D: each is half the triangle. Slide it to A: both are 0." }),
         q("a84c82ef-87fc-485b-9b95-616c5ad73ebb", { trap: "ABDE has two triangles of base 5, so it counts 10." }),
         q("1fb48f8b-abd0-46a4-9e44-ee0149a06553", after(triangleABC({ sides: [10, 9, 8], medial: true })), { trap: "Half the sides, but a quarter of the area." }),
       ],
@@ -233,8 +232,8 @@ export const CDS_TRIANGLES = chapter(
       build: [
         ask("Half the longest", "The right angle is at A. D is the midpoint of BC = 10. How long is AD?", "5. The circle around the triangle has its middle at D.", undefined, after(triangleCircle([10, 8, 6], "around", "5"))),
         q("63fa8ac7-486b-49e1-b292-4a1f4eeb76a9", after(triangleCircle([13, 12, 5], "around", "6.5")), { trap: "6.5 is half of AC. Double it before you square.", faster: r`$AB^2 + BC^2 = AC^2 = 13^2$.` }),
-        idea("Length of a median", r`AB^2 + AC^2 = 2(AD^2 + BD^2)`, ["D is the midpoint, so BD is HALF of BC.", "Three medians squared = ¾ of the three sides squared.", "Three medians together are less than the perimeter."], triangleABC({ sides: [14, 11, 9], says: ["", "b", "c"], foot: "median", footSays: ["½a", "½a", "m"] })),
-        q("84e2a092-f4bb-4cfb-8158-0fa46724a32c", after(triangleABC({ sides: [10, 10, 10], says: ["", "2", "2"], foot: "median", footSays: ["1", "1", "√3"] })), { faster: "Equal sides of 2: medians 3 × 1.73 = 5.2, perimeter 6." }),
+        idea("Length of a median", r`AB^2 + AC^2 = 2(AD^2 + BD^2)`, ["D is the midpoint, so BD is HALF of BC.", "Squares of the 3 medians add to ¾ of the squares of the 3 sides.", "Three medians together are less than the perimeter."], triangleABC({ sides: [14, 11, 9], says: ["", "b", "c"], foot: "median", footSays: ["½a", "½a", "m"] })),
+        q("84e2a092-f4bb-4cfb-8158-0fa46724a32c", after(triangleABC({ sides: [10, 10, 10], says: ["", "2", "2"], foot: "median", footSays: ["1", "1", "√3"] })), { faster: "1: sides 2 give medians 5.2, under 6. 2: add AB + BD > AD and AC + DC > AD." }),
         q("4e114854-4561-437d-b6a3-4a951df76fb5", after(triangleABC({ sides: [16, 20, 12], says: ["", "20", "12"], names: ["A", "C", "B"], foot: "median", footSays: ["8", "8", ""], footName: "P", right: true })), { trap: "PC is half of BC. Subtract the two Pythagoras lines.", faster: "20 is the longest side: try 12, 16, 20. Then 12² + 8² = 208 fits." }),
       ],
       exam: [
@@ -247,7 +246,7 @@ export const CDS_TRIANGLES = chapter(
       ],
       close: [
         wrong("Whole base in the rule", r`$AB^2 + AC^2 = 2(AD^2 + BC^2)$`, "Use BD, half of BC.", triangleABC({ sides: [14, 11, 9], says: ["", "b", "c"], foot: "median", footSays: ["½a", "½a", "m"] })),
-        recap("Two short sides must beat the long one.", "Right triangle: middle line is half the longest side.", "Median: AB² + AC² = 2(AD² + BD²).", "Height: AB² − AC² = BD² − DC²."),
+        recap("Two short sides must beat the long one.", "Right triangle: median to the longest side is half of it.", "Median: AB² + AC² = 2(AD² + BD²).", "Height: AB² − AC² = BD² − DC²."),
         ...homework("9f9dcef6-419f-4653-8d8f-fc4656d99fc3", "25d3f4f8-ed6b-40eb-87e2-26d023e0a0d4", "9ddbb67f-da98-4ab3-83f2-0fa71b8a1480", "34d777d2-3e38-41a9-bdc6-a5c344a48b38"),
       ],
     },

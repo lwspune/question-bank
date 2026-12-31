@@ -222,9 +222,9 @@ export const CDS_MENSURATION_2D = chapter(
         ask("Cross the middle", "A rhombus has diagonals 6 and 8. Its side?", "5.", "The halves are 3 and 4, at right angles.", after(rhombus(8, 6, ["8", "6", "5"]))),
         idea("Rhombus", r`\text{Area} = \tfrac12 d_1 d_2, \quad d_1^2 + d_2^2 = 4a^2`, ["The diagonals cut each other in half at 90°.", "a is the side."], rhombus(8, 6, ["d1", "d2", "a"])),
         q("821fe9ab-9df0-4790-8e97-2f6f52ff6ebb", after(rhombus(48, 14, ["48", "14", "25"])), { trap: "Halve both diagonals. With whole ones the side is 50 and you get 200." }),
-        q("c41ff357-0ef6-428d-bcf0-1a7d1781c65f", rhombus(80, 18, ["", "", "a"]), { faster: r`$4a^2 = 98^2 - 4 \times 720 = 6724 = 82^2$, so $4a = 164$.` }),
+        q("c41ff357-0ef6-428d-bcf0-1a7d1781c65f", rhombus(80, 18, ["d₁", "d₂", "a"]), { faster: r`$4a^2 = 98^2 - 4 \times 720 = 6724 = 82^2$, so $4a = 164$.` }),
         q("a0b2140e-20b3-442a-802c-a6c5afda2930", after(rhombus(40, 30, ["40", "30", "25"])), { faster: "Half diagonal 20 and side 25 make 15, 20, 25." }),
-        idea("Borders and paths", r`\text{Border} = \text{outer} - \text{inner}`, ["A width w takes 2w off each side inside.", "A path outside adds 2w to each side."], border(12, 8, 1.5, ["l", "b"], "inner")),
+        idea("Borders and paths", r`\text{Border} = \text{outer} - \text{inner}`, ["A border of width w takes 2w off the length and breadth.", "A path outside adds 2w to the length and breadth."], border(12, 8, 1.5, ["l", "b"], "inner")),
         q("c9df67a4-6584-4714-a994-b32ff56037f3", after(border(12, 6, 0.5, ["12 ft", "6 ft"], "11 × 5")), { trap: "6 inches is half a foot, and it comes off both ends." }),
       ],
       exam: [
@@ -232,11 +232,11 @@ export const CDS_MENSURATION_2D = chapter(
         idea("Trapezium", r`\text{Area} = \tfrac12 (p+q)\, h`, ["p and q are the parallel sides.", "Equal slant sides: each sticks out (q − p) ÷ 2."], trap(5, 8, 4, ["p", "q", "h"])),
         q("ec7eedd9-7a02-433e-9913-87cc43a7bf3a", after(trap(21, 29, 7.5, ["21", "29", "7.5"])), { trap: "375 forgets the half.", faster: "Overhang 4 and slant 8.5 give height 7.5." }),
         q("f66caa58-5b7f-454f-80a0-c9548e18b140", after(rhombus(8, 6, ["8", "6", "5"])), { trap: "48 is the product of the diagonals without the half.", faster: "Diagonals 8, 6: side 5, and 20 = 14 + 6. Area 24." }),
-        challenge("f21030fc-21e7-4f66-a1ae-c338beb7e3c3", shape("A trapezium ABCD with AB 4 on top, CD 7 below, sides 3 and 2.", [[0, 0], [7, 0], [5.666667, 1.885618], [1.666667, 1.885618]], ["7", "3", "4", "2"])),
+        challenge("f21030fc-21e7-4f66-a1ae-c338beb7e3c3", shape("A trapezium ABCD with AB 4 on top, CD 7 below, sides 3 and 2.", [[0, 0], [7, 0], [4.666667, 1.885618], [0.666667, 1.885618]], ["7", "3", "4", "2"])),
       ],
       close: [
         wrong("A path on one side only", "A 1 m path round a 20 by 10 plot: outer is 21 by 11", "It adds 1 m at both ends: outer is 22 by 12.", border(22, 12, 1, ["22", "12"], "20 × 10")),
-        recap("Square and rectangle, same edge: square is bigger.", "Rhombus area = half the diagonals multiplied.", "A border takes twice its width from each side.", "Trapezium = half the parallel sides × height."),
+        recap("Square and rectangle, same edge: square is bigger.", "Rhombus area = half the diagonals multiplied.", "A border takes twice its width from each side.", "Trapezium = half the sum of the parallel sides × height."),
         ...homework("6b118cf0-4128-4202-9d44-35195134e07f", "3a07c9ed-dc50-4048-8203-896c0cbdd336", "2505fc97-7661-4a85-bf9d-d61bf80c4bce", "c9b8cba0-1a06-461f-8892-2c1513e81143", "9ae62b26-f4fc-4c2b-9393-4202db401793"),
       ],
     },
@@ -269,7 +269,7 @@ export const CDS_MENSURATION_2D = chapter(
         challenge("e9dff099-be39-4bdb-9aa0-ef11c6fdbc94", figure("A circle cut into three parts of equal area by two circles inside it.", 208, circle(140, 104, 96, { fill: 0 }), circle(140, 104, 96 * Math.sqrt(2 / 3), { fill: 1, step: 2 }), circle(140, 104, 96 / Math.sqrt(3), { fill: 2, step: 1 })), { faster: r`Radii go as $\sqrt1, \sqrt2, \sqrt3$: ratios 1.41, then 1.22.` }),
       ],
       close: [
-        wrong("Add to the area", "A 5 m path round a 12 m circle: add 5 to the area", r`Add 5 to the radius: $\pi (17^2 - 12^2)$.`, ring(17, 12, ["17", "12"])),
+        wrong("Add to the area", "A 5 m path round a circle of radius 12 m: add 5 to the area", r`Add 5 to the radius: $\pi (17^2 - 12^2)$.`, ring(17, 12, ["17", "12"])),
         recap("Rim 2πr, area πr².", "Turns = distance ÷ rim.", "Ring = π(R² − r²).", "Half circle edge = πr + 2r."),
         ...homework("fe136762-b8ff-48ed-bacf-4d6d842f36e9", "5d4e131a-7ec3-4542-9909-72e93ae7fe30", "36dc7d18-8355-4df0-9649-c6272d62ef47", "375bf644-6b0f-4c35-9a11-7028c1c9067b", "5dcb7b09-2d10-41d3-9e97-a1d364c8e258"),
       ],
@@ -376,7 +376,7 @@ export const CDS_MENSURATION_2D = chapter(
       ],
       close: [
         wrong("Forget the flat side", "A wire of length L makes a semicircle: πr = L", "The diameter is wire too: πr + 2r = L.", halfCircles(2, [[0, 2, "up"]], ["r", "r"])),
-        recap("The length of the wire never changes.", "Same edge: circle > square > triangle.", "Same edge: square beats every rectangle.", "Count every straight part of the edge."),
+        recap("The length of the wire never changes.", "Same edge: circle > square > triangle.", "Same edge: a square beats every other rectangle.", "Count every straight part of the edge."),
         ...homework("4f9b2f52-4fcd-4fe8-b9c8-31f9d2298026", "f1864f3e-00db-46a0-9998-a9ba0a29d9bb", "567ff71f-71e1-40ed-bd4e-8ed76e2269dd", "f36a2139-d337-4fe1-a67e-3b19f505b9c9", "f948b319-e9ad-48e2-a7a4-64d3fc251d08"),
       ],
     },
