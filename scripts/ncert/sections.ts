@@ -13,8 +13,9 @@
 // Note "Ex 7.1 Q" is NOT a prefix of "Ex 7.10 Q" (char after "7.1" is a space vs
 // "0"), and "7.1 Eg" is NOT a prefix of "7.10 Eg" — so per-exercise blocks don't
 // collide. Verified against the reconstructed outline after transcription.
+import { middleSections } from "./middle";
 import type { SectionSpec } from "./lib";
-import { CHAPTERS } from "./config";
+import { CHAPTERS, DATA } from "./config";
 
 export const SECTIONS: Record<string, SectionSpec[]> = {
   // ── Ch.2 Inverse Trigonometric Functions (12th, Part 1). Two numbered
@@ -1355,7 +1356,7 @@ export const SECTIONS: Record<string, SectionSpec[]> = {
 };
 
 export function sectionsFor(id: string): SectionSpec[] {
-  const s = SECTIONS[id];
+  const s = SECTIONS[id] ?? middleSections(DATA)[id];
   if (!s) throw new Error(`no section outline for chapter "${id}" — author one in scripts/ncert/sections.ts`);
   return s;
 }

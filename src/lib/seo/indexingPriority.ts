@@ -44,6 +44,10 @@ export const EXAM_WEIGHT: Record<string, number> = {
   "cbse-12": 0.42,
   "cbse-11": 0.42,
   "cbse-10": 0.42,
+  "cbse-9": 0.42,
+  "cbse-8": 0.42,
+  "cbse-7": 0.42,
+  "cbse-6": 0.42,
   "jee-mains": 0.32, // Allen / PW / Vedantu own these
   neet: 0.32,
   "worksheets-11-12": 0.18, // LWS course material; no public search demand

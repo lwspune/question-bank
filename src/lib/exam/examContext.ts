@@ -20,6 +20,10 @@ export type ExamSlug =
   | "foundation-course"
   | "neet"
   | "mh-hsc-12"
+  | "cbse-6"
+  | "cbse-7"
+  | "cbse-8"
+  | "cbse-9"
   | "cbse-10"
   | "cbse-11"
   | "cbse-12"
@@ -110,7 +114,7 @@ export type ExamSlug =
 export type Board = "Maharashtra State Board" | "CBSE" | "CISCE" | "UP Board" | "Karnataka Board" | "Bihar Board" | "MP Board" | "Rajasthan Board" | "Tamil Nadu Board" | "Telangana Board" | "Kerala Board";
 
 /** School class. */
-export type Std = 9 | 10 | 11 | 12;
+export type Std = 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 /**
  * The three stages a signed-in student's exam feed is built around
@@ -757,6 +761,62 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     board: "Maharashtra State Board",
     std: 12,
     learnPath: "/learn", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry, Biology (2026-11-27)
+  },
+  {
+    slug: "cbse-9",
+    tier: "school",
+    goal: "boards",
+    displayName: "CBSE Class 9",
+    examName: "CBSE Class 9", // must match the `exams` DB row exactly
+    guidesPath: null, // no /guide subtree
+    notesPath: "/notes/cbse-9", // exam hub: "coming soon" until notes ship
+    practiceOnly: true, // the new NCERT textbooks (2024-2026 editions); not a board year, so no PYQs
+    boardExam: true, // textbook content: gets the /board reader + the "Board" nav tab
+    board: "CBSE",
+    std: 9,
+    mixedFormats: true, // written questions with some four-option MCQs
+  },
+  {
+    slug: "cbse-8",
+    tier: "school",
+    goal: "boards",
+    displayName: "CBSE Class 8",
+    examName: "CBSE Class 8", // must match the `exams` DB row exactly
+    guidesPath: null, // no /guide subtree
+    notesPath: "/notes/cbse-8", // exam hub: "coming soon" until notes ship
+    practiceOnly: true, // the new NCERT textbooks (2024-2026 editions); not a board year, so no PYQs
+    boardExam: true, // textbook content: gets the /board reader + the "Board" nav tab
+    board: "CBSE",
+    std: 8,
+    mixedFormats: true, // written questions with some four-option MCQs
+  },
+  {
+    slug: "cbse-7",
+    tier: "school",
+    goal: "boards",
+    displayName: "CBSE Class 7",
+    examName: "CBSE Class 7", // must match the `exams` DB row exactly
+    guidesPath: null, // no /guide subtree
+    notesPath: "/notes/cbse-7", // exam hub: "coming soon" until notes ship
+    practiceOnly: true, // the new NCERT textbooks (2024-2026 editions); not a board year, so no PYQs
+    boardExam: true, // textbook content: gets the /board reader + the "Board" nav tab
+    board: "CBSE",
+    std: 7,
+    mixedFormats: true, // written questions with some four-option MCQs
+  },
+  {
+    slug: "cbse-6",
+    tier: "school",
+    goal: "boards",
+    displayName: "CBSE Class 6",
+    examName: "CBSE Class 6", // must match the `exams` DB row exactly
+    guidesPath: null, // no /guide subtree
+    notesPath: "/notes/cbse-6", // exam hub: "coming soon" until notes ship
+    practiceOnly: true, // the new NCERT textbooks (2024-2026 editions); not a board year, so no PYQs
+    boardExam: true, // textbook content: gets the /board reader + the "Board" nav tab
+    board: "CBSE",
+    std: 6,
+    mixedFormats: true, // written questions with some four-option MCQs
   },
   {
     slug: "cbse-10",
@@ -2371,8 +2431,7 @@ export const BOARDS: readonly Board[] = Array.from(
 /**
  * The classes a board actually has content for, ascending. Deliberately derived
  * from the registry rather than hard-coded 9..12, so the Std dropdown can only
- * ever offer a class the bank can fill — CBSE returns [11, 12] because there is
- * no CBSE 9/10 corpus, and offering either would produce an empty paper.
+ * ever offer a class the bank can fill.
  */
 export function stdsForBoard(board: string | null | undefined): Std[] {
   if (!board) return [];
@@ -2383,7 +2442,7 @@ export function stdsForBoard(board: string | null | undefined): Std[] {
 
 /**
  * Resolve a (board, std) pair to its exam — the inverse of the conflation in the
- * `exams` table. Null when the pair has no corpus (today: CBSE 9/10 only).
+ * `exams` table. Null when the pair has no corpus.
  */
 export function getExamForBoardStd(
   board: string | null | undefined,

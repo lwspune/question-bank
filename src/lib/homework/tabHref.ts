@@ -18,6 +18,10 @@ import { examHomeworkPageHref, HOMEWORK_HUB } from "./links";
 export const NO_PLAN_EXAMS: ReadonlySet<string> = new Set([
   "bpsc-aedo",
   "cbse-11",
+  "cbse-6",
+  "cbse-7",
+  "cbse-8",
+  "cbse-9",
   "foundation-course",
   "gate-cs",
   "homi-bhabha-6",

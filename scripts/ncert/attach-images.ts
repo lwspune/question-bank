@@ -26,6 +26,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
 import { uploadImage, MAX_SIZE_BYTES } from "../../src/lib/storage/images";
+import { renderSvg } from "./render-svg";
 import { ORG_ID, OUT, DATA, requireChapter } from "./config";
 
 function loadEnv() {
@@ -128,6 +129,10 @@ async function main() {
   console.log(`${ch.chapterName}: ${refs.length} figure(s) (${Object.keys(figs).length} cropped, ${Object.keys(premade).length} pre-made).`);
 
   const cropped = Object.keys(figs).length ? cropFigures(ch.pdf, figs, join(OUT, `${id}-figs`)) : {};
+  // Classes 6 to 9 draw their figures as SVG (never a crop of the book's art).
+  for (const [ref, file] of Object.entries(premade)) {
+    if (file.endsWith(".svg")) premade[ref] = await renderSvg(file, join(OUT, `${id}-figs`));
+  }
   const crops: Record<string, string> = { ...cropped, ...premade };
   console.log(`${Object.keys(crops).length} image(s) ready in ${join(OUT, `${id}-figs`)} / data/`);
 
