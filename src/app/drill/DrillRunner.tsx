@@ -54,6 +54,9 @@ export default function DrillRunner({
   remind = null,
   diagnosable = [],
   onFinish,
+  place = null,
+  lastLabel = "Finish",
+  onAnswered,
 }: {
   questions: ServedQuestion[];
   dueTotal: number;
@@ -71,6 +74,12 @@ export default function DrillRunner({
   /** The caller's own ending (/drill/basics, one question): no count, no
    *  "Drill complete" card, and it is not counted as a finished drill. */
   onFinish?: (last: { correct: boolean; fixed: boolean }) => void;
+  /** With onFinish: "Question 3 of 5", when these are part of a longer set (Study with V). */
+  place?: { done: number; total: number } | null;
+  /** The button after the last answer. */
+  lastLabel?: string;
+  /** Called once per answer the server kept. */
+  onAnswered?: () => void;
 }) {
   const [index, setIndex] = useState(0);
   const [verdicts, setVerdicts] = useState<Record<string, AnswerOutcome & { chose: string }>>({});
@@ -118,6 +127,7 @@ export default function DrillRunner({
       // The header badge counts this pool; a recorded answer is one of the two
       // moments it changes, so refresh it now rather than at the next page.
       invalidatePulse();
+      onAnswered?.();
     } catch {
       toast.error("Couldn't reach the server. Check your connection.");
     } finally {
@@ -206,6 +216,12 @@ export default function DrillRunner({
           style={{ width: `${((index + 1) / questions.length) * 100}%` }}
         />
       </div>
+
+      {place && (
+        <p className="text-sm font-medium tabular-nums">
+          Question {place.done + index + 1} <span className="text-muted-foreground">of {place.total}</span>
+        </p>
+      )}
 
       <article className="mt-5 rounded-2xl border bg-card p-4 sm:p-6">
         <p className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wide text-brand-accent">
@@ -490,7 +506,7 @@ export default function DrillRunner({
               onClick={next}
               className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-base font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
             >
-              {isLast ? "Finish" : "Next question"}
+              {isLast ? lastLabel : "Next question"}
               <ArrowRight className="h-5 w-5" aria-hidden />
             </button>
           </div>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 import { useIntlSite } from "@/lib/sites/useIntlSite";
+import { STUDY_PATH } from "@/lib/study/path";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
@@ -2136,6 +2137,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       tucked={tucked}
       badge={launcherBadge}
       aboveCart={placement.aboveCart}
+      aboveBar={placement.aboveBar}
       onClick={() => (open ? close() : openChat())}
       buttonRef={launcherRef}
       bubble={
@@ -2819,6 +2821,18 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   <CalendarCheck className="h-3.5 w-3.5" aria-hidden />
                   My plan for today
                 </button>
+              )}
+              {/* Study with V (2026-12-31, 0401): a lesson at /study. A link, no message used. */}
+              {features.study && signedIn && !intl && (
+                <Link
+                  href={STUDY_PATH}
+                  prefetch={false}
+                  onClick={close}
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                  Study with V
+                </Link>
               )}
               {features.explain && (
                 <button

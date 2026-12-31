@@ -22,8 +22,9 @@ import type { ChatSettings } from "@/lib/chat/settings";
 import type { DueQuestion } from "@/lib/drill/select";
 import { istDayKey } from "@/lib/email/dueNudge";
 import { stepsEligible } from "@/lib/steps/core";
+import { STUDY_PATH } from "./path";
 
-export const STUDY_PATH = "/study";
+export { STUDY_PATH };
 export type Minutes = 10 | 20;
 
 /** What each length holds, and how long each part takes. */
@@ -123,6 +124,37 @@ export function minutesLeft(l: Lesson, a: LessonAnswers, servable: ReadonlySet<s
           ? (m.practise * now.left.length) / now.total + m.fix
           : m.fix;
   return Math.max(1, Math.round(total));
+}
+
+export type LessonLeft = { checks: number; learn: boolean; practice: number; fix: boolean };
+
+export function lessonLeft(l: Lesson, a: LessonAnswers, servable: ReadonlySet<string>): LessonLeft {
+  const now = lessonPart(l, a, servable);
+  const early = now.part === "check" || now.part === "pick";
+  return {
+    checks: now.part === "check" ? l.checks.length - now.at : 0,
+    learn: early || now.part === "learn",
+    practice: early ? LESSON[l.minutes].practice : now.part === "learn" ? l.practice.length : now.part === "practise" ? now.left.length : 0,
+    fix: now.part !== "end" && l.fixId !== null && !a.questions.has(l.fixId),
+  };
+}
+
+/** "Left: 5 practice questions and 1 old mistake. About 12 minutes." */
+export function leftLine(left: LessonLeft, minutes: number): string {
+  const many = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+  const parts = [
+    left.checks > 0 ? many(left.checks, "quick question") : null,
+    left.learn ? "the ideas you miss" : null,
+    left.practice > 0 ? many(left.practice, "practice question") : null,
+    left.fix ? "1 old mistake" : null,
+  ].filter((p): p is string => p !== null);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+  return `Left: ${list}. About ${many(minutes, "minute")}.`;
+}
+
+/** The idea a later day's question is on: the first missed, else the one practised. */
+export function recallIdea(l: Pick<Lesson, "ideas" | "practice">): string | null {
+  return l.ideas?.[0] ?? l.practice.find((p) => p.idea)?.idea ?? null;
 }
 
 /** The ideas to teach. A skip is "I don't know this", so it counts as missed. */

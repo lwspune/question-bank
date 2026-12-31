@@ -4,6 +4,8 @@
  * student's stored answers alone. Fixture rows are inserted and removed here.
  */
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import type { ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -16,10 +18,32 @@ vi.mock("@/lib/auth", () => ({ getSessionUser: async () => session.user }));
 vi.mock("@/lib/chat/settingsAdmin", () => ({ readChatSettings: async () => session.settings }));
 vi.mock("next/cache", async (orig) => ({ ...(await orig<typeof import("next/cache")>()), unstable_cache: <T,>(fn: T) => fn }));
 
+// The page and its route run as the site runs them, with the student's session and address given here.
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "www.pyqvault.com" }) }));
+vi.mock("next/navigation", async (orig) => ({
+  ...(await orig<typeof import("next/navigation")>()),
+  redirect: (url: string) => {
+    throw new Error(`REDIRECT ${url}`);
+  },
+  useRouter: () => ({ refresh: () => {}, replace: () => {} }),
+}));
+vi.mock("@/components/AppHeader", () => ({ default: () => null }));
+vi.mock("@/lib/supabase/server", async () => {
+  const { createClient: make } = await import("@supabase/supabase-js");
+  const db = () => {
+    const c = make(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
+    c.auth.getUser = (async () => ({ data: { user: session.user }, error: null })) as unknown as typeof c.auth.getUser;
+    return c;
+  };
+  return { createSupabaseServerClient: db, createTypedServerClient: db };
+});
+
+import { POST as STUDY } from "@/app/api/study/route";
+import StudyPage from "@/app/study/page";
 import { POST } from "@/app/api/steps/answer/route";
 import { loadBasicsPlan } from "@/lib/basics/query";
 import type { DueQuestion } from "@/lib/drill/select";
-import { lessonNow, loadLessons, markLearnt, startLesson } from "@/lib/study/query";
+import { lessonNow, loadLessons, markLearnt, pickQuestions, startLesson } from "@/lib/study/query";
 import { homeStudy } from "@/lib/study/service";
 import type { Lesson, Minutes } from "@/lib/study/core";
 
@@ -56,7 +80,11 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
     if (made.error) throw new Error(made.error.message);
     userId = made.data.user!.id;
     session.user = { id: userId, email };
-    const seed = await admin.from("questions").select("org_id, exam_id, subject_id").eq("visibility", "PUBLIC").order("created_at", { ascending: true }).limit(1).single();
+    // NDA Mathematics: a subject with quick checks.
+    const exam = await admin.from("exams").select("id").eq("name", "NDA").single();
+    const subject = await admin.from("subjects").select("id").eq("exam_id", exam.data!.id).eq("name", "Mathematics").single();
+    const org = await admin.from("questions").select("org_id").eq("visibility", "PUBLIC").order("created_at", { ascending: true }).limit(1).single();
+    const seed = { error: exam.error ?? subject.error ?? org.error, data: { org_id: org.data!.org_id, exam_id: exam.data!.id, subject_id: subject.data!.id } };
     if (seed.error) throw new Error(seed.error.message);
     const ch = await admin.from("chapters").insert({ subject_id: seed.data.subject_id, name: `Study ${STAMP}` }).select("id").single();
     if (ch.error) throw new Error(ch.error.message);
@@ -94,6 +122,8 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
         .single();
       if (row.error) throw new Error(row.error.message);
       q[m.key] = row.data.id as string;
+      const opts = await admin.from("options").insert(["A", "B", "C", "D"].map((label) => ({ question_id: q[m.key], label, text: `Option ${label}`, is_correct: label === "A" })));
+      if (opts.error) throw new Error(opts.error.message);
       if (m.uses.length === 0) continue;
       const steps = [...m.uses.map((k) => ({ text: "Do this.", check: { use: CHECKS[k] } })), ...Array.from({ length: 3 }, () => ({ text: "Then this.", check: null }))];
       const s = await admin.from("question_steps").insert({ question_id: q[m.key], steps: { steps }, solution_hash: solutionHash(solution), checks: m.uses.length });
@@ -108,6 +138,7 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
     if (ids.length) {
       await admin.from("step_check_answers").delete().in("question_id", ids);
       await admin.from("question_steps").delete().in("question_id", ids);
+      await admin.from("options").delete().in("question_id", ids);
       await admin.from("questions").delete().in("id", ids);
     }
     await admin.from("step_checks").delete().in("id", CHECKS);
@@ -223,6 +254,14 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
     expect(count).toBe(1);
   });
 
+  it("goes straight to practice for a student who knows the basics", async () => {
+    await admin.from("step_check_answers").delete().eq("user_id", userId);
+    await pickQuestions(admin, admin, userId, await start(10), []);
+    const s = await now();
+    expect(s.part.part).toBe("practise");
+    expect(s.lesson.ideas).toEqual([]);
+  });
+
   it("treats a quick check that can no longer be asked as one to learn", async () => {
     await admin.from("step_check_answers").delete().eq("user_id", userId);
     const l = await start(10);
@@ -237,7 +276,7 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
 
   it("Home shows the lesson left open, then tomorrow's question, then a new lesson", async () => {
     const due = [q.missA, q.missB, q.missC].map(
-      (questionId) => ({ questionId, exam: "NDA", subject: "Physics", chapter: `Study ${STAMP}`, chapterId, place: "NDA Physics", lastWrongAt: new Date().toISOString() }) as unknown as DueQuestion
+      (questionId) => ({ questionId, exam: "NDA", subject: "Mathematics", chapter: `Study ${STAMP}`, chapterId, place: "NDA Physics", lastWrongAt: new Date().toISOString() }) as unknown as DueQuestion
     );
     expect(await homeStudy(admin, userId, due, null, new Date())).toMatchObject({ kind: "carryOn", chapter: `Study ${STAMP}` });
 
@@ -249,5 +288,88 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
     await answer(q.plain, false);
     expect(await homeStudy(admin, userId, due, null, new Date())).toMatchObject({ kind: "offer", chapterId, waiting: 3 });
     expect(await homeStudy(admin, userId, due.slice(0, 2), null, new Date())).toBeNull();
+  });
+
+  describe("the page", () => {
+    const page = async (sp: Record<string, string> = {}) => {
+      const html = renderToStaticMarkup((await StudyPage({ searchParams: Promise.resolve(sp) })) as ReactElement);
+      return html.replace(/<!-- -->/g, "").replace(/&#x27;/g, "'");
+    };
+    const study = async (body: Record<string, unknown>) => {
+      const res = await STUDY(new NextRequest("http://www.pyqvault.com/api/study", { method: "POST", headers: { "Content-Type": "application/json", host: "www.pyqvault.com" }, body: JSON.stringify(body) }));
+      return res.status;
+    };
+
+    beforeAll(async () => {
+      await admin.from("v_lessons").delete().eq("user_id", userId);
+      await admin.from("step_check_answers").delete().eq("user_id", userId);
+      await admin.from("user_activity").delete().eq("user_id", userId);
+      for (const k of ["missA", "missB", "missC"]) await answer(q[k], false);
+    });
+
+    it("sends a student home while the switch is off, and a signed-out one to sign in", async () => {
+      session.settings = { ...session.settings, studyLesson: false };
+      await expect(page()).rejects.toThrow("REDIRECT /me");
+      expect(await study({ action: "start", chapterId, minutes: 20 })).toBe(404);
+      session.settings = { ...session.settings, studyLesson: true };
+      const user = session.user;
+      session.user = null;
+      await expect(page()).rejects.toThrow("REDIRECT /login?next=%2Fstudy");
+      expect(await study({ action: "start", chapterId, minutes: 20 })).toBe(401);
+      session.user = user;
+      expect(await study({ action: "start", chapterId: "x", minutes: 20 })).toBe(400);
+    });
+
+    // Every step is several reads of a far-off test database.
+    it("shows the plan, then the quick questions, then the ideas missed", { timeout: 60_000 }, async () => {
+      const plan = await page();
+      expect(plan).toContain(`Study ${STAMP}`);
+      expect(plan).toContain("You got 3 questions wrong here");
+      expect(plan).toContain("3 quick questions");
+      expect(plan).toContain("Let us start");
+
+      expect(await study({ action: "start", chapterId, minutes: 20 })).toBe(200);
+      const l = (await loadLessons(admin, userId, new Date())).open!;
+      expect(await page()).toContain("Question 1 of 3");
+      await pick(l, 0, false);
+      expect(await page()).toContain("Question 2 of 3");
+      await pick(l, 1, true);
+      await pick(l, 2, true);
+
+      const learn = await page();
+      expect(learn).toContain("You missed one idea");
+      expect(learn).toContain("Idea 0");
+      expect(learn).toContain("Explain it another way");
+      expect(await study({ action: "learnt", id: l.id })).toBe(200);
+    });
+
+    it("then the practice, the old mistake and what changed", { timeout: 60_000 }, async () => {
+      const l = (await loadLessons(admin, userId, new Date())).open!;
+      expect(await page()).toContain("Question 1");
+      const set = (await now()).lesson.practice.map((p) => p.id);
+      for (const id of set) await answer(id, true);
+      const fix = await page();
+      expect(fix).toContain("Last one. You got this question wrong before.");
+      await answer(l.fixId!, true, "answer_correct");
+      await expect(page()).rejects.toThrow("REDIRECT /study?done=1");
+      const end = await page({ done: "1" });
+      expect(end).toContain("You can now do questions on Idea 0.");
+      expect(end).toContain("2 of 3 right");
+      expect(end).toContain("5 of 5 right");
+      expect(end).toContain("Fixed");
+      // No question on it is left for tomorrow, so none is promised.
+      expect(end).not.toContain("Tomorrow I will ask");
+    });
+
+    it("asks the later day's question, once", async () => {
+      const yesterday = new Date(Date.now() - 86_400_000).toISOString();
+      await admin.from("user_activity").delete().eq("user_id", userId).eq("ref_id", q.plain);
+      await admin.from("v_lessons").update({ finished_at: yesterday, recall_id: q.plain }).eq("user_id", userId);
+      const html = await page({ recall: "1" });
+      expect(html).toContain("Last time we did Idea 0.");
+      expect(html).toContain("Study question plain");
+      await answer(q.plain, true);
+      await expect(page({ recall: "1" })).rejects.toThrow("REDIRECT /study");
+    });
   });
 });

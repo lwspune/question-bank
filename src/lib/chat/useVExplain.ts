@@ -10,15 +10,15 @@ import { useEffect, useState } from "react";
  * has. Off until the answer arrives, and off when it cannot be read: a
  * missing button is better than one that leads nowhere.
  */
-export type VFeatures = { explain: boolean; plan: boolean; progress: boolean; tryFirst: boolean; askFirst: boolean; rememberSlip: boolean; photo: boolean; askBox: boolean; previews: boolean; basicsCheck: boolean; screen: boolean };
+export type VFeatures = { explain: boolean; plan: boolean; progress: boolean; tryFirst: boolean; askFirst: boolean; rememberSlip: boolean; photo: boolean; askBox: boolean; previews: boolean; basicsCheck: boolean; screen: boolean; study: boolean };
 
-const OFF: VFeatures = { explain: false, plan: false, progress: false, tryFirst: false, askFirst: false, rememberSlip: false, photo: false, askBox: false, previews: false, basicsCheck: false, screen: false };
+const OFF: VFeatures = { explain: false, plan: false, progress: false, tryFirst: false, askFirst: false, rememberSlip: false, photo: false, askBox: false, previews: false, basicsCheck: false, screen: false, study: false };
 let pending: Promise<VFeatures> | null = null;
 
 function fetchFeatures(): Promise<VFeatures> {
   pending ??= fetch("/api/chat/features")
     .then((r) => (r.ok ? r.json() : OFF))
-    .then((j: { explain?: unknown; plan?: unknown; progress?: unknown; tryFirst?: unknown; askFirst?: unknown; rememberSlip?: unknown; photo?: unknown; askBox?: unknown; previews?: unknown; basicsCheck?: unknown; screen?: unknown }) => ({
+    .then((j: { explain?: unknown; plan?: unknown; progress?: unknown; tryFirst?: unknown; askFirst?: unknown; rememberSlip?: unknown; photo?: unknown; askBox?: unknown; previews?: unknown; basicsCheck?: unknown; screen?: unknown; study?: unknown }) => ({
       explain: j.explain === true,
       plan: j.plan === true,
       progress: j.progress === true,
@@ -35,6 +35,8 @@ function fetchFeatures(): Promise<VFeatures> {
       basicsCheck: j.basicsCheck === true,
       // V knows the question just answered (0400, lib/chat/onScreen).
       screen: j.screen === true,
+      // Study with V (0401, lib/study): the button to a lesson.
+      study: j.study === true,
     }))
     .catch(() => OFF);
   return pending;

@@ -7,7 +7,7 @@ import { BASICS_MIN } from "@/lib/basics/plan";
 import { commonBasicsCached, getBasicsPlan } from "@/lib/basics/service";
 import type { DueQuestion } from "@/lib/drill/select";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { rankLessonChapters, minutesLeft, recallDue, type HomeStudy, type Lesson, type LessonChapter } from "./core";
+import { rankLessonChapters, minutesLeft, recallDue, recallIdea, type HomeStudy, type Lesson, type LessonChapter } from "./core";
 import { lessonNow, loadChapterName, loadLessons, loadQuestionAnswers } from "./query";
 
 /** Chapters looked at for one that has enough quick checks. */
@@ -60,7 +60,7 @@ export async function homeStudy(db: SupabaseClient, userId: string, due: readonl
     if (state.part.part !== "end") return { kind: "carryOn", chapter: name.chapter, minutes: minutesLeft(state.lesson, state.answers, state.servable) };
   }
   if (last && (await dueRecall(admin, userId, last, now))) {
-    const idea = last.ideas?.[0] ?? null;
+    const idea = recallIdea(last);
     const [name, names] = await Promise.all([loadChapterName(admin, last.chapterId), ideaNames(admin, idea ? [idea] : [])]);
     return { kind: "recall", chapter: name.chapter, idea: idea ? names[idea] : null };
   }

@@ -10,6 +10,7 @@ import type { BasicsPlan } from "@/lib/basics/plan";
 import { loadSeenQuestionIds } from "@/lib/drill/query";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import type { StepCheck } from "@/lib/steps/core";
+import type { Database } from "@/types/db";
 import {
   LESSON,
   OPEN_DAYS,
@@ -17,6 +18,7 @@ import {
   missedIdeas,
   pickPractice,
   pickRecall,
+  recallIdea,
   type Answered,
   type Candidate,
   type Lesson,
@@ -188,6 +190,14 @@ async function loadCards(admin: SupabaseClient, l: Lesson, a: LessonAnswers): Pr
 
 export type LessonNow = { lesson: Lesson; answers: LessonAnswers; servable: Set<string>; part: LessonPart; /** The quick checks still to ask. */ cards: Map<string, StepCheck> };
 
+/** Writes down the ideas to teach and the questions to practise. With none missed, the ideas asked about are practised. */
+export async function pickQuestions(db: SupabaseClient, admin: SupabaseClient, userId: string, lesson: Lesson, ideas: string[]): Promise<Lesson> {
+  const on = ideas.length > 0 ? ideas : [...new Set(lesson.checks.map((c) => c.concept))];
+  const [candidates, seen] = await Promise.all([loadCandidates(admin, lesson.chapterId, on), loadSeenQuestionIds(db, userId)]);
+  const practice = pickPractice(candidates, { seen, ideas: on, size: LESSON[lesson.minutes].practice, not: lesson.fixId ? [lesson.fixId] : [] });
+  return update(admin, userId, lesson, { ideas, practice }, "ideas");
+}
+
 /**
  * The lesson as it stands. Two things happen here, each once: when the quick
  * checks are done the questions are picked, and when everything is answered it
@@ -195,7 +205,7 @@ export type LessonNow = { lesson: Lesson; answers: LessonAnswers; servable: Set<
  */
 export async function lessonNow(db: SupabaseClient, admin: SupabaseClient, userId: string, start: Lesson, now: Date): Promise<LessonNow> {
   let lesson = start;
-  let answers = await loadAnswers(admin, userId, lesson);
+  let [answers, servable] = await Promise.all([loadAnswers(admin, userId, lesson), loadServable(admin, lesson)]);
   let cards = new Map<string, StepCheck>();
   if (lesson.ideas === null && lessonPart(lesson, answers, new Set()).part === "check") {
     cards = await loadCards(admin, lesson, answers);
@@ -205,19 +215,12 @@ export async function lessonNow(db: SupabaseClient, admin: SupabaseClient, userI
     answers = { ...answers, checks };
   }
   if (lessonPart(lesson, answers, new Set()).part === "pick") {
-    const { ideas: maxIdeas, practice: size } = LESSON[lesson.minutes];
-    const ideas = missedIdeas(lesson.checks, answers.checks, maxIdeas);
-    // Nothing missed: practise what was asked.
-    const on = ideas.length > 0 ? ideas : [...new Set(lesson.checks.map((c) => c.concept))];
-    const [candidates, seen] = await Promise.all([loadCandidates(admin, lesson.chapterId, on), loadSeenQuestionIds(db, userId)]);
-    const practice = pickPractice(candidates, { seen, ideas: on, size, not: lesson.fixId ? [lesson.fixId] : [] });
-    lesson = await update(admin, userId, lesson, { ideas, practice }, "ideas");
-    answers = await loadAnswers(admin, userId, lesson);
+    lesson = await pickQuestions(db, admin, userId, lesson, missedIdeas(lesson.checks, answers.checks, LESSON[lesson.minutes].ideas));
+    [answers, servable] = await Promise.all([loadAnswers(admin, userId, lesson), loadServable(admin, lesson)]);
   }
-  const servable = await loadServable(admin, lesson);
   const part = lessonPart(lesson, answers, servable);
   if (part.part === "end" && !lesson.finishedAt) {
-    const idea = lesson.ideas?.[0] ?? null;
+    const idea = recallIdea(lesson);
     let recall: string | null = null;
     if (idea) {
       const [candidates, seen] = await Promise.all([loadCandidates(admin, lesson.chapterId, [idea]), loadSeenQuestionIds(db, userId)]);
@@ -239,10 +242,9 @@ async function update(admin: SupabaseClient, userId: string, l: Lesson, patch: R
 }
 
 /** A chapter's name and exam ("Physics · NDA"). */
-export async function loadChapterName(admin: SupabaseClient, chapterId: string): Promise<{ chapter: string; place: string }> {
+export async function loadChapterName(admin: SupabaseClient<Database>, chapterId: string): Promise<{ chapter: string; place: string }> {
   const { data, error } = await admin.from("chapters").select("name, subjects(name, exams(name))").eq("id", chapterId).single();
   if (error) throw new Error(`lesson chapter: ${error.message}`);
-  const r = data as unknown as { name: string; subjects: { name: string; exams: { name: string } | null } | null };
-  return { chapter: r.name, place: [r.subjects?.name, r.subjects?.exams?.name].filter(Boolean).join(" · ") };
+  return { chapter: data.name, place: [data.subjects?.name, data.subjects?.exams?.name].filter(Boolean).join(" · ") };
 }
 

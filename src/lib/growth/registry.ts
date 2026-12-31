@@ -348,6 +348,14 @@ export const V_SCREEN_WRONG_MAX_PCT = 20;
 export const V_SCREEN_TAP_KEEP_PCT = 10;
 
 /**
+ * "study-with-v" (owner 2026-12-31): keep it if at least STUDY_FINISH_KEEP_PCT of the lessons started are
+ * finished within a day, and at least STUDY_RECALL_KEEP_PCT of the later day's questions are answered right.
+ * Set by Claude.
+ */
+export const STUDY_FINISH_KEEP_PCT = 40;
+export const STUDY_RECALL_KEEP_PCT = 60;
+
+/**
  * "v-remember-slip" (step 4 of the human-tutor plan, owner 2026-12-15): keep the slip reminder if at
  * least V_SLIP_ANSWER_KEEP_PCT of the reminders shown get Yes, same or No, something else (the student
  * engages with it), at most V_SLIP_FORGET_MAX_PCT get Forget this, and the next question in that topic
@@ -941,6 +949,7 @@ export type Readout =
   | "v-ask-first"
   | "v-basics-check"
   | "v-knows-screen"
+  | "study-with-v"
   | "v-remember-slip"
   | "v-photo"
   | "v-noticed"
@@ -1787,6 +1796,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-31",
     windowDays: 28,
     readout: "v-knows-screen",
+    status: "running",
+  },
+  {
+    id: "study-with-v",
+    title: "Study with V: a guided lesson on a weak chapter",
+    change:
+      "A lesson of 20 or 10 minutes at /study on a chapter with 3+ mistakes waiting (0401): Check (3 stored quick questions), Learn (only the ideas missed, from our notes), Practise (5 or 2 new questions on them), Fix (one old mistake), and one question on a later day. The student taps; nothing in it is an AI call and none of it uses a message to V. It can be stopped and carried on from any phone, for a week. On Home it takes the place of Next in Maths / Start next, and V has a button to it. Only where the chapter has quick checks: JEE Main, NDA, MHT-CET, CBSE 12 and HSC 12. Switch: chat_settings.study_lesson at /dashboard/chat, needing step_by_step.",
+    why: "The owner (2026-12-31): students should come to V for studying and not go to ChatGPT. In the 14 days before, 1,234 students had 3+ wrong answers in one chapter, 510 of them (41%) in a chapter with enough quick checks; each part of the lesson existed, but on five different pages with nothing leading from one to the next.",
+    metric:
+      "public.v_lessons: started, finished within a day, and the later day's question answered right, with surface_viewed 'study' (home_offer, home_carryOn, home_recall, plan, none, end) for how many who saw it started. scripts/chat/study-readout.sql",
+    rule: `Keep it if ${STUDY_FINISH_KEEP_PCT}%+ of the lessons started are finished within a day and ${STUDY_RECALL_KEEP_PCT}%+ of the later day's questions are answered right. If many start and few finish, look at which part they leave at before anything else.`,
+    // The merge date; reset to the day the switch is turned on.
+    liveSince: "2026-12-31",
+    windowDays: 28,
+    readout: "study-with-v",
     status: "running",
   },
   {

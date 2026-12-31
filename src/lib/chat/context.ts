@@ -184,6 +184,8 @@ export async function loadVContext(
     language?: VLanguage | null;
     /** V knows what is on the screen (0400, lib/chat/onScreen): the switch, for the cached part. */
     knowsScreen?: boolean;
+    /** Study with V (0401, lib/study): the switch, for the cached part. */
+    studyLesson?: boolean;
     /** The question last on their screen, for a message that names none. */
     screen?: { id: string; chose: string | null } | null;
     /** The notes topic their page shows (notesItemServer loadNotesPageBrief). */
@@ -295,6 +297,7 @@ export async function loadVContext(
     stepByStep: opts.stepByStep === true,
     basicsCheck: opts.basicsCheck === true,
     knowsScreen: opts.knowsScreen === true,
+    studyLesson: opts.studyLesson === true,
     checks: checkParts.rule,
   });
   // The search list is cached, so reading it for the page costs no database read.

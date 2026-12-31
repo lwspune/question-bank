@@ -9,6 +9,8 @@ import BackToBasicsCard from "./BackToBasicsCard";
 import type { BackChapter } from "@/lib/basics/back";
 import type { NoticedLine } from "@/lib/me/noticed";
 import StartNext from "./StartNext";
+import StudyCard from "./StudyCard";
+import type { HomeStudy } from "@/lib/study/core";
 import ContinueCard from "./ContinueCard";
 import HomeReminder from "./HomeReminder";
 import MeWhatsappAsk from "./MeWhatsappAsk";
@@ -57,6 +59,7 @@ export default function MeView({
   initialPulse,
   noticed = [],
   back = [],
+  study = null,
 }: {
   data: MeData;
   vapidKey: string;
@@ -71,6 +74,8 @@ export default function MeView({
   noticed?: NoticedLine[];
   /** The student's own Home: the Back to basics list, read with the page. */
   back?: BackChapter[];
+  /** The student's own Home: Study with V, read with the page; null shows the next chapters. */
+  study?: HomeStudy | null;
 }) {
   const staff = !!viewAs;
   const now = new Date();
@@ -149,8 +154,12 @@ export default function MeView({
 
       {/* What to start next: the not-started chapters of the subject they are
           studying (2026-12-30, the Map's own list), or, with no subject yet or
-          none left in it, the exam's highest-value chapters. */}
-      {nextIn ? (
+          none left in it, the exam's highest-value chapters. Study with V (0401)
+          takes this place for a student it has a lesson for. */}
+      {staff && <HiddenNote>Here they may see Study with V, a guided lesson on their weakest chapter, in place of the list below.</HiddenNote>}
+      {study ? (
+        <StudyCard study={study} />
+      ) : nextIn ? (
         <NotStartedList
           chapters={nextIn.chapters}
           exam={nextIn.exam}

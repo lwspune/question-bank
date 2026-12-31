@@ -525,6 +525,9 @@ async function main() {
         // Read by hand: the card box's shown / reasons / sent and the card's AI replies (2026-12-26).
         line = "by hand: scripts/chat/ask-box-readout.sql";
         break;
+      case "study-with-v":
+        line = "by hand: scripts/chat/study-readout.sql";
+        break;
       case "v-knows-screen":
         line = "by hand: scripts/chat/knows-screen-readout.sql";
         break;
