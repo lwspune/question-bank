@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areas, balls, clock, columns, figure, grid, level, line, pie, poly, squares, venn, words } from "@/lib/lessons/figures";
+import { areas, balls, clock, columns, cross, figure, grid, level, line, pie, poly, squares, tank, venn, words } from "@/lib/lessons/figures";
 import { equalParts, labelsThatDoNotFit, pictureAlt, sale } from "@/lib/lessons/pictures";
 
 /** Pictures that are not a road or a bar: drawn from shapes that appear one after another. */
@@ -36,6 +36,24 @@ describe("a figure", () => {
     const [square] = sizes(areas([["", 6, 6, "6", "6"], ["", 4, 9, "4", "9"]], "true shape"));
     expect(square[0]).toBeCloseTo(square[1]);
     expect(labelsThatDoNotFit(areas([["A", 12, 2000, "12 months", "2000"], ["B", 6, 4000, "6 months", "4000"]]))).toEqual([]);
+  });
+  it("fills a tank from the bottom, each layer as tall as its share", () => {
+    const t = tank(12, [[4, "2 hours"], [8, "4 more hours"]], "leak");
+    const layers = t.shapes.flatMap((s) => (s.type === "poly" && s.fill !== undefined ? [s.at] : []));
+    const high = layers.map((at) => Math.abs(at[0][1] - at[2][1]));
+    expect(high[1] / high[0]).toBeCloseTo(2);
+    expect(high[0] + high[1]).toBeCloseTo(180);
+    expect(layers[1][2][1]).toBeCloseTo(layers[0][0][1]);
+    expect(pictureAlt(t)).toBe("A tank drawn to scale, filling up. From the bottom: 2 hours, 4 more hours. Going out below: leak.");
+    expect(labelsThatDoNotFit(t)).toEqual([]);
+  });
+  it("writes each difference of the alligation cross under the other value", () => {
+    const c = cross(["cheap", 14], 16.5, ["dear", 20], "₹");
+    const at = (text: string) => c.shapes.flatMap((s) => (s.type === "words" && s.text === text ? [s.x] : []))[0];
+    expect(at("3.5 parts")).toBe(at("cheap"));
+    expect(at("2.5 parts")).toBe(at("dear"));
+    expect(pictureAlt(c)).toBe("The alligation cross. cheap ₹14, dear ₹20, mean ₹16.5: 3.5 parts of cheap to 2.5 parts of dear.");
+    expect(labelsThatDoNotFit(c)).toEqual([]);
   });
   it("draws the average as a level line at the right height", () => {
     const p = level([["A", 10], ["B", 30], ["C", 20]]);
