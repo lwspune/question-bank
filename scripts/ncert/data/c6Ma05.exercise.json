@@ -1,0 +1,1256 @@
+[
+ {
+  "ref": "IT p.107 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "In the 'idli-vada' game, children count 1, 2, 3, ... in turn. A player says 'idli' in place of a multiple of 3, 'vada' in place of a multiple of 5, and 'idli-vada' in place of a number that is a multiple of both 3 and 5.",
+  "stem": "The first number for which the players say 'idli-vada' is 15. Find out other such numbers that are multiples of both 3 and 5. These numbers are called ______.",
+  "solution": "The idea: a number that is a multiple of 3 and of 5 is a multiple of 15.\nCount in 15s: \\(15, 30, 45, 60, 75, \\ldots\\)\n**Answer:** 30, 45, 60, 75 and so on. These numbers are called **common multiples** of 3 and 5."
+ },
+ {
+  "ref": "FiO 5.1 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "In the 'idli-vada' game, children count 1, 2, 3, ... in turn. A player says 'idli' in place of a multiple of 3, 'vada' in place of a multiple of 5, and 'idli-vada' in place of a number that is a multiple of both 3 and 5.",
+  "stem": "At what number is 'idli-vada' said for the 10th time?",
+  "solution": "The idea: 'idli-vada' is said at multiples of 15.\nThe 1st time is at 15, the 2nd at 30, and so on.\n10th time: \\(15 \\times 10 = 150\\)\n**Answer:** 150"
+ },
+ {
+  "ref": "FiO 5.1 Q2 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "In the 'idli-vada' game, children count 1, 2, 3, ... in turn. A player says 'idli' in place of a multiple of 3, 'vada' in place of a multiple of 5, and 'idli-vada' in place of a number that is a multiple of both 3 and 5. The game is played for the numbers 1 to 90.",
+  "setLabel": "FiO 5.1 Q2",
+  "stem": "How many times would the children say 'idli' (including the times they say 'idli-vada')?",
+  "solution": "The idea: count the multiples of 3 up to 90.\n\\(90 \\div 3 = 30\\)\n**Answer:** 30 times"
+ },
+ {
+  "ref": "FiO 5.1 Q2 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "In the 'idli-vada' game, children count 1, 2, 3, ... in turn. A player says 'idli' in place of a multiple of 3, 'vada' in place of a multiple of 5, and 'idli-vada' in place of a number that is a multiple of both 3 and 5. The game is played for the numbers 1 to 90.",
+  "setLabel": "FiO 5.1 Q2",
+  "stem": "How many times would the children say 'vada' (including the times they say 'idli-vada')?",
+  "solution": "The idea: count the multiples of 5 up to 90.\n\\(90 \\div 5 = 18\\)\n**Answer:** 18 times"
+ },
+ {
+  "ref": "FiO 5.1 Q2 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "In the 'idli-vada' game, children count 1, 2, 3, ... in turn. A player says 'idli' in place of a multiple of 3, 'vada' in place of a multiple of 5, and 'idli-vada' in place of a number that is a multiple of both 3 and 5. The game is played for the numbers 1 to 90.",
+  "setLabel": "FiO 5.1 Q2",
+  "stem": "How many times would the children say 'idli-vada'?",
+  "solution": "The idea: count the multiples of 15 up to 90.\n\\(90 \\div 15 = 6\\)\nThey are 15, 30, 45, 60, 75 and 90.\n**Answer:** 6 times"
+ },
+ {
+  "ref": "FiO 5.1 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "In the 'idli-vada' game, children count 1, 2, 3, ... in turn. A player says 'idli' in place of a multiple of 3, 'vada' in place of a multiple of 5, and 'idli-vada' in place of a number that is a multiple of both 3 and 5. The counts asked for are the number of times 'idli', 'vada' and 'idli-vada' are said, with 'idli-vada' turns counted in the first two.",
+  "stem": "What if the game was played till 900? How would your answers change?",
+  "solution": "For 1 to 90 the counts are: 'idli' 30, 'vada' 18 and 'idli-vada' 6.\n'idli': \\(900 \\div 3 = 300\\)\n'vada': \\(900 \\div 5 = 180\\)\n'idli-vada': \\(900 \\div 15 = 60\\)\n**Answer:** 'idli' 300 times, 'vada' 180 times and 'idli-vada' 60 times. Each count becomes 10 times as big."
+ },
+ {
+  "ref": "FiO 5.1 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "MODERATE",
+  "context": "In the 'idli-vada' game, children count 1, 2, 3, ... in turn. A player says 'idli' in place of a multiple of 3, 'vada' in place of a multiple of 5, and 'idli-vada' in place of a number that is a multiple of both 3 and 5.",
+  "stem": "Is this figure somehow related to the 'idli-vada' game?\nHint: Imagine playing the game till 30. Draw the figure if the game is played till 60.",
+  "solution": "Yes. The figure sorts the numbers from 1 to 30 by what is said.\n- Left circle only: multiples of 3, where players say 'idli'.\n- Right circle only: multiples of 5, where players say 'vada'.\n- Overlap: common multiples of 3 and 5, where players say 'idli-vada'.\nThe figure leaves out 6. It is a multiple of 3, so it should be in the left circle.\nFor the game till 60, draw the same two circles and fill them like this:\n- Only multiples of 3: 3, 6, 9, 12, 18, 21, 24, 27, 33, 36, 39, 42, 48, 51, 54, 57\n- Overlap: 15, 30, 45, 60\n- Only multiples of 5: 5, 10, 20, 25, 35, 40, 50, 55\n**Answer:** The figure shows the 'idli', 'vada' and 'idli-vada' numbers of the game."
+ },
+ {
+  "ref": "IT p.108 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "MODERATE",
+  "context": "In this game, players say 'idli' for multiples of the smaller number, 'vada' for multiples of the larger number and 'idli-vada' for common multiples. The game is played up to 60. Draw two overlapping circles, one for each set of multiples, with the common multiples in the overlap.",
+  "setLabel": "IT p.108 Q1",
+  "stem": "Play the 'idli-vada' game with 2 and 5. Sort the numbers into the two circles.",
+  "solution": "The idea: the common multiples of 2 and 5 are the multiples of 10.\nDraw two overlapping circles, 'Multiples of 2' and 'Multiples of 5'. Fill them like this:\n- Only multiples of 2 ('idli'): 2, 4, 6, 8, 12, 14, 16, 18, 22, 24, 26, 28, 32, 34, 36, 38, 42, 44, 46, 48, 52, 54, 56, 58\n- Overlap ('idli-vada'): 10, 20, 30, 40, 50, 60\n- Only multiples of 5 ('vada'): 5, 15, 25, 35, 45, 55\n**Answer:** 'idli-vada' is said at 10, 20, 30, 40, 50, 60."
+ },
+ {
+  "ref": "IT p.108 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "MODERATE",
+  "context": "In this game, players say 'idli' for multiples of the smaller number, 'vada' for multiples of the larger number and 'idli-vada' for common multiples. The game is played up to 60. Draw two overlapping circles, one for each set of multiples, with the common multiples in the overlap.",
+  "setLabel": "IT p.108 Q1",
+  "stem": "Play the 'idli-vada' game with 3 and 7. Sort the numbers into the two circles.",
+  "solution": "The idea: the common multiples of 3 and 7 are the multiples of 21.\nDraw two overlapping circles, 'Multiples of 3' and 'Multiples of 7'. Fill them like this:\n- Only multiples of 3 ('idli'): 3, 6, 9, 12, 15, 18, 24, 27, 30, 33, 36, 39, 45, 48, 51, 54, 57, 60\n- Overlap ('idli-vada'): 21, 42\n- Only multiples of 7 ('vada'): 7, 14, 28, 35, 49, 56\n**Answer:** 'idli-vada' is said at 21, 42."
+ },
+ {
+  "ref": "IT p.108 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "MODERATE",
+  "context": "In this game, players say 'idli' for multiples of the smaller number, 'vada' for multiples of the larger number and 'idli-vada' for common multiples. The game is played up to 60. Draw two overlapping circles, one for each set of multiples, with the common multiples in the overlap.",
+  "setLabel": "IT p.108 Q1",
+  "stem": "Play the 'idli-vada' game with 4 and 6. Sort the numbers into the two circles.",
+  "solution": "The idea: the common multiples of 4 and 6 are the multiples of 12.\nDraw two overlapping circles, 'Multiples of 4' and 'Multiples of 6'. Fill them like this:\n- Only multiples of 4 ('idli'): 4, 8, 16, 20, 28, 32, 40, 44, 52, 56\n- Overlap ('idli-vada'): 12, 24, 36, 48, 60\n- Only multiples of 6 ('vada'): 6, 18, 30, 42, 54\n**Answer:** 'idli-vada' is said at 12, 24, 36, 48, 60."
+ },
+ {
+  "ref": "IT p.109 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "HARD",
+  "context": "In this game, players say 'idli' for multiples of the smaller number, 'vada' for multiples of the larger number and 'idli-vada' for common multiples.",
+  "stem": "Yesterday, we played this game with two numbers. We ended up saying just 'idli' or 'idli-vada' and nobody said just 'vada'! One of the numbers was 4. Which of the following could be the other number: 2, 3, 5, 8, 10?",
+  "solution": "The idea: nobody says just 'vada' when every multiple of the larger number is also a multiple of the smaller one. So the larger number must be a multiple of the smaller one.\nWith 2: 4 is a multiple of 2. This works.\nWith 3: 4 is not a multiple of 3. No.\nWith 5: 5 is not a multiple of 4. No.\nWith 8: 8 is a multiple of 4. This works.\nWith 10: 10 is not a multiple of 4. No.\n**Answer:** The other number could be 2 or 8."
+ },
+ {
+  "ref": "IT p.110 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "EASY",
+  "context": "In a treasure game, Grumpy keeps treasures on some numbers. Jumpy starts at 0, chooses one jump size and jumps on its multiples. He gets the treasures only if he lands on every number that holds one.",
+  "stem": "What jump size can reach both 15 and 30? There are multiple jump sizes possible. Try to find them all.",
+  "solution": "The idea: a jump size must be a factor of both numbers.\nFactors of 15: 1, 3, 5, 15\nFactors of 30: 1, 2, 3, 5, 6, 10, 15, 30\nCommon factors: 1, 3, 5, 15\n**Answer:** Jump sizes 1, 3, 5 and 15"
+ },
+ {
+  "ref": "IT p.110 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "The table in the figure shows the numbers from 31 to 70. Some numbers are shaded and some are circled.",
+  "stem": "Is there anything common among the shaded numbers?",
+  "solution": "Shaded numbers: 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69\nThey go up in steps of 3, and each divides exactly by 3.\n**Answer:** They are all multiples of 3."
+ },
+ {
+  "ref": "IT p.110 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "The table in the figure shows the numbers from 31 to 70. Some numbers are shaded and some are circled.",
+  "stem": "Is there anything common among the circled numbers?",
+  "solution": "Circled numbers: 32, 36, 40, 44, 48, 52, 56, 60, 64, 68\nThey go up in steps of 4, and each divides exactly by 4.\n**Answer:** They are all multiples of 4."
+ },
+ {
+  "ref": "IT p.110 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "context": "The table in the figure shows the numbers from 31 to 70. Some numbers are shaded and some are circled.",
+  "stem": "Which numbers are both shaded and circled? What are these numbers called?",
+  "solution": "Shaded numbers are multiples of 3. Circled numbers are multiples of 4.\nThe numbers with both marks are 36, 48 and 60.\n**Answer:** 36, 48 and 60. They are **common multiples** of 3 and 4."
+ },
+ {
+  "ref": "FiO 5.2 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "stem": "Find all multiples of 40 that lie between 310 and 410.",
+  "solution": "\\(40 \\times 7 = 280\\), which is below 310.\n\\(40 \\times 8 = 320\\)\n\\(40 \\times 9 = 360\\)\n\\(40 \\times 10 = 400\\)\n\\(40 \\times 11 = 440\\), which is above 410.\n**Answer:** 320, 360 and 400"
+ },
+ {
+  "ref": "FiO 5.2 Q2 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "EASY",
+  "context": "Who am I?",
+  "setLabel": "FiO 5.2 Q2",
+  "stem": "I am a number less than 40. One of my factors is 7. The sum of my digits is 8.",
+  "solution": "A number with factor 7 is a multiple of 7.\nMultiples of 7 below 40: 7, 14, 21, 28, 35\nDigit sums: 7, 5, 3, 10, 8\nOnly 35 has digit sum 8.\n**Answer:** 35"
+ },
+ {
+  "ref": "FiO 5.2 Q2 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "MODERATE",
+  "context": "Who am I?",
+  "setLabel": "FiO 5.2 Q2",
+  "stem": "I am a number less than 100. Two of my factors are 3 and 5. One of my digits is 1 more than the other.",
+  "solution": "A number with factors 3 and 5 is a multiple of 15.\nMultiples of 15 below 100: 15, 30, 45, 60, 75, 90\nDifference of the digits: 4, 3, 1, 6, 2, 9\nOnly 45 has digits that differ by 1.\n**Answer:** 45"
+ },
+ {
+  "ref": "FiO 5.2 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "MODERATE",
+  "stem": "A number for which the sum of all its factors is equal to twice the number is called a **perfect number**. The number 28 is a perfect number. Its factors are 1, 2, 4, 7, 14 and 28. Their sum is 56 which is twice 28. Find a perfect number between 1 and 10.",
+  "solution": "Try the numbers with many factors.\nFactors of 6: 1, 2, 3, 6\nSum: \\(1 + 2 + 3 + 6 = 12\\)\nTwice 6 is \\(2 \\times 6 = 12\\). They are equal.\n**Answer:** 6"
+ },
+ {
+  "ref": "FiO 5.2 Q4 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "EASY",
+  "context": "Find the common factors of:",
+  "setLabel": "FiO 5.2 Q4",
+  "stem": "20 and 28",
+  "solution": "A common factor divides every one of the numbers exactly.\nFactors of 20: 1, 2, 4, 5, 10, 20\nFactors of 28: 1, 2, 4, 7, 14, 28\n**Answer:** 1, 2 and 4"
+ },
+ {
+  "ref": "FiO 5.2 Q4 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "EASY",
+  "context": "Find the common factors of:",
+  "setLabel": "FiO 5.2 Q4",
+  "stem": "35 and 50",
+  "solution": "A common factor divides every one of the numbers exactly.\nFactors of 35: 1, 5, 7, 35\nFactors of 50: 1, 2, 5, 10, 25, 50\n**Answer:** 1 and 5"
+ },
+ {
+  "ref": "FiO 5.2 Q4 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "EASY",
+  "context": "Find the common factors of:",
+  "setLabel": "FiO 5.2 Q4",
+  "stem": "4, 8 and 12",
+  "solution": "A common factor divides every one of the numbers exactly.\nFactors of 4: 1, 2, 4\nFactors of 8: 1, 2, 4, 8\nFactors of 12: 1, 2, 3, 4, 6, 12\n**Answer:** 1, 2 and 4"
+ },
+ {
+  "ref": "FiO 5.2 Q4 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "EASY",
+  "context": "Find the common factors of:",
+  "setLabel": "FiO 5.2 Q4",
+  "stem": "5, 15 and 25",
+  "solution": "A common factor divides every one of the numbers exactly.\nFactors of 5: 1, 5\nFactors of 15: 1, 3, 5, 15\nFactors of 25: 1, 5, 25\n**Answer:** 1 and 5"
+ },
+ {
+  "ref": "FiO 5.2 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "EASY",
+  "stem": "Find any three numbers that are multiples of 25 but not multiples of 50.",
+  "solution": "Multiples of 25: 25, 50, 75, 100, 125, ...\nEvery second one is a multiple of 50. Leave those out.\n**Answer:** 25, 75 and 125 (any odd number of 25s works)."
+ },
+ {
+  "ref": "FiO 5.2 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "HARD",
+  "stem": "Anshu and his friends play the 'idli-vada' game with two numbers, which are both smaller than 10. The first time anybody says 'idli-vada' is after the number 50. What could the two numbers be which are assigned 'idli' and 'vada'?",
+  "solution": "'idli-vada' is first said at the smallest common multiple of the two numbers. It must be more than 50.\nBoth numbers are below 10, so their product is at most \\(8 \\times 9 = 72\\). We need large numbers.\n7 and 8: first common multiple 56\n7 and 9: first common multiple 63\n8 and 9: first common multiple 72\nOther pairs meet at 45 or earlier. For example, 5 and 9 meet at 45.\n**Answer:** 7 and 8, or 7 and 9, or 8 and 9. The smaller number is 'idli' and the larger is 'vada'."
+ },
+ {
+  "ref": "FiO 5.2 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Factors",
+  "difficulty": "EASY",
+  "context": "In a treasure game, Grumpy keeps treasures on some numbers. Jumpy starts at 0, chooses one jump size and jumps on its multiples. He gets the treasures only if he lands on every number that holds one.",
+  "stem": "In the treasure hunting game, Grumpy has kept treasures on 28 and 70. What jump sizes will land on both the numbers?",
+  "solution": "The jump size must be a common factor of 28 and 70.\nFactors of 28: 1, 2, 4, 7, 14, 28\nFactors of 70: 1, 2, 5, 7, 10, 14, 35, 70\n**Answer:** 1, 2, 7 and 14"
+ },
+ {
+  "ref": "FiO 5.2 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "HARD",
+  "stem": "In the diagram, Guna has erased all the numbers except the common multiples. Find out what those numbers could be and fill in the missing numbers in the empty regions.",
+  "solution": "The common multiples shown are 24, 48 and 72. They go up in steps of 24.\nSo we need two numbers whose first common multiple is 24.\n6 and 8 work: \\(6 \\times 4 = 24\\) and \\(8 \\times 3 = 24\\).\nNow fill the regions up to 72:\n- Multiples of 6 only: 6, 12, 18, 30, 36, 42, 54, 60, 66\n- Common multiples: 24, 48, 72\n- Multiples of 8 only: 8, 16, 32, 40, 56, 64\n**Answer:** The numbers can be 6 and 8. Other pairs such as 3 and 8, or 8 and 12, also work."
+ },
+ {
+  "ref": "FiO 5.2 Q9",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "HARD",
+  "stem": "Find the smallest number that is a multiple of all the numbers from 1 to 10, except for 7.",
+  "solution": "Build the number so that each of 1, 2, 3, 4, 5, 6, 8, 9 and 10 divides it.\nTo be a multiple of 8, 9 and 5, it can be \\(8 \\times 9 \\times 5 = 360\\).\n360 is also a multiple of 1, 2, 3, 4, 6 and 10.\nIt cannot be smaller, because 8, 9 and 5 share no factor other than 1.\n**Answer:** 360"
+ },
+ {
+  "ref": "FiO 5.2 Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Common Multiples",
+  "difficulty": "HARD",
+  "stem": "Find the smallest number that is a multiple of all the numbers from 1 to 10.",
+  "solution": "The smallest number that is a multiple of all the numbers from 1 to 10 except 7 is \\(8 \\times 9 \\times 5 = 360\\).\n360 is not a multiple of 7.\nSince 7 shares no factor with 360 other than 1, multiply by 7.\n\\(360 \\times 7 = 2520\\)\n**Answer:** 2520"
+ },
+ {
+  "ref": "IT p.113 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "EASY",
+  "stem": "How many prime numbers are there from 21 to 30? How many composite numbers are there from 21 to 30?",
+  "solution": "A prime has only two factors. A composite number has more than two.\nPrimes from 21 to 30: 23 and 29\nComposites: 21, 22, 24, 25, 26, 27, 28, 30\n**Answer:** 2 prime numbers and 8 composite numbers"
+ },
+ {
+  "ref": "IT p.114 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "HARD",
+  "context": "To list the primes from 1 to 100 (the Sieve of Eratosthenes): cross out 1. Circle 2 and cross out all later multiples of 2. Circle the next number not crossed out, which is 3, and cross out its later multiples. Do the same with 5, and go on till every number is circled or crossed out.",
+  "stem": "Think how this method of finding prime numbers works. Why are the circled numbers prime and the crossed out numbers (other than 1) composite?",
+  "solution": "- A number is crossed out because it is a multiple of a smaller circled number. So it has a factor other than 1 and itself. That makes it composite.\n- A number is circled when it is the next one not crossed out. No smaller prime divides it.\n- If it had any smaller factor other than 1, it would also have a smaller prime factor, and it would have been crossed out. So it is prime.\n**Answer:** The method removes every number that has a smaller factor, so only primes are left circled."
+ },
+ {
+  "ref": "IT p.114 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Is there a largest prime number? Or does the list of prime numbers go on without an end?",
+  "solution": "There is no largest prime. The list goes on for ever.\nSuppose we had a list of all primes, for example 2, 3 and 5.\nMultiply them and add 1: \\(2 \\times 3 \\times 5 + 1 = 31\\)\nDividing 31 by 2, 3 or 5 always leaves remainder 1.\nSo there must be a prime that is not on the list (here it is 31 itself).\nWe can do this with any list, so there is always one more prime.\n**Answer:** No, there is no largest prime number."
+ },
+ {
+  "ref": "FiO 5.3 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "EASY",
+  "stem": "We see that 2 is a prime and also an even number. Is there any other even prime?",
+  "solution": "Every even number other than 2 has 2 as a factor.\nSo it has at least three factors: 1, 2 and itself.\n**Answer:** No. 2 is the only even prime."
+ },
+ {
+  "ref": "FiO 5.3 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Look at the list of primes till 100. What is the smallest difference between two successive primes? What is the largest difference?",
+  "solution": "Primes till 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97\nSmallest gap: \\(3 - 2 = 1\\)\nLargest gap: \\(97 - 89 = 8\\)\n**Answer:** The smallest difference is 1 and the largest is 8."
+ },
+ {
+  "ref": "FiO 5.3 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "context": "The table lists the numbers 1 to 100 in rows of ten: 1 to 10, 11 to 20, and so on up to 91 to 100.",
+  "stem": "Are there an equal number of primes occurring in every row in the table? Which decades have the least number of primes? Which have the most number of primes?",
+  "solution": "Count the primes in each row.\n\n| Row | 1-10 | 11-20 | 21-30 | 31-40 | 41-50 | 51-60 | 61-70 | 71-80 | 81-90 | 91-100 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Primes | 4 | 4 | 2 | 2 | 3 | 2 | 2 | 3 | 2 | 1 |\n\n**Answer:** No, the rows do not have equal numbers. 91 to 100 has the least (1 prime). 1 to 10 and 11 to 20 have the most (4 primes each)."
+ },
+ {
+  "ref": "FiO 5.3 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "EASY",
+  "stem": "Which of the following numbers are prime: 23, 51, 37, 26?",
+  "solution": "23: only factors are 1 and 23. Prime.\n51: \\(51 = 3 \\times 17\\). Composite.\n37: only factors are 1 and 37. Prime.\n26: \\(26 = 2 \\times 13\\). Composite.\n**Answer:** 23 and 37"
+ },
+ {
+  "ref": "FiO 5.3 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "EASY",
+  "stem": "Write three pairs of prime numbers less than 20 whose sum is a multiple of 5.",
+  "solution": "Primes below 20: 2, 3, 5, 7, 11, 13, 17, 19\n\\(2 + 3 = 5\\)\n\\(7 + 13 = 20\\)\n\\(11 + 19 = 30\\)\n**Answer:** (2, 3), (7, 13) and (11, 19). Other pairs such as (3, 17) also work."
+ },
+ {
+  "ref": "FiO 5.3 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "stem": "The numbers 13 and 31 are prime numbers. Both these numbers have same digits 1 and 3. Find such pairs of prime numbers up to 100.",
+  "solution": "Take each two-digit prime, swap its digits and check if the new number is also prime.\n13 and 31\n17 and 71\n37 and 73\n79 and 97\n**Answer:** (13, 31), (17, 71), (37, 73) and (79, 97)"
+ },
+ {
+  "ref": "FiO 5.3 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Find seven consecutive composite numbers between 1 and 100.",
+  "solution": "Look for a big gap between two primes. There is one between 89 and 97.\n\\(90 = 2 \\times 45\\), \\(91 = 7 \\times 13\\), \\(92 = 2 \\times 46\\), \\(93 = 3 \\times 31\\), \\(94 = 2 \\times 47\\), \\(95 = 5 \\times 19\\), \\(96 = 2 \\times 48\\)\n**Answer:** 90, 91, 92, 93, 94, 95 and 96"
+ },
+ {
+  "ref": "FiO 5.3 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "stem": "**Twin primes** are pairs of primes having a difference of 2. For example, 3 and 5 are twin primes. So are 17 and 19. Find the other twin primes between 1 and 100.",
+  "solution": "Go through the list of primes and pick neighbours that differ by 2.\n**Answer:** (5, 7), (11, 13), (29, 31), (41, 43), (59, 61) and (71, 73)"
+ },
+ {
+  "ref": "FiO 5.3 Q9 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "EASY",
+  "context": "Identify whether the statement is true or false. Explain.",
+  "setLabel": "FiO 5.3 Q9",
+  "stem": "There is no prime number whose units digit is 4.",
+  "solution": "A number ending in 4 is even, so 2 divides it.\nThe only even prime is 2, and it does not end in 4.\n**Answer:** True"
+ },
+ {
+  "ref": "FiO 5.3 Q9 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "context": "Identify whether the statement is true or false. Explain.",
+  "setLabel": "FiO 5.3 Q9",
+  "stem": "A product of primes can also be prime.",
+  "solution": "A product of two or more primes has each of them as a factor, along with 1 and itself.\nFor example, \\(2 \\times 3 = 6\\) has factors 1, 2, 3 and 6.\n**Answer:** False"
+ },
+ {
+  "ref": "FiO 5.3 Q9 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "EASY",
+  "context": "Identify whether the statement is true or false. Explain.",
+  "setLabel": "FiO 5.3 Q9",
+  "stem": "Prime numbers do not have any factors.",
+  "solution": "Every prime has exactly two factors: 1 and itself.\nFor example, the factors of 7 are 1 and 7.\n**Answer:** False"
+ },
+ {
+  "ref": "FiO 5.3 Q9 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "EASY",
+  "context": "Identify whether the statement is true or false. Explain.",
+  "setLabel": "FiO 5.3 Q9",
+  "stem": "All even numbers are composite numbers.",
+  "solution": "2 is even, but its only factors are 1 and 2. So 2 is prime.\n**Answer:** False"
+ },
+ {
+  "ref": "FiO 5.3 Q9 (e)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "context": "Identify whether the statement is true or false. Explain.",
+  "setLabel": "FiO 5.3 Q9",
+  "stem": "2 is a prime and so is the next number, 3. For every other prime, the next number is composite.",
+  "solution": "Every prime other than 2 is odd.\nThe number after an odd number is even.\nFor a prime bigger than 2, that even number is bigger than 2, so it is composite.\n**Answer:** True"
+ },
+ {
+  "ref": "FiO 5.3 Q10",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "stem": "Which of the following numbers is the product of exactly three distinct prime numbers: 45, 60, 91, 105, 330?",
+  "solution": "Write each number as a product of primes.\n\\(45 = 3 \\times 3 \\times 5\\)\n\\(60 = 2 \\times 2 \\times 3 \\times 5\\)\n\\(91 = 7 \\times 13\\)\n\\(105 = 3 \\times 5 \\times 7\\)\n\\(330 = 2 \\times 3 \\times 5 \\times 11\\)\nOnly 105 is three different primes, each used once.\n**Answer:** 105"
+ },
+ {
+  "ref": "FiO 5.3 Q11",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "stem": "How many three-digit prime numbers can you make using each of 2, 4 and 5 once?",
+  "solution": "The numbers are 245, 254, 425, 452, 524 and 542.\n245 and 425 end in 5, so 5 divides them.\n254, 452, 524 and 542 are even, so 2 divides them.\n**Answer:** None (0 prime numbers)"
+ },
+ {
+  "ref": "FiO 5.3 Q12",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime and Composite Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Observe that 3 is a prime number, and \\(2 \\times 3 + 1 = 7\\) is also a prime. Are there other primes for which doubling and adding 1 gives another prime? Find at least five such examples.",
+  "solution": "Take a prime, double it, add 1 and check if the result is prime.\n\\(2 \\times 2 + 1 = 5\\)\n\\(2 \\times 5 + 1 = 11\\)\n\\(2 \\times 11 + 1 = 23\\)\n\\(2 \\times 23 + 1 = 47\\)\n\\(2 \\times 29 + 1 = 59\\)\n**Answer:** Yes. For example 2, 5, 11, 23 and 29."
+ },
+ {
+  "ref": "IT p.115 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Treasures are kept on two numbers. A jump size of 1 is not allowed. The pair is called safe if no jump size lands on both treasures.",
+  "setLabel": "IT p.115 Q1",
+  "stem": "Check if the pair 15 and 39 is safe.",
+  "solution": "Factors of 15: 1, 3, 5, 15\nFactors of 39: 1, 3, 13, 39\nBoth have the factor 3, so a jump size of 3 lands on both.\n**Answer:** Not safe"
+ },
+ {
+  "ref": "IT p.115 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Treasures are kept on two numbers. A jump size of 1 is not allowed. The pair is called safe if no jump size lands on both treasures.",
+  "setLabel": "IT p.115 Q1",
+  "stem": "Check if the pair 4 and 15 is safe.",
+  "solution": "Factors of 4: 1, 2, 4\nFactors of 15: 1, 3, 5, 15\nThe only common factor is 1, which is not allowed.\n**Answer:** Safe"
+ },
+ {
+  "ref": "IT p.115 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Treasures are kept on two numbers. A jump size of 1 is not allowed. The pair is called safe if no jump size lands on both treasures.",
+  "setLabel": "IT p.115 Q1",
+  "stem": "Check if the pair 18 and 29 is safe.",
+  "solution": "Factors of 18: 1, 2, 3, 6, 9, 18\nFactors of 29: 1, 29\nThe only common factor is 1, which is not allowed.\n**Answer:** Safe"
+ },
+ {
+  "ref": "IT p.115 Q1 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Treasures are kept on two numbers. A jump size of 1 is not allowed. The pair is called safe if no jump size lands on both treasures.",
+  "setLabel": "IT p.115 Q1",
+  "stem": "Check if the pair 20 and 55 is safe.",
+  "solution": "Factors of 20: 1, 2, 4, 5, 10, 20\nFactors of 55: 1, 5, 11, 55\nBoth have the factor 5, so a jump size of 5 lands on both.\n**Answer:** Not safe"
+ },
+ {
+  "ref": "IT p.116 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Which of the following pairs of numbers are co-prime? (Two numbers are co-prime if they have no common factor other than 1.)",
+  "setLabel": "IT p.116 Q1",
+  "stem": "18 and 35",
+  "solution": "\\(18 = 2 \\times 3 \\times 3\\)\n\\(35 = 5 \\times 7\\)\nThe only common factor is 1.\n**Answer:** Co-prime"
+ },
+ {
+  "ref": "IT p.116 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Which of the following pairs of numbers are co-prime? (Two numbers are co-prime if they have no common factor other than 1.)",
+  "setLabel": "IT p.116 Q1",
+  "stem": "15 and 37",
+  "solution": "Factors of 15: 1, 3, 5, 15\nFactors of 37: 1, 37\nThe only common factor is 1.\n**Answer:** Co-prime"
+ },
+ {
+  "ref": "IT p.116 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Which of the following pairs of numbers are co-prime? (Two numbers are co-prime if they have no common factor other than 1.)",
+  "setLabel": "IT p.116 Q1",
+  "stem": "30 and 415",
+  "solution": "\\(30 = 2 \\times 3 \\times 5\\)\n\\(415 = 5 \\times 83\\)\nBoth have the common factor 5.\n**Answer:** Not co-prime"
+ },
+ {
+  "ref": "IT p.116 Q1 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Which of the following pairs of numbers are co-prime? (Two numbers are co-prime if they have no common factor other than 1.)",
+  "setLabel": "IT p.116 Q1",
+  "stem": "17 and 69",
+  "solution": "Factors of 17: 1, 17\nFactors of 69: 1, 3, 23, 69\nThe only common factor is 1.\n**Answer:** Co-prime"
+ },
+ {
+  "ref": "IT p.116 Q1 (e)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Which of the following pairs of numbers are co-prime? (Two numbers are co-prime if they have no common factor other than 1.)",
+  "setLabel": "IT p.116 Q1",
+  "stem": "81 and 18",
+  "solution": "\\(81 = 3 \\times 3 \\times 3 \\times 3\\)\n\\(18 = 2 \\times 3 \\times 3\\)\nBoth have the common factor 9.\n**Answer:** Not co-prime"
+ },
+ {
+  "ref": "IT p.116 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "HARD",
+  "stem": "While playing the 'idli-vada' game with different number pairs, Anshu observed something interesting!\n1. Sometimes the first common multiple was the same as the product of the two numbers.\n2. At other times the first common multiple was less than the product of the two numbers.\nFind examples for each of the above. How is it related to the number pair being co-prime?",
+  "solution": "Compare the first common multiple with the product.\n\n| Pair | First common multiple | Product | Co-prime? |\n|---|---|---|---|\n| 3 and 5 | 15 | 15 | Yes |\n| 4 and 9 | 36 | 36 | Yes |\n| 4 and 6 | 12 | 24 | No |\n| 6 and 9 | 18 | 54 | No |\n\n**Answer:** When the two numbers are co-prime, the first common multiple equals their product. When they share a factor other than 1, it is less than the product."
+ },
+ {
+  "ref": "IT p.116 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "HARD",
+  "stem": "In the thread art shown, pegs are placed round a circle and the thread is tied from peg to peg with a fixed thread-gap. The first diagram has 12 pegs and a thread-gap of 4. The second has 13 pegs and a thread-gap of 3. In some diagrams the thread is tied to every peg; in some, it is not. Is it related to the two numbers (the number of pegs and the thread-gap) being co-prime?",
+  "solution": "Yes. Look at each diagram.\n\n| Pegs | Thread-gap | Pegs used | Co-prime? |\n|---|---|---|---|\n| 12 | 4 | 3 | No (common factor 4) |\n| 13 | 3 | all 13 | Yes |\n| 16 | 6 | 8 | No (common factor 2) |\n| 24 | 6 | 4 | No (common factor 6) |\n\n**Answer:** The thread reaches every peg only when the number of pegs and the thread-gap are co-prime."
+ },
+ {
+  "ref": "IT p.117 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "MODERATE",
+  "context": "Make a thread art picture. The thread-gap is the number of pegs you move ahead each time before tying the thread.",
+  "setLabel": "IT p.117 Q1",
+  "stem": "15 pegs, thread-gap of 10",
+  "solution": "Draw a circle and mark 15 equally spaced pegs, numbered 1 to 15.\nStart at peg 15. Each time, count 10 pegs ahead and tie the thread there.\nJoin the pegs in this order: 15, 10, 5, 15.\n**Answer:** The thread is tied to only 3 of the 15 pegs, because 15 and 10 have the common factor 5."
+ },
+ {
+  "ref": "IT p.117 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "MODERATE",
+  "context": "Make a thread art picture. The thread-gap is the number of pegs you move ahead each time before tying the thread.",
+  "setLabel": "IT p.117 Q1",
+  "stem": "10 pegs, thread-gap of 7",
+  "solution": "Draw a circle and mark 10 equally spaced pegs, numbered 1 to 10.\nStart at peg 10. Each time, count 7 pegs ahead and tie the thread there.\nJoin the pegs in this order: 10, 7, 4, 1, 8, 5, 2, 9, 6, 3, 10.\n**Answer:** The thread is tied to every peg, because 10 and 7 are co-prime."
+ },
+ {
+  "ref": "IT p.117 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "MODERATE",
+  "context": "Make a thread art picture. The thread-gap is the number of pegs you move ahead each time before tying the thread.",
+  "setLabel": "IT p.117 Q1",
+  "stem": "14 pegs, thread-gap of 6",
+  "solution": "Draw a circle and mark 14 equally spaced pegs, numbered 1 to 14.\nStart at peg 14. Each time, count 6 pegs ahead and tie the thread there.\nJoin the pegs in this order: 14, 6, 12, 4, 10, 2, 8, 14.\n**Answer:** The thread is tied to only 7 of the 14 pegs, because 14 and 6 have the common factor 2."
+ },
+ {
+  "ref": "IT p.117 Q1 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "MODERATE",
+  "context": "Make a thread art picture. The thread-gap is the number of pegs you move ahead each time before tying the thread.",
+  "setLabel": "IT p.117 Q1",
+  "stem": "8 pegs, thread-gap of 3",
+  "solution": "Draw a circle and mark 8 equally spaced pegs, numbered 1 to 8.\nStart at peg 8. Each time, count 3 pegs ahead and tie the thread there.\nJoin the pegs in this order: 8, 3, 6, 1, 4, 7, 2, 5, 8.\n**Answer:** The thread is tied to every peg, because 8 and 3 are co-prime."
+ },
+ {
+  "ref": "IT p.119 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "stem": "Using this diagram, can you explain why \\(30 = 2 \\times 3 \\times 5\\), no matter which way you multiply 2, 3, and 5?",
+  "solution": "The block is made of small cubes: 3 along the width, 2 up and 5 going back.\n- Count the front face first: \\(3 \\times 2 = 6\\) cubes, and there are 5 such slices. \\(6 \\times 5 = 30\\)\n- Count the top layer first: \\(3 \\times 5 = 15\\) cubes, and there are 2 layers. \\(15 \\times 2 = 30\\)\n- Count the side face first: \\(2 \\times 5 = 10\\) cubes, and there are 3 such slices. \\(10 \\times 3 = 30\\)\n**Answer:** Every way counts the same block of cubes, so the product is always 30."
+ },
+ {
+  "ref": "FiO 5.4 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "stem": "Find the prime factorisations of the following numbers: 64, 104, 105, 243, 320, 141, 1728, 729, 1024, 1331, 1000.",
+  "solution": "Keep dividing by the smallest prime that fits, until only primes are left.\n\\(64 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2\\)\n\\(104 = 2 \\times 2 \\times 2 \\times 13\\)\n\\(105 = 3 \\times 5 \\times 7\\)\n\\(243 = 3 \\times 3 \\times 3 \\times 3 \\times 3\\)\n\\(320 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 5\\)\n\\(141 = 3 \\times 47\\)\n\\(1728 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 3\\)\n\\(729 = 3 \\times 3 \\times 3 \\times 3 \\times 3 \\times 3\\)\n\\(1024 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2\\)\n\\(1331 = 11 \\times 11 \\times 11\\)\n\\(1000 = 2 \\times 2 \\times 2 \\times 5 \\times 5 \\times 5\\)\n**Answer:** The products of primes are as written above."
+ },
+ {
+  "ref": "FiO 5.4 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "EASY",
+  "stem": "The prime factorisation of a number has one 2, two 3s, and one 11. What is the number?",
+  "solution": "Multiply the prime factors.\n\\(2 \\times 3 \\times 3 \\times 11 = 18 \\times 11 = 198\\)\n**Answer:** 198"
+ },
+ {
+  "ref": "FiO 5.4 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "stem": "Find three prime numbers, all less than 30, whose product is 1955.",
+  "solution": "1955 ends in 5, so 5 is a factor: \\(1955 \\div 5 = 391\\)\nTry primes on 391: \\(391 \\div 17 = 23\\)\nCheck: \\(5 \\times 17 \\times 23 = 1955\\)\n**Answer:** 5, 17 and 23"
+ },
+ {
+  "ref": "FiO 5.4 Q4 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "context": "Find the prime factorisation of this number without multiplying first.",
+  "setLabel": "FiO 5.4 Q4",
+  "stem": "\\(56 \\times 25\\)",
+  "solution": "Factorise each number and put the primes together.\n\\(56 = 2 \\times 2 \\times 2 \\times 7\\)\n\\(25 = 5 \\times 5\\)\n**Answer:** \\(56 \\times 25 = 2 \\times 2 \\times 2 \\times 5 \\times 5 \\times 7\\)"
+ },
+ {
+  "ref": "FiO 5.4 Q4 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "context": "Find the prime factorisation of this number without multiplying first.",
+  "setLabel": "FiO 5.4 Q4",
+  "stem": "\\(108 \\times 75\\)",
+  "solution": "Factorise each number and put the primes together.\n\\(108 = 2 \\times 2 \\times 3 \\times 3 \\times 3\\)\n\\(75 = 3 \\times 5 \\times 5\\)\n**Answer:** \\(108 \\times 75 = 2 \\times 2 \\times 3 \\times 3 \\times 3 \\times 3 \\times 5 \\times 5\\)"
+ },
+ {
+  "ref": "FiO 5.4 Q4 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "context": "Find the prime factorisation of this number without multiplying first.",
+  "setLabel": "FiO 5.4 Q4",
+  "stem": "\\(1000 \\times 81\\)",
+  "solution": "Factorise each number and put the primes together.\n\\(1000 = 2 \\times 2 \\times 2 \\times 5 \\times 5 \\times 5\\)\n\\(81 = 3 \\times 3 \\times 3 \\times 3\\)\n**Answer:** \\(1000 \\times 81 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 3 \\times 3 \\times 5 \\times 5 \\times 5\\)"
+ },
+ {
+  "ref": "FiO 5.4 Q5 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "EASY",
+  "context": "What is the smallest number whose prime factorisation has:",
+  "setLabel": "FiO 5.4 Q5",
+  "stem": "three different prime numbers?",
+  "solution": "To keep the number small, use the three smallest primes once each.\n\\(2 \\times 3 \\times 5 = 30\\)\n**Answer:** 30"
+ },
+ {
+  "ref": "FiO 5.4 Q5 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "EASY",
+  "context": "What is the smallest number whose prime factorisation has:",
+  "setLabel": "FiO 5.4 Q5",
+  "stem": "four different prime numbers?",
+  "solution": "To keep the number small, use the four smallest primes once each.\n\\(2 \\times 3 \\times 5 \\times 7 = 210\\)\n**Answer:** 210"
+ },
+ {
+  "ref": "IT p.120 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "EASY",
+  "context": "Here \\(72 = 12 \\times 6\\).",
+  "stem": "Observe how many times each prime factor occurs in the factorisation of 72. Compare it with how many times it occurs in the factorisations of 12 and 6 put together.",
+  "solution": "\\(72 = 2 \\times 2 \\times 2 \\times 3 \\times 3\\), so 2 occurs 3 times and 3 occurs 2 times.\n\\(12 = 2 \\times 2 \\times 3\\) and \\(6 = 2 \\times 3\\)\nPut together: 2 occurs \\(2 + 1 = 3\\) times and 3 occurs \\(1 + 1 = 2\\) times.\n**Answer:** The counts are the same."
+ },
+ {
+  "ref": "Eg 1 (p.121)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "stem": "Is 168 divisible by 12? Use prime factorisation.",
+  "solution": "\\(168 = 2 \\times 2 \\times 2 \\times 3 \\times 7\\)\n\\(12 = 2 \\times 2 \\times 3\\)\nAll the prime factors of 12 are found in 168, as many times as needed.\n\\(168 = 12 \\times 14\\)\n**Answer:** Yes, 168 is divisible by 12."
+ },
+ {
+  "ref": "Eg 2 (p.121)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "stem": "Is 75 divisible by 21? Use prime factorisation.",
+  "solution": "\\(75 = 3 \\times 5 \\times 5\\)\n\\(21 = 3 \\times 7\\)\n7 is a prime factor of 21 but not of 75.\n**Answer:** No, 75 is not divisible by 21."
+ },
+ {
+  "ref": "Eg 3 (p.122)",
+  "bucket": "solved",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "stem": "Is 42 divisible by 12? Use prime factorisation.",
+  "solution": "\\(42 = 2 \\times 3 \\times 7\\)\n\\(12 = 2 \\times 2 \\times 3\\)\n2 occurs twice in 12 but only once in 42.\nSo the factorisation of 12 is not inside that of 42.\n**Answer:** No, 42 is not divisible by 12."
+ },
+ {
+  "ref": "FiO 5.5 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Are the following pairs of numbers co-prime? Guess first and then use prime factorisation to verify your answer.",
+  "setLabel": "FiO 5.5 Q1",
+  "stem": "30 and 45",
+  "solution": "\\(30 = 2 \\times 3 \\times 5\\)\n\\(45 = 3 \\times 3 \\times 5\\)\nThey share the prime factors 3 and 5.\n**Answer:** No, they are not co-prime."
+ },
+ {
+  "ref": "FiO 5.5 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "MODERATE",
+  "context": "Are the following pairs of numbers co-prime? Guess first and then use prime factorisation to verify your answer.",
+  "setLabel": "FiO 5.5 Q1",
+  "stem": "57 and 85",
+  "solution": "\\(57 = 3 \\times 19\\)\n\\(85 = 5 \\times 17\\)\nThere is no common prime factor.\n**Answer:** Yes, they are co-prime."
+ },
+ {
+  "ref": "FiO 5.5 Q1 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Are the following pairs of numbers co-prime? Guess first and then use prime factorisation to verify your answer.",
+  "setLabel": "FiO 5.5 Q1",
+  "stem": "121 and 1331",
+  "solution": "\\(121 = 11 \\times 11\\)\n\\(1331 = 11 \\times 11 \\times 11\\)\nThey share the prime factor 11.\n**Answer:** No, they are not co-prime."
+ },
+ {
+  "ref": "FiO 5.5 Q1 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "EASY",
+  "context": "Are the following pairs of numbers co-prime? Guess first and then use prime factorisation to verify your answer.",
+  "setLabel": "FiO 5.5 Q1",
+  "stem": "343 and 216",
+  "solution": "\\(343 = 7 \\times 7 \\times 7\\)\n\\(216 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 3\\)\nThere is no common prime factor.\n**Answer:** Yes, they are co-prime."
+ },
+ {
+  "ref": "FiO 5.5 Q2 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "context": "Is the first number divisible by the second? Use prime factorisation.",
+  "setLabel": "FiO 5.5 Q2",
+  "stem": "225 and 27",
+  "solution": "\\(225 = 3 \\times 3 \\times 5 \\times 5\\)\n\\(27 = 3 \\times 3 \\times 3\\)\n27 needs three 3s, but 225 has only two.\n**Answer:** No, 225 is not divisible by 27."
+ },
+ {
+  "ref": "FiO 5.5 Q2 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "context": "Is the first number divisible by the second? Use prime factorisation.",
+  "setLabel": "FiO 5.5 Q2",
+  "stem": "96 and 24",
+  "solution": "\\(96 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 3\\)\n\\(24 = 2 \\times 2 \\times 2 \\times 3\\)\nAll the prime factors of 24 are in 96: \\(96 = 24 \\times 4\\).\n**Answer:** Yes, 96 is divisible by 24."
+ },
+ {
+  "ref": "FiO 5.5 Q2 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "context": "Is the first number divisible by the second? Use prime factorisation.",
+  "setLabel": "FiO 5.5 Q2",
+  "stem": "343 and 17",
+  "solution": "\\(343 = 7 \\times 7 \\times 7\\)\n17 is a prime number.\n17 is not a prime factor of 343.\n**Answer:** No, 343 is not divisible by 17."
+ },
+ {
+  "ref": "FiO 5.5 Q2 (d)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "context": "Is the first number divisible by the second? Use prime factorisation.",
+  "setLabel": "FiO 5.5 Q2",
+  "stem": "999 and 99",
+  "solution": "\\(999 = 3 \\times 3 \\times 3 \\times 37\\)\n\\(99 = 3 \\times 3 \\times 11\\)\n99 has the prime factor 11, but 999 does not.\n**Answer:** No, 999 is not divisible by 99."
+ },
+ {
+  "ref": "FiO 5.5 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "MODERATE",
+  "stem": "The first number has prime factorisation \\(2 \\times 3 \\times 7\\) and the second number has prime factorisation \\(3 \\times 7 \\times 11\\). Are they co-prime? Does one of them divide the other?",
+  "solution": "Both factorisations have 3 and 7, so the numbers are not co-prime.\nThe first number has a 2 that the second does not have, so the first cannot divide the second.\nThe second has an 11 that the first does not have, so the second cannot divide the first.\nThe numbers are 42 and 231.\n**Answer:** They are not co-prime, and neither one divides the other."
+ },
+ {
+  "ref": "FiO 5.5 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Co-prime Numbers",
+  "difficulty": "MODERATE",
+  "stem": "Guna says, \"Any two prime numbers are co-prime?\". Is he right?",
+  "solution": "A prime has only two factors: 1 and itself.\nTwo different primes, such as 5 and 11, can share only the factor 1.\nSo they are co-prime.\nThe same prime taken twice, such as 7 and 7, has the common factor 7.\n**Answer:** Yes, he is right for any two different prime numbers."
+ },
+ {
+  "ref": "IT p.123 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Does 8560 have any factors from 2 to 10? Which ones?",
+  "solution": "Divide 8560 by each number from 2 to 10 and see if the remainder is 0.\n\\(8560 = 2 \\times 4280 = 4 \\times 2140 = 5 \\times 1712 = 8 \\times 1070 = 10 \\times 856\\)\n3, 6, 7 and 9 leave a remainder.\n**Answer:** 2, 4, 5, 8 and 10"
+ },
+ {
+  "ref": "IT p.123 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Is 125 a multiple of 10? Will this number appear in the sequence of multiples of 10? Why or why not?",
+  "solution": "The multiples of 10 are 10, 20, 30, 40, and so on. Each ends in 0.\n125 ends in 5.\n**Answer:** No. 125 is not a multiple of 10, so it will not appear in the sequence."
+ },
+ {
+  "ref": "IT p.123 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Is 8560 divisible by 10?",
+  "solution": "A number divisible by 10 ends in 0. 8560 ends in 0.\n\\(8560 = 10 \\times 856\\)\n**Answer:** Yes"
+ },
+ {
+  "ref": "IT p.123 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Consider this statement: Numbers that are divisible by 10 are those that end with '0'. Do you agree?",
+  "solution": "A multiple of 10 is some number of tens, so its units digit is 0.\nA number ending in 0 is made of whole tens, so 10 divides it.\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "IT p.123 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "The multiples of 5 are 5, 10, 15, 20, 25, ... What do you observe about these numbers? Do you see a pattern in the last digit?",
+  "solution": "Look at the last digits: 5, 0, 5, 0, 5, ...\n**Answer:** The last digit of a multiple of 5 is always 5 or 0, turn by turn."
+ },
+ {
+  "ref": "IT p.123 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "What is the largest number less than 399 that is divisible by 5? Is 8560 divisible by 5?",
+  "solution": "A number divisible by 5 ends in 0 or 5.\nThe last such number before 399 is 395.\n8560 ends in 0, so 5 divides it.\n**Answer:** 395. Yes, 8560 is divisible by 5."
+ },
+ {
+  "ref": "IT p.123 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Consider this statement: Numbers that are divisible by 5 are those that end with either a '0' or a '5'. Do you agree?",
+  "solution": "Numbers are made of tens and ones. Every ten is divisible by 5.\nSo only the units digit matters.\nA units digit is divisible by 5 only when it is 0 or 5.\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "IT p.123 Q8",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "The first few multiples of 2 are 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, ... What do you observe? Do you see a pattern in the last digit?",
+  "solution": "The last digits are 2, 4, 6, 8, 0, and then 2, 4, 6, 8, 0 again.\n**Answer:** A multiple of 2 always ends in 0, 2, 4, 6 or 8. These are the even numbers."
+ },
+ {
+  "ref": "IT p.124 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Is 682 divisible by 2? Can we answer this without doing the long division?",
+  "solution": "We only need to look at the last digit.\n682 ends in 2, which is even.\n**Answer:** Yes, 682 is divisible by 2, and no long division is needed."
+ },
+ {
+  "ref": "IT p.124 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Is 8560 divisible by 2? Why or why not?",
+  "solution": "8560 ends in 0. A number ending in 0, 2, 4, 6 or 8 is divisible by 2.\n**Answer:** Yes, because its last digit is 0."
+ },
+ {
+  "ref": "IT p.124 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Consider this statement: Numbers that are divisible by 2 are those that end with '0', '2', '4', '6' or '8'. Do you agree?",
+  "solution": "Every ten is divisible by 2, so only the units digit matters.\nThe units digits divisible by 2 are 0, 2, 4, 6 and 8.\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "IT p.124 Q4",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "What are all the multiples of 2 between 399 and 411?",
+  "solution": "Pick the numbers that end in 0, 2, 4, 6 or 8.\n**Answer:** 400, 402, 404, 406, 408 and 410"
+ },
+ {
+  "ref": "IT p.124 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Find numbers between 330 and 340 that are divisible by 4. Also, find numbers between 1730 and 1740, and 2030 and 2040, that are divisible by 4. What do you observe?",
+  "solution": "Between 330 and 340: 332 and 336\nBetween 1730 and 1740: 1732 and 1736\nBetween 2030 and 2040: 2032 and 2036\n**Answer:** In every case the numbers end in 32 and 36. The last two digits decide whether 4 divides the number."
+ },
+ {
+  "ref": "IT p.124 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "stem": "Is 8536 divisible by 4?",
+  "solution": "\\(8536 = 8500 + 36\\)\n4 divides 100, so it divides 8500.\n\\(36 \\div 4 = 9\\)\n**Answer:** Yes"
+ },
+ {
+  "ref": "IT p.124 Q7 (1)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Consider this statement. Do you agree? Why or why not?",
+  "setLabel": "IT p.124 Q7",
+  "stem": "Only the last two digits matter when deciding if a given number is divisible by 4.",
+  "solution": "100 is divisible by 4, so any number of hundreds is divisible by 4.\nWhat is left is the number made by the last two digits.\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "IT p.124 Q7 (2)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Consider this statement. Do you agree? Why or why not?",
+  "setLabel": "IT p.124 Q7",
+  "stem": "If the number formed by the last two digits is divisible by 4, then the original number is divisible by 4.",
+  "solution": "A number is some hundreds plus its last two digits.\n4 divides the hundreds part. If it also divides the last two digits, it divides the sum.\nFor example, \\(712 = 700 + 12\\), and both parts are multiples of 4.\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "IT p.124 Q7 (3)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Consider this statement. Do you agree? Why or why not?",
+  "setLabel": "IT p.124 Q7",
+  "stem": "If the original number is divisible by 4, then the number formed by the last two digits is divisible by 4.",
+  "solution": "The last two digits are what is left after taking away the hundreds.\nThe whole number and the hundreds part are both multiples of 4.\nThe difference of two multiples of 4 is a multiple of 4.\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "IT p.125 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Can the last two digits of a number be used to check divisibility by 8?",
+  "solution": "Test with two numbers that end in the same two digits.\n16 is divisible by 8: \\(16 = 8 \\times 2\\)\n116 is not: \\(116 = 8 \\times 14 + 4\\)\nBoth end in 16.\n**Answer:** No. The last two digits are not enough for 8."
+ },
+ {
+  "ref": "IT p.125 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Find numbers between 120 and 140 that are divisible by 8. Also find numbers between 1120 and 1140, and 3120 and 3140, that are divisible by 8. What do you observe?",
+  "solution": "Between 120 and 140: 128 and 136\nBetween 1120 and 1140: 1128 and 1136\nBetween 3120 and 3140: 3128 and 3136\n**Answer:** The last three digits are 128 and 136 each time. 1000 is divisible by 8, so the thousands do not change the result."
+ },
+ {
+  "ref": "IT p.125 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Change the last two digits of 8560 so that the resulting number is a multiple of 8.",
+  "solution": "8560 is already a multiple of 8, since \\(560 = 8 \\times 70\\).\nAdd 8 to get another one: \\(8560 + 8 = 8568\\)\nCheck: \\(568 = 8 \\times 71\\)\n**Answer:** 8568 (others such as 8504 or 8536 also work)."
+ },
+ {
+  "ref": "IT p.125 Q4 (1)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Consider this statement. Do you agree? Why or why not?",
+  "setLabel": "IT p.125 Q4",
+  "stem": "Only the last three digits matter when deciding if a given number is divisible by 8.",
+  "solution": "1000 is divisible by 8, so any number of thousands is divisible by 8.\nWhat is left is the number made by the last three digits.\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "IT p.125 Q4 (2)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Consider this statement. Do you agree? Why or why not?",
+  "setLabel": "IT p.125 Q4",
+  "stem": "If the number formed by the last three digits is divisible by 8, then the original number is divisible by 8.",
+  "solution": "A number is some thousands plus its last three digits.\n8 divides the thousands part. If it also divides the last three digits, it divides the sum.\nFor example, \\(5016 = 5000 + 16\\).\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "IT p.125 Q4 (3)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Consider this statement. Do you agree? Why or why not?",
+  "setLabel": "IT p.125 Q4",
+  "stem": "If the original number is divisible by 8, then the number formed by the last three digits is divisible by 8.",
+  "solution": "The last three digits are what is left after taking away the thousands.\nThe whole number and the thousands part are both multiples of 8.\nThe difference of two multiples of 8 is a multiple of 8.\n**Answer:** Yes, I agree."
+ },
+ {
+  "ref": "FiO 5.6 Q1 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Leap years occur in the years that are multiples of 4, except for those years that are evenly divisible by 100 but not 400.",
+  "setLabel": "FiO 5.6 Q1",
+  "stem": "From the year you were born till now, which years were leap years?",
+  "solution": "Pick the multiples of 4 from your birth year up to the present year.\nFor example, take a child born in 2014, counting up to 2026.\n2016, 2020 and 2024 are multiples of 4.\n**Answer:** For a birth year of 2014: 2016, 2020 and 2024. Use your own birth year in the same way."
+ },
+ {
+  "ref": "FiO 5.6 Q1 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Leap years occur in the years that are multiples of 4, except for those years that are evenly divisible by 100 but not 400.",
+  "setLabel": "FiO 5.6 Q1",
+  "stem": "From the year 2024 till 2099, how many leap years are there?",
+  "solution": "The leap years are 2024, 2028, 2032, and so on up to 2096.\nThey go up in steps of 4.\n\\(2096 - 2024 = 72\\)\n\\(72 \\div 4 = 18\\) steps\nNumber of years: \\(18 + 1 = 19\\)\n**Answer:** 19 leap years"
+ },
+ {
+  "ref": "FiO 5.6 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "HARD",
+  "stem": "Find the largest and smallest 4-digit numbers that are divisible by 4 and are also palindromes.",
+  "solution": "A palindrome reads the same both ways. A 4-digit one has the form abba.\n4 divides it when the number made by the last two digits, ba, is a multiple of 4.\nSo a must be even.\nSmallest: take a = 2. The ending is b2. The smallest b is 1, since 12 is a multiple of 4. This gives 2112.\nLargest: take a = 8. The ending is b8. The largest b is 8, since 88 is a multiple of 4. This gives 8888.\n**Answer:** Largest 8888, smallest 2112"
+ },
+ {
+  "ref": "FiO 5.6 Q3 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Is this statement always true, sometimes true or never true? Give examples to support your reasoning.",
+  "setLabel": "FiO 5.6 Q3",
+  "stem": "Sum of two even numbers gives a multiple of 4.",
+  "solution": "Try some examples.\n\\(2 + 6 = 8\\), which is a multiple of 4.\n\\(2 + 4 = 6\\), which is not a multiple of 4.\n**Answer:** Sometimes true"
+ },
+ {
+  "ref": "FiO 5.6 Q3 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "context": "Is this statement always true, sometimes true or never true? Give examples to support your reasoning.",
+  "setLabel": "FiO 5.6 Q3",
+  "stem": "Sum of two odd numbers gives a multiple of 4.",
+  "solution": "Try some examples.\n\\(1 + 3 = 4\\), which is a multiple of 4.\n\\(1 + 5 = 6\\), which is not a multiple of 4.\n**Answer:** Sometimes true"
+ },
+ {
+  "ref": "FiO 5.6 Q4 (a)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Find the remainders obtained when each of the numbers is divided by the given number.",
+  "setLabel": "FiO 5.6 Q4",
+  "stem": "Divide by 10: 78, 99, 173, 572, 980, 1111, 2345.",
+  "solution": "The remainder on dividing by 10 is the last digit.\n\n| Number | 78 | 99 | 173 | 572 | 980 | 1111 | 2345 |\n|---|---|---|---|---|---|---|---|\n| Remainder | 8 | 9 | 3 | 2 | 0 | 1 | 5 |\n\n**Answer:** 8, 9, 3, 2, 0, 1, 5"
+ },
+ {
+  "ref": "FiO 5.6 Q4 (b)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Find the remainders obtained when each of the numbers is divided by the given number.",
+  "setLabel": "FiO 5.6 Q4",
+  "stem": "Divide by 5: 78, 99, 173, 572, 980, 1111, 2345.",
+  "solution": "The remainder on dividing by 5 depends only on the last digit. Take away 5 from the last digit if it is 5 or more.\n\n| Number | 78 | 99 | 173 | 572 | 980 | 1111 | 2345 |\n|---|---|---|---|---|---|---|---|\n| Remainder | 3 | 4 | 3 | 2 | 0 | 1 | 0 |\n\n**Answer:** 3, 4, 3, 2, 0, 1, 0"
+ },
+ {
+  "ref": "FiO 5.6 Q4 (c)",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "EASY",
+  "context": "Find the remainders obtained when each of the numbers is divided by the given number.",
+  "setLabel": "FiO 5.6 Q4",
+  "stem": "Divide by 2: 78, 99, 173, 572, 980, 1111, 2345.",
+  "solution": "An even number leaves remainder 0 and an odd number leaves remainder 1.\n\n| Number | 78 | 99 | 173 | 572 | 980 | 1111 | 2345 |\n|---|---|---|---|---|---|---|---|\n| Remainder | 0 | 1 | 1 | 0 | 0 | 1 | 1 |\n\n**Answer:** 0, 1, 1, 0, 0, 1, 1"
+ },
+ {
+  "ref": "FiO 5.6 Q5",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "HARD",
+  "stem": "The teacher asked if 14560 is divisible by all of 2, 4, 5, 8 and 10. Guna checked for divisibility of 14560 by only two of these numbers and then declared that it was also divisible by all of them. What could those two numbers be?",
+  "solution": "A number divisible by 8 is also divisible by 4 and by 2.\nA number divisible by 10 is also divisible by 5 and by 2.\nSo checking 8 and 10 covers all five.\nChecking 8 and 5 also works: the number is then divisible by 2 and 5, so it is divisible by 10.\n**Answer:** 8 and 10, or 8 and 5"
+ },
+ {
+  "ref": "FiO 5.6 Q6",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Divisibility Tests",
+  "difficulty": "MODERATE",
+  "stem": "Which of the following numbers are divisible by all of 2, 4, 5, 8 and 10: 572, 2352, 5600, 6000, 77622160?",
+  "solution": "A number divisible by 8 and by 10 is divisible by all five. So check that it ends in 0 and that 8 divides its last three digits.\n572 and 2352 do not end in 0.\n5600: \\(600 = 8 \\times 75\\). Yes.\n6000: the last three digits are 000. Yes.\n77622160: \\(160 = 8 \\times 20\\). Yes.\n**Answer:** 5600, 6000 and 77622160"
+ },
+ {
+  "ref": "FiO 5.6 Q7",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Prime Factorisation",
+  "difficulty": "MODERATE",
+  "stem": "Write two numbers whose product is 10000. The two numbers should not have 0 as the units digit.",
+  "solution": "\\(10000 = 2 \\times 2 \\times 2 \\times 2 \\times 5 \\times 5 \\times 5 \\times 5\\)\nA units digit 0 comes when a number has both 2 and 5 as factors.\nSo put all the 2s in one number and all the 5s in the other.\n\\(2 \\times 2 \\times 2 \\times 2 = 16\\)\n\\(5 \\times 5 \\times 5 \\times 5 = 625\\)\n**Answer:** 16 and 625"
+ },
+ {
+  "ref": "IT p.127 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Number Puzzles",
+  "difficulty": "MODERATE",
+  "stem": "Below are some boxes with four numbers in each box. Within each box try to say how each number is special compared to the rest.\n\n| Box | Numbers |\n|---|---|\n| 1 | 5, 7, 12, 35 |\n| 2 | 3, 8, 11, 24 |\n| 3 | 27, 3, 123, 31 |\n| 4 | 17, 27, 44, 65 |",
+  "solution": "Many reasons are possible. Here is one for each number.\n\n**Box 1**\n- 5 is the smallest number.\n- 7 is the only one that leaves remainder 1 when divided by 3.\n- 12 is the only even number.\n- 35 is the only multiple of both 5 and 7.\n\n**Box 2**\n- 3 is the only one-digit prime.\n- 8 is the only one that is \\(2 \\times 2 \\times 2\\).\n- 11 is the only two-digit prime.\n- 24 is the only multiple of 6.\n\n**Box 3**\n- 27 is the only one that is \\(3 \\times 3 \\times 3\\).\n- 3 is the only one-digit number.\n- 123 is the only three-digit number.\n- 31 is the only one that is not a multiple of 3.\n\n**Box 4**\n- 17 is the only prime.\n- 27 is the only multiple of 3.\n- 44 is the only even number.\n- 65 is the only multiple of 5."
+ },
+ {
+  "ref": "IT p.127 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Number Puzzles",
+  "difficulty": "HARD",
+  "context": "Fill the grid with prime numbers only so that the product of each row is the number to the right of the row and the product of each column is the number below the column.",
+  "stem": "Solve the prime puzzle.\n\n| Column 1 | Column 2 | Column 3 | Row product |\n|---|---|---|---|\n|  |  |  | 105 |\n|  |  |  | 20 |\n|  |  |  | 30 |\n| 28 | 125 | 18 | Column product |",
+  "solution": "Write each product as primes. A row and a column can only use primes from their own product.\nRow 1: \\(105 = 3 \\times 5 \\times 7\\)\nRow 2: \\(20 = 2 \\times 2 \\times 5\\)\nRow 3: \\(30 = 2 \\times 3 \\times 5\\)\nColumn 1: \\(28 = 2 \\times 2 \\times 7\\)\nColumn 2: \\(125 = 5 \\times 5 \\times 5\\)\nColumn 3: \\(18 = 2 \\times 3 \\times 3\\)\nThe column product 125 is \\(5 \\times 5 \\times 5\\), so column 2 is all 5s.\nPlace the other primes so that every row and column is used up exactly.\n**Answer:**\n\n| Column 1 | Column 2 | Column 3 | Row product |\n|---|---|---|---|\n| 7 | 5 | 3 | 105 |\n| 2 | 5 | 2 | 20 |\n| 2 | 5 | 3 | 30 |\n| 28 | 125 | 18 | Column product |"
+ },
+ {
+  "ref": "IT p.127 Q3",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Number Puzzles",
+  "difficulty": "HARD",
+  "context": "Fill the grid with prime numbers only so that the product of each row is the number to the right of the row and the product of each column is the number below the column.",
+  "stem": "Solve the prime puzzle.\n\n| Column 1 | Column 2 | Column 3 | Row product |\n|---|---|---|---|\n|  |  |  | 8 |\n|  |  |  | 105 |\n|  |  |  | 70 |\n| 30 | 70 | 28 | Column product |",
+  "solution": "Write each product as primes. A row and a column can only use primes from their own product.\nRow 1: \\(8 = 2 \\times 2 \\times 2\\)\nRow 2: \\(105 = 3 \\times 5 \\times 7\\)\nRow 3: \\(70 = 2 \\times 5 \\times 7\\)\nColumn 1: \\(30 = 2 \\times 3 \\times 5\\)\nColumn 2: \\(70 = 2 \\times 5 \\times 7\\)\nColumn 3: \\(28 = 2 \\times 2 \\times 7\\)\nThe row product 8 is \\(2 \\times 2 \\times 2\\), so row 1 is all 2s.\nPlace the other primes so that every row and column is used up exactly.\n**Answer:**\n\n| Column 1 | Column 2 | Column 3 | Row product |\n|---|---|---|---|\n| 2 | 2 | 2 | 8 |\n| 3 | 5 | 7 | 105 |\n| 5 | 7 | 2 | 70 |\n| 30 | 70 | 28 | Column product |"
+ },
+ {
+  "ref": "IT p.128 Q1",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Number Puzzles",
+  "difficulty": "HARD",
+  "context": "Fill the grid with prime numbers only so that the product of each row is the number to the right of the row and the product of each column is the number below the column.",
+  "stem": "Solve the prime puzzle.\n\n| Column 1 | Column 2 | Column 3 | Row product |\n|---|---|---|---|\n|  |  |  | 63 |\n|  |  |  | 27 |\n|  |  |  | 190 |\n| 45 | 42 | 171 | Column product |",
+  "solution": "Write each product as primes. A row and a column can only use primes from their own product.\nRow 1: \\(63 = 3 \\times 3 \\times 7\\)\nRow 2: \\(27 = 3 \\times 3 \\times 3\\)\nRow 3: \\(190 = 2 \\times 5 \\times 19\\)\nColumn 1: \\(45 = 3 \\times 3 \\times 5\\)\nColumn 2: \\(42 = 2 \\times 3 \\times 7\\)\nColumn 3: \\(171 = 3 \\times 3 \\times 19\\)\nThe row product 27 is \\(3 \\times 3 \\times 3\\), so row 2 is all 3s.\nPlace the other primes so that every row and column is used up exactly.\n**Answer:**\n\n| Column 1 | Column 2 | Column 3 | Row product |\n|---|---|---|---|\n| 3 | 7 | 3 | 63 |\n| 3 | 3 | 3 | 27 |\n| 5 | 2 | 19 | 190 |\n| 45 | 42 | 171 | Column product |"
+ },
+ {
+  "ref": "IT p.128 Q2",
+  "bucket": "exercise-subjective",
+  "format": "subjective",
+  "subtopic": "Number Puzzles",
+  "difficulty": "HARD",
+  "context": "Fill the grid with prime numbers only so that the product of each row is the number to the right of the row and the product of each column is the number below the column.",
+  "stem": "Solve the prime puzzle.\n\n| Column 1 | Column 2 | Column 3 | Row product |\n|---|---|---|---|\n|  |  |  | 343 |\n|  |  |  | 66 |\n|  |  |  | 44 |\n| 28 | 154 | 231 | Column product |",
+  "solution": "Write each product as primes. A row and a column can only use primes from their own product.\nRow 1: \\(343 = 7 \\times 7 \\times 7\\)\nRow 2: \\(66 = 2 \\times 3 \\times 11\\)\nRow 3: \\(44 = 2 \\times 2 \\times 11\\)\nColumn 1: \\(28 = 2 \\times 2 \\times 7\\)\nColumn 2: \\(154 = 2 \\times 7 \\times 11\\)\nColumn 3: \\(231 = 3 \\times 7 \\times 11\\)\nThe row product 343 is \\(7 \\times 7 \\times 7\\), so row 1 is all 7s.\nPlace the other primes so that every row and column is used up exactly.\n**Answer:**\n\n| Column 1 | Column 2 | Column 3 | Row product |\n|---|---|---|---|\n| 7 | 7 | 7 | 343 |\n| 2 | 11 | 3 | 66 |\n| 2 | 2 | 11 | 44 |\n| 28 | 154 | 231 | Column product |"
+ }
+]
