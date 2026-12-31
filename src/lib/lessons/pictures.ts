@@ -92,6 +92,13 @@ export function bars(...rows: [string, Part[]][]): BarsPicture {
 export const equalParts = (...rows: [string, number, string][]): BarsPicture =>
   bars(...rows.map(([name, n, one]): [string, Part[]] => [name, Array.from({ length: n }, (): Part => [1, one])]));
 
+/** Intervals repeated side by side on one scale, until they all end together. */
+export function beats(total: number, ...every: number[]): BarsPicture {
+  const odd = every.find((n) => total % n !== 0);
+  if (odd) throw new Error(`${odd} does not go into ${total}`);
+  return bars(...every.map((n): [string, Part[]] => [`every ${n}`, Array.from({ length: total / n }, (): Part => [n, ""])]));
+}
+
 export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 /** A cost under its selling price: the gain on the end, or the loss as an empty box. */

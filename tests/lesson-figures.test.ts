@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { areas, balls, clock, columns, cross, figure, grid, level, line, pie, poly, squares, tank, venn, words } from "@/lib/lessons/figures";
-import { equalParts, labelsThatDoNotFit, pictureAlt, sale } from "@/lib/lessons/pictures";
+import { areas, balls, clock, columns, cross, figure, grid, level, line, numberLine, numbers, pie, poly, ring, squareCut, squares, tank, tiles, tree, venn, words } from "@/lib/lessons/figures";
+import { beats, equalParts, labelsThatDoNotFit, pictureAlt, sale } from "@/lib/lessons/pictures";
 
 /** Pictures that are not a road or a bar: drawn from shapes that appear one after another. */
 describe("a figure", () => {
@@ -55,6 +55,39 @@ describe("a figure", () => {
     expect(pictureAlt(c)).toBe("The alligation cross. cheap ₹14, dear ₹20, mean ₹16.5: 3.5 parts of cheap to 2.5 parts of dear.");
     expect(labelsThatDoNotFit(c)).toEqual([]);
   });
+  it("splits a number down to its primes", () => {
+    const t = tree(360);
+    expect(pictureAlt(t)).toBe("A factor tree: 360 = 2 × 2 × 2 × 3 × 3 × 5.");
+    expect(labelsThatDoNotFit(t)).toEqual([]);
+    expect(labelsThatDoNotFit(tree(720))).toEqual([]);
+  });
+  it("rounds a repeating list into a ring", () => {
+    const c = ring(["3", "4", "2", "1"], "powers of 3 on 5");
+    expect(c.shapes.filter((s) => s.type === "circle")).toHaveLength(4);
+    expect(pictureAlt(c)).toBe("A ring that repeats, powers of 3 on 5: 3, 4, 2, 1, then 3 again.");
+    expect(labelsThatDoNotFit(c)).toEqual([]);
+  });
+  it("lays out numbers in boxes and marks those asked for", () => {
+    const n = numbers(["1", "2", "3", "4"], (x) => Number(x) % 2 === 0);
+    expect(n.shapes.filter((x) => x.type === "poly" && x.fill !== undefined)).toHaveLength(2);
+    expect(pictureAlt(n)).toBe("Numbers in boxes: 1, 2, 3, 4. Marked: 2, 4.");
+  });
+  it("marks values on a number line to scale", () => {
+    const n = numberLine(0, 20, [5, "5"], [10, "10"], [20, "20"]);
+    const at = (text: string) => n.shapes.flatMap((s) => (s.type === "words" && s.text === text ? [s.x] : []))[0];
+    expect((at("20") - at("10")) / (at("10") - at("5"))).toBeCloseTo(2);
+  });
+  it("covers a floor with the square tiles it is given", () => {
+    const t = tiles(12, 8, 4);
+    expect(t.shapes.filter((s) => s.type === "poly")).toHaveLength(6);
+    expect(pictureAlt(t)).toBe("A floor 12 by 8 covered by 6 square tiles of side 4.");
+    expect(() => tiles(12, 8, 5)).toThrow();
+  });
+  it("cuts a square into a squared, two of ab, and b squared, or takes the small square away", () => {
+    expect(squareCut(8, 2, "sum").shapes.filter((s) => s.type === "poly")).toHaveLength(4);
+    expect(pictureAlt(squareCut(256, 144, "difference"))).toBe("A square of side 256 with a square of side 144 cut from its corner.");
+    expect(labelsThatDoNotFit(squareCut(8.7, 1.3, "sum"))).toEqual([]);
+  });
   it("draws the average as a level line at the right height", () => {
     const p = level([["A", 10], ["B", 30], ["C", 20]]);
     const tall = p.shapes.flatMap((s) => (s.type === "poly" ? [Math.abs(s.at[0][1] - s.at[2][1])] : []));
@@ -71,6 +104,11 @@ describe("a figure", () => {
 
   it("writes a ratio as rows of equal parts", () => {
     expect(equalParts(["a", 2, "5"], ["b", 3, "5"]).rows.map((r) => r.parts.map((x) => x.label))).toEqual([["5", "5"], ["5", "5", "5"]]);
+  });
+  it("repeats each interval until all of them meet", () => {
+    const b = beats(12, 4, 6);
+    expect(b.rows.map((r) => [r.name, r.parts.length, r.parts.reduce((s, x) => s + x.size, 0)])).toEqual([["every 4", 3, 12], ["every 6", 2, 12]]);
+    expect(() => beats(12, 5)).toThrow();
   });
   it("draws the balls it is given, by name", () => {
     expect(pictureAlt(balls(["red", 3], ["blue", 2]))).toBe("3 red, 2 blue.");
