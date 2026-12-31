@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { DIAL_WORDS, LABEL_SIZE, PICTURE_WIDTH, PLAY_SECONDS, ROAD_LEFT, ROAD_RIGHT, barScale, barTiming, drives, moverTiming, pictureAlt, shapeDelay, type Drive } from "@/lib/lessons/pictures";
-import type { BarsPicture, DialPicture, FigurePicture, LessonPicture as Picture, MotionPicture, RoadPicture, Shape } from "@/lib/lessons/types";
+import type { Paint, BarsPicture, DialPicture, FigurePicture, LessonPicture as Picture, MotionPicture, RoadPicture, Shape } from "@/lib/lessons/types";
 import { cn } from "@/lib/utils";
 
 const TEXT = { textAnchor: "middle", fontSize: LABEL_SIZE, fill: "currentColor" } as const;
@@ -292,6 +292,8 @@ function Dial({ picture: p }: { picture: DialPicture }) {
 }
 
 const SHADES = ["fill-brand/30", "fill-result-seen/30", "fill-foreground/20"];
+/** A ball called red is red, in both themes. */
+const PAINT: Record<Paint, string> = { red: "#ef4444", blue: "#3b82f6", green: "#22c55e", yellow: "#facc15", white: "#ffffff", black: "#1f2937", purple: "#a855f7", pink: "#f472b6", orange: "#fb923c" };
 
 /** Shapes come in by step, so the class sees the picture built in the order it is explained. */
 function Figure({ picture: p }: { picture: FigurePicture }) {
@@ -323,7 +325,8 @@ function Drawn({ shape: s }: { shape: Shape }) {
     );
   }
   const look = {
-    className: s.fill === undefined ? "fill-none" : SHADES[s.fill % SHADES.length],
+    className: s.fill === undefined ? "fill-none" : typeof s.fill === "number" ? SHADES[s.fill % SHADES.length] : undefined,
+    fill: typeof s.fill === "string" ? PAINT[s.fill] : undefined,
     stroke: "currentColor",
     strokeOpacity: 0.7,
     strokeWidth: 2.5,

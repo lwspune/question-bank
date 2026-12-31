@@ -3,10 +3,10 @@
  * their numbers that come in one after another. `figure` takes any shapes; the
  * rest build the usual ones. Units are the drawing's own (PICTURE_WIDTH wide).
  */
-import type { DialPicture, FigurePicture, Shape } from "./types";
+import type { DialPicture, FigurePicture, Paint, Shape } from "./types";
 
 type Point = [number, number];
-type Look = { fill?: number; step?: number; dashed?: boolean };
+type Look = { fill?: number | Paint; step?: number; dashed?: boolean };
 type Counted = [name: string, count: number];
 
 export const figure = (alt: string, height: number, ...shapes: (Shape | Shape[])[]): FigurePicture => ({ kind: "figure", alt, height, shapes: shapes.flat() });
@@ -207,7 +207,7 @@ export function ring(beads: string[], says: string): FigurePicture {
 
 /** Numbers (or digits) in boxes, row by row, with some of them marked. */
 export function numbers(list: string[], mark: (value: string, at: number) => boolean = () => false, across = 10): FigurePicture {
-  const wide = Math.min(56, 552 / Math.min(across, list.length));
+  const wide = Math.min(Math.max(56, 18 * Math.max(...list.map((v) => v.length)) + 10), 552 / Math.min(across, list.length));
   const tall = list.length > 30 ? 23 : 36;
   const marked = list.filter(mark);
   return figure(
@@ -291,6 +291,115 @@ export function nest(...inside: string[]): FigurePicture {
   );
 }
 
+/** A box seen from the front corner, to scale; `cut` marks the unit cubes in it. */
+export function cuboid(l: number, b: number, h: number, says: [across: string, back: string, up: string] = [`${l}`, `${b}`, `${h}`], cut = false): FigurePicture {
+  const [lean, rise] = [0.45, 0.35];
+  const left = says[2].length * 13 + 14;
+  const k = Math.min((500 - left - says[1].length * 13) / (l + lean * b), 176 / (h + rise * b));
+  const at = (x: number, y: number, z: number): Point => [left + k * (x + lean * y), 188 - k * (z + rise * y)];
+  const cuts = (n: number) => (cut ? Array.from({ length: n - 1 }, (_, i) => i + 1) : []);
+  const [mx, my] = at(l, b / 2, 0);
+  return figure(
+    `A box ${says[0]} across, ${says[1]} back and ${says[2]} up${cut ? `, cut into ${l * b * h} unit cubes` : ""}.`,
+    214,
+    poly([at(0, 0, 0), at(l, 0, 0), at(l, 0, h), at(0, 0, h)], { fill: 0, step: 1 }),
+    poly([at(0, 0, h), at(l, 0, h), at(l, b, h), at(0, b, h)], { fill: 1, step: 2 }),
+    poly([at(l, 0, 0), at(l, b, 0), at(l, b, h), at(l, 0, h)], { fill: 2, step: 3 }),
+    cuts(l).flatMap((x) => [line(at(x, 0, 0), at(x, 0, h), { step: 4 }), line(at(x, 0, h), at(x, b, h), { step: 4 })]),
+    cuts(b).flatMap((y) => [line(at(0, y, h), at(l, y, h), { step: 4 }), line(at(l, y, 0), at(l, y, h), { step: 4 })]),
+    cuts(h).flatMap((z) => [line(at(0, 0, z), at(l, 0, z), { step: 4 }), line(at(l, 0, z), at(l, b, z), { step: 4 })]),
+    words(at(l / 2, 0, 0)[0], 202, says[0], { step: 1 }),
+    words(left - 8, (at(0, 0, 0)[1] + at(0, 0, h)[1]) / 2, says[2], { side: "end", step: 1 }),
+    words(mx + 12, my + 8, says[1], { side: "start", step: 3 }),
+  );
+}
+
+/** A square of area n × n × a: the root of its area is n roots of a. */
+export function rootCut(n: number, a: number): FigurePicture {
+  const cell = 180 / n;
+  const whole = n * n * a;
+  return figure(
+    `A square of area ${whole} cut into ${n * n} small squares of area ${a}. Its side is ${n} small sides, so √${whole} = ${n}√${a}.`,
+    206,
+    box(4, 4, 180, 180, { step: 1 }),
+    Array.from({ length: n * n }, (_, i) => box(4 + (i % n) * cell, 4 + Math.floor(i / n) * cell, cell, cell, { fill: (i + Math.floor(i / n) * (n % 2 ? 0 : 1)) % 2, step: 2 })),
+    words(204, 40, `area ${whole}`, { side: "start", bold: true, step: 1 }),
+    words(204, 78, `${n * n} squares of ${a}`, { side: "start", step: 2 }),
+    words(204, 116, `side = ${n} × √${a}`, { side: "start", step: 3 }),
+  );
+}
+
+
+/** One clock face with its two hands, at turns of the dial. */
+const face = (x: number, y: number, r: number, hour: number, minute: number, numbered: boolean): Shape[] => {
+  const at = (turn: number, far: number): Point => [x + r * far * Math.sin(turn * 2 * Math.PI), y - r * far * Math.cos(turn * 2 * Math.PI)];
+  return [
+    circle(x, y, r),
+    ...Array.from({ length: 12 }, (_, i) => (numbered ? words(...at(i / 12, 0.82), `${i || 12}`) : line(at(i / 12, 0.88), at(i / 12, 1)))),
+    line([x, y], at(hour, 0.45), { step: 1 }),
+    line([x, y], at(minute, numbered ? 0.66 : 0.8), { step: 1 }),
+  ];
+};
+
+/** The time on a clock with the smaller angle between its hands shaded, or the long way round. */
+export function angleAt(h: number, m: number, way: "small" | "reflex" = "small"): FigurePicture {
+  const [hour, minute] = [((h % 12) + m / 60) / 12, m / 60];
+  const gap = Math.abs(hour - minute);
+  const small = Math.min(gap, 1 - gap);
+  const [first, second] = gap <= 0.5 === (way === "small") ? [Math.min(hour, minute), Math.max(hour, minute)] : [Math.max(hour, minute), Math.min(hour, minute) + 1];
+  const degrees = +((way === "small" ? small : 1 - small) * 360).toFixed(2);
+  return figure(
+    `A clock at ${h}:${`${m}`.padStart(2, "0")}. The ${way === "small" ? "" : "larger "}angle between the hands is ${degrees}°.`,
+    232,
+    sector(116, 116, 46, first, second, { fill: 1, step: 2 }),
+    face(116, 116, 112, hour, minute, true),
+    words(260, 84, `hour hand ${+(hour * 360).toFixed(2)}°`, { side: "start", step: 1 }),
+    words(260, 116, `minute hand ${m * 6}°`, { side: "start", step: 1 }),
+    words(260, 148, `angle ${degrees}°`, { side: "start", bold: true, step: 2 }),
+  );
+}
+
+/** A clock without numbers and what a mirror beside it shows. */
+export function mirror(h: number, m: number): FigurePicture {
+  const [hour, minute] = [((h % 12) + m / 60) / 12, m / 60];
+  const image = (720 - ((h % 12) * 60 + m)) % 720;
+  const say = (t: number) => `${Math.floor(t / 60) || 12}:${`${t % 60}`.padStart(2, "0")}`;
+  return figure(
+    `A clock at ${say((h % 12) * 60 + m)} and its mirror image, ${say(image)}.`,
+    246,
+    face(110, 106, 100, hour, minute, false),
+    line([280, 4], [280, 208], { dashed: true, step: 2 }),
+    face(450, 106, 100, -hour, -minute, false).map((s) => ({ ...s, step: 3 })),
+    words(110, 230, `clock ${say((h % 12) * 60 + m)}`, { bold: true }),
+    words(450, 230, `mirror ${say(image)}`, { bold: true, step: 3 }),
+  );
+}
+
+type Branch = [name: string, chance: string, then: [name: string, chance: string][]];
+/** Two draws as branches: each first result with its chance, then what can follow it. `mark` picks the ways that count. */
+export function branches(list: Branch[], mark: (first: string, second: string) => boolean = () => false): FigurePicture {
+  const row = 48;
+  const height = row * list.reduce((n, [, , then]) => n + then.length, 0) + 8;
+  let done = 0;
+  return figure(
+    `Two steps: ${list.map(([a, p, then]) => `${a} ${p}, then ${then.map(([b, q]) => `${b} ${q}`).join(" or ")}`).join("; ")}.`,
+    height,
+    list.flatMap(([a, p, then], i) => {
+      const y = 4 + row * (done + then.length / 2);
+      const ends = then.map((_, k) => 4 + row * (done + k + 0.5));
+      done += then.length;
+      return [
+        line([8, height / 2], [120, y], { step: 1 }),
+        words(128, y, `${a} ${p}`, { side: "start", bold: true, step: 1 }),
+        ...then.flatMap(([b, q], k) => [
+          line([270, y], [350, ends[k]], { step: 2 }),
+          ...(mark(a, b) ? [box(354, ends[k] - 18, 200, 36, { fill: i, step: 3 })] : []),
+          words(364, ends[k], `${b} ${q}`, { side: "start", bold: mark(a, b), step: 2 }),
+        ]),
+      ];
+    }),
+  );
+}
 /** Single values as columns, and their average as a dashed level line across them: [name, value]. */
 export function level(values: Counted[], says?: string): FigurePicture {
   const [ground, room, right] = [196, 160, 446];
@@ -338,8 +447,8 @@ export function venn([a, onlyA]: Counted, both: number, [b, onlyB]: Counted, nei
 /** A table of small squares (two dice, two coins), the ones asked for shaded. `shade` gets the column and the row, from 0. */
 export function squares(o: { across: string[]; down: string[]; shade?: (a: number, d: number) => boolean; inside?: (a: number, d: number) => string; note?: string }): FigurePicture {
   const height = Math.min(34, 180 / o.down.length);
-  const width = Math.min(o.inside ? 90 : 46, 420 / o.across.length);
-  const left = 12 + Math.max(...o.down.map((t) => t.length)) * 13;
+  const left = 12 + Math.max(...o.down.map((t) => t.length)) * 15;
+  const width = Math.min(o.inside ? 90 : 46, 420 / o.across.length, (556 - left) / o.across.length);
   const count = o.across.reduce((sum, _, a) => sum + o.down.filter((__, d) => o.shade?.(a, d)).length, 0);
   return figure(
     `A table of ${o.across.length} by ${o.down.length} squares${count ? `, ${count} of them shaded` : ""}${o.note ? `. ${o.note}` : ""}.`,
@@ -356,16 +465,19 @@ export function squares(o: { across: string[]; down: string[]; shade?: (a: numbe
   );
 }
 
-/** Balls, coins or people in rows by kind: [name, how many]. */
+const PAINTS: string[] = ["red", "blue", "green", "yellow", "white", "black", "purple", "pink", "orange"] satisfies Paint[];
+const paintOf = (name: string): Paint | undefined => (PAINTS.includes(name) ? (name as Paint) : undefined);
+
+/** Balls, coins or people in rows by kind: [name, how many]. Balls named by a colour have that colour. */
 export function balls(...kinds: Counted[]): FigurePicture {
-  const left = 14 + Math.max(...kinds.map(([name]) => name.length)) * 13;
+  const left = 14 + Math.max(...kinds.map(([name]) => name.length)) * 15;
   const gap = Math.min(40, (548 - left) / Math.max(...kinds.map(([, n]) => n)));
   return figure(
     `${kinds.map(([name, n]) => `${n} ${name}`).join(", ")}.`,
     kinds.length * 46 + 4,
     kinds.flatMap(([name, n], k) => [
       words(2, 25 + k * 46, name, { side: "start", bold: true }),
-      ...Array.from({ length: n }, (_, i) => circle(left + (i + 0.5) * gap, 25 + k * 46, gap * 0.4, { fill: k, step: k + 1 })),
+      ...Array.from({ length: n }, (_, i) => circle(left + (i + 0.5) * gap, 25 + k * 46, gap * 0.4, { fill: paintOf(name) ?? k, step: k + 1 })),
     ]),
   );
 }
