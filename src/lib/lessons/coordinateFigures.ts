@@ -52,33 +52,34 @@ const round = ([x, y]: Point): Spot[] => [
 type Stroke = { a: Point; b: Point; weight: number };
 
 /** The edges a name should keep off: a drawn line counts ten times a dashed one. */
-const strokesOf = (s: Shape): Stroke[] => {
+const strokesOf = (s: Shape): Stroke[][] => {
   if (s.type === "circle") {
     if (s.r < 12) return [];
     const at = (i: number): Point => [s.x + s.r * Math.cos((i * Math.PI) / 24), s.y + s.r * Math.sin((i * Math.PI) / 24)];
-    return Array.from({ length: 48 }, (_, i) => ({ a: at(i), b: at(i + 1), weight: 10 }));
+    return [Array.from({ length: 48 }, (_, i) => ({ a: at(i), b: at(i + 1), weight: s.dashed ? 1 : 10 }))];
   }
   if (s.type !== "line" && s.type !== "poly") return [];
   const points = s.type === "poly" ? [...s.at, s.at[0]] : s.at;
   const weight = "dashed" in s && s.dashed ? 1 : 10;
-  return points.slice(1).map((b, i) => ({ a: points[i], b, weight }));
+  return [points.slice(1).map((b, i) => ({ a: points[i], b, weight }))];
 };
 
-/** What a name written at this spot would sit on. */
-const crossings = (x: number, y: number, side: Side, text: string, strokes: Stroke[]) => {
+/** What a name written at this spot would sit on, each shape counted once. */
+const crossings = (x: number, y: number, side: Side, text: string, drawn: Stroke[][]) => {
   const width = text.length * 11.5;
   const left = side === "start" ? x : side === "end" ? x - width : x - width / 2;
-  return strokes.reduce((sum, { a, b, weight }) => {
+  const hits = ({ a, b }: Stroke) => {
     // Clip the segment to the box of the letters (Liang-Barsky).
     const d = [b[0] - a[0], b[1] - a[1]];
     let [from, to] = [0, 1];
     for (const [p, q] of [[-d[0], a[0] - left], [d[0], left + width - a[0]], [-d[1], a[1] - (y - 10)], [d[1], y + 11 - a[1]]]) {
-      if (p === 0 && q < 0) return sum;
+      if (p === 0 && q < 0) return false;
       if (p < 0) from = Math.max(from, q / p);
       if (p > 0) to = Math.min(to, q / p);
     }
-    return from <= to ? sum + weight : sum;
-  }, 0);
+    return from <= to;
+  };
+  return drawn.reduce((sum, shape) => sum + (shape.some(hits) ? shape[0].weight : 0), 0);
 };
 
 /** A point, with its name beside it. */
