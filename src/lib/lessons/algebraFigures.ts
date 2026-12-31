@@ -77,7 +77,7 @@ export function parabola(a: number, b: number, c: number, { from, to, says }: { 
     Math.max(230, axis + 36),
     line([10, axis], [550, axis]),
     line([at(xs[0]), up(value(xs[0]))], [at(xs[1]), up(value(xs[1]))], { step: 1 }),
-    { type: "line", at: xs.map((x): Point => [at(x), up(value(x))]), step: 1 },
+    { type: "line", at: xs.map((x): Point => [at(x), up(value(x))]), step: 1, ink: 0 },
     seen.map((r) => circle(at(r), axis, 7, { fill: 1, step: 2 })),
     seen.map((r, i) => words(at(r) + (seen.length === 1 ? 0 : i ? 14 : -14), axis + under, names[i], { side: seen.length === 1 ? "middle" : i ? "start" : "end", bold: true, step: 2 })),
   );
@@ -97,7 +97,7 @@ export function polyCurve(coefficients: number[], roots: number[], { from, to }:
     `The curve of a polynomial. It meets the number line at ${roots.map(show).join(", ")}.`,
     Math.max(230, axis + 36),
     line([10, axis], [550, axis]),
-    { type: "line", at: xs.map((x): Point => [at(x), up(value(x))]), step: 1 },
+    { type: "line", at: xs.map((x): Point => [at(x), up(value(x))]), step: 1, ink: 0 },
     roots.map((r) => circle(at(r), axis, 7, { fill: 1, step: 2 })),
     roots.map((r) => words(at(r), axis + 20, show(r), { bold: true, step: 2 })),
   );

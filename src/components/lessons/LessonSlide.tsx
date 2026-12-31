@@ -106,7 +106,7 @@ function Question({
       <BlockText text={tight(q.text)} />
       {q.imageUrl && <Diagram url={q.imageUrl} supabaseUrl={supabaseUrl} tall="max-h-[30vh]" />}
       <Beside slide={slide} shown={shown}>
-        <ul className={cn("mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2", slide.picture && q.options.some((o) => longOption(o.text)) && "lg:grid-cols-1")}>
+        <ul className={cn("mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2", slide.picture && (q.options.some((o) => longOption(o.text)) ? "lg:grid-cols-1" : "lg:grid-cols-[auto_auto] lg:justify-start"))}>
           {options.map((o) => {
             const right = shown > 0 && o.label === q.answer?.correctLabel;
             return (
@@ -118,7 +118,8 @@ function Question({
                 )}
               >
                 <span className="shrink-0 font-sans font-semibold">({o.label.toLowerCase()})</span>
-                <span className="min-w-0">
+                {/* Never narrower than its longest formula, or the tick would sit on it. */}
+                <span>
                   <KatexRenderer text={o.text} />
                 </span>
                 {right && <Check className="mt-[0.2em] h-[1em] w-[1em] shrink-0 text-result-right" aria-label="Right answer" />}
@@ -298,7 +299,12 @@ export default function LessonSlide({
               <KatexRenderer text={slide.right} />
             </p>
           )}
-          {slide.picture && pictureOpen(slide, shown) && <LessonPicture picture={slide.picture} />}
+          {slide.picture && pictureOpen(slide, shown) && (
+            // A tall picture would push the title off the board.
+            <div className={cn("height" in slide.picture && slide.picture.height > 240 && "lg:max-w-md")}>
+              <LessonPicture picture={slide.picture} />
+            </div>
+          )}
         </>
       );
     case "recap":

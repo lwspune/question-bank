@@ -6,7 +6,7 @@
 import type { DialPicture, FigurePicture, Paint, Shape } from "./types";
 
 type Point = [number, number];
-type Look = { fill?: number | Paint; step?: number; dashed?: boolean };
+type Look = { fill?: number | Paint; step?: number; dashed?: boolean; ink?: number };
 type Counted = [name: string, count: number];
 
 export const figure = (alt: string, height: number, ...shapes: (Shape | Shape[])[]): FigurePicture => ({ kind: "figure", alt, height, shapes: shapes.flat() });

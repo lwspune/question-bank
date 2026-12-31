@@ -60,10 +60,10 @@ const place = (n: number) => {
 };
 
 /** What happened, never what will: the counts jump too much from paper to paper to promise the next one. */
-export function historyPoints(h: ChapterHistory): string[] {
+export function historyPoints(h: ChapterHistory, size = 100): string[] {
   const [low, high] = h.usual;
   return [
-    h.rare ? `${h.total} questions in ${h.papers} papers. Each paper has 100.` : `About ${h.average} of the 100 questions in a paper.`,
+    h.rare ? `${h.total} questions in ${h.papers} papers. Each paper has ${size}.` : `About ${h.average} of the ${size} questions in a paper.`,
     h.rank === 1 ? `The most asked of ${h.of} chapters.` : `${place(h.rank)} of ${h.of} chapters by number of questions.`,
     h.fewest === h.most
       ? `${h.most} questions in every paper.`

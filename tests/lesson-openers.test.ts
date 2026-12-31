@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CHAPTER_MATRIX, PAPERS } from "@/app/guide/cds-maths/_data/matrix.generated";
+import { EXAM_MATRIX, EXAM_MATRIX_PAPERS } from "@/app/guide/nda-maths/_data/trends";
 import { chapterHistory, historyChart, historyPoints } from "@/lib/lessons/chapterHistory";
 import { LESSON_OPENERS, LESSON_SESSIONS, findSession, sessionsByChapter } from "@/lib/lessons/registry";
 import { bankQuestionIds, flattenSession, forwardLabel, presses, sessionMinutes } from "@/lib/lessons/session";
@@ -52,6 +53,11 @@ describe("a chapter's past papers", () => {
       "First 5 of these papers: 2 in all. Last 5: 5 in all.",
     ]);
   });
+  it("names the paper's own size when it is not 100", () => {
+    expect(historyPoints(up, 120)[0]).toBe("About 8 of the 120 questions in a paper.");
+    const rare = chapterHistory([...rows, { chapter: "Rare", counts: [0, 0, 1, 0, 1, 0, 0, 3, 1, 0, 0, 1] }], papers, "Rare");
+    expect(historyPoints(rare, 120)[0]).toBe("7 questions in 12 papers. Each paper has 120.");
+  });
   it("draws one bar a paper to one scale, with labels that fit", () => {
     const p = historyChart(up);
     const tall = p.shapes.flatMap((s) => (s.type === "poly" ? [s.at[2][1] - s.at[0][1]] : []));
@@ -84,9 +90,20 @@ describe.each(LESSON_OPENERS.map((o) => [o.slug, o] as const))("opener %s", (_sl
     expect(sessionMinutes(o)).toBe(10);
     expect(o.number).toBe(0);
   });
+  it("names the paper's real size", () => {
+    if (o.exam === "NDA") expect(JSON.stringify(slides[0])).toMatch(/120/);
+  });
   it("belongs to a chapter with sessions and is found by its slug", () => {
     expect(sessionsByChapter().find((g) => g.opener === o)?.sessions.length).toBeGreaterThan(0);
     expect(findSession(o.slug)).toBe(o);
+  });
+  it.runIf(o.exam === "NDA")("goes back only to an NDA chapter the class has already met", () => {
+    const order = [...new Set(LESSON_SESSIONS.filter((s) => s.exam === o.exam).map((s) => s.chapter))];
+    const here = order.indexOf(o.chapter);
+    for (const { slide } of flattenSession(o)) {
+      const back = slide.kind === "check" && slide.more?.match(new RegExp(`${o.exam} (.+), session \\d`))?.[1];
+      if (back) expect(order.slice(0, here), `${o.slug}: ${back}`).toContain(back);
+    }
   });
   it("checks four or five skills, each with a reminder, most with a session to go back to", () => {
     expect(checks.length).toBeGreaterThanOrEqual(4);
@@ -117,12 +134,15 @@ describe.each(LESSON_OPENERS.map((o) => [o.slug, o] as const))("opener %s", (_sl
   });
 });
 
-it("opens every CDS chapter", () => {
-  expect(sessionsByChapter().filter((g) => g.exam === "CDS" && !g.opener).map((g) => g.chapter)).toEqual([]);
+it.each(["CDS", "NDA"])("opens every %s chapter", (exam) => {
+  expect(sessionsByChapter().filter((g) => g.exam === exam && !g.opener).map((g) => g.chapter)).toEqual([]);
 });
 
-describe("the CDS paper table", () => {
-  it("still has every paper in order, one count each", () => {
+describe("the paper tables", () => {
+  it("still have every paper in order, one count each", () => {
     for (const r of CHAPTER_MATRIX) expect(r.counts, r.chapter).toHaveLength(PAPERS.length);
+    for (const r of EXAM_MATRIX) expect(r.counts, r.chapter).toHaveLength(EXAM_MATRIX_PAPERS.length);
+    const years = EXAM_MATRIX_PAPERS.map((p) => p.year);
+    expect(years).toEqual([...years].sort((a, b) => a - b));
   });
 });

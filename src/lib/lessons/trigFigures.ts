@@ -50,7 +50,7 @@ export function curve(f: (deg: number) => number, from: number, to: number, mark
     words(x(from), 216, `${from}${unit}`),
     words(x(to), 216, `${to}${unit}`),
     words(280, 216, name),
-    values.slice(1).map((_, i): Shape => line(point(i), point(i + 1), { step: 1 })),
+    { type: "line", at: values.map((_, i) => point(i)), step: 1, ink: 0 } as Shape,
     marks.flatMap(([d, says], i): Shape[] => {
       const v = f(d);
       return [

@@ -3,14 +3,14 @@
  * question types by how many papers asked them, the notes' methods and traps,
  * and every question. Student errors come from errors.sql.
  * Read-only, PUBLIC rows only (anon key).
- *   npx tsx scripts/lessons/dump.ts <notes route> <chapter folder> [--notes | --questions] [--max=<letters of text>]
+ *   npx tsx scripts/lessons/dump.ts <notes route> <chapter folder, or its bank name> [--notes | --questions] [--max=<letters of text>]
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import type { SubtopicNote } from "../../src/app/notes/_types";
 import { askedLine } from "../../src/lib/lessons/asked";
 
-const EXAM: Record<string, string> = { "afcat-maths": "AFCAT", "cds-maths": "CDS" };
+const EXAM: Record<string, string> = { "afcat-maths": "AFCAT", "cds-maths": "CDS", "nda-maths": "NDA" };
 const [route, folder, ...flags] = process.argv.slice(2);
 if (!EXAM[route] || !folder) throw new Error(`usage: dump.ts <${Object.keys(EXAM).join("|")}> <chapter folder> [--notes|--questions]`);
 const max = Number(flags.find((f) => f.startsWith("--max="))?.slice(6) ?? 700);
@@ -33,9 +33,13 @@ type Row = {
 
 (async () => {
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-  const { chapterName, subtopicOrder } = Object.values(await import(`../../${data}/chapter`))[0] as { chapterName: string; subtopicOrder?: string[] };
+  // A chapter with no notes is given by its bank name.
+  const noted = existsSync(data);
+  const { chapterName, subtopicOrder } = noted
+    ? (Object.values(await import(`../../${data}/chapter`))[0] as { chapterName: string; subtopicOrder?: string[] })
+    : { chapterName: folder, subtopicOrder: undefined };
 
-  if (!flags.includes("--questions")) {
+  if (noted && !flags.includes("--questions")) {
     const notes: SubtopicNote[] = [];
     for (const f of readdirSync(data).filter((x) => x.endsWith(".ts") && !["chapter.ts", "index.ts"].includes(x))) {
       const note = Object.values(await import(`../../${data}/${f.slice(0, -3)}`))[0] as SubtopicNote;
