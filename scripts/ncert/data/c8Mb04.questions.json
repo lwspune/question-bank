@@ -1,0 +1,978 @@
+[
+  {
+    "ref": "IT p.71 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "EASY",
+    "context": "A Sierpinski Carpet is made by taking a square (Step 0), breaking it into 9 smaller squares and removing the central square (Step 1). The same is then done on each of the remaining 8 squares (Step 2), and so on.",
+    "stem": "Draw the initial few steps (at least till Step 2) of the shape sequence that leads to the Sierpinski Carpet.",
+    "solution": "The idea: at every step, cut each remaining square into 9 equal squares and remove the middle one.\nStep 0: draw a square. Take its side as 9 units on squared paper and shade it.\nStep 1: divide it into 9 squares of side 3 units. Leave the middle one white.\nStep 2: divide each of the 8 shaded squares into 9 squares of side 1 unit. Leave the middle one of each white.\n**Answer:** Step 0 is a full square. Step 1 has 8 shaded squares and 1 hole. Step 2 has 64 shaded squares and 9 holes."
+  },
+  {
+    "ref": "IT p.71 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "MODERATE",
+    "context": "A Sierpinski Carpet is made by taking a square (Step 0), breaking it into 9 smaller squares and removing the central square (Step 1). The same is then done on each of the remaining 8 squares (Step 2), and so on.",
+    "stem": "Let \\(R_n\\) be the number of squares that remain at the \\(n\\)th step of the Sierpinski Carpet. We have \\(R_{n+1} = 8R_n\\). Can this be used to get a formula for \\(R_n\\)?",
+    "solution": "The idea: each step multiplies the number of squares by 8.\n\\(R_0 = 1\\)\n\\(R_1 = 8 \\times 1 = 8\\)\n\\(R_2 = 8 \\times 8 = 8^2\\)\nAfter \\(n\\) steps we have multiplied by 8 exactly \\(n\\) times.\n**Answer:** \\(R_n = 8^n\\)"
+  },
+  {
+    "ref": "IT p.71 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "HARD",
+    "context": "A Sierpinski Carpet is made by taking a square (Step 0), breaking it into 9 smaller squares and removing the central square (Step 1). The same is then done on each of the remaining 8 squares (Step 2), and so on.",
+    "stem": "How do we find the number of holes at a given step of the Sierpinski Carpet?",
+    "solution": "The idea: old holes stay, and every remaining square makes one new hole.\nSo \\(H_{n+1} = H_n + R_n\\), where \\(H_n\\) is the number of holes and \\(R_n = 8^n\\) is the number of squares.\n\\(H_0 = 0\\)\n\\(H_1 = 1\\)\n\\(H_2 = 1 + 8 = 9\\)\n\\(H_3 = 1 + 8 + 8^2 = 73\\)\n**Answer:** \\(H_n = 1 + 8 + 8^2 + \\dots + 8^{n-1}\\), which equals \\(\\dfrac{8^n - 1}{7}\\)."
+  },
+  {
+    "ref": "IT p.72 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "MODERATE",
+    "stem": "Show that by joining the midpoints of an equilateral triangle, we divide it into 4 identical equilateral triangles. [Hint: Note that the corner triangles are isosceles.]",
+    "solution": "The idea: look at the corner triangles first.\nLet the side of the big triangle be \\(2a\\). Each midpoint cuts a side into two parts of length \\(a\\).\nA corner triangle has two sides of length \\(a\\), so it is isosceles. The angle between them is \\(60^\\circ\\).\nIts other two angles are equal: \\((180^\\circ - 60^\\circ) \\div 2 = 60^\\circ\\).\nSo each corner triangle is equilateral with side \\(a\\).\nEach side of the middle triangle is the third side of a corner triangle, so it is also \\(a\\).\n**Answer:** All 4 triangles are equilateral with side \\(a\\), so they are identical."
+  },
+  {
+    "ref": "FiO 4.1 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "EASY",
+    "context": "A Sierpinski Triangle is made from an equilateral triangle (Step 0). It is broken into 4 identical equilateral triangles by joining the midpoints of its sides, and the central triangle is removed (Step 1). This is repeated on each of the 3 remaining triangles, and so on.",
+    "stem": "Draw the initial few steps (at least till Step 2) of the shape sequence that leads to the Sierpinski Triangle.",
+    "solution": "The idea: at every step, join the midpoints of each shaded triangle and remove the middle piece.\nStep 0: draw an equilateral triangle of side 8 cm and shade it.\nStep 1: mark the midpoints of the sides and join them. Leave the middle triangle white. There are 3 shaded triangles of side 4 cm.\nStep 2: in each of these 3, join the midpoints and leave the middle one white.\n**Answer:** Step 2 has 9 shaded triangles of side 2 cm, 1 large hole and 3 small holes."
+  },
+  {
+    "ref": "FiO 4.1 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "MODERATE",
+    "context": "A Sierpinski Triangle is made from an equilateral triangle (Step 0). It is broken into 4 identical equilateral triangles by joining the midpoints of its sides, and the central triangle is removed (Step 1). This is repeated on each of the 3 remaining triangles, and so on.",
+    "stem": "Find the number of holes, and the triangles that remain at each step of the shape sequence that leads to the Sierpinski Triangle.",
+    "solution": "The idea: each remaining triangle gives 3 remaining triangles and 1 new hole.\nTriangles left: \\(1, 3, 9, 27, \\dots\\), so \\(R_n = 3^n\\).\nHoles: \\(H_{n+1} = H_n + R_n\\).\n\\(H_0 = 0,\\ H_1 = 1,\\ H_2 = 1 + 3 = 4,\\ H_3 = 1 + 3 + 9 = 13\\)\n**Answer:** At step \\(n\\) there are \\(3^n\\) triangles and \\(\\dfrac{3^n - 1}{2}\\) holes."
+  },
+  {
+    "ref": "FiO 4.1 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "MODERATE",
+    "context": "A Sierpinski Carpet is made by taking a square (Step 0), breaking it into 9 smaller squares and removing the central square (Step 1). The same is then done on each of the remaining 8 squares (Step 2), and so on.\nA Sierpinski Triangle is made from an equilateral triangle (Step 0). It is broken into 4 identical equilateral triangles by joining the midpoints of its sides, and the central triangle is removed (Step 1). This is repeated on each of the 3 remaining triangles, and so on.",
+    "stem": "Find the area of the region remaining at the \\(n\\)th step in each of the shape sequences that lead to the Sierpinski fractals. Take the area of the starting square/triangle to be 1 sq. unit.",
+    "solution": "The idea: each step keeps the same fraction of the area.\n**Carpet:** 8 of every 9 equal squares stay, so the area is multiplied by \\(\\dfrac{8}{9}\\) each time.\n**Triangle:** 3 of every 4 equal triangles stay, so the area is multiplied by \\(\\dfrac{3}{4}\\) each time.\n**Answer:** Carpet: \\(\\left(\\dfrac{8}{9}\\right)^n\\) sq. units. Triangle: \\(\\left(\\dfrac{3}{4}\\right)^n\\) sq. units."
+  },
+  {
+    "ref": "FiO 4.2 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "EASY",
+    "context": "A Koch Snowflake starts with an equilateral triangle (Step 0). Each side is divided into 3 equal parts, an equilateral triangle is raised over the middle part, and the middle part is removed. This is repeated on every side of the new shape, and so on.",
+    "stem": "Draw the initial few steps (at least till Step 2) of the shape sequence that leads to the Koch Snowflake.",
+    "solution": "The idea: every straight side gets a triangular bump in its middle.\nStep 0: draw an equilateral triangle of side 9 cm.\nStep 1: cut each side into three parts of 3 cm. On the middle part draw an equilateral triangle pointing outwards, then rub out the middle part. You get a six-pointed star with 12 sides of 3 cm.\nStep 2: do the same on each of the 12 sides, using parts of 1 cm.\n**Answer:** Step 0 is a triangle (3 sides), Step 1 is a star (12 sides), Step 2 has 48 sides."
+  },
+  {
+    "ref": "FiO 4.2 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "MODERATE",
+    "context": "A Koch Snowflake starts with an equilateral triangle (Step 0). Each side is divided into 3 equal parts, an equilateral triangle is raised over the middle part, and the middle part is removed. This is repeated on every side of the new shape, and so on.",
+    "stem": "Find the number of sides in the \\(n\\)th step of the shape sequence that leads to the Koch Snowflake.",
+    "solution": "The idea: each side turns into 4 smaller sides.\nStep 0: 3 sides.\nStep 1: \\(3 \\times 4 = 12\\) sides.\nStep 2: \\(12 \\times 4 = 48\\) sides.\n**Answer:** \\(3 \\times 4^n\\) sides"
+  },
+  {
+    "ref": "FiO 4.2 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Fractals",
+    "difficulty": "HARD",
+    "context": "A Koch Snowflake starts with an equilateral triangle (Step 0). Each side is divided into 3 equal parts, an equilateral triangle is raised over the middle part, and the middle part is removed. This is repeated on every side of the new shape, and so on.",
+    "stem": "Find the perimeter of the shape at the \\(n\\)th step of the sequence. Take the starting equilateral triangle to have a sidelength of 1 unit.",
+    "solution": "The idea: perimeter = number of sides \\(\\times\\) length of one side.\nNumber of sides at step \\(n\\): \\(3 \\times 4^n\\).\nEach step makes a side one third as long, so the length is \\(\\dfrac{1}{3^n}\\).\nPerimeter \\(= 3 \\times 4^n \\times \\dfrac{1}{3^n}\\)\n**Answer:** \\(3 \\times \\left(\\dfrac{4}{3}\\right)^n\\) units"
+  },
+  {
+    "ref": "BIYI Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "MODERATE",
+    "stem": "Cut off the four corners of an imaginary square, with each cut going between midpoints of adjacent edges. What shape is left over? How can you reassemble the four corners to make another square?",
+    "solution": "The idea: picture the four cuts joining the midpoints of the sides.\nThe part left is a tilted square. Its corners are the four midpoints.\nEach corner piece is a right triangle with two equal sides.\nPut the four right angles together at one point. The four long sides then form the outside of a square.\n**Answer:** A square is left. The four corners make a second square of the same size."
+  },
+  {
+    "ref": "BIYI Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "EASY",
+    "stem": "Mark the sides of an equilateral triangle into thirds. Cut off each corner of the triangle, as far as the marks. What shape do you get?",
+    "solution": "The idea: count the sides and check their lengths.\nLet the side be 3 units. Each corner cut off is a small equilateral triangle of side 1.\nThree sides of what is left are the middle thirds (1 unit each). The other three are the cuts (1 unit each).\n**Answer:** A regular hexagon"
+  },
+  {
+    "ref": "BIYI Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "MODERATE",
+    "stem": "Mark the sides of a square into thirds and cut off each of its corners as far as the marks. What shape is left?",
+    "solution": "The idea: count the sides of the shape that is left.\nEach of the 4 sides of the square keeps its middle third. Each of the 4 corners gives one new slanting side.\nThat makes 8 sides.\nThe slanting sides are longer than the middle thirds, so the sides are not all equal.\n**Answer:** An octagon (8 sides), but not a regular one"
+  },
+  {
+    "ref": "IT p.77 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "MODERATE",
+    "stem": "You have seen solids such as cubes, spheres, cylinders, and cones. What would the profiles of these look like, from different viewpoints?",
+    "solution": "The idea: a profile is the outline you see from one direction.\n| Solid | Profiles |\n|---|---|\n| Cube | square from a face, rectangle from an edge, hexagon from a corner |\n| Sphere | a circle from every side |\n| Cylinder | circle from the top, rectangle from the side |\n| Cone | circle from the top or bottom, triangle from the side |\n**Answer:** As in the table. Slanted views give other shapes in between."
+  },
+  {
+    "ref": "BIYI Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "EASY",
+    "context": "Describe a solid and a viewpoint that would result in the following case. If it helps, imagine the solid passing through a wall and leaving a hole of that shape.",
+    "setLabel": "BIYI Q5",
+    "stem": "A solid whose profile has a square outline",
+    "solution": "A cube seen straight from one face shows a square.\n**Answer:** A cube, seen from the front."
+  },
+  {
+    "ref": "BIYI Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "EASY",
+    "context": "Describe a solid and a viewpoint that would result in the following case. If it helps, imagine the solid passing through a wall and leaving a hole of that shape.",
+    "setLabel": "BIYI Q5",
+    "stem": "A solid whose profile has a circular outline",
+    "solution": "A sphere looks round from every direction.\n**Answer:** A sphere, seen from any side."
+  },
+  {
+    "ref": "BIYI Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "EASY",
+    "context": "Describe a solid and a viewpoint that would result in the following case. If it helps, imagine the solid passing through a wall and leaving a hole of that shape.",
+    "setLabel": "BIYI Q5",
+    "stem": "A solid whose profile has a triangular outline",
+    "solution": "A cone seen from the side has two slant edges and a flat base.\n**Answer:** A cone, seen from the side."
+  },
+  {
+    "ref": "BIYI Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "EASY",
+    "context": "Visualise a solid that has the following contrasting profiles. Consider viewpoints from any direction, including directly above.",
+    "setLabel": "BIYI Q8",
+    "stem": "A solid with a rectangular profile from one viewpoint and a circular profile from another viewpoint",
+    "solution": "Stand a tin can on a table. From the side it looks like a rectangle. From above it looks like a circle.\n**Answer:** A cylinder"
+  },
+  {
+    "ref": "BIYI Q9",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "EASY",
+    "context": "Visualise a solid that has the following contrasting profiles. Consider viewpoints from any direction, including directly above.",
+    "setLabel": "BIYI Q8",
+    "stem": "A solid with a circular profile from one viewpoint and a triangular one from another viewpoint",
+    "solution": "From above, the base and tip of a cone give a circle. From the side it is a triangle.\n**Answer:** A cone"
+  },
+  {
+    "ref": "BIYI Q10",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "MODERATE",
+    "context": "Visualise a solid that has the following contrasting profiles. Consider viewpoints from any direction, including directly above.",
+    "setLabel": "BIYI Q8",
+    "stem": "A solid with a rectangular profile from one viewpoint and a triangular one from another viewpoint",
+    "solution": "A triangular prism shows a triangle when you look at its end. From above or from the side it shows a rectangle.\n**Answer:** A triangular prism"
+  },
+  {
+    "ref": "BIYI Q11",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "MODERATE",
+    "context": "Visualise a solid that has the following contrasting profiles. Consider viewpoints from any direction, including directly above.",
+    "setLabel": "BIYI Q8",
+    "stem": "A solid with a trapezium shaped profile from one viewpoint and a circular one from another viewpoint",
+    "solution": "Cut the pointed top off a cone with a flat cut, level with the base. From the side it is a trapezium. From above it is a circle.\n**Answer:** A cone with its top cut off (shaped like a bucket)"
+  },
+  {
+    "ref": "BIYI Q12",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "EASY",
+    "context": "Visualise a solid that has the following contrasting profiles. Consider viewpoints from any direction, including directly above.",
+    "setLabel": "BIYI Q8",
+    "stem": "A solid with a pentagonal profile from one viewpoint and a rectangular one from another viewpoint",
+    "solution": "A pentagonal prism shows a pentagon when you look at its end. From the side it shows a rectangle.\n**Answer:** A pentagonal prism"
+  },
+  {
+    "ref": "IT p.77 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Profiles of Solids",
+    "difficulty": "MODERATE",
+    "context": "The conditions are pairs of profiles seen from different viewpoints, such as a rectangle from one side and a circle from another, or a single outline such as a square or a triangle.",
+    "stem": "Are there unique solids for each of these conditions, or can you come up with multiple possibilities?",
+    "solution": "The idea: try to find a second solid for one condition.\nSquare profile: a cube works, and so does a cylinder whose height equals its width, seen from the side.\nRectangle and circle: cylinders of any height and width all work.\nTriangle: a cone and a square pyramid both work.\n**Answer:** No, they are not unique. Many solids can fit each condition."
+  },
+  {
+    "ref": "IT p.79 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prisms, Pyramids and Their Parts",
+    "difficulty": "MODERATE",
+    "stem": "If the congruent polygons of a prism have 10 sides, how many faces, edges and vertices does the prism have? What if the polygons have \\(n\\) sides?",
+    "solution": "The idea: a prism has two equal polygon ends joined by one face for each side.\nFaces: 2 ends + 10 side faces \\(= 12\\).\nEdges: 10 on each end + 10 joining edges \\(= 30\\).\nVertices: 10 on each end \\(= 20\\).\nWith \\(n\\) sides the counting is the same.\n**Answer:** 12 faces, 30 edges, 20 vertices. For \\(n\\) sides: \\(n + 2\\) faces, \\(3n\\) edges, \\(2n\\) vertices."
+  },
+  {
+    "ref": "IT p.79 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prisms, Pyramids and Their Parts",
+    "difficulty": "MODERATE",
+    "stem": "If the base of a pyramid has 10 sides, how many faces, edges and vertices does the pyramid have? What if the base is an \\(n\\)-sided polygon?",
+    "solution": "The idea: a pyramid has one base and one point above it.\nFaces: 1 base + 10 triangles \\(= 11\\).\nEdges: 10 round the base + 10 going up to the point \\(= 20\\).\nVertices: 10 on the base + 1 at the top \\(= 11\\).\n**Answer:** 11 faces, 20 edges, 11 vertices. For \\(n\\) sides: \\(n + 1\\) faces, \\(2n\\) edges, \\(n + 1\\) vertices."
+  },
+  {
+    "ref": "IT p.80 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "EASY",
+    "stem": "What is a net of a cube?",
+    "solution": "A net is a flat shape that can be folded to make a solid.\n- A net of a cube has 6 equal squares.\n- The squares are joined edge to edge.\n- When folded, each square becomes one face, with no gaps and no overlaps.\n**Answer:** A flat shape of 6 joined squares that folds into a cube."
+  },
+  {
+    "ref": "FiO 4.3 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "Which of the following are the nets of a cube? First, try to answer by visualisation. Then, you may use cutouts and try.",
+    "setLabel": "FiO 4.3 Q1",
+    "stem": "(i) Is the shape shown in the figure a net of a cube?",
+    "solution": "Four squares in the row go round the cube. The other two squares are both on the same side of the row, so two faces land on top of each other and the opposite side stays open.\n**Answer:** No, this is not a net of a cube."
+  },
+  {
+    "ref": "FiO 4.3 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "Which of the following are the nets of a cube? First, try to answer by visualisation. Then, you may use cutouts and try.",
+    "setLabel": "FiO 4.3 Q1",
+    "stem": "(ii) Is the shape shown in the figure a net of a cube?",
+    "solution": "This is two rows of 3 squares, sharing one side of one square. When folded, the 6 squares cover 6 different faces with no overlap.\n**Answer:** Yes, it is a net of a cube."
+  },
+  {
+    "ref": "FiO 4.3 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "Which of the following are the nets of a cube? First, try to answer by visualisation. Then, you may use cutouts and try.",
+    "setLabel": "FiO 4.3 Q1",
+    "stem": "(iii) Is the shape shown in the figure a net of a cube?",
+    "solution": "This is a staircase of three pairs of squares. When folded, the 6 squares cover 6 different faces with no overlap.\n**Answer:** Yes, it is a net of a cube."
+  },
+  {
+    "ref": "FiO 4.3 Q1 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "Which of the following are the nets of a cube? First, try to answer by visualisation. Then, you may use cutouts and try.",
+    "setLabel": "FiO 4.3 Q1",
+    "stem": "(iv) Is the shape shown in the figure a net of a cube?",
+    "solution": "A row of 4 squares makes the four side walls. There is one square on each side of the row, which close the top and the bottom.\n**Answer:** Yes, it is a net of a cube."
+  },
+  {
+    "ref": "FiO 4.3 Q1 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "Which of the following are the nets of a cube? First, try to answer by visualisation. Then, you may use cutouts and try.",
+    "setLabel": "FiO 4.3 Q1",
+    "stem": "(v) Is the shape shown in the figure a net of a cube?",
+    "solution": "The row of 4 squares makes the four side walls. Both other squares hang from the same side of the row, so one end of the cube gets no face and there is an overlap.\n**Answer:** No, this is not a net of a cube."
+  },
+  {
+    "ref": "FiO 4.3 Q1 (vi)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "Which of the following are the nets of a cube? First, try to answer by visualisation. Then, you may use cutouts and try.",
+    "setLabel": "FiO 4.3 Q1",
+    "stem": "(vi) Is the shape shown in the figure a net of a cube?",
+    "solution": "A row of 4 squares makes the four side walls. One square above the row and one below it close the two ends.\n**Answer:** Yes, it is a net of a cube."
+  },
+  {
+    "ref": "FiO 4.3 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "HARD",
+    "stem": "A cube has 11 possible net structures in total. In this count, two nets are considered the same if one can be obtained from the other by a rotation or a flip. Find all the 11 nets of a cube.",
+    "solution": "The idea: sort the nets by the longest row of squares.\n**Row of 4 (6 nets).** Draw 4 squares in a row, numbered 1 to 4. Put one square above the row and one below it. The places (above, below) are:\n(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 3)\n**Row of 3 with 2 on one side (3 nets).** Draw a row of 3 squares. Number the places 2, 3, 4. Above it, put a pair of squares over places 1 and 2. Below it, put one square under place 2, or 3, or 4.\n**Staircase (1 net).** Three pairs of squares, each pair moved one square to the right of the pair above.\n**Two rows of 3 (1 net).** A row of 3 squares, with another row of 3 below it that starts under the third square.\n**Answer:** \\(6 + 3 + 1 + 1 = 11\\) nets"
+  },
+  {
+    "ref": "FiO 4.3 Q3 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "Draw a net of a cuboid having the following sidelengths.",
+    "setLabel": "FiO 4.3 Q3",
+    "stem": "(i) 5 cm, 3 cm, and 1 cm",
+    "solution": "The idea: a cuboid has 3 pairs of equal rectangles.\nDraw four rectangles side by side, each 5 cm tall, with widths 3 cm, 1 cm, 3 cm and 1 cm.\nOn the top edge of the first rectangle draw a rectangle 3 cm wide and 1 cm tall.\nDraw another one just like it on the bottom edge.\nCheck the area: \\(2 \\times (5 \\times 3 + 3 \\times 1 + 1 \\times 5) = 46\\ \\text{cm}^2\\).\n**Answer:** The net has two \\(5 \\times 3\\), two \\(5 \\times 1\\) and two \\(3 \\times 1\\) rectangles. Other layouts are also correct."
+  },
+  {
+    "ref": "FiO 4.3 Q3 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "Draw a net of a cuboid having the following sidelengths.",
+    "setLabel": "FiO 4.3 Q3",
+    "stem": "(ii) 6 cm, 3 cm, and 2 cm",
+    "solution": "The idea: a cuboid has 3 pairs of equal rectangles.\nDraw four rectangles side by side, each 6 cm tall, with widths 3 cm, 2 cm, 3 cm and 2 cm.\nOn the top edge of the first rectangle draw a rectangle 3 cm wide and 2 cm tall.\nDraw another one just like it on the bottom edge.\nCheck the area: \\(2 \\times (6 \\times 3 + 3 \\times 2 + 2 \\times 6) = 72\\ \\text{cm}^2\\).\n**Answer:** The net has two \\(6 \\times 3\\), two \\(6 \\times 2\\) and two \\(3 \\times 2\\) rectangles. Other layouts are also correct."
+  },
+  {
+    "ref": "IT p.81 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "A tetrahedron whose faces are equilateral triangles is called a regular tetrahedron. The shapes are numbered (1) to (4) in the figure.",
+    "stem": "What is a net of a regular tetrahedron? Which of the following are nets of a regular tetrahedron?",
+    "solution": "A net of a regular tetrahedron is a flat shape of 4 equal equilateral triangles that folds into the solid.\n- (1) is a net: the 3 outer triangles fold up and meet at one point.\n- (2) is not: all 4 triangles meet at one point, but a corner of a tetrahedron has only 3 faces.\n- (3) is a net: the strip of 4 triangles folds up without overlap.\n- (4) is not: it has 5 triangles, and a tetrahedron has 4 faces.\n**Answer:** (1) and (3)"
+  },
+  {
+    "ref": "IT p.81 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "The big triangle made of 4 small equilateral triangles is one net of a regular tetrahedron. A straight strip of 4 equilateral triangles is another.",
+    "stem": "Are there any other possible nets of a regular tetrahedron?",
+    "solution": "The idea: try every way of joining 4 equilateral triangles edge to edge.\nThere are only 3 such shapes: one big triangle, a straight strip, and a shape with all 4 triangles round one point.\nThe third shape overlaps when folded.\n**Answer:** No. A regular tetrahedron has only 2 nets: the big triangle and the strip."
+  },
+  {
+    "ref": "IT p.81 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "EASY",
+    "stem": "Draw a net with appropriate measurements that can be folded into a regular tetrahedron.",
+    "solution": "The idea: all 4 faces are equal equilateral triangles.\nDraw an equilateral triangle of side 10 cm with a ruler and compass.\nMark the midpoint of each side.\nJoin the three midpoints. You get 4 equilateral triangles of side 5 cm.\nFold along the three inner lines so the three corners meet at the top.\n**Answer:** A triangle of side 10 cm with its midpoints joined. Every edge of the solid is 5 cm."
+  },
+  {
+    "ref": "IT p.81 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "stem": "Draw a net with appropriate measurements that can be folded into a square pyramid.",
+    "solution": "The idea: a square pyramid has 1 square face and 4 triangle faces.\nDraw a square of side 5 cm.\nOn each side of the square, draw a triangle outwards with its other two sides 6 cm each.\nFold the four triangles up. Their tips meet at the top.\n**Answer:** A square of side 5 cm with 4 equal isosceles triangles (sides 5 cm, 6 cm, 6 cm) on its sides. Other sizes work if the triangles are all equal and tall enough."
+  },
+  {
+    "ref": "IT p.82 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "EASY",
+    "stem": "What is the net of a cylinder?",
+    "solution": "The idea: take off the two circles and slit the curved surface along its height.\n- The curved surface opens out into a rectangle.\n- The top and bottom are two equal circles.\n**Answer:** A rectangle with one circle joined to its top side and one circle joined to its bottom side."
+  },
+  {
+    "ref": "IT p.82 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "The net of a cylinder of radius \\(r\\) and height \\(h\\) is made of two circles and one rectangle.",
+    "stem": "What are the sidelengths of the rectangle obtained?",
+    "solution": "The idea: the rectangle is the curved surface laid flat.\nOne side runs along the height of the cylinder, so it is \\(h\\).\nThe other side wraps once round the circle, so it equals the circumference \\(2\\pi r\\).\n**Answer:** \\(h\\) and \\(2\\pi r\\), where \\(r\\) is the radius and \\(h\\) is the height."
+  },
+  {
+    "ref": "IT p.82 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "context": "The figure shows a cone with tip O. The line \\(l\\) runs from O straight down the surface to the edge of the base.",
+    "stem": "If the cone is slit open along the line \\(l\\) and then unrolled, what will we get?",
+    "solution": "The idea: see how far each point of the net is from the tip O.\nEvery point on the edge of the base is the same distance \\(l\\) from O.\nSo after unrolling, that edge is part of a circle with centre O and radius \\(l\\).\nThe two sides of the slit become two radii.\n**Answer:** A sector (a slice) of a circle with centre O and radius \\(l\\). Adding the base circle gives the full net of the cone."
+  },
+  {
+    "ref": "IT p.82 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "HARD",
+    "context": "The net of a cone is a part of a circle with centre O, bounded by two straight edges from O and a circular arc. Now take a similar net, with two equal straight edges from O and a circular arc, but with O not at the centre of the arc's circle.",
+    "stem": "What surface do you construct by using a net in which O is not the centre of the boundary circle?",
+    "solution": "The idea: in a cone, every point of the rim is the same distance from the tip. Here it is not.\nThe two straight edges from O are still joined together, so they must be equal. O becomes the tip.\nThe points on the curved edge are at different distances from O. So some sides of the surface are long and some are short.\n**Answer:** A cone-like surface with tip O whose rim is not flat and level: it dips lower on the longer side and rises on the shorter side."
+  },
+  {
+    "ref": "IT p.82 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "MODERATE",
+    "stem": "Draw a net with appropriate measurements that can be folded into a triangular prism.",
+    "solution": "The idea: a triangular prism has 2 triangle ends and 3 rectangle sides.\nDraw three rectangles side by side, each 4 cm wide and 10 cm tall.\nOn the top edge of the middle rectangle draw an equilateral triangle of side 4 cm, pointing outwards.\nDraw the same triangle on its bottom edge.\n**Answer:** Three \\(4\\ \\text{cm} \\times 10\\ \\text{cm}\\) rectangles with two equilateral triangles of side 4 cm. Other sizes are also fine."
+  },
+  {
+    "ref": "IT p.83 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Prisms, Pyramids and Their Parts",
+    "difficulty": "EASY",
+    "context": "A regular tetrahedron has only equilateral triangles as faces, and a cube has only squares.",
+    "stem": "Does there exist a solid whose faces are all pentagons?",
+    "solution": "- Yes. It is called a dodecahedron.\n- It has 12 faces, and each face is a regular pentagon.\n- It can be made from a net.\n**Answer:** Yes, the dodecahedron."
+  },
+  {
+    "ref": "IT p.84 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Nets of Solids",
+    "difficulty": "EASY",
+    "stem": "Net of a sphere? Can you make a paper cutout that can perfectly wrap around a ball without leaving any wrinkles, gaps or overlaps?",
+    "solution": "- No, this cannot be done.\n- Flat paper can bend into a cylinder or a cone, which curve in one direction only.\n- A ball curves in every direction, so flat paper must wrinkle, overlap or leave gaps.\n**Answer:** A sphere has no net."
+  },
+  {
+    "ref": "IT p.84 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Shortest Paths on a Surface",
+    "difficulty": "MODERATE",
+    "context": "A hungry ant lives on the surface of a cuboid and can travel only along its surface. There is a laddu on the surface. The laddu is at the centre of the top face. The ant is at the centre of a side face (one of the small end faces).",
+    "stem": "What is the shortest path for the ant to reach the laddu?",
+    "solution": "The idea: unfold the box into a net. On a flat net the shortest path is a straight line.\nUnfold the side face with the ant so that it lies flat beside the top face.\nThe centre of the side face and the centre of the top face are then on one straight line.\n**Answer:** The ant climbs straight up the middle of its face to the top edge, then walks straight along the middle of the top face to the laddu. The length is half the height plus half the length of the box."
+  },
+  {
+    "ref": "IT p.84 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Shortest Paths on a Surface",
+    "difficulty": "HARD",
+    "context": "A hungry ant lives on the surface of a cuboid and can travel only along its surface. There is a laddu on the surface. The laddu is at the centre of the front top edge. The ant is at the centre of a square end face.",
+    "stem": "What is the shortest path for the ant to reach the laddu in this case?",
+    "solution": "The idea: unfold the box and join the two points by a straight line.\nUnfold the ant's end face so that it lies flat beside the top face. Draw a straight line from the laddu to the ant. It runs slantwise across the top face, crosses onto the end face and reaches the ant.\nOn a box whose end faces are squares, a path across the front face is exactly as long.\n**Answer:** The straight line on the net: slantwise across the top face, then down to the ant. It is not a walk along the edge first."
+  },
+  {
+    "ref": "IT p.84 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Shortest Paths on a Surface",
+    "difficulty": "MODERATE",
+    "context": "A hungry ant lives on the surface of a cuboid and can travel only along its surface. There is a laddu on the surface.",
+    "stem": "If we think that a certain path is the shortest, how can we be sure that it truly is, among all the infinite possibilities?",
+    "solution": "The idea: turn the surface into a flat sheet.\n- Cut the box open into a net. A path on the box becomes a path of the same length on the net.\n- On a flat sheet, the shortest path between two points is the straight line.\n- A box can be unfolded in different ways, so check the straight line in each suitable net and pick the shortest.\n**Answer:** Unfold the box in all useful ways and compare the straight line distances."
+  },
+  {
+    "ref": "IT p.84 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Shortest Paths on a Surface",
+    "difficulty": "HARD",
+    "context": "A hungry ant lives on the surface of a cuboid and can travel only along its surface. There is a laddu on the surface. In Path 1 the laddu is at the centre of the top face. In Path 2 it is at the centre of the front top edge. In both, the ant is at the centre of a square end face.",
+    "stem": "Are either of these the shortest path?",
+    "solution": "The idea: draw each path on the net of the box. It is shortest only if it becomes a straight line.\n- **Path 1** goes along the middle of the top face and then straight down. On the net, with the end face opened beside the top face, it is one straight line.\n- **Path 2** goes along the edge to the corner and then slantwise to the ant. On the net it bends, so a straight line is shorter.\n**Answer:** Path 1 is the shortest. Path 2 is not."
+  },
+  {
+    "ref": "IT p.86 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Shortest Paths on a Surface",
+    "difficulty": "HARD",
+    "context": "The cuboid is 8 cm long, 4 cm wide and 4 cm high. The ant is at the centre of an end face. The laddu is on the bottom front edge, 2 cm from the corner next to the ant's face.",
+    "stem": "Find the shortest path between the ant and the laddu in this case.",
+    "solution": "The idea: unfold so that the ant's face lies flat beside the face that has the laddu.\nOpen the end face out next to the front face.\nAlong the length: the laddu is 2 cm from the corner edge and the ant is 2 cm beyond it. That is \\(2 + 2 = 4\\) cm.\nIn height: the laddu is at the bottom and the ant is 2 cm up.\nBy the Baudhayana (Pythagoras) theorem:\n\\(d^2 = 4^2 + 2^2 = 20\\)\n\\(d = \\sqrt{20} \\approx 4.5\\ \\text{cm}\\)\n**Answer:** A straight line on this net, of length \\(\\sqrt{20}\\ \\text{cm}\\) (about 4.5 cm). The path across the bottom face is equally long."
+  },
+  {
+    "ref": "IT p.87 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Shortest Paths on a Surface",
+    "difficulty": "HARD",
+    "context": "A box is 30 cm long, 12 cm wide and 12 cm high. The ant is on one square end face, 6 cm from each side edge and 1 cm below the top edge. The laddu is on the opposite end face, 6 cm from each side edge and 1 cm above the bottom edge. The ant can move only on the surface.",
+    "stem": "What is the length of the shortest path between the ant and the laddu?",
+    "solution": "The idea: unfold the box in different ways and take the shortest straight line.\n**Straight over the top:** 11 cm down the left end, 30 cm along and 1 cm on the right end give \\(1 + 30 + 11 = 42\\) cm.\n**A better unfolding** passes over five faces. On that net the two points are 32 cm apart one way and 24 cm the other way.\n\\(d^2 = 32^2 + 24^2 = 1024 + 576 = 1600\\)\n\\(d = 40\\ \\text{cm}\\)\n**Answer:** 40 cm"
+  },
+  {
+    "ref": "IT p.89 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "The line AB, of length \\(l\\), is projected on a plane. Its projection is DC, of length \\(p\\). AD and BC are perpendicular to the plane. AE is drawn perpendicular to BC.",
+    "stem": "Why is AECD a rectangle?",
+    "solution": "The idea: show that all its angles are \\(90^\\circ\\).\nAD and BC are perpendicular to the plane, and DC lies in the plane.\nSo \\(\\angle ADC = 90^\\circ\\) and \\(\\angle DCE = 90^\\circ\\).\nAE is drawn perpendicular to BC, so \\(\\angle AEC = 90^\\circ\\).\nThe angles of a quadrilateral add to \\(360^\\circ\\), so \\(\\angle DAE = 90^\\circ\\) too.\n**Answer:** All four angles are right angles, so AECD is a rectangle. Hence \\(AE = DC = p\\)."
+  },
+  {
+    "ref": "IT p.89 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "context": "The line AB, of length \\(l\\), is projected on a plane. Its projection is DC, of length \\(p\\). AD and BC are perpendicular to the plane. AE is drawn perpendicular to BC. AECD is a rectangle, so \\(AE = DC = p\\).",
+    "stem": "Can you now compare the lengths \\(p\\) and \\(l\\)?",
+    "solution": "The idea: look at the right triangle AEB.\n\\(\\angle AEB = 90^\\circ\\), so AB is the hypotenuse.\n\\(AB^2 = AE^2 + EB^2\\)\n\\(l^2 = p^2 + EB^2\\)\nThe hypotenuse is the longest side.\n**Answer:** \\(p \\le l\\). A projection is never longer than the line itself."
+  },
+  {
+    "ref": "IT p.89 Q4",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "stem": "When is the length of the projected line equal to its actual length?",
+    "solution": "- The projection is shorter when one end of the line is farther from the plane than the other.\n- When both ends are the same distance from the plane, nothing is lost.\n**Answer:** When the line is parallel to the plane (or lies on it)."
+  },
+  {
+    "ref": "IT p.89 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "stem": "What do you think are the different possible projections of a square that we get based on its orientation?",
+    "solution": "- Held parallel to the plane, it projects to a square of the same size.\n- Tilted about one of its sides, it projects to a rectangle.\n- Tilted in other ways, it projects to a parallelogram, which can even be a rhombus.\n- Held perpendicular to the plane, it projects to a line segment.\n**Answer:** A square, a rectangle, another parallelogram or a line segment."
+  },
+  {
+    "ref": "IT p.89 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "stem": "What do you think is the projection of a parallelogram under different orientations? Can this ever be a quadrilateral that is not a parallelogram?",
+    "solution": "The idea: parallel lines project to parallel lines.\n- The two pairs of opposite sides stay parallel in the projection.\n- So the projection is a parallelogram. It may be a rectangle or a rhombus for some positions.\n- If the parallelogram is held perpendicular to the plane, it flattens to a line segment.\n**Answer:** A parallelogram or a line segment. It can never be a quadrilateral that is not a parallelogram."
+  },
+  {
+    "ref": "IT p.89 Q7",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "stem": "What can you say about the projection of an \\(n\\)-sided regular polygon? [Hint: Projection of a polygon is composed of the projections of its sides.]",
+    "solution": "The idea: project the sides one by one.\n- Held parallel to the plane, it gives the same regular polygon.\n- Tilted, it gives a squashed polygon with \\(n\\) sides, which is no longer regular.\n- Sides that were parallel stay parallel.\n- Held perpendicular to the plane, it gives a line segment.\n**Answer:** An \\(n\\)-sided polygon (regular only when parallel to the plane), or a line segment."
+  },
+  {
+    "ref": "IT p.89 Q8",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "stem": "How would the projections of a cube and a cone look?",
+    "solution": "The idea: it depends on how the solid is held.\n- A cube with one face parallel to the plane projects to a square.\n- A cone with its axis parallel to the plane projects to an isosceles triangle.\n- A cone with its axis pointing straight at the plane projects to a circle.\n**Answer:** Usually a square for the cube, and a triangle or a circle for the cone. Other positions give other shapes."
+  },
+  {
+    "ref": "IT p.90 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "The objects and their projections on an upright plane are: a line segment, held in two different tilts, whose projection is a shorter line segment; a cube with a face parallel to the plane, whose projection is a square; and an upright cone, whose projection is a triangle.",
+    "stem": "In each case, can you visualise another object that gives the same projection?",
+    "solution": "The idea: anything that fills the same outline, when pushed straight towards the plane, works.\n- **Tilted line:** another line with its ends at different distances from the plane, or a flat triangle made of such lines.\n- **Cube:** a flat square sheet, or a long cuboid with the same square end.\n- **Cone (triangle shape):** a flat triangle, or a square pyramid.\n**Answer:** Yes, in every case. Many different objects give the same projection."
+  },
+  {
+    "ref": "IT p.91 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "context": "A cone stands on its base, and its projection is taken on an upright plane.",
+    "stem": "Find another object that makes the same projection as that of a given cone.",
+    "solution": "The idea: a cone seen from the side looks like a triangle.\n- A flat triangle cut from card, of the same base and height, gives the same triangle.\n- So does a square pyramid with the same height and width, seen face on.\n**Answer:** For example, a flat triangular card or a square pyramid."
+  },
+  {
+    "ref": "FiO 4.4 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "The figure shows the three views of three different lines, drawn on a square grid. Each line is level (horizontal), and all three have the same front view.",
+    "stem": "Observe the front view, top view and side view of the different lines. Is there any relation between their lengths?",
+    "solution": "The idea: count squares, and use the grid to measure the slanting lines.\n| Line | Front | Side | Top |\n|---|---|---|---|\n| 1 | 12 | 0 (a dot) | 12 |\n| 2 | 12 | 5 | 13 |\n| 3 | 12 | 9 | 15 |\nThe top view of a slanting line is the hypotenuse of a right triangle.\n\\(12^2 + 5^2 = 169 = 13^2\\)\n\\(12^2 + 9^2 = 225 = 15^2\\)\n**Answer:** \\((\\text{top})^2 = (\\text{front})^2 + (\\text{side})^2\\)"
+  },
+  {
+    "ref": "FiO 4.4 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "stem": "Find the front view, top view and side view of each of the following solids, fixing its orientation with respect to the vertical, horizontal and side planes: cube, cuboid, parallelepiped, cylinder, cone, prism, and pyramid.",
+    "solution": "The idea: fix how each solid sits, then look from the front, from the top and from the side.\n| Solid (how it sits) | Front view | Top view | Side view |\n|---|---|---|---|\n| Cube, a face in front | square | square | square |\n| Cuboid, a face in front | rectangle | rectangle | rectangle |\n| Parallelepiped, rectangle base, leaning to the right | parallelogram | rectangle with an inner line | rectangle |\n| Cylinder, standing | rectangle | circle | rectangle |\n| Cone, standing | triangle | circle with a centre dot | triangle |\n| Triangular prism, lying, a triangle end in front | triangle | rectangle with a middle line | rectangle |\n| Square pyramid, standing | triangle | square with both diagonals | triangle |\n**Answer:** As in the table. A different way of placing a solid gives different views."
+  },
+  {
+    "ref": "IT p.94 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "context": "A torch shines on an object held in front of a wall. Observe what happens to the size of the shadow as you vary the distance between the torch and the object.",
+    "stem": "Why does this happen?",
+    "solution": "- The shadow gets bigger when the torch is brought closer to the object, and smaller when the torch is moved away.\n- A torch sends light out from nearly one point, so the rays spread apart.\n- From close up, the rays passing the edges of the object spread more steeply, so they cover a bigger patch of wall.\n- From far away, the rays are nearly parallel, so the shadow is nearly the size of the object.\n**Answer:** Because the light rays spread out from the torch."
+  },
+  {
+    "ref": "FiO 4.5 Q1 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "EASY",
+    "context": "The solid is made of identical cubes. In the top view, keep the front of the solid at the bottom of your drawing. In the side view, the front of the solid is on the left.",
+    "setLabel": "FiO 4.5 Q1",
+    "stem": "(a) Draw the top view, front view and the side view of the combination of identical cubes shown in the figure.",
+    "solution": "The idea: look straight along each arrow and draw one square for every cube face you see in that direction.\n**Front view:** 2 squares side by side.\n**Top view:** 2 squares in the front row, and 1 square behind the right one (an L shape).\n**Side view:** 2 squares side by side.\nDraw a line inside a view only where the depth changes.\n**Answer:** The three views described above."
+  },
+  {
+    "ref": "FiO 4.5 Q1 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "context": "The solid is made of identical cubes. In the top view, keep the front of the solid at the bottom of your drawing. In the side view, the front of the solid is on the left.",
+    "setLabel": "FiO 4.5 Q1",
+    "stem": "(b) Draw the top view, front view and the side view of the combination of identical cubes shown in the figure.",
+    "solution": "The idea: look straight along each arrow and draw one square for every cube face you see in that direction.\n**Front view:** an L shape of 3 squares: 2 in the bottom row and 1 on top of the right one.\n**Top view:** 2 squares in the back row, and 1 square in front of the left one.\n**Side view:** an L shape of 3 squares: 2 in the bottom row and 1 on top of the right (back) one.\nDraw a line inside a view only where the depth changes.\n**Answer:** The three views described above."
+  },
+  {
+    "ref": "FiO 4.5 Q1 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "EASY",
+    "context": "The solid is made of identical cubes. In the top view, keep the front of the solid at the bottom of your drawing. In the side view, the front of the solid is on the left.",
+    "setLabel": "FiO 4.5 Q1",
+    "stem": "(c) Draw the top view, front view and the side view of the combination of identical cubes shown in the figure.",
+    "solution": "The idea: look straight along each arrow and draw one square for every cube face you see in that direction.\n**Front view:** 3 squares side by side.\n**Top view:** 3 squares in the back row, and 1 square in front of the left one.\n**Side view:** 2 squares side by side.\nDraw a line inside a view only where the depth changes.\n**Answer:** The three views described above."
+  },
+  {
+    "ref": "FiO 4.5 Q1 (d)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "The solid is made of identical cubes. In the top view, keep the front of the solid at the bottom of your drawing. In the side view, the front of the solid is on the left.",
+    "setLabel": "FiO 4.5 Q1",
+    "stem": "(d) Draw the top view, front view and the side view of the combination of identical cubes shown in the figure.",
+    "solution": "The idea: look straight along each arrow and draw one square for every cube face you see in that direction.\n**Front view:** column heights 3, 3 and 2 from left to right.\n**Top view:** a full 3 by 3 square.\n**Side view:** column heights 1, 1 and 3 from front to back.\nDraw a line inside a view only where the depth changes.\n**Answer:** The three views described above."
+  },
+  {
+    "ref": "FiO 4.5 Q1 (e)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "context": "The solid is made of identical cubes. In the top view, keep the front of the solid at the bottom of your drawing. In the side view, the front of the solid is on the left.",
+    "setLabel": "FiO 4.5 Q1",
+    "stem": "(e) Draw the top view, front view and the side view of the combination of identical cubes shown in the figure.",
+    "solution": "The idea: look straight along each arrow and draw one square for every cube face you see in that direction.\n**Front view:** a column of 3 squares with 1 more square on the right of the middle one.\n**Top view:** 2 squares side by side.\n**Side view:** a column of 3 squares.\nDraw a line inside a view only where the depth changes.\n**Answer:** The three views described above."
+  },
+  {
+    "ref": "FiO 4.5 Q1 (f)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "The solid is made of identical cubes. In the top view, keep the front of the solid at the bottom of your drawing. In the side view, the front of the solid is on the left.",
+    "setLabel": "FiO 4.5 Q1",
+    "stem": "(f) Draw the top view, front view and the side view of the combination of identical cubes shown in the figure.",
+    "solution": "The idea: look straight along each arrow and draw one square for every cube face you see in that direction.\n**Front view:** column heights 3, 2 and 3 from left to right (like a U).\n**Top view:** two full rows of 3 at the back, and 2 squares in front on the left.\n**Side view:** column heights 1, 1 and 3 from front to back.\nDraw a line inside a view only where the depth changes.\n**Answer:** The three views described above."
+  },
+  {
+    "ref": "FiO 4.5 Q2 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "context": "Imagine eight identical cubes, glued together along faces to form the letter C. Seen from the front it has 3 squares in the top row, 1 square at the left in each of the two middle rows, and 3 squares in the bottom row.",
+    "setLabel": "FiO 4.5 Q2",
+    "stem": "(i) This looks like a 'C' from the front. What does it look like from the side? From the top?",
+    "solution": "The idea: the C is one cube thick.\nFrom the side you see the four levels one above the other.\nFrom the top you see the top row of three cubes.\n**Answer:** From the side: an upright strip of 4 squares. From the top: a row of 3 squares."
+  },
+  {
+    "ref": "FiO 4.5 Q2 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "Imagine eight identical cubes, glued together along faces to form the letter C. Seen from the front it has 3 squares in the top row, 1 square at the left in each of the two middle rows, and 3 squares in the bottom row. The letter A is 4 squares wide and 4 squares tall: rows from the top are a full row of 4, the two end squares, a full row of 4, and the two end squares.",
+    "setLabel": "FiO 4.5 Q2",
+    "stem": "(ii) Glue additional cubes to make a shape that looks like 'C' from the front and 'A' from the top.",
+    "solution": "The idea: the front view and the top view must be equally wide. The A is 4 squares wide, so first add one cube to the right end of the top row and of the bottom row of the C.\nNow pull this C backwards to make slices, one behind another. In each slice keep only the columns where the A is filled.\nThe A, from front to back, uses columns: slice 1: 1 and 4; slice 2: 1 to 4; slice 3: 1 and 4; slice 4: 1 to 4.\nKeep the C shape inside those columns:\n| Slice | top level | 3rd level | 2nd level | bottom level |\n|---|---|---|---|---|\n| 1 (front) | 1, 4 | 1 | 1 | 1, 4 |\n| 2 | 1, 2, 3, 4 | 1 | 1 | 1, 2, 3, 4 |\n| 3 | 1, 4 | 1 | 1 | 1, 4 |\n| 4 (back) | 1, 2, 3, 4 | 1 | 1 | 1, 2, 3, 4 |\nThe numbers are the columns (from the left) that hold a cube.\n**Answer:** The solid in the table, with 32 cubes. Other solids also work."
+  },
+  {
+    "ref": "FiO 4.5 Q2 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "Imagine eight identical cubes, glued together along faces to form the letter C. Seen from the front it has 3 squares in the top row, 1 square at the left in each of the two middle rows, and 3 squares in the bottom row. The letter A is 4 squares wide and 4 squares tall: rows from the top are a full row of 4, the two end squares, a full row of 4, and the two end squares. The letter F has a full top row, then one square at the left, then a longer middle bar, then one square at the left.",
+    "setLabel": "FiO 4.5 Q2",
+    "stem": "(iii) Now, can you glue even more cubes to make it look like 'C' from the front, 'A' from the top, and 'F' from the side?",
+    "solution": "The idea: all three letters must fit a box 4 cubes long, 4 deep and 4 high. So draw the C and the F also 4 squares wide.\nA cube is kept only if it is inside the C from the front, inside the A from the top and inside the F from the side.\nLook at the side from the left, so the back of the solid is on the left of your view. Then the F needs: all 4 slices on the top level, only slice 4 on the 3rd level, slices 2 to 4 on the 2nd level and only slice 4 on the bottom level.\n| Slice | top level | 3rd level | 2nd level | bottom level |\n|---|---|---|---|---|\n| 1 (front) | 1, 4 | none | none | none |\n| 2 | 1, 2, 3, 4 | none | 1 | none |\n| 3 | 1, 4 | none | 1 | none |\n| 4 (back) | 1, 2, 3, 4 | 1 | 1 | 1, 2, 3, 4 |\nThe numbers are the columns (from the left) that hold a cube. All 20 cubes are joined, and each view gives its full letter.\n**Answer:** Yes. The solid in the table works."
+  },
+  {
+    "ref": "FiO 4.5 Q2 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "context": "Imagine eight identical cubes, glued together along faces to form the letter C. Seen from the front it has 3 squares in the top row, 1 square at the left in each of the two middle rows, and 3 squares in the bottom row.",
+    "setLabel": "FiO 4.5 Q2",
+    "stem": "(iv) Can you think of other letter combinations to make with a single combination of cubes in this manner?",
+    "solution": "The idea: pick two letters of the same width, one for the front and one for the top.\nExample: 'L' from the front and 'T' from the top, both on a 3 by 3 grid.\n- Make the T shape lying flat: a row of 3 cubes at the back and 2 more cubes coming forward from its middle.\n- Stand 2 cubes on the left end of the back row.\nFrom the front you see an L, and from above you see a T.\n**Answer:** Yes, for example L from the front and T from the top."
+  },
+  {
+    "ref": "FiO 4.5 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "In the figure, the three views are at the top and the seven solids (i) to (vii) are below. The front of each solid faces the lower left, and the side view is taken from the right.",
+    "stem": "Which solid corresponds to the given top view, front view, and side view?",
+    "solution": "The idea: rule out solids one view at a time.\n- The front view has a tall left half and a slightly lower right half. So the back wall runs the full width with one step. This leaves (ii), (iii) and (vi).\n- In (vi) the right part of the wall is the taller one, so (vi) is out.\n- The top view shows the front part sticking out only on the left, with no gap. (iii) has a gap in front.\n**Answer:** (ii)"
+  },
+  {
+    "ref": "FiO 4.5 Q4 (i to iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "Using identical cubes, make a solid that gives the following projections. Broken lines show edges that are hidden from view.",
+    "setLabel": "FiO 4.5 Q4",
+    "stem": "Make a solid that gives the projections (i), (ii) and (iii).",
+    "solution": "The idea: the top view tells where cubes stand, and the front and side views tell how high.\nColumns are counted from the left and rows from the front.\n**Bottom level (7 cubes):** front row: columns 1 and 3; middle row: columns 1, 2, 3; back row: columns 2 and 3.\n**Second level (2 cubes):** back row: columns 2 and 3.\nCheck all three views against your model.\n**Answer:** A solid of 9 cubes, built as above."
+  },
+  {
+    "ref": "FiO 4.5 Q4 (iv to vi)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "Using identical cubes, make a solid that gives the following projections. Broken lines show edges that are hidden from view.",
+    "setLabel": "FiO 4.5 Q4",
+    "stem": "Make a solid that gives the projections (iv), (v) and (vi).",
+    "solution": "The idea: the top view tells where cubes stand, and the front and side views tell how high.\nColumns are counted from the left and rows from the front.\n**Bottom level (5 cubes):** front row: column 1; middle row: columns 1 and 2; back row: columns 1 and 2.\n**Second level (2 cubes):** back row: columns 1 and 2.\nCheck all three views against your model.\n**Answer:** A solid of 7 cubes, built as above."
+  },
+  {
+    "ref": "FiO 4.5 Q4 (vii to ix)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "context": "Using identical cubes, make a solid that gives the following projections. Broken lines show edges that are hidden from view.",
+    "setLabel": "FiO 4.5 Q4",
+    "stem": "Make a solid that gives the projections (vii), (viii) and (ix).",
+    "solution": "The idea: the top view tells where cubes stand, and the front and side views tell how high.\nColumns are counted from the left and rows from the front.\n**Bottom level (5 cubes):** front row: column 1; middle row: columns 1 and 2; back row: columns 1 and 2.\n**Second level (2 cubes):** back row: columns 1 and 2.\n**Third level (1 cube):** back row: column 2.\nCheck all three views against your model.\n**Answer:** A solid of 8 cubes, built as above."
+  },
+  {
+    "ref": "FiO 4.5 Q5",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "MODERATE",
+    "stem": "Find the number of cubes in this stack of identical cubes.",
+    "solution": "The idea: count level by level, including the cubes you cannot see that hold up others.\nTop level: 1 cube.\nSecond level: \\(1 + 2 = 3\\) cubes.\nThird level: \\(1 + 2 + 3 = 6\\) cubes.\nBottom level: \\(1 + 2 + 3 + 4 = 10\\) cubes.\nTotal \\(= 1 + 3 + 6 + 10 = 20\\)\n**Answer:** 20 cubes"
+  },
+  {
+    "ref": "FiO 4.5 Q6",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Projections and Views",
+    "difficulty": "HARD",
+    "stem": "What are the different shapes the projection of a cube can make under different orientations?",
+    "solution": "The idea: turn the cube and count how many faces can be seen.\n- One face towards the plane: a square.\n- Turned about one edge: two faces show, giving a rectangle.\n- Turned so that three faces show: a hexagon.\n- Balanced on a corner: a regular hexagon.\n**Answer:** A square, a rectangle or a hexagon (regular when seen corner on)."
+  },
+  {
+    "ref": "IT p.97 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "HARD",
+    "stem": "A cube is balanced on one corner vertex and projected down to the floor. Why do all the projected edges have equal length?",
+    "solution": "The idea: use the symmetry of the cube at its bottom corner.\n- Three edges meet at the corner the cube stands on.\n- When the cube is balanced, all three lean at the same angle to the floor.\n- Equal edges leaning at the same angle have equal projections.\n- Every other edge of the cube is parallel to one of these three, so its projection has the same length.\n**Answer:** Because all the edges are equally tilted to the floor."
+  },
+  {
+    "ref": "IT p.99 Q1 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "EASY",
+    "context": "The figure shows one of the basic Tetris shapes, made of four squares.",
+    "setLabel": "IT p.99 Q1",
+    "stem": "(i) Imagine these are cubes, not squares. Draw this shape on your isometric paper.",
+    "solution": "The idea: on isometric paper, height is drawn straight up, and length and depth along the two slanting directions.\nDraw it along the depth axis: draw one end face, then three edges 4 units long going back, then close the far end. Mark a line across at every unit.\nDraw only the edges you can see. Shade the faces in three tones if it helps.\n**Answer:** An isometric drawing of a row of 4 cubes. It may be turned along any of the three axes."
+  },
+  {
+    "ref": "IT p.99 Q1 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "EASY",
+    "context": "The figure shows one of the basic Tetris shapes, made of four squares.",
+    "setLabel": "IT p.99 Q1",
+    "stem": "(ii) Imagine these are cubes, not squares. Draw this shape on your isometric paper.",
+    "solution": "The idea: on isometric paper, height is drawn straight up, and length and depth along the two slanting directions.\nDraw a block 2 units long, 2 units high and 1 unit deep. Draw the front face first, then the three depth edges, each 1 unit. Mark the unit lines.\nDraw only the edges you can see. Shade the faces in three tones if it helps.\n**Answer:** An isometric drawing of a 2 by 2 block of cubes. It may be turned along any of the three axes."
+  },
+  {
+    "ref": "IT p.99 Q1 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "MODERATE",
+    "context": "The figure shows one of the basic Tetris shapes, made of four squares.",
+    "setLabel": "IT p.99 Q1",
+    "stem": "(iii) Imagine these are cubes, not squares. Draw this shape on your isometric paper.",
+    "solution": "The idea: on isometric paper, height is drawn straight up, and length and depth along the two slanting directions.\nDraw the L on the front: 3 units up and 2 units along the bottom. Give every corner a depth edge of 1 unit and join their ends. Mark the unit lines.\nDraw only the edges you can see. Shade the faces in three tones if it helps.\n**Answer:** An isometric drawing of an L of 4 cubes. It may be turned along any of the three axes."
+  },
+  {
+    "ref": "IT p.99 Q1 (iv)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "MODERATE",
+    "context": "The figure shows one of the basic Tetris shapes, made of four squares.",
+    "setLabel": "IT p.99 Q1",
+    "stem": "(iv) Imagine these are cubes, not squares. Draw this shape on your isometric paper.",
+    "solution": "The idea: on isometric paper, height is drawn straight up, and length and depth along the two slanting directions.\nDraw the zigzag on the front: two cubes one above the other, then two more one step to the right and one step lower. Give each corner a depth edge of 1 unit.\nDraw only the edges you can see. Shade the faces in three tones if it helps.\n**Answer:** An isometric drawing of a zigzag of 4 cubes. It may be turned along any of the three axes."
+  },
+  {
+    "ref": "IT p.99 Q1 (v)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "MODERATE",
+    "context": "The figure shows one of the basic Tetris shapes, made of four squares.",
+    "setLabel": "IT p.99 Q1",
+    "stem": "(v) Imagine these are cubes, not squares. Draw this shape on your isometric paper.",
+    "solution": "The idea: on isometric paper, height is drawn straight up, and length and depth along the two slanting directions.\nDraw the T on the front: a row of 3 units with 1 unit below the middle. Give each corner a depth edge of 1 unit and join their ends.\nDraw only the edges you can see. Shade the faces in three tones if it helps.\n**Answer:** An isometric drawing of a T of 4 cubes. It may be turned along any of the three axes."
+  },
+  {
+    "ref": "IT p.99 Q2",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "MODERATE",
+    "stem": "How would you draw a \\(2 \\times 2 \\times 2\\) cube on an isometric grid?",
+    "solution": "The idea: draw the same picture as for a unit cube, with every edge 2 grid units long.\nPick a grid point. Go 2 units straight up, 2 units along the length direction and 2 units along the depth direction.\nComplete the two front faces and the top face.\nThe outline is a regular hexagon of side 2 units, with three edges meeting at its centre.\nTo show the small cubes, draw the middle lines on each face.\n**Answer:** A regular hexagon of side 2 units split into three rhombuses."
+  },
+  {
+    "ref": "IT p.100 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "MODERATE",
+    "context": "On isometric paper, moving straight up stands for height, and moving along the two slanting directions stands for length and depth.",
+    "stem": "Why is this correspondence between directions on isometric paper and axes of the solid so effective for communicating the shape of the solid?",
+    "solution": "On isometric paper, the vertical direction stands for height, and the two slanting directions stand for length and depth.\n- Parallel edges of the solid stay parallel in the drawing.\n- So each edge is drawn in one of just three directions, and we can tell which axis it follows.\n- One unit has the same drawn length along all three axes, so lengths can be counted on the grid.\n**Answer:** The drawing keeps both the directions and the lengths of the edges easy to read."
+  },
+  {
+    "ref": "FiO 4.6 Q1",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "HARD",
+    "context": "The 5 ways shown are flat shapes of four cubes: a straight row, a 2 by 2 square block, an L, a zigzag and a T.",
+    "stem": "In addition to the 5 ways shown, are there any additional ways of gluing four cubes together along faces? Can you visualise and draw these as well?",
+    "solution": "The idea: the 5 shapes are all flat. Now let one cube stick up out of the flat.\nStart with 3 cubes in an L shape lying on the table. Put the 4th cube on top of one of them.\n- On top of the corner cube: three arms go in three different directions, like the corner of a box.\n- On top of one end cube: a twisted shape.\n- On top of the other end cube: the mirror image of that twisted shape.\n**Answer:** Yes, 3 more, so there are 8 shapes in all. (If mirror images count as the same, there are 2 more.)"
+  },
+  {
+    "ref": "FiO 4.6 Q2 (a)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "MODERATE",
+    "context": "Hint: decide whether each edge goes with the direction of its axis (for example, up) or against it (down) before you draw it.",
+    "setLabel": "FiO 4.6 Q2",
+    "stem": "(a) Draw the figure shown on the isometric grid.",
+    "solution": "The figure is 5 cubes in an L shape: 3 in a row along the depth, and 2 more stacked on the back one.\nStart at the bottom front corner. Draw the small square end: 1 unit up and 1 unit along the length.\nDraw the depth edges: 3 units at the bottom, and 2 units on top of the front arm.\nThen go 2 units up, draw the small top face, and come down 3 units at the back.\n**Answer:** An L-shaped solid drawn with edges in the three grid directions, 3 cubes long and 3 cubes high."
+  },
+  {
+    "ref": "FiO 4.6 Q2 (b)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "HARD",
+    "context": "Hint: decide whether each edge goes with the direction of its axis (for example, up) or against it (down) before you draw it.",
+    "setLabel": "FiO 4.6 Q2",
+    "stem": "(b) Draw the figure shown on the isometric grid.",
+    "solution": "Take the length along one slanting direction, the depth along the other and the height straight up.\nDraw the front face first: 7 units along the bottom, up 2, back 2, up 3, back 2, down 3, back 3 and down 2.\nFrom every corner that can be seen, draw a depth edge of 2 units.\nJoin the far ends.\n**Answer:** A long block 7 units long and 2 high, with a 2 by 3 tower on it, all 2 units deep."
+  },
+  {
+    "ref": "FiO 4.6 Q2 (c)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "MODERATE",
+    "context": "Hint: decide whether each edge goes with the direction of its axis (for example, up) or against it (down) before you draw it.",
+    "setLabel": "FiO 4.6 Q2",
+    "stem": "(c) Draw the figure shown on the isometric grid.",
+    "solution": "Take the length along one slanting direction, the depth along the other and the height straight up.\nDraw the front face: 3 units along the bottom, up 1, then back 1 and up 1 twice more, back 1 and down 3.\nFrom each corner that can be seen, draw a depth edge of 3 units.\nJoin the far ends.\n**Answer:** A staircase with 3 steps, each step 1 unit high and 1 unit wide, and 3 units deep."
+  },
+  {
+    "ref": "FiO 4.6 Q3",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "HARD",
+    "context": "The figure shows a loop of cubes with two balls on it. The arrows show the way the balls roll.",
+    "stem": "Is there anything strange about the path of this ball? Recreate it on the isometric grid. [Hint: Consider a portion of this figure that is physically realisable and identify the 3 primary directions.]",
+    "solution": "The idea: follow the arrows once round the loop and keep track of the height.\nThe ball rolls along the low level, then climbs up one step, then climbs up another step.\nIt never goes down. Still, it arrives back where it started.\nThat cannot happen with a real object. The drawing makes a high block at the back look joined to a low one.\n**To recreate it:** from the start, draw a low row of 5 cubes going down to the right. From its far end, go up to the right with stacks 1, 2 and 3 cubes high (the first stack is the end of the row). On top level, add 1 more cube towards the upper left. Then draw a low row of 5 cubes from the start going up to the right. Its far end cube is drawn right beside the high cube, so the two look joined.\n**Answer:** Yes. The ball keeps going up and still returns to the start, which is impossible in real life."
+  },
+  {
+    "ref": "FiO 4.6 Q4 (i)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "HARD",
+    "context": "The figure shows a triangle made of cubes.",
+    "setLabel": "FiO 4.6 Q4",
+    "stem": "(i) Would it be possible to build a model out of actual cubes? What are the front, top, and side profiles of this impossible triangle?",
+    "solution": "The idea: look at the three arms. One goes up, one goes along the length and one goes along the depth.\nThree arms in three perpendicular directions cannot close into a triangle. So it cannot be built as a closed triangle.\nYou can build the three arms as an open chain. From one special viewpoint the two free ends seem to touch.\nFor that open chain:\n- **Front:** an L shape turned over, made of the upright arm and the length arm (9 squares).\n- **Top:** an L shape made of the length arm and the depth arm (9 squares).\n- **Side:** an L shape made of the upright arm and the depth arm (9 squares).\n**Answer:** No closed model is possible. Each profile is an L shape with arms of 5 squares."
+  },
+  {
+    "ref": "FiO 4.6 Q4 (ii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "MODERATE",
+    "context": "The figure shows a triangle made of cubes.",
+    "setLabel": "FiO 4.6 Q4",
+    "stem": "(ii) Recreate this on an isometric grid.",
+    "solution": "The idea: draw three arms of 5 cubes, each along one grid direction. Neighbouring arms share a corner cube.\nStart at the bottom. Draw 5 cubes straight up.\nFrom the top cube, draw 5 cubes going down to the right.\nFrom the end of that arm, draw cubes going down to the left until they reach the bottom cube.\nRub out the hidden lines, so that the last arm goes behind the upright one.\nShade the three kinds of faces in three tones.\n**Answer:** A triangle of 12 cubes, with 5 along each side."
+  },
+  {
+    "ref": "FiO 4.6 Q4 (iii)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Isometric Drawing",
+    "difficulty": "HARD",
+    "context": "The figure shows a triangle made of cubes.",
+    "setLabel": "FiO 4.6 Q4",
+    "stem": "(iii) Why does the illusion work?",
+    "solution": "- A flat drawing does not show how far away each cube is.\n- In an isometric drawing, a point near us and a point far behind can land on the same spot.\n- The bottom of the upright arm and the end of the depth arm are drawn at the same place, though in space they are far apart.\n- Each corner looks correct on its own, so the eye joins them into one solid.\n**Answer:** The drawing hides depth, so two ends that are apart look joined."
+  }
+]
