@@ -123,11 +123,20 @@ function Question({
       {shown > 1 && q.answer?.solution && (
         <div className="mt-[0.8em] border-t pt-[0.6em] text-[0.85em]">
           <Kicker>Working</Kicker>
-          <BlockText text={q.answer.solution} solution />
+          {/* A long working in two columns, so the board does not scroll. */}
+          <div className={cn(longWorking(q.answer.solution) && "lg:columns-2 lg:gap-[1.6em]")}>
+            <BlockText text={q.answer.solution} solution />
+          </div>
         </div>
       )}
     </>
   );
+}
+
+/** Four lines or more. A table is never split between columns. */
+function longWorking(solution: string): boolean {
+  const lines = solution.split("\n").filter((l) => l.trim());
+  return lines.length >= 4 && !lines.some((l) => l.trim().startsWith("|"));
 }
 
 /** One slide with its first `shown` parts open. Sizes are in em: the deck sets one text size for the room. */

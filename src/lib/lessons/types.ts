@@ -26,17 +26,36 @@ export type RoadLeg = {
   back?: boolean;
   /** How long it takes, in any unit: the traveller moves to this scale. */
   time: number;
+  /** In a race: how long after the others it starts. */
+  wait?: number;
 };
 type Shown = {
   /** Opens with the answer, because it shows it. */
   withAnswer?: boolean;
 };
-/** A road with an arrow for each trip; `oneRow` puts the parts of one trip end to end. */
-export type RoadPicture = Shown & { kind: "road"; start: string; end: string; legs: RoadLeg[]; oneRow?: boolean };
+/**
+ * A road with an arrow for each trip; `oneRow` puts the parts of one trip end
+ * to end, `race` sends every trip off side by side.
+ */
+export type RoadPicture = Shown & { kind: "road"; start: string; end: string; legs: RoadLeg[]; oneRow?: boolean; race?: boolean };
 export type BarPart = { size: number; label: string; note?: string; /** A stop or a rest. */ idle?: boolean };
 /** Bars to one scale, usually time: the longer part is the part that counts more. */
 export type BarsPicture = Shown & { kind: "bars"; rows: { name: string; parts: BarPart[] }[] };
-export type LessonPicture = RoadPicture | BarsPicture;
+/** `size` draws a train, whose back end is at `from` and `to`; without it the mover is a dot. */
+export type Mover = { label: string; from: number; to: number; start: number; end: number; size?: number };
+/** People and trains on parallel tracks, all on one clock. */
+export type MotionPicture = Shown & {
+  kind: "motion";
+  length: number;
+  marks: { at: number; label: string }[];
+  /** A platform or a bridge. */
+  zones: { from: number; to: number; label: string }[];
+  movers: Mover[];
+};
+/** A dot on a round track, or a hand of a clock: where it starts and stops, in turns clockwise from the top. */
+export type Turner = { label: string; from: number; to: number; hand?: "hour" | "minute" };
+export type DialPicture = Shown & { kind: "dial"; marks: { at: number; label: string }[]; turners: Turner[] };
+export type LessonPicture = RoadPicture | BarsPicture | MotionPicture | DialPicture;
 
 export type Slide =
   | { kind: "idea"; title: string; formula?: string; points: string[]; picture?: LessonPicture }

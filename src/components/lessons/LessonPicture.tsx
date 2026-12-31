@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
-import { LABEL_SIZE, PICTURE_WIDTH, PLAY_SECONDS, ROAD_LEFT, ROAD_RIGHT, barScale, barTiming, drive, pictureAlt } from "@/lib/lessons/pictures";
-import type { BarsPicture, LessonPicture as Picture, RoadPicture } from "@/lib/lessons/types";
+import { DIAL_WORDS, LABEL_SIZE, PICTURE_WIDTH, PLAY_SECONDS, ROAD_LEFT, ROAD_RIGHT, barScale, barTiming, drives, moverTiming, pictureAlt, type Drive } from "@/lib/lessons/pictures";
+import type { BarsPicture, DialPicture, LessonPicture as Picture, MotionPicture, RoadPicture } from "@/lib/lessons/types";
 import { cn } from "@/lib/utils";
 
 const TEXT = { textAnchor: "middle", fontSize: LABEL_SIZE, fill: "currentColor" } as const;
@@ -14,7 +14,7 @@ const TEXT = { textAnchor: "middle", fontSize: LABEL_SIZE, fill: "currentColor" 
  * watch. It plays once when it opens. With reduced motion set, it is still.
  */
 export default function LessonPicture({ picture }: { picture: Picture }) {
-  const height = picture.kind === "bars" ? barsHeight(picture) : roadHeight(picture);
+  const height = heightOf(picture);
   const [played, setPlayed] = useState(0);
   return (
     <div data-picture className="mt-[0.7em] flex max-w-2xl flex-col items-start lg:flex-row lg:items-center lg:gap-2">
@@ -25,7 +25,10 @@ export default function LessonPicture({ picture }: { picture: Picture }) {
         aria-label={pictureAlt(picture)}
         className="h-auto w-full min-w-0 font-sans"
       >
-        {picture.kind === "bars" ? <Bars picture={picture} /> : <Road picture={picture} />}
+        {picture.kind === "bars" && <Bars picture={picture} />}
+        {picture.kind === "road" && <Road picture={picture} />}
+        {picture.kind === "motion" && <Motion picture={picture} />}
+        {picture.kind === "dial" && <Dial picture={picture} />}
       </svg>
       <button
         type="button"
@@ -40,6 +43,8 @@ export default function LessonPicture({ picture }: { picture: Picture }) {
     </div>
   );
 }
+
+const heightOf = (p: Picture) => (p.kind === "bars" ? barsHeight(p) : p.kind === "road" ? roadHeight(p) : p.kind === "dial" ? DIAL : motionHeight(p));
 
 const ROW = 74;
 const roadHeight = (p: RoadPicture) => (p.oneRow ? 56 + ROW + (p.legs.some((l) => l.note) ? 20 : 0) : 56 + p.legs.length * ROW);
@@ -78,14 +83,14 @@ function Road({ picture: p }: { picture: RoadPicture }) {
           </g>
         );
       })}
-      <Traveller picture={p} />
+      {drives(p).map((d, i) => (
+        <Traveller key={i} drive={d} />
+      ))}
     </>
   );
 }
 
-/** One dot for the whole trip, each leg taking its own share of the time. */
-function Traveller({ picture: p }: { picture: RoadPicture }) {
-  const { at, leg, keyTimes } = drive(p);
+function Traveller({ drive: { at, leg, keyTimes } }: { drive: Drive }) {
   const timing = { dur: `${PLAY_SECONDS}s`, begin: "0.4s", keyTimes: keyTimes.join(";"), fill: "freeze" } as const;
   const xs = at.map((share) => ROAD_LEFT + (ROAD_RIGHT - ROAD_LEFT) * share);
   const ys = leg.map((i) => 94 + i * ROW);
@@ -144,6 +149,140 @@ function Bars({ picture: p }: { picture: BarsPicture }) {
                 </g>
               );
             })}
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** Stands in for a moving part when the reader has motion turned off. */
+const STILL = "hidden fill-brand motion-reduce:inline";
+const LANE = 70;
+const motionTop = (p: MotionPicture) => (p.marks.some((m) => m.label) || p.zones.some((z) => z.label) ? 34 : 4);
+const motionHeight = (p: MotionPicture) => motionTop(p) + p.movers.length * LANE + 6;
+
+function Motion({ picture: p }: { picture: MotionPicture }) {
+  const inset = 12;
+  const x = (at: number) => inset + ((PICTURE_WIDTH - 2 * inset) * at) / p.length;
+  const wide = (size: number) => x(size) - inset;
+  const top = motionTop(p);
+  const bottom = motionHeight(p) - 4;
+  // A label near an edge starts or ends there, so none is cut off.
+  const anchor = (at: number) => (x(at) < 70 ? "start" : x(at) > PICTURE_WIDTH - 70 ? "end" : "middle");
+  return (
+    <>
+      {p.zones.map((z) => (
+        <g key={`${z.from}${z.label}`}>
+          <rect x={x(z.from)} y={top} width={wide(z.to - z.from)} height={bottom - top} className="fill-result-seen/20" />
+          <text {...TEXT} x={x((z.from + z.to) / 2)} y={24} fontWeight={600}>
+            {z.label}
+          </text>
+        </g>
+      ))}
+      {p.marks.map((m) => (
+        <g key={`${m.at}${m.label}`}>
+          <line x1={x(m.at)} x2={x(m.at)} y1={top} y2={bottom} stroke="currentColor" strokeWidth={3} strokeDasharray="6 6" opacity={0.45} />
+          <text {...TEXT} textAnchor={anchor(m.at)} x={x(m.at)} y={24} fontWeight={600}>
+            {m.label}
+          </text>
+        </g>
+      ))}
+      {p.movers.map((m, i) => {
+        const y = top + i * LANE + 48;
+        const right = m.to >= m.from;
+        const [a, b] = [x(m.from), x(m.to)];
+        const still = m.from === m.to;
+        const timing = { dur: `${PLAY_SECONDS}s`, begin: "0.4s", keyTimes: moverTiming(p, i).join(";"), fill: "freeze" } as const;
+        const values = [a, a, b, b].join(";");
+        return (
+          <g key={i}>
+            <text {...TEXT} textAnchor={right ? "start" : "end"} x={right ? 2 : PICTURE_WIDTH - 2} y={y - 20}>
+              {m.label}
+            </text>
+            {m.size ? (
+              <>
+                <line x1={0} x2={PICTURE_WIDTH} y1={y + 14} y2={y + 14} stroke="currentColor" strokeWidth={2} opacity={0.45} />
+                {!still && <rect x={b} y={y - 12} width={wide(m.size)} height={24} rx={6} fill="none" stroke="currentColor" strokeWidth={2} strokeDasharray="6 6" opacity={0.45} />}
+                <rect x={a} y={y - 12} width={wide(m.size)} height={24} rx={6} className={STILL} />
+                <rect x={a} y={y - 12} width={wide(m.size)} height={24} rx={6} className="fill-brand motion-reduce:hidden">
+                  <animate attributeName="x" values={values} {...timing} />
+                </rect>
+              </>
+            ) : (
+              <>
+                {!still && (
+                  <>
+                    <line x1={a} x2={b - (right ? 12 : -12)} y1={y} y2={y} stroke="currentColor" strokeWidth={4} />
+                    <path d={`M ${b} ${y} l ${right ? -18 : 18} -10 v 20 z`} fill="currentColor" />
+                  </>
+                )}
+                <circle cx={a} cy={y} r={11} strokeWidth={3} className="fill-brand stroke-card motion-reduce:hidden">
+                  <animate attributeName="cx" values={values} {...timing} />
+                </circle>
+              </>
+            )}
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+const DIAL = 212;
+const TURNER = ["fill-brand stroke-brand", "fill-result-seen stroke-result-seen", "fill-foreground stroke-foreground"];
+/** A turner stands still for the first tenth, so the class sees where it starts. */
+const TURN_TIMES = "0;0.1;1";
+
+function Dial({ picture: p }: { picture: DialPicture }) {
+  const [cx, cy, radius] = [128, DIAL / 2, 72];
+  const place = (at: number, r: number) => [cx + r * Math.sin(2 * Math.PI * at), cy - r * Math.cos(2 * Math.PI * at)] as const;
+  return (
+    <>
+      <circle cx={cx} cy={cy} r={radius} fill="none" stroke="currentColor" strokeWidth={4} opacity={0.45} />
+      {p.marks.map((m) => {
+        const [x1, y1] = place(m.at, radius - 9);
+        const [x2, y2] = place(m.at, radius + 9);
+        const [x, y] = place(m.at, radius + 22);
+        const side = Math.sin(2 * Math.PI * m.at);
+        return (
+          <g key={`${m.at}${m.label}`}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth={4} />
+            <text {...TEXT} textAnchor={Math.abs(side) < 0.3 ? "middle" : side > 0 ? "start" : "end"} x={x} y={y + 8}>
+              {m.label}
+            </text>
+          </g>
+        );
+      })}
+      {p.turners.map((t, i) => {
+        const long = t.hand === "hour" ? 44 : 68;
+        const shape = t.hand ? (
+          <line x1={cx} y1={cy} x2={cx} y2={cy - long} strokeWidth={t.hand === "hour" ? 9 : 5} strokeLinecap="round" />
+        ) : (
+          <circle cx={cx} cy={cy - radius} r={12} />
+        );
+        const angle = (turns: number) => `${turns * 360} ${cx} ${cy}`;
+        return (
+          <g key={i} className={TURNER[i % 3]}>
+            <g transform={`rotate(${angle(t.to)})`} className="hidden motion-reduce:inline">
+              {shape}
+            </g>
+            <g transform={`rotate(${angle(t.to)})`} className="motion-reduce:hidden">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values={[t.from, t.from, t.to].map(angle).join(";")}
+                keyTimes={TURN_TIMES}
+                dur={`${PLAY_SECONDS}s`}
+                begin="0s"
+                fill="freeze"
+              />
+              {shape}
+            </g>
+            <circle cx={DIAL_WORDS + 10} cy={cy - (p.turners.length - 1) * 20 + i * 40} r={9} />
+            <text x={DIAL_WORDS + 28} y={cy - (p.turners.length - 1) * 20 + i * 40 + 8} fontSize={LABEL_SIZE} fill="currentColor" stroke="none">
+              {t.label}
+            </text>
           </g>
         );
       })}
