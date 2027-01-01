@@ -1,5 +1,5 @@
 /**
- * Score 17 JEE Mains and 19 MHT-CET and NDA questions normally again
+ * Score 17 JEE Mains, 19 MHT-CET and NDA and 1 HSC question normally again
  * (owner, 2027-01-01). Each was
  * grace because its stem was misprinted; the stem is now corrected
  * (scripts/reviews/apply-owner-settle.ts) and it is off
@@ -19,6 +19,8 @@ import type { MockQuestionSnapshot } from "../../src/lib/mocks/reconstruct";
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
 const IDS = [
+  // Maharashtra HSC Class 12
+  "371fe787-02e3-45d1-928b-beab1f20a316",
   // MHT-CET and NDA
   "7692fb49-a012-4954-a1a3-92fe5012adaa",
   "737ed947-36f8-42f7-a512-b5d1ece1c386",
