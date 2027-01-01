@@ -28,6 +28,8 @@ export type HeaderSession = {
   targetExams: ExamSlug[];
   /** The student's half of the PYQs tab split (lib/pyqs/tabSplit), from their account id. */
   pyqsTabArm?: PyqsTabArm;
+  /** V is V+ for them (0406, lib/plus/inV): its name, its mark and the link to their lessons. */
+  plus?: boolean;
 };
 
 /**

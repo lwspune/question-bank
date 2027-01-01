@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import VFace from "./VFace";
+import VName, { VPlusMark } from "./VName";
 import { V_WINDOW, V_WINDOW_HEADER } from "./chatStyles";
 
 /**
@@ -16,9 +17,12 @@ export default function VLoadingFrame({ onClose }: { onClose: () => void }) {
         <div className="flex min-w-0 items-center gap-3">
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25">
             <VFace avatar="talk" className="h-8 w-8 object-contain" />
+            <VPlusMark />
           </span>
           <div className="min-w-0">
-            <p className="truncate font-sans text-base font-semibold leading-tight">Ask V</p>
+            <p className="truncate font-sans text-base font-semibold leading-tight">
+              Ask <VName />
+            </p>
             <p className="truncate text-xs text-white/85">Your PYQ Vault study guide</p>
           </div>
         </div>

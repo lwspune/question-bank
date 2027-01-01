@@ -71,7 +71,7 @@ export default function ConversationThread({ summary, turns }: { summary: ReactN
               ) : (
                 <div>
                   {/* As the student saw it: V's face above the reply, the reply full width (2026-12-07). */}
-                  <VTurnHead avatar="idle" />
+                  <VTurnHead avatar="idle" plain />
                   {(() => {
                     // A bubble per step where the student saw one (step chips, 2026-11-15); never tappable here.
                     const parts = t.stepped ? replyParts(t.reply) : null;

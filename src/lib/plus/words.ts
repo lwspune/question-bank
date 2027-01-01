@@ -3,7 +3,7 @@ import { istDayKey } from "@/lib/email/dueNudge";
 import { moments, type Evidence, type IdeaState } from "./ideas";
 import type { Reason } from "./session";
 
-export const PLUS_PATH = "/plus";
+export { PLUS_PATH } from "./path";
 export const PLAN_PATH = "/plus/plan";
 
 export const STATE_LABEL: Record<IdeaState, string> = {

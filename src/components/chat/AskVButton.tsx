@@ -67,11 +67,12 @@ export default function AskVButton(
   // One identity request per page load, shared with the header (lib/viewer/useViewerSession).
   const { session, loading } = useViewerSession();
   const signedIn = !!session;
+  const plus = session?.plus === true;
   if (!on || loading) return null;
   const inner = (
     <>
       <MessageCircleQuestion className={compact ? "h-3 w-3" : "h-4 w-4"} aria-hidden />
-      Ask V
+      {plus ? "Ask V+" : "Ask V"}
     </>
   );
   if (!signedIn) {
@@ -85,7 +86,7 @@ export default function AskVButton(
     <button
       type="button"
       onClick={() => askVAbout(detail)}
-      aria-label={ariaLabel}
+      aria-label={plus ? ariaLabel.replace(/^Ask V\b/, "Ask V+") : ariaLabel}
       className={cn(look, className)}
     >
       {inner}

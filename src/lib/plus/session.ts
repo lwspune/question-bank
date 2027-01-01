@@ -48,6 +48,8 @@ export type PlusLesson = {
   taughtAt: string | null;
   startedAt: string;
   finishedAt: string | null;
+  /** They asked for it: Teach me this now (0406). */
+  asked?: boolean;
 };
 /** One tap, in the order made. `ref`: the question, the quick check, or for a teaching step the lesson. */
 export type PlusEvent = { kind: "pick" | "how" | "check" | "teach"; ref: string; label: string | null; correct: boolean | null; reason: Reason | null; /** A teaching step's place (0404). */ step?: number | null };

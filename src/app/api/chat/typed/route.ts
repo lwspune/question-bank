@@ -127,6 +127,8 @@ import { isBoardAnswerAsk, serveBoardAnswer } from "@/lib/chat/boardAnswer";
 import { boardAnswerDeps, offersBoardAnswer } from "@/lib/chat/boardAnswerServer";
 import { readLiveSlip, saveSlip } from "@/lib/chat/slipServer";
 import { briefOn } from "@/lib/chat/studentBrief";
+import { plusBriefFor } from "@/lib/plus/briefServer";
+import { readPlusInV } from "@/lib/plus/inV";
 import { mockDetailDeps } from "@/lib/chat/mockDetail";
 import { loadReportAndPlan } from "@/lib/mocks/findingsServer";
 import { loadStudentBrief, withinMs } from "@/lib/chat/studentBriefServer";
@@ -162,17 +164,22 @@ const BRIEF_MEMO_MS = 10 * 60 * 1000;
 const BRIEF_WAIT_MS = 3000;
 const briefMemo = createProgressMemo<string | null>(200, BRIEF_MEMO_MS);
 
-async function ownBrief(userId: string, conversationId: string | null): Promise<string | null> {
+async function ownBrief(userId: string, conversationId: string | null, plus: boolean): Promise<string | null> {
+  const db = createSupabaseServerClient();
   const brief = await withinMs(
-    briefMemo.get(`${userId}:${conversationId ?? ""}`, () =>
-      loadStudentBrief({
-        db: createSupabaseServerClient(),
-        userId,
-        now: new Date(),
-        loadPayload: () => ownPayload(userId),
-        conversationId,
-      })
-    ),
+    briefMemo.get(`${userId}:${conversationId ?? ""}${plus ? ":plus" : ""}`, async () => {
+      const [own, lessons] = await Promise.all([
+        loadStudentBrief({ db, userId, now: new Date(), loadPayload: () => ownPayload(userId), conversationId }),
+        // V+ (0406): their lessons and plan. One part failing leaves the other.
+        plus
+          ? plusBriefFor(createSupabaseAdminClient(), userId, new Date()).catch((err) => {
+              console.error("V+ brief failed", err);
+              return null;
+            })
+          : null,
+      ]);
+      return [own, lessons].filter(Boolean).join("\n\n") || null;
+    }),
     BRIEF_WAIT_MS
   );
   if (brief === null) console.error("V brief: none for this answer (slow, failed or signed out)");
@@ -533,6 +540,7 @@ export async function POST(request: NextRequest) {
         try {
           const history = modelHistory(session);
           const ownId = userId;
+          const plus = ownId !== null && site !== "intl" && (await readPlusInV(ownId));
           // V remembers the slip (step 4, 0355): kept only for a signed-in student, with the ask-first question on.
           const slipsKept = settings.rememberSlip && settings.askFirst && ownId !== null;
           // Check as it goes (0373): a signed-in student's explanation or hint may hold its steps behind a check.
@@ -569,7 +577,8 @@ export async function POST(request: NextRequest) {
           // The brief (0381) is read beside the profile, so it adds no wait of its own on a warm memory.
           const [profile, studentBrief, pageNotes] = await Promise.all([
             ownId ? readProfileForV(ownId) : Promise.resolve(null),
-            ownId && briefOn(settings.studentBrief, ownId) ? ownBrief(ownId, conversationId) : Promise.resolve(null),
+            // V+ students get it whichever half of v-student-brief they fall in.
+            ownId && (plus || briefOn(settings.studentBrief, ownId)) ? ownBrief(ownId, conversationId, plus) : Promise.resolve(null),
             // The notes topic on their page (0400); a tapped notes question already brings its own text.
             settings.knowsScreen && !notesBrief ? loadNotesPageBrief(pagePath, message) : Promise.resolve(null),
           ]);

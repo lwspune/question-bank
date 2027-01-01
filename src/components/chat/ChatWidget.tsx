@@ -169,6 +169,9 @@ import { isVReaction } from "@/lib/chat/reaction";
 import PracticeBuilder, { logBuilderStep } from "./PracticeBuilder";
 import { PENDING_BUILD_KEY } from "@/lib/chat/pendingBuild";
 import VLauncher from "./VLauncher";
+import VName, { VPlusMark } from "./VName";
+import { VPlusTeach, VPlusToday } from "./VPlusParts";
+import { useVPlus } from "@/lib/viewer/useVPlus";
 import { useLauncherTucked } from "./useLauncherTucked";
 import type { VStart } from "@/lib/chat/windowStart";
 import type { BuilderAnswers } from "@/lib/practiceTests/builder";
@@ -415,6 +418,7 @@ type ChatWidgetProps = {
 export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   // Loaded for a tap or an Ask V: open from the first paint, so the launcher's loading frame
   // gives way to the window with no closed button in between (the start effect does the rest).
+  const plus = useVPlus();
   const [open, setOpen] = useState(() => !!start && start.kind !== "quiet");
   // The Learn lesson playing full screen over V, tapped on a chapter map (2026-11-22).
   const [playing, setPlaying] = useState<LessonTarget | null>(null);
@@ -2127,13 +2131,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   // V's latest reply (index into `turns`): a chapter lesson there puts its buttons under it and hides V's own.
   let lastReplyAt = turns.length - 1;
   while (lastReplyAt >= 0 && turns[lastReplyAt].role !== "assistant") lastReplyAt -= 1;
+  const lastExplainedAt = turns.findLastIndex((t) => t.role === "assistant" && !!t.explainedQuestionId);
   // A Learn map and a notes map the student picks from have no buttons of their own (2026-11-27), so V's stay.
   const lessonOpen = lastReplyAt >= 0 && !!turns[lastReplyAt].lesson && lessonHasButtons(turns[lastReplyAt].lesson!);
 
   return (
     <VLauncher
       open={open}
-      label={vLauncherLabel({ open, unread, dayDue: dayDot, giftDue: giftBadge, comeBackDue: comeBackBadge })}
+      label={vLauncherLabel({ open, unread, dayDue: dayDot, giftDue: giftBadge, comeBackDue: comeBackBadge, plus })}
       tucked={tucked}
       badge={launcherBadge}
       aboveCart={placement.aboveCart}
@@ -2174,7 +2179,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           ref={panelRef}
           role="dialog"
           aria-modal="true"
-          aria-label={building ? "Build a practice test with V" : "Chat with V"}
+          aria-label={building ? "Build a practice test with V" : plus ? "Chat with V+" : "Chat with V"}
           style={box ?? undefined}
           className={V_WINDOW}
           onKeyDown={(e) => {
@@ -2187,13 +2192,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
             <div className="flex min-w-0 items-center gap-3">
               <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25">
                 <VFace avatar="talk" className="h-8 w-8 object-contain" />
+                <VPlusMark />
               </span>
               <div className="min-w-0">
                 <p className="truncate font-sans text-base font-semibold leading-tight">
-                  {building ? "Build a practice test" : "Ask V"}
+                  {building ? "Build a practice test" : <>Ask <VName /></>}
                 </p>
                 <p className="truncate text-xs text-white/85">
-                  {building ? "V picks the questions for you" : "Your PYQ Vault study guide"}
+                  {building ? "V picks the questions for you" : <VPlusToday otherwise="Your PYQ Vault study guide" />}
                 </p>
               </div>
             </div>
@@ -2548,6 +2554,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                         </button>
                       )}
                     </div>
+                  )}
+                  {/* V+ (0406): a lesson on the idea behind this question, under the latest explanation only. */}
+                  {rateable && t.explained && !signInNeeded && i === lastExplainedAt && t.explainedQuestionId && (
+                    <VPlusTeach questionId={t.explainedQuestionId} disabled={sending} onGo={close} onShown={() => followRef.current.on && scrollList()} />
                   )}
                   {/* "Try it first" (2026-12-15): the offer before an explanation, the hint button first. */}
                   {t.tryFirst && choicesOpen(turns, i) && (
@@ -2960,7 +2970,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               </button>
             </div>
             <p className="mt-1.5 px-1 text-[11px] leading-snug text-muted-foreground">
-              V can make errors. Chats are saved to improve V.
+              <VName /> can make errors. Chats are saved to improve <VName />.
             </p>
           </form>
           )}

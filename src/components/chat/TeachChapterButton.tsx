@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { askVText } from "@/lib/chat/askVEvent";
 import { useVExplain } from "@/lib/chat/useVExplain";
+import { useVPlus } from "@/lib/viewer/useVPlus";
 import { teachChapterMessage, type TeachChapterFrom } from "@/lib/chat/teachChapter";
 import { sendActivity, sendActivityOnce } from "@/lib/activity/clientBeacon";
 
@@ -35,6 +36,7 @@ export default function TeachChapterButton({
   className: string;
 }) {
   const on = useVExplain();
+  const plus = useVPlus();
 
   useEffect(() => {
     if (on) sendActivityOnce(`teach_chapter:shown:${from}`, { kind: "surface_viewed", surface: "teach_chapter", action: "shown", from });
@@ -44,7 +46,7 @@ export default function TeachChapterButton({
   return (
     <button
       type="button"
-      aria-label={`Ask V to teach ${chapter}`}
+      aria-label={`Ask ${plus ? "V+" : "V"} to teach ${chapter}`}
       className={className}
       onClick={() => {
         sendActivity({ kind: "surface_viewed", surface: "teach_chapter", action: "tap", from, ...(chapterId ? { chapterId } : {}) });

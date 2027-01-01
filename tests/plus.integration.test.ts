@@ -26,6 +26,7 @@ vi.mock("@/lib/plus/teach", async () => {
 });
 
 import { POST } from "@/app/api/plus/route";
+import { GET as IDEA } from "@/app/api/plus/idea/route";
 import { POST as TALK } from "@/app/api/plus/talk/route";
 import { talkState } from "@/lib/plus/talk";
 import { lessonNow, loadBelief, loadCatalog, loadLastLessons, loadMember, loadOpenLesson, loadPast, type Member } from "@/lib/plus/query";
@@ -377,5 +378,70 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     session.user = null;
     expect((await post({ action: "start" })).status).toBe(401);
     session.user = user;
+  });
+
+  const offer = async (questionId: string) => {
+    const res = await IDEA(new NextRequest(`http://localhost:3000/api/plus/idea?question=${questionId}`));
+    return { status: res.status, body: await res.json() };
+  };
+  const open = () => loadOpenLesson(admin, member.userId, new Date());
+
+  it("offers to teach the idea behind a question only when V is V+ for them, it is weak, and there are steps (0406)", async () => {
+    const miss = (ref: string) => admin.from("user_activity").insert({ user_id: member.userId, kind: "answer_wrong", ref_id: ref, ref_kind: "question", metadata: { surface: "bank", chose: "B" } });
+    expect((await miss(q.base1)).error).toBeNull();
+    expect((await miss(q.main5)).error).toBeNull();
+    expect((await offer(q.base1)).body).toEqual({ ok: true, offer: null, today: null });
+    expect((await post({ action: "teach-me", questionId: q.base1 })).status).toBe(409);
+    expect((await admin.from("v_plus_members").update({ in_v: true }).eq("user_id", member.userId)).error).toBeNull();
+    expect((await offer(q.base1)).body.offer).toMatchObject({ name: "The base idea" });
+    const today = await IDEA(new NextRequest("http://localhost:3000/api/plus/idea"));
+    expect((await today.json()).today).toEqual(expect.any(String));
+    // No steps written for the main idea.
+    expect((await offer(q.main5)).body.offer).toBeNull();
+    expect((await offer("nonsense")).status).toBe(400);
+  });
+
+  it("opens the lesson they asked for at the idea, keeps the one they were in, and brings it back after (0406)", async () => {
+    const { resumeLesson } = await import("@/lib/plus/query");
+    await admin.from("v_plus_lessons").update({ dropped_at: new Date().toISOString() }).eq("user_id", member.userId).is("finished_at", null).is("dropped_at", null);
+    const made = await admin.from("v_plus_lessons").insert({ user_id: member.userId, chapter_id: chapterId, idea: idea("main"), planned_at: new Date().toISOString(), questions: [q.main2, q.main3] }).select("id").single();
+    expect(made.error).toBeNull();
+    const before = (await open())!;
+    await post({ action: "pick", questionId: q.main2, label: "B" });
+    const left = await now();
+    // Two taps at once make one lesson.
+    const taps = await Promise.all([post({ action: "teach-me", questionId: q.base1 }), post({ action: "teach-me", questionId: q.base1 })]);
+    expect(taps.map((t) => t.status)).toEqual([200, 200]);
+    const asked = (await open())!;
+    expect(asked).toMatchObject({ idea: idea("base"), gap: idea("base"), asked: true, recall: [], checks: [] });
+    expect(asked.questions).not.toContain(q.base1);
+    expect((await now()).step).toEqual({ step: "teach", idea: idea("base") });
+    const rows = await admin.from("v_plus_lessons").select("id, paused_at").eq("user_id", member.userId).is("finished_at", null).is("dropped_at", null);
+    expect(rows.data).toHaveLength(2);
+    // Asking for the same idea again is the same lesson.
+    expect((await post({ action: "teach-me", questionId: q.base1 })).status).toBe(200);
+    expect((await open())!.id).toBe(asked.id);
+
+    expect((await admin.from("v_plus_lessons").update({ finished_at: new Date().toISOString() }).eq("id", asked.id)).error).toBeNull();
+    expect((await post({ action: "start" })).status).toBe(200);
+    expect((await open())!.id).toBe(before.id);
+    expect((await now()).step).toEqual(left.step);
+    expect((await now()).events).toHaveLength(1);
+    // Start with one open changes nothing.
+    expect((await post({ action: "start" })).status).toBe(200);
+    expect((await open())!.id).toBe(before.id);
+
+    // One set aside too long ago is not brought back.
+    const old = new Date(Date.now() - 4 * DAY).toISOString();
+    expect((await admin.from("v_plus_lessons").update({ paused_at: old, started_at: old }).eq("id", before.id)).error).toBeNull();
+    expect(await resumeLesson(admin, member.userId, new Date())).toBeNull();
+  }, 90_000);
+
+  it("tells V the plan in words, for this student alone (0406)", async () => {
+    const { plusBriefFor } = await import("@/lib/plus/briefServer");
+    const b = (await plusBriefFor(admin, member.userId, new Date()))!;
+    expect(b).toContain("V+");
+    expect(b).toContain("The base idea");
+    expect(await plusBriefFor(admin, randomUUID(), new Date())).toBeNull();
   });
 });

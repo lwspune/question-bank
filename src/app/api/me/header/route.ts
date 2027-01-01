@@ -23,6 +23,7 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { getHeaderIdentity } from "@/lib/auth";
+import { readPlusInV } from "@/lib/plus/inV";
 import { saveSignupFacts, shouldSaveSignupFacts } from "@/lib/profile/signupFacts";
 import { REF_COOKIE } from "@/lib/referrals/referral";
 import { pyqsTabArmFor } from "@/lib/pyqs/tabSplit";
@@ -58,14 +59,16 @@ export async function GET(request: NextRequest) {
     }
     // The PYQs tab switch (migration 0341), cached 60 s; the split when unreadable.
     // Applied here, not in getHeaderIdentity: daily-cached pages import lib/auth.
-    const session = identity
+    const [mode, plus] = identity ? await Promise.all([readPyqsTabMode(), readPlusInV(identity.user.id)]) : [null, false];
+    const session = identity && mode
       ? {
           ...identity.session,
           pyqsTabArm: pyqsTabArmFor({
-            mode: await readPyqsTabMode(),
+            mode,
             userId: identity.user.id,
             isSuperadmin: identity.session.isSuperadmin,
           }),
+          ...(plus ? { plus } : {}),
         }
       : null;
     return NextResponse.json({ session }, { headers: NO_STORE });

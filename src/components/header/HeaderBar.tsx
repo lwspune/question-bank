@@ -18,6 +18,7 @@ import {
 } from "@/lib/exam/examNav";
 import { resolveBankHref, type ExamSlug } from "@/lib/exam/examContext";
 import { resolveHomeHref } from "@/lib/header-session";
+import { PLUS_PATH } from "@/lib/plus/path";
 import { useViewerSession } from "@/lib/viewer/useViewerSession";
 import { usePulse } from "@/lib/viewer/usePulse";
 import { fifthTabFor } from "@/lib/nav/fifthTab";
@@ -219,6 +220,8 @@ export default function HeaderBar({
             {/* The store (2026-10-20): its own button, apart from the study tabs,
                 at every width (owner: "a separate buy section on top"). Called
                 Ebooks until 2026-11-23, when partner courses joined the books. */}
+            {/* V+ (0406): a student who has it gets the way to their lessons, and nobody else. */}
+            {session?.plus && <PlusLink />}
             <StoreLink />
             {/* Learn (2026-12-22, owner: "swap learn and gallery"), in the slot the
                 Visuals gallery had (and Classes before it), for every visitor; Visuals
@@ -287,6 +290,15 @@ function headerButtonClass(active: boolean): string {
   return (
     "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-2 text-sm sm:px-3 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 " +
     (active ? "bg-brand text-brand-foreground" : "bg-accent text-brand-accent hover:bg-brand/15 dark:bg-secondary")
+  );
+}
+
+function PlusLink() {
+  const active = usePublicPathname().startsWith(PLUS_PATH);
+  return (
+    <QuietLink href={PLUS_PATH} aria-label="V+: your lessons and plan" aria-current={active ? "page" : undefined} className={headerButtonClass(active)}>
+      <span>V+</span>
+    </QuietLink>
   );
 }
 

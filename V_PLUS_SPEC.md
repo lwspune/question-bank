@@ -69,6 +69,10 @@ Each stage is useful alone, has its own switch, and is shown to the owner before
 - **Good when:** V's answers to members name the right idea and never a fact that is not in the brief (V's own
   test cases, run only after the owner allows the spend).
 
+**Built 2027-01-01** (branch `feat/v-plus-in-v`, migration 0406: in the test database; goes to production
+before the push, off until `in_v` is set for a member). Files: ARCHITECTURE.md, the V+ line. The round button
+keeps V's face with a small plus. V's window shows the part of an idea's name before the colon.
+
 **Build plan (from reading the code, 2027-01-01).** In this order, each with its tests first:
 
 1. **Migration 0406.** `v_plus_members.in_v` (the switch, per member, off by default: never on `chat_settings`,
@@ -87,7 +91,7 @@ Each stage is useful alone, has its own switch, and is shown to the owner before
    idea, how it stands, and whether we have steps for it. The button shows only for a weak idea with steps.
    Worked out from stored answers, so it adds no AI cost.
 6. **An unfinished lesson is kept.** Starting an asked lesson pauses the open one; finishing it brings the
-   paused one back at the same step. One paused more than 3 days is dropped, as an open one is today.
+   paused one back at the same step. One started more than 3 days ago is dropped, paused or not.
 7. **The header link** to `/plus`, members only, and one fact so V can answer "what is V+?" for a member.
 
 **Tests:** the brief never states a number it was not given; not a member = no mark, no link, no extra text in
