@@ -9,6 +9,7 @@
  * student's login, the runner stand-ins that write nothing.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { plusLinks } from "@/lib/plus/brief";
 import { loadVContext } from "./context";
 import { askV, type AskVResult } from "./anthropic";
 import { tapTurnNote } from "./facts";
@@ -72,7 +73,7 @@ export async function answerWithV(input: {
   return {
     ...result,
     reply,
-    links: allowedReplyLinks(reply, ctx.allowedPaths),
+    links: allowedReplyLinks(reply, new Set([...ctx.allowedPaths, ...plusLinks(input.studentBrief)])),
     slip: input.askSlip && input.context.question?.working ? slip : null,
     rawCheck: input.checks ? rawCheck : null,
   };

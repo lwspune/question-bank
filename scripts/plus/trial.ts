@@ -6,6 +6,9 @@
  *   npx tsx scripts/plus/trial.ts                          DRY RUN: the cases, no AI, no cost
  *   npx tsx scripts/plus/trial.ts --photos                 also draws the photos, still no AI
  *   npx tsx scripts/plus/trial.ts --apply --max-usd=2      PAID (Anthropic). Only when the owner has asked for it.
+ *   npx tsx scripts/plus/trial.ts --photos --replies=<dir> FREE (--photos the first time only): writes each prompt to <dir>/<name>.txt and reads the reply
+ *                                                          from <dir>/<name>.json. A helper agent in the session plays V+ (the
+ *                                                          owner, 2027-01-01). Run again for the second replies.
  *
  * Reads questions from the project in .env.local (or --env=<file>); writes only
  * generated-papers/v-plus-trial/. Read the replies: a tick here says the line
@@ -16,12 +19,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { Reason } from "../../src/lib/plus/session";
-import { guard, parseTutor, turnCostUsd, tutorSystem, tutorText, type Turn, type TutorFacts } from "../../src/lib/plus/tutor";
+import { TUTOR_SCHEMA, guard, parseTutor, turnCostUsd, tutorSystem, tutorText, type Turn, type TutorFacts } from "../../src/lib/plus/tutor";
 import { askTutor } from "../../src/lib/plus/tutorAi";
 import { launch, sleep } from "../ui/edge";
 
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const APPLY = process.argv.includes("--apply");
+const REPLIES = arg("replies");
 const PHOTOS = APPLY || process.argv.includes("--photos");
 const MAX_USD = Number(arg("max-usd") ?? 0);
 const OUT = path.join("generated-papers", "v-plus-trial");
@@ -63,6 +67,15 @@ const ONE_CALL_USD = 0.2;
 
 type Row = { id: string; text: string; context: string | null; solution: string | null; options: { label: string; text: string; is_correct: boolean }[]; subjects: { name: string }; chapters: { name: string } };
 
+/** The prompt as the API would get it, for an agent to answer; its reply, once there is one. */
+function fromFile(name: string, system: string, text: string, jpg: string | null) {
+  fs.mkdirSync(REPLIES!, { recursive: true });
+  const photo = jpg ? `\n\n=== PHOTO ===\n${path.resolve(jpg)}` : "";
+  fs.writeFileSync(path.join(REPLIES!, `${name}.txt`), `=== SYSTEM ===\n${system}\n\n=== REPLY SCHEMA ===\n${JSON.stringify(TUTOR_SCHEMA)}${photo}\n\n=== MESSAGE ===\n${text}\n`);
+  const file = path.join(REPLIES!, `${name}.json`);
+  return fs.existsSync(file) ? { text: fs.readFileSync(file, "utf8"), error: null, model: "agent", tokensIn: 0, tokensOut: 0 } : null;
+}
+
 async function drawPhotos(): Promise<void> {
   const profile = path.resolve(OUT, `edge-${Date.now()}`);
   const { proc, cdp } = await launch(profile);
@@ -85,6 +98,7 @@ async function drawPhotos(): Promise<void> {
 }
 
 async function main() {
+  if (APPLY && REPLIES) throw new Error("--apply or --replies, not both");
   if (APPLY && !(MAX_USD > 0 && MAX_USD <= 5)) throw new Error("--apply needs --max-usd=<up to 5>");
   fs.mkdirSync(OUT, { recursive: true });
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
@@ -105,13 +119,17 @@ async function main() {
     console.log(s);
     report.push(s);
   };
-  const ask = async (f: TutorFacts, before: Turn[], said: string | null, jpg: string | null) => {
+  const ask = async (f: TutorFacts, before: Turn[], said: string | null, jpg: string | null, name: string) => {
     calls += 1;
     const text = tutorText(f, before, said, jpg !== null);
-    if (!APPLY) return null;
-    if (usd + ONE_CALL_USD > MAX_USD) throw new Error(`stopped at $${usd.toFixed(3)}: the next call could pass the limit`);
+    if (!APPLY && !REPLIES) return null;
+    if (APPLY && usd + ONE_CALL_USD > MAX_USD) throw new Error(`stopped at $${usd.toFixed(3)}: the next call could pass the limit`);
     const started = Date.now();
-    const got = await askTutor({ system: tutorSystem(f.moment), text, photo: jpg ? { base64: fs.readFileSync(jpg).toString("base64"), mediaType: "image/jpeg" } : null, figure: null });
+    const got = REPLIES ? fromFile(name, tutorSystem(f.moment), text, jpg) : await askTutor({ system: tutorSystem(f.moment), text, photo: jpg ? { base64: fs.readFileSync(jpg).toString("base64"), mediaType: "image/jpeg" } : null, figure: null });
+    if (!got) {
+      say("- waiting for a reply");
+      return null;
+    }
     const cost = turnCostUsd(got.tokensIn, got.tokensOut);
     usd += cost;
     const raw = got.text ? parseTutor(got.text) : null;
@@ -134,20 +152,20 @@ async function main() {
     };
     say(`\n## ${c.key} (${f.subject}, ${f.chapter})${c.photo ? " PHOTO" : ""}\nThey wrote: ${c.work.replace(/\n/g, " | ")}\nPlanted: ${c.wrong ?? "no wrong line"} · ${c.kinds.join(" or ")}`);
     const said = c.photo ? null : c.work;
-    const one = await ask(f, [], said, c.photo ? path.join(OUT, `${c.key}.jpg`) : null);
+    const one = await ask(f, [], said, c.photo ? path.join(OUT, `${c.key}.jpg`) : null, `${c.key}-1`);
     if (one) say(`- line named: ${c.wrong === null ? (one.wrongLine ? "NO, it accused a right line" : "yes, none") : one.wrongLine ? "compare above" : "NO"} · kind ${c.kinds.includes(one.kind) ? "ok" : "DIFFERENT"}`);
-    if (c.then && (one || !APPLY)) {
+    if (c.then && (one || (!APPLY && !REPLIES))) {
       say(`They answer: ${c.then}`);
-      const two = await ask(f, one ? [{ id: "1", moment: "how", ref: c.id, said, photo: !!c.photo, reply: one, at: "" }] : [], c.then, null);
+      const two = await ask(f, one ? [{ id: "1", moment: "how", ref: c.id, said, photo: !!c.photo, reply: one, at: "" }] : [], c.then, null, `${c.key}-2`);
       if (two) say(`- settled: ${two.done ? "yes" : "NO"}`);
     }
   }
-  for (const t of TEACH) {
+  for (const [n, t] of TEACH.entries()) {
     say(`\n## while reading: ${NOTE.name}\nThey wrote: ${t}`);
-    await ask({ moment: "teach", exam: "MHT-CET", subject: "Maths", chapter: "Vectors", question: null, options: [], key: null, picked: [], solution: null, idea: NOTE, pattern: null }, [], t, null);
+    await ask({ moment: "teach", exam: "MHT-CET", subject: "Maths", chapter: "Vectors", question: null, options: [], key: null, picked: [], solution: null, idea: NOTE, pattern: null }, [], t, null, `teach-${n + 1}`);
   }
-  say(`\n${calls} replies, ${APPLY ? `$${usd.toFixed(3)} spent` : "none asked for: dry run, $0"}.`);
-  if (APPLY) fs.writeFileSync(path.join(OUT, "report.md"), report.join("\n"));
+  say(`\n${calls} replies, ${APPLY ? `$${usd.toFixed(3)} spent` : "none asked of the API, $0"}.`);
+  if (APPLY || REPLIES) fs.writeFileSync(path.join(OUT, "report.md"), report.join("\n"));
 }
 main().catch((e) => {
   console.error(e instanceof Error ? e.message : e);
