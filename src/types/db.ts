@@ -8743,6 +8743,7 @@ export type Database = {
         Row: {
           active: boolean
           created_at: string
+          days: number | null
           exam_id: string
           live: boolean
           subjects: string[]
@@ -8752,6 +8753,7 @@ export type Database = {
         Insert: {
           active?: boolean
           created_at?: string
+          days?: number | null
           exam_id: string
           live?: boolean
           subjects: string[]
@@ -8760,6 +8762,7 @@ export type Database = {
         Update: {
           active?: boolean
           created_at?: string
+          days?: number | null
           exam_id?: string
           live?: boolean
           subjects?: string[]
