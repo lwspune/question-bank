@@ -290,7 +290,9 @@
     "49": "The sum of all the local minimum values of the twice differentiable function \\(f:R \\rightarrow R\\) defined by \\(f(x) = x^{3} - 3x^{2} - \\frac{3f''(2)}{2}x + f''(1)\\) is :",
     "58": "In a triangle \\(ABC\\), if \\(|\\overrightarrow{BC}| = 3,|\\overrightarrow{CA}| = 5\\) and \\(|\\overrightarrow{BA}| = 7\\), then the projection of the vector \\(\\overrightarrow{BA}\\) on \\(\\overrightarrow{BC}\\) is equal to",
     "6": "Consider a binary star system of star A and star B with masses \\(m_{A}\\) and \\(m_{B}\\) revolving in circular orbits of radii \\(r_{A}\\) and \\(r_{B}\\), respectively. If \\(T_{A}\\) and \\(T_{B}\\) are the time periods of star A and star B, respectively, then:",
-    "26": "Bakelite is a cross-linked polymer of formaldehyde and:"
+    "26": "Bakelite is a cross-linked polymer of formaldehyde and:",
+    "5": "One mole of an ideal gas at \\(27^{\\circ}C\\) is taken from A to B as shown in the given PV indicator diagram. The work done by the system will be \\(\\_\\_\\_\\_\\_ \\times 10^{- 1}\\text{ }J\\).\n\n[Given: \\(R = 8.3\\text{ }J/mole\\text{ }K\\), \\(\\ln 2 = 0.6931\\)] (Round off to the nearest integer)",
+    "4": "A certain metallic surface is illuminated by monochromatic radiation of wavelength \\(\\lambda\\). The stopping potential for photoelectric current for this radiation is \\(3V_{0}\\). If the same surface is illuminated with a radiation of wavelength \\(2\\lambda\\), the stopping potential is \\(V_{0}\\). The threshold wavelength of this surface for photoelectric effect is \\(\\_\\_\\_\\_\\_\\ \\lambda\\)."
   },
   "notes": {
     "18": "Source solution had a trailing-backslash KaTeX break; replaced with an authored solution.",
@@ -301,8 +303,8 @@
   },
   "authoredSolutions": {
     "3": "With constant power, \\(Fv = P\\), so \\(mv\\frac{dv}{dt} = P\\). Starting from rest, \\(\\int_{0}^{v} v\\,dv = \\frac{P}{m}\\int_{0}^{t} dt\\) gives \\(v = \\sqrt{\\frac{2P}{m}}\\,t^{1/2}\\). Then \\(\\frac{dx}{dt} = \\sqrt{\\frac{2P}{m}}\\,t^{1/2}\\), and with \\(x = 0\\) at \\(t = 0\\), \\[x = \\sqrt{\\frac{2P}{m}}\\cdot\\frac{2}{3}\\,t^{3/2} \\propto t^{3/2}.\\] Hence option (b).",
-    "4": "As printed the data cannot happen: light of wavelength \\(2\\lambda\\) carries less energy per photon, so its stopping potential must be smaller, not three times larger. Solving the printed equations, \\(eV_{0} = \\frac{hc}{\\lambda} - \\phi\\) and \\(3eV_{0} = \\frac{hc}{2\\lambda} - \\phi\\): multiply the first by 3 and equate, \\(\\frac{3hc}{\\lambda} - 3\\phi = \\frac{hc}{2\\lambda} - \\phi\\), so \\(\\phi = \\frac{5hc}{4\\lambda}\\) and \\(\\lambda_{0} = \\frac{hc}{\\phi} = \\frac{4\\lambda}{5}\\), option (b), the official answer. But then \\(\\lambda\\) is longer than the threshold wavelength and could not eject electrons at all. (With the two potentials swapped, \\(3V_{0}\\) at \\(\\lambda\\) and \\(V_{0}\\) at \\(2\\lambda\\), the threshold is \\(4\\lambda\\).)",
-    "5": "For an isothermal process \\(W = P_{1}V_{1}\\ln\\frac{V_{2}}{V_{1}}\\). From the graph \\(P_{1}V_{1} = 400 \\times 2 = 800\\ J\\) and \\(\\frac{V_{2}}{V_{1}} = 2\\): \\[W = 800\\ln 2 \\approx 800 \\times 0.7 = 560\\ J.\\] Hence option (c), the official key. (Exactly, \\(800\\ln 2 = 554.5\\ J\\). And the printed \\(T = 300\\ K\\), \\(n = 1\\) would give \\(nRT = 2494\\ J\\), not \\(800\\ J\\); the answer uses the graph's \\(P\\) and \\(V\\).)",
+    "4": "Use \\(eV_s = \\dfrac{hc}{\\lambda} - \\phi\\) for each radiation.\n\\[3eV_{0} = \\frac{hc}{\\lambda} - \\phi, \\qquad eV_{0} = \\frac{hc}{2\\lambda} - \\phi\\]\nMultiply the second by 3 and equate it to the first: \\(\\dfrac{3hc}{2\\lambda} - 3\\phi = \\dfrac{hc}{\\lambda} - \\phi\\). So \\(2\\phi = \\dfrac{hc}{2\\lambda}\\) and \\(\\phi = \\dfrac{hc}{4\\lambda}\\).\n\nAt the threshold \\(\\phi = \\dfrac{hc}{\\lambda_0}\\), so \\(\\lambda_0 = 4\\lambda\\). The answer is 4.",
+    "5": "**Note:** The pressures on the graph do not fit 1 mole at \\(27^\\circ C\\). Use \\(n\\), \\(R\\) and \\(T\\) from the question and only the ratio of volumes from the graph.\n\nFrom A to B the product \\(PV\\) stays the same (\\(200 \\times 2 = 100 \\times 4\\)), so the process is isothermal at \\(T = 300\\ K\\).\n\\[W = nRT\\ln\\frac{V_2}{V_1} = 1 \\times 8.3 \\times 300 \\times \\ln\\frac{4}{2} = 2490 \\times 0.6931 = 1725.8\\ J\\]\nThis is \\(17258 \\times 10^{-1}\\ J\\), so the answer is 17258.",
     "6": "The two stars pull each other with equal and opposite forces, and both turn about their common centre of mass. The centre of mass stays on the line joining them, so the stars are always on opposite sides of it.\n\nFor this to hold at every moment, both must turn through the same angle in the same time. So they have the same angular speed \\(\\omega\\), and \\(T = \\dfrac{2\\pi}{\\omega}\\) is the same for both, whatever their masses and radii: \\(T_{A} = T_{B}\\), option (a).\n\nKepler's rule \\(T^2 \\propto r^3\\) in option (c) is for bodies moving around the same fixed centre of force, which is not the case here.",
     "10": "Let the path length be \\(L\\). Walking on the stationary escalator takes \\(t_{1}\\), so the boy's walking speed is \\(\\frac{L}{t_{1}}\\). Standing on the moving escalator takes \\(t_{2}\\), so the escalator's speed is \\(\\frac{L}{t_{2}}\\). Walking on the moving escalator, the speeds add: \\[v = L\\left(\\frac{1}{t_{1}} + \\frac{1}{t_{2}}\\right).\\] The time is \\(\\frac{L}{v} = \\frac{t_{1}t_{2}}{t_{1} + t_{2}}\\), option (d).",
     "15": "An electron of de Broglie wavelength \\(\\lambda\\) has momentum \\(p = \\frac{h}{\\lambda}\\) and kinetic energy \\(K = \\frac{p^{2}}{2m} = \\frac{h^{2}}{2m\\lambda^{2}}\\). The cut-off wavelength \\(\\lambda_{0}\\) is produced when all of this energy goes into one photon: \\[\\frac{hc}{\\lambda_{0}} = \\frac{h^{2}}{2m\\lambda^{2}}\\ \\Rightarrow\\ \\lambda_{0} = \\frac{2mc\\lambda^{2}}{h}.\\] Hence option (a).",
@@ -359,5 +361,9 @@
   "answerOverrides": {
     "6": "A",
     "26": "D"
+  },
+  "numericOverrides": {
+    "5": 17258,
+    "4": 4
   }
 }
