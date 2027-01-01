@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rowHash } from "../scripts/lib/rowHash";
+import { rowHash, storedRowHash } from "../scripts/lib/rowHash";
 import { contentHash, numericContentHash, subjectiveContentHash } from "../src/lib/upload/hash";
 
 const opts = [
@@ -17,5 +17,19 @@ describe("rowHash", () => {
   it("refuses what it cannot hash", () => {
     expect(() => rowHash("mcq", "q", null, [{ ...opts[0] }])).toThrow(/correct option/);
     expect(() => rowHash("msq", "q", null, opts)).toThrow(/msq/);
+  });
+});
+
+describe("storedRowHash: the hash a live row carries today", () => {
+  const four = ["A", "B", "C", "D"].map((label) => ({ label, text: `opt ${label}`, is_correct: false }));
+
+  it("reads a question that was stored without a key", () => {
+    expect(storedRowHash("mcq", "Stem", null, four)).toBe(contentHash("Stem", four.map((o) => o.text), ""));
+    expect(() => rowHash("mcq", "Stem", null, four)).toThrow(/no correct option/);
+  });
+
+  it("is rowHash for a question that has one", () => {
+    const keyed = four.map((o) => ({ ...o, is_correct: o.label === "C" }));
+    expect(storedRowHash("mcq", "Stem", null, keyed)).toBe(rowHash("mcq", "Stem", null, keyed));
   });
 });

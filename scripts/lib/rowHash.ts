@@ -12,3 +12,12 @@ export function rowHash(format: string, text: string, context: string | null, op
   if (!right) throw new Error("no correct option");
   return contentHash(text, options.map((o) => o.text), right.label);
 }
+
+/**
+ * The hash a LIVE row carries today. An MCQ stored before it had a key was hashed
+ * with an empty one; a row about to be written must have a key (rowHash refuses).
+ */
+export function storedRowHash(format: string, text: string, context: string | null, options: { label: string; text: string; is_correct: boolean }[]): string {
+  if (format === "mcq" && !options.some((o) => o.is_correct)) return contentHash(text, options.map((o) => o.text), "");
+  return rowHash(format, text, context, options);
+}
