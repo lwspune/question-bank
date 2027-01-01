@@ -129,6 +129,8 @@ import { readLiveSlip, saveSlip } from "@/lib/chat/slipServer";
 import { briefOn } from "@/lib/chat/studentBrief";
 import { plusBriefFor } from "@/lib/plus/briefServer";
 import { readPlusInV } from "@/lib/plus/inV";
+import { dayIsFull } from "@/lib/plus/day";
+import { DAY_LINE, MESSAGES_A_DAY } from "@/lib/plus/tutor";
 import { mockDetailDeps } from "@/lib/chat/mockDetail";
 import { loadReportAndPlan } from "@/lib/mocks/findingsServer";
 import { loadStudentBrief, withinMs } from "@/lib/chat/studentBriefServer";
@@ -324,8 +326,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
     }
 
+    // V+ (0407): one daily limit for the chat and the lessons together, in place of the hourly one.
+    const isPlus = userId !== null && site !== "intl" && (await readPlusInV(userId));
+    const day = isPlus && userId ? await dayIsFull(admin, userId, new Date()) : null;
+    if (day?.full) {
+      return NextResponse.json(
+        { error: DAY_LINE, retryAfter: day.retryAfter, hourlyLimit: { line: DAY_LINE, limit: MESSAGES_A_DAY, offer: false, pass: null, premiumLimit: settings.premiumPerPersonPerHour } },
+        { status: 429, headers: { "Retry-After": String(day.retryAfter) } }
+      );
+    }
     const rl = await checkAndIncrement(admin, personBucket({ userId, ip: getClientIp(request) }), {
-      limit: settings.perPersonPerHour,
+      // For V+ only against a burst: the day's count is read, not claimed.
+      limit: isPlus ? Math.max(MESSAGES_A_DAY, settings.perPersonPerHour) : settings.perPersonPerHour,
       windowMs: HOUR_MS,
     });
     if (!rl.ok) {
@@ -540,7 +552,7 @@ export async function POST(request: NextRequest) {
         try {
           const history = modelHistory(session);
           const ownId = userId;
-          const plus = ownId !== null && site !== "intl" && (await readPlusInV(ownId));
+          const plus = ownId !== null && isPlus;
           // V remembers the slip (step 4, 0355): kept only for a signed-in student, with the ask-first question on.
           const slipsKept = settings.rememberSlip && settings.askFirst && ownId !== null;
           // Check as it goes (0373): a signed-in student's explanation or hint may hold its steps behind a check.

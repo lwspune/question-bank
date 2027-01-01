@@ -15,12 +15,13 @@ import type { ServedQuestion } from "@/lib/drill/service";
 import type { PickResult, Shown } from "@/lib/plus/query";
 import { DAYS_MAX, REASONS, type Reason } from "@/lib/plus/session";
 import type { TalkState } from "@/lib/plus/talk";
+import ReportConceptDialog from "@/app/notes/_components/ReportConceptDialog";
 import { stepDone, type Teaching } from "@/lib/plus/teach/core";
 import { PLUS_PATH, afterHow } from "@/lib/plus/words";
 import type { StepCheck } from "@/lib/steps/core";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
-import { TalkPart, useTalk } from "./talk";
+import { AskPart, TalkPart, useTalk } from "./talk";
 import { TeachSteps } from "./teach";
 
 async function send<T>(body: Record<string, unknown>, quiet = false): Promise<T | null> {
@@ -49,6 +50,12 @@ export function FromTop() {
   }, []);
   return null;
 }
+
+/** The note behind a step is what gets reported, with where it was seen. */
+const Report = ({ idea, name, where }: { idea: string; name: string; where: string }) => {
+  const [subtopicSlug, conceptSlug] = idea.split("/");
+  return <ReportConceptDialog subtopicSlug={subtopicSlug} conceptSlug={conceptSlug} conceptName={name} step={where} />;
+};
 
 const Spin = () => <Loader2 className="h-4 w-4 animate-spin" aria-hidden />;
 
@@ -109,7 +116,7 @@ export function DaysPart({ days }: { days: number | null }) {
 }
 
 /** The idea in short steps, then the way on. The full note stays one tap away. */
-export function TeachPart({ teaching, taps, state, children }: { teaching: Teaching; taps: number[][]; state: TalkState; /** The full note. */ children: ReactNode }) {
+export function TeachPart({ idea, name, teaching, taps, state, children }: { idea: string; name: string; teaching: Teaching; taps: number[][]; state: TalkState; /** The full note. */ children: ReactNode }) {
   const [done, setDone] = useState(() => teaching.steps.every((s, i) => stepDone(s, taps[i])));
   // One after another, so they are kept in the order made. One that fails costs only the place they come back to.
   const saving = useRef<Promise<unknown>>(Promise.resolve());
@@ -118,10 +125,22 @@ export function TeachPart({ teaching, taps, state, children }: { teaching: Teach
   };
   return (
     <div className="space-y-4">
-      <TeachSteps teaching={teaching} taps={taps} onTap={save} onDone={() => setDone(true)} />
+      <TeachSteps teaching={teaching} taps={taps} onTap={save} onDone={() => setDone(true)}
+        under={(i, here) => (
+          <AskPart
+            state={state}
+            moment="teach"
+            on={{ at: "teach", step: i }}
+            here={here}
+            label="Which part loses you?"
+            before={() => saving.current}
+            report={<Report idea={idea} name={name} where={`V+ lesson, teaching step ${i + 1}`} />}
+          />
+        )}
+      />
       {done && (
         <>
-          <TaughtPart state={state} before={() => saving.current} />
+          <TaughtPart state={state} step={teaching.steps.length} before={() => saving.current} />
           <details className="rounded-2xl border bg-card px-4 sm:px-6">
             <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Read the full note</summary>
             <div className="pb-4">{children}</div>
@@ -132,14 +151,10 @@ export function TeachPart({ teaching, taps, state, children }: { teaching: Teach
   );
 }
 
-/** After the idea: on to a question, or say what is not clear when V+ can answer it (0403). `before`: what must be kept first. */
-export function TaughtPart({ state, before }: { state: TalkState; before?: () => Promise<unknown> }) {
+/** After the idea: on to a question, or say what is not clear. `before`: what must be kept first. */
+export function TaughtPart({ state, step, before }: { state: TalkState; /** lib/plus/point: the number of steps, 0 when none are written. */ step: number; before?: () => Promise<unknown> }) {
   const { loading, on } = useOn();
   const [busy, setBusy] = useState(false);
-  const talk = useTalk(state.turns);
-  const [asking, setAsking] = useState(state.turns.length > 0);
-  const [away, setAway] = useState(false);
-  const [text, setText] = useState("");
   const go = async () => {
     setBusy(true);
     await before?.();
@@ -147,33 +162,15 @@ export function TaughtPart({ state, before }: { state: TalkState; before?: () =>
     setBusy(false);
     if (ok) on();
   };
-  const canAsk = state.live && !away && !talk.over;
   return (
     <div className="space-y-4">
-      {asking && (
-        <>
-          <VLine>
-            <p>Tell me which part loses you. If you tried something, send a photo of it.</p>
-          </VLine>
-          {(canAsk || talk.turns.length > 0) && <TalkPart talk={canAsk ? talk : { ...talk, over: true }} moment="teach" questionId={null} text={text} setText={setText} onAway={() => setAway(true)} />}
-        </>
-      )}
-      {away && (
-        <VLine>
-          <p>I cannot answer that just now. {before ? "Open the full note below" : "Read the note once more"}, then try the question. If it does not go, we will come back to this.</p>
-        </VLine>
-      )}
       <div className={CHOICES}>
-        <button type="button" disabled={busy || loading || talk.busy} onClick={() => void go()} className={asking && canAsk ? OUTLINED : FILLED}>
+        <button type="button" disabled={busy || loading} onClick={() => void go()} className={FILLED}>
           {(busy || loading) && <Spin />}
           Got it, let me try one
         </button>
-        {canAsk && !asking && (
-          <button type="button" onClick={() => setAsking(true)} className={PLAIN}>
-            I do not get this
-          </button>
-        )}
       </div>
+      <AskPart state={state} moment="teach" on={{ at: "teach", step }} ask="I do not get this" label="Which part loses you? If you tried something, add a photo of it." before={before} />
     </div>
   );
 }
@@ -187,7 +184,7 @@ function useClock(key: unknown) {
   return () => (Date.now() - from.current) / 1000;
 }
 
-export function CheckPart({ check }: { check: StepCheck }) {
+export function CheckPart({ check, state }: { check: StepCheck; state: TalkState }) {
   const { loading, on } = useOn();
   const [picked, setPicked] = useState<number | null>(null);
   const [waiting, setWaiting] = useState(false);
@@ -206,6 +203,8 @@ export function CheckPart({ check }: { check: StepCheck }) {
     setWaiting(false);
     if (ok) on();
   };
+  const here = { at: "check", ref: check.checkId! } as const;
+  const report = check.concept && <Report idea={check.concept} name={check.conceptName ?? "this idea"} where="V+ lesson, quick question" />;
   return (
     <div className="space-y-4">
       <VCheckCard check={{ ...check, after: 1 }} picked={picked} onPick={pick} label="Quick question" rightLine="Right." review={false} roomy />
@@ -217,6 +216,8 @@ export function CheckPart({ check }: { check: StepCheck }) {
           </button>
         </div>
       )}
+      {/* One box for before the tap and one for after: what may be said changes with it, and so does the count. */}
+      <AskPart state={state} moment="check" on={here} label={picked === null ? "What is not clear in the question?" : "What do you want to ask?"} before={() => saving.current ?? Promise.resolve()} report={report} />
     </div>
   );
 }
@@ -266,7 +267,7 @@ export function QuestionPart({
     if (!got) return;
     const r = got.result;
     if (r.status === "right") {
-      const line = r.firstTry ? "Right, first time." : "Right, on the second try. I count this one as half, so I will give you another.";
+      const line = r.firstTry ? "Right, first time." : r.helped ? "Right, with a little help. I count this one as half, so I will give you another." : "Right, on the second try. I count this one as half, so I will give you another.";
       return setPhase({ at: "closed", line, right: true, shown: r.shown });
     }
     setStruck([...struck, label]);
@@ -329,6 +330,15 @@ export function QuestionPart({
         </div>
       </article>
 
+      <AskPart
+        state={talkBefore}
+        moment="try"
+        on={{ at: "question", ref: question.id }}
+        here={phase.at === "open" || phase.at === "again"}
+        label="Where are you stuck? You can add a photo of your working."
+        note={struck.length === 0 ? "If I help before you answer, I count this one as half." : null}
+      />
+
       <div ref={talk} aria-live="polite" className="scroll-mb-6 space-y-4">
         {phase.at === "again" && (
           <VLine>
@@ -384,6 +394,7 @@ export function QuestionPart({
                 {last}
               </button>
             </div>
+            <AskPart state={talkBefore} moment="after" on={{ at: "question", ref: question.id }} label="Which line of the solution is not clear?" />
           </>
         )}
       </div>
@@ -391,12 +402,13 @@ export function QuestionPart({
   );
 }
 
-/** After the second wrong try: their working, when V+ can read it (0403), else one tap. Either way the solution is never further than two taps. */
+/** After the second wrong try V+ asks first: their working, when it can read it (0403), else one tap. Either way the solution is never further than two taps. */
 function HowPart({ questionId, state, onDone }: { questionId: string; state: TalkState; onDone: (line: string, shown: Shown) => void }) {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState<Reason | null>(null);
-  const talk = useTalk(state.turns);
-  const [reasons, setReasons] = useState(!state.live && state.turns.length === 0);
+  const on = { at: "question", ref: questionId } as const;
+  const talk = useTalk(state, "how", on);
+  const [reasons, setReasons] = useState(!state.live && talk.turns.length === 0);
   const [away, setAway] = useState(false);
   const kind = talk.last?.kind ?? null;
   const canTalk = state.live && !away && !reasons;
@@ -412,7 +424,7 @@ function HowPart({ questionId, state, onDone }: { questionId: string; state: Tal
         <p>{canTalk || kind ? "Let us stop here. Show me how you worked it, and I will find the line where it turned." : "Let us stop here. Before I show you the answer, tell me how you got there."}</p>
       </VLine>
       {(canTalk || kind) && (
-        <TalkPart talk={canTalk ? talk : { ...talk, over: true }} moment="how" questionId={questionId} text={note} setText={setNote} onAway={() => (setAway(true), setReasons(kind === null))} />
+        <TalkPart talk={canTalk ? talk : { ...talk, over: true }} on={on} main label="Your working, line by line" text={note} setText={setNote} onAway={() => (setAway(true), setReasons(kind === null))} />
       )}
       {away && (
         <VLine>

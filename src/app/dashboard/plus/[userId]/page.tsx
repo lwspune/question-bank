@@ -9,8 +9,10 @@ import { loadEvents, loadLastLessons, loadMember, todayOf, type IdeaRow } from "
 import { nameOf } from "@/lib/plus/names";
 import { getBelief } from "@/lib/plus/service";
 import { REASONS, lessonEnd, type Reason } from "@/lib/plus/session";
-import { loadTurns, loadUsage, type TurnRow } from "@/lib/plus/talk";
-import { MONTH_USD, TURNS_A_DAY, kindWords, mistakeCounts } from "@/lib/plus/tutor";
+import { loadUsage } from "@/lib/plus/day";
+import { loadTurns, type TurnRow } from "@/lib/plus/talk";
+import Drawn from "@/app/plus/drawn";
+import { MESSAGES_A_DAY, MONTH_USD, type Moment, kindWords, mistakeCounts } from "@/lib/plus/tutor";
 import { STATE_LABEL, weekly } from "@/lib/plus/words";
 import { PHOTO_BUCKET } from "@/lib/chat/photo";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -21,6 +23,7 @@ export const metadata = { title: "What V+ believes" };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STATES: IdeaState[] = ["knows", "fading", "shaky", "guessed", "missing"];
 const when = (at: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }).format(new Date(at));
+const WROTE_AT: Record<Moment, string> = { how: "their working", teach: "while being taught", check: "at a quick question", try: "before answering", after: "about the solution" };
 const TH = "py-2 pr-3 text-left font-medium text-muted-foreground";
 const TD = "py-2 pr-3 align-top";
 
@@ -108,7 +111,7 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
           </p>
           <p className="text-sm text-muted-foreground">
             Reading their working with AI is {member.live ? "on" : "off"} for this student.
-            {usage && ` ${usage.today} of ${TURNS_A_DAY} replies used today. All V+ students this month: $${usage.monthUsd.toFixed(2)} of $${MONTH_USD}.`}
+            {usage && ` ${usage.today} of ${MESSAGES_A_DAY} messages used today, lessons and chat. All V+ students this month: $${usage.monthUsd.toFixed(2)} of $${MONTH_USD}.`}
           </p>
         </section>
 
@@ -144,7 +147,9 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
                   {taps.map((e, i) => (
                     <li key={i}>
                       {when(e.at)}:{" "}
-                      {e.kind === "teach"
+                      {e.kind === "ask"
+                        ? "asked V+ for help before answering"
+                        : e.kind === "teach"
                         ? `teaching step ${e.step! + 1}, picked ${e.label}: ${e.correct ? "right" : "wrong"}${e.seconds !== null ? ` in ${e.seconds} s` : ""}`
                         : e.kind === "how"
                         ? `"${REASONS[e.reason!]}"${e.note ? `, in their words: ${e.note}` : ""}`
@@ -155,7 +160,7 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
                 {turns.filter((t) => t.lessonId === l.id).map((t) => (
                   <div key={t.id} className="mt-3 space-y-1 border-l-2 pl-3">
                     <p className="text-muted-foreground">
-                      {when(t.at)}, {t.moment === "how" ? "their working" : "while being taught"}, ${t.costUsd.toFixed(3)}
+                      {when(t.at)}, {WROTE_AT[t.moment]}{t.moment === "teach" && t.step !== null ? `, step ${t.step + 1}` : ""}, ${t.costUsd.toFixed(3)}
                     </p>
                     {photoOf.has(t.storagePath) && (
                       <a href={photoOf.get(t.storagePath)} target="_blank" rel="noreferrer" className="font-medium text-brand-accent underline underline-offset-4">
@@ -166,6 +171,12 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
                     {t.reply?.read && <div className="text-muted-foreground">Read as: <BlockText text={t.reply.read} /></div>}
                     {t.reply?.wrongLine && <div>Wrong line: <BlockText text={t.reply.wrongLine} /></div>}
                     {t.reply ? <div>V+ said: <BlockText text={t.reply.say} /></div> : <p>No reply: {t.error ?? "still waiting"}</p>}
+                    {t.reply?.picture && (
+                      <div>
+                        {"figure" in t.reply.picture ? <Drawn figure={t.reply.picture.figure} /> : <p>Picture not shown: {t.reply.picture.dropped}.</p>}
+                        <p className="text-muted-foreground">What it was for: {t.reply.picture.shows || "not said"}</p>
+                      </div>
+                    )}
                     {t.held && <div>Held back, it gave the answer away: <BlockText text={t.held} /></div>}
                   </div>
                 ))}

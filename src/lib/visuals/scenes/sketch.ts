@@ -45,7 +45,7 @@ type Item =
   | { kind: "point"; at: Pt; label?: string; pos: Pos }
   | { kind: "segment" | "arrow"; from: Pt; to: Pt; label?: string; dash: boolean; labelAt?: [Pt, Pos] }
   | { kind: "line"; through: [Pt, Pt]; label?: string; dash: boolean; labelAt?: [Pt, Pos] }
-  | { kind: "polygon"; points: Pt[] }
+  | { kind: "polygon"; points: Pt[]; /** false: shading with no outline, for a side of a line, which has no other end (lib/visuals/figure.ts). */ edge?: false }
   | { kind: "circle"; center: Pt; r: number; dash: boolean }
   | { kind: "arc"; center: Pt; r: number; from: number; to: number }
   | { kind: "angle"; at: Pt; from: Pt; to: Pt; label?: string }
@@ -155,7 +155,7 @@ export const sketch: Scene<SketchParams> = {
           }
           case "polygon": {
             if (!Array.isArray(it.points) || it.points.length < 3 || it.points.length > 12) throw new ParamError(`${f}.points must be 3 to 12 points`);
-            return { ...base, kind: "polygon", points: it.points.map((q, k) => pt(q, `${f}.points[${k}]`)) };
+            return { ...base, kind: "polygon", points: it.points.map((q, k) => pt(q, `${f}.points[${k}]`)), ...(it.edge === false ? { edge: false as const } : {}) };
           }
           case "circle":
           case "arc": {

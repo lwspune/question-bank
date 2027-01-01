@@ -51,19 +51,22 @@ export type PlusLesson = {
   /** They asked for it: Teach me this now (0406). */
   asked?: boolean;
 };
-/** One tap, in the order made. `ref`: the question, the quick check, or for a teaching step the lesson. */
-export type PlusEvent = { kind: "pick" | "how" | "check" | "teach"; ref: string; label: string | null; correct: boolean | null; reason: Reason | null; /** A teaching step's place (0404). */ step?: number | null };
+/** One tap, in the order made. `ref`: the question, the quick check, or for a teaching step the lesson. ask: V+ helped on this question before it was answered (0407). */
+export type PlusEvent = { kind: "pick" | "how" | "check" | "teach" | "ask"; ref: string; label: string | null; correct: boolean | null; reason: Reason | null; /** A teaching step's place (0404). */ step?: number | null };
 
 export type QuestionStep =
   | { status: "open"; struck: string[] }
   | { status: "how"; struck: string[] }
-  | { status: "closed"; firstTry: boolean };
+  | { status: "closed"; firstTry: boolean; /** Right at once, but V+ had helped: neither right first time nor a miss. */ helped?: true };
 
 export function questionStep(questionId: string, events: readonly PlusEvent[]): QuestionStep {
   const mine = events.filter((e) => e.ref === questionId);
   const picks = mine.filter((e) => e.kind === "pick");
   const right = picks.findIndex((e) => e.correct === true);
-  if (right >= 0) return { status: "closed", firstTry: right === 0 };
+  if (right >= 0) {
+    const helped = right === 0 && mine.slice(0, mine.indexOf(picks[0])).some((e) => e.kind === "ask");
+    return helped ? { status: "closed", firstTry: false, helped } : { status: "closed", firstTry: right === 0 };
+  }
   if (mine.some((e) => e.kind === "how")) return { status: "closed", firstTry: false };
   const struck = picks.flatMap((e) => (e.label ? [e.label] : []));
   return { status: picks.length >= TRIES ? "how" : "open", struck };
@@ -73,14 +76,18 @@ const firstTry = (id: string, events: readonly PlusEvent[]) => {
   const s = questionStep(id, events);
   return s.status === "closed" && s.firstTry;
 };
+const missed = (id: string, events: readonly PlusEvent[]) => {
+  const s = questionStep(id, events);
+  return s.status === "closed" && !s.firstTry && !s.helped;
+};
 const closed = (id: string, events: readonly PlusEvent[]) => questionStep(id, events).status === "closed";
 
 /** The idea to teach: one from an earlier day that did not stay, else the first quick question not right. A skip is "I do not know". */
 export function gapOf(l: PlusLesson, events: readonly PlusEvent[]): string | null {
-  const slipped = l.recall.find((r) => closed(r.questionId, events) && !firstTry(r.questionId, events));
+  const slipped = l.recall.find((r) => missed(r.questionId, events));
   if (slipped) return slipped.idea;
-  const missed = l.checks.find((c) => events.some((e) => e.kind === "check" && e.ref === c.checkId && e.correct !== true));
-  return missed?.idea ?? null;
+  const broke = l.checks.find((c) => events.some((e) => e.kind === "check" && e.ref === c.checkId && e.correct !== true));
+  return broke?.idea ?? null;
 }
 
 export type Step =
@@ -116,7 +123,7 @@ export function lessonEnd(l: PlusLesson, events: readonly PlusEvent[]): LessonEn
     right: done.filter((id) => firstTry(id, events)).length,
     total: done.length,
     stayed: back.filter((r) => firstTry(r.questionId, events)).map((r) => r.idea),
-    slipped: back.filter((r) => !firstTry(r.questionId, events)).map((r) => r.idea),
+    slipped: back.filter((r) => missed(r.questionId, events)).map((r) => r.idea),
     gap: l.gap,
   };
 }

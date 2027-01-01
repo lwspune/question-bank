@@ -61,10 +61,10 @@ export function teachAt(t: Teaching, events: readonly PlusEvent[]): number {
   return at < 0 ? t.steps.length : at;
 }
 
-/** What they have read so far and where it did not land, for the AI when they say they do not get it. */
-export function teachText(t: Teaching, events: readonly PlusEvent[]): string {
+/** What they have read up to step `at` and where it did not land, for the AI when they ask about it. */
+export function teachText(t: Teaching, events: readonly PlusEvent[], at: number): string {
   return t.steps
-    .slice(0, teachAt(t, events) + 1)
+    .slice(0, at + 1)
     .map((s, i) => {
       const missed = tapsOn(events, i).filter((p) => p !== s.right);
       return `${i + 1}. ${s.say}\nAsked: ${s.ask} Right: ${s.options[s.right].text}${missed.length ? ` They first said: ${missed.map((p) => s.options[p].text).join(", then ")}` : ""}`;

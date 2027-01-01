@@ -4,7 +4,7 @@ import { askTutor } from "@/lib/plus/tutorAi";
 
 const sent = vi.fn();
 const answer = (body: object, status = 200) => sent.mockResolvedValue(new Response(JSON.stringify(body), { status }));
-const input = { system: "sys", text: "Replies left after this one: 2", photo: null, figure: null };
+const input = { moment: "how" as const, system: "sys", text: "Replies left after this one: 2", photo: null, figure: null };
 const good = { model: "claude-opus-5-6", stop_reason: "end_turn", content: [{ type: "thinking" }, { type: "text", text: "{}" }], usage: { input_tokens: 100, output_tokens: 20 } };
 
 beforeEach(() => {

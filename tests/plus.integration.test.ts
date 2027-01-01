@@ -28,7 +28,10 @@ vi.mock("@/lib/plus/teach", async () => {
 import { POST } from "@/app/api/plus/route";
 import { GET as IDEA } from "@/app/api/plus/idea/route";
 import { POST as TALK } from "@/app/api/plus/talk/route";
+import { dayIsFull, loadUsage } from "@/lib/plus/day";
+import { IDEA_MARKS } from "@/lib/plus/pictureMarks";
 import { talkState } from "@/lib/plus/talk";
+import { MESSAGES_A_DAY } from "@/lib/plus/tutor";
 import { lessonNow, loadBelief, loadCatalog, loadLastLessons, loadMember, loadOpenLesson, loadPast, type Member } from "@/lib/plus/query";
 import { lessonEnd } from "@/lib/plus/session";
 import { getTeaching } from "@/lib/plus/teach";
@@ -306,32 +309,60 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     await admin.from("v_plus_lessons").update({ dropped_at: new Date().toISOString() }).eq("user_id", member.userId).is("finished_at", null).is("dropped_at", null);
     const l = await admin.from("v_plus_lessons").insert({ user_id: member.userId, chapter_id: chapterId, idea: idea("main"), gap: idea("base"), planned_at: new Date().toISOString(), questions: [q.main5] }).select("id").single();
     expect(l.error).toBeNull();
-    const how = { moment: "how", questionId: q.main5, said: "a = b, write to me at x@y.com" };
-    const state = () => talkState(admin, { ...member, live: true }, l.data!.id, "how", q.main5, new Date());
+    const how = { at: "question", ref: q.main5, said: "a = b, write to me at x@y.com" };
+    const whole = { at: "teach", step: "2" };
+    const state = async () => {
+      const s = await talkState(admin, { ...member, live: true }, l.data!.id, new Date());
+      return { ...s, turns: s.turns.filter((t) => t.moment === "how") };
+    };
 
     // Off: the lesson goes on without it, and nothing is asked.
-    expect((await say({ moment: "teach", said: "what is this" })).body).toEqual({ ok: true, status: "away" });
+    expect((await say({ at: "teach", step: "0", said: "what is this" })).body).toEqual({ ok: true, status: "away" });
     await admin.from("v_plus_members").update({ live: true }).eq("user_id", member.userId);
     expect(await loadMember(admin, member.userId)).toMatchObject({ live: true });
 
     // Teaching: the note goes with it.
     ai.ask.mockResolvedValue(replies({ say: "Think of a smaller one. What is it?", kind: "formula" }));
-    expect((await say(how)).status).toBe(409);
-    const t = await say({ moment: "teach", said: "I am lost at the second line" });
+    expect((await say({ ...whole, said: "too early" })).status).toBe(409);
+    const first = await say({ at: "teach", step: "0", said: "what does it ask" });
+    expect(first.body).toMatchObject({ status: "said", turn: { moment: "teach", step: 0, ref: null } });
+    expect(ai.ask.mock.lastCall![0].text).toContain("STILL OPEN");
+    expect(ai.ask.mock.lastCall![0].text).not.toContain("Second thing.");
+    for (const [i, s] of [0, 1].entries()) expect((await post({ action: "teach", step: s, pick: (await getTeaching(idea("base")))!.steps[i].right })).status).toBe(200);
+    // A picture: not on an idea nobody has marked, then shown, kept with its reason, and told apart from words only.
+    expect(first.body.turn.figure).toBeNull();
+    const figure = { title: "A walk", points: { A: [0, 0], B: [7, 0] }, items: [{ kind: "arrow", from: "A", to: "B", label: "7" }] };
+    ai.ask.mockResolvedValue(replies({ say: "Think of a smaller one. What is it?", kind: "formula", picture_shows: "how far it goes", picture: JSON.stringify(figure) }));
+    expect((await say({ ...whole, said: "can you draw it" })).body.turn.figure).toBeNull();
+    expect((await turnsOf()).at(-1)!.reply.picture).toEqual({ shows: "how far it goes", dropped: "this idea is marked never" });
+    IDEA_MARKS[idea("base")] = "helps";
+    const t = await say({ ...whole, said: "I am lost at the second line" });
+    delete IDEA_MARKS[idea("base")];
+    expect(t.body.turn.figure).toEqual(figure);
+    expect((await turnsOf()).at(-1)!.reply.picture).toEqual({ shows: "how far it goes", figure });
+    expect(ai.ask.mock.lastCall![0].system).toContain("You send numbers");
     expect(t.body).toMatchObject({ status: "said", turn: { said: "I am lost at the second line", say: "Think of a smaller one. What is it?", done: false } });
     expect(ai.ask.mock.lastCall![0].text).toContain("Said plainly.");
     expect(ai.ask.mock.lastCall![0].text).toContain("1. First thing.");
     expect((await post({ action: "taught" })).status).toBe(200);
 
-    // Not before the second wrong try.
-    expect((await say(how)).status).toBe(409);
+    // Asked before the first answer: the answer stays hidden, and a right one would count as half.
+    ai.ask.mockResolvedValue(replies({ say: "Option A, of course." }));
+    const held = await say({ ...how, said: "is it A?" });
+    expect(held.body.turn).toMatchObject({ moment: "try", ref: q.main5 });
+    expect(JSON.stringify(held.body)).not.toContain("of course");
+    const asks = async () => (await admin.from("v_plus_events").select("kind").eq("lesson_id", l.data!.id).eq("kind", "ask")).data!.length;
+    expect(await asks()).toBe(0);
+    ai.ask.mockResolvedValue(replies({ say: "What does the question give you?" }));
+    await say({ ...how, said: "how do I begin" });
+    await say({ ...how, said: "and then" });
+    expect(await asks()).toBe(1);
     await post({ action: "pick", questionId: q.main5, label: "B" });
-    expect((await say(how)).status).toBe(409);
     await post({ action: "pick", questionId: q.main5, label: "C" });
-    expect(await state()).toEqual({ live: true, turns: [] });
+    expect(await state()).toEqual({ live: true, full: false, turns: [] });
 
     // Nothing in it, or a file that is no photo.
-    expect((await say({ moment: "how", questionId: q.main5 })).status).toBe(400);
+    expect((await say({ at: "question", ref: q.main5 })).status).toBe(400);
     expect((await say({ ...how, photo: new File(["%PDF"], "x.jpg") })).status).toBe(400);
 
     // A reply that gives the answer away is held back; the student gets the line.
@@ -359,17 +390,50 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const calls = ai.ask.mock.calls.length;
     expect((await say(how)).status).toBe(409);
     expect(ai.ask.mock.calls).toHaveLength(calls);
-    expect((await turnsOf()).map((x) => `${x.moment} ${x.n} ${x.status}`)).toEqual(["teach 1 ok", "how 1 ok", "how 2 failed", "how 2 ok"]);
+    expect((await turnsOf()).map((x) => `${x.moment} ${x.n} ${x.status}`)).toEqual(["teach 1 ok", "teach 1 ok", "teach 2 ok", "try 1 ok", "try 2 ok", "try 3 ok", "how 1 ok", "how 2 failed", "how 2 ok"]);
 
     // It closes as it does without the AI.
     expect((await post({ action: "how", questionId: q.main5, reason: "slip" })).body.shown.correctLabel).toBe("A");
-    expect((await say(how)).status).toBe(409);
+    // It was the last question. Asking about its solution does not end the lesson under them.
+    ai.ask.mockResolvedValue(replies({ say: "The answer is A because of the last line." }));
+    for (const said of ["why that line", "and the next"]) expect((await say({ ...how, said })).body.turn).toMatchObject({ moment: "after", say: "The answer is A because of the last line." });
+    expect(ai.ask.mock.lastCall![0].text).toContain("They missed it twice");
+    expect((await admin.from("v_plus_lessons").select("finished_at").eq("id", l.data!.id).single()).data!.finished_at).toBeNull();
   }, 60_000);
+
+  it("counts a right answer after help as half, and as no proof", async () => {
+    await admin.from("v_plus_lessons").update({ dropped_at: new Date().toISOString() }).eq("user_id", member.userId).is("finished_at", null).is("dropped_at", null);
+    const l = await admin.from("v_plus_lessons").insert({ user_id: member.userId, chapter_id: chapterId, idea: idea("main"), planned_at: new Date().toISOString(), questions: [q.main4], checks: [{ checkId: CHECKS.main, questionId: q.main1, step: 1, idea: idea("main") }] }).select("id").single();
+    expect(l.error).toBeNull();
+    ai.ask.mockResolvedValue(replies({ say: "What is given?" }));
+    // The quick question: its answer is known to V+ and hidden from them.
+    expect((await say({ at: "check", ref: CHECKS.main, said: "what is this asking" })).body.turn).toMatchObject({ moment: "check", ref: CHECKS.main });
+    expect(ai.ask.mock.lastCall![0].text).toContain("Which is the main formula?");
+    expect((await say({ at: "question", ref: q.main4, said: "help" })).status).toBe(200);
+    expect((await post({ action: "pick", questionId: q.main4, label: "A" })).body.result).toMatchObject({ status: "right", firstTry: false, helped: true });
+    const kept = await admin.from("user_activity").select("metadata").eq("user_id", member.userId).eq("ref_id", q.main4).eq("kind", "question_practiced").order("created_at", { ascending: false }).limit(1).single();
+    expect(kept.data!.metadata).toEqual({ surface: "plus", chose: "A", asked: true });
+  }, 60_000);
+
+  it("counts what they write to V in the chat in the same day", async () => {
+    const now = new Date();
+    const before = (await loadUsage(admin, member.userId, now)).today;
+    const conversation = randomUUID();
+    const { error } = await admin.from("chat_interactions").insert(Array.from({ length: MESSAGES_A_DAY - before }, () => ({ user_id: member.userId, event_type: "typed_question", message: "hello", conversation_id: conversation })));
+    expect(error).toBeNull();
+    expect(await loadUsage(admin, member.userId, now)).toMatchObject({ today: MESSAGES_A_DAY });
+    const day = await dayIsFull(admin, member.userId, now);
+    expect(day.full).toBe(true);
+    expect(day.retryAfter).toBeGreaterThan(0);
+    expect(day.retryAfter).toBeLessThanOrEqual(86_400);
+    expect((await say({ at: "question", ref: q.main4, said: "one more" })).body).toEqual({ ok: true, status: "away", full: true });
+    await admin.from("chat_interactions").delete().eq("conversation_id", conversation);
+  });
 
   it("stops at the month's money for everyone", async () => {
     const [first] = await turnsOf();
     await admin.from("v_plus_turns").update({ tokens_out: 1_000_000 }).eq("id", first.id);
-    expect((await talkState(admin, { ...member, live: true }, first.lesson_id, "teach", null, new Date())).live).toBe(false);
+    expect((await talkState(admin, { ...member, live: true }, first.lesson_id, new Date())).live).toBe(false);
   });
 
   it("says no to a signed-out visitor and to a body it cannot read", async () => {

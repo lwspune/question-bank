@@ -568,8 +568,8 @@ export function figureShapes(f: Figure): { shapes: Shape[]; w: number; h: number
       }
       case "polygon": {
         const pts = it.points.map(S);
-        fills.push({ kind: "path", d: `M${pts.map((p) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(" L")} Z`, fill: "goodSoft", stroke, width: 1.6 });
-        pts.forEach((p, k) => trace(p, pts[(k + 1) % pts.length]));
+        fills.push({ kind: "path", d: `M${pts.map((p) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(" L")} Z`, fill: "goodSoft", ...(it.edge === false ? {} : { stroke, width: 1.6 }) });
+        if (it.edge !== false) pts.forEach((p, k) => trace(p, pts[(k + 1) % pts.length]));
         break;
       }
       case "circle":

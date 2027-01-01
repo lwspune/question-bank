@@ -36,6 +36,8 @@ type Props = {
   subtopicSlug: string;
   conceptSlug: string;
   conceptName: string;
+  /** Seen in a V+ lesson, not on its notes card (0407): where, for whoever reads the report. */
+  step?: string;
 };
 
 const REPORT_EMAIL = CONTACT_EMAIL;
@@ -44,6 +46,7 @@ export default function ReportConceptDialog({
   subtopicSlug,
   conceptSlug,
   conceptName,
+  step,
 }: Props) {
   const [open, setOpen] = useState(false);
   const [authState, setAuthState] = useState<"unknown" | "in" | "out">(
@@ -90,7 +93,7 @@ export default function ReportConceptDialog({
           subtopicSlug,
           conceptSlug,
           category,
-          details: details.trim() || null,
+          details: [step && `(${step})`, details.trim()].filter(Boolean).join(" ") || null,
         }),
       });
       if (res.status === 201) {
@@ -137,10 +140,10 @@ export default function ReportConceptDialog({
       <DialogTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:underline focus-visible:outline-none"
+          className={`inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:underline focus-visible:outline-none ${step ? "min-h-11 px-2" : ""}`}
         >
           <Flag className="h-3 w-3" aria-hidden />
-          Report this concept
+          {step ? "Report" : "Report this concept"}
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-md">
@@ -148,7 +151,7 @@ export default function ReportConceptDialog({
           <form onSubmit={onSubmit} className="space-y-4">
             <div>
               <h2 className="text-base font-semibold tracking-tight">
-                Report this concept
+                {step ? "Report this step" : "Report this concept"}
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 Spotted something wrong with{" "}
@@ -191,7 +194,7 @@ export default function ReportConceptDialog({
                 id="concept-report-details"
                 value={details}
                 onChange={(e) =>
-                  setDetails(e.target.value.slice(0, REPORT_DETAILS_MAX))
+                  setDetails(e.target.value.slice(0, REPORT_DETAILS_MAX - (step ? step.length + 3 : 0)))
                 }
                 disabled={submitting || submitted}
                 rows={4}

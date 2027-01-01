@@ -1,6 +1,6 @@
 # V+: the upgrade of V (spec, 2027-01-01)
 
-**Status: DRAFT, waiting for the owner's OK. Nothing in "Stages to build" is built.**
+**Status: Stages 4 and 5 are built (2027-01-01), nothing is switched on. Stages 6 to 8 wait for the owner's OK.**
 V's own rules stay in [V_SPEC.md](V_SPEC.md); this file says only what V+ adds.
 
 ## 1. What V+ is
@@ -18,11 +18,13 @@ One tutor, not two. The student never has to choose between "Ask V" and "V+".
 | 1 | Picks one idea a day from the student's own answers; recall, checks, questions | built |
 | 2 | Teaches in short steps; reads the student's working (paid AI, off) | built; the AI part never run on a real reply |
 | 3 | Remembers mistakes; plan up to the exam by days a week | built |
+| 4 | V is V+ for a member and knows the plan | built, off |
+| 5 | Ask at every step of a lesson | built, off |
 | - | Teaching steps for MHT-CET Maths: 563 ideas, 108 topics | built |
 | - | Teaching steps for Physics and Chemistry | not started |
 
-**The gap:** outside `/plus` the student gets ordinary V, which does not know the plan, today's lesson or
-what V+ taught. Nothing on the site leads to `/plus`. Inside a lesson there is no way to ask a free question.
+**The gap Stages 4 and 5 closed:** outside `/plus` the student got ordinary V, which did not know the plan, and
+inside a lesson there was no way to ask a free question.
 
 What is already joined: V+ reads the student's mock and practice answers, and questions answered in a V+
 lesson count in their normal activity.
@@ -115,6 +117,30 @@ after coming back: phone and computer, light and dark, a free student beside a m
 - Counts inside one daily limit shared with Ask V, so there is one number to explain.
 - **Cost:** new AI use. Built and tested on made-up replies first, at no cost.
 
+**Built 2027-01-01** (branch `feat/v-plus-ask`, migration 0407: in the test database; goes to production with
+0406 before the push; off until `live` is set for a member). What was decided while building:
+
+- **The page says where the student is; the server decides what may be said.** Five moments: a quick question,
+  a teaching step, a question still open, missed twice, and a finished question. While an answer is hidden, V+
+  is told to keep it, and every reply is checked before it is shown.
+- **A quick question only finds out what they know**, so there V+ explains what is asked, never the idea.
+- **Help before the first answer counts as help.** A right answer after it is half a proof, never "right first
+  time", so the picture of what they know stays true.
+- **One limit: 40 messages a day**, lessons and Ask V+ together, in place of V's hourly limit for members. Five
+  replies a step, three when missed twice. The month's limit for all members stays $15.
+- **Report** is on every step.
+- **A picture under V+'s words, when one helps (owner, 2027-01-01).** Three judges, none of them the tutor that
+  wants to draw:
+  1. *Before:* every idea is marked helps, some or never by two reviewers who write no replies (581 ideas: they
+     agreed on 515, the other 66 were settled by hand; 126 helps, 99 some, 356 never). `lib/plus/pictureMarks.ts`.
+  2. *During:* V+ must say what the picture shows that its words do not. Our code drops a picture on a "never"
+     idea, one with no reason, one that is not true to its own labels, a crowded one, one already on the screen,
+     and one that carries the answer or the question's numbers while the answer is hidden. The words still go out.
+     `lib/plus/picture.ts`. The owner's page shows each picture, its reason, or why it was dropped.
+  3. *After:* `scripts/plus/pictures-readout.sql`: are they right more often after a reply with a picture? Read
+     it at about 30 replies on each side, and re-mark ideas from it.
+  Cost: an estimated 1 cent more a reply; the paid trial gives the real figure.
+
 ### Stage 6: what they say changes the plan
 - When a student says they are stuck on an idea, V asks "Shall I put this in your plan?" One tap adds it.
   Never added silently.
@@ -172,7 +198,7 @@ One student proves that it can work, not that it works for everyone. Before sell
 | Cost per student is too high | one daily limit; steps are written by us, not by AI; the price comes after the trial |
 | V says something about the student that is not true | only facts built by code; a fact with no data is left out |
 | It feels like homework | one idea a lesson; missed days are never counted or mentioned |
-| A mistake in our steps | each was solved blind twice; "Report" on every step (to add in Stage 5) |
+| A mistake in our steps | each was solved blind twice; "Report" on every step |
 | Four steps an idea are not enough for hard questions | watch which ideas come back wrong, add steps there first |
 
 ## 8. Decisions for the owner

@@ -16,7 +16,7 @@ import { lessonNow, loadEvents, loadLastLessons, loadMember, loadOpenLesson, loa
 import { nameOf } from "@/lib/plus/names";
 import { catalogCached, examOnFor, getBelief } from "@/lib/plus/service";
 import { CHECKS, lessonEnd, questionStep, type PlusLesson } from "@/lib/plus/session";
-import { talkState } from "@/lib/plus/talk";
+import { OFF, talkState } from "@/lib/plus/talk";
 import { getTeaching } from "@/lib/plus/teach";
 import { tapsOn } from "@/lib/plus/teach/core";
 import { PLAN_PATH, PLUS_PATH, STATE_LABEL, marksLine, minutesFor, todayLine } from "@/lib/plus/words";
@@ -79,12 +79,13 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
 
   if (step.step === "check") {
     const first = step.at === 0;
+    const talk = await talkState(createSupabaseAdminClient(), member, lesson.id, now);
     return (
       <Frame place={place} at={s.card!.checkId!}>
         <VLine>
           <p>{first ? "First I want to find where it breaks. Up to 3 quick questions." : "Good, that part is there. One step further."}</p>
         </VLine>
-        <CheckPart key={s.card!.checkId} check={s.card!} />
+        <CheckPart key={s.card!.checkId} check={s.card!} state={talk} />
       </Frame>
     );
   }
@@ -96,7 +97,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
       getIdeaNote(step.idea),
       getTeaching(step.idea),
       missed ? loadFreshStepsMany(createSupabaseAdminClient(), [missed.questionId]) : null,
-      talkState(createSupabaseAdminClient(), member, lesson.id, "teach", null, now),
+      talkState(createSupabaseAdminClient(), member, lesson.id, now),
     ]);
     const check = missed ? hosts?.get(missed.questionId)?.set.steps[missed.step]?.check : null;
     if (teaching) {
@@ -121,7 +122,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
               <p>{lesson.asked ? "You asked for this one." : "This is the one thing in the way."} Let us build it up, one small step at a time.</p>
             )}
           </VLine>
-          <TeachPart teaching={teaching} taps={teaching.steps.map((_, i) => tapsOn(events, i))} state={note ? talk : { live: false, turns: [] }}>
+          <TeachPart idea={step.idea} name={name} teaching={teaching} taps={teaching.steps.map((_, i) => tapsOn(events, i))} state={note ? talk : OFF}>
             {note && <IdeaNote note={note} />}
           </TeachPart>
         </Frame>
@@ -147,7 +148,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
           )}
           {note && <IdeaNote note={note} />}
         </section>
-        <TaughtPart state={note ? talk : { live: false, turns: [] }} />
+        <TaughtPart state={note ? talk : OFF} step={0} />
       </Frame>
     );
   }
@@ -160,7 +161,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
     serveThese(db, [step.questionId], now),
     struck.length > 0 ? db.from("questions").select("hint").eq("id", step.questionId).maybeSingle() : null,
     step.step === "recall" ? nameOf(row(step.idea)) : null,
-    talkState(createSupabaseAdminClient(), member, lesson.id, "how", step.questionId, now),
+    talkState(createSupabaseAdminClient(), member, lesson.id, now),
     step.step === "recall" ? lessonOn(member, step.idea) : null,
   ]);
   const line =

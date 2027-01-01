@@ -23,6 +23,7 @@
 import type { ToolCallLog, VTool } from "./anthropic";
 import { conceptWords } from "./conceptSearch";
 import { parseFigure } from "@/lib/visuals/figure";
+import { FIGURE_FORMAT } from "@/lib/visuals/figureGuide";
 
 export type GalleryName = {
   slug: string;
@@ -256,12 +257,7 @@ const NEVER_DRAWN = new Set(["biology", "geography", "computer", "history", "his
 
 /** How V writes a figure (lib/visuals/figure.ts). Sent only when we hold no drawing, so an ordinary answer never pays for it. */
 const DRAW_GUIDE = `If it is a simple figure, draw it: call this again with the same topic and "draw". Simple means a graph, triangle, quadrilateral, circle and tangent, heights and distances, vectors or forces, a plain ray diagram. NOT living things, apparatus, circuits, molecules, 3D solids or anything crowded.
-You send numbers; our code draws them, sizes it and places the labels. Format:
-{"title":"Ladder against a wall","vars":{"d":"10*cos(rad(60))","h":"10*sin(rad(60))"},"points":{"A":[0,"h"],"B":["d",0],"C":[0,0]},"names":{"C":""},"items":[{"kind":"segment","from":"A","to":"C"},{"kind":"segment","from":"B","to":"C","dash":true},{"kind":"segment","from":"A","to":"B","label":"10 m","tone":"brand"},{"kind":"angle","at":"B","from":"C","to":"A","label":"60°"}],"check":["AB = 10","angle ACB = 90"]}
-- points: a capital letter, with a digit or ' if needed. Each gets a dot and its letter; "names" changes that ("P(3, 1)") or hides it (""). Let the code work out a point: {"foot":["P","A","B"]} (perpendicular from P to AB), {"between":["A","B",0.4]}, {"touch":["P","O",5]} (tangent from P to the circle of centre O, radius 5; add ,2 for the other one).
-- items: segment/arrow {from,to,label,dash}; line {through:[2 points],label} runs right across; polygon {points} is shaded; circle {center,r,label}; arc {center,r,from,to} in degrees, anticlockwise; angle {at,from,to,label}, a right angle draws its square; curve {f:"x^2-4*x+3",x:[-1,5],label}; label {at,text}. Optional tone: fg, muted, brand, amber, good, bad.
-- Any place takes a point's letter or [x, y]. Numbers may be formulas of vars (on a graph, never name a var x): write 2*x, sqrt(), sin(rad(30)), pi.
-- A graph: "axes":true, or {"x":"t (s)","y":"v (m/s)"}, with "ticks":false when it has no scale.
+${FIGURE_FORMAT}
 - Draw to scale: use the question's real numbers as coordinates, so 10 m is 10 units. A label that disagrees with the drawing is refused.
 - check: facts from the question that prove the figure right, as formulas and never in words: "AC = 16", "angle ABC = 90", "area ABC = 14".
 - Draw everything the question names (its circle, its tangent), and what it asks for. Leave the answer off unless they asked for the solution.

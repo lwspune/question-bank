@@ -40,6 +40,17 @@ describe("one question", () => {
     expect(questionStep("q", two)).toEqual({ status: "how", struck: ["B", "C"] });
     expect(questionStep("q", [...two, how("q")])).toEqual({ status: "closed", firstTry: false });
   });
+  it("is not right first time when V+ helped before the first answer, and is no miss either (0407)", () => {
+    const ask = (ref: string): PlusEvent => ({ kind: "ask", ref, label: null, correct: null, reason: null });
+    expect(questionStep("q", [ask("q"), pick("q", "A", true)])).toEqual({ status: "closed", firstTry: false, helped: true });
+    expect(questionStep("q", [pick("q", "A", true), ask("q")])).toEqual({ status: "closed", firstTry: true });
+    expect(questionStep("q", [ask("q"), pick("q", "B", false), pick("q", "A", true)])).toEqual({ status: "closed", firstTry: false });
+    // One from an earlier day: not counted as kept, and not taught again for asking.
+    const l = lesson({ recall: [{ questionId: "r1", idea: "t/old" }] });
+    const e = [ask("r1"), pick("r1", "A", true)];
+    expect(gapOf(l, e)).toBeNull();
+    expect(lessonEnd(l, e)).toMatchObject({ stayed: [], slipped: [] });
+  });
   it("reads only its own answers", () => {
     expect(questionStep("q", [pick("other", "B", false)])).toEqual({ status: "open", struck: [] });
   });
