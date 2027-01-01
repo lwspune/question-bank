@@ -102,7 +102,6 @@ export const HSC_MA_II_ELEMENTARY_NOTE: SubtopicNote = {
         { prompt: "Evaluate \\(\\int \\dfrac{1}{\\sqrt{x+4} - \\sqrt{x+1}}\\,dx\\).", answer: "Multiply by the conjugate: the integrand is \\(\\dfrac{\\sqrt{x+4} + \\sqrt{x+1}}{3}\\), so the answer is \\(\\dfrac{2}{9}\\left[(x+4)^{3/2} + (x+1)^{3/2}\\right] + c\\)" },
         { prompt: "Evaluate \\(\\int e^{3x-2}\\,dx\\).", answer: "\\(\\dfrac{1}{3}e^{3x-2} + c\\)" },
       ],
-      pyqExampleId: "2f85b32e-0086-4a5b-bd14-9738a41eb8af",
       traps: [
         {
           title: "Forgetting to divide by a",
