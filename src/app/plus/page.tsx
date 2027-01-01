@@ -12,7 +12,7 @@ import { serveThese } from "@/lib/drill/service";
 import type { IdeaState } from "@/lib/plus/ideas";
 import { memoryLines, recallLine } from "@/lib/plus/memory";
 import { planLines, planTo, revising } from "@/lib/plus/plan";
-import { lessonNow, loadEvents, loadLastLessons, loadMember, loadOpenLesson, loadPast, todayOf, type Member, type PlusNow } from "@/lib/plus/query";
+import { lessonNow, loadEvents, loadLastLessons, loadMember, loadOpenLesson, loadPast, pausedLesson, resumeLesson, todayOf, type Member, type PlusNow } from "@/lib/plus/query";
 import { nameOf } from "@/lib/plus/names";
 import { catalogCached, examOnFor, getBelief } from "@/lib/plus/service";
 import { CHECKS, lessonEnd, questionStep, type PlusLesson } from "@/lib/plus/session";
@@ -52,8 +52,10 @@ export default async function PlusPage(props: { searchParams: Promise<Record<str
   if (isIntlHost((await headers()).get("host"))) redirect("/me");
   const admin = createSupabaseAdminClient();
   const now = new Date();
-  const [member, open] = await Promise.all([loadMember(admin, user.id), loadOpenLesson(admin, user.id, now).catch(() => null)]);
+  const [member, current] = await Promise.all([loadMember(admin, user.id), loadOpenLesson(admin, user.id, now).catch(() => null)]);
   if (!member) notFound();
+  // One set aside for a lesson they asked for comes back once that one's end has been seen.
+  const open = current ?? (sp.done ? null : await resumeLesson(admin, user.id, now));
 
   if (open) {
     const state = await lessonNow(admin, member, open, now);
@@ -116,7 +118,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
                 <p>Let us build it up, one small step at a time.</p>
               </>
             ) : (
-              <p>This is the one thing in the way. Let us build it up, one small step at a time.</p>
+              <p>{lesson.asked ? "You asked for this one." : "This is the one thing in the way."} Let us build it up, one small step at a time.</p>
             )}
           </VLine>
           <TeachPart teaching={teaching} taps={teaching.steps.map((_, i) => tapsOn(events, i))} state={note ? talk : { live: false, turns: [] }}>
@@ -205,7 +207,8 @@ async function lessonOn(member: Member, idea: string) {
 /* ------------------------------------------------------------------ the end */
 
 async function endView(member: Member, lesson: PlusLesson) {
-  const [events, { ideas }] = await Promise.all([loadEvents(createSupabaseAdminClient(), [lesson.id]), catalogCached(member.examId)]);
+  const admin = createSupabaseAdminClient();
+  const [events, { ideas }, kept] = await Promise.all([loadEvents(admin, [lesson.id]), catalogCached(member.examId), pausedLesson(admin, member.userId, new Date())]);
   const r = lessonEnd(lesson, events.get(lesson.id) ?? []);
   const name = (idea: string) => nameOf(ideas.find((i) => i.idea === idea) ?? { idea, name: null });
   const [worked, stayed, slipped] = await Promise.all([name(r.gap ?? lesson.idea), Promise.all(r.stayed.map(name)), Promise.all(r.slipped.map(name))]);
@@ -216,12 +219,13 @@ async function endView(member: Member, lesson: PlusLesson) {
         <p>We worked on: {worked}.</p>
         {stayed.length > 0 && <p>Still with you from before: {stayed.join(", ")}.</p>}
         {slipped.length > 0 && <p>This one had slipped, so we took it up again: {slipped.join(", ")}.</p>}
+        {kept && <p>The lesson we were in is still here, at the step you left it.</p>}
         <p className="text-sm text-muted-foreground">
           Right today does not mean it will be there on exam day. I will ask you a new question on it another day, and only then count it as yours.
         </p>
       </VLine>
       <div className={CHOICES}>
-        <StartButton label="One more" />
+        <StartButton label={kept ? "Back to that lesson" : "One more"} />
         <Link href="/me" prefetch={false} className={OUTLINED}>
           Enough for today
         </Link>

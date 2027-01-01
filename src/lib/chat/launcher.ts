@@ -6,7 +6,7 @@
  * day card, so the two count as one.
  * Pure. Spec: tests/chat-gift.test.ts, tests/chat-come-back.test.ts.
  */
-export type LauncherState = { open: boolean; unread: number; dayDue: boolean; giftDue: boolean; comeBackDue?: boolean };
+export type LauncherState = { open: boolean; unread: number; dayDue: boolean; giftDue: boolean; comeBackDue?: boolean; /** V is V+ for them (0406). */ plus?: boolean };
 
 export type LauncherBadge = { tone: "reply" | "new"; count: number };
 
@@ -18,10 +18,11 @@ export function vLauncherBadge(s: LauncherState): LauncherBadge | null {
 }
 
 export function vLauncherLabel(s: LauncherState): string {
-  if (s.open) return "Close chat with V";
-  if (s.unread > 0) return `Chat with V, ${s.unread} new ${s.unread === 1 ? "reply" : "replies"}`;
-  if (s.giftDue) return "Chat with V, V has a gift for you";
-  if (s.comeBackDue) return "Chat with V, V has a question for you";
-  if (s.dayDue) return "Chat with V, your day is ready";
-  return "Chat with V";
+  const v = s.plus ? "V+" : "V";
+  if (s.open) return `Close chat with ${v}`;
+  if (s.unread > 0) return `Chat with ${v}, ${s.unread} new ${s.unread === 1 ? "reply" : "replies"}`;
+  if (s.giftDue) return `Chat with ${v}, ${v} has a gift for you`;
+  if (s.comeBackDue) return `Chat with ${v}, ${v} has a question for you`;
+  if (s.dayDue) return `Chat with ${v}, your day is ready`;
+  return `Chat with ${v}`;
 }

@@ -430,6 +430,7 @@ export const V_CHECK_PICK_KEEP_PCT = 35;
  * the 28 days before the switch (an A/A gap: 2026-11-28 to 12-25 the brief half was 6.2 points BEHIND by
  * chance, 45.9% vs 52.1%, about 610 students each), no reply in 30 read by hand states a fact about the
  * student the brief could not hold, and V's cost per answer rises at most V_BRIEF_MAX_COST_RISE_PCT.
+ * Leave out students whose V is V+ (v_plus_members.in_v, 0406): they get it whichever half they are in.
  */
 export const V_BRIEF_BACK_GAIN_POINTS = 5;
 export const V_BRIEF_MAX_COST_RISE_PCT = 15;

@@ -203,6 +203,8 @@ describe("vLauncherLabel", () => {
   it("says what is waiting, for a screen reader", () => {
     expect(vLauncherLabel(closed)).toBe("Chat with V");
     expect(vLauncherLabel({ ...closed, open: true })).toBe("Close chat with V");
+    expect(vLauncherLabel({ ...closed, plus: true })).toBe("Chat with V+");
+    expect(vLauncherLabel({ ...closed, plus: true, unread: 2 })).toBe("Chat with V+, 2 new replies");
     expect(vLauncherLabel({ ...closed, unread: 1 })).toBe("Chat with V, 1 new reply");
     expect(vLauncherLabel({ ...closed, unread: 2 })).toBe("Chat with V, 2 new replies");
     expect(vLauncherLabel({ ...closed, dayDue: true })).toBe("Chat with V, your day is ready");

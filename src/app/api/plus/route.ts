@@ -1,7 +1,8 @@
 /**
  * POST /api/plus: V+ (0402, src/lib/plus), for its members only.
  *
- *   { action: "start" }                                   today's lesson, picked by the server
+ *   { action: "start" }                                   the lesson set aside, else today's, picked by the server
+ *   { action: "teach-me", questionId }                    a lesson on the idea behind a question V explained (0406)
  *   { action: "pick", questionId, label, seconds }        one try; the key is held back until the question is closed
  *   { action: "how", questionId, reason, note? }          after the second wrong try; answers with the solution
  *   { action: "check", checkId, pick | null, seconds }    a quick question (null = skipped)
@@ -16,7 +17,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
 import { revising } from "@/lib/plus/plan";
-import { answerCheck, answerQuestion, answerTeach, loadMember, loadOpenLesson, markTaught, sayHow, setDays, startLesson } from "@/lib/plus/query";
+import { readPlusInV } from "@/lib/plus/inV";
+import { answerCheck, answerQuestion, answerTeach, askedIdea, loadMember, loadOpenLesson, markTaught, resumeLesson, sayHow, setDays, startAsked, startLesson } from "@/lib/plus/query";
 import { examOnFor, getBelief } from "@/lib/plus/service";
 import { DAYS_MAX, DAYS_MIN, REASONS, type Reason } from "@/lib/plus/session";
 import { checkAndIncrement } from "@/lib/rate-limit";
@@ -28,6 +30,7 @@ const LIMIT = 300;
 const seconds = z.number().finite().min(0).max(1e6).transform((s) => Math.min(3600, Math.round(s))).nullable().default(null);
 const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("start") }),
+  z.object({ action: z.literal("teach-me"), questionId: z.uuid() }),
   z.object({ action: z.literal("pick"), questionId: z.uuid(), label: z.string().regex(/^[A-F]$/), seconds }),
   z.object({ action: z.literal("how"), questionId: z.uuid(), reason: z.enum(Object.keys(REASONS) as [Reason, ...Reason[]]), note: z.string().trim().max(500).nullable().default(null) }),
   z.object({ action: z.literal("check"), checkId: z.uuid(), pick: z.number().int().min(0).max(2).nullable(), seconds }),
@@ -54,12 +57,17 @@ export async function POST(request: NextRequest) {
     const [member, rl, lesson] = await Promise.all([
       loadMember(admin, user.id),
       checkAndIncrement(admin, `v-plus:${user.id}`, { limit: LIMIT, windowMs: 60 * 60 * 1000 }),
-      b.action === "start" || b.action === "days" ? null : loadOpenLesson(admin, user.id, now),
+      b.action === "days" || b.action === "teach-me" ? null : loadOpenLesson(admin, user.id, now),
     ]);
     if (!member) return fail("Not found.", 404);
     if (!rl.ok) return fail("Too many requests. Please try again in a little while.", 429);
 
+    if (b.action === "teach-me") {
+      const row = (await readPlusInV(user.id)) ? await askedIdea(admin, await getBelief(member, now), b.questionId) : null;
+      return row && (await startAsked(admin, member, row, b.questionId, now)) ? ok() : fail("There is no lesson for this one yet.", 409);
+    }
     if (b.action === "start") {
+      if (lesson || (await resumeLesson(admin, user.id, now))) return ok();
       const [rows, examOn] = await Promise.all([getBelief(member, now), examOnFor(member, now)]);
       const made = await startLesson(admin, member, rows, now, revising(examOn, now));
       return made ? ok() : fail("There is nothing to work on right now.", 409);

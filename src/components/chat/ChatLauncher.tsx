@@ -11,6 +11,7 @@ import { PENDING_BUILD_KEY } from "@/lib/chat/pendingBuild";
 import { ASK_V_EVENT, ASK_V_TEXT_EVENT } from "@/lib/chat/askVEvent";
 import { loadWindowAtOnce, startFromEvent, type VStart } from "@/lib/chat/windowStart";
 import { warmVFeatures } from "@/lib/chat/useVExplain";
+import { useVPlus } from "@/lib/viewer/useVPlus";
 import VLauncher from "./VLauncher";
 import VLoadingFrame from "./VLoadingFrame";
 import { useLauncherTucked } from "./useLauncherTucked";
@@ -19,7 +20,7 @@ import { useLauncherTucked } from "./useLauncherTucked";
 const loadWindow = () => import("./ChatWidget");
 const ChatWidget = lazy(loadWindow);
 
-const CLOSED_LABEL = vLauncherLabel({ open: false, unread: 0, dayDue: false, giftDue: false });
+const CLOSED = { open: false, unread: 0, dayDue: false, giftDue: false };
 
 function pendingBuildWaits(): boolean {
   try {
@@ -48,6 +49,7 @@ export default function ChatLauncher() {
   const readyRef = useRef(false);
   const pathname = usePublicPathname();
   const placement = vPlacement(pathname, useCart());
+  const plus = useVPlus();
 
   function begin(make: (seq: number) => VStart | null) {
     const next = make(++seqRef.current);
@@ -86,7 +88,7 @@ export default function ChatLauncher() {
     placement.hidden ? null : (
       <VLauncher
         open={waiting}
-        label={CLOSED_LABEL}
+        label={vLauncherLabel({ ...CLOSED, plus })}
         tucked={tucked}
         badge={null}
         aboveCart={placement.aboveCart}

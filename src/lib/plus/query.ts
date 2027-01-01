@@ -7,6 +7,7 @@ import { logActivity } from "@/lib/activity/service";
 import { gradeDrillAnswer } from "@/lib/drill/query";
 import type { StepCheck } from "@/lib/steps/core";
 import { loadFreshStepsMany } from "@/lib/steps/service";
+import { weakestFirst } from "./ask";
 import { readIdea, type Evidence, type IdeaReading } from "./ideas";
 import { dueBack, marksAPaper, pickIdea, type IdeaCard } from "./pick";
 import {
@@ -104,8 +105,9 @@ type LessonRow = {
   taught_at: string | null;
   started_at: string;
   finished_at: string | null;
+  asked: boolean;
 };
-const COLUMNS = "id, chapter_id, idea, recall, checks, planned_at, gap, questions, taught_at, started_at, finished_at";
+const COLUMNS = "id, chapter_id, idea, recall, checks, planned_at, gap, questions, taught_at, started_at, finished_at, asked";
 const toLesson = (r: LessonRow): PlusLesson => ({
   id: r.id,
   chapterId: r.chapter_id,
@@ -118,6 +120,7 @@ const toLesson = (r: LessonRow): PlusLesson => ({
   taughtAt: r.taught_at,
   startedAt: r.started_at,
   finishedAt: r.finished_at,
+  asked: r.asked,
 });
 
 export type LoggedEvent = PlusEvent & { at: string; seconds: number | null; note: string | null };
@@ -135,10 +138,38 @@ export async function loadEvents(admin: SupabaseClient, lessonIds: readonly stri
 }
 
 export async function loadOpenLesson(admin: SupabaseClient, userId: string, now: Date): Promise<PlusLesson | null> {
-  const { data, error } = await admin.from("v_plus_lessons").select(COLUMNS).eq("user_id", userId).is("finished_at", null).is("dropped_at", null).maybeSingle();
+  const { data, error } = await admin.from("v_plus_lessons").select(COLUMNS).eq("user_id", userId).is("finished_at", null).is("dropped_at", null).is("paused_at", null).maybeSingle();
   if (error) throw new Error(`v+ open lesson: ${error.message}`);
   const l = data ? toLesson(data as LessonRow) : null;
-  return l && now.getTime() - Date.parse(l.startedAt) <= OPEN_DAYS * 86_400_000 ? l : null;
+  return l && Date.parse(l.startedAt) >= oldestOpen(now) ? l : null;
+}
+const oldestOpen = (now: Date) => now.getTime() - OPEN_DAYS * 86_400_000;
+
+/** The lesson set aside for one they asked for (0406), open again. Null when there is none, or it has waited too long. */
+export async function resumeLesson(admin: SupabaseClient, userId: string, now: Date): Promise<PlusLesson | null> {
+  const kept = await pausedLesson(admin, userId, now);
+  if (!kept) return null;
+  const { error } = await admin.from("v_plus_lessons").update({ paused_at: null }).eq("id", kept.id);
+  // Another tab opened one first: that is the lesson.
+  if (error?.code === "23505") return loadOpenLesson(admin, userId, now);
+  if (error) throw new Error(`v+ resume: ${error.message}`);
+  return kept;
+}
+
+export async function pausedLesson(admin: SupabaseClient, userId: string, now: Date): Promise<PlusLesson | null> {
+  const { data, error } = await admin
+    .from("v_plus_lessons")
+    .select(COLUMNS)
+    .eq("user_id", userId)
+    .is("finished_at", null)
+    .is("dropped_at", null)
+    .not("paused_at", "is", null)
+    .gte("started_at", new Date(oldestOpen(now)).toISOString())
+    .order("paused_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`v+ paused lesson: ${error.message}`);
+  return data ? toLesson(data as LessonRow) : null;
 }
 
 export async function loadLastLessons(admin: SupabaseClient, userId: string, limit: number): Promise<PlusLesson[]> {
@@ -200,6 +231,44 @@ export function todayOf(rows: readonly IdeaRow[], now: Date, revise = false): To
   const back = dueBack(cards, now);
   const pick = pickIdea(cards.filter((c) => !back.includes(c)), now, revise) ?? back[0] ?? null;
   return { idea: pick ? at(pick) : null, back: back.filter((c) => c !== pick).map(at) };
+}
+
+/** The idea to teach behind a question V just explained (ask.ts): the weakest with steps written for it. */
+export async function askedIdea(admin: SupabaseClient, rows: readonly IdeaRow[], questionId: string): Promise<IdeaRow | null> {
+  const { data, error } = await admin.from("question_concept_tags").select("subtopic_slug, concept_slug").eq("question_id", questionId);
+  if (error) throw new Error(`v+ question's ideas: ${error.message}`);
+  const ideas = new Set((data as { subtopic_slug: string; concept_slug: string }[]).map((t) => `${t.subtopic_slug}/${t.concept_slug}`));
+  for (const row of weakestFirst(rows.filter((r) => ideas.has(r.idea)), (r) => r.reading)) if (await getTeaching(row.idea)) return row;
+  return null;
+}
+
+/** A lesson they asked for: straight to teaching. The open one is set aside, not dropped. */
+export async function startAsked(admin: SupabaseClient, m: Member, row: IdeaRow, questionId: string, now: Date): Promise<PlusLesson | null> {
+  const [open, fresh] = await Promise.all([loadOpenLesson(admin, m.userId, now), loadFresh(admin, m, [row.idea])]);
+  if (open && (open.idea === row.idea || open.gap === row.idea)) return open;
+  // By id, never "the open one": a second tap must not set aside the lesson the first one made.
+  const aside = open
+    ? await admin.from("v_plus_lessons").update({ paused_at: now.toISOString() }).eq("id", open.id).is("finished_at", null)
+    : await admin.from("v_plus_lessons").update({ dropped_at: now.toISOString() }).eq("user_id", m.userId).is("finished_at", null).is("dropped_at", null).is("paused_at", null).lt("started_at", new Date(oldestOpen(now)).toISOString());
+  if (aside.error) throw new Error(`v+ set aside: ${aside.error.message}`);
+  const { data, error } = await admin
+    .from("v_plus_lessons")
+    .insert({
+      user_id: m.userId,
+      chapter_id: row.chapterId,
+      idea: row.idea,
+      gap: row.idea,
+      // V has just explained this one.
+      questions: (fresh.get(row.idea) ?? []).filter((id) => id !== questionId).slice(0, TRY_QUESTIONS),
+      asked: true,
+      planned_at: now.toISOString(),
+      started_at: now.toISOString(),
+    })
+    .select(COLUMNS)
+    .single();
+  if (error?.code === "23505") return loadOpenLesson(admin, m.userId, now);
+  if (error) throw new Error(`v+ start asked: ${error.message}`);
+  return toLesson(data as LessonRow);
 }
 
 /** Starts today's lesson; one left open is dropped. Null when there is nothing to teach. */

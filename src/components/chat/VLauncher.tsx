@@ -3,8 +3,10 @@
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { X } from "lucide-react";
 import type { LauncherBadge } from "@/lib/chat/launcher";
+import { useVPlus } from "@/lib/viewer/useVPlus";
 import VSays from "./VSays";
 import VFace from "./VFace";
+import { VPlusMark } from "./VName";
 
 type Props = {
   open: boolean;
@@ -34,6 +36,7 @@ type Props = {
 export default function VLauncher({ open, label, tucked, badge, aboveCart, aboveBar, onClick, onWarm, buttonRef, children, bubble }: Props) {
   // Vertical position lives in globals.css (.chat-launcher-offset): clear of
   // MobileTabBar below sm, and raised by --v-lift over /browse's cart pill.
+  const plus = useVPlus();
   const lift = { "--v-lift": aboveBar ? "4.5rem" : aboveCart ? "3.5rem" : "0px" } as CSSProperties;
   return (
     <div className="chat-launcher-offset fixed right-4 z-50 print:hidden" style={lift}>
@@ -51,7 +54,7 @@ export default function VLauncher({ open, label, tucked, badge, aboveCart, above
         onFocus={onWarm}
         aria-label={label}
         aria-expanded={open}
-        title="Chat with V"
+        title={plus ? "Chat with V+" : "Chat with V"}
         tabIndex={tucked ? -1 : undefined}
         className={`relative ml-auto ${open ? "hidden" : "flex"} h-11 w-11 items-center justify-center rounded-full bg-background shadow-lg transition-[transform,opacity] duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none sm:h-14 sm:w-14 ${
           tucked ? "pointer-events-none translate-y-[160%] opacity-0" : ""
@@ -67,6 +70,7 @@ export default function VLauncher({ open, label, tucked, badge, aboveCart, above
             (2026-11-20, was a 12 px blue dot that read as decoration) and a
             gift (2026-11-21), the way a phone marks something new. red-600
             under white text is 4.8:1. */}
+        <VPlusMark />
         {badge && (
           <span
             aria-hidden
