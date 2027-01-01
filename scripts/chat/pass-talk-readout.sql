@@ -8,8 +8,8 @@
 -- opened checkout, bought a pass, and sent V another message within 30 minutes (stayed instead of leaving).
 -- Read 30 of the new replies by hand too (second query): a wrong count, a promise of marks or pressure fails it.
 
-\set from '''2026-12-30'''
-\set to   '''2027-01-26'''
+\set from '''2027-01-02'''
+\set to   '''2027-01-29'''
 
 with refused as (
   select c.user_id, min(c.created_at) as at

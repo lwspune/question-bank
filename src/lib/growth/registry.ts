@@ -2020,8 +2020,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "Per half, students refused at the limit: checkout_1d (opened checkout within a day), bought_1d, and stayed_30m (sent V another message within 30 minutes). 30 new replies read by hand for a wrong count, pressure or a promise of marks. scripts/chat/pass-talk-readout.sql",
     rule: `Give everyone the new words if their half's checkout_1d gains ${V_PASS_TALK_GAIN_POINTS}+ points on the other half against the gap before (6.0% vs 11.1%, 1 to 28 Dec) and bought_1d is not lower. A wrong count or pressure in the hand read is fixed first, whatever the numbers say.`,
-    // The merge date; reset to the push day.
-    liveSince: "2026-12-29",
+    liveSince: "2027-01-01",
     windowDays: 28,
     readout: "v-pass-talk",
     status: "running",
