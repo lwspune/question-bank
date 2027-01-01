@@ -89,6 +89,7 @@ function noteAccountChecked(): void {
 }
 import { useCart } from "@/lib/cart/CartProvider";
 import MathText from "./MathText";
+import VButtonRow, { VRowPill, V_ROW_TAP } from "./VButtonRow";
 import VQuestionCard from "./VQuestionCard";
 import { cardScrollTop, followsEnd } from "@/lib/chat/cardInView";
 import { NOT_MINE_MESSAGE } from "@/lib/chat/photo";
@@ -2872,16 +2873,18 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
             )}
             {/* A chapter lesson's own buttons stand in for these while it is the latest reply (2026-11-21). */}
             {!lessonOpen && !lessonAt && (
-            <div className="flex flex-wrap gap-2 px-3 pb-1 pt-3">
+            <VButtonRow>
               {!intl && (
                 <button
                   type="button"
                   onClick={openBuilder}
                   disabled={sending}
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                  className={V_ROW_TAP}
                 >
-                  <ListChecks className="h-3.5 w-3.5" aria-hidden />
-                  Build a practice test
+                  <VRowPill filled>
+                    <ListChecks className="h-3.5 w-3.5" aria-hidden />
+                    Build a practice test
+                  </VRowPill>
                 </button>
               )}
               {showPath && (
@@ -2889,10 +2892,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   type="button"
                   onClick={showPathCard}
                   disabled={sending}
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                  className={V_ROW_TAP}
                 >
-                  <CalendarCheck className="h-3.5 w-3.5" aria-hidden />
-                  My plan for today
+                  <VRowPill>
+                    <CalendarCheck className="h-3.5 w-3.5" aria-hidden />
+                    My plan for today
+                  </VRowPill>
                 </button>
               )}
               {/* Study with V (2026-12-31, 0401): a lesson at /study. A link, no message used. */}
@@ -2904,10 +2909,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     markFromV(window.location.pathname + window.location.search);
                     close();
                   }}
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className={V_ROW_TAP}
                 >
-                  <BookOpen className="h-3.5 w-3.5" aria-hidden />
-                  Study with V
+                  <VRowPill>
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                    Study with V
+                  </VRowPill>
                 </Link>
               )}
               {features.explain && (
@@ -2915,10 +2922,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   type="button"
                   onClick={startTeachChapter}
                   disabled={sending}
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                  className={V_ROW_TAP}
                 >
-                  <GraduationCap className="h-3.5 w-3.5" aria-hidden />
-                  Teach me a chapter
+                  <VRowPill>
+                    <GraduationCap className="h-3.5 w-3.5" aria-hidden />
+                    Teach me a chapter
+                  </VRowPill>
                 </button>
               )}
               {showProgress && (
@@ -2926,13 +2935,15 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   type="button"
                   onClick={showProgressCard}
                   disabled={sending}
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                  className={V_ROW_TAP}
                 >
-                  <TrendingUp className="h-3.5 w-3.5" aria-hidden />
-                  How&apos;s my progress
+                  <VRowPill>
+                    <TrendingUp className="h-3.5 w-3.5" aria-hidden />
+                    How&apos;s my progress
+                  </VRowPill>
                 </button>
               )}
-            </div>
+            </VButtonRow>
             )}
           </div>
 
