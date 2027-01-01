@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 import { useIntlSite } from "@/lib/sites/useIntlSite";
 import { STUDY_PATH } from "@/lib/study/path";
-import { cameFromV, forgetFromV, markFromV, reopenOn } from "@/lib/study/fromV";
+import { arriveFromV, cameFromV, forgetFromV, markFromV, reopenOn, wentToLesson } from "@/lib/study/fromV";
 import { lessonPlace, watchLessonPlace } from "@/lib/study/place";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -1791,11 +1791,9 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   useEffect(() => {
     if (!conversationId) return;
     const left = seenPathRef.current === STUDY_PATH && pathname !== STUDY_PATH;
-    const moved = seenPathRef.current !== pathname;
     seenPathRef.current = pathname;
-    const from = cameFromV();
-    // The tap that leads to the lesson sets the mark on this same page: only a new page acts on it.
-    if (from && !moved && pathname !== STUDY_PATH) return;
+    if (pathname === STUDY_PATH) arriveFromV();
+    const from = wentToLesson() ? cameFromV() : null;
     const next = reopenOn(from, pathname);
     if (next !== "wait") forgetFromV();
     if (next === "open") {
@@ -2308,7 +2306,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
             }}
             className="flex-1 space-y-4 overflow-y-auto px-4 py-4"
           >
-            {[day ? { ...GREETING, text: day.greeting } : dayLoading ? { ...GREETING, text: "Welcome back." } : intl ? INTL_GREETING : GREETING, ...turns].map((t, n, all) => {
+            {[lessonAt ? { ...GREETING, text: "Stuck on something? Ask me, and then go back to your lesson." } : day ? { ...GREETING, text: day.greeting } : dayLoading ? { ...GREETING, text: "Welcome back." } : intl ? INTL_GREETING : GREETING, ...turns].map((t, n, all) => {
               // n - 1 indexes `turns`; the greeting is never stored.
               const i = n - 1;
               if (t.role === "user") {
@@ -2820,8 +2818,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     />
                   )}
                   {/* V's check-in after 4+ days away (2026-11-21) stands in for the card; "Going well" shows it. */}
-                  {n === 0 && !panelComeBack && laterSaid && <VComeBackCard offer={laterSaid} later disabled onTry={() => {}} onLater={() => {}} />}
-                  {n === 0 && !panelComeBack && day && day.checkIn && (
+                  {n === 0 && !lessonAt && !panelComeBack && laterSaid && <VComeBackCard offer={laterSaid} later disabled onTry={() => {}} onLater={() => {}} />}
+                  {n === 0 && !lessonAt && !panelComeBack && day && day.checkIn && (
                     <VCheckIn
                       day={day}
                       checkIn={day.checkIn}
@@ -2832,8 +2830,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       }}
                     />
                   )}
-                  {n === 0 && !panelComeBack && day && !day.checkIn && <VDayCard card={day} onNavigate={close} />}
-                  {n === 0 && !panelComeBack && !day && dayLoading && (
+                  {n === 0 && !lessonAt && !panelComeBack && day && !day.checkIn && <VDayCard card={day} onNavigate={close} />}
+                  {n === 0 && !lessonAt && !panelComeBack && !day && dayLoading && (
                     <div className="mt-2 h-44 animate-pulse rounded-xl border bg-muted/40" aria-hidden />
                   )}
                 </div>

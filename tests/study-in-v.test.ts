@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { shortOptions } from "@/lib/questions/shortOptions";
-import { cameFromV, forgetFromV, markFromV, reopenOn } from "@/lib/study/fromV";
+import { arriveFromV, cameFromV, forgetFromV, markFromV, reopenOn, wentToLesson } from "@/lib/study/fromV";
 import { lessonNote, parseLessonRef } from "@/lib/study/forV";
 import { lessonPlace, setLessonPlace, watchLessonPlace, type LessonPlace } from "@/lib/study/place";
 
@@ -29,6 +29,20 @@ describe("coming from V's chat (2027-01-01)", () => {
       markFromV(p);
       expect(cameFromV(), p).toBeNull();
     }
+  });
+
+  it("acts only once the lesson was reached, so the tap itself never reopens V, even after a full page load", () => {
+    arriveFromV();
+    expect(wentToLesson()).toBe(false);
+    markFromV("/me");
+    expect(wentToLesson()).toBe(false);
+    arriveFromV();
+    expect(wentToLesson()).toBe(true);
+    markFromV("/notes/nda");
+    expect(wentToLesson()).toBe(false);
+    arriveFromV();
+    forgetFromV();
+    expect(wentToLesson()).toBe(false);
   });
 
   it("does not trust what it reads back", () => {
