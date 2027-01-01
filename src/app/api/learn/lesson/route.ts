@@ -5,7 +5,7 @@
  * screen, in V"). The same for everyone, so it is cached like the page; each viewer's progress
  * loads after, from /api/learn/progress, exactly as on the page.
  *
- * Reply: { ok: true, data: { chapter, code, slug, title, group, slides, items, pool, homes } } | { ok: false, error }.
+ * Reply: { ok: true, data: { chapter, code, slug, title, group, slides, items, pool, homes, video } } | { ok: false, error }.
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { loadLessonProps } from "@/lib/learn/lessonProps";
@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
   try {
     const data = await loadLessonProps(chapter, concept);
     if (!data) return fail(404, "No such lesson.");
-    const { lesson, pool, homes } = data;
+    const { lesson, pool, homes, video } = data;
     return NextResponse.json(
       {
         ok: true,
@@ -39,6 +39,7 @@ export async function GET(request: NextRequest) {
           items: lesson.items,
           pool,
           homes,
+          video,
         },
       },
       { headers: CACHED }

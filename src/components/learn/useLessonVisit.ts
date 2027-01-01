@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { sendActivity } from "@/lib/activity/clientBeacon";
-import { type Visit, hide, moveTo, newVisitId, show, startVisit, takeSend } from "@/lib/learn/visit";
+import { type Visit, hide, moveTo, newVisitId, playedVideo, show, startVisit, takeSend } from "@/lib/learn/visit";
 
 /**
  * Records one visit to a lesson (2026-11-25, lib/learn/visit): how far through the slides, the
@@ -11,7 +11,7 @@ import { type Visit, hide, moveTo, newVisitId, show, startVisit, takeSend } from
  * closes (V's full-screen lesson, or another lesson opened in its place). Signed-in students only;
  * a visit while the viewer is still loading sends nothing.
  *
- * Returns the stage's `onSlide`.
+ * Returns the stage's `onSlide`, and the video's `onPlayed` (0409): its length and the seconds played.
  */
 export function useLessonVisit({
   path,
@@ -25,7 +25,7 @@ export function useLessonVisit({
   questionsIndex: number;
   place: "page" | "v";
   signedIn: boolean;
-}): (index: number, begun: boolean) => void {
+}): { onSlide: (index: number, begun: boolean) => void; onPlayed: (length: number, played: number) => void } {
   const visitRef = useRef<Visit | null>(null);
   // The stage reports its first slide before this hook's effect runs (a child's effects run first).
   const lastSlide = useRef<{ index: number; begun: boolean } | null>(null);
@@ -63,8 +63,12 @@ export function useLessonVisit({
     };
   }, [path, slides, questionsIndex, place]);
 
-  return useCallback((index: number, begun: boolean) => {
+  const onSlide = useCallback((index: number, begun: boolean) => {
     lastSlide.current = { index, begun };
     if (visitRef.current) moveTo(visitRef.current, index, Date.now(), begun);
   }, []);
+  const onPlayed = useCallback((length: number, played: number) => {
+    if (visitRef.current) playedVideo(visitRef.current, length, played);
+  }, []);
+  return { onSlide, onPlayed };
 }

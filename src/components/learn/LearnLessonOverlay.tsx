@@ -8,6 +8,7 @@ import { lessonHref, parseLessonHref, type LessonTarget } from "@/lib/learn/link
 import type { RenderedSlide } from "@/lib/learn/lesson/renderDeck";
 import type { Pool } from "@/lib/learn/lessonState";
 import type { LessonItem } from "@/lib/learn/query";
+import type { LessonVideo } from "@/lib/learn/video";
 import { type HomeWithScope, LessonClient } from "./LessonClient";
 
 /**
@@ -32,6 +33,7 @@ type LessonData = {
   items: LessonItem[];
   pool: Pool;
   homes: HomeWithScope[];
+  video: LessonVideo | null;
 };
 
 const loaded = new Map<string, LessonData>();
@@ -164,6 +166,7 @@ export default function LearnLessonOverlay({ target: first, onClose }: { target:
           items={data.items}
           pool={data.pool}
           homes={data.homes}
+          video={data.video}
           course={target.course}
           fill
           onClose={onClose}

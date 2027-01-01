@@ -155,7 +155,7 @@ describe.skipIf(!HAS_ENV)("Learn tables (0192)", () => {
     // Users first: their progress and attempts cascade, which frees the content to delete.
     if (aliceId) await admin.auth.admin.deleteUser(aliceId);
     if (bobId) await admin.auth.admin.deleteUser(bobId);
-    await admin.from("learn_courses").delete().eq("slug", COURSE);
+    await admin.from("learn_courses").delete().like("slug", `${EXAM}-%`);
     await admin.from("learn_chapters").delete().like("slug", `learn-test-${RUN}%`);
   });
 
@@ -473,6 +473,76 @@ describe.skipIf(!HAS_ENV)("Learn tables (0192)", () => {
         ["C02", ["C01"], true],
         ["C03", ["C02"], false],
       ]);
+    });
+
+    it("a lesson's video (0409): live for everyone once saved, listed for the upload page, kept through a re-import", async () => {
+      const { data: rows } = await admin.from("learn_concepts").select("id, code, learn_chapters!inner(slug)").eq("learn_chapters.slug", CHAPTER);
+      const idOf = (code: string) => rows!.find((r) => r.code === code)!.id as string;
+      const video = async (slug: string) => (await anon.rpc("learn_video", { p_chapter: CHAPTER, p_concept: slug })).data;
+      const save = (id: string, version: string) =>
+        admin.rpc("learn_video_save", { p_concept: id, p_version: version, p_captions: true, p_seconds: 360, p_bytes: 8_000_000 });
+      const listed = async () => {
+        const { data, error } = await admin.rpc("learn_video_lessons", { p_course: COURSE });
+        expect(error).toBeNull();
+        return data as { id: string; slug: string; courseChapter: string; video: Record<string, unknown> | null }[];
+      };
+
+      expect(await video("concept-c01")).toBeNull();
+      expect((await save(idOf("C01"), "1767200000000")).error).toBeNull();
+      expect(await video("concept-c01")).toEqual({ id: idOf("C01"), version: "1767200000000", captions: true, seconds: 360 });
+      // A draft lesson takes none, and a wrong size or version is refused by the table.
+      expect((await save(idOf("C03"), "1767200000000")).error?.message).toMatch(/no such lesson/);
+      expect((await save(idOf("C02"), "1")).error?.message).toMatch(/learn_videos_version_format/);
+
+      // One visit that wrote two rows and reached the questions, one that stopped; a slides visit counts for neither.
+      const path = `/learn/lesson/${CHAPTER}/concept-c01`;
+      const row = (visit: string, questions: boolean, extra: object = { videoLength: 360, videoPlayed: 90 }) => ({
+        user_id: aliceId,
+        kind: "learn_visit",
+        metadata: { path, visit, questions, ...extra },
+        dedupe_key: `learn_visit:${RUN}:${visit}:${questions}`,
+      });
+      const { error: ae } = await admin.from("user_activity").insert([row("a", false), row("a", true), row("b", false), row("c", true, {})]);
+      expect(ae).toBeNull();
+      const before = await listed();
+      expect(before.map((l) => l.slug)).toEqual(["concept-c01", "concept-c02"]);
+      expect(before[0]).toMatchObject({ courseChapter: "First", video: { seconds: 360, bytes: 8_000_000, changed: false, visits: 2, reached: 1 } });
+      expect(before[1].video).toBeNull();
+
+      // Re-importing the same text changes nothing; new text keeps the video and flags it.
+      await seed(payload());
+      expect((await listed())[0].video).toMatchObject({ changed: false });
+      const edited = payload();
+      edited.concepts[0].body.hook.prompt = "a new opening";
+      await seed(edited);
+      expect((await listed())[0].video).toMatchObject({ version: "1767200000000", changed: true });
+      await seed(payload());
+
+      // Nobody but the service role writes, lists or reads the table.
+      for (const client of [anon, alice]) {
+        expect((await client.from("learn_videos").select("version")).error).not.toBeNull();
+        expect((await client.rpc("learn_video_lessons", { p_course: COURSE })).error).not.toBeNull();
+        expect((await client.rpc("learn_video_save", { p_concept: idOf("C01"), p_version: "1767200000001", p_captions: false, p_seconds: 10, p_bytes: 1 })).error).not.toBeNull();
+      }
+      await admin.from("learn_videos").delete().eq("concept_id", idOf("C01"));
+      expect(await video("concept-c01")).toBeNull();
+    });
+
+    it("the upload page lists a chapter's lessons part by part, as the course teaches them (0409)", async () => {
+      const second = `${CHAPTER}-two`;
+      expect((await seed(payload(second))).error).toBeNull();
+      const slug = `${EXAM}-physics`;
+      const parts = [
+        { chapter: second, concepts: ["C01", "C02"] },
+        { chapter: CHAPTER, concepts: ["C01", "C02"] },
+      ];
+      const { error } = await admin.rpc("learn_seed_courses", { p: { courses: [{ ...course, slug, subject: "physics", chapters: [{ ...course.chapters[0], parts }] }] } });
+      expect(error).toBeNull();
+      const { data } = await admin.rpc("learn_video_lessons", { p_course: slug });
+      expect((data as { chapter: string; slug: string }[]).map((l) => `${l.chapter}/${l.slug}`)).toEqual(
+        parts.flatMap((part) => ["concept-c01", "concept-c02"].map((c) => `${part.chapter}/${c}`)),
+      );
+      await admin.from("learn_courses").delete().eq("slug", slug);
     });
 
     it("learn_course_list lists courses for anyone (0193)", async () => {

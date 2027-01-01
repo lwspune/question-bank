@@ -42,7 +42,7 @@ export default async function LearnLesson(props: { params: Promise<Params> }) {
   const params = await props.params;
   const data = await load(params);
   if (!data) notFound();
-  const { lesson, pool, homes } = data;
+  const { lesson, pool, homes, video } = data;
 
   return (
     <>
@@ -60,6 +60,7 @@ export default async function LearnLesson(props: { params: Promise<Params> }) {
             items: lesson.items,
             pool,
             homes,
+            video,
           }}
         />
       </main>

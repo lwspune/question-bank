@@ -1,11 +1,12 @@
 "use client";
 
-import { type ReactNode, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Maximize2, Minimize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, Minimize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { type ConceptLink, type FooterSlot, type Position, backward, fillWith, footerSlots, forward, offersStart, placeLine, startAt } from "@/lib/learn/lesson/navigation";
 import type { RenderedSlide } from "@/lib/learn/lesson/renderDeck";
+import { LessonFrameHeader } from "./LessonFrameHeader";
 import { RenderedInlineNodes } from "./RenderedRichText";
 import { SlideBody } from "./SlideBody";
 import { LessonHostContext, subscribeFullscreen } from "./lessonHost";
@@ -34,6 +35,11 @@ const SWIPE_MIN_PX = 60;
  * - `intro`: shown at the top of the first slide and scrolled away with it ("Builds on"), so it
  *   takes no fixed height on the page or in full screen.
  * - `onClose`: the lesson in V: the header's button closes the lesson instead of leaving full screen.
+ * - `active`: false while the lesson's video shows in the stage's place (0409): the stage stays
+ *   mounted but hidden, so an answered question keeps its feedback, and ignores the keyboard.
+ * - `jump`: a slide to go to; each new object moves the stage once.
+ * - `onBack`: the questions came straight from the video, so Previous goes back to it, and the
+ *   slide count (of slides not seen) gives way to "Questions".
  * - `onSlide`: the slide on screen, every time it changes (and first on mount), with whether the
  *   learner has moved yet: before that the stage may jump on its own (to the questions, for a
  *   student who answered before). Read by the lesson visit (lib/learn/visit, 2026-11-25).
@@ -51,6 +57,9 @@ export function LessonStage({
   edges = {},
   intro,
   onClose,
+  active = true,
+  jump = null,
+  onBack,
 }: {
   slides: RenderedSlide[];
   label: string;
@@ -64,6 +73,9 @@ export function LessonStage({
   edges?: { before?: ConceptLink | null; after?: ConceptLink | null };
   intro?: ReactNode;
   onClose?: () => void;
+  active?: boolean;
+  jump?: { index: number } | null;
+  onBack?: () => void;
 }) {
   const [pos, setPos] = useState<Position>(() => startAt(slides, startIndex));
   // Set on the first move or full screen, so Start never comes back (even after leaving full screen).
@@ -91,7 +103,7 @@ export function LessonStage({
   const next = forward(slides, pos);
   const prev = backward(slides, pos);
   const canGoOn = next.index !== pos.index || next.shown !== pos.shown;
-  const canGoBack = prev.index !== pos.index || prev.shown !== pos.shown;
+  const canGoBack = !!onBack || prev.index !== pos.index || prev.shown !== pos.shown;
   const isFilled = fill || isFullscreen || covering;
   const showStart = offersStart(pos, { isFilled, begun });
   const slots = footerSlots({ canGoBack, canGoOn, filled: isFilled, edges });
@@ -105,6 +117,21 @@ export function LessonStage({
     setBegun(true);
     setPos(to);
   }
+  const onBackRef = useRef(onBack);
+  useEffect(() => {
+    onBackRef.current = onBack;
+  }, [onBack]);
+  const goBack = useCallback(() => {
+    if (onBackRef.current) return onBackRef.current();
+    setBegun(true);
+    setPos((p) => backward(slides, p));
+  }, [slides]);
+
+  useEffect(() => {
+    if (!jump) return;
+    setBegun(true);
+    setPos(startAt(slides, jump.index));
+  }, [jump, slides]);
 
   // A signed-in student's progress arrives after the (cached) page: one who has answered before
   // starts at the questions, unless they have already begun moving through the slides.
@@ -157,6 +184,7 @@ export function LessonStage({
   }, [pos.index, pos.shown]);
 
   useEffect(() => {
+    if (!active) return;
     function onKey(e: KeyboardEvent) {
       if (e.target instanceof Element && e.target.closest("input, textarea, select")) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") {
@@ -165,15 +193,14 @@ export function LessonStage({
         setPos((p) => forward(slides, p));
       } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
         e.preventDefault();
-        setBegun(true);
-        setPos((p) => backward(slides, p));
+        goBack();
       } else if (e.key === "Escape") {
         setCovering(false);
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [slides, setCovering]);
+  }, [slides, setCovering, active, goBack]);
 
   // The page behind a covering stage must not scroll under the learner's swipes.
   useEffect(() => {
@@ -200,6 +227,8 @@ export function LessonStage({
   return (
     <section
       ref={stageRef}
+      // Not the hidden attribute: the classes below set display and would win over it.
+      style={active ? undefined : { display: "none" }}
       aria-roledescription="carousel"
       aria-label={label}
       // On the page, under 640 px the site's bottom tab bar covers the screen's last ~57 px, so the
@@ -220,48 +249,36 @@ export function LessonStage({
         if (!start) return;
         const dx = e.clientX - start.x;
         const dy = e.clientY - start.y;
-        if (Math.abs(dx) > SWIPE_MIN_PX && Math.abs(dx) > 1.5 * Math.abs(dy)) go((p) => (dx < 0 ? forward(slides, p) : backward(slides, p)));
+        if (Math.abs(dx) > SWIPE_MIN_PX && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+          if (dx < 0) go((p) => forward(slides, p));
+          else goBack();
+        }
       }}
     >
       {banner}
 {framed ? (
-        <header className={`relative flex items-center gap-3 border-b px-4 py-1.5 ${edgeToEdge ? "pt-[max(0.375rem,env(safe-area-inset-top))]" : ""}`}>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{frame.title}</p>
-            <p className="text-xs tabular-nums text-muted-foreground">{placeLine(frame.place, pos.index, slides.length)}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose ?? toggleFill}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={onClose ? "Close the lesson" : "Exit full screen"}
-          >
-            {onClose ? <X className="h-4 w-4" aria-hidden="true" /> : <Minimize2 className="h-4 w-4" aria-hidden="true" />}
-            {/* A word on every screen (2026-12-24): on a phone the icon alone did not read as a way out. */}
-            {onClose ? (
-              <span>Close</span>
-            ) : (
-              <>
-                <span className="sm:hidden">Exit</span>
-                <span className="hidden sm:inline">Exit full screen</span>
-              </>
-            )}
-          </button>
+        <LessonFrameHeader
+          title={frame.title}
+          line={onBack ? "Questions" : placeLine(frame.place, pos.index, slides.length)}
+          edgeToEdge={edgeToEdge}
+          closes={!!onClose}
+          onLeave={onClose ?? toggleFill}
+        >
           {/* The progress, as a strip on the header's edge: no row of its own. */}
           <div className="absolute inset-x-0 -bottom-px flex h-[3px] gap-px" aria-hidden="true">
             {slides.map((s, i) => (
               <span key={s.id} className={`flex-1 transition-colors duration-300 motion-reduce:transition-none ${i <= pos.index ? "bg-brand" : "bg-transparent"}`} />
             ))}
           </div>
-        </header>
+        </LessonFrameHeader>
       ) : (
       <header className={`flex items-center gap-4 border-b px-5 py-3 ${covering ? "pt-[max(0.75rem,env(safe-area-inset-top))]" : ""}`}>
         <p className="text-sm font-medium tabular-nums text-muted-foreground">
-          {pos.index + 1} / {slides.length}
+          {onBack ? "Questions" : `${pos.index + 1} / ${slides.length}`}
         </p>
         {/* One segment per slide; the questions slide is the last. */}
         <div className="flex flex-1 gap-1" aria-hidden="true">
-          {slides.map((s, i) => (
+          {!onBack && slides.map((s, i) => (
             <span
               key={s.id}
               className={`h-1.5 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none ${i <= pos.index ? "bg-brand" : "bg-muted"}`}
@@ -306,9 +323,9 @@ export function LessonStage({
         {slots.left.kind === "concept" ? (
           <ConceptButton slot={slots.left} back />
         ) : (
-          <Button type="button" variant="outline" onClick={() => go(() => prev)} disabled={!canGoBack}>
+          <Button type="button" variant="outline" onClick={goBack} disabled={!canGoBack}>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Previous
+            {onBack ? "Back to the video" : "Previous"}
           </Button>
         )}
         {slots.right.kind === "next" && (

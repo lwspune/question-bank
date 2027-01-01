@@ -4027,6 +4027,45 @@ export type Database = {
           },
         ]
       }
+      learn_videos: {
+        Row: {
+          bytes: number
+          captions: boolean
+          concept_id: string
+          duration_seconds: number
+          lesson_hash: string
+          uploaded_at: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          bytes: number
+          captions?: boolean
+          concept_id: string
+          duration_seconds: number
+          lesson_hash: string
+          uploaded_at?: string
+          version: string
+        }
+        Update: {
+          bytes?: number
+          captions?: boolean
+          concept_id?: string
+          duration_seconds?: number
+          lesson_hash?: string
+          uploaded_at?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learn_videos_concept_id_fkey"
+            columns: ["concept_id"]
+            isOneToOne: true
+            referencedRelation: "learn_concepts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       learning_game_notes: {
         Row: {
           bullets: string[]
@@ -9744,6 +9783,10 @@ export type Database = {
         }[]
       }
       learn_is_valid_solution: { Args: { s: Json }; Returns: boolean }
+      learn_lesson_hash: {
+        Args: { p_body: Json; p_title: string }
+        Returns: string
+      }
       learn_mastery_needed: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -9770,6 +9813,18 @@ export type Database = {
       }
       learn_seed_chapter: { Args: { p: Json }; Returns: Json }
       learn_seed_courses: { Args: { p: Json }; Returns: Json }
+      learn_video: { Args: { p_chapter: string; p_concept: string }; Returns: Json }
+      learn_video_lessons: { Args: { p_course: string }; Returns: Json }
+      learn_video_save: {
+        Args: {
+          p_bytes: number
+          p_captions: boolean
+          p_concept: string
+          p_seconds: number
+          p_version: string
+        }
+        Returns: undefined
+      }
       list_key: {
         Args: {
           q: Omit<
