@@ -6,6 +6,7 @@
  */
 import { createHash } from "node:crypto";
 import type { PaperItemRow } from "@/lib/questionPapers/listing";
+import type { SheetChapters, StrengthRow } from "./chapterStrength";
 import { validateGrade, type GradeRow } from "./grade";
 import { drawingPayload, validateMarks, type PageMark } from "./pageMarks";
 import { buildPaperReport, type PaperSummary } from "./paperReport";
@@ -38,14 +39,22 @@ export type ReportPayload = {
   nextSteps: string;
   grades: { label: string; maxMarks: number; outcome: GradeRow["outcome"]; awarded: number | null; missing: string | null }[];
   report: PaperSummary;
+  /** Chapter-wise strength, weakest first; empty when no question has a chapter. */
+  chapters: StrengthRow[];
+  chaptersLeftOut: number;
 };
 
-/** What scripts/grading/pages.py `report` lays out: built by the same summary the report page shows. */
+/**
+ * What scripts/grading/pages.py `report` lays out: built by the same summary the
+ * report page shows. `chapters` is required on purpose: every report carries
+ * them (owner, 2027-01-02), whichever lane graded the sheet.
+ */
 export function reportPayload(input: {
   title: string;
   gradedOn: string;
   totalMax: number;
   check: Extract<SheetCheck, { ok: true }>;
+  chapters: SheetChapters;
 }): ReportPayload {
   const { grade, pageCount } = input.check;
   return {
@@ -62,5 +71,7 @@ export function reportPayload(input: {
       missing: r.missing,
     })),
     report: buildPaperReport({ grades: grade.rows, totalMax: input.totalMax }),
+    chapters: input.chapters.rows,
+    chaptersLeftOut: input.chapters.leftOut,
   };
 }

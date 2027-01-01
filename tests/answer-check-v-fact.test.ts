@@ -16,6 +16,10 @@ describe("answerCheckVFact", () => {
     expect(fact).toContain("₹99");
   });
 
+  it("says the report shows marks chapter by chapter", () => {
+    expect(answerCheckVFact(9900)).toMatch(/chapter by chapter/i);
+  });
+
   it("says no pass includes it, so a Premium Pass holder pays too", () => {
     expect(answerCheckVFact(9900)).toMatch(/not part of any pass/i);
   });

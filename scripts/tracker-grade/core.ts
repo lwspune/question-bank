@@ -270,6 +270,16 @@ export function buildWrittenReport(input: {
   };
 }
 
+/**
+ * Why a graded test may not be sent yet: every report carries chapter-wise
+ * strength (owner, 2027-01-02), so a test nobody tagged stops here. `null` when
+ * it may go; `--no-chapters` is for a test on no bank chapter at all.
+ */
+export function chaptersProblem(chapters: Record<string, string | null> | undefined, folder: string, allowNone: boolean): string | null {
+  if (allowNone || Object.values(chapters ?? {}).some(Boolean)) return null;
+  return `No question has a chapter, so the report would have no chapter-wise strength. Run npm run grading:offline -- "${folder}" --chapters --exam="<bank exam name>" --subject=<name> first, or write them into chapters.json and run it again. A test on no bank chapter: pass --no-chapters.`;
+}
+
 /** preview/marks.json without its score marks: PYQ Vault draws the rest, the tracker prints each final score. */
 export function withoutScores(payloadJson: string): string {
   const p = JSON.parse(payloadJson) as { marks: { kind: string }[] };

@@ -131,7 +131,7 @@ describe.skipIf(!HAS_LIBS)("pages.py", () => {
     // The drawn page is not the clean page.
     expect(readFileSync(join(dir, "preview", "03.jpg")).equals(readFileSync(join(dir, "pages", "03.jpg")))).toBe(false);
 
-    const payload = reportPayload({ title: "Test paper", gradedOn: "21 Oct 2026", totalMax: 4, check });
+    const payload = reportPayload({ title: "Test paper", gradedOn: "21 Oct 2026", totalMax: 4, check, chapters: { rows: [{ chapter: "Circle", awarded: 3, max: 4, pct: 75, questions: 2 }], leftOut: 2 } });
     writeFileSync(join(dir, "preview", "report.json"), JSON.stringify(payload));
     run("report", dir);
     const count = python(["-c", "import fitz,sys; print(fitz.open(sys.argv[1]).page_count)", join(dir, "preview", "report.pdf")]);
@@ -206,7 +206,7 @@ print(drawn, ref)
     it("sets the report's Hindi in Nirmala UI, readable as text", () => {
       const check = checkSheet({ items, totalMarks: 4, file, pageCount: 3 });
       if (!check.ok) throw new Error(check.errors.join("\n"));
-      const payload = reportPayload({ title: "Test paper", gradedOn: "21 Oct 2026", totalMax: 4, check });
+      const payload = reportPayload({ title: "Test paper", gradedOn: "21 Oct 2026", totalMax: 4, check, chapters: { rows: [{ chapter: "Circle", awarded: 3, max: 4, pct: 75, questions: 2 }], leftOut: 2 } });
       writeFileSync(join(dir, "preview", "report.json"), JSON.stringify(payload));
       run("report", dir);
       const r = python([
@@ -256,14 +256,20 @@ print(drawn, ref)
     const withChapters = text({
       ...fixture,
       chapters: [
-        { chapter: "Population: Part 1", awarded: 3, max: 8, pct: 38 },
-        { chapter: "Secondary Economic Activities", awarded: 9, max: 12, pct: 75 },
+        { chapter: "Population: Part 1", awarded: 3, max: 8, pct: 38, questions: 3 },
+        { chapter: "Secondary Economic Activities", awarded: 9, max: 12, pct: 75, questions: 1 },
       ],
+      chaptersLeftOut: 2,
     });
     expect(withChapters).toContain("Chapter-wise strength");
     expect(withChapters).toContain("Population: Part 1");
     expect(withChapters).toContain("3 / 8");
     expect(withChapters).toContain("38%");
+    // A bar says how many questions stand behind it, and what it leaves out.
+    const flat = withChapters.replace(/\s+/g, " ");
+    expect(flat).toMatch(/Population: Part 1 .3 questions\W/);
+    expect(flat).toMatch(/Secondary Economic Activities .1 question\W/);
+    expect(flat).toContain("2 marks on questions left blank are not in these bars.");
     expect(withChapters.indexOf("Population: Part 1")).toBeLessThan(withChapters.indexOf("Secondary Economic Activities"));
     expect(text(fixture)).not.toContain("Chapter-wise strength");
   }, 90_000);

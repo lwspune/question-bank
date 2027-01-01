@@ -12,6 +12,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { slugify } from "@/lib/board/query";
 import { getExamByName } from "@/lib/exam/examContext";
+import type { PaperItemRow } from "@/lib/questionPapers/listing";
+import { paperChapterStrength, type SheetChapters } from "./chapterStrength";
 import type { GradeCause, GradeOutcome } from "./grade";
 import type { ReportGrade } from "./report";
 
@@ -52,6 +54,7 @@ type RawPaper = {
 
 type RawSubmission = {
   id: string;
+  board_paper_id: string | null;
   status: SubmissionStatus;
   submitted_at: string | null;
   graded_at: string | null;
@@ -67,7 +70,7 @@ type RawSubmission = {
 };
 
 const COLUMNS =
-  "id, status, submitted_at, graded_at, regraded_at, total_awarded, total_max, went_well, next_steps, rejected_reason, marked_pages, scans_deleted_at, board_papers(title, exam_id, subject_id, group_slug, exams(name), subjects(name))";
+  "id, board_paper_id, status, submitted_at, graded_at, regraded_at, total_awarded, total_max, went_well, next_steps, rejected_reason, marked_pages, scans_deleted_at, board_papers(title, exam_id, subject_id, group_slug, exams(name), subjects(name))";
 
 function one<T>(v: T | T[] | null): T | null {
   return Array.isArray(v) ? v[0] ?? null : v;
@@ -126,6 +129,8 @@ export type OwnReport = OwnSubmission & {
   questions: Map<number, { message: string; resolution: string | null }>;
   /** questionId -> its chapter, for "practise this chapter" links. */
   chapters: Map<string, { id: string; name: string }>;
+  /** Chapter-wise strength, counted exactly as the PDF counts it. */
+  chapterStrength: SheetChapters;
 };
 
 export async function getOwnReport(db: SupabaseClient, id: string): Promise<OwnReport | null> {
@@ -146,7 +151,8 @@ async function loadReport(db: SupabaseClient, id: string, userId: string | null)
   const { data, error } = await q.maybeSingle();
   if (error) throw new Error(`answer sheet: ${error.message}`);
   if (!data) return null;
-  const sub = toSubmission(data as unknown as RawSubmission);
+  const raw = data as unknown as RawSubmission;
+  const sub = toSubmission(raw);
 
   const [{ data: grades, error: gErr }, { data: disputes, error: dErr }] = await Promise.all([
     db
@@ -172,19 +178,10 @@ async function loadReport(db: SupabaseClient, id: string, userId: string | null)
     topic: (g.topic as string | null) ?? null,
   }));
 
-  const chapters = new Map<string, { id: string; name: string }>();
-  const ids = [...new Set(rows.map((r) => r.questionId).filter((x): x is string => !!x))];
-  for (let i = 0; i < ids.length; i += 150) {
-    const { data: qs, error: qErr } = await db
-      .from("questions")
-      .select("id, chapters(id, name)")
-      .in("id", ids.slice(i, i + 150));
-    if (qErr) throw new Error(`answer sheet chapters: ${qErr.message}`);
-    for (const q of (qs ?? []) as { id: string; chapters: { id: string; name: string } | { id: string; name: string }[] | null }[]) {
-      const ch = one(q.chapters);
-      if (ch) chapters.set(q.id, ch);
-    }
-  }
+  const [chapters, paper] = await Promise.all([
+    loadQuestionChapters(db, rows.map((r) => r.questionId).filter((x): x is string => !!x)),
+    loadPaperChoices(db, raw.board_paper_id),
+  ]);
 
   return {
     ...sub,
@@ -193,5 +190,73 @@ async function loadReport(db: SupabaseClient, id: string, userId: string | null)
       (disputes ?? []).map((d) => [d.position as number, { message: d.message as string, resolution: (d.resolution as string | null) ?? null }])
     ),
     chapters,
+    chapterStrength:
+      sub.status === "graded"
+        ? paperChapterStrength({
+            items: paper.items.length > 0 ? paper.items : rows.map(itemOfGrade),
+            sections: paper.sections,
+            totalMarks: sub.totalMax ?? 0,
+            grades: rows,
+            chapterOf: (q) => chapters.get(q)?.name ?? null,
+          })
+        : { rows: [], leftOut: 0 },
   };
+}
+
+/** A paper since unpublished cannot be read by the student: its grades still hold the questions and their marks. */
+const itemOfGrade = (g: ReportGrade): PaperItemRow => ({
+  position: g.position,
+  printedNumber: g.printedNumber,
+  section: "",
+  marks: g.maxMarks,
+  alternativeTo: null,
+  partOf: null,
+  caseKey: null,
+  questionId: g.questionId ?? "",
+});
+
+/** What the paper lets a student choose: its ORs and its section notes. Empty when the paper cannot be read. */
+async function loadPaperChoices(db: SupabaseClient, paperId: string | null): Promise<{ items: PaperItemRow[]; sections: { key: string; note: string }[] }> {
+  if (!paperId) return { items: [], sections: [] };
+  const [{ data: paper, error: pErr }, { data: items, error: iErr }] = await Promise.all([
+    db.from("board_papers").select("sections").eq("id", paperId).maybeSingle(),
+    db
+      .from("board_paper_items")
+      .select("position, printed_number, section, marks, alternative_to, part_of, question_id")
+      .eq("paper_id", paperId)
+      .order("position"),
+  ]);
+  if (pErr) throw new Error(`answer sheet paper: ${pErr.message}`);
+  if (iErr) throw new Error(`answer sheet paper items: ${iErr.message}`);
+  return {
+    sections: (paper?.sections ?? []) as { key: string; note: string }[],
+    items: (items ?? []).map((i) => ({
+      position: i.position as number,
+      printedNumber: i.printed_number as string,
+      section: i.section as string,
+      marks: i.marks === null ? null : Number(i.marks),
+      alternativeTo: (i.alternative_to as number | null) ?? null,
+      partOf: (i.part_of as number | null) ?? null,
+      caseKey: null,
+      questionId: i.question_id as string,
+    })),
+  };
+}
+
+/** questionId -> its chapter. Used by the report page and by grading:preview's PDF. */
+export async function loadQuestionChapters(db: SupabaseClient, questionIds: string[]): Promise<Map<string, { id: string; name: string }>> {
+  const chapters = new Map<string, { id: string; name: string }>();
+  const ids = [...new Set(questionIds)];
+  for (let i = 0; i < ids.length; i += 150) {
+    const { data: qs, error } = await db
+      .from("questions")
+      .select("id, chapters(id, name)")
+      .in("id", ids.slice(i, i + 150));
+    if (error) throw new Error(`answer sheet chapters: ${error.message}`);
+    for (const q of (qs ?? []) as { id: string; chapters: { id: string; name: string } | { id: string; name: string }[] | null }[]) {
+      const ch = one(q.chapters);
+      if (ch) chapters.set(q.id, ch);
+    }
+  }
+  return chapters;
 }

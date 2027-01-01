@@ -240,6 +240,7 @@ async function main() {
         const r = (await post(target, { kind: "wt-pulled", testId: t.testId, round: t.round })) as { ok?: boolean; error?: string };
         console.log(r.ok ? "    tracker told: pulled" : `    WARN tracker did not take the acknowledgement (${r.error}); the next run repeats it`);
         console.log(`    grade: ${gradeCommand(folder, t.maxMarks, { restored })} --dry   (then without --dry; the first real run needs the owner's OK)`);
+        console.log(`    chapters: add --exam="<bank exam name>" --subject="<bank subject>" (the tracker calls it "${t.subject}") once, so every report has chapter-wise strength`);
       } catch (e) {
         console.log(`    FAILED: ${(e as Error).message}`);
       }
