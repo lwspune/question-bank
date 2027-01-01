@@ -1,0 +1,144 @@
+# V+: the upgrade of V (spec, 2027-01-01)
+
+**Status: DRAFT, waiting for the owner's OK. Nothing in "Stages to build" is built.**
+V's own rules stay in [V_SPEC.md](V_SPEC.md); this file says only what V+ adds.
+
+## 1. What V+ is
+
+A student already uses V. V answers when asked. **V+ is the same V, which now also leads:** it decides
+what to learn today, teaches it in short steps, checks it, brings it back a week later, and keeps a plan up
+to the exam.
+
+One tutor, not two. The student never has to choose between "Ask V" and "V+".
+
+## 2. Where we are
+
+| Stage | What | State on 2027-01-01 |
+|---|---|---|
+| 1 | Picks one idea a day from the student's own answers; recall, checks, questions | built |
+| 2 | Teaches in short steps; reads the student's working (paid AI, off) | built; the AI part never run on a real reply |
+| 3 | Remembers mistakes; plan up to the exam by days a week | built |
+| - | Teaching steps for MHT-CET Maths: 563 ideas, 108 topics | built |
+| - | Teaching steps for Physics and Chemistry | not started |
+
+**The gap:** outside `/plus` the student gets ordinary V, which does not know the plan, today's lesson or
+what V+ taught. Nothing on the site leads to `/plus`. Inside a lesson there is no way to ask a free question.
+
+What is already joined: V+ reads the student's mock and practice answers, and questions answered in a V+
+lesson count in their normal activity.
+
+## 3. What the student sees
+
+| Moment | V today | With V+ |
+|---|---|---|
+| Opens the site | "Your day" card | the same card, leading with today's lesson: "Today: the angle between two lines. About 15 minutes" |
+| Taps Ask V on a question | an explanation | the same explanation; if V+ taught the idea, V says so; if it is weak, V offers "Teach me this now" |
+| Says "I don't get vectors" | an explanation | an explanation, and "Shall I put this in your plan?" |
+| Is inside a lesson | no V | an "Ask" box: V answers about this step, then the lesson goes on from the same step |
+| Wants the whole picture | progress card | the plan: done, next, and what came back wrong |
+
+**It always shows which one they have (owner, 2027-01-01).** One tutor, but a member sees "V+" everywhere:
+
+| Place | Free student | Member |
+|---|---|---|
+| Ask button | Ask V | Ask V+ (same place, same size) |
+| V's face | V | V with a small plus |
+| Top of the chat window | V | V+, with today's idea under it |
+| Something only V+ does (teach me this, add to plan) | not shown | carries the V+ mark |
+| Header | - | V+ link to the lesson and plan |
+| After the pass ends | V | V again, with one line saying V+ has ended |
+
+The mark is the word and the plus sign, never colour alone. Old chats stay as they were. A free student meets
+the V+ name only at the offer (Stage 8).
+
+**Does not change:** the place of the Ask button, old chats, and everything V does for other students.
+V is never made worse to sell V+.
+
+## 4. Stages to build
+
+Each stage is useful alone, has its own switch, and is shown to the owner before it is merged.
+
+### Stage 4: V knows the plan
+- V's student brief (`lib/chat/studentBrief.ts`, already sent with every message) gets a V+ part for
+  members: today's idea, the last ideas taught, the ideas that came back wrong, the exam date and days a week.
+  Written by code from stored answers, never by AI.
+- "Teach me this now" under V's answer when the question's idea is weak and has teaching steps. It opens that
+  lesson. An unfinished lesson is kept, not thrown away.
+- The V+ name and mark for members in every place listed in section 3, with the V+ link in the header.
+- **Cost:** a few more lines in each message V already sends. Measured in the trial before it is switched on.
+- **Good when:** V's answers to members name the right idea and never a fact that is not in the brief (V's own
+  test cases, run only after the owner allows the spend).
+
+### Stage 5: ask inside a lesson
+- An "Ask" box on every step. V gets the step, its correct answer and what the student picked. It stays on
+  that step and cannot give away the next question.
+- It replaces the two fixed "show your working" moments with one way to talk.
+- Counts inside one daily limit shared with Ask V, so there is one number to explain.
+- **Cost:** new AI use. Built and tested on made-up replies first, at no cost.
+
+### Stage 6: what they say changes the plan
+- When a student says they are stuck on an idea, V asks "Shall I put this in your plan?" One tap adds it.
+  Never added silently.
+- Only the idea and the day are stored, not their words.
+- Two quick taps to remove anything from the plan.
+
+### Stage 7: Physics and Chemistry
+- The same short steps for MHT-CET Physics and Chemistry, by the same method: written, solved blind twice,
+  drawings looked at one by one.
+- No AI cost to students. It can run beside Stages 4 to 6.
+- **Needed before anything is sold:** a CET student sits three subjects.
+
+### Stage 8: offering V+
+- **When:** at the moment the same idea goes wrong again, or after V explains it a second time. Not a banner,
+  and not over an unread reply.
+- **What they see:** their own facts ("You have got these 6 ideas wrong more than once"), then one real lesson
+  free. The lesson is the advert.
+- **Who pays and how much:** a new pass next to the Practice and Premium passes. Price set after the trial.
+- **When it ends:** the student goes back to ordinary V. Progress, history and the finished plan stay visible;
+  new lessons and plan changes stop. Said before they pay.
+- No pressure: no streaks, no countdowns, no "you will fall behind".
+
+### Later: voice
+Parked until the written version is shown to work (the owner's spoken-lessons plan).
+
+## 5. Order, and what must be true before the next step
+
+1. **Push what is built** and try one lesson on a phone.
+2. **Paid trial** of the reading-your-working part (about $1). Gives the real cost of a student a day.
+3. **The first student uses V+ for 3 weeks.** Stage 4 goes in during this time.
+4. **Read the result.** V+ goes on only if it works by the measures below.
+5. Stages 5 and 6. Stage 7 beside them.
+6. Stage 8, to a small group first.
+
+## 6. How we know it works
+
+Measured against the student's own earlier answers, not against other students.
+
+| Measure | Why | Bar after 3 weeks |
+|---|---|---|
+| A taught idea still right 7 or more days later, on a question never seen | the only proof of learning | to be set from the first two weeks |
+| New questions right on the first try | not from trying each option | up from their own start |
+| Answers found by trying options one by one | the habit V+ was built to change | down |
+| Lessons finished of lessons started | is it too long or too hard? | 7 in 10 |
+| AI cost of a student a month | sets the price | known, no bar yet |
+
+One student proves that it can work, not that it works for everyone. Before selling, repeat with about
+10 students of different levels.
+
+## 7. Risks
+
+| Risk | What we do |
+|---|---|
+| Ordinary V gets worse for everyone | V+ parts load for members only; V's own tests run before each merge |
+| Cost per student is too high | one daily limit; steps are written by us, not by AI; the price comes after the trial |
+| V says something about the student that is not true | only facts built by code; a fact with no data is left out |
+| It feels like homework | one idea a lesson; missed days are never counted or mentioned |
+| A mistake in our steps | each was solved blind twice; "Report" on every step (to add in Stage 5) |
+| Four steps an idea are not enough for hard questions | watch which ideas come back wrong, add steps there first |
+
+## 8. Decisions for the owner
+
+1. **Name.** DECIDED 2027-01-01: V+ is visible to members, so they always know which one they are using (section 3).
+2. **Chats.** May V+ use what a student tells V? *Suggested: yes, only through the "put this in your plan?" tap.*
+3. **Order.** Stage 7 (Physics, Chemistry) beside Stage 4, or after the 3 weeks? *Suggested: Stage 4 now,
+   Stage 7 after the first two weeks, so what we learn goes into it.*
