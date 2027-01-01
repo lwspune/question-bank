@@ -121,6 +121,8 @@ export type ScreenState = {
   last: LastAnswer | null;
   /** The question a single-question page is about. */
   pageQuestion: string | null;
+  /** The page shows something else just now (a lesson's quick question or idea): an earlier answer is not it. */
+  noQuestionHere?: boolean;
   path: string;
   now: number;
   /** When anything was last said in this chat. */
@@ -134,6 +136,7 @@ export type ScreenState = {
 /** The last answer, while the chat has not turned to another question since. */
 function live(s: ScreenState, within: number): LastAnswer | null {
   const l = s.last;
+  if (s.noQuestionHere) return null;
   if (!l || s.now - l.at > within || s.questionAt >= l.at || s.dismissed.has(l.id)) return null;
   return l;
 }
@@ -169,6 +172,8 @@ export function screenPlan(message: string, s: ScreenState): ScreenPlan | null {
   }
   if (about === "unclear") {
     const l = live(s, JUST_ANSWERED_MS);
+    // A lesson moved on to its next question: that one is unclear, not the last.
+    if (s.pageQuestion && l && l.id !== s.pageQuestion) return null;
     return l && l.path === s.path && s.chatAt < l.at ? { kind: "ask", questionId: l.id, chose: l.chose } : null;
   }
   return null;

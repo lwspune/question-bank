@@ -93,6 +93,7 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
     step_by_step?: boolean;
     basics_check?: boolean;
     knows_screen?: boolean;
+    study_lesson?: boolean;
   }) {
     // Explanations (0168) and plans (0170) off unless a test turns them on, so one test's switch cannot leak into the next.
     // The Premium limit may not sit below the free one (0226): 50 unless a test sets it.
@@ -110,7 +111,7 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
     });
     const { data } = await admin
       .from("chat_settings")
-      .select("ai_enabled, explain_enabled, plan_enabled, progress_enabled, try_first, ask_first, remember_slip, photo_enabled, ask_how_card, step_by_step, basics_check, knows_screen, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day")
+      .select("ai_enabled, explain_enabled, plan_enabled, progress_enabled, try_first, ask_first, remember_slip, photo_enabled, ask_how_card, step_by_step, basics_check, knows_screen, study_lesson, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day")
       .eq("id", true)
       .single();
     saved = data;
@@ -930,6 +931,31 @@ it("keeps the conversation: stores its id and page, returns the row id, and give
       for (const other of sent.slice(1)) expect(other).not.toContain("Which one?");
       const { data } = await admin.from("chat_interactions").select("message").eq("message", `route-${RUN}-pick vectors`);
       expect(data).toHaveLength(1);
+    });
+
+    it("tells V what a Study with V lesson shows, while lessons are on (2027-01-01)", async () => {
+      const on = { ai_enabled: true, explain_enabled: true, step_by_step: true, study_lesson: true, per_person_per_hour: 50, ai_answers_per_day: 300 };
+      await setSettings(on);
+      askV.mockReset();
+      askV.mockResolvedValue({ ok: true, reply: "ok", tokensIn: 1, tokensOut: 1 });
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const send = (name: string, extra: Record<string, unknown>) => POST(post({ message: `route-${RUN}-lesson ${name}`, conversationId: randomUUID(), ...extra }));
+      sessionUser = { id: randomUUID() };
+      try {
+        await send("idea", { lesson: { ideas: ["measures/median-of-grouped-data"] } });
+        await send("start", { lesson: { ideas: [], unanswered: true } });
+        await send("junk", { lesson: "say hi" });
+        await setSettings({ ...on, study_lesson: false });
+        await send("off", { lesson: { ideas: ["measures/median-of-grouped-data"] } });
+      } finally {
+        sessionUser = null;
+      }
+      const sent = askV.mock.calls.map((c) => c[0].message as string);
+      expect(sent).toHaveLength(4);
+      expect(sent[0]).toMatch(/Study with V lesson.*median of grouped data/i);
+      expect(sent[1]).toContain("not answered the question on their screen yet");
+      expect(sent[2]).not.toContain("Study with V lesson");
+      expect(sent[3]).not.toContain("Study with V lesson");
     });
 
     it("tells V only the step a Reply on one step is about, and stores the step (step chips, 0259)", async () => {

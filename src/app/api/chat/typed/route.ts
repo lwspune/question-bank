@@ -56,6 +56,7 @@ import { storedChecks, type StepCheck, type StepSet } from "@/lib/steps/core";
 import { loadFreshSteps } from "@/lib/steps/service";
 import { basicsCheckOn, isCareless, wantsExplanation } from "@/lib/basics/check";
 import { studyOn } from "@/lib/study/core";
+import { loadLessonNote } from "@/lib/study/forVServer";
 import { loadBasicsNote } from "@/lib/basics/checkQuery";
 import { getBasicsOffer } from "@/lib/basics/checkService";
 import type { Basic } from "@/lib/basics/plan";
@@ -320,7 +321,7 @@ export async function POST(request: NextRequest) {
       userId = null;
     }
 
-    let raw: { message?: unknown; conversationId?: unknown; pagePath?: unknown; question?: unknown; replyTo?: unknown; replyStep?: unknown; photoId?: unknown; screen?: unknown; teachPick?: unknown };
+    let raw: { message?: unknown; conversationId?: unknown; pagePath?: unknown; question?: unknown; replyTo?: unknown; replyStep?: unknown; photoId?: unknown; screen?: unknown; teachPick?: unknown; lesson?: unknown };
     try {
       raw = (await request.json()) as typeof raw;
     } catch {
@@ -590,12 +591,19 @@ export async function POST(request: NextRequest) {
                 }
               : asked;
           // The brief (0381) is read beside the profile, so it adds no wait of its own on a warm memory.
-          const [profile, studentBrief, pageNotes] = await Promise.all([
+          const [profile, studentBrief, pageNotes, lessonSaid] = await Promise.all([
             ownId ? readProfileForV(ownId) : Promise.resolve(null),
             // V+ students get it whichever half of v-student-brief they fall in.
             ownId && (plus || briefOn(settings.studentBrief, ownId)) ? ownBrief(ownId, conversationId, plus) : Promise.resolve(null),
             // The notes topic on their page (0400); a tapped notes question already brings its own text.
             settings.knowsScreen && !notesBrief ? loadNotesPageBrief(pagePath, message) : Promise.resolve(null),
+            // Sent from inside a Study with V lesson (2027-01-01): what is on its screen.
+            ownId && studyOn(settings) && !replyTarget && !photo
+              ? loadLessonNote(admin, raw.lesson).catch((err) => {
+                  console.error("V lesson note failed", err);
+                  return null;
+                })
+              : Promise.resolve(null),
           ]);
           // chapter_overview's sources, shared with the history route's map rebuild (lessonReplayServer).
           const lessonSources = settings.explainEnabled ? chapterLessonSources(ownId, site === "intl") : null;
@@ -715,7 +723,7 @@ export async function POST(request: NextRequest) {
             message,
             // A photo's text and what to do with it go before the message, like a Reply's context.
             replyTo:
-              [replyTarget ? replyContext(replyTarget, replyStep) : null, photo ? photoNote(photo.read, { notMine: photoNotMine }) : null, picksChapter && !replyTarget && !photo ? teachPickNote() : null]
+              [replyTarget ? replyContext(replyTarget, replyStep) : null, photo ? photoNote(photo.read, { notMine: photoNotMine }) : null, picksChapter && !replyTarget && !photo ? teachPickNote() : null, lessonSaid]
                 .filter(Boolean)
                 .join("\n\n") || null,
             history,

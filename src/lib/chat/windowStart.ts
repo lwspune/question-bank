@@ -14,7 +14,7 @@ export type VStart =
   | { kind: "quiet"; seq: number }
   | { kind: "open"; seq: number }
   | { kind: "ask"; detail: AskVDetail; seq: number }
-  | { kind: "askText"; message: string; seq: number };
+  | { kind: "askText"; message: string; typed?: true; seq: number };
 
 /**
  * Must the window load with the page rather than on a tap? A signed-in
@@ -29,6 +29,6 @@ export function loadWindowAtOnce(s: { authCookie: boolean; storedUnread: number;
 /** An Ask V event caught before the window listens, as a start; null when the window would ignore it. */
 export function startFromEvent(type: string, detail: unknown, seq: number): VStart | null {
   if (type === ASK_V_EVENT && isAskVDetail(detail)) return { kind: "ask", detail, seq };
-  if (type === ASK_V_TEXT_EVENT && isAskVTextDetail(detail)) return { kind: "askText", message: detail.message, seq };
+  if (type === ASK_V_TEXT_EVENT && isAskVTextDetail(detail)) return { kind: "askText", message: detail.message, ...(detail.typed ? { typed: true } : {}), seq };
   return null;
 }

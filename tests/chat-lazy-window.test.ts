@@ -163,7 +163,7 @@ describe("the window acts on what the launcher caught", () => {
   it("handles each kind of start", () => {
     expect(widget).toMatch(/case "open":\s*openChat\(\)/);
     expect(widget).toMatch(/case "ask":\s*onAskRef\.current\(start\.detail\)/);
-    expect(widget).toMatch(/case "askText":\s*onAskTextRef\.current\(start\.message\)/);
+    expect(widget).toMatch(/case "askText":\s*onAskTextRef\.current\(start\.message, start\.typed\)/);
   });
 
   it("draws the same button as the launcher", () => {

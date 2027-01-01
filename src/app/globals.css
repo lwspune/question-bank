@@ -392,6 +392,14 @@ a[data-nav-pending] {
   @media (max-width: 639px) {
     .v-chat-open .rooms-launcher { display: none; }
   }
+  /* A Study with V lesson with V docked at its right (2027-01-01): the column moves over by V's
+     width, and V's own box takes the place of the lesson's. */
+  @media (min-width: 1024px) {
+    .v-chat-open .study-frame { padding-right: 30rem; }
+    .v-chat-open .study-ask { display: none; }
+    .v-chat-open .study-next { flex: 1; align-items: flex-end; }
+    .v-chat-open .study-foot:has(.study-next:empty) { display: none; }
+  }
   /* Animated solutions (lib/visuals): a scene names TONES, never colours, and
      these map them to the theme. Text tones (fg, muted, brand-text, amber,
      good) clear AA on --viz-bg in both modes. */

@@ -203,4 +203,8 @@ describe("askVText detail", () => {
     expect(isAskVTextDetail({ message: "x".repeat(301) })).toBe(false);
     expect(isAskVTextDetail({ questionId: "q" })).toBe(false);
   });
+  it("says when the words are the student's own (the lesson's ask box, 2027-01-01)", () => {
+    expect(isAskVTextDetail({ message: "I am stuck", typed: true })).toBe(true);
+    expect(isAskVTextDetail({ message: "I am stuck", typed: "yes" })).toBe(false);
+  });
 });

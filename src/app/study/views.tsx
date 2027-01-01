@@ -1,5 +1,4 @@
 /** The lesson's read-only screens: its plan, what it teaches, and what it changed. page.tsx reads, these draw. */
-import type { ReactNode } from "react";
 import Link from "next/link";
 import type { ConceptUnit } from "@/app/notes/_types";
 import IdeaNote from "@/components/basics/IdeaNote";
@@ -8,16 +7,8 @@ import type { StepCheck } from "@/lib/steps/core";
 import { LESSON, studyHref, whyLine, type LessonChapter, type LessonResult, type Minutes } from "@/lib/study/core";
 import { AnotherWay, StartButtons } from "./parts";
 import { CHOICES, FILLED, OUTLINED, PLAIN } from "./styles";
+import StudyFrame, { LeaveLink } from "./StudyFrame";
 import VLine from "./VLine";
-
-export function Title({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <h1 className="text-xl font-semibold tracking-tight">Study with V</h1>
-      <p className="mb-5 text-sm text-muted-foreground">{children}</p>
-    </>
-  );
-}
 
 export const chapterLine = (c: Pick<LessonChapter, "chapter" | "place">) => [c.chapter, c.place].filter(Boolean).join(" · ");
 
@@ -49,8 +40,7 @@ export function PlanView({
     ["Fix", "1 old mistake, tried again", part.minutes.fix],
   ] as const;
   return (
-    <>
-      <Title>{chapterLine(chapter)}</Title>
+    <StudyFrame sub={chapterLine(chapter)}>
       <div className="space-y-4">
         <VLine>
           <p>{whyLine(chapter.waiting)} Here is our plan. You only have to tap, and I will take you from one part to the next.</p>
@@ -102,7 +92,7 @@ export function PlanView({
           </section>
         )}
       </div>
-    </>
+    </StudyFrame>
   );
 }
 
@@ -162,9 +152,7 @@ export function EndView({
     r.fix ? ["Old mistake", r.fix === "fixed" ? "Fixed" : "Still to fix"] : null,
   ].filter((x): x is string[] => x !== null);
   return (
-    <>
-      <h1 className="text-xl font-semibold tracking-tight">Lesson done</h1>
-      <p className="mb-5 text-sm text-muted-foreground">{chapter}</p>
+    <StudyFrame title="Lesson done" sub={chapter}>
       <div className="space-y-4">
         <VLine>
           {r.can.length > 0 ? (
@@ -200,14 +188,14 @@ export function EndView({
         </VLine>
         {/* Full loads: both pages are read again with these answers. */}
         <div className={CHOICES}>
-          <a href="/me" className={FILLED}>
+          <LeaveLink full className={FILLED}>
             Done for today
-          </a>
+          </LeaveLink>
           <a href={studyHref({ minutes: 10 })} className={OUTLINED}>
             10 more minutes
           </a>
         </div>
       </div>
-    </>
+    </StudyFrame>
   );
 }
