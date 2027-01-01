@@ -1,8 +1,9 @@
 import "server-only";
 /**
- * V+ Stage 2 (0403): takes what the student sent, asks the AI, keeps both. The
- * rules are in tutor.ts. A "no" of any kind (off, over a limit, the AI down)
- * is `away`, and the lesson goes on as it does without the AI.
+ * V+ (0403, every step since 0407): takes what the student sent, asks the AI,
+ * keeps both. The rules are in tutor.ts, where they are in point.ts. A "no" of
+ * any kind (off, over a limit, the AI down) is `away`, and the lesson goes on
+ * as it does without the AI.
  */
 import { randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -11,99 +12,97 @@ import { getIdeaNote } from "@/lib/basics/checkService";
 import { maskPersonal } from "@/lib/chat/maskPersonal";
 import { removePhotoFiles, uploadPhotoFile } from "@/lib/chat/photoAdmin";
 import type { PhotoType } from "@/lib/chat/photo";
-import { istDayKey, istDayStartIso } from "@/lib/email/dueNudge";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
-import { lessonNow, type Member } from "./query";
+import { loadFreshStepsMany } from "@/lib/steps/service";
+import { loadUsage } from "./day";
+import { pointOf, type AskOn, type Point } from "./point";
+import { loadEvents, type Member } from "./query";
 import { questionStep, type PlusEvent, type PlusLesson, type Reason } from "./session";
 import { getTeaching } from "./teach";
-import { teachText } from "./teach/core";
-import { guard, mayTalk, parseTutor, patternLine, turnCostUsd, tutorSystem, tutorText, type Moment, type Turn, type TutorFacts, type TutorReply } from "./tutor";
+import { tapsOn, teachText, type Teaching } from "./teach/core";
+import { MESSAGES_A_DAY, guard, mayTalk, parseTutor, patternLine, turnCostUsd, tutorSystem, tutorText, type Moment, type Turn, type TutorFacts, type TutorReply } from "./tutor";
 import { askTutor } from "./tutorAi";
 
 /** A row still waiting after this long belongs to a call that died. */
 const DEAD_MS = 70_000;
 
 export type TurnRow = Turn & { lessonId: string; status: "asked" | "ok" | "failed"; held: string | null; error: string | null; storagePath: string | null; costUsd: number };
-type Raw = { id: string; lesson_id: string; moment: Moment; ref: string | null; said: string | null; photo: boolean; storage_path: string | null; status: TurnRow["status"]; reply: TutorReply | null; held: string | null; error: string | null; tokens_in: number; tokens_out: number; created_at: string };
+type Raw = { id: string; lesson_id: string; moment: Moment; ref: string | null; step: number | null; said: string | null; photo: boolean; storage_path: string | null; status: TurnRow["status"]; reply: TutorReply | null; held: string | null; error: string | null; tokens_in: number; tokens_out: number; created_at: string };
 
 export async function loadTurns(admin: SupabaseClient, lessonIds: readonly string[]): Promise<TurnRow[]> {
   if (lessonIds.length === 0) return [];
   const { data, error } = await admin
     .from("v_plus_turns")
-    .select("id, lesson_id, moment, ref, said, photo, storage_path, status, reply, held, error, tokens_in, tokens_out, created_at")
+    .select("id, lesson_id, moment, ref, step, said, photo, storage_path, status, reply, held, error, tokens_in, tokens_out, created_at")
     .in("lesson_id", [...lessonIds])
     .order("created_at")
     .limit(1000);
   if (error) throw new Error(`v+ turns: ${error.message}`);
   return (data as Raw[]).map((r) => ({
-    id: r.id, lessonId: r.lesson_id, moment: r.moment, ref: r.ref, said: r.said, photo: r.photo, storagePath: r.storage_path, status: r.status,
+    id: r.id, lessonId: r.lesson_id, moment: r.moment, ref: r.ref, step: r.step, said: r.said, photo: r.photo, storagePath: r.storage_path, status: r.status,
     reply: r.reply, held: r.held, error: r.error, costUsd: turnCostUsd(r.tokens_in, r.tokens_out), at: r.created_at,
   }));
 }
 
-export async function loadUsage(admin: SupabaseClient, userId: string, now: Date): Promise<{ today: number; monthUsd: number }> {
-  const month = istDayStartIso(new Date(`${istDayKey(now).slice(0, 7)}-01T00:00:00+05:30`));
-  const { data, error } = await admin.rpc("get_v_plus_usage", { p_user: userId, p_day: istDayStartIso(now), p_month: month });
-  if (error) throw new Error(`v+ usage: ${error.message}`);
-  const u = data as { today: number; tokensIn: number; tokensOut: number };
-  return { today: u.today, monthUsd: turnCostUsd(u.tokensIn, u.tokensOut) };
-}
-
 /** What the student sees of one turn. */
-export type SeenTurn = { id: string; said: string | null; photo: boolean; say: string; kind: Reason; done: boolean };
-const seen = (t: { id: string; said: string | null; photo: boolean }, r: TutorReply): SeenTurn => ({ id: t.id, said: t.said, photo: t.photo, say: r.say, kind: r.kind, done: r.done });
-export type TalkState = { live: boolean; turns: SeenTurn[] };
-const OFF: TalkState = { live: false, turns: [] };
+export type SeenTurn = Pick<Point, "moment" | "ref" | "step"> & { id: string; said: string | null; photo: boolean; say: string; kind: Reason; done: boolean };
+const seen = (t: Omit<SeenTurn, "say" | "kind" | "done">, r: TutorReply): SeenTurn => ({ id: t.id, moment: t.moment, ref: t.ref, step: t.step, said: t.said, photo: t.photo, say: r.say, kind: r.kind, done: r.done });
+export type TalkState = { live: boolean; /** Today's messages are used up. */ full: boolean; turns: SeenTurn[] };
+export const OFF: TalkState = { live: false, full: false, turns: [] };
 
-/** For the page: may they talk here, and what has been said so far. An error is "off", so the lesson still opens. */
-export async function talkState(admin: SupabaseClient, m: Member, lessonId: string, moment: Moment, ref: string | null, now: Date): Promise<TalkState> {
+/** For the page: may they write, and all that was said in this lesson. An error is "off", so the lesson still opens. */
+export async function talkState(admin: SupabaseClient, m: Member, lessonId: string, now: Date): Promise<TalkState> {
   if (!m.live) return OFF;
   try {
     const [all, usage] = await Promise.all([loadTurns(admin, [lessonId]), loadUsage(admin, m.userId, now)]);
-    const turns = all.filter((t) => t.moment === moment && t.ref === ref).flatMap((t) => (t.reply ? [seen(t, t.reply)] : []));
-    return { live: mayTalk({ live: true, turns: turns.length, ...usage }), turns };
+    // Turns at a step are counted there (useTalk, and again in `talk`).
+    return { live: mayTalk({ live: true, moment: "try", turns: 0, ...usage }), full: usage.today >= MESSAGES_A_DAY, turns: all.flatMap((t) => (t.reply ? [seen(t, t.reply)] : [])) };
   } catch (e) {
     console.error("v+ talk state", e instanceof Error ? e.message : e);
     return OFF;
   }
 }
 
-export type TalkInput = { moment: Moment; questionId: string | null; said: string | null; photo: { bytes: Uint8Array; type: PhotoType } | null };
-export type TalkResult = { status: "said"; turn: SeenTurn } | { status: "away" };
+export type TalkInput = { on: AskOn; said: string | null; photo: { bytes: Uint8Array; type: PhotoType } | null };
+export type TalkResult = { status: "said"; turn: SeenTurn } | { status: "away"; /** Because today's messages are used up. */ full?: boolean };
 
-/** Null when the lesson is not at this moment (another tab moved it on, or a second tap). */
+/**
+ * Null when the lesson is not at this step (another tab moved it on, or a second
+ * tap). Reads the lesson without moving it: asking about the last solution must
+ * not end the lesson under the student.
+ */
 export async function talk(admin: SupabaseClient, m: Member, lesson: PlusLesson, i: TalkInput, now: Date): Promise<TalkResult | null> {
   if (!m.live) return { status: "away" };
-  const [state, all, usage] = await Promise.all([lessonNow(admin, m, lesson, now), loadTurns(admin, [lesson.id]), loadUsage(admin, m.userId, now)]);
-  const { step } = state;
-  let picked: string[] = [];
-  if (i.moment === "teach") {
-    if (step.step !== "teach") return null;
-  } else {
-    const at = i.questionId ? questionStep(i.questionId, state.events) : null;
-    if ((step.step !== "try" && step.step !== "recall") || step.questionId !== i.questionId || at?.status !== "how") return null;
-    picked = at.struck;
-  }
-  const ref = i.moment === "how" ? i.questionId : null;
-  const here = all.filter((t) => t.moment === i.moment && t.ref === ref && t.status !== "failed");
+  const idea = lesson.gap ?? lesson.idea;
+  const [byLesson, all, usage, teaching] = await Promise.all([loadEvents(admin, [lesson.id]), loadTurns(admin, [lesson.id]), loadUsage(admin, m.userId, now), i.on.at === "teach" ? getTeaching(idea) : null]);
+  const events = byLesson.get(lesson.id) ?? [];
+  const at = pointOf(lesson, events, i.on, teaching);
+  if (!at) return null;
+  const { moment, ref, step } = at;
+  const here = all.filter((t) => t.moment === moment && t.ref === ref && t.step === step && t.status !== "failed");
   const waiting = here.filter((t) => t.status === "asked");
   if (waiting.some((t) => now.getTime() - Date.parse(t.at) < DEAD_MS)) return null;
   const before = here.filter((t) => t.reply);
-  if (before.some((t) => t.reply!.done)) return null;
-  if (!mayTalk({ live: true, turns: before.length, ...usage })) return { status: "away" };
+  // Their working is settled once; a question may always be followed by another.
+  if (moment === "how" && before.some((t) => t.reply!.done)) return null;
+  if (!mayTalk({ live: true, moment, turns: before.length, ...usage })) return { status: "away", full: usage.today >= MESSAGES_A_DAY };
   if (waiting.length > 0) await must(admin.from("v_plus_turns").update({ status: "failed", error: "no reply came" }).in("id", waiting.map((t) => t.id)), "clear");
 
   const said = i.said ? maskPersonal(i.said) : null;
   const id = randomUUID();
-  const claim = await admin.from("v_plus_turns").insert({ id, lesson_id: lesson.id, user_id: m.userId, moment: i.moment, ref, n: before.length + 1, said, photo: i.photo !== null });
+  const claim = await admin.from("v_plus_turns").insert({ id, lesson_id: lesson.id, user_id: m.userId, moment, ref, step, n: before.length + 1, said, photo: i.photo !== null });
   if (claim.error?.code === "23505") return null;
   if (claim.error) throw new Error(`v+ turn: ${claim.error.message}`);
 
   try {
-    const facts = i.moment === "how" ? await questionFacts(admin, m, i.questionId!, picked) : await ideaFacts(admin, m, step.step === "teach" ? step.idea : lesson.idea, lesson.chapterId, state.events);
+    const facts =
+      moment === "teach" ? await ideaFacts(admin, idea, lesson.chapterId, at, events, teaching)
+      : moment === "check" ? await checkFacts(admin, lesson, at, events)
+      : await questionFacts(admin, m, at, events);
     const [got, path] = await Promise.all([
       askTutor({
-        system: tutorSystem(i.moment),
+        moment,
+        system: tutorSystem(moment, at.open),
         text: tutorText(facts, before, said, i.photo !== null),
         photo: i.photo && { base64: Buffer.from(i.photo.bytes).toString("base64"), mediaType: i.photo.type },
         figure: facts.figure,
@@ -129,7 +128,12 @@ export async function talk(admin: SupabaseClient, m: Member, lesson: PlusLesson,
       if (path) await removePhotoFiles(admin, [path]).catch(() => {});
       throw new Error(`v+ turn save: ${saved.error.message}`);
     }
-    return reply ? { status: "said", turn: seen({ id, said, photo: i.photo !== null }, reply) } : { status: "away" };
+    // Helped before their first answer: a right one now is not "right first time".
+    if (reply && moment === "try" && reply.say === raw!.say) {
+      const kept = await admin.from("v_plus_events").insert({ lesson_id: lesson.id, user_id: m.userId, kind: "ask", ref });
+      if (kept.error && kept.error.code !== "23505") throw new Error(`v+ asked: ${kept.error.message}`);
+    }
+    return reply ? { status: "said", turn: seen({ id, moment, ref, step, said, photo: i.photo !== null }, reply) } : { status: "away" };
   } catch (e) {
     await admin.from("v_plus_turns").update({ status: "failed", error: "our side failed" }).eq("id", id).eq("status", "asked");
     throw e;
@@ -160,7 +164,8 @@ type QuestionRow = {
   exams: { name: string }; subjects: { name: string }; chapters: { name: string };
 };
 
-async function questionFacts(admin: SupabaseClient, m: Member, id: string, picked: string[]): Promise<Facts> {
+async function questionFacts(admin: SupabaseClient, m: Member, at: Point, events: readonly PlusEvent[]): Promise<Facts> {
+  const id = at.ref!;
   const [q, how] = await Promise.all([
     admin.from("questions").select("text, context, solution, image_url, options(label, text, is_correct), exams(name), subjects(name), chapters(name)").eq("id", id).single().overrideTypes<QuestionRow, { merge: false }>(),
     admin.from("v_plus_events").select("reason").eq("user_id", m.userId).eq("kind", "how").order("id", { ascending: false }).limit(10),
@@ -170,28 +175,66 @@ async function questionFacts(admin: SupabaseClient, m: Member, id: string, picke
   const r = q.data;
   const options = [...r.options].sort((a, b) => a.label.localeCompare(b.label)).map((o) => ({ label: o.label, text: o.text }));
   const right = r.options.find((o) => o.is_correct);
+  const s = questionStep(id, events);
+  const wrong = events.flatMap((e) => (e.kind === "pick" && e.ref === id && e.correct === false && e.label ? [e.label] : []));
   return {
-    moment: "how",
+    moment: at.moment,
+    open: at.open,
     exam: r.exams.name,
     subject: r.subjects.name,
     chapter: r.chapters.name.trim(),
     question: [r.context, r.text].filter(Boolean).join("\n\n"),
     options,
     key: right ? { label: right.label, text: right.text } : null,
-    picked,
+    picked: wrong,
+    outcome: s.status !== "closed" ? null : wrong.length > 1 ? "They missed it twice, then saw the solution." : wrong.length === 1 ? "They got it right on the second try." : "They got it right at once.",
     solution: r.solution,
     idea: null,
-    pattern: patternLine((how.data as { reason: Reason }[]).map((h) => h.reason)),
+    pattern: at.moment === "after" ? null : patternLine((how.data as { reason: Reason }[]).map((h) => h.reason)),
     figure: r.image_url ? publicImageUrl(process.env.NEXT_PUBLIC_SUPABASE_URL!, r.image_url) : null,
   };
 }
 
-async function ideaFacts(admin: SupabaseClient, m: Member, idea: string, chapterId: string, events: readonly PlusEvent[]): Promise<Facts> {
-  const [note, teaching, ch] = await Promise.all([getIdeaNote(idea), getTeaching(idea), admin.from("chapters").select("name, subjects(name, exams(name))").eq("id", chapterId).single().overrideTypes<{ name: string; subjects: { name: string; exams: { name: string } } }, { merge: false }>()]);
+const placeFacts = (admin: SupabaseClient, chapterId: string) =>
+  admin.from("chapters").select("name, subjects(name, exams(name))").eq("id", chapterId).single().overrideTypes<{ name: string; subjects: { name: string; exams: { name: string } } }, { merge: false }>();
+
+async function ideaFacts(admin: SupabaseClient, idea: string, chapterId: string, at: Point, events: readonly PlusEvent[], teaching: Teaching | null): Promise<Facts> {
+  const [note, ch] = await Promise.all([getIdeaNote(idea), placeFacts(admin, chapterId)]);
   if (!note) throw new Error(`v+ note: none for ${idea}`);
   if (ch.error) throw new Error(`v+ chapter: ${ch.error.message}`);
   const c = ch.data;
-  return { moment: "teach", exam: c.subjects.exams.name, subject: c.subjects.name, chapter: c.name.trim(), question: null, options: [], key: null, picked: [], solution: null, idea: { name: note.name, note: noteText(note), steps: teaching && teachText(teaching, events) }, pattern: null, figure: null };
+  const s = teaching?.steps[at.step!];
+  return {
+    moment: "teach", open: at.open, exam: c.subjects.exams.name, subject: c.subjects.name, chapter: c.name.trim(),
+    question: s ? s.ask : null,
+    options: s ? s.options.map((o) => ({ label: "", text: o.text })) : [],
+    key: s ? { label: "", text: s.options[s.right].text } : null,
+    picked: s ? tapsOn(events, at.step!).map((p) => s.options[p].text) : [],
+    outcome: s ? `This is step ${at.step! + 1} of the steps below.` : null,
+    solution: null,
+    idea: { name: note.name, note: noteText(note), steps: teaching && teachText(teaching, events, at.step!) },
+    pattern: null, figure: null,
+  };
+}
+
+async function checkFacts(admin: SupabaseClient, lesson: PlusLesson, at: Point, events: readonly PlusEvent[]): Promise<Facts> {
+  const c = lesson.checks.find((k) => k.checkId === at.ref)!;
+  const [hosts, ch, note] = await Promise.all([loadFreshStepsMany(admin, [c.questionId]), placeFacts(admin, lesson.chapterId), at.open ? null : getIdeaNote(c.idea)]);
+  const card = hosts.get(c.questionId)?.set.steps[c.step]?.check;
+  if (!card) throw new Error(`v+ quick question: none at ${c.checkId}`);
+  if (ch.error) throw new Error(`v+ chapter: ${ch.error.message}`);
+  const done = events.find((e) => e.kind === "check" && e.ref === c.checkId);
+  return {
+    moment: "check", open: at.open, exam: ch.data.subjects.exams.name, subject: ch.data.subjects.name, chapter: ch.data.name.trim(),
+    question: card.question,
+    options: card.options.map((o) => ({ label: "", text: o.text })),
+    key: { label: "", text: card.options[card.right].text },
+    picked: [],
+    outcome: !done ? null : done.correct === null ? "They tapped Skip." : done.correct ? "They got it right." : "They got it wrong.",
+    solution: null,
+    idea: note && { name: note.name, note: noteText(note) },
+    pattern: null, figure: null,
+  };
 }
 
 /** The note as the student sees it (components/basics/IdeaNote). */

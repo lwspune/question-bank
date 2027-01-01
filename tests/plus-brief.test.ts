@@ -1,4 +1,5 @@
 /** What V is told about a V+ student (lib/plus/brief.ts), and when it offers to teach (lib/plus/ask.ts). */
+import { MESSAGES_A_DAY } from "@/lib/plus/tutor";
 import { describe, expect, it } from "vitest";
 import { offerTeach, shortName, weakestFirst } from "@/lib/plus/ask";
 import { plusBrief, plusLinks, type PlusBriefInput } from "@/lib/plus/brief";
@@ -28,7 +29,9 @@ describe("the V+ part of the brief", () => {
   });
   it("leaves out what it was not given, and never writes a number of its own", () => {
     const b = plusBrief(input({ exam: "the exam" }));
-    expect(b).not.toMatch(/\d/);
+    // The one number of ours: their daily limit, the same one the chat and the lessons stop at (0407).
+    expect(b).toContain(`${MESSAGES_A_DAY} messages a day`);
+    expect(b.replace(`${MESSAGES_A_DAY} messages a day`, "")).not.toMatch(/\d/);
     for (const word of ["Today's idea", "Exam:", "this week:", "Taught", "Came back"]) expect(b).not.toContain(word);
   });
   it("gives today's idea with the reason the lesson page gives", () => {

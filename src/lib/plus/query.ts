@@ -379,7 +379,7 @@ function current(state: PlusNow, questionId: string): boolean {
 
 export type Shown = { correctLabel: string | null; solution: string | null; solutionImageUrl: string | null; solutionVisual: unknown };
 export type PickResult =
-  | { status: "right"; firstTry: boolean; shown: Shown }
+  | { status: "right"; firstTry: boolean; /** V+ helped before this, their first answer (0407). */ helped: boolean; shown: Shown }
   /** One more try; the hint when the question has one. */
   | { status: "again"; hint: string | null }
   /** The second wrong try. The answer is kept back until they say how they got there. */
@@ -396,19 +396,21 @@ export async function answerQuestion(admin: SupabaseClient, m: Member, l: PlusLe
   if (at.status !== "open" || at.struck.includes(i.label)) return null;
   const saved = addEvent(admin, m, l, { kind: "pick", ref: i.questionId, label: i.label, correct: verdict.correct, seconds: i.seconds });
   const second = at.struck.length > 0;
+  const helped = !second && state.events.some((e) => e.kind === "ask" && e.ref === i.questionId);
   // The first wrong try goes to their mistakes as anywhere else on the site. A
   // right one after it is not a recovery (answer_correct would retire the
   // question from Fix your mistakes): it is practice, marked as a second try.
+  // One right after V+ helped is kept without `correct`: met, and proof of nothing.
   if (verdict.correct || !second) {
     await Promise.all([saved, logActivity(admin, m.userId, {
       kind: verdict.correct ? "question_practiced" : "answer_wrong",
       refId: i.questionId,
       refKind: "question",
-      metadata: { surface: "plus", chose: i.label, ...(verdict.correct ? { correct: true } : {}), ...(second ? { try: 2 } : {}) },
+      metadata: { surface: "plus", chose: i.label, ...(verdict.correct ? (helped ? { asked: true } : { correct: true }) : {}), ...(second ? { try: 2 } : {}) },
     })]);
   }
   await saved;
-  if (verdict.correct) return { status: "right", firstTry: !second, shown: shownOf(verdict) };
+  if (verdict.correct) return { status: "right", firstTry: !second && !helped, helped, shown: shownOf(verdict) };
   if (second) return { status: "how" };
   return { status: "again", hint: (hint.data as { hint: string | null } | null)?.hint ?? null };
 }

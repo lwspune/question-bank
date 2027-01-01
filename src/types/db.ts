@@ -8794,6 +8794,7 @@ export type Database = {
           reply: Json | null
           said: string | null
           status: string
+          step: number | null
           storage_path: string | null
           tokens_in: number
           tokens_out: number
@@ -8815,6 +8816,7 @@ export type Database = {
           reply?: Json | null
           said?: string | null
           status?: string
+          step?: number | null
           storage_path?: string | null
           tokens_in?: number
           tokens_out?: number
@@ -8835,6 +8837,7 @@ export type Database = {
           reply?: Json | null
           said?: string | null
           status?: string
+          step?: number | null
           storage_path?: string | null
           tokens_in?: number
           tokens_out?: number

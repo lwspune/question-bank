@@ -48,7 +48,7 @@ describe("moving through it", () => {
     expect(stepDone(two.steps[0], [])).toBe(false);
   });
   it("tells the AI what was read and what was missed, nothing ahead", () => {
-    const t = teachText(two, [tap(0, wrongs(0)[0])]);
+    const t = teachText(two, [tap(0, wrongs(0)[0])], 0);
     expect(t).toContain(`They first said: ${two.steps[0].options[wrongs(0)[0]].text}`);
     expect(t).not.toContain("Two.");
   });

@@ -1,7 +1,7 @@
 "use client";
 
 /** V+ teaches one idea in short steps (lib/plus/teach, 0404): a thing said, a quick question on it, then the next. */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, X } from "lucide-react";
 import { CHOICES, FILLED } from "@/app/study/styles";
 import VLine from "@/app/study/VLine";
@@ -35,7 +35,7 @@ function Drawn({ figure }: { figure: unknown }) {
 }
 
 /** `onTap` keeps each answer; `onDone` once all steps are read. */
-export function TeachSteps({ teaching, taps: before, onTap, onDone }: { teaching: Teaching; /** What they tapped on each step, when it is opened again halfway. */ taps: number[][]; onTap: (step: number, pick: number, seconds: number) => void; onDone: () => void }) {
+export function TeachSteps({ teaching, taps: before, onTap, onDone, under }: { teaching: Teaching; /** What they tapped on each step, when it is opened again halfway. */ taps: number[][]; onTap: (step: number, pick: number, seconds: number) => void; onDone: () => void; /** Under a step's question: Ask V+. `here`: it is the step they are on. */ under: (step: number, here: boolean) => ReactNode }) {
   const { steps } = teaching;
   const [taps, setTaps] = useState(before);
   /** A step missed twice waits for "Go on": its answer is worth a moment. */
@@ -92,6 +92,7 @@ export function TeachSteps({ teaching, taps: before, onTap, onDone }: { teaching
               </div>
             )}
             <Ask step={s} struck={wrong} done={done} onPick={pick} />
+            {under(i, i === at)}
             {wrong.length > 1 && (
               <div ref={i === at ? now : undefined} className="scroll-mt-20 space-y-4">
                 <VLine>
