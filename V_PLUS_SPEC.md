@@ -73,6 +73,13 @@ Each stage is useful alone, has its own switch, and is shown to the owner before
 before the push, off until `in_v` is set for a member). Files: ARCHITECTURE.md, the V+ line. The round button
 keeps V's face with a small plus. V's window shows the part of an idea's name before the colon.
 
+**Tested for free first (owner, 2027-01-01).** A helper agent plays V+ on the exact prompts, no API:
+`scripts/plus/trial.ts --replies=<dir>` (lessons) and `scripts/plus/chat-trial.ts` (Ask V+). Lessons: the wrong
+line found in 9 of 9, none invented in the other 3, no answer given away. Chat: two faults found and fixed
+("my plan" offered a second weekly plan; V+'s own links were not tappable). The agent is not the live model, so
+this tests our wording, not the model: a short paid run comes before the switch. Run it after any change to
+V+'s prompts.
+
 **Build plan (from reading the code, 2027-01-01).** In this order, each with its tests first:
 
 1. **Migration 0406.** `v_plus_members.in_v` (the switch, per member, off by default: never on `chat_settings`,

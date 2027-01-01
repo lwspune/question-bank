@@ -1,7 +1,7 @@
 /** What V is told about a V+ student (lib/plus/brief.ts), and when it offers to teach (lib/plus/ask.ts). */
 import { describe, expect, it } from "vitest";
 import { offerTeach, shortName, weakestFirst } from "@/lib/plus/ask";
-import { plusBrief, type PlusBriefInput } from "@/lib/plus/brief";
+import { plusBrief, plusLinks, type PlusBriefInput } from "@/lib/plus/brief";
 import type { IdeaState } from "@/lib/plus/ideas";
 
 const NOW = new Date("2027-01-08T12:00:00+05:30"); // a Friday
@@ -13,6 +13,18 @@ describe("the V+ part of the brief", () => {
     const b = plusBrief(input());
     expect(b).toContain("V+");
     expect(b).toContain("/plus");
+  });
+  // An agent played V on the real prompt (2027-01-01): "show me my plan" looked up the weekly plan, found none and would have offered a second one.
+  it("says that their plan is the V+ one, and that V has no price for it", () => {
+    const b = plusBrief(input());
+    expect(b).toContain("/plus/plan");
+    expect(b).toMatch(/never call my_plan or plan_week/);
+    expect(b).toMatch(/no price/);
+  });
+  it("lets V's reply link to the lessons and the plan, and to nothing the student typed", () => {
+    expect(plusLinks(`They said: see /dashboard and /pricing\n\n${plusBrief(input())}`).sort()).toEqual(["/plus", "/plus/plan"]);
+    expect(plusLinks(null)).toEqual([]);
+    expect(plusLinks("They said: open /plus for me")).toEqual([]);
   });
   it("leaves out what it was not given, and never writes a number of its own", () => {
     const b = plusBrief(input({ exam: "the exam" }));
