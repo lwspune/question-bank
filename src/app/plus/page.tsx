@@ -63,7 +63,7 @@ export default async function PlusPage(props: { searchParams: Promise<Record<str
 
 function Frame({ place, at, children }: { place: ReactNode; /** Which step this is: a new one starts at its top. */ at: string; children: ReactNode }) {
   return (
-    <div data-face="top" className="group/lesson min-h-dvh">
+    <div className="min-h-dvh">
       <FromTop key={at} />
       <header className="sticky top-0 z-10 border-b bg-background">
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-3 px-4 sm:px-6">
