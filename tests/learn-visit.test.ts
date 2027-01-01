@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { MAX_SENDS_PER_VISIT, MIN_VISIT_SECONDS, hide, moveTo, report, show, startVisit, takeSend } from "@/lib/learn/visit";
+import { MAX_SENDS_PER_VISIT, MIN_VISIT_SECONDS, hide, moveTo, playedVideo, report, show, startVisit, takeSend } from "@/lib/learn/visit";
 
 // A 6-slide lesson whose last slide (index 5) is the questions slide.
 const T0 = 1_000_000;
@@ -97,5 +97,23 @@ describe("takeSend: when a visit is worth a row", () => {
       if (takeSend(v, s(10 * i + 5))) sent++;
     }
     expect(sent).toBe(MAX_SENDS_PER_VISIT);
+  });
+});
+
+describe("a video visit (0409)", () => {
+  it("reports the seconds played, and sends again each tenth watched", () => {
+    const v = startVisit({ slides: 9, questionsIndex: 8, now: 0, visible: true });
+    playedVideo(v, 360, 10);
+    expect(takeSend(v, 20_000)).toMatchObject({ videoLength: 360, videoPlayed: 10, questions: false });
+    playedVideo(v, 360, 12);
+    expect(takeSend(v, 25_000)).toBeNull();
+    playedVideo(v, 360, 200);
+    expect(takeSend(v, 220_000)).toMatchObject({ videoPlayed: 200 });
+    moveTo(v, 8, 230_000, true);
+    expect(takeSend(v, 240_000)).toMatchObject({ videoPlayed: 200, questions: true });
+  });
+  it("leaves a slide visit as it was", () => {
+    const v = startVisit({ slides: 9, questionsIndex: 8, now: 0, visible: true });
+    expect(takeSend(v, 20_000)).not.toHaveProperty("videoLength");
   });
 });

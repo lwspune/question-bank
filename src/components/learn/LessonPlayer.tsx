@@ -5,6 +5,7 @@ import type { RenderedSlide } from "@/lib/learn/lesson/renderDeck";
 import { inPlaceLesson } from "@/lib/learn/lesson/navigation";
 import type { Pool } from "@/lib/learn/lessonState";
 import type { LessonItem } from "@/lib/learn/query";
+import type { LessonVideo } from "@/lib/learn/video";
 import { LessonBreadcrumbs } from "./LessonBreadcrumbs";
 import { type HomeWithScope, LessonClient } from "./LessonClient";
 import { type LessonHost, LessonHostContext, subscribeFullscreen } from "./lessonHost";
@@ -20,6 +21,7 @@ export type PlayerLesson = {
   items: LessonItem[];
   pool: Pool;
   homes: HomeWithScope[];
+  video: LessonVideo | null;
 };
 
 /**
@@ -49,10 +51,12 @@ export function LessonPlayer({ lesson: first }: { lesson: PlayerLesson }) {
   }, []);
   const host = useMemo<LessonHost>(() => ({ ref: hostRef, covering, setCovering, filled, exit }), [covering, filled, exit]);
 
-  // A lesson loaded in place: focus its first slide's heading, as the link that was tapped is gone.
+  // A lesson loaded in place: focus its video's Play or its first slide's heading, as the link that was tapped is gone.
   const swapped = useRef(false);
   useEffect(() => {
-    if (swapped.current) hostRef.current?.querySelector<HTMLElement>('h2[tabindex="-1"]')?.focus({ preventScroll: true });
+    if (!swapped.current) return;
+    const el = hostRef.current;
+    (el?.querySelector<HTMLElement>("[data-video-play]") ?? el?.querySelector<HTMLElement>('h2[tabindex="-1"]'))?.focus({ preventScroll: true });
   }, [lesson]);
 
   async function loadInPlace(e: MouseEvent<HTMLDivElement>) {
@@ -122,6 +126,7 @@ export function LessonPlayer({ lesson: first }: { lesson: PlayerLesson }) {
           items={lesson.items}
           pool={lesson.pool}
           homes={lesson.homes}
+          video={lesson.video}
         />
       </div>
     </LessonHostContext.Provider>

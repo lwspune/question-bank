@@ -151,6 +151,8 @@ export const HUB_SECTIONS: readonly HubSection[] = [
         "Set questions for a batch with a due date, then see who has done it and what they got wrong."),
       card("/dashboard/lessons", Presentation, "everyone", "Class slides",
         "Ready one-hour classes to teach from the projector, from basic to exam level."),
+      card("/dashboard/learn-videos", Video, "superadmin", "Lesson videos",
+        "Upload a video for a Learn lesson: it takes the place of the slides within a minute. No deploy needed."),
       card("/dashboard/branches", Building2, "admin", "Branches",
         "Your campuses. Batches file under a branch; teachers are assigned to branches."),
       card("/dashboard/members", Users, "admin", "Members",

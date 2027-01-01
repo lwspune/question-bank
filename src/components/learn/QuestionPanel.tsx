@@ -85,6 +85,7 @@ export function QuestionPanel({
   next,
   refresher,
   onReread,
+  rereads = "Read",
 }: {
   title: string;
   /** The lesson chapter (pool) this concept is in. */
@@ -102,6 +103,8 @@ export function QuestionPanel({
   next: { chapter: string; slug: string; title: string } | null;
   refresher: { slug: string; title: string } | null;
   onReread: () => void;
+  /** "Watch" where the explanation is a video (0409). */
+  rereads?: "Read" | "Watch";
 }) {
   const [attempts, setAttempts] = useState<Attempt[]>(initialAttempts);
   const [selected, setSelected] = useState<string | null>(null);
@@ -372,7 +375,7 @@ export function QuestionPanel({
           </div>
           <div className="mt-3 flex flex-wrap gap-3">
             <Button type="button" variant="outline" onClick={onReread}>
-              Read the explanation again
+              {rereads} the explanation again
             </Button>
             <SolutionToggle open={solutionOpen} panelId={solutionId} onToggle={() => setSolutionOpen((o) => !o)} />
           </div>
@@ -381,7 +384,7 @@ export function QuestionPanel({
         <div ref={feedbackRef} className="mt-5 flex flex-wrap gap-3">
           {actions[0] && <ActionButton action={actions[0]} onMore={nextQuestion} />}
           <Button type="button" variant="outline" onClick={onReread}>
-            Read the explanation again
+            {rereads} the explanation again
           </Button>
           {result && <SolutionToggle open={solutionOpen} panelId={solutionId} onToggle={() => setSolutionOpen((o) => !o)} />}
         </div>

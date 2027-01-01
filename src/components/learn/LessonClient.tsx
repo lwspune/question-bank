@@ -1,17 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useContext, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, CirclePlay } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { sendActivityOnce } from "@/lib/activity/clientBeacon";
 import { trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { isReviewDue } from "@/lib/learn/engine/review";
 import { type Home, type LearnerState, lessonView, type neighbours, nextAfterMastery, pickHome, type Pool } from "@/lib/learn/lessonState";
-import { chapterHref, lessonHref } from "@/lib/learn/links";
+import { chapterHref, lessonHref, MASTERY_NEEDED } from "@/lib/learn/links";
 import type { RenderedSlide } from "@/lib/learn/lesson/renderDeck";
 import type { LessonItem } from "@/lib/learn/query";
+import { lessonSurface, type LessonVideo as Video, type Surface } from "@/lib/learn/video";
 import { LessonHostContext } from "./lessonHost";
 import { LessonStage } from "./LessonStage";
+import { LessonVideo } from "./LessonVideo";
 import { type Attempt, QuestionPanel, type StartProgress } from "./QuestionPanel";
 import { useLessonVisit } from "./useLessonVisit";
 
@@ -20,6 +23,9 @@ import { useLessonVisit } from "./useLessonVisit";
  * /api/learn/progress who is looking. A guest (401) sees every lesson and is told what it builds
  * on; a signed-in student follows the unlock rule (decision, 2026-10-27), resumes at the questions
  * if they have answered here before, and has their answers saved.
+ *
+ * A lesson with a video (migration 0409) shows it in place of the slides; "Read instead" is the way
+ * to them. Both stay mounted, one of them hidden, so a trip between them loses nothing.
  */
 
 export type HomeWithScope = Home & {
@@ -54,6 +60,7 @@ export function LessonClient({
   items,
   pool,
   homes,
+  video: videoProp = null,
   course: courseProp,
   fill = false,
   onClose,
@@ -66,6 +73,8 @@ export function LessonClient({
   items: LessonItem[];
   pool: Pool;
   homes: HomeWithScope[];
+  /** The lesson's video as this cached copy knew it; asked again on opening. */
+  video?: Video | null;
   /** The course the student came from, where the page address does not say (the lesson in V). */
   course?: string | null;
   /**
@@ -124,6 +133,35 @@ export function LessonClient({
     if (viewer.kind === "student") sendActivityOnce(`learn_start:${path}`, { kind: "surface_viewed", surface: "learn_start", path });
   }, [begun, viewer.kind, chapter, slug]);
 
+  // The video. This copy of the lesson may be a day old, so ask; an answer that comes after the
+  // student has begun waits for their next visit.
+  const [video, setVideo] = useState(videoProp);
+  const [chosen, setChosen] = useState<Surface | null>(null);
+  const chosenRef = useRef(chosen);
+  useEffect(() => {
+    chosenRef.current = chosen;
+  }, [chosen]);
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/learn/video?${new URLSearchParams({ chapter, concept: slug })}`)
+      .then(async (res) => {
+        const body = await res.json();
+        if (!body.ok) throw new Error(body.error);
+        const next = body.data.video as Video | null;
+        if (active && chosenRef.current === null) setVideo((v) => (v?.version === next?.version ? v : next));
+      })
+      .catch((e) => console.error("learn: checking for a video failed", chapter, slug, e));
+    return () => {
+      active = false;
+    };
+  }, [chapter, slug]);
+  const [jump, setJump] = useState<{ index: number } | null>(null);
+  function show(to: Surface) {
+    setChosen(to);
+    if (to !== "video") setBegun(true);
+    setJump({ index: to === "questions" ? questionsIndex : 0 });
+  }
+
   const student = viewer.kind === "student" ? viewer : null;
   const learner = useMemo(
     () => new Map((student?.progress ?? []).filter((r) => r.chapter === chapter).map((r) => [r.code, r.state] as const)),
@@ -137,7 +175,7 @@ export function LessonClient({
   const host = useContext(LessonHostContext);
   const filled = fill || !!host?.filled;
   // How far through the slides this visit got (2026-11-25, lib/learn/visit).
-  const onSlide = useLessonVisit({
+  const { onSlide, onPlayed } = useLessonVisit({
     path: lessonHref(chapter, slug),
     slides: slides.length,
     questionsIndex,
@@ -146,6 +184,9 @@ export function LessonClient({
   });
 
   const answeredBefore = (student?.attempts.length ?? 0) > 0;
+  // A refresher always starts at the beginning: rereading is the point.
+  const resumes = answeredBefore && !view.refresher;
+  const surface = lessonSurface({ hasVideo: video !== null, chosen, resumes });
   const start: StartProgress = {
     streak: own?.streak ?? 0,
     toRetry: own?.to_retry ?? 0,
@@ -171,6 +212,16 @@ export function LessonClient({
         {viewer.kind === "guest" && <span className="text-muted-foreground">Sign up to save your progress.</span>}
       </p>
     ) : null;
+  const banner = view.refresher && (
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-amber-50 px-5 py-2.5 text-sm dark:bg-amber-950/30">
+      <span>
+        <span className="font-semibold">Refresher</span> for {view.refresher.title}
+      </span>
+      <Link href={lessonHref(chapter, view.refresher.slug, { course })} className="font-medium text-brand-accent underline underline-offset-2">
+        Back to {view.refresher.title}
+      </Link>
+    </div>
+  );
   const edges = {
     before: place?.prev ? { href: lessonHref(place.prev.chapter, place.prev.slug, { course }), label: place.prev.title } : null,
     after: place?.next ? { href: lessonHref(place.next.chapter, place.next.slug, { course }), label: place.next.title } : null,
@@ -187,30 +238,61 @@ export function LessonClient({
           </Link>
         </p>
       )}
+      {video && (
+        <LessonVideo
+          key={video.version}
+          video={video}
+          title={title}
+          place={place ? { index: place.index, total: place.total } : null}
+          active={surface === "video"}
+          filled={filled}
+          closes={!!onClose}
+          onLeave={onClose ?? (() => host?.exit())}
+          idleLine={`${Math.max(1, Math.round(video.seconds / 60))}-minute video${items.length > 0 ? `, then ${MASTERY_NEEDED} right answers to finish this concept.` : "."}`}
+          banner={banner}
+          intro={buildsOn}
+          onPlay={() => {
+            setBegun(true);
+            setChosen("video");
+          }}
+          onPlayed={onPlayed}
+          onFail={() => {
+            console.error("learn: the lesson's video did not load", chapter, slug, video.version);
+            setVideo(null);
+            setChosen(null);
+          }}
+          onRead={() => show("slides")}
+          onQuestions={() => show("questions")}
+        />
+      )}
       <LessonStage
         slides={slides}
         label={`${title} lesson`}
         fill={fill}
         frame={{ title, place: place ? { index: place.index, total: place.total } : null }}
         edges={edges}
-        intro={buildsOn}
-        onClose={onClose}
-        onBegin={() => setBegun(true)}
-        onSlide={onSlide}
-        // A refresher always starts at the beginning: rereading is the point.
-        startIndex={answeredBefore && !view.refresher ? questionsIndex : 0}
-        banner={
-          view.refresher && (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-amber-50 px-5 py-2.5 text-sm dark:bg-amber-950/30">
-              <span>
-                <span className="font-semibold">Refresher</span> for {view.refresher.title}
-              </span>
-              <Link href={lessonHref(chapter, view.refresher.slug, { course })} className="font-medium text-brand-accent underline underline-offset-2">
-                Back to {view.refresher.title}
-              </Link>
-            </div>
-          )
+        intro={
+          <>
+            {video && surface === "slides" && (
+              <Button type="button" variant="tertiary" className="mb-3 h-11 px-0 font-sans" onClick={() => show("video")}>
+                <CirclePlay className="h-4 w-4" aria-hidden="true" />
+                Watch the video
+              </Button>
+            )}
+            {buildsOn}
+          </>
         }
+        onClose={onClose}
+        onBegin={() => {
+          setBegun(true);
+          setChosen((c) => c ?? (surface === "questions" ? "questions" : "slides"));
+        }}
+        onSlide={onSlide}
+        startIndex={resumes && surface !== "video" ? questionsIndex : 0}
+        active={surface !== "video"}
+        jump={jump}
+        onBack={video && surface === "questions" ? () => show("video") : undefined}
+        banner={banner}
         questions={({ active, reread }) => (
           // Kept mounted so the current question and its feedback survive a trip back through the slides.
           <div hidden={!active} className="mx-auto mt-2 max-w-3xl md:text-lg">
@@ -235,7 +317,8 @@ export function LessonClient({
                 // Course order, as the footer link (owner, 2026-12-24).
                 next={nextAfterMastery(place, view.next, chapter)}
                 refresher={view.refresher}
-                onReread={reread}
+                onReread={video ? () => show("video") : reread}
+                rereads={video ? "Watch" : "Read"}
               />
             )}
           </div>

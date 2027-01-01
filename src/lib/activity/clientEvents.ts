@@ -20,7 +20,7 @@ import { PUZZLES } from "@/lib/play/data/wordGroups";
 import { LAUNCH_LEVELS, MAX_REPORTED_SHOTS } from "@/lib/play/launch";
 import { PLACE_PACKS } from "@/lib/play/data/places";
 import { PLACES_PER_ROUND } from "@/lib/play/pin";
-import { MAX_SLIDES, MAX_VISIT_SECONDS, MIN_VISIT_SECONDS } from "@/lib/learn/visit";
+import { MAX_SLIDES, MAX_VISIT_SECONDS, MIN_VISIT_SECONDS, videoTenths } from "@/lib/learn/visit";
 import { isFeatureId } from "@/lib/featurePreview/catalog";
 import type { ActivityEvent } from "./events";
 import { boardChapterPath, isReadingSurface, isSurface, learnLessonPath, readingViewFor, viewDedupeKey } from "./views";
@@ -787,7 +787,7 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
   return { ok: false, error: "That kind cannot be written by a client." };
 }
 
-const LEARN_VISIT_KEYS = new Set(["kind", "path", "visit", "place", "slides", "start", "furthest", "left", "leftSeconds", "seconds", "questions"]);
+const LEARN_VISIT_KEYS = new Set(["kind", "path", "visit", "place", "slides", "start", "furthest", "left", "leftSeconds", "seconds", "questions", "videoLength", "videoPlayed"]);
 const VISIT_ID_RE = /^[a-z0-9]{16,40}$/i;
 
 /**
@@ -795,7 +795,8 @@ const VISIT_ID_RE = /^[a-z0-9]{16,40}$/i;
  * how far through the slides, the slide left from and the time on it. Keyed
  * by visit, furthest slide and slide left from, so a second send from the same
  * place writes nothing and a visit writes at most a few rows; the readout
- * takes each visit's last row.
+ * takes each visit's last row. A visit that played the lesson's video (0409)
+ * adds its length and the seconds played, and the tenth reached to the key.
  */
 function parseLearnVisit(raw: Record<string, unknown>, userId: string): ParseClientEventResult {
   if (Object.keys(raw).some((k) => !LEARN_VISIT_KEYS.has(k))) return { ok: false, error: "Unknown field on a lesson visit." };
@@ -814,12 +815,18 @@ function parseLearnVisit(raw: Record<string, unknown>, userId: string): ParseCli
     return { ok: false, error: "Invalid time." };
   }
   if (typeof questions !== "boolean") return { ok: false, error: "Invalid questions." };
+  const { videoLength, videoPlayed } = raw;
+  let video: { videoLength: number; videoPlayed: number } | null = null;
+  if (videoLength !== undefined || videoPlayed !== undefined) {
+    if (!int(videoLength, 1, 3600) || !int(videoPlayed, 0, videoLength)) return { ok: false, error: "Invalid video." };
+    video = { videoLength, videoPlayed };
+  }
   return {
     ok: true,
     value: {
       kind: "learn_visit",
-      metadata: { path, visit: raw.visit, place: raw.place, slides, start, furthest, left, leftSeconds, seconds, questions },
-      dedupeKey: `learn_visit:${userId}:${raw.visit}:${furthest}:${left}`,
+      metadata: { path, visit: raw.visit, place: raw.place, slides, start, furthest, left, leftSeconds, seconds, questions, ...video },
+      dedupeKey: `learn_visit:${userId}:${raw.visit}:${furthest}:${left}${video ? `:${videoTenths(video.videoLength, video.videoPlayed)}` : ""}`,
     },
   };
 }

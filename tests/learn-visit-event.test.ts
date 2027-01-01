@@ -93,4 +93,18 @@ describe("learn_visit (how far a student got through a lesson's slides, 2026-11-
   it("carries nothing else", () => {
     expect(parseClientEvent({ ...ok, surface: "learn_start" }, "u1", NOW).ok).toBe(false);
   });
+
+  it("stores a video visit's length and seconds played, and keys by how far it was watched (0409)", () => {
+    const r = parseClientEvent({ ...ok, videoLength: 360, videoPlayed: 190 }, "u1", NOW);
+    expect(r).toMatchObject({
+      ok: true,
+      value: { metadata: { videoLength: 360, videoPlayed: 190 }, dedupeKey: `learn_visit:u1:${ok.visit}:4:4:5` },
+    });
+  });
+
+  it("refuses half a video visit or an impossible one", () => {
+    for (const bad of [{ videoLength: 360 }, { videoPlayed: 5 }, { videoLength: 0, videoPlayed: 0 }, { videoLength: 360, videoPlayed: -1 }, { videoLength: 360, videoPlayed: 999999 }]) {
+      expect(parseClientEvent({ ...ok, ...bad }, "u1", NOW).ok).toBe(false);
+    }
+  });
 });
