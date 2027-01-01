@@ -10,7 +10,20 @@ import { createClient } from "@supabase/supabase-js";
 import type { SubtopicNote } from "../../src/app/notes/_types";
 import { askedLine } from "../../src/lib/lessons/asked";
 
-const EXAM: Record<string, string> = { "afcat-maths": "AFCAT", "cds-maths": "CDS", "nda-maths": "NDA" };
+const EXAM: Record<string, string> = {
+  "afcat-maths": "AFCAT",
+  "cds-maths": "CDS",
+  "nda-maths": "NDA",
+  "mht-cet-maths": "MHT-CET",
+  "mht-cet-physics": "MHT-CET",
+  "mht-cet-chemistry": "MHT-CET",
+};
+/** CET Biology has a Biomolecules chapter too. */
+const SUBJECTS: Record<string, string[]> = {
+  maths: ["Maths", "Mathematics", "Elementary Mathematics", "Numerical Ability"],
+  physics: ["Physics"],
+  chemistry: ["Chemistry"],
+};
 const [route, folder, ...flags] = process.argv.slice(2);
 if (!EXAM[route] || !folder) throw new Error(`usage: dump.ts <${Object.keys(EXAM).join("|")}> <chapter folder> [--notes|--questions]`);
 const max = Number(flags.find((f) => f.startsWith("--max="))?.slice(6) ?? 700);
@@ -64,10 +77,11 @@ type Row = {
   for (let from = 0; ; from += 500) {
     const page = await db
       .from("questions")
-      .select("*, options(label,text,is_correct), chapters!inner(name), subtopics(name), homework_plan_group_questions(n, homework_plan_groups(n,tier,label,sittings))")
+      .select("*, options(label,text,is_correct), chapters!inner(name, subjects!inner(name)), subtopics(name), homework_plan_group_questions(n, homework_plan_groups(n,tier,label,sittings))")
       .eq("exam_id", exam!.id)
       .eq("visibility", "PUBLIC")
       .eq("chapters.name", chapterName)
+      .in("chapters.subjects.name", SUBJECTS[route.split("-").pop()!])
       .order("id")
       .range(from, from + 499);
     if (page.error) throw page.error;
