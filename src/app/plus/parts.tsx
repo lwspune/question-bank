@@ -1,7 +1,7 @@
 "use client";
 
 /** What the student taps in V+ (0402, lib/plus). page.tsx picks the screen from the stored answers; `router.refresh()` asks it again. */
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -15,20 +15,22 @@ import type { ServedQuestion } from "@/lib/drill/service";
 import type { PickResult, Shown } from "@/lib/plus/query";
 import { REASONS, type Reason } from "@/lib/plus/session";
 import type { TalkState } from "@/lib/plus/talk";
+import { stepDone, type Teaching } from "@/lib/plus/teach/core";
 import { PLUS_PATH, afterHow } from "@/lib/plus/words";
 import type { StepCheck } from "@/lib/steps/core";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
 import { TalkPart, useTalk } from "./talk";
+import { TeachSteps } from "./teach";
 
-async function send<T>(body: Record<string, unknown>): Promise<T | null> {
+async function send<T>(body: Record<string, unknown>, quiet = false): Promise<T | null> {
   try {
     const res = await fetch("/api/plus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const got = (await res.json().catch(() => ({}))) as { error?: string };
     if (res.ok) return got as T;
-    toast.error(got.error ?? "That did not work. Please try again.");
+    if (!quiet) toast.error(got.error ?? "That did not work. Please try again.");
   } catch {
-    toast.error("Couldn't reach the server. Check your connection.");
+    if (!quiet) toast.error("Couldn't reach the server. Check your connection.");
   }
   return null;
 }
@@ -68,8 +70,32 @@ export function StartButton({ label = "Start" }: { label?: string }) {
   );
 }
 
-/** Under the note: on to a question, or say what is not clear when V+ can answer it (0403). */
-export function TaughtPart({ state }: { state: TalkState }) {
+/** The idea in short steps, then the way on. The full note stays one tap away. */
+export function TeachPart({ teaching, taps, state, children }: { teaching: Teaching; taps: number[][]; state: TalkState; /** The full note. */ children: ReactNode }) {
+  const [done, setDone] = useState(() => teaching.steps.every((s, i) => stepDone(s, taps[i])));
+  // One after another, so they are kept in the order made. One that fails costs only the place they come back to.
+  const saving = useRef<Promise<unknown>>(Promise.resolve());
+  const save = (step: number, pick: number, seconds: number) => {
+    saving.current = saving.current.then(() => send({ action: "teach", step, pick, seconds }, true));
+  };
+  return (
+    <div className="space-y-4">
+      <TeachSteps teaching={teaching} taps={taps} onTap={save} onDone={() => setDone(true)} />
+      {done && (
+        <>
+          <TaughtPart state={state} before={() => saving.current} />
+          <details className="rounded-2xl border bg-card px-4 sm:px-6">
+            <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Read the full note</summary>
+            <div className="pb-4">{children}</div>
+          </details>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** After the idea: on to a question, or say what is not clear when V+ can answer it (0403). `before`: what must be kept first. */
+export function TaughtPart({ state, before }: { state: TalkState; before?: () => Promise<unknown> }) {
   const { loading, on } = useOn();
   const [busy, setBusy] = useState(false);
   const talk = useTalk(state.turns);
@@ -78,6 +104,7 @@ export function TaughtPart({ state }: { state: TalkState }) {
   const [text, setText] = useState("");
   const go = async () => {
     setBusy(true);
+    await before?.();
     const ok = await send({ action: "taught" });
     setBusy(false);
     if (ok) on();
@@ -95,7 +122,7 @@ export function TaughtPart({ state }: { state: TalkState }) {
       )}
       {away && (
         <VLine>
-          <p>I cannot answer that just now. Read the note once more, then try the question. If it does not go, we will come back to this.</p>
+          <p>I cannot answer that just now. {before ? "Open the full note below" : "Read the note once more"}, then try the question. If it does not go, we will come back to this.</p>
         </VLine>
       )}
       <div className={CHOICES}>

@@ -14,7 +14,9 @@ import type { PhotoType } from "@/lib/chat/photo";
 import { istDayKey, istDayStartIso } from "@/lib/email/dueNudge";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { lessonNow, type Member } from "./query";
-import { questionStep, type PlusLesson, type Reason } from "./session";
+import { questionStep, type PlusEvent, type PlusLesson, type Reason } from "./session";
+import { getTeaching } from "./teach";
+import { teachText } from "./teach/core";
 import { guard, mayTalk, parseTutor, patternLine, turnCostUsd, tutorSystem, tutorText, type Moment, type Turn, type TutorFacts, type TutorReply } from "./tutor";
 import { askTutor } from "./tutorAi";
 
@@ -98,7 +100,7 @@ export async function talk(admin: SupabaseClient, m: Member, lesson: PlusLesson,
   if (claim.error) throw new Error(`v+ turn: ${claim.error.message}`);
 
   try {
-    const facts = i.moment === "how" ? await questionFacts(admin, m, i.questionId!, picked) : await ideaFacts(admin, m, step.step === "teach" ? step.idea : lesson.idea, lesson.chapterId);
+    const facts = i.moment === "how" ? await questionFacts(admin, m, i.questionId!, picked) : await ideaFacts(admin, m, step.step === "teach" ? step.idea : lesson.idea, lesson.chapterId, state.events);
     const [got, path] = await Promise.all([
       askTutor({
         system: tutorSystem(i.moment),
@@ -184,12 +186,12 @@ async function questionFacts(admin: SupabaseClient, m: Member, id: string, picke
   };
 }
 
-async function ideaFacts(admin: SupabaseClient, m: Member, idea: string, chapterId: string): Promise<Facts> {
-  const [note, ch] = await Promise.all([getIdeaNote(idea), admin.from("chapters").select("name, subjects(name, exams(name))").eq("id", chapterId).single().overrideTypes<{ name: string; subjects: { name: string; exams: { name: string } } }, { merge: false }>()]);
+async function ideaFacts(admin: SupabaseClient, m: Member, idea: string, chapterId: string, events: readonly PlusEvent[]): Promise<Facts> {
+  const [note, teaching, ch] = await Promise.all([getIdeaNote(idea), getTeaching(idea), admin.from("chapters").select("name, subjects(name, exams(name))").eq("id", chapterId).single().overrideTypes<{ name: string; subjects: { name: string; exams: { name: string } } }, { merge: false }>()]);
   if (!note) throw new Error(`v+ note: none for ${idea}`);
   if (ch.error) throw new Error(`v+ chapter: ${ch.error.message}`);
   const c = ch.data;
-  return { moment: "teach", exam: c.subjects.exams.name, subject: c.subjects.name, chapter: c.name.trim(), question: null, options: [], key: null, picked: [], solution: null, idea: { name: note.name, note: noteText(note) }, pattern: null, figure: null };
+  return { moment: "teach", exam: c.subjects.exams.name, subject: c.subjects.name, chapter: c.name.trim(), question: null, options: [], key: null, picked: [], solution: null, idea: { name: note.name, note: noteText(note), steps: teaching && teachText(teaching, events) }, pattern: null, figure: null };
 }
 
 /** The note as the student sees it (components/basics/IdeaNote). */

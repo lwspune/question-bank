@@ -144,7 +144,9 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
                   {taps.map((e, i) => (
                     <li key={i}>
                       {when(e.at)}:{" "}
-                      {e.kind === "how"
+                      {e.kind === "teach"
+                        ? `teaching step ${e.step! + 1}, picked ${e.label}: ${e.correct ? "right" : "wrong"}${e.seconds !== null ? ` in ${e.seconds} s` : ""}`
+                        : e.kind === "how"
                         ? `"${REASONS[e.reason!]}"${e.note ? `, in their words: ${e.note}` : ""}`
                         : `${e.kind === "check" ? `quick question on ${label(l.checks.find((c) => c.checkId === e.ref)?.idea ?? "")}` : `question, picked ${e.label}`}: ${e.correct === null ? "skipped" : e.correct ? "right" : "wrong"}${e.seconds !== null ? ` in ${e.seconds} s` : ""}`}
                     </li>
@@ -153,7 +155,7 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
                 {turns.filter((t) => t.lessonId === l.id).map((t) => (
                   <div key={t.id} className="mt-3 space-y-1 border-l-2 pl-3">
                     <p className="text-muted-foreground">
-                      {when(t.at)}, {t.moment === "how" ? "their working" : "while reading the note"}, ${t.costUsd.toFixed(3)}
+                      {when(t.at)}, {t.moment === "how" ? "their working" : "while being taught"}, ${t.costUsd.toFixed(3)}
                     </p>
                     {photoOf.has(t.storagePath) && (
                       <a href={photoOf.get(t.storagePath)} target="_blank" rel="noreferrer" className="font-medium text-brand-accent underline underline-offset-4">

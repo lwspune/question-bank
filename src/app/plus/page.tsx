@@ -16,12 +16,14 @@ import { nameOf } from "@/lib/plus/names";
 import { catalogCached, getBelief } from "@/lib/plus/service";
 import { CHECKS, lessonEnd, questionStep, type PlusLesson } from "@/lib/plus/session";
 import { talkState } from "@/lib/plus/talk";
+import { getTeaching } from "@/lib/plus/teach";
+import { tapsOn } from "@/lib/plus/teach/core";
 import { PLUS_PATH, STATE_LABEL, marksLine, minutesFor, todayLine } from "@/lib/plus/words";
 import { isIntlHost } from "@/lib/sites/intl";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { CheckPart, FromTop, QuestionPart, StartButton, TaughtPart } from "./parts";
+import { CheckPart, FromTop, QuestionPart, StartButton, TaughtPart, TeachPart } from "./parts";
 
 /**
  * `/plus` (0402, lib/plus): V+, a full-screen tutor for its members alone. With
@@ -105,13 +107,43 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
 
   if (step.step === "teach") {
     const missed = lesson.checks.find((c) => c.idea === step.idea && events.some((e) => e.ref === c.checkId && e.correct !== true));
-    const [name, note, hosts, talk] = await Promise.all([
+    const [name, note, teaching, hosts, talk] = await Promise.all([
       nameOf(row(step.idea)),
       getIdeaNote(step.idea),
+      getTeaching(step.idea),
       missed ? loadFreshStepsMany(createSupabaseAdminClient(), [missed.questionId]) : null,
       talkState(createSupabaseAdminClient(), member, lesson.id, "teach", null, now),
     ]);
     const check = missed ? hosts?.get(missed.questionId)?.set.steps[missed.step]?.check : null;
+    if (teaching) {
+      return (
+        <Frame place={place} at="teach">
+          <VLine>
+            <h1 className="font-semibold">{name}</h1>
+            {check ? (
+              <>
+                <p>Here is where it broke. I asked you:</p>
+                <div className="border-l-2 pl-3 text-sm">
+                  <div className="text-muted-foreground">
+                    <MathText text={check.question} />
+                  </div>
+                  <div className="mt-1 font-medium">
+                    Answer: <MathText text={check.options[check.right].text} />
+                  </div>
+                </div>
+                <p>Let us build it up, one small step at a time.</p>
+              </>
+            ) : (
+              <p>This is the one thing in the way. Let us build it up, one small step at a time.</p>
+            )}
+          </VLine>
+          <TeachPart teaching={teaching} taps={teaching.steps.map((_, i) => tapsOn(events, i))} state={note ? talk : { live: false, turns: [] }}>
+            {note && <IdeaNote note={note} />}
+          </TeachPart>
+        </Frame>
+      );
+    }
+    // None written for this idea yet: its note.
     return (
       <Frame place={place} at="teach">
         <VLine>

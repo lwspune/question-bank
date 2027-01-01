@@ -19,11 +19,19 @@ const ai = vi.hoisted(() => ({ ask: vi.fn() }));
 vi.mock("@/lib/plus/tutorAi", () => ({ askTutor: ai.ask }));
 vi.mock("@/lib/basics/checkService", () => ({ getIdeaNote: async () => ({ kind: "formula", name: "The base idea", intuition: "Walk it.", definition: "Said plainly.", formula: { latex: "a+b" } }) }));
 
+vi.mock("@/lib/plus/teach", async () => {
+  const { step, teaching } = await import("@/lib/plus/teach/core");
+  const two = teaching("Keep it.", step("First thing.", "Ask one?", "yes one", [["no one", "because one"], ["not one", "since one"]], "Simply one."), step("Second thing.", "Ask two?", "yes two", [["no two", "because two"], ["not two", "since two"]], "Simply two."));
+  return { getTeaching: async (i: string) => (i.startsWith("plus-topic-") && i.endsWith("/base") ? two : null) };
+});
+
 import { POST } from "@/app/api/plus/route";
 import { POST as TALK } from "@/app/api/plus/talk/route";
 import { talkState } from "@/lib/plus/talk";
 import { lessonNow, loadBelief, loadCatalog, loadLastLessons, loadMember, loadOpenLesson, type Member } from "@/lib/plus/query";
 import { lessonEnd } from "@/lib/plus/session";
+import { getTeaching } from "@/lib/plus/teach";
+import { teachAt } from "@/lib/plus/teach/core";
 
 const HAS_ENV = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 const STAMP = testRunId();
@@ -200,6 +208,21 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
 
     // Nothing can be answered before the idea is read.
     const [one, two, three] = s.lesson.questions;
+
+    // The idea, step by step: each tap is graded here and kept, a repeat and a finished step are refused.
+    const t = (await getTeaching(idea("base")))!;
+    const [wrong, other] = [0, 1, 2].filter((p) => p !== t.steps[0].right);
+    expect((await post({ action: "teach", step: 0, pick: wrong, seconds: 4 })).status).toBe(200);
+    expect((await post({ action: "teach", step: 0, pick: wrong })).status).toBe(409);
+    expect(teachAt(t, (await now()).events)).toBe(0);
+    expect((await post({ action: "teach", step: 0, pick: t.steps[0].right })).status).toBe(200);
+    expect((await post({ action: "teach", step: 0, pick: other })).status).toBe(409);
+    expect((await post({ action: "teach", step: 7, pick: 0 })).status).toBe(409);
+    expect((await post({ action: "teach", step: 1, pick: 3 })).status).toBe(400);
+    const read = await now();
+    expect(read.step.step).toBe("teach");
+    expect(teachAt(t, read.events)).toBe(1);
+    expect(read.events.filter((e) => e.kind === "teach").map((e) => [e.step, e.correct, e.seconds])).toEqual([[0, false, 4], [0, true, null]]);
     expect((await post({ action: "pick", questionId: one, label: "A" })).status).toBe(409);
     expect((await post({ action: "taught" })).status).toBe(200);
 
@@ -220,7 +243,7 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const end = await now();
     expect(end.step).toEqual({ step: "end" });
     expect(lessonEnd(end.lesson, end.events)).toEqual({ right: 2, total: 3, stayed: [], slipped: [], gap: idea("base") });
-    expect(end.events[1]).toMatchObject({ kind: "pick", label: "B", seconds: 10 });
+    expect(end.events.find((e) => e.kind === "pick")).toMatchObject({ kind: "pick", label: "B", seconds: 10 });
     expect(await loadOpenLesson(admin, member.userId, new Date())).toBeNull();
     expect((await loadLastLessons(admin, member.userId, 5)).map((l) => l.id)).toEqual([started.id]);
 
@@ -286,6 +309,7 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const t = await say({ moment: "teach", said: "I am lost at the second line" });
     expect(t.body).toMatchObject({ status: "said", turn: { said: "I am lost at the second line", say: "Think of a smaller one. What is it?", done: false } });
     expect(ai.ask.mock.lastCall![0].text).toContain("Said plainly.");
+    expect(ai.ask.mock.lastCall![0].text).toContain("1. First thing.");
     expect((await post({ action: "taught" })).status).toBe(200);
 
     // Not before the second wrong try.

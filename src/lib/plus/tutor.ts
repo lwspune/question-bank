@@ -5,7 +5,7 @@
  *   how    after the second wrong try they type or photograph their working;
  *          V+ finds the first line that goes wrong and asks about it, and the
  *          student puts it right
- *   teach  "I do not get this" under the note on the gap
+ *   teach  "I do not get this" once the idea has been taught
  *
  * TURNS_MAX replies each. The AI is given the answer, so that it does not
  * mislead, and is told never to say it; `guard` checks every reply, because
@@ -41,8 +41,8 @@ export type TutorFacts = {
   /** Options tried, all wrong. */
   picked: string[];
   solution: string | null;
-  /** The note they are reading. */
-  idea: { name: string; note: string } | null;
+  /** The idea being taught: our note, and the steps they went through with what they answered (lib/plus/teach). */
+  idea: { name: string; note: string; steps?: string | null } | null;
   pattern: string | null;
 };
 
@@ -100,13 +100,13 @@ When no replies are left after this one, do not ask a question. Explain in up to
 ${KINDS}
 
 ${VOICE}`,
-  teach: `You are V+, the private tutor of a student of about 17 preparing for an Indian entrance exam. They are reading a short note on one idea and have told you what they do not follow. You are given the note.
+  teach: `You are V+, the private tutor of a student of about 17 preparing for an Indian entrance exam. You have just taught them one idea and they have told you what they do not follow. You are given the note on it and, when there are any, the steps you took them through with what they answered.
 
-1. Find the one point they are stuck on. Explain only that, in a different way from the note: smaller numbers, a picture in words, or one step at a time. At most five short sentences.
+1. Find the one point they are stuck on. Explain only that, in a different way from what they have read: smaller numbers, a picture in words, or one step at a time. At most five short sentences.
 2. End with ONE short question that shows whether it has landed.
 3. When their answer shows that it has, set done to true and say so in one sentence. When it has not, try a third way, not the same words again.
 When no replies are left after this one, do not ask a question: give the point in its plainest form and set done to true.
-If you cannot tell what they are stuck on, set sure to false and ask which line of the note loses them.
+If you cannot tell what they are stuck on, set sure to false and ask which step or line loses them.
 Never contradict the note. read holds anything they worked out, wrong_line stays empty unless they wrote a wrong step.
 
 ${KINDS} While teaching, use "formula" unless another fits better.
@@ -124,7 +124,8 @@ export function tutorText(f: TutorFacts, before: readonly Turn[], said: string |
   if (f.question) parts.push(`QUESTION\n${f.question}\n${f.options.map((o) => `${o.label}. ${o.text}`).join("\n")}`);
   if (f.key) parts.push(`Right answer: ${f.key.label}. ${f.key.text}\nThey picked: ${f.picked.join(", then ")}`);
   if (f.solution) parts.push(`OUR SOLUTION (they have not seen it)\n${f.solution}`);
-  if (f.idea) parts.push(`THE NOTE THEY ARE READING: ${f.idea.name}\n${f.idea.note}`);
+  if (f.idea) parts.push(`THE NOTE ON THE IDEA: ${f.idea.name}\n${f.idea.note}`);
+  if (f.idea?.steps) parts.push(`THE STEPS YOU TOOK THEM THROUGH\n${f.idea.steps}`);
   if (f.pattern) parts.push(`From earlier lessons: ${f.pattern} Mention it only if this is the same again.`);
   for (const t of before) {
     if (!t.reply) continue;

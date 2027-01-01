@@ -5,6 +5,7 @@
  *   { action: "pick", questionId, label, seconds }        one try; the key is held back until the question is closed
  *   { action: "how", questionId, reason, note? }          after the second wrong try; answers with the solution
  *   { action: "check", checkId, pick | null, seconds }    a quick question (null = skipped)
+ *   { action: "teach", step, pick, seconds }             a tap on a teaching step (lib/plus/teach)
  *   { action: "taught" }                                  the idea has been read
  *
  * Every action works on the caller's own open lesson, and only on the step it
@@ -13,7 +14,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
-import { answerCheck, answerQuestion, loadMember, loadOpenLesson, markTaught, sayHow, startLesson } from "@/lib/plus/query";
+import { answerCheck, answerQuestion, answerTeach, loadMember, loadOpenLesson, markTaught, sayHow, startLesson } from "@/lib/plus/query";
 import { getBelief } from "@/lib/plus/service";
 import { REASONS, type Reason } from "@/lib/plus/session";
 import { checkAndIncrement } from "@/lib/rate-limit";
@@ -28,6 +29,7 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("pick"), questionId: z.uuid(), label: z.string().regex(/^[A-F]$/), seconds }),
   z.object({ action: z.literal("how"), questionId: z.uuid(), reason: z.enum(Object.keys(REASONS) as [Reason, ...Reason[]]), note: z.string().trim().max(500).nullable().default(null) }),
   z.object({ action: z.literal("check"), checkId: z.uuid(), pick: z.number().int().min(0).max(2).nullable(), seconds }),
+  z.object({ action: z.literal("teach"), step: z.number().int().min(0).max(9), pick: z.number().int().min(0).max(2), seconds }),
   z.object({ action: z.literal("taught") }),
 ]);
 
@@ -63,6 +65,7 @@ export async function POST(request: NextRequest) {
       await markTaught(admin, lesson, now);
       return ok();
     }
+    if (b.action === "teach") return (await answerTeach(admin, member, lesson, b, now)) ? ok() : fail(MOVED, 409);
     if (b.action === "check") return (await answerCheck(admin, member, lesson, b, now)) ? ok() : fail(MOVED, 409);
     if (b.action === "pick") {
       const result = await answerQuestion(admin, member, lesson, b, now);

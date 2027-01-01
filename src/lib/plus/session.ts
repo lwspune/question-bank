@@ -5,7 +5,7 @@
  *   back   up to two ideas from earlier days, on questions never met
  *   find   quick questions on the ideas behind one question, until one is not
  *          right: that idea is the gap
- *   teach  that idea, alone
+ *   teach  that idea, alone, in a few short steps (lib/plus/teach)
  *   try    new questions, until two in a row are right first time
  *
  * A question gives two tries. After the second wrong one it stops and asks how
@@ -46,8 +46,8 @@ export type PlusLesson = {
   startedAt: string;
   finishedAt: string | null;
 };
-/** One tap, in the order made. `ref`: the question, or the quick check. */
-export type PlusEvent = { kind: "pick" | "how" | "check"; ref: string; label: string | null; correct: boolean | null; reason: Reason | null };
+/** One tap, in the order made. `ref`: the question, the quick check, or for a teaching step the lesson. */
+export type PlusEvent = { kind: "pick" | "how" | "check" | "teach"; ref: string; label: string | null; correct: boolean | null; reason: Reason | null; /** A teaching step's place (0404). */ step?: number | null };
 
 export type QuestionStep =
   | { status: "open"; struck: string[] }

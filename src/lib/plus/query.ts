@@ -22,6 +22,8 @@ import {
   type Reason,
   type Step,
 } from "./session";
+import { getTeaching } from "./teach";
+import { TEACH_LABELS, stepDone, tapsOn } from "./teach/core";
 
 export type Member = { userId: string; examId: string; subjects: string[]; /** The AI is on for them (0403). */ live: boolean };
 export type CatalogIdea = { idea: string; name: string | null; chapterId: string; chapter: string; subject: string; pyq: number; usable: number };
@@ -122,10 +124,10 @@ export type LoggedEvent = PlusEvent & { at: string; seconds: number | null; note
 export async function loadEvents(admin: SupabaseClient, lessonIds: readonly string[]): Promise<Map<string, LoggedEvent[]>> {
   const out = new Map<string, LoggedEvent[]>();
   if (lessonIds.length === 0) return out;
-  const { data, error } = await admin.from("v_plus_events").select("lesson_id, kind, ref, label, correct, reason, note, seconds, created_at").in("lesson_id", [...lessonIds]).order("id").limit(1000);
+  const { data, error } = await admin.from("v_plus_events").select("lesson_id, kind, ref, label, correct, reason, note, seconds, step, created_at").in("lesson_id", [...lessonIds]).order("id").limit(1000);
   if (error) throw new Error(`v+ events: ${error.message}`);
   for (const r of data as (PlusEvent & { lesson_id: string; created_at: string; seconds: number | null; note: string | null })[]) {
-    const e = { kind: r.kind, ref: r.ref, label: r.label, correct: r.correct, reason: r.reason, at: r.created_at, seconds: r.seconds, note: r.note };
+    const e = { kind: r.kind, ref: r.ref, label: r.label, correct: r.correct, reason: r.reason, at: r.created_at, seconds: r.seconds, note: r.note, step: r.step };
     out.set(r.lesson_id, [...(out.get(r.lesson_id) ?? []), e]);
   }
   return out;
@@ -279,6 +281,7 @@ async function addEvent(admin: SupabaseClient, m: Member, l: PlusLesson, e: Part
     reason: e.reason ?? null,
     note: e.note || null,
     seconds: e.seconds ?? null,
+    step: e.step ?? null,
   });
   // A double tap: the first one stands.
   if (error && error.code !== "23505") throw new Error(`v+ event: ${error.message}`);
@@ -341,6 +344,17 @@ export async function answerCheck(admin: SupabaseClient, m: Member, l: PlusLesso
   const state = await lessonNow(admin, m, l, now);
   if (state.step.step !== "check" || state.card?.checkId !== i.checkId) return false;
   await addEvent(admin, m, l, { kind: "check", ref: i.checkId, correct: i.pick === null ? null : i.pick === state.card.right, seconds: i.seconds });
+  return true;
+}
+
+/** A tap on a teaching step (lib/plus/teach). Never read as proof that they know it. */
+export async function answerTeach(admin: SupabaseClient, m: Member, l: PlusLesson, i: { step: number; pick: number; seconds: number | null }, now: Date): Promise<boolean> {
+  const { step, events } = await lessonNow(admin, m, l, now);
+  const at = step.step === "teach" ? (await getTeaching(step.idea))?.steps[i.step] : null;
+  if (!at) return false;
+  const taps = tapsOn(events, i.step);
+  if (stepDone(at, taps) || taps.includes(i.pick)) return false;
+  await addEvent(admin, m, l, { kind: "teach", ref: l.id, step: i.step, label: TEACH_LABELS[i.pick], correct: i.pick === at.right, seconds: i.seconds });
   return true;
 }
 
