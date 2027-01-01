@@ -24,7 +24,7 @@ import {
   stripEmptyMath,
   unwrapPhantom,
 } from "./lib";
-import { ORG_ID, EXAM_ID, CREATED_BY, loadPaper, recordsPath, requirePaperId, isCommittable, type PaperData } from "./config";
+import { ORG_ID, EXAM_ID, CREATED_BY, loadPaper, recordsPath, requirePaperId, isCommittable, isNumericRow, type PaperData } from "./config";
 
 type Rec = {
   questionNumber: number;
@@ -53,7 +53,7 @@ function buildRows(paperId: string, paper: PaperData, subject?: string, numericO
     // committed+cleaned MCQ untouched (re-committing them would recompute the
     // content_hash from the raw extract, miss the dedup, and duplicate rows).
     // A numericOverride recovers a Section-B row whose answer token didn't parse.
-    .filter((r) => !numericOnly || r.status === "numeric" || paper.numericOverrides?.[String(r.questionNumber)] !== undefined);
+    .filter((r) => !numericOnly || isNumericRow(r.status, r.questionNumber, paper));
 
   return eligible.map((r) => {
     const key = String(r.questionNumber);
@@ -74,7 +74,7 @@ function buildRows(paperId: string, paper: PaperData, subject?: string, numericO
     if (!text.trim()) throw new Error(`Q${r.questionNumber}: empty stem — add a stemOverride in papers/${paperId}.json`);
 
     // Section-B NAT: no options, exact numeric answer (override wins over parsed).
-    if (r.status === "numeric" || paper.numericOverrides?.[key] !== undefined) {
+    if (isNumericRow(r.status, r.questionNumber, paper)) {
       const numericAnswer = paper.numericOverrides?.[key] ?? r.numericAnswer;
       if (numericAnswer === null || numericAnswer === undefined) {
         throw new Error(`Q${r.questionNumber}: no numeric answer — add a numericOverride in papers/${paperId}.json`);

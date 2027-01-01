@@ -287,7 +287,7 @@
   "answerOverrides": {
     "1": "D",
     "2": "B",
-    "3": "D",
+    "3": "C",
     "4": "D",
     "5": "D",
     "6": "C",
@@ -306,7 +306,7 @@
     "19": "B"
   },
   "stemOverrides": {
-    "3": "A block of mass \\(1\\text{ }kg\\) attached to a spring is made to oscillate with an initial amplitude of \\(2\\text{ }cm\\). After 2 minutes the amplitude decreases to \\(1\\text{ }cm\\). Determine the value of the damping constant for this motion. (take \\(\\ln 2 = 0.693\\))",
+    "3": "A block of mass \\(1\\text{ }kg\\) attached to a spring is made to oscillate with an initial amplitude of \\(12\\text{ }cm\\). After 2 minutes the amplitude decreases to \\(6\\text{ }cm\\). Determine the value of the damping constant for this motion. (take \\(\\ln 2 = 0.693\\))",
     "6": "A geostationary satellite is orbiting around an arbitrary planet ' \\(P\\) ' at a height of \\(11R\\) above the surface of ' \\(P\\) ', \\(R\\) being the radius of ' \\(P\\) '. The time period of another satellite in hours at a height of \\(2R\\) from the surface of ' \\(P\\) ' is: ('P' rotates once about its axis in 24 hours.)",
     "7": "A sound wave of frequency \\(245\\text{ }Hz\\) travels with the speed of \\(300{\\text{ }ms}^{- 1}\\) along the positive \\(x\\)-axis. Each point of the wave moves to and fro through a total distance of \\(6\\text{ }cm\\). What will be the mathematical expression of this travelling wave?",
     "15": "Match List-I with List-II:\n\n| List-I | List-II |\n|---|---|\n| (A) Phase difference between current and voltage in a purely resistive AC circuit | (i) \\(\\frac{\\pi}{2}\\); current leads voltage |\n| (B) Phase difference between current and voltage in a pure inductive AC circuit | (ii) zero |\n| (C) Phase difference between current and voltage in a pure capacitive AC circuit | (iii) \\(\\frac{\\pi}{2}\\); current lags voltage |\n| (D) Phase difference between current and voltage in an LCR series circuit | (iv) \\(\\tan^{-1}\\left( \\frac{X_{C}-X_{L}}{R} \\right)\\) |\n\nChoose the most appropriate answer from the options given below:",
@@ -326,7 +326,7 @@
   "authoredSolutions": {
     "1": "The ball falls \\(h=5\\) m and rebounds to \\(0.81h\\) each time, so the coefficient of restitution is \\(e=\\sqrt{0.81}=0.9\\). Total distance \\(S=h\\left(1+\\frac{2e^{2}}{1-e^{2}}\\right)\\approx 47.6\\) m and total time \\(T=\\sqrt{\\frac{2h}{g}}\\left(1+\\frac{2e}{1-e}\\right)=19\\) s, so the average speed \\(=S/T\\approx 2.5\\ ms^{-1}\\). Hence option (D).",
     "2": "A non-linear polyatomic gas with 2 vibrational modes has \\(f=3+3+2(2)=10\\) degrees of freedom, so \\(\\gamma=\\frac{C_p}{C_v}=1+\\frac{2}{f}=1+\\frac{2}{10}=1.2\\). Hence option (B).",
-    "3": "The amplitude of a damped oscillator decays as \\(A = A_{0}e^{-bt/2m}\\). (The booklet dropped the final amplitude; the given \\(\\ln 2\\) fixes it as \\(1\\ cm\\), half of \\(2\\ cm\\).) Then \\(\\frac{bt}{2m} = \\ln 2\\), so \\[b = \\frac{2m\\ln 2}{t} = \\frac{2 \\times 1 \\times 0.693}{120} = 1.16 \\times 10^{-2}\\ kg\\,s^{-1}.\\] Every option as printed is of order \\(10^{2}\\ kg\\,s^{-1}\\), so none matches: option (d).",
+    "3": "The amplitude of a damped oscillator decays as \\(A = A_{0}e^{-bt/2m}\\). The amplitude halves from \\(12\\ cm\\) to \\(6\\ cm\\), so \\(\\dfrac{bt}{2m} = \\ln 2\\). With \\(t = 120\\ s\\), \\[b = \\frac{2m\\ln 2}{t} = \\frac{2 \\times 1 \\times 0.693}{120} = 1.16 \\times 10^{-2}\\ kg\\,s^{-1}.\\] Hence option (c).",
     "4": "The AND gate gives \\(AB\\) and the NOT gate turns it into \\(\\overline{AB}\\). The OR gate gives \\(A + B\\). The output AND gate gives \\[Y = \\overline{AB}\\,(A + B) = (\\overline{A} + \\overline{B})(A + B) = \\overline{A}B + A\\overline{B},\\] which is XOR. Hence option (d).",
     "5": "The pressure at depth is \\(P=h\\rho g=2\\times10^{3}\\times10^{3}\\times9.8\\). The bulk modulus is \\(B=\\dfrac{P}{\\Delta V/V}=\\dfrac{1.96\\times10^{7}}{1.36\\times10^{-2}}\\approx1.44\\times10^{9}\\ N\\,m^{-2}\\). Hence option (D).",
     "6": "For a satellite \\(T\\propto R^{3/2}\\). With the geostationary radius \\(=12R\\) (Earth-day 24 h) and the new orbit radius \\(=3R\\): \\(\\frac{24}{T}=\\left(\\frac{12R}{3R}\\right)^{3/2}=8\\Rightarrow T=3\\) h. Hence option (C).",
@@ -394,6 +394,12 @@
     },
     "19": {
       "D": "Both, inductive reactance and current will be doubled."
+    },
+    "3": {
+      "A": "\\(0.69 \\times 10^{2}\\text{ }kg{\\text{ }s}^{- 1}\\)",
+      "B": "\\(3.3 \\times 10^{2}\\text{ }kg{\\text{ }s}^{- 1}\\)",
+      "C": "\\(1.16 \\times 10^{- 2}\\text{ }kg{\\text{ }s}^{- 1}\\)",
+      "D": "\\(5.7 \\times 10^{- 3}\\text{ }kg{\\text{ }s}^{- 1}\\)"
     }
   }
 }

@@ -291,7 +291,7 @@
     "34": "C",
     "35": "A",
     "36": "A",
-    "37": "B",
+    "37": "D",
     "38": "A",
     "39": "B",
     "44": "D",
@@ -301,11 +301,11 @@
     "54": "A",
     "56": "C",
     "57": "C",
-    "59": "C"
+    "59": "C",
+    "21": "D"
   },
   "numericOverrides": {
     "14": 60,
-    "21": -640,
     "23": 15,
     "41": 0.004,
     "42": 12,
@@ -337,7 +337,7 @@
     "18": "For small oscillations \\(T=2\\pi\\sqrt{\\frac{L}{g}}\\), so \\(T\\propto\\sqrt{L}\\). With \\(L'=\\frac{L}{16}\\), \\[T'=2\\pi\\sqrt{\\frac{L}{16g}}=\\frac{1}{4}\\left(2\\pi\\sqrt{\\frac{L}{g}}\\right)=\\frac{T}{4}.\\]",
     "19": "The scalar projection of \\(\\vec{A}\\) on \\(\\vec{B}\\) is \\(\\frac{\\vec{A}\\cdot\\vec{B}}{\\left|\\vec{B}\\right|}\\). Here \\[\\vec{A}\\cdot\\vec{B}=(1)(1)+(1)(1)+(0)(1)=2,\\qquad\\left|\\vec{B}\\right|=\\sqrt{1^{2}+1^{2}+1^{2}}=\\sqrt{3},\\] so the projection is \\(\\frac{2}{\\sqrt{3}}\\).",
     "20": "The impulse on the bullet equals its change in momentum, \\[J=m_{b}v_{b}=\\left(4\\times10^{-3}\\right)(50)=0.2\\ \\text{kg m s}^{-1},\\] which immediately rules out the two choices quoting \\(200\\ \\text{kg m s}^{-1}\\). The gun and bullet start at rest, so momentum conservation gives \\[M_{g}V=m_{b}v_{b}\\Rightarrow V=\\frac{0.2}{4}=0.05\\ \\text{m s}^{-1}=5\\ \\text{cm s}^{-1}.\\] The impulse is therefore \\(0.2\\ \\text{kg m s}^{-1}\\) and the recoil speed of the gun is \\(5\\ \\text{cm s}^{-1}\\).",
-    "21": "Lowering at constant speed means \\(\\Delta KE=0\\), so by the work-energy theorem the work of the external agent exactly cancels the work of gravity. As the body descends \\(h=0.8\\ \\text{m}\\), gravity does \\[W_{g}=+mgh=(80)(10)(0.8)=+640\\ \\text{J},\\] and therefore \\[W_{ext}=-W_{g}=-640\\ \\text{J}.\\] Equivalently, the external force is \\(mg\\) upward while the displacement is downward, so the two are antiparallel and \\(W_{ext}=-mgh=-640\\ \\text{J}\\).",
+    "21": "The velocity is constant, so the porter's upward force equals the weight: \\(F = mg = 80 \\times 9.8 = 784\\ \\mathrm{N}\\).\n\nThe suitcase moves down by \\(0.8\\ \\mathrm{m}\\) while this force acts up, so the angle between them is \\(180^\\circ\\):\n\\[W = 784 \\times 0.8 \\times \\cos 180^\\circ = -627.2\\ \\mathrm{J}.\\]\nThe answer is option (d).",
     "23": "Let the internal resistance be \\(r\\). With the \\(5\\ \\Omega\\) resistor the current is \\(I_{1}=\\frac{1.25}{5}=0.25\\ \\text{A}\\), so \\(E=1.25+0.25r\\). With the \\(2\\ \\Omega\\) resistor the current is \\(I_{2}=\\frac{1}{2}=0.5\\ \\text{A}\\), so \\(E=1+0.5r\\). Equating the two expressions, \\[1.25+0.25r=1+0.5r\\Rightarrow0.25=0.25r\\Rightarrow r=1\\ \\Omega.\\] Hence \\(E=1.25+0.25(1)=1.5\\ \\text{V}\\), and from \\(E=\\frac{x}{10}\\), \\[x=10E=15.\\]",
     "24": "Dissolution of a gas in water is exothermic, so by Le Chatelier's principle raising the temperature drives the dissolved gas back out — gas solubility falls as temperature rises. Of the four choices, water at \\(4^{\\circ}C\\) is the coldest, so it holds the most dissolved oxygen; water at \\(80^{\\circ}C\\) holds much less and boiling water has expelled essentially all of it. Polluted water is oxygen-depleted because decomposing organic matter consumes it (high BOD). Hence the correct option is (B).",
     "25": "Count the electron domains (bond pairs plus lone pairs) on each central atom. \\(SF_{4}\\) has 4 bond pairs and 1 lone pair, i.e. 5 domains, so it is \\(sp^{3}d\\), matching (B). \\(IF_{5}\\) has 5 bond pairs and 1 lone pair, i.e. 6 domains, so it is \\(sp^{3}d^{2}\\), matching (A). \\(NO_{2}^{+}\\) is isoelectronic with \\(CO_{2}\\), linear with only 2 domains, so it is \\(sp\\), matching (D), while \\(NH_{4}^{+}\\) has 4 bond pairs and no lone pair, so it is \\(sp^{3}\\), matching (C). The pairing I-(B), II-(A), III-(D), IV-(C) is choice (A).",
@@ -350,7 +350,7 @@
     "34": "Down group 15 the \\(E-H\\) bond becomes longer and weaker as the central atom grows larger, so the hydrides become progressively less stable and more easily give up hydrogen. Reducing character therefore increases in the order \\(NH_{3} < PH_{3} < AsH_{3} < SbH_{3} < BiH_{3}\\). \\(BiH_{3}\\) is the least stable and the strongest reducing agent of the set. Hence the correct option is (C).",
     "35": "In \\(\\left[Co\\left(NH_{3}\\right)_{6}\\right]Cl_{2}\\) the metal is \\(Co^{2+}\\), a \\(d^{7}\\) ion. For \\(Co(II)\\), ammonia gives \\(\\Delta_{o}\\) of only about \\(10{,}000\\ cm^{-1}\\), well below the pairing energy of roughly \\(21{,}000\\ cm^{-1}\\), so the complex is high spin (outer-orbital, \\(sp^{3}d^{2}\\)) with configuration \\(t_{2g}^{5}e_{g}^{2}\\) and 3 unpaired electrons. In \\(\\left[Co\\left(NH_{3}\\right)_{6}\\right]Cl_{3}\\) the metal is \\(Co^{3+}\\), a \\(d^{6}\\) ion for which \\(\\Delta_{o}\\) with ammonia exceeds the pairing energy, giving the low-spin inner-orbital \\(d^{2}sp^{3}\\) arrangement \\(t_{2g}^{6}e_{g}^{0}\\) with 0 unpaired electrons and a diamagnetic complex. The counts are therefore 3 and 0, which is option (A).",
     "36": "The scheme converts benzenediazonium chloride to benzene and then benzene to ethylbenzene. Step A is the removal of the diazonium group by reduction, for which hypophosphorous acid \\(H_{3}PO_{2}\\) in water is the standard reagent: \\(C_{6}H_{5}N_{2}^{+}Cl^{-} + H_{3}PO_{2} + H_{2}O \\rightarrow C_{6}H_{6} + N_{2} + H_{3}PO_{3} + HCl\\). Step B attaches an ethyl group to the ring, which is a Friedel-Crafts alkylation using \\(C_{2}H_{5}Cl\\) with anhydrous \\(AlCl_{3}\\). Only one choice pairs these two reagents correctly, so the correct option is (A).",
-    "37": "Both properties here need partly filled \\(d\\) orbitals. \\(Mn^{7+}\\) is \\(d^{0}\\): it has no unpaired electrons, so it is diamagnetic, and the intense colour of \\(MnO_{4}^{-}\\) arises from charge transfer rather than \\(d-d\\) transitions. \\(Mn^{2+}\\) is \\(d^{5}\\) with 5 unpaired electrons and \\(Cu^{2+}\\) is \\(d^{9}\\) with 1 unpaired electron, so both are paramagnetic and both are coloured through \\(d-d\\) transitions. Any pair containing \\(Mn^{7+}\\) therefore fails, leaving \\(Mn^{2+}, Cu^{2+}\\) — option (B).",
+    "37": "An ion is paramagnetic when it has unpaired electrons, and coloured by \\(d-d\\) transitions when its \\(d\\) orbitals are partly filled. So an ion that is \\(d^{0}\\) or \\(d^{10}\\) fails.\n\nOption (a) has \\(\\mathrm{Zn^{2+}}\\), which is \\(d^{10}\\). In option (b), \\(\\mathrm{Sc^{3+}}\\), \\(\\mathrm{V^{5+}}\\) and \\(\\mathrm{Ti^{4+}}\\) are all \\(d^{0}\\). Option (c) has \\(\\mathrm{Mn^{7+}}\\) (\\(d^{0}\\)) and \\(\\mathrm{Hg^{2+}}\\) (\\(d^{10}\\)).\n\nIn option (d), \\(\\mathrm{Cu^{2+}}\\) is \\(3d^{9}\\) with 1 unpaired electron, \\(\\mathrm{Cr^{3+}}\\) is \\(3d^{3}\\) with 3, and \\(\\mathrm{Sc^{+}}\\) is \\(3d^{1}4s^{1}\\) with 2. All are paramagnetic and coloured, so the answer is option (d).",
     "38": "Diborane is prepared in the laboratory by oxidising sodium borohydride with iodine, \\(2NaBH_{4} + I_{2} \\rightarrow B_{2}H_{6} + 2NaI + H_{2}\\), so statement (a) is correct. The molecule is not planar: the four terminal \\(B-H\\) bonds lie in one plane while the two bridging hydrogens sit above and below it, and each boron is \\(sp^{3}\\) hybridised, not \\(sp^{2}\\), so (b) and (c) fail. The two \\(B-H-B\\) bridges are three-centre two-electron (banana) bonds, and there are two of them, not one three-centre three-electron bond, so (d) fails as well. Hence the correct option is (A).",
     "39": "Friedel-Crafts reactions need the Lewis acid \\(AlCl_{3}\\) to generate the electrophile. Aniline has a lone pair on nitrogen that coordinates to \\(AlCl_{3}\\), forming an acid-base adduct in which the nitrogen carries a positive charge; that positively charged group is strongly deactivating and withdraws electron density from the ring, so the ring no longer reacts with the electrophile. Benzene, toluene and ethylbenzene have no such basic site and all undergo Friedel-Crafts alkylation or acylation normally. Hence the correct option is (B).",
     "41": "Molarity is moles of solute per litre of solution. The molar mass of glucose \\(C_{6}H_{12}O_{6}\\) is \\(6(12) + 12(1) + 6(16) = 180\\ g\\ mol^{-1}\\). One litre of blood contains \\(0.72\\ g\\), which is \\(0.72/180 = 4 \\times 10^{-3}\\) mol. The molarity is therefore \\(4 \\times 10^{-3}\\ M\\), i.e. \\(0.004\\ M\\).",
@@ -364,7 +364,7 @@
     "49": "\\(A\\) swaps indices \\(1,2\\), so \\(AB\\) swaps rows \\(1,2\\) of \\(B\\) while \\(BA\\) swaps columns \\(1,2\\). Equating forces \\(b_{11}=b_{22},\\ b_{12}=b_{21},\\ b_{13}=b_{23},\\ b_{31}=b_{32}\\), with \\(b_{33}\\) free: \\(5\\) independent entries, each from \\(\\{1,2,3,4,5\\}\\), giving \\(5^5=3125\\).",
     "52": "Reading the linear terms as \\(-108x+120y\\), divide by \\(36\\): centre \\(\\big(\\tfrac32,-\\tfrac53\\big)\\) and \\(r^2=\\tfrac{9}{4}+\\tfrac{25}{9}-\\tfrac{C}{36}=\\frac{181-C}{36}\\). Not meeting either axis needs \\(0<r<\\min(\\tfrac53,\\tfrac32)=\\tfrac32\\), i.e. \\(0<\\frac{181-C}{36}<\\tfrac94\\Rightarrow 100<C<181\\). So \\(C\\in(100,181)\\).",
     "53": "An onto \\(f:A\\to A\\) on a finite set is a bijection. Three distinct values summing to \\(3\\) must be \\(\\{0,1,2\\}\\), assigned to positions \\(1,2,3\\) in \\(3!=6\\) ways; the remaining \\(7\\) positions map bijectively to the remaining \\(7\\) values in \\(7!=5040\\) ways. Total \\(6\\cdot5040=30240\\).",
-    "54": "The line \\(y=-2x+k\\) is tangent to \\(\\frac{x^2}{3}-\\frac{y^2}{3}=1\\) when \\(k^2=a^2m^2-b^2=12-3=9\\Rightarrow k=\\pm3\\). Tangency to \\(y^2=\\alpha x\\): substituting gives \\(2y^2+\\alpha y-\\alpha k=0\\) with discriminant \\(0\\Rightarrow \\alpha=-8k\\). Taking \\(k=3\\), \\(\\alpha=-24\\).",
+    "54": "The line \\(y=-2x+k\\) is tangent to \\(\\frac{x^2}{3}-\\frac{y^2}{3}=1\\) when \\(k^2=a^2m^2-b^2=12-3=9\\). Since \\(k>0\\), \\(k=3\\).\n\nTangency to \\(y^2=\\alpha x\\): putting \\(x=\\frac{k-y}{2}\\) gives \\(2y^2+\\alpha y-\\alpha k=0\\). Its discriminant must be \\(0\\), so \\(\\alpha^2+8\\alpha k=0\\) and \\(\\alpha=-8k=-24\\). The answer is option (a).",
     "56": "For a die value \\(r\\), \\(\\omega^{r}\\) depends on \\(r\\bmod 3\\); each residue \\(0,1,2\\) occurs for two faces, probability \\(\\tfrac13\\) each. Since \\(1+\\omega+\\omega^2=0\\), the sum is \\(0\\) iff the three residues are a permutation of \\(\\{0,1,2\\}\\): probability \\(3!\\left(\\tfrac13\\right)^3=\\frac{6}{27}=\\frac29\\).",
     "57": "Solve \\((|x|-3)|x+4|=6\\). For \\(x\\ge0\\): \\(x^2+x-18=0\\Rightarrow x=\\frac{-1+\\sqrt{73}}{2}\\) (one root). For \\(-4\\le x<0\\): \\(x^2+7x+18=0\\) has negative discriminant (none). For \\(x<-4\\): \\(x^2+7x+6=0\\Rightarrow x=-1,-6\\), only \\(x=-6\\) valid. Total \\(2\\) solutions.",
     "59": "The exponent is \\(\\frac{x}{\\pi}-\\big[\\frac{x}{\\pi}\\big]\\), so on \\([n\\pi,(n+1)\\pi)\\) with \\(x=n\\pi+t\\) the integrand is \\(\\sin^2 t\\,e^{-t/\\pi}\\), the same on all \\(100\\) intervals. With \\(J=\\int_0^{\\pi}e^{-t/\\pi}\\sin^2 t\\,dt=\\frac{2\\pi^3(1-e^{-1})}{1+4\\pi^2}\\), summing \\(100\\) copies gives \\(I=\\frac{200(1-e^{-1})\\pi^3}{1+4\\pi^2}\\), so \\(\\alpha=200(1-e^{-1})\\)."
@@ -409,6 +409,24 @@
     "38": {
       "A": "Diborane is obtained by \\({NaBH}_{4} + I_{2}\\)",
       "C": "Boron atoms are \\({sp}^{2}\\) hybridised"
+    },
+    "54": {
+      "A": "\\(-24\\)",
+      "B": "\\(24\\)",
+      "C": "\\(-12\\)",
+      "D": "\\(12\\)"
+    },
+    "37": {
+      "A": "\\({Cu}^{2 +},{Zn}^{2 +},{Mn}^{4 +}\\)",
+      "B": "\\({Sc}^{3 +},V^{5 +},{Ti}^{4 +}\\)",
+      "C": "\\({Ni}^{2 +},{Mn}^{7 +},{Hg}^{2 +}\\)",
+      "D": "\\({Cu}^{2 +},{Cr}^{3 +},{Sc}^{+}\\)"
+    },
+    "21": {
+      "A": "\\(784.0\\text{ }J\\)",
+      "B": "\\(- 62700.0\\text{ }J\\)",
+      "C": "\\(627.2\\text{ }J\\)",
+      "D": "\\(- 627.2\\text{ }J\\)"
     }
   },
   "stemOverrides": {
@@ -422,7 +440,7 @@
     "25": "Match the following.\n\n| Compound | Hybridisation |\n|---|---|\n| I. \\(SF_{4}\\) | (A) \\(sp^{3}d^{2}\\) |\n| II. \\(IF_{5}\\) | (B) \\(sp^{3}d\\) |\n| III. \\(NO_{2}^{+}\\) | (C) \\(sp^{3}\\) |\n| IV. \\(NH_{4}^{+}\\) | (D) \\(sp\\) |\n|  | (E) \\(sp^{3}d^{3}\\) |",
     "31": "Which of the following \\(0.06M\\) solution has the lowest freezing point?",
     "35": "Total number of unpaired electrons in \\(\\left\\lbrack Co\\left( NH_{3} \\right)_{6} \\right\\rbrack Cl_{2}\\) and \\(\\left\\lbrack Co\\left( NH_{3} \\right)_{6} \\right\\rbrack Cl_{3}\\), respectively, are",
-    "37": "Which of the following pairs of ions is paramagnetic as well as coloured?",
+    "37": "The set having ions which are coloured and paramagnetic both is:",
     "41": "If concentration of glucose \\(\\left( C_{6}H_{12}O_{6} \\right)\\) in blood is \\(0.72\\text{ }g/L\\). Its molarity is:",
     "43": "For \\(N_{2}O_{4}(g)\\rightleftharpoons 2NO_{2}(g)\\), \\(K_{P}= 476\\). Find \\(K_{C}\\) at \\(288\\text{ }K\\). (Nearest integer)",
     "44": "The number of solutions of \\(\\sin^{7}x+\\cos^{7}x= 1,x\\in \\lbrack 0,4\\pi\\rbrack\\), is",
@@ -432,6 +450,8 @@
     "53": "Let \\(A=\\{0,1,2,3,\\ldots,9\\}\\). The number of bijective functions \\(f:A\\rightarrow A\\) satisfying \\(f(1)+f(2)+f(3)=3\\) is",
     "56": "Let \\(\\omega\\) be a non-real cube root of unity. Three dice are thrown and \\(r_{1},r_{2},r_{3}\\) are the numbers obtained. Then the probability that \\(\\omega^{r_{1}}+\\omega^{r_{2}}+\\omega^{r_{3}}= 0\\) is",
     "57": "The number of elements in the set \\(\\{x\\in R:(|x| - 3)|x+ 4| = 6\\}\\) is equal to",
-    "59": "\\(\\int_{0}^{100\\pi} \\frac{\\sin^{2}x}{e^{\\left( \\frac{x}{\\pi}-\\left\\lbrack \\frac{x}{\\pi} \\right\\rbrack \\right)}}dx=\\frac{\\alpha\\pi^{3}}{1 + 4\\pi^{2}},\\alpha\\in R\\), where \\(\\lbrack x\\rbrack\\) is the greatest integer function, then \\(\\alpha\\) is"
+    "59": "\\(\\int_{0}^{100\\pi} \\frac{\\sin^{2}x}{e^{\\left( \\frac{x}{\\pi}-\\left\\lbrack \\frac{x}{\\pi} \\right\\rbrack \\right)}}dx=\\frac{\\alpha\\pi^{3}}{1 + 4\\pi^{2}},\\alpha\\in R\\), where \\(\\lbrack x\\rbrack\\) is the greatest integer function, then \\(\\alpha\\) is",
+    "54": "Let a line \\(L:2x + y = k,\\ k > 0\\) be a tangent to the hyperbola \\(x^{2} - y^{2} = 3\\). If \\(L\\) is also a tangent to the parabola \\(y^{2} = \\alpha x\\), then \\(\\alpha\\) is equal to:",
+    "21": "A porter lifts a suitcase of mass \\(80\\text{ }kg\\) and at the destination lowers it down by a distance of \\(80\\text{ }cm\\) with a constant velocity. Calculate the work done by the porter in lowering the suitcase. (take \\(g = 9.8\\text{ }{ms}^{- 2}\\))"
   }
 }
