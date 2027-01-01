@@ -8640,6 +8640,7 @@ export type Database = {
           reason: string | null
           ref: string
           seconds: number | null
+          step: number | null
           user_id: string
         }
         ComputedFields: never
@@ -8654,6 +8655,7 @@ export type Database = {
           reason?: string | null
           ref: string
           seconds?: number | null
+          step?: number | null
           user_id: string
         }
         Update: {
@@ -8667,6 +8669,7 @@ export type Database = {
           reason?: string | null
           ref?: string
           seconds?: number | null
+          step?: number | null
           user_id?: string
         }
         Relationships: [
@@ -8741,6 +8744,7 @@ export type Database = {
           active: boolean
           created_at: string
           exam_id: string
+          live: boolean
           subjects: string[]
           user_id: string
         }
@@ -8749,6 +8753,7 @@ export type Database = {
           active?: boolean
           created_at?: string
           exam_id: string
+          live?: boolean
           subjects: string[]
           user_id: string
         }
@@ -8756,6 +8761,7 @@ export type Database = {
           active?: boolean
           created_at?: string
           exam_id?: string
+          live?: boolean
           subjects?: string[]
           user_id?: string
         }
@@ -8765,6 +8771,78 @@ export type Database = {
             columns: ["exam_id"]
             isOneToOne: false
             referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_plus_turns: {
+        Row: {
+          created_at: string
+          error: string | null
+          held: string | null
+          id: string
+          lesson_id: string
+          model: string | null
+          moment: string
+          n: number
+          photo: boolean
+          photo_deleted_at: string | null
+          ref: string | null
+          reply: Json | null
+          said: string | null
+          status: string
+          storage_path: string | null
+          tokens_in: number
+          tokens_out: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          error?: string | null
+          held?: string | null
+          id: string
+          lesson_id: string
+          model?: string | null
+          moment: string
+          n: number
+          photo?: boolean
+          photo_deleted_at?: string | null
+          ref?: string | null
+          reply?: Json | null
+          said?: string | null
+          status?: string
+          storage_path?: string | null
+          tokens_in?: number
+          tokens_out?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          held?: string | null
+          id?: string
+          lesson_id?: string
+          model?: string | null
+          moment?: string
+          n?: number
+          photo?: boolean
+          photo_deleted_at?: string | null
+          ref?: string | null
+          reply?: Json | null
+          said?: string | null
+          status?: string
+          storage_path?: string | null
+          tokens_in?: number
+          tokens_out?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "v_plus_turns_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "v_plus_lessons"
             referencedColumns: ["id"]
           },
         ]
@@ -9581,6 +9659,10 @@ export type Database = {
         Returns: {
           question_id: string
         }[]
+      }
+      get_v_plus_usage: {
+        Args: { p_day: string; p_month: string; p_user: string }
+        Returns: Json
       }
       grant_creator_pass: {
         Args: { p_by: string; p_user: string }
