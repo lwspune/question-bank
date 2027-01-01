@@ -422,7 +422,7 @@ const CHUNK_0: NotesChapterMeta[] = [
     "formulaCounts": {
       "formulas": 16,
       "tables": 0,
-      "traps": 13
+      "traps": 14
     }
   },
   {
