@@ -125,6 +125,84 @@ export type PaperSpec = {
 };
 
 export const PAPERS: Record<string, PaperSpec> = {
+  // --- Tracker paper: Maths Straight Line Test (LWS Pune, sat 2026-12-30) -----
+  // Named for straight lines but it covers several chapters. A teacher-made paper, all
+  // 50 found in the NDA bank (existingId), so nothing new is committed. Passage pairs
+  // are printed apart (Q1/Q10, Q2/Q40, Q6/Q8); each record carries its own passage.
+  "tracker-maths-straight-line-dec2026": {
+    slug: "tracker-maths-straight-line-dec2026",
+    title: "Maths Straight Line Test (30 Dec 2026)",
+    recordsFile: "tracker-maths-straight-line-dec2026.records.json",
+    outName: "Tags_Maths_Straight_Line_Test_Dec2026",
+    sourceFile: "tracker:exam_1798639217462",
+    subjectName: "Mathematics",
+    chapters: {
+      "Lines": [
+        "Angle Between Lines, Parallelism, and Perpendicularity",
+        "Distance, Section, and Locus",
+        "Equation, Slope, and Family of Lines",
+        "Triangles, Quadrilaterals, and Polygons",
+      ],
+      "Matrices & Determinants": [
+        "Cofactors, Adjoint, and Inverse",
+        "Determinant Properties, Operations, and Sums",
+        "Linear Systems — Consistency, Cramer's Rule, Solution Space",
+        "Matrix Operations, Polynomials, and Equations",
+        "Special Determinants — Trig, Complex, Roots of Unity, Polynomial",
+        "Special Matrices — Skew-Symmetric, Diagonal, Idempotent, Orthogonal, Rotation",
+      ],
+      "Complex Numbers": [
+        "Modulus, Argument, and Conjugate",
+      ],
+      "Sequence & Series": [
+        "Arithmetic Progressions",
+        "Geometric Progressions",
+        "Harmonic Progressions and the Three Means",
+        "Interrelating AP, GP and HP",
+      ],
+      "Probability": [
+        "Probability via Counting",
+      ],
+      "Logarithms": [
+        "Logarithm Identities, Change of Base, and Sums",
+      ],
+    },
+    pyqNote: "LWS Pune class test, Maths Straight Line Test, 30 Dec 2026",
+    examName: "NDA",
+    section: { key: "maths", label: "Maths" },
+    bankAdd: true,
+    trackerExamId: "exam_1798639217462",
+  },
+
+  // --- Tracker paper: Chemistry Redox Test (LWS Pune, sat 2026-12-28) ---------
+  // The first paper through scripts/tracker-qp. It is itself a PYQ Vault download, so
+  // all 25 are existing bank rows (existingId) and nothing new is committed. Q11-25 are
+  // MHT-CET rows ("Redox Reactions"): their records name the nearest NDA chapter, since
+  // this is an NDA paper, but the tags sent carry the bank row's own chapter.
+  "tracker-chem-redox-dec2026": {
+    slug: "tracker-chem-redox-dec2026",
+    title: "Chemistry Redox Test (28 Dec 2026)",
+    recordsFile: "tracker-chem-redox-dec2026.records.json",
+    outName: "Tags_Chemistry_Redox_Test_Dec2026",
+    sourceFile: "tracker:exam_1798531910639",
+    subjectName: "Chemistry",
+    chapters: {
+      "Chemical Bonding": ["Ionic and Covalent Bonding"],
+      "Matter and Its States": ["Colloids and Suspensions"],
+      "Metals and Non-Metals": [
+        "Alloys and Their Composition",
+        "Corrosion and Its Prevention",
+        "Reactivity Series and Reactions with Water",
+      ],
+      "Chemical Reactions": ["Redox: Oxidation, Reduction and Reducing Agents"],
+    },
+    pyqNote: "LWS Pune class test, Chemistry Redox Test, 28 Dec 2026",
+    examName: "NDA",
+    section: { key: "chemistry", label: "Chemistry" },
+    bankAdd: true,
+    trackerExamId: "exam_1798531910639",
+  },
+
   // --- JEE Mains: Allen "Compound Angles" module exercise ---------------------
   // A Nurture-course module exercise set, NOT a single printed test: six independently
   // numbered exercises. Only the four that the bank can represent as single-correct
