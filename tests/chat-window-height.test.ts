@@ -23,7 +23,7 @@ const launcher = readFileSync(join(process.cwd(), "src/components/chat/VLauncher
 describe("V's window from sm up", () => {
   it("is found", () => {
     expect(windowClass).toContain("sm:w-[30rem]");
-    expect(widget).toMatch(/role="dialog"[^]*?className=\{V_WINDOW\}/);
+    expect(widget).toMatch(/role="dialog"[^]*?className=\{lessonAt \? `\$\{V_WINDOW\} \$\{V_WINDOW_DOCKED\}` : V_WINDOW\}/);
   });
 
   it("runs from 1rem below the top to 1rem above the bottom", () => {
@@ -37,6 +37,12 @@ describe("V's window from sm up", () => {
     expect(windowClass).not.toMatch(/sm:h-\[40rem\]/);
     expect(windowClass).not.toMatch(/sm:max-h-/);
     expect(windowClass).not.toMatch(/\bsm:static\b/);
+  });
+
+  it("is docked beside a Study with V lesson only from lg up (2027-01-01)", () => {
+    const docked = styles.match(/export const V_WINDOW_DOCKED = "([^"]+)"/)?.[1] ?? "";
+    expect(docked).toContain("lg:right-0");
+    for (const c of docked.split(" ")) expect(c).toMatch(/^lg:/);
   });
 
   it("keeps the phone's full-screen window", () => {
@@ -54,6 +60,7 @@ describe("the launcher while V is open", () => {
   it("takes focus back after V closes, once it is shown again", () => {
     const close = widget.match(/function close\(\) \{([^]*?)\n {2}\}/)?.[1] ?? "";
     expect(close).not.toContain("launcherRef.current?.focus()");
-    expect(widget).toMatch(/if \(!open && wasOpen\.current\) launcherRef\.current\?\.focus\(\)/);
+    // Over a Study with V lesson there is no button, so the lesson's top bar takes it.
+    expect(widget).toMatch(/if \(!open && wasOpen\.current\) \(launcherRef\.current \?\? document\.getElementById\("study-top"\)\)\?\.focus\(/);
   });
 });
