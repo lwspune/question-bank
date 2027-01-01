@@ -8628,6 +8628,28 @@ export type Database = {
           },
         ]
       }
+      v_plus_choices: {
+        Row: {
+          choice: string
+          created_at: string
+          idea: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          choice: string
+          created_at?: string
+          idea: string
+          user_id: string
+        }
+        Update: {
+          choice?: string
+          created_at?: string
+          idea?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       v_plus_events: {
         Row: {
           correct: boolean | null
@@ -8684,6 +8706,7 @@ export type Database = {
       }
       v_plus_lessons: {
         Row: {
+          asked: boolean
           chapter_id: string
           checks: NonNullable<Json>
           dropped_at: string | null
@@ -8691,6 +8714,7 @@ export type Database = {
           gap: string | null
           id: string
           idea: string
+          paused_at: string | null
           planned_at: string | null
           questions: string[]
           recall: NonNullable<Json>
@@ -8700,6 +8724,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          asked?: boolean
           chapter_id: string
           checks?: NonNullable<Json>
           dropped_at?: string | null
@@ -8707,6 +8732,7 @@ export type Database = {
           gap?: string | null
           id?: string
           idea: string
+          paused_at?: string | null
           planned_at?: string | null
           questions?: string[]
           recall?: NonNullable<Json>
@@ -8715,6 +8741,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          asked?: boolean
           chapter_id?: string
           checks?: NonNullable<Json>
           dropped_at?: string | null
@@ -8722,6 +8749,7 @@ export type Database = {
           gap?: string | null
           id?: string
           idea?: string
+          paused_at?: string | null
           planned_at?: string | null
           questions?: string[]
           recall?: NonNullable<Json>
@@ -8745,6 +8773,7 @@ export type Database = {
           created_at: string
           days: number | null
           exam_id: string
+          in_v: boolean
           live: boolean
           subjects: string[]
           user_id: string
@@ -8755,6 +8784,7 @@ export type Database = {
           created_at?: string
           days?: number | null
           exam_id: string
+          in_v?: boolean
           live?: boolean
           subjects: string[]
           user_id: string
@@ -8764,6 +8794,7 @@ export type Database = {
           created_at?: string
           days?: number | null
           exam_id?: string
+          in_v?: boolean
           live?: boolean
           subjects?: string[]
           user_id?: string
