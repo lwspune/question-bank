@@ -47,10 +47,19 @@ export function worth(c: IdeaCard): number {
 const day = (at: string | Date) => istDayKey(new Date(at));
 const oldestFirst = (a: IdeaCard, b: IdeaCard) => Date.parse(a.lastAt ?? "1970-01-01") - Date.parse(b.lastAt ?? "1970-01-01") || (a.idea < b.idea ? -1 : 1);
 
-export function pickIdea(cards: readonly IdeaCard[], now: Date): IdeaCard | null {
-  const open = cards.filter((c) => worth(c) > 0 && c.freshLeft >= FRESH_MIN && !(c.taughtAt && day(c.taughtAt) === day(now)));
-  return open.sort((a, b) => worth(b) - worth(a) || oldestFirst(a, b))[0] ?? null;
+/**
+ * Every idea a lesson could be on, the one to take first at the top. One
+ * taught and then answered right is not taught again: it comes back as a
+ * question (dueBack). `revise`: the last weeks, when nothing new is opened
+ * while something begun is not firm.
+ */
+export function openCards(cards: readonly IdeaCard[], now: Date, revise = false): IdeaCard[] {
+  const open = cards.filter((c) => worth(c) > 0 && c.freshLeft >= FRESH_MIN && !(c.taughtAt && (day(c.taughtAt) === day(now) || (c.state === "shaky" && c.lastRight))));
+  const begun = revise ? open.filter((c) => c.state !== "unseen") : [];
+  return (begun.length > 0 ? begun : open).sort((a, b) => worth(b) - worth(a) || oldestFirst(a, b));
 }
+
+export const pickIdea = (cards: readonly IdeaCard[], now: Date, revise = false): IdeaCard | null => openCards(cards, now, revise)[0] ?? null;
 
 /** Asked first in a lesson: did it stay? */
 export function dueBack(cards: readonly IdeaCard[], now: Date): IdeaCard[] {

@@ -28,7 +28,7 @@ vi.mock("@/lib/plus/teach", async () => {
 import { POST } from "@/app/api/plus/route";
 import { POST as TALK } from "@/app/api/plus/talk/route";
 import { talkState } from "@/lib/plus/talk";
-import { lessonNow, loadBelief, loadCatalog, loadLastLessons, loadMember, loadOpenLesson, type Member } from "@/lib/plus/query";
+import { lessonNow, loadBelief, loadCatalog, loadLastLessons, loadMember, loadOpenLesson, loadPast, type Member } from "@/lib/plus/query";
 import { lessonEnd } from "@/lib/plus/session";
 import { getTeaching } from "@/lib/plus/teach";
 import { teachAt } from "@/lib/plus/teach/core";
@@ -71,7 +71,7 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const ch = await admin.from("chapters").insert({ subject_id: subject.data!.id, name: `Plus ${STAMP}` }).select("id").single();
     if (ch.error) throw new Error(ch.error.message);
     chapterId = ch.data.id as string;
-    member = { userId: session.user.id, examId: exam.data!.id as string, subjects: ["Mathematics"], live: false };
+    member = { userId: session.user.id, examId: exam.data!.id as string, exam: "NDA", days: null, subjects: ["Mathematics"], live: false };
     const must = async (p: PromiseLike<{ error: { message: string } | null }>) => {
       const { error } = await p;
       if (error) throw new Error(error.message);
@@ -260,6 +260,16 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     expect(base.reading.state).toBe("shaky");
     expect(base.card.taughtAt).not.toBeNull();
   }, 90_000);
+
+  it("keeps the days a week they can study, and remembers the lesson just had", async () => {
+    expect((await loadMember(admin, member.userId))!).toMatchObject({ exam: "NDA", days: null });
+    for (const days of [0, 8, 2.5]) expect((await post({ action: "days", days })).status).toBe(400);
+    expect((await post({ action: "days", days: 4 })).status).toBe(200);
+    expect((await loadMember(admin, member.userId))!.days).toBe(4);
+    const [past] = await loadPast(admin, await loadLastLessons(admin, member.userId, 5));
+    expect(past.events.length).toBeGreaterThan(0);
+    expect(["Ask one?", "Ask two?", null]).toContain(past.tripped);
+  });
 
   it("asks for what the lesson worked on first on the next day", async () => {
     // Move the lesson and its answers back a day.

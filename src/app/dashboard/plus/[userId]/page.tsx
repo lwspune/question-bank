@@ -66,7 +66,7 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
           <BackToDashboard />
           <h1 className="text-xl font-semibold">What V+ believes: {(u?.user_metadata?.full_name as string | undefined) ?? u?.email ?? userId}</h1>
           <p className="text-sm text-muted-foreground">
-            {member.subjects.join(", ")}. {STATES.map((s) => `${STATE_LABEL[s]} ${met.filter((r) => r.reading.state === s).length}`).join(" · ")} · Not tried {rows.length - met.length}
+            {member.subjects.join(", ")}. {member.days === null ? "Days a week not asked yet" : `${member.days} ${member.days === 1 ? "day" : "days"} a week`}. {STATES.map((s) => `${STATE_LABEL[s]} ${met.filter((r) => r.reading.state === s).length}`).join(" · ")} · Not tried {rows.length - met.length}
           </p>
         </div>
 

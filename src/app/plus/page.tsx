@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
@@ -11,19 +10,22 @@ import { getSessionUser } from "@/lib/auth";
 import { getIdeaNote } from "@/lib/basics/checkService";
 import { serveThese } from "@/lib/drill/service";
 import type { IdeaState } from "@/lib/plus/ideas";
-import { lessonNow, loadEvents, loadLastLessons, loadMember, loadOpenLesson, todayOf, type IdeaRow, type Member, type PlusNow } from "@/lib/plus/query";
+import { memoryLines, recallLine } from "@/lib/plus/memory";
+import { planLines, planTo, revising } from "@/lib/plus/plan";
+import { lessonNow, loadEvents, loadLastLessons, loadMember, loadOpenLesson, loadPast, todayOf, type Member, type PlusNow } from "@/lib/plus/query";
 import { nameOf } from "@/lib/plus/names";
-import { catalogCached, getBelief } from "@/lib/plus/service";
+import { catalogCached, examOnFor, getBelief } from "@/lib/plus/service";
 import { CHECKS, lessonEnd, questionStep, type PlusLesson } from "@/lib/plus/session";
 import { talkState } from "@/lib/plus/talk";
 import { getTeaching } from "@/lib/plus/teach";
 import { tapsOn } from "@/lib/plus/teach/core";
-import { PLUS_PATH, STATE_LABEL, marksLine, minutesFor, todayLine } from "@/lib/plus/words";
+import { PLAN_PATH, PLUS_PATH, STATE_LABEL, marksLine, minutesFor, todayLine } from "@/lib/plus/words";
 import { isIntlHost } from "@/lib/sites/intl";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { CheckPart, FromTop, QuestionPart, StartButton, TaughtPart, TeachPart } from "./parts";
+import Frame from "./Frame";
+import { CheckPart, DaysPart, QuestionPart, StartButton, TaughtPart, TeachPart } from "./parts";
 
 /**
  * `/plus` (0402, lib/plus): V+, a full-screen tutor for its members alone. With
@@ -38,6 +40,10 @@ export const metadata: Metadata = { title: "V+", robots: { index: false } };
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 /** Hours the end of a lesson can be opened again. */
 const DONE_HOURS = 24;
+/** Far more than one student has before an exam. */
+const LESSONS = 400;
+/** Lessons its memory reads closely. */
+const REMEMBERED = 5;
 
 export default async function PlusPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await props.searchParams;
@@ -59,30 +65,6 @@ export default async function PlusPage(props: { searchParams: Promise<Record<str
     if (last && now.getTime() - Date.parse(last.finishedAt!) < DONE_HOURS * 3_600_000) return endView(member, last);
   }
   return homeView(member, now);
-}
-
-function Frame({ place, at, children }: { place: ReactNode; /** Which step this is: a new one starts at its top. */ at: string; children: ReactNode }) {
-  return (
-    <div className="min-h-dvh">
-      <FromTop key={at} />
-      <header className="sticky top-0 z-10 border-b bg-background">
-        <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-3 px-4 sm:px-6">
-          <p className="flex min-w-0 items-baseline gap-2">
-            <span className="text-lg font-bold tracking-tight">V+</span>
-            <span className="truncate text-sm text-muted-foreground">{place}</span>
-          </p>
-          <Link
-            href="/me"
-            prefetch={false}
-            className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2 text-sm font-semibold text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            Leave
-          </Link>
-        </div>
-      </header>
-      <main className="mx-auto max-w-2xl space-y-4 px-4 pb-24 pt-6 sm:px-6">{children}</main>
-    </div>
-  );
 }
 
 /* --------------------------------------------------------------- the lesson */
@@ -172,15 +154,16 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
   const at = questionStep(step.questionId, events);
   const struck = at.status === "closed" ? [] : at.struck;
   const db = createSupabaseServerClient();
-  const [[question], hint, name, talk] = await Promise.all([
+  const [[question], hint, name, talk, then] = await Promise.all([
     serveThese(db, [step.questionId], now),
     struck.length > 0 ? db.from("questions").select("hint").eq("id", step.questionId).maybeSingle() : null,
     step.step === "recall" ? nameOf(row(step.idea)) : null,
     talkState(createSupabaseAdminClient(), member, lesson.id, "how", step.questionId, now),
+    step.step === "recall" ? lessonOn(member, step.idea) : null,
   ]);
   const line =
     step.step === "recall"
-      ? `Before anything new: did this stay? ${name}.`
+      ? recallLine(name!, then, now)
       : step.at > 0
         ? "Another one you have not seen before."
         : lesson.gap
@@ -210,6 +193,13 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
       )}
     </Frame>
   );
+}
+
+/** The last lesson they had on an idea. */
+async function lessonOn(member: Member, idea: string) {
+  const admin = createSupabaseAdminClient();
+  const last = (await loadLastLessons(admin, member.userId, LESSONS)).find((l) => (l.gap ?? l.idea) === idea);
+  return last ? (await loadPast(admin, [last]))[0] : null;
 }
 
 /* ------------------------------------------------------------------ the end */
@@ -245,36 +235,93 @@ async function endView(member: Member, lesson: PlusLesson) {
 const SHOWN: IdeaState[] = ["knows", "fading", "shaky", "guessed", "missing"];
 
 async function homeView(member: Member, now: Date) {
-  const rows = await getBelief(member, now);
-  const { idea, back } = todayOf(rows, now);
-  if (!idea) {
-    return (
-      <Frame place="Today" at="home">
+  const admin = createSupabaseAdminClient();
+  const [rows, examOn, lessons] = await Promise.all([getBelief(member, now), examOnFor(member, now), loadLastLessons(admin, member.userId, LESSONS)]);
+  const { idea, back } = todayOf(rows, now, revising(examOn, now));
+  const past = await loadPast(admin, lessons.slice(0, REMEMBERED));
+  const plan = member.days === null ? null : planTo({ cards: rows.map((r) => r.card), now, examOn, days: member.days, finished: lessons.map((l) => l.finishedAt!) });
+  const rowOf = (i: string) => rows.find((r) => r.idea === i) ?? { idea: i, name: null };
+  const taught = [...new Set(lessons.map((l) => l.gap ?? l.idea))];
+  const next = (plan?.thisWeek ?? []).filter((c) => c.idea !== idea?.idea).slice(0, 3);
+  const wanted = [...new Set([...(idea ? [idea.idea] : []), ...back.map((b) => b.idea), ...past.slice(0, 1).map((p) => p.lesson.gap ?? p.lesson.idea), ...next.map((c) => c.idea)])];
+  const names = new Map(await Promise.all(wanted.map(async (i) => [i, await nameOf(rowOf(i))] as const)));
+  const name = (i: string) => names.get(i) ?? i;
+  const lines = memoryLines({
+    past,
+    name,
+    now,
+    back: back.map((b) => b.idea),
+    worked: taught.length,
+    yours: rows.filter((r) => r.reading.state === "knows" && taught.includes(r.idea)).length,
+  });
+  const count = (s: IdeaState) => rows.filter((r) => r.reading.state === s).length;
+  return (
+    <Frame place="Today" at="home">
+      {lines.length > 0 && (
+        <VLine>
+          {lines.map((l) => (
+            <div key={l}>
+              <MathText text={l} />
+            </div>
+          ))}
+        </VLine>
+      )}
+      {idea ? (
+        <>
+          <VLine>
+            <p className="text-sm text-muted-foreground">
+              {idea.chapter} · {idea.subject}
+            </p>
+            <h1 className="text-lg font-semibold leading-snug">{name(idea.idea)}</h1>
+            <p>
+              {todayLine(idea.reading.state, idea.reading.lastRight)} {marksLine(idea.card.marks)}
+            </p>
+            {back.length > 0 && <p>First, a quick look at what we did before: {back.map((b) => name(b.idea)).join(", ")}.</p>}
+            <p className="text-sm text-muted-foreground">About {minutesFor({ recall: back.length, checks: CHECKS })} minutes. You can leave at any point and carry on later.</p>
+          </VLine>
+          <div className={CHOICES}>
+            <StartButton />
+          </div>
+        </>
+      ) : (
         <VLine>
           <p>There is nothing I need to take up with you today. Practise as you like, and I will pick up what you miss.</p>
         </VLine>
-      </Frame>
-    );
-  }
-  const [name, ...backNames] = await Promise.all([idea, ...back].map((r) => nameOf(r)));
-  const count = (s: IdeaState) => rows.filter((r) => r.reading.state === s).length;
-  const examples = await nextUp(rows, idea);
-  return (
-    <Frame place="Today" at="home">
-      <VLine>
-        <p className="text-sm text-muted-foreground">
-          {idea.chapter} · {idea.subject}
-        </p>
-        <h1 className="text-lg font-semibold leading-snug">{name}</h1>
-        <p>
-          {todayLine(idea.reading.state, idea.reading.lastRight)} {marksLine(idea.card.marks)}
-        </p>
-        {backNames.length > 0 && <p>First, a quick look at what we did before: {backNames.join(", ")}.</p>}
-        <p className="text-sm text-muted-foreground">About {minutesFor({ recall: back.length, checks: CHECKS })} minutes. You can leave at any point and carry on later.</p>
-      </VLine>
-      <div className={CHOICES}>
-        <StartButton />
-      </div>
+      )}
+
+      <section aria-labelledby="plus-plan" className="border-t pt-6">
+        <h2 id="plus-plan" className="text-base font-semibold">
+          Your plan
+        </h2>
+        {plan ? (
+          <>
+            {planLines(plan).map((l) => (
+              <p key={l} className="mt-1 text-sm text-muted-foreground">
+                {l}
+              </p>
+            ))}
+            {next.length > 0 && (
+              <ul className="mt-3 divide-y rounded-2xl border bg-card px-4">
+                {next.map((c) => (
+                  <li key={c.idea} className="py-3">
+                    <p className="text-sm font-medium">{name(c.idea)}</p>
+                    <p className="text-sm text-muted-foreground">{rows.find((r) => r.card === c)!.chapter}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className={`mt-3 ${CHOICES}`}>
+              <Link href={PLAN_PATH} prefetch={false} className={OUTLINED}>
+                See the whole plan
+              </Link>
+            </div>
+          </>
+        ) : (
+          <div className="mt-2">
+            <DaysPart days={null} />
+          </div>
+        )}
+      </section>
 
       <section aria-labelledby="plus-know" className="border-t pt-6">
         <h2 id="plus-know" className="text-base font-semibold">
@@ -296,37 +343,6 @@ async function homeView(member: Member, now: Date) {
           </div>
         </dl>
       </section>
-
-      {examples.length > 0 && (
-        <section aria-labelledby="plus-next">
-          <h2 id="plus-next" className="text-base font-semibold">
-            After this one
-          </h2>
-          <ul className="mt-3 divide-y rounded-2xl border bg-card px-4">
-            {examples.map((e) => (
-              <li key={e.row.idea} className="py-3">
-                <p className="text-sm font-medium">{e.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {e.row.chapter}. {e.row.reading.why}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </Frame>
   );
-}
-
-/** The next three V+ would take, were today's one done. */
-async function nextUp(rows: IdeaRow[], first: IdeaRow) {
-  const out: IdeaRow[] = [];
-  let left = rows.filter((r) => r !== first);
-  while (out.length < 3) {
-    const next = todayOf(left, new Date()).idea;
-    if (!next) break;
-    out.push(next);
-    left = left.filter((r) => r !== next);
-  }
-  return Promise.all(out.map(async (row) => ({ row, name: await nameOf(row) })));
 }

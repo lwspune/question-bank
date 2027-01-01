@@ -4,6 +4,7 @@ import { moments, type Evidence, type IdeaState } from "./ideas";
 import type { Reason } from "./session";
 
 export const PLUS_PATH = "/plus";
+export const PLAN_PATH = "/plus/plan";
 
 export const STATE_LABEL: Record<IdeaState, string> = {
   knows: "You know it",

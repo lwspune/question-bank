@@ -55,6 +55,17 @@ describe("today's idea", () => {
     expect(picked(card("a", "missing", { taughtAt: "2027-01-01T09:00:00+05:30" }), card("b", "shaky", { marks: 0.1 }))).toBe("b");
   });
 
+  it("does not teach again what was taught and answered right: that comes back as a question", () => {
+    const taught = { taughtAt: "2026-12-30T09:00:00+05:30", lastRight: true, marks: 2 };
+    expect(picked(card("a", "shaky", taught), card("b", "unseen", { marks: 0.1 }))).toBe("b");
+    expect(picked(card("a", "missing", { ...taught, lastRight: false }), card("b", "unseen", { marks: 0.1 }))).toBe("a");
+  });
+
+  it("opens nothing never tried in the last weeks, unless nothing else is left", () => {
+    expect(pickIdea([card("a", "unseen", { marks: 3 }), card("b", "shaky")], NOW, true)?.idea).toBe("b");
+    expect(pickIdea([card("a", "unseen")], NOW, true)?.idea).toBe("a");
+  });
+
   it("breaks a tie by the older answer, then by name, so a reload picks the same", () => {
     expect(picked(card("b", "missing"), card("a", "missing"))).toBe("a");
     expect(picked(card("a", "missing"), card("b", "missing", { lastAt: "2026-11-01T10:00:00+05:30" }))).toBe("b");
