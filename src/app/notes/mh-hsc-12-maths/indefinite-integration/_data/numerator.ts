@@ -44,7 +44,7 @@ export const HSC_MA_II_NUMERATOR_NOTE: SubtopicNote = {
         { prompt: "Evaluate \\(\\int \\dfrac{3x + 1}{x^2 + 1}\\,dx\\).", answer: "\\(\\dfrac{3}{2}\\log(x^2 + 1) + \\tan^{-1} x + c\\)" },
         { prompt: "Evaluate \\(\\int \\dfrac{x}{\\sqrt{x^2 + 4x + 5}}\\,dx\\).", answer: "\\(x = \\dfrac{1}{2}(2x + 4) - 2\\): \\(\\sqrt{x^2 + 4x + 5} - 2\\log\\left|x + 2 + \\sqrt{x^2 + 4x + 5}\\right| + c\\)" },
       ],
-      pyqExampleId: "2a4a58c6-df34-47a0-a5c0-269ce839788d",
+      pyqExampleId: "a6fdd5b5-2cf8-4d41-83d1-b03005332a83",
       traps: [
         {
           title: "Completing the square before splitting",
