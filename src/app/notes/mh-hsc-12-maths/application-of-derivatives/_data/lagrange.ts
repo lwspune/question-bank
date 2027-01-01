@@ -63,8 +63,8 @@ export const HSC_MA_AD_LAGRANGE_NOTE: SubtopicNote = {
       definition:
         "- \\(\\dfrac{f(b) - f(a)}{b - a}\\) is the average rate of change of \\(f\\) over \\([a, b]\\).\n" +
         "- For a displacement \\(s(t)\\), the average velocity over \\([t_1, t_2]\\) equals the velocity \\(s'(c)\\) at some \\(c \\in (t_1, t_2)\\).\n" +
-        "- For a product of several factors, group them in pairs to keep \\(f'(x)\\) short.\n" +
-        "- A cubic equation in \\(c\\): try small whole numbers to find one root, then factorise.",
+        "- For a product of several factors, multiply it out into a polynomial first, then differentiate.\n" +
+        "- The equation in \\(c\\) may have more than one root: keep every root that lies inside the open interval.",
       formula: {
         label: "Average velocity equals velocity at some instant",
         latex: "\\frac{s(t_2) - s(t_1)}{t_2 - t_1} = s'(c), \\qquad t_1 < c < t_2",
@@ -92,12 +92,12 @@ export const HSC_MA_AD_LAGRANGE_NOTE: SubtopicNote = {
       pyqExampleId: "7691775b-bfa9-42de-b5a6-1036a4a61c0f",
       traps: [
         {
-          title: "Expanding a long product term by term",
-          body: "For a product of four factors, pair them so that both pairs share a part, then differentiate. Multiplying everything out invites a slip in a power or a sign.",
+          title: "Using the product rule on three factors",
+          body: "The product rule on \\((x - 1)(x - 2)(x - 3)\\) gives three products to simplify. Multiply out first, \\(x^3 - 6x^2 + 11x - 6\\), and \\(f'(x) = 3x^2 - 12x + 11\\) comes in one line.",
         },
         {
-          title: "Giving up on a cubic in c",
-          body: "Try \\(c = 1, 2, 3, \\ldots\\) in the cubic first. Once one root is found, divide it out and test the quadratic's discriminant for the others.",
+          title: "Giving only one value of c",
+          body: "A quadratic in \\(c\\) gives two roots. Check each against the open interval and write every one that lies inside: the theorem promises at least one \\(c\\), not exactly one.",
         },
       ],
     },

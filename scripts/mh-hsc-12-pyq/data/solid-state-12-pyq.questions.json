@@ -40,7 +40,7 @@
     "options": [
       {
         "label": "A",
-        "text": "\\(\\text{A}\\text{B}_{2}\\)"
+        "text": "\\(\\text{A}\\text{B}_{4}\\)"
       },
       {
         "label": "B",
@@ -56,7 +56,7 @@
       }
     ],
     "answer": "B",
-    "solution": "**(B)** \\(\\text{A}_{3}\\text{B}\\)\n\nThe unit cell is face centred cubic, so it has ions at its eight corners and at the centre of each of its six faces.\n\ni. 'B' ions occupy the 8 corners. Each corner of a cube is shared by 8 neighbouring cubes, so each corner ion contributes \\(\\tfrac{1}{8}\\) to this cell.\n\nNumber of B ions belonging to the unit cell \\(= 8 \\times \\tfrac{1}{8} = 1\\)\n\nii. 'A' ions occupy the centres of the 6 faces. Each face is shared between 2 neighbouring cubes, so each face centre ion contributes \\(\\tfrac{1}{2}\\) to this cell.\n\nNumber of A ions belonging to the unit cell \\(= 6 \\times \\tfrac{1}{2} = 3\\)\n\nThe unit cell therefore contains 3 A ions and 1 B ion, a ratio of \\(3 : 1\\).\n\n\\(\\therefore\\) Formula of the compound \\(= \\text{A}_{3}\\text{B}\\)\n\nWhy the other three fail: \\(\\text{AB}_{3}\\) is what the same count gives if A is taken at the corners and B at the face centres, which reverses the positions the question states; \\(\\text{AB}\\) needs equal numbers of the two ions, as in a caesium chloride type cell with one ion at the corners and the other at the body centre; \\(\\text{A}\\text{B}_{2}\\) needs a \\(1 : 2\\) ratio, which neither the corner count nor the face count of a cube can produce.\n\nCheck: the two counts add to \\(3 + 1 = 4\\) ions per cell, which is the number of lattice points in an fcc cell, so no site has been counted twice or missed.",
+    "solution": "**(B)** \\(\\text{A}_{3}\\text{B}\\)\n\nThe unit cell is face centred cubic, so it has ions at its eight corners and at the centre of each of its six faces.\n\ni. 'B' ions occupy the 8 corners. Each corner of a cube is shared by 8 neighbouring cubes, so each corner ion contributes \\(\\tfrac{1}{8}\\) to this cell.\n\nNumber of B ions belonging to the unit cell \\(= 8 \\times \\tfrac{1}{8} = 1\\)\n\nii. 'A' ions occupy the centres of the 6 faces. Each face is shared between 2 neighbouring cubes, so each face centre ion contributes \\(\\tfrac{1}{2}\\) to this cell.\n\nNumber of A ions belonging to the unit cell \\(= 6 \\times \\tfrac{1}{2} = 3\\)\n\nThe unit cell therefore contains 3 A ions and 1 B ion, a ratio of \\(3 : 1\\).\n\n\\(\\therefore\\) Formula of the compound \\(= \\text{A}_{3}\\text{B}\\)\n\nWhy the other three fail: \\(\\text{AB}_{3}\\) is what the same count gives if A is taken at the corners and B at the face centres, which reverses the positions the question states; \\(\\text{AB}\\) needs equal numbers of the two ions, as in a caesium chloride type cell with one ion at the corners and the other at the body centre; \\(\\text{A}\\text{B}_{4}\\) needs a \\(1 : 4\\) ratio, which neither the corner count nor the face count of a cube can produce.\n\nCheck: the two counts add to \\(3 + 1 = 4\\) ions per cell, which is the number of lattice points in an fcc cell, so no site has been counted twice or missed.",
     "difficulty": "MODERATE"
   },
   {
@@ -94,11 +94,29 @@
     "questionNumber": "Q.1.ix",
     "pyqYear": 2020,
     "pyqMonth": "February",
-    "format": "subjective",
+    "format": "mcq",
     "subtopic": "Cubic System",
-    "stem": "The number of atoms per unit cell of **body centred cubic** is:. \\(a\\) 1 (b) 2 (d) 4 (d) 6",
-    "solution": "A body centred cubic (bcc) unit cell has particles at its eight corners and one particle at the centre of the cube.\n\n**Corner particles.** Each corner of a cube is shared by 8 neighbouring unit cells, so each corner particle contributes \\(\\tfrac{1}{8}\\) to this cell.\n\nContribution from the corners \\(= 8 \\times \\tfrac{1}{8} = 1\\) atom\n\n**Body centre particle.** The particle at the centre of the cube lies wholly inside this cell and is shared with no other cell, so it contributes 1 whole atom.\n\nContribution from the body centre \\(= 1 \\times 1 = 1\\) atom\n\n\\(\\therefore\\) Number of atoms per bcc unit cell \\(= 1 + 1 = 2\\), option (b)\n\nCheck: taking \\(z = 2\\) with the bcc contact condition \\(4r = \\sqrt{3}\\,a\\), that is \\(r = 0.433\\,a\\), the packing efficiency comes out as\n\n\\(\\dfrac{2 \\times \\tfrac{4}{3}\\pi (0.433a)^{3}}{a^{3}} = 0.68\\)\n\nthe 68 % established for the bcc lattice, so the count of 2 atoms per cell is consistent.",
-    "difficulty": "EASY"
+    "stem": "The number of atoms per unit cell of **body centred cubic** is",
+    "solution": "**(B)** \\(2\\)\n\nA body centred cubic (bcc) unit cell has particles at its eight corners and one particle at the centre of the cube.\n\n**Corner particles.** Each corner of a cube is shared by 8 neighbouring unit cells, so each corner particle contributes \\(\\tfrac{1}{8}\\) to this cell.\n\nContribution from the corners \\(= 8 \\times \\tfrac{1}{8} = 1\\) atom\n\n**Body centre particle.** The particle at the centre of the cube lies wholly inside this cell and is shared with no other cell, so it contributes 1 whole atom.\n\nContribution from the body centre \\(= 1 \\times 1 = 1\\) atom\n\n\\(\\therefore\\) Number of atoms per bcc unit cell \\(= 1 + 1 = 2\\), option (B)\n\nCheck: taking \\(z = 2\\) with the bcc contact condition \\(4r = \\sqrt{3}\\,a\\), that is \\(r = 0.433\\,a\\), the packing efficiency comes out as\n\n\\(\\dfrac{2 \\times \\tfrac{4}{3}\\pi (0.433a)^{3}}{a^{3}} = 0.68\\)\n\nthe 68 % established for the bcc lattice, so the count of 2 atoms per cell is consistent.",
+    "difficulty": "EASY",
+    "options": [
+      {
+        "label": "A",
+        "text": "1"
+      },
+      {
+        "label": "B",
+        "text": "2"
+      },
+      {
+        "label": "C",
+        "text": "4"
+      },
+      {
+        "label": "D",
+        "text": "6"
+      }
+    ]
   },
   {
     "ref": "solid-state-12-pyq#15",
@@ -201,7 +219,7 @@
     "options": [
       {
         "label": "A",
-        "text": "1"
+        "text": "2"
       },
       {
         "label": "B",
@@ -217,7 +235,7 @@
       }
     ],
     "answer": "D",
-    "solution": "**(D)** 5\n\nSilicon belongs to group 14 and has four valence electrons. In the silicon crystal all four are used in covalent bonds with its four neighbours, so there is no free electron left to carry a current.\n\nAn n-type semiconductor is obtained by adding to the group 14 element a group 15 element such as P, As, Sb or Bi (§1.9.5), and a group 15 atom has **five** valence electrons. When such an atom takes the place of a silicon atom in the lattice, four of its five valence electrons form the four covalent bonds with the surrounding silicon atoms and the fifth electron is left over. That electron is held in no bond, so it is free to move through the crystal and conduct.\n\nConduction is therefore by extra negative carriers, which is what the n in n-type stands for.\n\n\\(\\therefore\\) The impurity added to silicon must have 5 valence electrons.\n\nWhy the other three fail: an impurity with 3 valence electrons is a group 13 element such as B, Ga or In, which leaves one covalent bond one electron short and creates a hole, giving a p-type semiconductor instead; an impurity with 4 valence electrons brings exactly as many electrons as the silicon atom it replaces, so neither a spare electron nor a hole is produced and the solid remains an intrinsic semiconductor; an impurity with 1 valence electron is an alkali metal, which is not among the dopants used here and cannot take up a four-bonded site in a covalent lattice.",
+    "solution": "**(D)** 5\n\nSilicon belongs to group 14 and has four valence electrons. In the silicon crystal all four are used in covalent bonds with its four neighbours, so there is no free electron left to carry a current.\n\nAn n-type semiconductor is obtained by adding to the group 14 element a group 15 element such as P, As, Sb or Bi (§1.9.5), and a group 15 atom has **five** valence electrons. When such an atom takes the place of a silicon atom in the lattice, four of its five valence electrons form the four covalent bonds with the surrounding silicon atoms and the fifth electron is left over. That electron is held in no bond, so it is free to move through the crystal and conduct.\n\nConduction is therefore by extra negative carriers, which is what the n in n-type stands for.\n\n\\(\\therefore\\) The impurity added to silicon must have 5 valence electrons.\n\nWhy the other three fail: an impurity with 3 valence electrons is a group 13 element such as B, Ga or In, which leaves one covalent bond one electron short and creates a hole, giving a p-type semiconductor instead; an impurity with 4 valence electrons brings exactly as many electrons as the silicon atom it replaces, so neither a spare electron nor a hole is produced and the solid remains an intrinsic semiconductor; an impurity with 2 valence electrons has two fewer than silicon, so it leaves bonds short of electrons and has no spare electron to give.",
     "difficulty": "EASY"
   },
   {
