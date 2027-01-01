@@ -229,7 +229,7 @@ export const NDA_THREE_D = chapter(
       close: [
         wrong("Ratios are not cosines", r`Ratios $(1, 1, 1)$, so $l = 1$`, r`Divide by the length: $l = \frac{1}{\sqrt3}$.`, slope([3, 3, 3])),
         recap("Divide ratios by their length.", "cos² add to 1, sin² add to 2.", "Flip signs for terms like 1 − z.", "Acute angle: take |cos|."),
-        ...homework("946b7450-5838-4a41-add8-fa6436c75889", "aba5e5ea-e129-402f-907a-47e841a93fb3", "1889ec25-9ea2-4e4e-8d65-9b9e01c227d3", "2220c889-d3dc-42c0-82c2-34d4bf63b089", "e1bbf86c-de69-44ee-960f-bddc9fd33d9a", "35ad3726-324a-4889-bffa-585d76c0aa5a"),
+        ...homework("946b7450-5838-4a41-add8-fa6436c75889", "aba5e5ea-e129-402f-907a-47e841a93fb3", "2220c889-d3dc-42c0-82c2-34d4bf63b089", "e1bbf86c-de69-44ee-960f-bddc9fd33d9a", "35ad3726-324a-4889-bffa-585d76c0aa5a"),
       ],
     },
     {

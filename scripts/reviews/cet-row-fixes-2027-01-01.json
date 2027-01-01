@@ -1,0 +1,3717 @@
+[
+ {
+  "id": "bf04ff7f",
+  "verdict": "faulty-in-print",
+  "print": "(a) s ≤ (vA−VB)/2 (b) s ≤ (vA−vB)²/2a (c) s ≤ (vA−vB)² (d) s = (vA−vB)²/a. Answer file: (b), 'For no collision, s ≤ s_r'.",
+  "why": "Relative stopping distance is (vA−vB)²/2a, so a collision is avoided when s ≥ that (kinematics, and by checking s = 0 collides). The printed key has the sign reversed. Our options C and D were also miscopied; print D is literally a safe gap but is not the condition.",
+  "edits": [
+   {
+    "field": "optionC",
+    "from": "\\(s \\geq \\frac{v_A - v_B}{2}\\)",
+    "to": "\\(s \\leq (v_A - v_B)^2\\)"
+   },
+   {
+    "field": "optionD",
+    "from": "\\(s = \\frac{v_A - v_B}{2a}\\)",
+    "to": "\\(s = \\frac{(v_A - v_B)^2}{a}\\)"
+   },
+   {
+    "field": "solution",
+    "from": "Use the relative motion concept: the condition for no collision is that the relative velocity becomes zero before the relative displacement equals \\(s\\). Using \\(v_{rel}^2 = u_{rel}^2 - 2a \\cdot s_{rel}\\), setting \\(v_{rel} = 0\\) gives \\(s \\leq \\frac{(v_A-v_B)^2}{2a}\\). Common mistake: using individual speeds instead of relative speed.",
+    "to": "**Note:** The condition for no collision is \\(s \\geq \\frac{(v_A-v_B)^2}{2a}\\), but the paper took option B, which has the sign the wrong way round. The gap in option D is also large enough to be safe, but it is not the full condition.\n\nSeen from car B, car A approaches with speed \\(v_A - v_B\\) and retardation \\(a\\). Using \\(0 = (v_A-v_B)^2 - 2a s_{rel}\\), the gap closes by \\(s_{rel} = \\frac{(v_A-v_B)^2}{2a}\\) before the relative velocity becomes zero. So there is no collision when \\(s \\geq \\frac{(v_A-v_B)^2}{2a}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "d8ac1a14",
+  "verdict": "faulty-in-print",
+  "print": "117. A = [[1,−1],[2,3]], A² − 4A + 5I is: (a) Null matrix (b) Skew symmetric (c) symmetric (d) None. Answer (a).",
+  "why": "Direct product: A² = [[−1,−4],[8,7]], so the expression is O; Cayley-Hamilton agrees. O is also symmetric and skew symmetric, so B and C are true too.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Characteristic equation: \\(\\lambda^2 - \\text{tr}(A)\\lambda + |A| = \\lambda^2 - 4\\lambda + 5 = 0\\). By Cayley-Hamilton, \\(A^2 - 4A + 5I = 0\\) (null matrix). Common mistake: computing \\(A^2\\) directly without using Cayley-Hamilton theorem.",
+    "to": "**Note:** A null matrix is also symmetric and skew symmetric, so options B and C are true as well. The paper took the most exact description, option A.\n\nThe characteristic equation is \\(\\lambda^2 - \\text{tr}(A)\\lambda + |A| = \\lambda^2 - 4\\lambda + 5 = 0\\). By the Cayley-Hamilton theorem, \\(A^2 - 4A + 5I = O\\), the null matrix."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f89cb0c5",
+  "verdict": "solution-only",
+  "print": "25. 5 kg, radius 20 cm, v = 4t, net force at t = 0.5 s: (a) 20 N (b) 20√23 N (c) 20√26 N (d) 10 N. Answer (c).",
+  "why": "a_t = 4, a_c = 20, F = 5·√416 = 20√26 N. Only the checking note needs to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (c), the official key.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "fc83f271",
+  "verdict": "solution-only",
+  "print": "144. z = (√3+i)³(3i+4)²/(8+6i)², |z|: (a) 8 (b) 2 (c) 5 (d) 4.",
+  "why": "|z| = 2³·5²/10² = 2. Row matches print; the note on checking must be removed.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B: \\(2\\). (Note: original bank stem was stored with \\((3+i)^3\\) instead of \\((\\sqrt{3}+i)^3\\) — the \\(\\sqrt{}\\) was dropped during extraction; corrected per source paper, and the key flipped from C to B per the math.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "2f11d104",
+  "verdict": "solution-only",
+  "print": "18. (a) G(M1+M2)/d (b) root with index 2 of G(M1+M2)/d, read as 2√ (c) √(Gd/(M1+M2)) (d) √((M1+M2)/(Gd)).",
+  "why": "U at midpoint = −2Gm(M1+M2)/d, so v = 2√(G(M1+M2)/d). Only the key note needs to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": ", option (b), the paper's key.",
+    "to": "."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "50589aad",
+  "verdict": "sound",
+  "print": "51. rate of disappearance of N2 is 2.22×10⁻³ mol dm⁻³; options also in mol dm⁻³, no s⁻¹. (c) 4.44×10⁻³.",
+  "why": "The missing s⁻¹ is in the print itself, and our row copies it faithfully. It does not affect the answer: 2 × 2.22×10⁻³, option C only.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "6a37f364",
+  "verdict": "copy-mistake",
+  "print": "138. |z| + z = 3 + i: (a) 5/4 (b) 5/3 (c) √34/3 (d) √41/4.",
+  "why": "The square roots were dropped from options C and D. y = 1, x = 4/3, |z| = 5/3, so key B is right. The bracket note must also go.",
+  "edits": [
+   {
+    "field": "optionC",
+    "from": "\\(\\frac{34}{3}\\)",
+    "to": "\\(\\frac{\\sqrt{34}}{3}\\)"
+   },
+   {
+    "field": "optionD",
+    "from": "\\(\\frac{41}{4}\\)",
+    "to": "\\(\\frac{\\sqrt{41}}{4}\\)"
+   },
+   {
+    "field": "solution",
+    "from": " [Key corrected 2026-09-25 to (B) against the 2022 official key; the stored key (A) \\(5/4\\) is the answer to the \\(|z|+z=2+i\\) variant set in 2023.]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "8e2fcb5a",
+  "verdict": "solution-only",
+  "print": "64. Lewis acid but NOT a Bronsted acid: (a) BCl3 (b) HNO3 (c) NH3 (d) HSO4⁻. Answer (a).",
+  "why": "BCl3 is right. HNO3 and HSO4⁻ are not textbook Lewis acids, so that sentence is wrong.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "HNO3 and HSO4− are both Lewis and Brønsted acids; NH3 is a base. Common mistake: confusing Lewis acid definition with Brønsted acid.",
+    "to": "\\(\\text{HNO}_3\\) and \\(\\text{HSO}_4^-\\) can donate a proton, so they are Brønsted acids. \\(\\text{NH}_3\\) donates its lone pair, so it is a base."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "c6da23a6",
+  "verdict": "solution-only",
+  "print": "139. A = [[x,3,2],[1,y,4],[2,2,z]], xyz = 60, 8x+4y+3z = 20, A(adjA): (a) 60I (b) 108I (c) 20I (d) 68I.",
+  "why": "det A = xyz − 8x − 4y − 3z + 28 = 68, so D is right. Remove the old key note and the long dash.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " — option D. [Old key C=20I used only \\(8x+4y+3z\\) and dropped the \\(xyz\\) and \\(+28\\) terms.]",
+    "to": ", which is option D."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "c9c4f5ff",
+  "verdict": "solution-only",
+  "print": "37. Door 1.2 m, 1 N at free end, force at 0.2 m from hinges: (a) 3.6 N (b) 2.4 N (c) 1.2 N (d) 6.0 N.",
+  "why": "Equal torque: 1 × 1.2 = F × 0.2, F = 6 N. The 'Common mistake' sentence is wrong and should go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Common mistake: computing \\(F = 1.2/0.2\\) correctly but choosing option A due to mis-reading.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "0da4ffa2",
+  "verdict": "solution-only",
+  "print": "Q96: 'Solubility product of AgBr is 4.9×10^-13. What is its solubility?' Options 2.4, 7.0, 4.9, 3.2 ×10^-7. Answer file: 96 (c), but its own working gives 7.0×10^-7, which is option (b).",
+  "why": "s = sqrt(4.9e-13) = 7.0e-7, so key B is right; the letter (c) in the answer file is a slip. Only the checking note must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (b). The 2021 answer key prints (c), \\(4.9 \\times 10^{-7}\\), which is \\(K_{sp}\\)'s mantissa rather than its square root; the bank keeps (b).",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "1737f321",
+  "verdict": "faulty-in-print",
+  "print": "Q5: 'string of length I = 10/3 m, is wheeled in circular path of radius 1 ms in a vertical plane. The ratio of maximum to the minimum tension in the string is 4.' Answer (b) 10 m/s, worked with radius = string length.",
+  "why": "Print gives both length 10/3 m and radius 1 m. With 10/3 m: v^2 = 3gl = 100, v = 10. With 1 m: v = sqrt(30), no option. Our stem already drops the stray radius, so the Note stays, reworded.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** The paper also says the circle has radius 1 m, which contradicts the string length; the answer takes the radius as the string length, \\(\\frac{10}{3}\\) m, as the paper's key does.",
+    "to": "**Note:** The paper also says the circle has radius 1 m, which contradicts the string length. The paper's answer takes the radius as the string length, \\(\\frac{10}{3}\\) m."
+   },
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "187ecd74",
+  "verdict": "solution-only",
+  "print": "Q108: circles x²+y²+4x+3=0 and x²+y²−6x+5=0, ratio 2:3; (d) 5x²+5y²+60x+7=0. Answer (d).",
+  "why": "9S1 = 4S2 gives 5x²+5y²+60x+7=0, so key D is right. Only the old key note must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " — option D. [Old key A had \\(-60x\\); the sign is \\(+60x\\).]",
+    "to": "."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "505e5b83",
+  "verdict": "solution-only",
+  "print": "Q45: ammeter circuit (Si diode, 300 Ω, 5 V); (a) 12.3 Ma (b) 12.3 mA (c) 11.3 mA (d) 14.3 mA. Answer (d).",
+  "why": "(5 − 0.7)/300 = 14.3 mA; figure checked. Only the key remark must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (d), the official key.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "55c4ef9d",
+  "verdict": "faulty-in-print",
+  "print": "Q107: 'Find cos(x/2), if tan x = 5/12 and x lies in third quadrant.' Options 5/√13, 5/√26, 5/13, √(1/26). Answer (d) √(1/26).",
+  "why": "cos x = −12/13 with x/2 in Q2 gives −1/√26. Also t = tan(x/2) solves 5t²+24t−5=0, t = −5, cos = −1/√26. No negative option; the existing Note already says this.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "56345c57",
+  "verdict": "solution-only",
+  "print": "Q40: speed of sound in 1 mole He + 2 mole oxygen at 27°C; 400, 401, 402, 403 m/s. Answer (b).",
+  "why": "γ = 19/13, M = 68/3 g/mol, v ≈ 401 m/s. Only the key remark must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (b), the official key.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "6f1e632a",
+  "verdict": "solution-only",
+  "print": "Q92: CH≡CH →HBr A →HBr B →alc. KOH C →NaNH2 D; Ethanol, Ethane, Ethyne, Ethanal. Answer (c).",
+  "why": "Addition of two HBr then two eliminations returns ethyne; figure checked. Only the key remark must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (c), the official key.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "79683298",
+  "verdict": "solution-only",
+  "print": "Q112: 50 tickets 00 to 49, product of digits 7 given sum 8; 1/14, 3/14, 1/5, None of these. Answer (c).",
+  "why": "Sum 8: 08, 17, 26, 35, 44; only 17 has product 7, so 1/5. Only the key remark must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (c), the official key.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "96d09e18",
+  "verdict": "faulty-in-print",
+  "print": "Q105: 'The three straight lines ax+by=c, bx+cy=a and cx+ay=b are collinear, if'; (c) a+b+c=0. Answer (c).",
+  "why": "With a+b+c=0 all three pass through (−1,−1), so they are concurrent. They coincide only if a=b=c, which is no option. The existing Note already says this.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "b197e51e",
+  "verdict": "solution-only",
+  "print": "Q145: 3/(2+cosθ+i sinθ) = a+ib, then (a−2)²+b² equals; 0, 1, −1, 2. Answer (b), with full working.",
+  "why": "a−2 = (−4−5cosθ)/(5+4cosθ); numerator (4+5c)²+9sin²θ = (5+4c)², so the value is 1. The last step was not worked.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Compute \\((a-2)^2+b^2\\); simplifying shows it equals 1 using the identity.",
+    "to": "Then \\(a-2 = \\frac{-4-5\\cos\\theta}{5+4\\cos\\theta}\\), so \\((a-2)^2+b^2 = \\frac{(4+5\\cos\\theta)^2+9\\sin^2\\theta}{(5+4\\cos\\theta)^2}\\). The numerator is \\(16+40\\cos\\theta+25\\cos^2\\theta+9(1-\\cos^2\\theta) = 25+40\\cos\\theta+16\\cos^2\\theta = (5+4\\cos\\theta)^2\\). Hence \\((a-2)^2+b^2 = 1\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "faebf41f",
+  "verdict": "faulty-in-print",
+  "print": "Q133: 'If g(x)=x^2+x-1 and (gof)(x)=4x^2-10x+5, then f(2) is equal to (a) 1 (b) -1 (c) 2 (d) None of these'. Printed answer (a); its working ends 'f(2) = -2 or 1'.",
+  "why": "At x=2: f(2)^2+f(2)-2=0, so f(2)=1 or -2. Also f=2x-3 and f=-2x+2 both satisfy gof, giving 1 and -2. The stem does not fix f.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "At \\(x=2\\): \\([f(2)]^2+f(2)-2=0\\Rightarrow f(2)=1\\) or \\(-2\\). Since option A is 1 and matches one solution. Matches option A: 1.",
+    "to": "**Note:** The question does not fix the function \\(f\\), so \\(f(2)\\) can be \\(1\\) or \\(-2\\) (take \\(f(x)=2x-3\\) or \\(f(x)=-2x+2\\)). The paper took \\(f(2)=1\\), option (A).\n\n\\(g(f(x))=[f(x)]^2+f(x)-1=4x^2-10x+5\\). At \\(x=2\\): \\([f(2)]^2+f(2)-1=1\\), so \\([f(2)+2][f(2)-1]=0\\). Hence \\(f(2)=1\\) or \\(-2\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "34716d92",
+  "verdict": "solution-only",
+  "print": "Q105: f(x)=log_2(x+3)/(x^2+3x+2); options (a) R-{1,2} (b) (-2,inf) (c) R-{-1,-2,-3} (d) (-3,inf)-{-1,-2}. Our row matches.",
+  "why": "x>-3 and x not -1 or -2, so D is right. Only the bracketed repair note has to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Bank stem repaired 2026-09-25 against the 3 May 2023 Shift 2 key: the logarithm applies to \\(x+3\\) only and the quadratic is a separate denominator; the stored copy put the whole fraction inside the log, for which the keyed set is wrong.]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "df3b1783",
+  "verdict": "copy-mistake",
+  "print": "Q79 options: (a) Cell-ONa, (b) Cell-O-C(=S)-SNa, (c) Cell-O-C(=S)-SH, (d) Cell-O-C(=S)-OH (b, c, d are pictures).",
+  "why": "Our C and D were copied wrongly; with the printed C (free acid) and D, only B is the sodium xanthate.",
+  "edits": [
+   {
+    "field": "optionC",
+    "from": "Cell–O–CS₂Na",
+    "to": "Cell–O–CS–SH"
+   },
+   {
+    "field": "optionD",
+    "from": "Cell–O–CS₂–",
+    "to": "Cell–O–CS–OH"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f066fa66",
+  "verdict": "faulty-in-print",
+  "print": "Q3: 'The r.m.s. velocity of gas molecules kept at temperature 27°C in a vessel is 1 m/s. Molecular weight of gas is nearly' (a) 2 (b) 4 (c) 28 (d) 32. Answer (a); its working uses v_rms = 61 m/s.",
+  "why": "M=3RT/v^2 at 1 m/s is 7479 kg/mol, no option. For M=2 g/mol, v=sqrt(3x8.31x300/0.002)=1934 m/s.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The answer key gives (a), 2.",
+    "to": "So the paper's answer is (A), 2."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "11a66ef7",
+  "verdict": "solution-only",
+  "print": "Q108: integral of (1+x-1/x)e^(x+1/x) dx; option (d) is printed as x e^(x 1/x) + c (plus sign lost). Answer (d).",
+  "why": "d/dx[x e^(x+1/x)] = e^(x+1/x)(1+x-1/x), so D as we show it is right. Only the bank note must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option D. (Note: original bank option D was stored as \\(xe^{1/x}+c\\) — the exponent has been corrected to \\(x + 1/x\\) to match the official key derivation.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "3fd2ed5f",
+  "verdict": "faulty-in-print",
+  "print": "Q113: 'If 4ab = 3h^2, then the ratio of the slope of lines represented by ax^2+2hxy+by^2=0 is' (a) √3:1 (b) 1:√3 (c) 1:3 (d) 3:1. Answer (c).",
+  "why": "With slopes m, km: (1+k)^2/k = 4h^2/(ab) = 16/3, so k=3 or 1/3. The lines have no order, so C and D are both right.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(m_1 + m_2 = -\\dfrac{2h}{b}\\), \\(m_1 m_2 = \\dfrac{a}{b}\\). Then",
+    "to": "**Note:** The two lines have no fixed order, so both \\(1:3\\) (C) and \\(3:1\\) (D) are correct. The paper took \\(1:3\\), option (C).\n\n\\(m_1 + m_2 = -\\dfrac{2h}{b}\\), \\(m_1 m_2 = \\dfrac{a}{b}\\). Then"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option C.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "45bcc3da",
+  "verdict": "faulty-in-print",
+  "print": "Q148: third piece (2b^2-4b)/x; options (a) (-√2, 1√3) (b) (√2, -1+√3) (c) (√2, 1-√3) (d) (-√2, 1+√3). Answer (a); its working gives (-√2,1), (√2,1±√2).",
+  "why": "Our row matches the print. Continuity gives (-√2,1) or (√2,1±√2); none is printed. The existing Note already says this correctly.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "5396b801",
+  "verdict": "solution-only",
+  "print": "Q118: figure with lines through (0,3),(6,0) and (0,5),(3,0), and lines x=7, y=6; options as in our row. Answer (b).",
+  "why": "Shading is above x+2y=6 and 5x+3y=15, left of x=7, below y=6. Point (4,3) satisfies B.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "By testing a point inside the shaded region against each option, the feasible region corresponds to option B. Matches option B.",
+    "to": "The boundary lines in the figure are \\(x+2y=6\\) (through \\((6,0)\\) and \\((0,3)\\)), \\(5x+3y=15\\) (through \\((3,0)\\) and \\((0,5)\\)), \\(x=7\\) and \\(y=6\\).\n\nTake the point \\((4,3)\\) inside the shaded region:\n\n- \\(x+2y=10\\geq6\\)\n- \\(5x+3y=29\\geq15\\)\n- \\(x=4\\leq7\\)\n- \\(y=3\\leq6\\)\n\nThe region is also in the first quadrant. So the inequations are \\(x+2y\\geq6,\\;5x+3y\\geq15,\\;x\\leq7,\\;y\\leq6,\\;x,y\\geq0\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "5c3e286b",
+  "verdict": "solution-only",
+  "print": "Q46: 'frequency 400 Hz ... velocity 36 m/s ... 60° out of phase' (a) 0.14 m (b) 0.21 m (c) 0.24 m (d) 0.28 m. Answer (a); its working uses 336 m/s.",
+  "why": "The printed 36 m/s gives 0.015 m, no option; our 336 m/s matches the answer working and gives 0.14 m. Keep the stem, remove the note.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option A: 0.14 m. (The stored velocity \"36 m/s\" was an extraction error for 336 m/s, confirmed against the source paper.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9ae01837",
+  "verdict": "solution-only",
+  "print": "Q140: area between y=ax^2 and x=ay^2 is 1; (a) 1/√3 (b) 1/2 (c) 1 (d) 1/3. Answer (a). Our row matches.",
+  "why": "Area = 1/(3a^2) = 1 gives a = 1/√3. Only the repair note has to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Options repaired 2026-09-25 against the 4 May 2023 Shift 1 paper: (B) is \\(1/2\\) and (D) is \\(1/3\\); the earlier copy printed (D) equal to (A).]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "b2267cf0",
+  "verdict": "solution-only",
+  "print": "Q117: (-2 - (1/3)i)^3 = (x+iy)/27, find y-x; (a) -91 (b) -85 (c) 85 (d) 91. Answer (d). Our row matches.",
+  "why": "(-6-i)^3 = -198-107i, so y-x = 91. Only the repair note has to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Bank stem repaired 2026-09-25 against the 4 May 2023 Shift 1 paper: the left side is the CUBE \\(\\left(-2-\\frac13i\\right)^3\\); the earlier copy read it as a division by 3.]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "62513386",
+  "verdict": "solution-only",
+  "print": "2023 11 May S1 Q47: same stem and options, key (b) 1/4. Figure: trapezium A(1,0), B(3,10), C(5,10), D on the time axis; the tick at D is printed '4' after 6.",
+  "why": "Area = 1/2(2+6)(10) = 40 m. Last 2 s triangle = 1/2(2)(10) = 10 m. Ratio 1/4.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "From a standard v-t graph (triangular profile), last 2 s area vs total area gives 1:4. Matches option B: \\(\\frac{1}{4}\\).",
+    "to": "The distance covered is the area under the velocity-time graph. The velocity rises from \\(0\\) at \\(t=1\\) s to \\(10\\) m/s at \\(t=3\\) s, stays constant up to \\(t=5\\) s, and falls to zero at \\(t=7\\) s (the last time mark, printed as 4, should read 7).\n\nTotal distance = area of the trapezium \\(=\\frac{1}{2}(6+2)(10)=40\\) m.\n\nDistance in the last two seconds = area of the final triangle \\(=\\frac{1}{2}(2)(10)=10\\) m.\n\nSo \\(\\frac{S_1}{S}=\\frac{10}{40}=\\frac{1}{4}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "7e46ce2d",
+  "verdict": "faulty-in-print",
+  "print": "2023 11 May S1 Q51: option (a) is printed '(CH3)3CHCH2Br'; (c) is a drawing of CH3-CH(CH3)-Br; printed answer (b), tert-butyl bromide.",
+  "why": "(CH3)3CHCH2Br gives that carbon five bonds, as printed. Only a wrong option is affected. Tertiary H gives (CH3)3CBr.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Bromine in UV light is highly selective;",
+    "to": "**Note:** Option A is printed with an impossible formula, since one carbon in it would have five bonds. The correct answer, option B, is not affected.\n\nBromine in UV light is highly selective;"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "58714f5c",
+  "verdict": "faulty-in-print",
+  "print": "2023 11 May S2 Q112: 'If y = a log x + bx^2 + x has its extreme values at x = -1 and x = 2'; printed answer (c) -17/4.",
+  "why": "log x is undefined at x = -1. With log|x|: -a-2b+1=0 and a/2+4b+1=0; also by sum and product of roots of 2bx^2+x+a=0. Both give a=2, b=-1/2.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(\\frac{dy}{dx}=\\frac{a}{x}+2bx+1=0\\).",
+    "to": "**Note:** \\(\\log x\\) is not defined at \\(x=-1\\), so the question should read \\(a\\log|x|\\). The paper's answer follows with that reading.\n\n\\(\\frac{dy}{dx}=\\frac{a}{x}+2bx+1=0\\)."
+   },
+   {
+    "field": "solution",
+    "from": " Matches option C.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "df815944",
+  "verdict": "copy-mistake",
+  "print": "2023 11 May S2 Q141: option (d) is (1/-4)[3 -1; 7 -1]. Other options match our row; printed answer (b).",
+  "why": "A^2-5A = [1 1; 7 3], det -4, inverse 1/4[-3 1; 7 -1], so B is right. Option D had 1 where the print has -1. The solution carries a checking note.",
+  "edits": [
+   {
+    "field": "optionD",
+    "from": "7 & 1",
+    "to": "7 & -1"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option B. (Note: original bank stem was stored as \\(A^2 - 5A - 1\\) — a complete misparse of \\((A^2-5A)^{-1}\\); all four option matrices were also garbled (option B literally contained the placeholder string `REVIEW:...`). Stem and all options corrected to match the source paper; key flipped from D to B per the math.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "49df6e8f",
+  "verdict": "faulty-in-print",
+  "print": "2023 15 May S1 Q104: options (a) cos54, (b) cos36, (c) sin54, (d) sin36; printed answer (c).",
+  "why": "cos^2 18 - cos^2 72 = sin90 sin54 = sin54; also the print's sine-difference route gives sin54. sin54 = cos36, so B and C are both right.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Use \\(\\cos(B-A)\\cos(B+A)=\\cos^2B-\\sin^2A\\).",
+    "to": "**Note:** This question has two correct options, since \\(\\cos36^{\\circ}=\\sin54^{\\circ}\\) makes B and C equal. The paper took C.\n\nUse \\(\\cos(B-A)\\cos(B+A)=\\cos^2B-\\sin^2A\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "648468f3",
+  "verdict": "faulty-in-print",
+  "print": "2023 15 May S1 Q10: same stem and options; printed answer (c) 1 A, with working '0.2I x 80 = 0.8I x 20, I = 1 A'.",
+  "why": "0.2I x 80 = 16I and 0.8I x 20 = 16I for every I. Also the current-divider fraction S/(G+S) = 0.2 for any I. The main current is not fixed.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** As printed the data do not fix the main current: with an \\(80\\,\\Omega\\) galvanometer and a \\(20\\,\\Omega\\) shunt, 20% of any current passes through the galvanometer. The answer shown follows the paper's key.\n\nThe answer key gives (c) 1 A. As printed, the question does not fix the main current: with 20% through the galvanometer, \\(I_gG = 0.2I \\times 80 = 16I\\) and \\(I_sS = 0.8I \\times 20 = 16I\\) are equal for ANY current — the data only confirm that 80 Ω shunted by 20 Ω passes one fifth of the current. The key's working (an image in the source) supplies a value the printed stem does not.",
+    "to": "**Note:** The data in this question do not fix the main current, because a \\(20\\,\\Omega\\) shunt on an \\(80\\,\\Omega\\) galvanometer sends 20% of any current through the galvanometer. The paper took 1 A.\n\nThe fraction of the main current through the galvanometer is \\(\\frac{I_g}{I}=\\frac{S}{G+S}=\\frac{20}{80+20}=0.2\\). This holds for every value of \\(I\\), so one more value, such as the galvanometer current, would be needed to find \\(I\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "64b95aca",
+  "verdict": "solution-only",
+  "print": "2023 15 May S1 Q142: same stem and options; printed answer (b) 8x - 2y + 1 = 0.",
+  "why": "c = a/m = 2/4 = 1/2, so y = 4x + 1/2. Only the checking phrase needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f23940d5",
+  "verdict": "solution-only",
+  "print": "2023 15 May S1 Q22: same stem and options; figure has masses M, M and sqrt2 M; printed answer (d).",
+  "why": "2Mg cos(theta) = sqrt2 Mg, theta = 45 degrees. Only the key remark needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": ", as the answer key gives.",
+    "to": "."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f3063142",
+  "verdict": "solution-only",
+  "print": "2023 15 May S1 Q75: (a) Isoprene (b) beta-Phellandrene (c) But-2-ene (d) Pent-1-ene; printed answer (a), labelling beta-phellandrene 'Alkatriene'.",
+  "why": "Beta-phellandrene is C10H16 with one ring and two C=C, so not a triene. It is a cyclic terpene, not an open-chain alkadiene (CnH2n-2), so A stays the single answer.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\( \\beta \\)-Phellandrene is a triene; But-2-ene and Pent-1-ene are monoenes. Matches option A: Isoprene.",
+    "to": "An alkadiene is an open-chain hydrocarbon with two double bonds, of general formula \\(C_nH_{2n-2}\\), and isoprene (\\(C_5H_8\\)) fits this. \\( \\beta \\)-Phellandrene (\\(C_{10}H_{16}\\)) also has two double bonds, but it has a ring, so it is a cyclic terpene and not an alkadiene. But-2-ene and Pent-1-ene have only one double bond each."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "5b994533",
+  "verdict": "faulty-in-print",
+  "print": "2023 15 May S2 Q57: '...has rate of reaction 2.5 x 10^-6 mol dm^-3 sec^-1 formation of H2(g)?'; printed answer (d) 7.5 x 10^-6.",
+  "why": "The words asking for the rate are missing in the print too. Rate = (1/3) d[H2]/dt, so 7.5e-6; also NH3 falls at 5e-6 and H2 forms at 3/2 of that.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Rate \\(= \\frac{1}{3}\\frac{d[H_2]}{dt}\\)",
+    "to": "**Note:** Some words are missing from this question. It asks: what is the rate of formation of \\(H_2(g)\\)?\n\nRate \\(= \\frac{1}{3}\\frac{d[H_2]}{dt}\\)"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option D.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "74d63635",
+  "verdict": "faulty-in-print",
+  "print": "79. '...an element placed at period-4 and group-12 either in excited or at ground state?' (a) Zero (b) One (c) Two (d) Three. Printed answer (a).",
+  "why": "Zn ground state 3d10 4s2 has 0 unpaired electrons; excited 4s1 4p1 has 2, so 'either state' is wrong. The stored solution already opens with a correct Note saying this and that the paper took zero.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "af7cc293",
+  "verdict": "solution-only",
+  "print": "41. ratio F1/F2 for r1 > R and r2 < R; options (a) to (d) as in our row; (c) R^3/(r1^2 r2).",
+  "why": "F1 = GM/r1^2 and F2 = GM r2/R^3 give R^3/(r1^2 r2). Only the key remark has to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "option (c), as the answer key gives.",
+    "to": "option (c)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "cde4631a",
+  "verdict": "solution-only",
+  "print": "118. magnitude sqrt(2/5), asks z-bar; (b) -1/5 - 3/5 i. Worked key uses sqrt(2/5) = 2/sqrt(a^2+1).",
+  "why": "a = 3, z = -1/5 + 3/5 i, so z-bar = -1/5 - 3/5 i. Row matches print; the bracket note is not for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Bank stem repaired 2026-09-25 against the 2 May 2023 Shift 1 key: the magnitude is \\(\\sqrt{2/5}\\) and the question asks for \\(\\bar z\\); the earlier copy carried the 14 May 2024 twin's magnitude \\(2/\\sqrt5\\) and asked for \\(z\\), for which no option matched.]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "cf1e9da8",
+  "verdict": "solution-only",
+  "print": "71. 'Which element from following exhibits lowest number of different oxidation states?' (a) Sc (b) Cu (c) Ti (d) Zn. Printed answer (d): Zn shows only +2.",
+  "why": "State board lists Sc as +2, +3 while Zn shows only +2, so D is the single answer. The Note and 'Matches option D' are not needed.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** Scandium also shows essentially one oxidation state (+3). The answer follows the paper's key, zinc (+2 only).\n\nZn ([Ar]3d\\(^{10}\\)4s\\(^2\\)) shows only +2 oxidation state. Sc shows +3, Ti shows +2,+3,+4, Cu shows +1,+2. Matches option D: Zn.",
+    "to": "Zn ([Ar]3d\\(^{10}\\)4s\\(^2\\)) shows only the +2 oxidation state. Sc shows +2 and +3 (mainly +3), Ti shows +2, +3 and +4, and Cu shows +1 and +2. So zinc shows the lowest number of oxidation states: option (d)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "09e8a79a",
+  "verdict": "solution-only",
+  "print": "48. 'Cyclotron is used to' (a) accelerate neutrons (b) positively charged only (c) negatively charged only (d) positively and negatively charged particles. Printed answer (d).",
+  "why": "A cyclotron can accelerate positive ions and also negative ions (e.g. H-), so D stands; electrons are the usual exception. Remove 'Matches option D'.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "A cyclotron uses alternating electric field and magnetic field to accelerate any charged particle (positive or negative). Neutrons, being uncharged, cannot be accelerated. Matches option D: accelerate positively and negatively charged particles.",
+    "to": "A cyclotron uses an alternating electric field to speed up charged particles and a magnetic field to bend them into circular paths. It can be used for positive ions and for negative ions. Neutrons have no charge, so they cannot be accelerated. (Very light particles such as electrons soon become relativistic and fall out of step.) So the answer is option (d)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "74aa7295",
+  "verdict": "faulty-in-print",
+  "print": "69. (a) Rate of reaction depends on rate constant. (b) Rate is independent of concentration of reactant. (c) Half-life does not depend on initial concentration. (d) Unit of k is time^-1. Printed answer (b).",
+  "why": "Rate = k[A]^0 = k, so B is true and A is also true (the rate equals k). C is false since t1/2 = [A]0/2k; D is false since the unit is mol L^-1 s^-1.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "For a zero order reaction, rate \\(=k[\\text{A}]^0=k\\), which is independent of concentration of reactant. Matches option B.",
+    "to": "**Note:** Option (a) is also true, because the rate of a zero order reaction is equal to its rate constant. The paper took option (b), which is the property that marks out zero order.\n\nFor a zero order reaction, rate \\(=k[\\text{A}]^0=k\\), so the rate does not depend on the concentration of the reactant."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "bc19e55b",
+  "verdict": "copy-mistake",
+  "print": "109. Same stem with a two-row table: x = 0 to 8; P(x) = k, 2k, 3k, 4k, 4k, 3k, 2k, k, k. Options as ours. Printed answer (c).",
+  "why": "Values match the print; our array has no math delimiters and shows as raw LaTeX. 21k = 1 and P = 9/21 = 3/7.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "\\begin{array}{|c|c|c|c|c|c|c|c|c|c|}\\hline X=x & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\\\n\\hline P(x) & k & 2k & 3k & 4k & 4k & 3k & 2k & k & k\\\\\n\\hline\\end{array}",
+    "to": "\n\n| \\(X=x\\) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|---|---|\n| \\(P(x)\\) | \\(k\\) | \\(2k\\) | \\(3k\\) | \\(4k\\) | \\(4k\\) | \\(3k\\) | \\(2k\\) | \\(k\\) | \\(k\\) |"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option C.",
+    "to": " So the answer is option (c)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "c0ad7775",
+  "verdict": "solution-only",
+  "print": "33. '...appears to drop by 30% of original value when it passes a stationary observer... 350 ms^-1' (a) 840 (b) 700 (c) 175 (d) 150. Printed answer (d), using n'/n = v/(v+ve) = 0.7.",
+  "why": "Row matches print. Taking the heard pitch as 70% of the true pitch while receding gives 150; the other reading matches no option.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(\\frac{f'}{f}=0.7=\\frac{v}{v+v_e}\\Rightarrow0.7(350+v_e)=350\\Rightarrow v_e=150\\ \\text{m/s}\\). Matches option D: 150.",
+    "to": "After the engine passes, it moves away from the observer. The heard frequency is 30% less than the true frequency, so \\(\\frac{f'}{f}=0.7=\\frac{v}{v+v_e}\\). Then \\(0.7(350+v_e)=350\\), so \\(v_e=150\\ \\text{ms}^{-1}\\): option (d)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "d26b14ba",
+  "verdict": "solution-only",
+  "print": "134. Figure with lines x = 1, y = 3, 6x+7y = 42 and x-2y = 2; options as ours. Printed answer (d).",
+  "why": "Read the figure from the original: region is right of x=1, below y=3, below 6x+7y=42, above x-2y=2 and above the x-axis. D is right.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Based on the feasible region in the figure and the answer key, the constraints are as given in option D. Matches option D.",
+    "to": "The boundary lines in the figure are \\(x=1\\), \\(y=3\\), \\(6x+7y=42\\) (through \\((7,0)\\) and \\((0,6)\\)) and \\(x-2y=2\\) (through \\((2,0)\\) and \\((0,-1)\\)).\n\nThe shaded region lies to the right of \\(x=1\\), so \\(x\\geq1\\).\n\nIt lies below \\(y=3\\), so \\(y\\leq3\\).\n\nIt lies on the origin side of \\(6x+7y=42\\), so \\(6x+7y\\leq42\\).\n\nIt lies on the origin side of \\(x-2y=2\\), so \\(x-2y\\leq2\\).\n\nIt is in the first quadrant, so \\(x\\geq0,\\ y\\geq0\\). This is option (d)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "dd47b636",
+  "verdict": "copy-mistake",
+  "print": "42. 'When wave fronts pass from denser medium to rarer medium, the width of the wave front' (a) increases (b) may increase or decrease (c) decreases (d) remains unchanged. Printed answer (c).",
+  "why": "The answer file says 42 (c). Width ratio W2/W1 = cos r / cos i, and r > i going to a rarer medium, so the width decreases. Our key A is wrong.",
+  "edits": [
+   {
+    "field": "key",
+    "from": "A",
+    "to": "C"
+   },
+   {
+    "field": "solution",
+    "from": "Speed increases in rarer medium, so wavelength increases and wavefronts spread wider. Width increases. Matches option A.",
+    "to": "The width of the wavefront is measured at right angles to the rays. If \\(W_1\\) and \\(W_2\\) are the widths before and after refraction, then \\(\\frac{W_2}{W_1}=\\frac{\\cos r}{\\cos i}\\).\n\nGoing from a denser to a rarer medium, the ray bends away from the normal, so \\(r>i\\) and \\(\\cos r<\\cos i\\). Hence \\(W_2<W_1\\): the width decreases (for oblique incidence). So the answer is option (c)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "81535d42",
+  "verdict": "faulty-in-print",
+  "print": "68 mL at 300 K; options (a) 1.247 x 10^2 kPa, (b) 2.431 x 10^3, (c) 1.031 x 10^5, (d) 3.247 x 10^5. Key (a); the key's working writes 68 mL = 0.068 L.",
+  "why": "nRT = 8480.3 J. With 68 mL: 1.247e8 Pa = 1.247e5 kPa, not offered. With 68 L: 124.7 kPa = option A. The existing Note is right; only the working should say it takes 68 L.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "From \\(PV = nRT\\): ",
+    "to": "Taking the volume as 68 L, from \\(PV = nRT\\): "
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "c8f1005b",
+  "verdict": "solution-only",
+  "print": "Stem and options as in our row; key (c) 165 degrees.",
+  "why": "cos^2 45 + 2cos^2 b = 1 gives b = 60, sum 165. Only the checking sentence needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option C: \\(165^\\circ\\).",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "d4091e2d",
+  "verdict": "faulty-in-print",
+  "print": "Question paper figure: 1 A and 4 A in, 0.5 A out, last junction shows 1 A and 1 A out, no I. Answer file figure: same but one last branch is labelled I, the other 1 A. Options 3.5, 1.5, 4, 2.5 A; key (a).",
+  "why": "Printed figure: 4.5 A reaches the last junction but 1 + 1 = 2 A leaves. Reading one branch as I (as the key's figure does) gives 4.5 - 1 = 3.5 A. Saw both figures.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** The figure does not mark the current \\(I\\), and as drawn the currents do not balance at the last junction. The paper's key, 3.5 A, takes \\(I\\) as one of the two last branches: \\(4.5 - 1 = 3.5\\) A.\n\nBy KCL, sum of currents at each junction must balance. At junction A: \\(I_A = 1+4 = 5\\text{ A}\\); at B: \\(I_{BC} = 5 - 0.5 = 4.5\\text{ A}\\); at C: \\(I = 4.5 - 1 = 3.5\\text{ A}\\). Matches option A: 3.5 A.",
+    "to": "**Note:** The figure does not mark the current \\(I\\) and shows 1 A on both of the last two branches, where the currents then do not balance. The paper took one of those branches to be \\(I\\), which gives 3.5 A.\n\nBy Kirchhoff's current law, the current into a junction equals the current out of it. At the first junction the current going on is \\(1 + 4 = 5\\text{ A}\\). At the second it is \\(5 - 0.5 = 4.5\\text{ A}\\). At the last, \\(I = 4.5 - 1 = 3.5\\text{ A}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "ebe4c03c",
+  "verdict": "solution-only",
+  "print": "Stem and options as in our row; key (b) K/N (1 + N).",
+  "why": "k is proportional to 1/L and L1 = NL/(N+1), so k1 = K(N+1)/N. Only the key remark needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": ", option (b), as the answer key gives.",
+    "to": ", option (b)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "28aaa508",
+  "verdict": "solution-only",
+  "print": "A = [[x,1],[1,0]], A^4 = [a_ij]_2, a11 = 109, (A^4)^-1; options as in our row, (d) [[10,-33],[-33,109]].",
+  "why": "x = 3, A^4 = [[109,33],[33,10]], determinant 1, inverse is option D. Remove the repair note.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Bank stem repaired 2026-09-25 against the 16 May 2023 Shift 1 key: \\(A^4=[a_{ij}]\\) and the question asks for \\((A^4)^{-1}\\); the earlier copy read \"\\(A^4=(a_{ij})^2\\)\" and \"\\(A^{4^{-1}}\\)\".]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "af53ba83",
+  "verdict": "solution-only",
+  "print": "Stem with (cos 0 degrees = 1); options 1/2, 1/3, 1/4, 1/6 as in our row.",
+  "why": "The degree sign in the row is a proper U+00B0, so the stem is fine. cos t' = h'/h = 1/3. Only 'Matches option B.' needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "dca6bba7",
+  "verdict": "copy-mistake",
+  "print": "(a) (1, 7/3) (b) [1, 7/3) (c) (1, 7/3] (d) [1, 7/3]. Key working ends R_f = (1, 7/3].",
+  "why": "Our A and B are swapped against the print; key C is unaffected. Also remove the repair note from the solution.",
+  "edits": [
+   {
+    "field": "optionA",
+    "from": "\\(\\left[1, \\frac{7}{3}\\right)\\)",
+    "to": "\\(\\left(1, \\frac{7}{3}\\right)\\)"
+   },
+   {
+    "field": "optionB",
+    "from": "\\(\\left(1, \\frac{7}{3}\\right)\\)",
+    "to": "\\(\\left[1, \\frac{7}{3}\\right)\\)"
+   },
+   {
+    "field": "solution",
+    "from": " [Option texts repaired 2026-09-25 against the 16 May 2023 Shift 1 key, whose working ends at \\(\\left(1,\\frac73\\right]\\) under letter (c); the stored (C) read the open interval.]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "e9d96a03",
+  "verdict": "solution-only",
+  "print": "Stem and options as in our row; (c) cos^-1(13/19).",
+  "why": "Dot product 182, both magnitudes sqrt(266), cos = 13/19. Remove the filler sentence.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Common mistake: errors in computing the linear combinations.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "1043a019",
+  "verdict": "faulty-in-print",
+  "print": "'...bounded by hyperbola x^2 - y^2 = 9 and its latus rectum is' with (a) 9[..] (b) 4[..] (c) 3[..] (d) 18[..]; answer file gives only (d).",
+  "why": "One latus rectum: 2 x integral from 3 to 3 root 2 of sqrt(x^2-9) = 9[root2 - log(root2+1)]. Both give 18. The existing Note and working already say this.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "3abbaf8f",
+  "verdict": "copy-mistake",
+  "print": "(a) -sqrt5 (b) sqrt5 (c) 2/sqrt5 (d) 1/sqrt5; key (b).",
+  "why": "Our option C is 2 sqrt5; the print has 2/sqrt5. The solution is garbled and is rewritten (t = tan x gives 1 + 5t^2 in the denominator).",
+  "edits": [
+   {
+    "field": "optionC",
+    "from": "\\(2\\sqrt{5}\\)",
+    "to": "\\(\\dfrac{2}{\\sqrt{5}}\\)"
+   },
+   {
+    "field": "solution",
+    "from": "Using \\(t = \\tan x\\): integrand becomes \\(\\frac{1}{5t^2+1}\\cdot\\frac{dt}{1}\\)... result is \\(\\frac{1}{\\sqrt{5}}\\tan^{-1}(\\sqrt{5}\\tan x)+c\\). So \\(f(x) = \\sqrt{5}\\tan x\\), \\(f(\\pi/4) = \\sqrt{5}\\). Matches option B: \\(\\sqrt{5}\\).",
+    "to": "Put \\(t = \\tan x\\), so \\(dx = \\dfrac{dt}{1+t^2}\\) and \\(\\cos 2x = \\dfrac{1-t^2}{1+t^2}\\). Then \\(3 - 2\\cos 2x = \\dfrac{1+5t^2}{1+t^2}\\), so the integral is \\(\\displaystyle\\int \\dfrac{dt}{1+5t^2} = \\dfrac{1}{\\sqrt{5}}\\tan^{-1}(\\sqrt{5}\\,t) + c\\). So \\(f(x) = \\sqrt{5}\\tan x\\) and \\(f(\\pi/4) = \\sqrt{5}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "cc596ace",
+  "verdict": "solution-only",
+  "print": "2022 QP Q4 matches our stem and options. Printed answer key: (b).",
+  "why": "R^2/lambda^4 gives 0.049, 0.035, 0.058, so Pz is largest. Only the words about the answer key need to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": ", as the answer key gives.",
+    "to": "."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f543dddd",
+  "verdict": "copy-mistake",
+  "print": "2022 QP Q131 is the integral of (3x-2)/((x+1)(x-2)^2) dx, with no set passage. Options (pictures) match ours. Printed key: (a).",
+  "why": "The context is our own placeholder and is not in the print. A=-5/9, B=5/9, C=4/3 confirms key A.",
+  "edits": [
+   {
+    "field": "context",
+    "from": "The question involves an indefinite integral shown as an image.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "92d85f66",
+  "verdict": "solution-only",
+  "print": "10 May 2023 S1 Q24 figure: NAND (A, B) feeding NAND with C. Options (d) 1,1. Printed key: (c) 1,0, and its working draws the first gate as AND.",
+  "why": "With the printed circuit, all zeros give 1 and all ones give 1, so D is right. Remove the old key note.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Outputs 1, 1 — option (d). (The 10 May 2023 S1 answer key prints (c) 1, 0, which the drawn gates do not give.)",
+    "to": " Outputs 1, 1."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "169a5c86",
+  "verdict": "solution-only",
+  "print": "10 May 2023 S2 Q148: x>=0, x+y<=3, x^2<=4y and y<=1+sqrt(x). Printed key: (d) 5/2.",
+  "why": "Row matches the print. The area is 19/12 + 11/12 = 5/2. Only the repair note needs to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Bank stem repaired 2026-09-25 against the 10 May 2023 Shift 2 key: the fourth condition is \\(y\\le1+\\sqrt x\\), not \\(1+x\\).]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "23d6cab1",
+  "verdict": "solution-only",
+  "print": "10 May 2023 S2 Q139 matches our stem and options. Printed key: (b) x - y + 4 = 0.",
+  "why": "The perpendicular at 135 degrees with length 2 root 2 gives -x + y = 4. The closing check and key notes are not for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Verification: distance from origin to \\(x - y + 4 = 0\\) is \\(\\dfrac{|4|}{\\sqrt{1+1}} = 2\\sqrt{2}\\) ✓; foot of perpendicular is at \\((-2, 2)\\), which lies in the second quadrant at angle \\(135^\\circ\\) from the x-axis ✓. Key A (\\(x+y=4\\)) has the right distance but its perpendicular makes \\(45^\\circ\\), not \\(135^\\circ\\). Matches option B: \\(x - y + 4 = 0\\).",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "262c2b45",
+  "verdict": "solution-only",
+  "print": "10 May 2023 S2 Q29 question paper prints the wave velocity as '6 m/s' (checked in the docx). The answer file works with 56/0.2 = 280 Hz, key (b).",
+  "why": "The printed 6 m/s gives 30 Hz, which is not an option, so our 56 m/s is the right reading and should stay. Remove the note and option-match text.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B: 280 Hz. (The stored wave speed \"6 m/s\" was an extraction error for 56 m/s, which the keyed answer requires.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "004f580b",
+  "verdict": "solution-only",
+  "print": "11 May 2023 S1 Q136 prints options root 3, root 6, root 5, root 7 sq. units. Printed key: (b).",
+  "why": "The cross product is (-4,-2,-2), so the area is root 6. Row matches the print; remove the extraction note.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B: \\(\\sqrt{6}\\) sq. units. (Note: original bank options were stored as integers \\(\\{3, 6, 5, 7\\}\\) — the radicals were dropped during extraction; corrected to \\(\\{\\sqrt{3}, \\sqrt{6}, \\sqrt{5}, \\sqrt{7}\\}\\) per source paper.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "2bc4c9c8",
+  "verdict": "solution-only",
+  "print": "11 May 2023 S1 Q149 prints options 0.2762, 0.1852, 0.2074, 0.7235. Printed key: (a), with working 20 x 0.216 x 0.064 = 0.2762.",
+  "why": "The exact value is 0.27648. The printed 0.2762 is slightly off but clearly the nearest option, so the row stays.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\approx 0.2765\\). Matches option A: 0.2762.",
+    "to": "\\approx 0.2765\\). The closest option is 0.2762."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "37e57303",
+  "verdict": "sound",
+  "print": "11 May 2023 S1 Q118 prints 'If equation of normal to the curve ... at t = 4 is', options as ours. Printed key: (d).",
+  "why": "The stray 'If' is in the print and does not change the question. The normal is 8x + 34y = 135.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "451cc11a",
+  "verdict": "solution-only",
+  "print": "11 May 2023 S1 Q48 prints (b) 3 x 10^-2 s and (d) 3 x 10^-2 s, the same value twice. Printed key: (a) 3 x 10^-3 s.",
+  "why": "dt = 2 x 3 / 2000 = 3 x 10^-3 s. The repeated wrong option is as printed and does not affect the answer. Remove the option-match text.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option A: \\(3 \\times 10^{-3}\\) s.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "7c756aac",
+  "verdict": "solution-only",
+  "print": "Q133 prints f(x) = (4/x^4)[1 - cos(x/2) - cos(x/4) + cos(x/2)cos(x/4)], options 1/32, 1/16, 1/8, 1/64. Printed answer (d) 1/64.",
+  "why": "Stem and key match the print. Bracket = (1-cos x/2)(1-cos x/4) ~ x^4/256, so f(0) = 1/64. Only the checking note needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option D: \\(\\dfrac{1}{64}\\). (Note: original bank stem stored the expression with \\(x^4\\) in the numerator and as a four-factor product in the denominator — both extraction errors; corrected to the form on the source paper.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "d7d50278",
+  "verdict": "faulty-in-print",
+  "print": "Q91: (a) CH2=CH-CH2-X (b) CH3-CH=CH-X (c) CH3=C≡C-X (d) C6H5-CH2-X. Printed answer (b).",
+  "why": "Option C is printed as in our row and is impossible: the CH3 carbon would need a double bond besides three H atoms. B is still the only vinylic halide.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "A vinylic halide has the halogen directly attached",
+    "to": "**Note:** Option C is misprinted, since CH\\(_3\\)=C would give a carbon more than four bonds. The answer is B, the only vinylic halide here.\n\nA vinylic halide has the halogen directly attached"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "07ef3b8a",
+  "verdict": "solution-only",
+  "print": "Q128 prints (sqrt(1+mx) - sqrt(1-mx))/x for -1<=x<0 and (2x+1)/(x-2) for 0<=x<=1. Printed answer (b) -1/2.",
+  "why": "Stem matches the print. Left limit is m and f(0) = -1/2, so m = -1/2. Remove the repair note.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Bank stem repaired 2026-09-25 against the 11 May 2024 Shift 1 paper: the numerator is \\(\\sqrt{1+mx}-\\sqrt{1-mx}\\).]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "4fff47c2",
+  "verdict": "solution-only",
+  "print": "Q104: 20 baskets, 6 defective, 2 drawn without replacement; options 0.6, 0.06, 0.006, 1.07. Printed answer (a) 0.6.",
+  "why": "E = 2 x 6/20 = 0.6; directly (168 + 2 x 30)/380 = 0.6. Remove the checking wording.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Verified by explicit calculation: ",
+    "to": "Directly: "
+   },
+   {
+    "field": "solution",
+    "from": " Matches option A: 0.6.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "4f3c7d3e",
+  "verdict": "solution-only",
+  "print": "Q95: ΔH = 28.1 kJ/mol, ΔSsys = 108.7 J/K/mol, 300 K; options 15.1, 93.6, 84.3, 202.3. Printed answer 15.1 (its working writes 4510/300 = 15.1).",
+  "why": "108.7 - 28100/300 = 108.7 - 93.67 = 15.03. A is the nearest option by a wide margin; 15.1 is a small rounding slip.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\approx 15.1\\text{ J K}^{-1}\\text{mol}^{-1}\\). Matches option A.",
+    "to": "\\approx 15.0\\text{ J K}^{-1}\\text{mol}^{-1}\\). The nearest option is \\(15.1\\text{ J K}^{-1}\\text{mol}^{-1}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "ecb799c4",
+  "verdict": "solution-only",
+  "print": "Q45: ratio of energy to raise a satellite to height h to that to put it into orbit at that height; options 2h/R, h/R, R/h, R/2h. Printed answer 2h/R.",
+  "why": "E1 = GMmh/(R(R+h)), E2 = GMm/(2(R+h)), ratio 2h/R. Only the key remark needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": ", option (a), as the answer key gives.",
+    "to": "."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "08e9c4a6",
+  "verdict": "solution-only",
+  "print": "Q90: shape of AB4E; options See saw, Bent, Trigonal pyramidal, T shape. Printed answer (a) See saw.",
+  "why": "Five electron pairs give trigonal bipyramidal electron geometry, not octahedral. With one lone pair the shape is see-saw.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "with octahedral electron geometry gives see-saw molecular shape. Matches option A: See saw.",
+    "to": "with trigonal bipyramidal electron geometry; the lone pair takes an equatorial place, so the molecular shape is see-saw."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "354a93dd",
+  "verdict": "faulty-in-print",
+  "print": "Q111 prints y = 2x^2 and x = 2y^2 at (1,1); options tan^-1 15/8, 7/8, 3/4, 1/4. Printed answer tan^-1(15/8).",
+  "why": "(1,1) is on neither curve (2 is not 1). At the real meeting points the angle is 90 degrees at (0,0) and tan^-1(3/4) at (1/2,1/2). The solution already opens with a correct Note, so the key stays and nothing changes.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "517133b2",
+  "verdict": "faulty-in-print",
+  "print": "Q65: 3-bromo-2-methylpentane with alc. KOH; (a) 2-Methylpentan-3-ol (b) 2-Methylpent-2-ene (c) 4-Methylpent-3-ene (d) 4-Methylpentan-3-ol. Printed answer (b).",
+  "why": "C is a wrongly numbered name for the compound in B, and A and D name one alcohol. E2 (Saytzeff) gives 2-methylpent-2-ene, so B is the only correct name.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Alc. KOH promotes E2 elimination.",
+    "to": "**Note:** Option C is the same compound as option B, numbered from the wrong end (and options A and D name the same alcohol). The answer is B, which has the correct name.\n\nAlc. KOH promotes E2 elimination."
+   },
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "75219f11",
+  "verdict": "sound",
+  "print": "Q131: '... is decreasing at the rate of rad./s when it's lower end is 4 m away from the wall.' Options -0.1, -0.025, 0.1, 0.025. Printed answer 0.025.",
+  "why": "The print itself has no blank before rad./s, so this is not our copying error. dθ/dt = -0.1/(5 x 4/5) = -0.025, so the rate of decrease is 0.025. Question, key and solution stand.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "0de4d810",
+  "verdict": "solution-only",
+  "print": "124. \"The converse of [p∧(∼q)]→r is\" (a) ∼r→(∼p∨q) (b) r→(∼p∧∼q) (c) (∼p∨q)→∼r (d) r→(p∧q). Answer file gives (∼p∨q)→∼r (C).",
+  "why": "Converse is r→(p∧∼q); its contrapositive is (∼p∨q)→∼r, so C is right. Only the ending of the solution is wrong for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Using De Morgan: equivalent form is \\((\\sim p\\vee q)\\rightarrow \\sim r\\). Answer key gives C. Matches option C.",
+    "to": "A statement is equivalent to its contrapositive, so this is the same as \\(\\sim(p\\wedge\\sim q)\\rightarrow\\sim r\\). By De Morgan's law, that is \\((\\sim p\\vee q)\\rightarrow \\sim r\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "7489f6f0",
+  "verdict": "solution-only",
+  "print": "55. \"Which from following compounds is NOT in solid state at 25°C?\" (a) ICI (b) IBr (c) IF3 (d) IF5.",
+  "why": "Question matches the print; IF5 melts near 9 °C and boils near 100 °C, so it is a liquid at 25 °C.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "but IF₅ is a colourless liquid/gas. Matches option D: IF₅.",
+    "to": "but IF₅ is a colourless liquid."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "84ad1248",
+  "verdict": "faulty-in-print",
+  "print": "149. \"...the probability that he is unable to solve at most two problem is\" (a) 256/49 (4/7)^18 (b) 1966/49 (4/7)^18 (c) 1710/49 (4/7)^18 (d) 1726/49 (4/7)^18. Answer file: 1966/49 (4/7)^18.",
+  "why": "At most 2 unsolved: (3/7)^18 (9+240+3040)/49 = 3289/49 (3/7)^18, not an option. At most 2 solved: (4/7)^18 (16+240+1710)/49 = option B.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "p(can't solve) = 4/7, q(can solve) = 3/7. \\(P(X\\leq 2) = P(0)+P(1)+P(2)\\), \\(n=20\\). Each term has the factor \\(\\left(\\frac{4}{7}\\right)^{18}\\): \\(P=\\left(\\frac{4}{7}\\right)^{18}\\cdot\\frac{16+240+1710}{49}=\\frac{1966}{49}\\left(\\frac{4}{7}\\right)^{18}\\). Matches option B.",
+    "to": "**Note:** The words \"unable to solve at most two\" do not lead to any option (they give \\(\\frac{3289}{49}\\left(\\frac{3}{7}\\right)^{18}\\)). The paper meant the probability that he is able to solve at most two problems.\n\nLet \\(X\\) be the number of problems solved, with \\(n=20\\), \\(P(\\text{solve})=\\frac{3}{7}\\) and \\(P(\\text{not solve})=\\frac{4}{7}\\). Then \\(P(X\\leq 2) = P(0)+P(1)+P(2)\\). Taking out \\(\\left(\\frac{4}{7}\\right)^{18}\\): \\(P=\\left(\\frac{4}{7}\\right)^{18}\\cdot\\frac{16+240+1710}{49}=\\frac{1966}{49}\\left(\\frac{4}{7}\\right)^{18}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9eb34472",
+  "verdict": "faulty-in-print",
+  "print": "10. Same stem and options as our row: 25% reflected by upper surface, 50% from lower surface. Answer file takes I1 = I0/4, I2 = 3I0/8 and gives (a).",
+  "why": "The lower-surface ray crosses the top again: 3/4 x 1/2 x 3/4 = 9/32 I0 (equally, T^2 R2 = (0.75)^2 x 0.5). That ratio is in no option; A follows only if the second loss is ignored.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The upper surface reflects",
+    "to": "**Note:** The light reflected at the lower surface must cross the upper surface again, so it comes out with only \\(\\frac{9}{32}I_0\\), and no option matches that. The paper ignored this second loss and took \\(\\frac{3}{8}I_0\\), which gives option A.\n\nThe upper surface reflects"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a6946252",
+  "verdict": "faulty-in-print",
+  "print": "48. \"A magnetic intensity of 00 A/m\" (first digit missing in the file; its answer uses 500). Options (a) 2.4x10^-3 (b) 1.2x10^-3 (c) 2.4x10^-4 (d) 1.2x10^-4, all in N/m^2.",
+  "why": "mu = B/H = 0.6/500 = 1.2x10^-3; also flux/(H A) = 2.4e-5/(500 x 4e-5) = 1.2e-3. Unit is Wb A^-1 m^-1, not N/m^2.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Flux density \\(B",
+    "to": "**Note:** The unit printed in the options, N/m\\(^2\\), is wrong. Permeability is measured in Wb A\\(^{-1}\\) m\\(^{-1}\\) (the same as N A\\(^{-2}\\)); the number in option B is correct.\n\nFlux density \\(B"
+   },
+   {
+    "field": "solution",
+    "from": "1.2\\times10^{-3}\\) N/m\\(^2\\). Matches option B.",
+    "to": "1.2\\times10^{-3}\\) Wb A\\(^{-1}\\) m\\(^{-1}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "c464993a",
+  "verdict": "solution-only",
+  "print": "134. \"If f(x) = x/(2-x), g(x) = (x+1)/(x+2), then (gogof)(x) =\" with the same four options.",
+  "why": "g(f(x)) = 2/(4-x), then g of that = (6-x)/(10-2x), key D. Only the bracketed repair note must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Bank stem repaired 2026-09-25 against the 4 May 2023 Shift 2 paper: \\(f(x)=\\dfrac{x}{2-x}\\); the stored copy read \\(x^2-x\\), for which no option matches.]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "450a4fa8",
+  "verdict": "faulty-in-print",
+  "print": "50. \"A tuning fork of frequency 340 Hz is vibrated just above a tube of 120 cm height...\" 45, 30, 35, 25 cm. No speed of sound given; answer file assumes v = 340 m/s and gets 45 cm.",
+  "why": "With v = 340 m/s, air columns are 25 and 75 cm (125 > 120), water 95 or 45 cm. Without v the question cannot be solved.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Resonance in closed pipe at",
+    "to": "**Note:** The speed of sound is not given in this question. The paper took it as 340 m/s.\n\nResonance in closed pipe at"
+   },
+   {
+    "field": "solution",
+    "from": "Water height = 120 - 75 = 45 cm (minimum water for resonance at 75 cm air column). Matches option A: 45 cm.",
+    "to": "The water height is \\(120 - 25 = 95\\) cm or \\(120 - 75 = 45\\) cm, so the minimum height of water is 45 cm."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "56955ed3",
+  "verdict": "copy-mistake",
+  "print": "41. (a) Sl1(100-l2)/[100(l2-l1)] (b) Sl2(100-l1)/[100(l1-l2)] (c) 100(l2-l1)/[Sl1(100-l2)] (d) 100(l2-l1)/[sl2(100-l1)].",
+  "why": "Our options turned 100(l2-l1) into 100l2 - l1 (C, D are a different expression). 1+S/X = l2(100-l1)/[l1(100-l2)] gives A.",
+  "edits": [
+   {
+    "field": "optionA",
+    "from": "{100l_2 - l_1 \\cdot 100}",
+    "to": "{100(l_2 - l_1)}"
+   },
+   {
+    "field": "optionB",
+    "from": "{100l_1 - l_2 \\cdot 100}",
+    "to": "{100(l_1 - l_2)}"
+   },
+   {
+    "field": "optionC",
+    "from": "{100l_2 - l_1}",
+    "to": "{100(l_2 - l_1)}"
+   },
+   {
+    "field": "optionD",
+    "from": "{100l_2 - l_1}",
+    "to": "{100(l_2 - l_1)}"
+   },
+   {
+    "field": "solution",
+    "from": "Solving gives \\(X = \\frac{Sl_1(100-l_2)}{100l_2-l_1 \\cdot 100}\\)... more precisely \\(X = \\frac{Sl_1(100-l_2)}{100(l_2-l_1)}\\). Matches option A.",
+    "to": "Dividing the second by the first: \\(\\frac{X+S}{X} = \\frac{l_2(100-l_1)}{l_1(100-l_2)}\\), so \\(\\frac{S}{X} = \\frac{100(l_2-l_1)}{l_1(100-l_2)}\\). Hence \\(X = \\frac{Sl_1(100-l_2)}{100(l_2-l_1)}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "0e4cf7c1",
+  "verdict": "copy-mistake",
+  "print": "149. \"Integrating factor of the differential equation dy/dx + y = (1+y)/x is\"; answer file (d) e^x/x.",
+  "why": "Print has (1+y)/x, not 1 + y/x. Then dy/dx + (1-1/x)y = 1/x, which the solution already says; IF = e^x/x.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "1 + \\frac{y}{x}",
+    "to": "\\frac{1+y}{x}"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option D.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "431afc97",
+  "verdict": "solution-only",
+  "print": "104. Print shows the second equation as x^2 - αx + r = 0, a typo for qx (its own answer file uses qx, and the options are in p, q). Options same as ours; answer (d).",
+  "why": "Our row's qx is a correct repair, keep it. β = (2q-p)/3, α = 2(2p-q)/3, r = (2/9)(2p-q)(2q-p). Only the closing sentence goes.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option D.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "96eceee1",
+  "verdict": "solution-only",
+  "print": "\"Resistance of a potentiometer wire is 2O Ω/m A cell of e.m.f. 1.5 V balances at 300 cm. The current through the wire is (a) 2.5 mA (b) 7.5 mA (c) 250 mA (d) 750 mA\". Answer file heading prints (b), but its working ends I = 1.5/6 = 250 mA.",
+  "why": "I = 1.5/(3 x 2) = 0.25 A = 250 mA, option C. The note about the key letter and 'Matches option C' are not for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** The paper's answer key prints the letter (b), 7.5 mA, but its own working ends at 250 mA, option (c), the answer shown.\n\nAt balance",
+    "to": "At balance"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option C.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a1a8f915",
+  "verdict": "solution-only",
+  "print": "\"The logic gate combination circuit shown in the figure performs the logic function of (a) AND (b) NAND (c) OR (d) XOR gate\". Figure: OR and NAND of A, B into AND. Printed answer: XOR.",
+  "why": "(A+B) AND NOT(A.B) gives 0,1,1,0, which is XOR. Remove the cross-paper check note (and the long dash).",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " — high only when the inputs differ. That is XOR, option (d). (The same circuit on 2 May 2023 S2 is keyed XOR.)",
+    "to": ", high only when the inputs differ. That is XOR, option (d)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f1d14627",
+  "verdict": "copy-mistake",
+  "print": "\"(a) O--;Na+ (b) O--;F (c) K;Ca++ (d) Ar;Al+3\". F carries no charge (checked in the .docx XML). Printed answer (a).",
+  "why": "Our B added a minus on F, which made two right options. Neutral F has 9 electrons against 10 for O2-, so only A is right.",
+  "edits": [
+   {
+    "field": "optionB",
+    "from": "\\(\\text{F}^{-}\\)",
+    "to": "\\(\\text{F}\\)"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option A.",
+    "to": " In the other pairs the electron counts differ: \\(\\text{O}^{2-}\\) 10 and F 9, K 19 and \\(\\text{Ca}^{2+}\\) 18, Ar 18 and \\(\\text{Al}^{3+}\\) 10."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "1a4fdb25",
+  "verdict": "solution-only",
+  "print": "\"NOT true for LDP? (a) I need O2 or peroxide 25 initiator (b) It is a branched chain polymer. (c) It needs low pressure about 6-4 atm (d) It is a branched chain polymer.\" Printed answer (c).",
+  "why": "The print itself repeats option (b) as (d), but only (c) is false (LDPE needs 1000 to 2000 atm), so the key stands. Remove 'Matches option C...'.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option C: It needs low pressure about 6-4 atm in synthesis process.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "345d4828",
+  "verdict": "faulty-in-print",
+  "print": "\"f(x) = sin^-1(2 log x / (1+(log x)^2)), then f'(e) is (a) 2/e (b) 1/2e (c) e (d) 1/e\". Printed answer (d), using f = 2 tan^-1(log x).",
+  "why": "At x = e, log x = 1: f = 2 atan L below and pi - 2 atan L above, slopes 1/e and -1/e. Also the derivative formula 2L/(1+L^2) has a sine of 1 there (a peak), so f'(e) does not exist.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Let \\(\\log x = \\tan\\phi\\); \\(f(x) = 2\\phi = 2\\tan^{-1}(\\log x)\\);",
+    "to": "For \\(x\\) just below \\(e\\), let \\(\\log x = \\tan\\phi\\); \\(f(x) = 2\\phi = 2\\tan^{-1}(\\log x)\\);"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option D: \\(\\frac{1}{e}\\).",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "3bbd9263",
+  "verdict": "faulty-in-print",
+  "print": "Stem and options as ours: \"(a) 0 (b) -2 (c) 2 (d) 5\". Printed answer (a): solves k^3-19k+30=0, k = 2, 3, -5, sum 0.",
+  "why": "At k=2 the lines are 2x+2y+2=0, 2x+2y+3=0, 3x+3y+2=0, all parallel. Only k=3 (point (0,-1)) and k=-5 (point (16/21,19/21)) work, sum -2. The printed key is wrong and B is right, so I change the key as well as the solution (parent to confirm).",
+  "edits": [
+   {
+    "field": "key",
+    "from": "A",
+    "to": "B"
+   },
+   {
+    "field": "solution",
+    "from": "Concurrent iff \\(\\begin{vmatrix} k & 2 & 2 \\\\ 2 & k & 3 \\\\ 3 & 3 & k \\end{vmatrix} = 0\\): \\(k(k^2 - 9) - 2(2k - 9) + 2(6 - 3k) = k^3 - 19k + 30 = 0\\), which factors as \\((k - 2)(k - 3)(k + 5) = 0\\). So \\(k \\in \\{2, 3, -5\\}\\) and \\(\\sum k_i = 0\\) — also immediate from Vieta, since the cubic has no \\(k^2\\) term. Matches option A.",
+    "to": "**Note:** The paper's key took 0 by counting \\(k = 2\\), but at \\(k = 2\\) the three lines are parallel and do not meet. The correct sum is \\(-2\\).\n\nFor concurrent lines \\(\\begin{vmatrix} k & 2 & 2 \\\\ 2 & k & 3 \\\\ 3 & 3 & k \\end{vmatrix} = 0\\), so \\(k^3 - 19k + 30 = 0\\), that is \\((k - 2)(k - 3)(k + 5) = 0\\). At \\(k = 2\\) the lines are \\(2x+2y+2=0\\), \\(2x+2y+3=0\\) and \\(3x+3y+2=0\\), which are parallel. At \\(k = 3\\) they meet at \\((0, -1)\\), and at \\(k = -5\\) they meet at \\(\\left(\\frac{16}{21}, \\frac{19}{21}\\right)\\). So \\(\\sum k_i = 3 + (-5) = -2\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "45a7993b",
+  "verdict": "solution-only",
+  "print": "\"thickness .9 x 10^3 cm ... 25th bright fringe ... λ = 5800 Å (a)1.65 (b)1.60 (c)1.55 (d)1.50\". Printed answer (d), working with 29 x 10^-5 m.",
+  "why": "The print's thickness is garbled and our stem's 2.9 x 10^-3 cm is the right reading: mu - 1 = 25 x 5.8e-5 / 2.9e-3 = 0.5. Only the note about our fix goes.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " (The paper prints the thickness as \\(10^{3}\\) cm; the answer needs \\(10^{-3}\\) cm.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "842f5218",
+  "verdict": "faulty-in-print",
+  "print": "\"(f = degrees of freedom) (a)(2+f)/(3+f) (b)(3+f)/(2+f) (c)(3+f)/(4+f) (d)(4+f)/(3+f)\". Printed answer (d), with U = (3/2 + 3/2 + f)RT, so f is the vibrational modes.",
+  "why": "With f as degrees of freedom, gamma = (f+2)/f; setting it equal to (4+f)/(3+f) gives f = -6, so no option fits. The existing Note and working already say this correctly, so no edit.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "ac1049b2",
+  "verdict": "solution-only",
+  "print": "\"curves y^2 = 6x and 9x^2 + by^2 = 16 intersect at right angle, b is (a)9/2 (b)6 (c)7/2 (d)4\". Printed answer (a).",
+  "why": "m1 m2 = -27x/(b y^2) = -1 with y^2 = 6x gives b = 9/2. Remove 'Matches option A'.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option A: \\(\\frac{9}{2}\\).",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "2a4269dc",
+  "verdict": "solution-only",
+  "print": "\"CH3Br -KCN-> A -Na/C2H5OH-> B (a)CH3CH (b)CH3OC2H5 (c)CH3Ona (d)CH3CH2NH2\". Option (a) is printed as CH3CH.",
+  "why": "CH3CN is reduced to CH3CH2NH2, the only right option. The odd distractor CH3CH is the print's own and does not affect the answer. Remove 'Matches option D'.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option D.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "6194eab2",
+  "verdict": "faulty-in-print",
+  "sure": "high",
+  "print": "2023 9 May S2 Q24: 'A square loop ABCD is moving with constant velocity v in a uniform magnetic field B ... perpendicular to the plane of paper and directed outward. The resistance of coil is R, then the rate of production of heat energy in the loop is [L - length of side of loop]'. No figure. Answer file: e_max = BLV, heat = B²L²V²/R, (b).",
+  "why": "A loop wholly inside a uniform field has constant flux, so no emf and no heat (not an option). B²L²v²/R holds only while one side of the loop has left the field, which the print never says.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The motional EMF is \\(\\varepsilon = BLv\\). Power (rate of heat production) \\(= \\frac{\\varepsilon^2}{R} = \\frac{B^2L^2v^2}{R}\\). Matches option B: \\(\\frac{B^2L^2V^2}{R}\\).",
+    "to": "**Note:** The question does not say that the loop is entering or leaving the field, and a loop moving wholly inside a uniform field produces no heat. The paper's answer takes the loop as being pulled out of the field.\n\nWhile one side of the loop is outside the field, the motional emf is \\(\\varepsilon = BLv\\). So the rate of heat production is \\(\\dfrac{\\varepsilon^2}{R} = \\dfrac{B^2L^2v^2}{R}\\)."
+   }
+  ]
+ },
+ {
+  "id": "c5653e29",
+  "verdict": "copy-mistake",
+  "sure": "high",
+  "print": "Q42: '... the ratio of work done by the system (W) during the expansion and the heat exchanged (Q) is' then on its own line '(γ = Cp/Cv)' in brackets. Options γ, γ-1, γ/(γ-1), (γ-1)/γ. Answer (d).",
+  "why": "We dropped the brackets round the definition of gamma, so the stem read as W/Q = γ. W/Q = (Cp - Cv)/Cp = (γ-1)/γ.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "is \\(\\gamma = \\frac{C_p}{C_v}\\)",
+    "to": "is \\(\\left(\\gamma = \\frac{C_p}{C_v}\\right)\\)"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option D.",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "56da11a6",
+  "verdict": "solution-only",
+  "sure": "high",
+  "print": "2024 10 May S1 Q132: '...committees of 5 persons that can be formed, if committee consists of at least 2 girls and at most 2 boys, are' (a) 300 (b) 320 (c) 321 (d) 322. Answer (c).",
+  "why": "280 + 40 + 1 = 321. Only the bracketed checking note has to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Bank stem restored 2026-09-25 to the 10 May 2024 Shift 1 wording; the stored copy was a telegraphic paraphrase.]",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "cb3835ef",
+  "verdict": "faulty-in-print",
+  "sure": "high",
+  "print": "2024 10 May S1 Q32: both speeds print as '0 m/s', velocity of sound 330 m/s. (b) 'more in the second case then in the first case'. Answer file works with 50 m/s (330+50)/330 and 330/(330-50).",
+  "why": "With 0 m/s both frequencies equal f, so the print is a misprint. At 50 m/s: f1 = 380f/330 = 1.15f, f2 = 330f/280 = 1.18f, so (b). Our bracketed 50 marks the repair; stem kept.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "First case, observer moving:",
+    "to": "**Note:** The paper prints the speed as 0 m/s, which is a misprint. It is taken as 50 m/s here, as the paper's answer does.\n\nFirst case, observer moving:"
+   },
+   {
+    "field": "solution",
+    "from": "The second is higher, option (b), as the answer key gives. The paper prints the speed as '0 m/s'; the answer key's working uses 50 m/s, shown in brackets.",
+    "to": "The second is higher, so the answer is option (b)."
+   }
+  ]
+ },
+ {
+  "id": "f3c46faa",
+  "verdict": "solution-only",
+  "sure": "high",
+  "print": "2024 10 May S1 Q115: f(x) = 2x - 3, g(x) = x³ + 5, then (fog)^-1(-9) is (a) -2 (b) 2 (c) -√2 (d) √2. Answer (a).",
+  "why": "2x³ + 7 = -9 gives x = -2. Options match the print; only the bracketed note has to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " [Option texts restored 2026-09-25 to the 10 May 2024 Shift 1 paper: \\(-2,\\ 2,\\ -\\sqrt2,\\ \\sqrt2\\); the stored copy showed two options as \\(-\\sqrt[3]{2}\\).]",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "f554bbf1",
+  "verdict": "faulty-in-print",
+  "sure": "high",
+  "print": "2024 10 May S1 Q26: 'Maximum kinetic energy of photon is E when wavelength of incident A radiation is λ. If wavelength ... is reduced to λ/3 then energy of photon becomes four times. Then work function of the metal is'. Answer (b) hc/3λ.",
+  "why": "A photon at λ/3 has 3 times the energy, not 4, so 'photon' must mean photoelectron. 4(hc/λ - φ) = 3hc/λ - φ gives φ = hc/3λ; check: E = 2hc/3λ and 4E = 8hc/3λ = 3hc/λ - hc/3λ.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "'Photon' here means the photoelectron. ",
+    "to": "**Note:** The question says photon where it means photoelectron: \\(E\\) is the maximum kinetic energy of the emitted electron.\n\n"
+   }
+  ]
+ },
+ {
+  "id": "0750401b",
+  "verdict": "faulty-in-print",
+  "sure": "high",
+  "print": "2024 10 May S2 Q18: jar A P, V, T; jar B 'P, V/4, 2T'. (a) 1:1 (b) 1:2 (c) 2:1 (d) 4:1. Answer file marks (d) but puts 2P for jar B in its working.",
+  "why": "As printed N_A/N_B = (PV/T)/(PV/8T) = 8, not offered. With 2P for jar B it is 4, which is what the paper's own working uses.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The paper's key, \\(4:1\\), is the answer if jar B is at temperature \\(T\\).",
+    "to": "The paper's answer, \\(4:1\\), takes the pressure in jar B as \\(2P\\)."
+   },
+   {
+    "field": "solution",
+    "from": "With jar B at \\(T\\) instead of \\(2T\\) the ratio is \\(4\\), option D.",
+    "to": "With pressure \\(2P\\) in jar B, \\(\\frac{N_A}{N_B} = \\frac{PV/T}{2P(V/4)/(2T)} = 4\\), option D."
+   }
+  ]
+ },
+ {
+  "id": "1a0449c4",
+  "verdict": "copy-mistake",
+  "sure": "high",
+  "print": "2024 10 May S2 Q114: options (a) √17/2 + 1 (b) (√17 - 1)/2 (c) (1 + √17)/2 (d) √17/2 - 1. Answer (c).",
+  "why": "Option A was miscopied as (√17+1)/2, the same number as C. The print's √17/2 + 1 is different. x² - |x| - 4 ≥ 0 gives a = (1+√17)/2.",
+  "edits": [
+   {
+    "field": "optionA",
+    "from": "\\(\\dfrac{\\sqrt{17}+1}{2}\\)",
+    "to": "\\(\\dfrac{\\sqrt{17}}{2}+1\\)"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option C: \\(\\dfrac{1+\\sqrt{17}}{2}\\). (Note: original bank stem rendered the argument as \\(|x| + \\dfrac{5}{x^2+1}\\) — a mid-expression parse error; corrected to the combined fraction \\(\\dfrac{|x|+5}{x^2+1}\\) per the source paper.)",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "id": "21fbba84",
+  "verdict": "copy-mistake",
+  "sure": "high",
+  "print": "2024 10 May S2 Q150 (question paper): 'The argument of (1 + i√3)/(√3 + i), i = √-1, is' (a) π/3 (b) π/4 (c) π/6 (d) π/2. The answer file marks (d), working with √3 - i.",
+  "why": "The printed question is sound: arg = π/3 - π/6 = π/6, option C. Also (1+i√3)(√3-i)/4 = (√3 + i)/2, argument π/6. Our stem had been changed to fit the answer file's slip, so restore the print and key C.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "{\\sqrt{3}-i}",
+    "to": "{\\sqrt{3}+i}"
+   },
+   {
+    "field": "key",
+    "from": "D",
+    "to": "C"
+   },
+   {
+    "field": "solution",
+    "from": "Multiply by the conjugate: \\(\\dfrac{(1+i\\sqrt3)(\\sqrt3+i)}{(\\sqrt3-i)(\\sqrt3+i)}=\\dfrac{\\sqrt3+i+3i+i^2\\sqrt3}{4}=\\dfrac{4i}{4}=i\\), whose argument is \\(\\dfrac{\\pi}{2}\\). Equivalently \\(\\arg(1+i\\sqrt3)-\\arg(\\sqrt3-i)=\\dfrac{\\pi}{3}-\\left(-\\dfrac{\\pi}{6}\\right)=\\dfrac{\\pi}{2}\\). [Bank stem repaired 2026-09-25 against the 10 May 2024 Shift 2 key, which works with denominator \\(\\sqrt3-i\\) and marks (d) \\(\\pi/2\\); the stored copy read \\(3+i\\), for which no option matches. The printed question paper itself shows \\(\\sqrt3+i\\), which would give \\(\\pi/6\\) — the key's stem is the one kept.]",
+    "to": "\\(\\arg\\left(\\dfrac{1+i\\sqrt3}{\\sqrt3+i}\\right)=\\arg(1+i\\sqrt3)-\\arg(\\sqrt3+i)=\\dfrac{\\pi}{3}-\\dfrac{\\pi}{6}=\\dfrac{\\pi}{6}\\)."
+   }
+  ]
+ },
+ {
+  "id": "56256a30",
+  "verdict": "faulty-in-print",
+  "sure": "high",
+  "print": "2024 10 May S2 Q33: 'monoatomic gas of molar mass m ... velocity V' with options MV²/R, MV²/2R, MV²/3R, MV²/3R·(d) 3MV²/2R. Answer (c).",
+  "why": "The m/M mix is in the print. ½nMV² = (3/2)nRΔT gives ΔT = MV²/3R. The existing Note already says this correctly, so no change.",
+  "edits": []
+ },
+ {
+  "id": "37042ade",
+  "verdict": "faulty-in-print",
+  "print": "Q15: 'path difference between two identical light waves at a point Q on the screen is  μm' (number blank, confirmed in the docx XML). Options 3rd dark, 4th bright, 5th dark, 6th bright. Printed answer (d), worked with 3 μm.",
+  "why": "With no number the question cannot be solved. The answer file takes 3 μm: 3e-6/5e-7 = 6, also 3e-6/5000 Å = 6 wavelengths. The bracket note in the stem is ours.",
+  "edits": [
+   {
+    "field": "text",
+    "from": " [the paper leaves the number out; 3 μm is the value its answer requires]",
+    "to": ""
+   },
+   {
+    "field": "solution",
+    "from": "\\(\\dfrac{3 \\times 10^{-6}}{5 \\times 10^{-7}} = 6\\): a whole number of wavelengths, so Q is on the 6th bright band. Option (d), the official key.",
+    "to": "**Note:** The printed paper leaves out the value of the path difference. The paper's answer takes it as 3 μm.\n\n\\(\\dfrac{3 \\times 10^{-6}}{5 \\times 10^{-7}} = 6\\). The path difference is a whole number of wavelengths, so Q is on the 6th bright band."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "4c798db3",
+  "verdict": "solution-only",
+  "print": "Q76: 'NOT prepared by the action of Grignards reagent on methanal?' (a) Ethanol (b) Propan-1-ol (c) Propan-2-ol (d) Butan-1-ol. Row matches.",
+  "why": "Methanal gives only primary alcohols, so propan-2-ol is the answer. Ethanal is an aldehyde, not a ketone.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Grignard + HCHO always gives primary alcohols. Propan-2-ol is a secondary alcohol and requires ketone (acetaldehyde). Matches option C.",
+    "to": "A Grignard reagent RMgX with methanal (HCHO) always gives a primary alcohol, RCH\\(_2\\)OH. This gives ethanol, propan-1-ol and butan-1-ol. Propan-2-ol is a secondary alcohol; it needs an aldehyde other than methanal, namely ethanal with CH\\(_3\\)MgX."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "8a0e54dd",
+  "verdict": "solution-only",
+  "print": "Q121: pieces sin ax/x + 3, 2x+7, sqrt(x^2+8) - b on [-2,2]; find 2a+3b; options -12, -10, 10, 12. Row matches.",
+  "why": "At 0: a+3 = 7, a = 4. At 1: 2+7 = 9 = 3-b, b = -6. 2a+3b = -10.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "At \\(x=1\\): \\(9=3-b=9\\Rightarrow b=-6\\).",
+    "to": "At \\(x=1\\): \\(2(1)+7=\\sqrt{1^2+8}-b\\), so \\(9=3-b\\Rightarrow b=-6\\)."
+   },
+   {
+    "field": "solution",
+    "from": " Matches option B: \\(-10\\).",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "b0646d67",
+  "verdict": "faulty-in-print",
+  "print": "Q57: n = 3 to 2, R_H = 109677 cm^-1; (a) 15354.8 (b) 82257.8 (c) 30515.4 (d) 41128.5 cm^-1. Printed answer (a) 15354.8.",
+  "why": "109677 x 5/36 = 15232.9; also 13.6 x 5/36 = 1.889 eV, about 656 nm, about 15234 cm^-1. No option is exact and A is nearest. The existing Note already says this.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "d6e21919",
+  "verdict": "solution-only",
+  "print": "Q141: '(1+sqrt(1+x)) tan x = 1+sqrt(1-x), then sin4x is' (a) x (b) -x (c) 4x (d) -4x. Printed answer (a). Row matches.",
+  "why": "The stem is not broken: with x = sin t the equation gives x = pi/4 - t/4, so sin4x = sin t = x. Numerically the root is about 0.6185 and sin 4x agrees. Only the option-letter sentence needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option A.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f13ca7f0",
+  "verdict": "copy-mistake",
+  "print": "Q48: (a) K(1+n) (b) K(n+1)/n (c) K (d) K/(n+1) (docx fraction: num K, den (n+1)). Printed answer (b).",
+  "why": "Our option D lost the fraction. l = l1(n+1)/n, so K1 = Kl/l1 = K(n+1)/n.",
+  "edits": [
+   {
+    "field": "optionD",
+    "from": "\\(K(n+1)\\)",
+    "to": "\\(\\frac{K}{(n+1)}\\)"
+   },
+   {
+    "field": "solution",
+    "from": "For the original spring, \\(K\\cdot l=\\text{const}\\). So \\(K_1=\\frac{Kl}{l_1}=\\frac{Kl}{nl_2}=K\\cdot\\frac{n+1}{n}\\). Matches option B: \\(\\frac{K(n+1)}{n}\\).",
+    "to": "For a spring, force constant \\(\\times\\) length is constant. Since \\(l_1=nl_2\\), the total length is \\(l=l_1+l_2=l_1\\dfrac{n+1}{n}\\). So \\(K_1=\\dfrac{Kl}{l_1}=\\dfrac{K(n+1)}{n}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "30335adb",
+  "verdict": "solution-only",
+  "print": "Q5: 'The diffraction fringes obtained by a single slit are of' (a) equal width (b) equal width and unequal intensit[y] (c) unequal width but equal intensity (d) unequal width and unequal intensity.",
+  "why": "Secondary maxima all have about the same width; the central one is twice as wide, and intensity falls outward. Key D stands.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "In single slit diffraction, the central maximum is widest, secondary maxima get progressively narrower, and all maxima have different intensities (central is most intense). Hence fringes are of unequal width and unequal intensity. Matches option D: unequal width and unequal intensity.",
+    "to": "In single slit diffraction the central maximum is twice as wide as each secondary maximum. The intensity is greatest at the centre and falls quickly for the maxima farther out. So the fringes are of unequal width and unequal intensity."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "848eaa9b",
+  "verdict": "solution-only",
+  "print": "Q132: 'The equation x^3+x-1=0 has' (a) no real root (b) exactly two (c) exactly one (d) more than two. Row matches.",
+  "why": "f' = 3x^2+1 > 0 and f changes sign on (0,1), so one real root. Remove the option-letter sentence.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option C.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9717bf86",
+  "verdict": "faulty-in-print",
+  "print": "Q34: 0.4 m, 500 turns, 3 A; coil 10 turns, radius 0.1 m, 0.4 A; (a) 3e-6 (b) 12e-6 (c) 6e-6 (d) 24e-6 Nm. Row matches.",
+  "why": "B = 1.5 pi e-3 T; torque = 10 x 0.4 x 0.01 pi x B = 0.06 pi^2 e-3 = 6e-4 Nm, not an option. Radius 0.01 m gives 6e-6. The existing Note already says this.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "991e11da",
+  "verdict": "faulty-in-print",
+  "print": "Q43: '8th maximum with wavelength λ1 ... 6th maximum with wavelength λ is at distance d2'; options use λ1 and λ2. Row matches the print.",
+  "why": "The second wavelength should be λ2: d2/d1 = 6λ2/8λ1 = 3λ2/4λ1. The Note is right; only the option-letter sentence needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "320bec99",
+  "verdict": "copy-mistake",
+  "print": "\"Identify substrate 'A' in the following reaction 2n A --[Dimethyl cadmium, over the arrow]--> 2n Propanone + n Cadminum chloride.\" Answer key: 77 (c).",
+  "why": "Dimethyl cadmium is the reagent written over the arrow (pandoc shows it as a phantom label), not a reactant added on the left. Putting it back over the arrow removes the balance problem. 2CH3COCl + (CH3)2Cd gives 2CH3COCH3 + CdCl2.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "\\(2n\\,A + \\text{dimethyl cadmium} \\rightarrow 2n\\,\\text{Propanone} + n\\,\\text{CdCl}_2\\)",
+    "to": "\\(2n\\,A \\xrightarrow{\\text{Dimethyl cadmium}} 2n\\,\\text{Propanone} + n\\,\\text{CdCl}_2\\)"
+   },
+   {
+    "field": "solution",
+    "from": "to give propanone. Matches option C: Ethanoyl chloride.",
+    "to": "to give propanone:\n\n\\(2\\,\\text{CH}_3\\text{COCl} + (\\text{CH}_3)_2\\text{Cd} \\rightarrow 2\\,\\text{CH}_3\\text{COCH}_3 + \\text{CdCl}_2\\)\n\nSo A is ethanoyl chloride."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "44285c7a",
+  "verdict": "solution-only",
+  "print": "\"Two spherical soap bubbles of radii 'a' and 'b' in vacuum coalesce under isothermal conditions...\" (c) sqrt(a^2+b^2). The printed answer also says surface energy is conserved.",
+  "why": "Question and key match the print. Surface energy is not conserved by principle; the gas amount (PV) is. (4T/a)a^3 + (4T/b)b^3 = (4T/R)R^3 gives R^2 = a^2 + b^2.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Under isothermal conditions, surface energy is conserved: \\(4\\pi a^2 T + 4\\pi b^2 T = 4\\pi R^2 T\\), so \\(R = \\sqrt{a^2+b^2}\\). Matches option C: \\(\\sqrt{a^2+b^2}\\).",
+    "to": "The outside is a vacuum, so the pressure inside a soap bubble of radius \\(r\\) is only the excess pressure \\(P = \\frac{4T}{r}\\).\n\nThe amount of gas and the temperature stay the same, so \\(P_1V_1 + P_2V_2 = PV\\):\n\n\\(\\frac{4T}{a}\\cdot\\frac{4}{3}\\pi a^3 + \\frac{4T}{b}\\cdot\\frac{4}{3}\\pi b^3 = \\frac{4T}{R}\\cdot\\frac{4}{3}\\pi R^3\\)\n\nThis gives \\(a^2 + b^2 = R^2\\), so \\(R = \\sqrt{a^2+b^2}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "787507f6",
+  "verdict": "copy-mistake",
+  "print": "\"90. What is formal charge on carbon in the following Lewis structure?\" followed by a picture of O=C=O with two lone pairs on each O. (a) 0 (b) 1 (c) -1 (d) 2. Answer (a).",
+  "why": "The print has a figure that our row replaced with the words '(CO2 Lewis structure shown)'. I viewed the picture. Formal charge = 4 - 0 - 8/2 = 0.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "(CO2 Lewis structure shown)",
+    "to": "\\(\\underset{\\cdot\\cdot}{\\ddot{\\text{O}}}=\\text{C}=\\underset{\\cdot\\cdot}{\\ddot{\\text{O}}}\\)"
+   },
+   {
+    "field": "solution",
+    "from": "\\(FC = V - L - B/2 = 4 - 0 - 8/2 = 0\\). Matches option A: 0.",
+    "to": "\\(FC = V - L - B/2\\). Carbon has \\(V = 4\\) valence electrons, no lone pair electrons (\\(L = 0\\)) and \\(B = 8\\) bonding electrons, so \\(FC = 4 - 0 - 8/2 = 0\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "8388d89e",
+  "verdict": "solution-only",
+  "print": "\"A lot of 100 bulbs contains 10 defective bulbs. Five bulbs are selected at random from the lot and are sent to retail store...\" (a) 7/5 (9/10)^4. Answer (a).",
+  "why": "Options and key match the print; only a few words of the stem are shortened, with no change of meaning. The solution carries an internal note about checking. q^5 + 5pq^4 = (9/10)^4 x 14/10.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option A. (Note: original bank options were stored as \\(\\dfrac{75\\cdot 9^4}{10^4}\\) etc. — a parse error where \\(\\dfrac{7}{5}\\!\\left(\\dfrac{9}{10}\\right)^4\\) lost its parentheses and division during extraction; corrected to the source-paper form.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "8f5b68e1",
+  "verdict": "solution-only",
+  "print": "\"The length of the perpendicular drawn from the point (1,2,3) to the line (x-6)/3 = (y-7)/2 = (z-7)/-2 is\" (a) 4 (b) 5 (c) 6 (d) 7 units. Answer (d).",
+  "why": "Question and key match the print. |PA|^2 = 66, PA.b = 17, |b|^2 = 17, so d^2 = 66 - 17 = 49 and d = 7.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(|\\overrightarrow{PA} \\times \\vec{b}| / |\\vec{b}|\\): computing cross product magnitude and dividing by \\(|\\vec{b}|=\\sqrt{17}\\) gives 7. Matches option D: 7 units.",
+    "to": "Here \\(|\\overrightarrow{PA}|^2 = 25+25+16 = 66\\), \\(\\overrightarrow{PA}\\cdot\\vec{b} = 15+10-8 = 17\\) and \\(|\\vec{b}|^2 = 9+4+4 = 17\\).\n\nThe projection of \\(\\overrightarrow{PA}\\) on the line has length \\(\\frac{17}{\\sqrt{17}} = \\sqrt{17}\\).\n\nSo \\(d^2 = 66 - 17 = 49\\), which gives \\(d = 7\\) units."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a2d6a128",
+  "verdict": "solution-only",
+  "print": "QP file: \"number of sp3 hybrid carbon atoms in HO(CH2)3CH(CH3)CH(CH3)2?\" (a) Five (b) Two (c) Eight (d) Four. Answer (c). A second copy of the paper drops the H.",
+  "why": "Question and key are right (3 CH2 + 2 CH + 3 CH3 = 8). The solution ends with a note about checking that is not for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option C. (The 14 May 2024 paper prints the formula with the leading H dropped; the 9 May 2024 paper prints the same compound as HO(CH₂)₃CH(CH₃)CH(CH₃)₂.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "ddf79ed2",
+  "verdict": "sound",
+  "print": "\"Which of the following amines on heating with chloroform generate foul smelling product?\" (a) Enthanamine (b) Ethylmethyl amine (c) Ehyldimethyl amine (d) Diethylmethyl amine. Answer (a).",
+  "why": "Our row matches the print, including the spellings. The answer is unique, and the solution already says alcoholic KOH is used in the carbylamine test. Correcting the two spellings would be optional tidying.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "f9448d0b",
+  "verdict": "faulty-in-print",
+  "print": "\"At constant temperature, increasing the pressure of a gas by 5% its volume will decrease by\" (a) 5% (b) 5.26% (c) 4.20% (d) 4.70%. The printed working gets -4.76%.",
+  "why": "The exact drop is 1 - 1/1.05 = 5/105 = 4.76% by both the ratio and the working, and no option gives it. Our solution already opens with a correct Note, so no edit is needed.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "4e396f78",
+  "verdict": "solution-only",
+  "print": "Q25 prints the same stem with a figure; options (a) 3 mm (b) 8 mm (c) 5 mm (d) 8 mm. Printed working: h = 5 mm.",
+  "why": "Our row matches the print; the repeated 8 mm is in the print and does not affect the one right answer. The solution skips the calculation: h = 2x10^-7 x 625 / (2.5x10^-3 x 9.8) = 5.1 mm.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Balancing magnetic repulsion with weight: \\(\\frac{\\mu_0 I^2 l}{2\\pi h}=mg\\). Solving gives \\(h=5\\,mm\\). Matches option C: 5 mm.",
+    "to": "The currents are opposite, so the wires repel. PQ rises until the magnetic force balances its weight:\n\n\\(\\frac{\\mu_0 I^2 l}{2\\pi h} = mg\\)\n\n\\(h = \\frac{\\mu_0 I^2 l}{2\\pi mg} = \\frac{2\\times10^{-7}\\times 25^2\\times 1}{2.5\\times10^{-3}\\times 9.8} \\approx 5.1\\times10^{-3}\\,\\text{m}\\)\n\nSo \\(h \\approx 5\\) mm."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "65ab776b",
+  "verdict": "faulty-in-print",
+  "print": "\"The materials suitable for making electromagnets should have\" (a) high & high (b) low retentivity & low coercivity (c) high retentivity & low coercivity (d) low & high. Printed answer (c).",
+  "why": "Low coercivity is agreed. Textbooks ask for low retentivity in a switchable core (option B), while the soft iron versus steel hysteresis comparison gives high retentivity (option C). Both can be defended; the paper took C.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Electromagnets require soft iron which should retain magnetism strongly (high retentivity) but be easily demagnetized (low coercivity). Matches option C.",
+    "to": "**Note:** Two options can be defended here, because many textbooks say an electromagnet core needs low retentivity and low coercivity. The paper took high retentivity and low coercivity.\n\nElectromagnets use soft iron. It becomes strongly magnetised and has a higher retentivity than steel on the hysteresis loop. Its low coercivity means it is easily demagnetised."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "d2d9585c",
+  "verdict": "copy-mistake",
+  "print": "9 May 2024 S1 Q110 (.docx): '(a) 5 (b) 13 (c) 12 (d) 15', no root signs on C or D. Answer file: (b), |z1+z2| = 13.",
+  "why": "Z1 = 6+11i, Z1+Z2 = 5+12i, modulus 13. Print has plain 12 and 15; our C and D carry roots the print does not. The bracket repair note is not for students.",
+  "edits": [
+   {
+    "field": "optionC",
+    "from": "\\(\\sqrt{12}\\)",
+    "to": "\\(12\\)"
+   },
+   {
+    "field": "optionD",
+    "from": "\\(\\sqrt{15}\\)",
+    "to": "\\(15\\)"
+   },
+   {
+    "field": "solution",
+    "from": " [Option (B) repaired 2026-09-25 against the 9 May 2024 Shift 1 key, which evaluates to \\(13\\); the stored option text read \\(\\sqrt{13}\\).]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "e938688d",
+  "verdict": "solution-only",
+  "print": "9 May 2024 S2 Q85: '10 dm³ dinitrogen reacts with 30 dm³ dihydrogen'; options 30 dm³, 20 dm³, 15 cm³, 10 dm³. Same as our row.",
+  "why": "N2 + 3H2 -> 2NH3: 10 and 30 dm³ are in the exact 1:3 ratio, so neither is limiting. 20 dm³ NH3 is right. 'Matches option B' is checking text.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "(H\\(_2\\) is limiting: 30 dm³ / 3 = 10 dm³ N\\(_2\\)). Matches option B.",
+    "to": "(10 dm³ N\\(_2\\) needs exactly 30 dm³ H\\(_2\\), so both gases are used up)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "180bf7d8",
+  "verdict": "copy-mistake",
+  "print": "19 April 2025 S-I Q43: has a figure (S, P1, P2, P3, then O). Text reads intensity '56 W/m²'; options 24, 20, 16, 8. Answer file: (a), using 256.",
+  "why": "The figure, which places O after P3, was left out of our row. 256/2 x 1/4 x 3/4 = 24. The printed 56 gives 5.25, which is no option, so our 256 is rightly kept.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "The intensity of light at point ' O ' is",
+    "to": "The intensity of light at point ' O ', after \\(P_{3}\\), is"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "2aa85818",
+  "verdict": "faulty-in-print",
+  "print": "19 April 2025 S-I Q3: 'the speed of the stone at the highest point', options gL, 2 gL, 4 gL, 8 gL (no root signs). Answer file: (c), v² = 4gL.",
+  "why": "T_max/T_min = (v²+5gL)/(v²-gL) = 3 gives v² = 4gL. Also T_max - T_min = 6mg with T_max = 3T_min gives the same. The speed is 2√(gL), not listed. The Note is right; 'keyed (c)' is not for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The paper's options are values of \\(v^2\\); keyed (c). ",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "4ca153e9",
+  "verdict": "sound",
+  "print": "19 April 2025 S-I Q71: '(c) Methanolic acid and phenyl methanol (d) Methanolic acid and benzoic acid'. Answer file: (c).",
+  "why": "Crossed Cannizzaro: HCHO is oxidised to methanoic acid, benzaldehyde is reduced to phenylmethanol. 'Methanolic' is the print's own spelling in C and D and does not change the answer.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "64dd9550",
+  "verdict": "faulty-in-print",
+  "print": "19 April 2025 S-I Q125: '... between x=0, x=π/3 and X-axis is' √2:1, 1:1, 2:1, 1:3. Answer file: (c) 2:1, from signed integrals.",
+  "why": "Areas: √3/2 and 1/2 + (1/2 - √3/4) = 1 - √3/4, about 1.53:1. Signed integrals give 2:1. The existing Note and working already say this correctly.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "cae180cc",
+  "verdict": "sound",
+  "print": "19 April 2025 S-I Q148: same three statements and options as our row, fractions typeset normally. Answer file: (c).",
+  "why": "p false (n=8 gives 77), q false (sum of squares 3), r true, so only (~p∨q)∧r is true. Our stored stem has proper \\frac, with no \\f{ or control characters; the doubt is mistaken.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "d1fd5c79",
+  "verdict": "faulty-in-print",
+  "print": "19 April 2025 S-I Q109: '[(p→q)∧-q]→r', a plain hyphen before q. Options use ∼. Answer file solves it with ∼q and marks (d).",
+  "why": "With ∼q the antecedent is true only for p, q both false; of the options only ∼q is true there (truth table and direct check). The solution wrongly says r is needed whenever q is false.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\([(p\\to q)\\wedge \\sim q]\\) is true only when \\(p\\to q\\) is true and \\(q\\) is false, which forces \\(p\\) false (and \\(q\\) false). For the conditional \\([(p\\to q)\\wedge \\sim q]\\to r\\) to be a tautology, \\(r\\) must be true whenever the antecedent is true, i.e. whenever \\(q\\) is false. So \\(r\\) must be true exactly when \\(\\sim q\\) is true; \\(r\\equiv \\sim q\\) guarantees this.",
+    "to": "**Note:** The paper prints \\(-q\\) in this statement pattern; read it as \\(\\sim q\\) (not \\(q\\)).\n\n\\((p\\to q)\\wedge \\sim q\\) is true only when \\(q\\) is false and \\(p\\to q\\) is true, that is, when \\(p\\) and \\(q\\) are both false. The whole pattern is a tautology if \\(r\\) is true in that case. Among the options, only \\(\\sim q\\) is true when \\(p\\) and \\(q\\) are both false; \\(p\\wedge\\sim q\\), \\(q\\vee p\\) and \\(p\\wedge q\\) are all false there. So \\(r\\equiv\\sim q\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "21f15bb5",
+  "verdict": "faulty-in-print",
+  "print": "19 April 2025 S-II Q3: 'The frequency of a tuning fork is 256 Hz. It will not resonate with the tuning fork of frequency' 256, 512, 754, 768. Answer file: (c), not an integral multiple.",
+  "why": "A fork resonates with another only at an equal natural frequency, so 512, 754 and 768 Hz all fail. A fork's overtones are also not integral multiples. The paper assumed harmonics.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "A tuning fork resonates only with a fork whose frequency is an integral multiple (harmonic) of its own. \\(512=2\\times256\\) and \\(768=3\\times256\\) are harmonics, and \\(256\\,Hz\\) is identical. But \\(754\\,Hz\\) is not an integral multiple of \\(256\\,Hz\\), so it will not resonate with the \\(256\\,Hz\\) fork.",
+    "to": "**Note:** Strictly, a 256 Hz tuning fork resonates only with another 256 Hz fork, so 512 Hz and 768 Hz would not resonate either. The paper treats whole-number multiples of 256 Hz as resonating and takes 754 Hz as the answer.\n\n\\(512=2\\times256\\) and \\(768=3\\times256\\), but \\(754\\) is not a whole-number multiple of \\(256\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "240f4826",
+  "verdict": "sound",
+  "print": "19 April 2025 S-II Q91: the scheme ends in 'B' with a superscript 3, exactly as our row; options phenol, o-, p-bromophenol, 2,4,6-tribromophenol.",
+  "why": "Dow process gives phenol; bromine water gives 2,4,6-tribromophenol. The superscript 3 is a stray mark in the print itself and does not affect the question.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "33597e5e",
+  "verdict": "faulty-in-print",
+  "print": "19 April 2025 S-II Q127: 'A^-1 = αI+βAα,β∈R where I is the identity matrix of order 2, hen 4(α+β)=' with 8/3, 2/3, 10/3, 1/3.",
+  "why": "A^-1 = (1/6)[[4,-2],[1,1]] gives β = -1/6, α = 5/6, so 4(α+β) = 8/3. Cayley-Hamilton (A² - 5A + 6I = 0) gives the same. The print lacks a comma after A and has 'hen' for 'then'.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(|A| = \\begin{vmatrix}",
+    "to": "**Note:** The paper misses a comma here: read it as \\(A^{-1}=\\alpha I+\\beta A\\), where \\(\\alpha,\\beta\\in R\\).\n\n\\(|A| = \\begin{vmatrix}"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "89bf610a",
+  "verdict": "faulty-in-print",
+  "print": "2025 20 April Shift II Q54: '(a) Propanol (b) Propanone (c) Propanil (d) Propanoic acid'. Answer file: '(c) An aldehyde (propanil) reacts with Schiff's reagent'.",
+  "why": "Both print files say Propanil, which is a herbicide, not propanal. Propanal is clearly meant and is the only aldehyde intended. The solution also talks about the source paper, so clean it.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** Propanil in the options means propanal.\n\nSchiff's reagent (decolourised fuchsin) restores a pink/magenta colour with aldehydes in the cold. Among the options only the aldehyde gives the test. 'Propanil' here is the source paper's spelling of propanal (an aldehyde), so it gives the pink colour.",
+    "to": "**Note:** Option C is printed as Propanil, but propanal is meant, and the paper takes option C as the answer.\n\nSchiff's reagent (decolourised fuchsin) gets back its pink or magenta colour with aldehydes in the cold. Propanal is an aldehyde, so it gives the test. Propanol (an alcohol), propanone (a ketone) and propanoic acid do not."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "688aacea",
+  "verdict": "sound",
+  "print": "2025 21 April Shift I Q100: '(c) Anisaldehyde (d) o-Phenols phonic acid'; 398 K and 6 atm on the arrow.",
+  "why": "Row matches the print. The garbled text is only in a wrong option; sodium phenoxide is the one right answer (Kolbe reaction).",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "a189c474",
+  "verdict": "faulty-in-print",
+  "print": "2025 21 April Shift I Q2: 'Each carries a current 'T''; its figure marks both currents I; answer (a).",
+  "why": "Figure: wires 2r apart, P is r beyond one, so 3r from the other. B = mu0 I/(2 pi) (1/r + 1/3r) = 2 mu0 I/(3 pi r). Only the letter in the stem is wrong.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "From the figure, point P lies",
+    "to": "**Note:** The question prints the current as T, but it is I, as marked in the figure.\n\nFrom the figure, point P lies"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "e36dea44",
+  "verdict": "sound",
+  "print": "2025 21 April Shift I Q61: 'Which of the following principal of green chemistry suggest use of chemicals made from plant-based sources?' (c) Use of renewable feed stocks.",
+  "why": "Row matches the print. Only a spelling and grammar slip, with no effect on the meaning or the answer.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "2732f820",
+  "verdict": "solution-only",
+  "print": "2025 21 April Shift II Q29: same stem, '(a) 4R0 (b) 16R0 (c) 36R0 (d) 81R0/16'.",
+  "why": "(6561 - 81)/(256 - 81) = 6480/175 = 37.0. The nearest option is 36R0. The step '37 is about 36' needs saying properly.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\approx 37 \\approx 36\\). So \\(R \\approx 36R_{0}\\).",
+    "to": "\\approx 37\\). So \\(R \\approx 37R_{0}\\), and the nearest option is \\(36R_{0}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9676bde6",
+  "verdict": "faulty-in-print",
+  "print": "2025 21 April Shift II Q47: options sqrt3 V, V/2, V, sqrt(3/2) V; answer file marks (d) and writes hc/lambda = phi0 + mv^2/2.",
+  "why": "(1/2)mv'^2 = 1.5(K + phi) - phi = 1.5K + 0.5phi, so v' > sqrt(3/2) V for any real work function. The existing Note already says this and what the paper took.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "cadc91b7",
+  "verdict": "faulty-in-print",
+  "print": "2025 21 April Shift II Q95: (a) 3-Bromo-2-methylbutane (b) 2-Bromo-2-methylbutane (c) 2-Bromo-3-methylbutane (d) 2-Bromobutane; answer (c).",
+  "why": "Anti-Markovnikov addition gives (CH3)2CH-CHBr-CH3. A and C both describe it; C is the correct name. The existing Note already tells the student.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "75c858bc",
+  "verdict": "solution-only",
+  "print": "2025 22 April Shift I Q142: same stem and options as our row.",
+  "why": "m = 3/4, c = +/- sqrt(20 x 9/16 - 5) = +/- 5/2; y = 3x/4 - 5/2 gives intercepts 10/3 and -5/2. Only the checking sentence must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " This matches option (B).",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "75e31e1f",
+  "verdict": "copy-mistake",
+  "print": "2025 22 April Shift II Q73: question file itself shows 'AlH( - B)2' (letters i and u missing); its answer file writes '(i - Bu)2' over the arrow, answer (b) Pent-3-enenitrile.",
+  "why": "The reagent is DIBAL-H, AlH(i-Bu)2. Our stem copies the garbled question file; the answer file of the same paper gives the missing letters.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "AlH( - B)_{2}",
+    "to": "AlH(i\\text{-}Bu)_{2}"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f561f4e8",
+  "verdict": "sound",
+  "print": "2025 22 April Shift II Q56: '(c) H2(g) + Cl2(g) -> HCl(g)', the same unbalanced equation as our row.",
+  "why": "Only A has more gas moles after reaction (delta n = +1), so only A does negative work. The unbalanced wrong option is as printed and does not change this.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "521d72c8",
+  "verdict": "sound",
+  "print": "Water value printed as \"Δ_{fH}H°(H2O) = - 285 kJ mol^-1\"; (c) -1355.00 kJ; answer key (c).",
+  "why": "2(-390)+3(-285)+280 = -1355. The stray H in the subscript is in the print itself, not our copying. Optional cosmetic fix: \\Delta_{fH}H^{\\circ} to \\Delta_{f}H^{\\circ}.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "74f39640",
+  "verdict": "faulty-in-print",
+  "print": "\"mother, father and their 8 children (4 boys and 4 girls) ... round table ... mother and father sit together and the males and females alternate?\" (a) 567 (b) 765 (c) 657 (d) 576; answer key (d), 4!x4! = 576.",
+  "why": "Way 1: fix father, mother 2 seats, 4!x4!, giving 1152. Way 2: all alternating circular seatings 4!x5! = 2880, times 2/5 for parents adjacent = 1152. Existing note already says this; no change. The chapter notes that defend 576 are a separate item.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "8cde2cfc",
+  "verdict": "sound",
+  "print": "\"... there exist x∈ s such that x⩾M''\" with the two primes typed as a superscript on M, lowercase s in the stem and in options (b), (d); answer key (c).",
+  "why": "Checked in the docx XML: our row matches the print, and key (c) is the correct negation. The primes are a misplaced closing quote in the print. Optional cosmetic fix: x\\geqslant M^{''}\\) to x\\geqslant M\\)\".",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "f2bd9498",
+  "verdict": "sound",
+  "print": "(a) Bromoethane (b) Bromoethane (c) Ethene (d) Ethyne; answer key (d), with a scheme showing A = bromoethene and B = ethyne.",
+  "why": "The duplicated option is printed that way. Both copies are wrong answers, so only (d) Ethyne is right.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "fa368bec",
+  "verdict": "sound",
+  "print": "(a) 25 Mh (b) 50 mH (c) 75 mH (d) 100 mH; answer key: 100 mH.",
+  "why": "L = 2 x 0.5 / 10 = 0.1 H. 'Mh' in option (a) is the print's own typo on a wrong option. Optional cosmetic fix to '25 mH'.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "0ac30e8b",
+  "verdict": "faulty-in-print",
+  "print": "(a) 2-Methylbut-2ene (b) 2-Methyl-2-propanol (c) 2-Methylbutan-1-ol (d) 2-Methylbutan-2-ol; answer key letter (a); its scheme picture shows both the 2-ol and the 1-ol giving the alkene, its text names the 1-ol.",
+  "why": "(d) dehydrates directly and (c) after a hydride shift, so two options are right; the existing note already says so. Owner may prefer key (d), the more direct answer; key left at (c).",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "336d8a5b",
+  "verdict": "solution-only",
+  "print": "(a) L²B/4π (b) L²IB/4π (c) L²B²/2 (d) L²IB/2; answer key (d) letter in our terms is not used: it prints (d) for Q16 with working ending L²BI/4π.",
+  "why": "τ = I x L²/4π x B, so key B is right. The last sentence is a checking note, and is also wrong since the answer file's working gives L²BI/4π. Delete it.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\nThe AK keys \\(\\dfrac{L^2 I B}{2}\\), which omits the correct area factor — it is wrong.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "442fe5f4",
+  "verdict": "faulty-in-print",
+  "print": "\"volume ... increased by 7% at constant temperature. The pressure should be increased by\" (d) 6.5%; answer key (d).",
+  "why": "P2 = P1/1.07, and also PV constant gives change -7/107 = -6.54%: pressure falls. The existing note already tells the student; no change.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "74561d2d",
+  "verdict": "faulty-in-print",
+  "print": "\"During the isothermal expansion, a confined ideal gas does (-150)J of work against its surroundings.\" (b) 150 J of heat has been removed; answer key (b).",
+  "why": "Expansion means ΔV>0 so W>0; equally, isothermal Q = nRT ln(V2/V1) > 0. Both contradict W = -150 J. The key uses the sign of W only.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Isothermal \\(\\Rightarrow \\Delta U = 0\\).",
+    "to": "**Note:** An expanding gas does positive work, so it cannot do \\(-150\\,J\\) of work in an expansion; the word should be compression. The paper went by the sign of the work and took (b).\n\nIsothermal \\(\\Rightarrow \\Delta U = 0\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9fad4753",
+  "verdict": "sound",
+  "print": "(a) Alkanol (b) Alkanoic acid (c) Alkyl hydrogen sulphate (d) Ox onium salt; answer key (d).",
+  "why": "Ethers are protonated to oxonium salts, so (d) is right. The split word is in the print. Optional cosmetic fix: 'Oxonium salt'.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "89b647b0",
+  "verdict": "solution-only",
+  "print": "Print: 'curves y=3^x and y=7^x intersect'; options as ours. Answer file marks (a), and its working ends with both log(3/7) and log(7/3) over 1+(log3)(log7).",
+  "why": "At (0,1) slopes are ln3 and ln7, so the acute angle has tan = ln(7/3)/(1+ln3 ln7). B is right. Only the checking text must go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B.\n\n[The source answer key marks option A, but A has a negative tangent and describes the obtuse angle between the curves; the key's own working lists both values.]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9b4d58e4",
+  "verdict": "faulty-in-print",
+  "print": "Print: 'A circular coil carrying current ' T ' has a radius ' r ' and ' n ' turns...'; options use I. Answer (c) mu0 nI/54r.",
+  "why": "The print itself has T for I (checked in the docx XML). On the axis B = mu0 nI r^2/(2(9r^2)^{3/2}) = mu0 nI/54r, so C stands.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Axial field: \\(B=",
+    "to": "**Note:** The question says current 'T'. It means current \\(I\\), as used in the options.\n\nAxial field: \\(B="
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "1de535fe",
+  "verdict": "solution-only",
+  "print": "Print options: 3-Iodohexane, 2-Iodopentane, 2-Iodo-2-methylbutane, 2-Iodo-3-methylbutane. Answer (c).",
+  "why": "C-2 of 2-iodo-2-methylbutane carries I, CH3, CH3, C2H5, so it is not chiral. The other three have a chiral carbon.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "In 2-iodo-2-methylbutane, C-2 bears two identical methyl-type groups (\\(\\text{CH}_3\\) and an ethyl plus another \\(\\text{CH}_3\\)) — it has two \\(\\text{CH}_3\\) groups, so it is not chiral and shows no optical isomerism.\nThe other options each have a chiral carbon.",
+    "to": "In 2-iodo-2-methylbutane, C-2 is joined to I, two \\(\\text{CH}_3\\) groups and one \\(\\text{C}_2\\text{H}_5\\) group. Two of its groups are the same, so it is not chiral and shows no optical isomerism.\nThe other options each have a chiral carbon: C-3 in 3-iodohexane, and C-2 in 2-iodopentane and in 2-iodo-3-methylbutane."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "3d07ad74",
+  "verdict": "faulty-in-print",
+  "print": "Print: 'does NOT form intermolecular hydrogen bonding? (a) Ethoxyethane (b) Butane (c) Phenol (d) Butan-1-ol'. Answer (b).",
+  "why": "Neither ethoxyethane nor butane has H on O, N or F, so neither bonds with its own molecules: two right options. The current solution already carries a clean Note saying so, so no edit.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "62ce252d",
+  "verdict": "faulty-in-print",
+  "print": "Print: 'If y = alpha log x + beta x^3 - x has extreme values at x = -1 and x = 1'. Answer (a) 0 and 1/3.",
+  "why": "log x is undefined at x = -1. y'(1)=0 gives alpha+3beta=1, which only option A satisfies; with log|x|, x=-1 also gives alpha=0, beta=1/3.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(y'=\\frac{\\alpha}{x}+3\\beta x^2-1\\).",
+    "to": "**Note:** \\(\\log x\\) is not defined at \\(x=-1\\), so the question should have \\(\\log|x|\\). The paper's answer is (a), which follows with \\(\\log|x|\\).\n\n\\(y'=\\frac{\\alpha}{x}+3\\beta x^2-1\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "d10ff80b",
+  "verdict": "faulty-in-print",
+  "print": "Print: '(a) 1/2 (b) 1/4 (c) 8/9 (d) 8/9'. Answer (c).",
+  "why": "Moles w/4 and w/32 give x(He) = 8/9; also mole ratio He:O2 = 8:1 gives 8/9. Options C and D are printed the same, and the existing Note already says it. No edit.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "4d47898e",
+  "verdict": "faulty-in-print",
+  "print": "Print: 'It is pushed downwards with velocity V so that it may continue to fall freely. The velocity V is', with a figure of the loop in the field. Answer (c) mgR/B^2l^2.",
+  "why": "Free fall means acceleration g; mgR/B^2l^2 is the speed with zero acceleration (mg = B^2l^2v/R). The print also has a figure that our row lacks (25x/26th april shift -II.docx, image10); the stem can be solved without it.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Induced emf \\(=Blv\\),",
+    "to": "**Note:** The words 'fall freely' are loose. The question means that the loop keeps falling with a steady velocity, without any acceleration.\n\nInduced emf \\(=Blv\\),"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "67f816e2",
+  "verdict": "solution-only",
+  "print": "Print: 'Under isothermal conditions, two soap bubbles of radii r1 and r2 coalesce to form a big drop.' Answer (c).",
+  "why": "Conserving moles with excess pressure 4T/r gives r^2 = r1^2 + r2^2. This assumes zero outside pressure, which the solution should state. The stem matches print.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Excess pressure in a bubble \\(P=\\dfrac{4T}{r}\\); isothermal coalescence conserves \\(PV\\):",
+    "to": "Take the outside pressure as zero (bubbles in vacuum). The pressure inside a bubble is then \\(P=\\dfrac{4T}{r}\\), and isothermal coalescence conserves \\(PV\\):"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a04b6290",
+  "verdict": "faulty-in-print",
+  "print": "Print (docx XML): (b) (p∧q)∧(-p∧q) (c) [(-q)∧p]∧q (d) (-q∧p)∨(p∨∼p), with a minus sign, while (a) uses ∼. Answer (d).",
+  "why": "The minus signs are in the print and stand for negation. Option d contains p ∨ ~p, so it is a tautology; the others are not.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Since \\(p \\vee \\sim p \\equiv T\\),",
+    "to": "**Note:** In options (b), (c) and (d) a minus sign is printed where the negation sign \\(\\sim\\) is meant.\n\nSince \\(p \\vee \\sim p \\equiv T\\),"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "bfaa7636",
+  "verdict": "copy-mistake",
+  "print": "Print: (a) 20x+15y≤640, 5x+8y≥500; (b) 20x+15y≤640, 5x+8y≤500; (c) 20x+5y≤8, 5x+8y≤10; (d) 4x+3y≤128, 5x+8y≥500; all with x,y≥0, maximize z=25x+18y. Answer (b).",
+  "why": "The content matches the print, but our copy broke the maths markup (display brackets, calligraphic x, a loose 5). Rewritten inline; key B is right (640 and 500 minutes).",
+  "edits": [
+   {
+    "field": "optionA",
+    "from": "Maximize \\(z = 25x + 18y\\) subject to \\(20x + 15y \\leq 640\\) \\[5x + 8y\\ \\geq 500\\] \\[x,y \\geq 0\\]",
+    "to": "Maximize \\(z = 25x + 18y\\) subject to \\(20x + 15y \\leq 640\\), \\(5x + 8y \\geq 500\\), \\(x, y \\geq 0\\)"
+   },
+   {
+    "field": "optionB",
+    "from": "Maximize \\(z = 25x + 18y\\) subject to \\(20x + 15y \\leq 640\\) 5\\(\\mathcal{x} + 8y \\leq 500\\) \\[\\mathcal{x,}y \\geq 0\\]",
+    "to": "Maximize \\(z = 25x + 18y\\) subject to \\(20x + 15y \\leq 640\\), \\(5x + 8y \\leq 500\\), \\(x, y \\geq 0\\)"
+   },
+   {
+    "field": "optionC",
+    "from": "Maximize \\(z = 25x + 18y\\) subject to \\(20x + 5y \\leq 8\\) 5\\(\\mathcal{x} + 8y \\leq 10\\) \\[\\mathcal{x,}y \\geq 0\\]",
+    "to": "Maximize \\(z = 25x + 18y\\) subject to \\(20x + 5y \\leq 8\\), \\(5x + 8y \\leq 10\\), \\(x, y \\geq 0\\)"
+   },
+   {
+    "field": "optionD",
+    "from": "Maximize \\(z = 25x + 18y\\) subject to \\(4x + 3y \\leq 128\\) 5\\(\\mathcal{x} + 8y \\geq 500\\) \\[\\mathcal{x,}y \\geq 0\\]",
+    "to": "Maximize \\(z = 25x + 18y\\) subject to \\(4x + 3y \\leq 128\\), \\(5x + 8y \\geq 500\\), \\(x, y \\geq 0\\)"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "3821aaff",
+  "verdict": "copy-mistake",
+  "print": "Stem as ours. Options (a) to (d) are four graphs with lines y=x+1, y=x-2, x=2, y=4: (a) shades the triangle left, (b) the quadrilateral right of x=2, (c) the part under y=x+1 left of x=2, (d) both the left and right regions. Answer (b).",
+  "why": "Read all four figures in the docx. Our prose for A, C and D is wrong (A and C vertices; D is two regions, not a band) and carries hints. Figures would be better still; these texts describe them neutrally.",
+  "edits": [
+   {
+    "field": "optionA",
+    "from": "Shaded triangle bounded by the Y-axis (x=0), the line y=4, and the line y=x+1 — vertices about (0,0), (0,4), (3,4) (lies to the LEFT of x=2).",
+    "to": "Shaded triangle with corners (0, 1), (0, 4) and (3, 4)."
+   },
+   {
+    "field": "optionB",
+    "from": "Shaded quadrilateral to the right of x=2, between the lines y=x-2 and y=x+1, below y=4 — vertices about (2,0), (2,3), (3,4), (6,4).",
+    "to": "Shaded quadrilateral with corners (2, 0), (6, 4), (3, 4) and (2, 3)."
+   },
+   {
+    "field": "optionC",
+    "from": "Shaded triangle near the origin bounded by x=2, the X-axis and y=x+1 — vertices about (0,0), (2,0), (2,3).",
+    "to": "Shaded quadrilateral with corners (0, 0), (2, 0), (2, 3) and (0, 1)."
+   },
+   {
+    "field": "optionD",
+    "from": "Shaded diagonal band between y=x+1 and y=x-2 extending from near O to the right, below y=4 (includes the region with x<2).",
+    "to": "Two shaded regions: one with corners (0, 1), (0, 4), (2, 4) and (2, 3), and one with corners (2, 0), (6, 4), (3, 4) and (2, 3)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9b3e126f",
+  "verdict": "faulty-in-print",
+  "print": "\"If a, b, c are three vectors such that a∣ = 3, |b| = 5, |c| = 7 then ... does not exceed\" (the opening bar before a is missing in the docx itself). (a) 83 (b) 166 (c) 249 (d) 105. Answer (c).",
+  "why": "The docx XML has no opening bar, so our row matches it. With |a|=3: 2(83) - 2S and 83 + 2S >= 0 give 249. It is attained, since 3, 5, 7 can close a triangle (a+b+c=0).",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(|\\overline{a}-\\overline{b}|^2 + |\\overline{b}-\\overline{c}|^2",
+    "to": "**Note:** The paper leaves out the first modulus bar. Read the first condition as \\(|\\overline{a}| = 3\\).\n\n\\(|\\overline{a}-\\overline{b}|^2 + |\\overline{b}-\\overline{c}|^2"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "545246c7",
+  "verdict": "solution-only",
+  "print": "\"If salicylic acid (138 u) reacts with acetic anhydride (102 u) to from aspirin (180 u) calculate % atom economy.\" (a) 25% (b) 50% (c) 65% (d) 75%. Answer (d).",
+  "why": "180/(138+102) = 75%, key right. The 'to from' typo is in the print too, so the stem is not a copy mistake. Only the 'Matches option D' line needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option D.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "579d61d2",
+  "verdict": "faulty-in-print",
+  "print": "\"Which among the following is NOT benzylic halide?\" (a) Triphenylmethane (b) 1-Bromo-1-phenylethane (c) 2-Bromo-2-phenylpropane (d) 1-Bromo-2-phenylbutane. Answer (d).",
+  "why": "A is a hydrocarbon, so not a halide of any kind. D has Br on C-1 and phenyl on C-2, so not benzylic. Two options fit. The note is already there; only the check text goes.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option D.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "5864dafe",
+  "verdict": "faulty-in-print",
+  "print": "\"... The slit width is 2 mm ... thickness 0.04 mm is placed over one of the slits, then there will be a lateral displacement of the fringes by\" (a) 0.5 cm (b) 1 cm (c) 1.5 cm (d) 2 cm. Answer (b).",
+  "why": "Print matches. The shift (mu-1)tD/d needs the slit separation, not the width: 0.5 x 0.04 mm x 1000 mm / 2 mm = 10 mm.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Introducing a thin glass plate",
+    "to": "**Note:** The paper calls 2 mm the slit width, but it has to be the distance between the two slits, \\(d\\). The paper's answer, 1 cm, uses it that way.\n\nIntroducing a thin glass plate"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a0639daf",
+  "verdict": "solution-only",
+  "print": "Integral from -2 to 2 of |x^2 - x - 2| dx. (a) 17/3 (b) 19/3 (c) 19 (d) 17. Answer (b).",
+  "why": "The pieces are 11/6 and 27/6, total 38/6 = 19/3. Only the loose working sentence needs replacing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Evaluating, the first integral \\(=\\frac{11}{6}\\) and the second \\(=\\frac{27}{6}\\)... computing precisely gives a total of \\(\\frac{19}{3}\\).",
+    "to": "The first integral is \\(\\frac{11}{6}\\) and the second is \\(\\frac{27}{6}\\), so the total is \\(\\frac{11}{6}+\\frac{27}{6}=\\frac{38}{6}=\\frac{19}{3}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a6d380ef",
+  "verdict": "faulty-in-print",
+  "print": "\"The function defined by f(x) = (2x+3)/(3x+4), x ≠ -4/3 is\" (a) only one (b) only onto (c) onto for y ≠ 2/3 and one-one (d) neither one-one nor onto. Answer (c).",
+  "why": "Print matches, with no codomain. f is one-one (cross-multiplying, and also two decreasing branches with separate ranges); range is all y except 2/3. With codomain R, 'only one-one' would also be true.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "For \\(f(x)=\\frac{2x+3}{3x+4}\\):",
+    "to": "**Note:** The paper does not give the codomain, and option A \"only one\" seems to mean \"only one-one\". The paper took option C: the function is one-one, and onto when \\(y=\\frac{2}{3}\\) is left out of the codomain.\n\nFor \\(f(x)=\\frac{2x+3}{3x+4}\\):"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "009b24ef",
+  "verdict": "faulty-in-print",
+  "print": "\"The number of integral values of k ... represents a circle whose radius cannot exceeds 5, are\" (a) 16 (b) 15 (c) 14 (d) 12. Answer (a).",
+  "why": "r^2 = (2k^2-2k-19)/4. r <= 5 gives k = -7..8 (16). A real circle needs r^2 > 0, which removes k = -2..3, leaving 10, not an option. The existing note already says this correctly.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "13417945",
+  "verdict": "faulty-in-print",
+  "print": "\"The approximate value of cos(59°30') is (given 1° = 0.0175°, sin60° = 0.8660)\" (a) 0.5076 (b) 0.5176 (c) 0.5256 (d) 0.5150. Answer (a).",
+  "why": "Print has the wrong unit; it should be radians. 0.5 + 0.00875 x 0.8660 = 0.50758, and the true cos 59.5° is 0.50754.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Let \\(f(x)=\\cos x\\),",
+    "to": "**Note:** The paper prints \\(1^{\\circ}=0.0175^{\\circ}\\). It should be \\(1^{\\circ}=0.0175\\) radian.\n\nLet \\(f(x)=\\cos x\\),"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "40077a87",
+  "verdict": "sound",
+  "print": "(cos θ + i sin θ)^4 / (sin θ + i cos θ)^5. (a) cos θ - i sin θ (b) cos 9θ - i sin 9θ (c) sin θ - i cos θ (d) sin 9θ - i cos 9θ. Answer (d).",
+  "why": "(sin θ + i cos θ)^5 = i e^(-5iθ), so the ratio is -i e^(9iθ) = sin 9θ - i cos 9θ. The doubt is about a /notes trap, not this row; that trap does look false for power 5 and should be checked separately.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "1419e853",
+  "verdict": "faulty-in-print",
+  "print": "11 April Morning Q146: '...is proportional to (e = electronic charge)' (A) e^2/2r^2 (B) e^2/r (C) e^2/2r (D) e^2/r^2. Our transcription keys C.",
+  "why": "KE = ke^2/2r, so KE is proportional to e^2/r, and e^2/2r is a constant multiple of that.\nCheck by scaling: doubling r halves both B and C, as it does KE.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The Coulomb force supplies",
+    "to": "**Note:** Options (B) and (C) differ only by a constant number, so both are proportional to the kinetic energy. The paper took (C), which keeps the factor 2 from the expression for kinetic energy.\n\nThe Coulomb force supplies"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "4be27e21",
+  "verdict": "sound",
+  "print": "11 April Evening Q16: '...were allowed to react at 1 bar. Pressure to form gaseous ethyl chloride. What is the work done during the reaction?' (A) 15 J. Our transcription keys A.",
+  "why": "The row matches the print, including the stray full stop; the meaning is clear.\n150 mL of gas disappears at 1 bar: W = +10^5 x 150 x 10^-6 = 15 J.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "60e911ae",
+  "verdict": "faulty-in-print",
+  "print": "12 May Morning: 'two molar specific heats of a gas is 7000 J-kg^-1-K^-1 ... molar specific heat ... at constant pressure in J-kg^-1-K^-1' (C) 24500 in our transcription (PDF text layer confirms the 'molar' wording).",
+  "why": "J kg^-1 K^-1 is the unit of specific heat per kg, not molar.\nCv = 7000/0.4 = 17500 and Cp = 24500; also Cp = gamma R/(gamma-1) = 3.5 x 7000 = 24500.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(C_p - C_v = 7000\\) and",
+    "to": "**Note:** The question says molar specific heat but gives the unit J kg\\(^{-1}\\) K\\(^{-1}\\), which is for specific heat per kilogram. The working and the answer, \\(24500\\), are the same.\n\n\\(C_p - C_v = 7000\\) and"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9832aaa6",
+  "verdict": "sound",
+  "print": "12 May Evening Q41: 'Identify the product obtained when tert-Butyl methyl ether is heated with hot HI.' Options as ours; our transcription keys D.",
+  "why": "The print says hot HI. With hot HI both alkyl groups end as iodides (cold HI gives one iodide and one alcohol).\nSo CH3I + (CH3)3CI is the intended and correct choice.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "273f6021",
+  "verdict": "faulty-in-print",
+  "print": "13 April Evening Q51: 'p(x) has roots 1 and alpha, q(x) has roots 1 and beta. Let alpha and beta be the roots of r(x)=p(x)+q(x). Then lim [sqrt p - sqrt q] =' (A) 0; no leading coefficients. Our transcription keys A.",
+  "why": "With p=a(x-1)(x-alpha), q=b(x-1)(x-beta), the root condition forces alpha=beta=1.\nThen sqrt p - sqrt q = (sqrt a - sqrt b)|x-1|, which tends to 0 only if a=b.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The stem gives no leading coefficients and the limit is finite only if they are equal, so take both polynomials monic: ",
+    "to": "**Note:** The question does not give the leading coefficients of \\(p(x)\\) and \\(q(x)\\), and the limit is \\(0\\) only when they are equal. The paper took them as equal and the answer as \\(0\\).\n\nTake both polynomials monic: "
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "eb3a39aa",
+  "verdict": "sound",
+  "print": "14 May Morning Q141: '25% of light is reflected by upper surface (I1) and 50% of light is reflected from lower surface (I2). The ratio I2 to I1 is' (B) 3 : 2. Our transcription keys B.",
+  "why": "I1 = 0.25 I0; half of the remaining 0.75 I0 is reflected at the lower surface, 0.375 I0, so 3:2.\nThe question asks for the light reflected from the lower surface, not what later leaves the top, so 9:8 is not meant.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "26522be5",
+  "verdict": "faulty-in-print",
+  "print": "15 April Evening Q116: '...The temperature at which E1 = E2 possible is (N = number of molecules, R = gas constant)' (B) 2eVN/3R. Our transcription keys B.",
+  "why": "(3/2)kT = eV gives T = 2eV/3k; with k = R/N this needs N = Avogadro's number.\nCheck per mole: (3/2)RT = N eV gives T = 2eVN/3R.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(E_1 = \\dfrac{3}{2}kT = \\dfrac{3RT}{2N}\\) (N here is Avogadro's number of molecules per mole)",
+    "to": "**Note:** The question calls \\(N\\) the number of molecules, but the options are right only if \\(N\\) is Avogadro's number, the number of molecules in one mole.\n\n\\(E_1 = \\dfrac{3}{2}kT = \\dfrac{3RT}{2N}\\)"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "934deac8",
+  "verdict": "sound",
+  "print": "15 April Evening Q28: options (A) and (C) are both printed -d[A]/dt = -d[D]/dt; (D) -(1/2)d[A]/dt = +(1/3)d[C]/dt. Our transcription keys D.",
+  "why": "The repeated option is in the print and both copies are wrong.\nOnly D follows from the coefficients 2 and 3, so the question has one right answer.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "a92c8c2d",
+  "verdict": "faulty-in-print",
+  "print": "15 April Evening Q3: 'velocity of the electron in Bohr's first orbit is 2.19 x 10^6 Ms^-1' (A) 332 pm. Our transcription keys A.",
+  "why": "The print has Ms^-1, which would mean megametres per second; m s^-1 is meant.\nh/(mv) = 6.626e-34/(9.10938e-31 x 2.19e6) = 3.32e-10 m.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(\\lambda = \\dfrac{h}{mv} = ",
+    "to": "**Note:** The velocity is printed with the unit Ms\\(^{-1}\\). It should be m s\\(^{-1}\\), and the paper's answer, \\(332\\) pm, uses that.\n\n\\(\\lambda = \\dfrac{h}{mv} = "
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f26fa446",
+  "verdict": "sound",
+  "print": "15 April Evening Q103: 'velocity v, making an angle of 60 with the vertical ... 60 with the horizontal' (A) sqrt3 v/2 (B) sqrt3 v (C) v/2 (D) V. Our transcription keys B.",
+  "why": "Horizontal velocity v cos30 is constant, so u cos60 = v cos30 and u = sqrt3 v.\nThis happens on the way down, v^2/g below the hit point, which is possible for a small v, so the doubt does not break the question.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "32b8a283",
+  "verdict": "faulty-in-print",
+  "print": "18 Apr Morning PDF p6, Q30: (A) Cl- (B) [Fe(CN)6]4- (C) PO4 2- (D) SO4 2-. Page seen; the print shows PO4 2-.",
+  "why": "Phosphate is PO4 3-, so option C is a misprint. Fe(CN)6 4- has the highest negative charge either way, so B stands.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "By the Hardy-Schulze rule,",
+    "to": "**Note:** Option C is misprinted in the paper: the phosphate ion is \\(\\mathrm{PO_4^{3-}}\\), not \\(\\mathrm{PO_4^{2-}}\\). The answer is still B.\n\nBy the Hardy-Schulze rule,"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "4d180428",
+  "verdict": "faulty-in-print",
+  "print": "18 Apr Morning PDF p18, Q106: 'roll down on the same smooth inclined plane'; options 14/15, 15/14, 13/14, 11/15. Page seen.",
+  "why": "A truly smooth plane gives no friction, so no rolling and both accelerate at g sin theta (ratio 1, not listed). With rolling, (2/3)/(5/7) = 14/15.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Rolling acceleration is",
+    "to": "**Note:** The question says \"smooth\", but a body cannot roll without friction. Take the plane as rough enough for pure rolling, which is what the answer assumes.\n\nRolling acceleration is"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "95620d84",
+  "verdict": "faulty-in-print",
+  "print": "18 Apr Morning PDF text, Q16: '(D) Butanoic acidaa'. Keyed answer in the bank is C, Propanoic acid.",
+  "why": "The stray 'aa' is in the print too. Key C is right (HCOOH, then ethanoic, then propanoic). Only tidy the typo; a student note would add nothing.",
+  "edits": [
+   {
+    "field": "optionD",
+    "from": "Butanoic acidaa",
+    "to": "Butanoic acid"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "14f669b6",
+  "verdict": "sound",
+  "print": "18 Apr Evening PDF text, Q37: same stem (3,4-diethyl-3,4-dimethyl hexane) and same four chloroalkanes. Key C.",
+  "why": "Coupling two (C2H5)2C(CH3) groups gives exactly the product, and only C does that. Tertiary halides couple poorly in practice, but the intended answer is unique.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "6aa1dde5",
+  "verdict": "faulty-in-print",
+  "print": "19 Apr Morning PDF p16, Q85: {(x,y) | y <= x^2, xy <= 8, y >= 1}, no x >= 0. Options match. Page seen.",
+  "why": "For x <= -1, xy <= 8 holds and 1 <= y <= x^2 is unbounded (integral of x^2 - 1 diverges; horizontal strips also run to minus infinity). With x >= 0: 16 log 2 - 14/3.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(y = x^2\\) and \\(xy = 8\\) meet at",
+    "to": "**Note:** The question leaves out the condition \\(x \\ge 0\\). Without it the region extends without limit on the left, so the paper's answer is the area of the part with \\(x \\ge 0\\).\n\n\\(y = x^2\\) and \\(xy = 8\\) meet at"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "0382c7f4",
+  "verdict": "faulty-in-print",
+  "print": "19 May Morning PDF p8, Q40: [CO(NH3)6][Cr(CN)6] and [Cr(NH3)6][CO(CN)6], with capital CO. Page seen. Option B Co-ordinate Isomerism.",
+  "why": "CO in the print is a misprint for the metal Co. Ligands are exchanged between the two metal centres, so coordination isomerism.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The ligands are exchanged between",
+    "to": "**Note:** The paper prints \"CO\" in both formulas; it means cobalt, \\(\\mathrm{Co}\\), not carbon monoxide.\n\nThe ligands are exchanged between"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "b69935ab",
+  "verdict": "sound",
+  "print": "19 May Morning PDF p24, Q139: same stem; (A) 10 A, 600 V (B) 20 A, 640 V (C) 25 A, 680 V (D) 40 A, 700 V. Page seen.",
+  "why": "Is = 5 A so Vs = 3200/5 = 640 V; Ip = 4000/200 = 20 A. The option order differs from the stem, but the units make it unambiguous.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "c334f9ad",
+  "verdict": "faulty-in-print",
+  "print": "20 Apr Evening PDF p27, Q146: (A) e^2/2r^2 (B) e^2/r^2 (C) e^2/2r (D) e^2/4r. Page seen. Keyed C.",
+  "why": "KE = ke^2/2r is proportional to e^2/r, so C and D both satisfy it (constants do not matter for proportionality). The paper took C.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(\\dfrac{mv^2}{r} = \\dfrac{ke^2}{r^2}\\) gives",
+    "to": "**Note:** Options C and D differ only by a constant, so both are proportional to the kinetic energy. The paper took C, which matches the factor \\(\\dfrac{1}{2}\\) in the kinetic energy formula.\n\n\\(\\dfrac{mv^2}{r} = \\dfrac{ke^2}{r^2}\\) gives"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "2684b21d",
+  "verdict": "solution-only",
+  "print": "Original not found: paper is blank in the bank. Grepped all 2021-2026 text files and the PCB PDFs for the stem words.",
+  "why": "B is the only acceptable option (general trend). The solution already mentions the anomalies; only 'Matches option B.' is not for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "9054b26f",
+  "verdict": "solution-only",
+  "print": "Original not found: paper is blank in the bank. Grepped all 2021-2026 text files and the PCB PDFs for 'phosphorus' and 'valency and valence'.",
+  "why": "P has 5 valence electrons and common valency 3, so A stands. P also shows 5, which the solution should say. Remove 'Matches option A.'",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option A.",
+    "to": " Phosphorus can also show valency 5 (as in \\(\\text{PCl}_5\\)), but the answer here uses its common valency, 3."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "93d5dbc3",
+  "verdict": "solution-only",
+  "print": "Original not found: paper is blank in the bank. Grepped all 2021-2026 text files and the PCB PDFs for 'increases most sharply' and 'maximum increase from Na'.",
+  "why": "The stem is badly worded but asks why IE rises from Na to Mg; B (nuclear charge) is right. Only 'Matches option B.' needs removing. Stem not rewritten without an original.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "8125a5ff",
+  "verdict": "faulty-in-print",
+  "print": "Q145, 15 May Morning: stem as ours; options (A) λ1<λ/2 (B) λ1>λ (C) 'λ1 > λ/2 < λ' (D) λ1=λ/2. The paper page shows no answer; our key is C.",
+  "why": "hc/λ1 = 2hc/λ - φ lies between hc/λ and 2hc/λ, so λ/2<λ1<λ. Check with φ=1, E=1: λ1 = 2λ/3. The print has the inequality sign in C misprinted; we copied it faithfully.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(\\dfrac{hc}{\\lambda_1} = 2E + \\phi",
+    "to": "**Note:** Option C is misprinted in the paper. It should read \\(\\dfrac{\\lambda}{2} < \\lambda_1 < \\lambda\\), and that is the answer taken.\n\n\\(\\dfrac{hc}{\\lambda_1} = 2E + \\phi"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "c7105b0d",
+  "verdict": "faulty-in-print",
+  "print": "Q99, 15 May Morning: '... P(X = x) = 0 for any value of x, then the value of k is'. Options 3/4, 3/7, 1/3, 2/3; our key C (1/3).",
+  "why": "Our stem matches the print; 'any other value' is what is meant. Total 1 gives (k-1)(3k-1)(k-2)=0; only k=1/3 gives probabilities 1/9, 2/9, 2/3.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The total is 1:",
+    "to": "**Note:** The paper says \\(P(X = x) = 0\\) \"for any value of \\(x\\)\". It means for any other value of \\(x\\).\n\nThe total is 1:"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "d1a5c3a4",
+  "verdict": "faulty-in-print",
+  "print": "Q103, 15 May Morning: 'The maximum and minimum tensions in the string whirling in a circle of radius 2.5 m are in the ratio 5 : 3 then its velocity is (g = 10 m/s^2)'. Options 10, 100, 1, 5 m/s; our key A.",
+  "why": "Constant speed: (v²+gr)/(v²-gr)=5/3 gives v=10. Free vertical circle: v_top²=10gr=250 and v_bottom²=14gr=350, neither is an option. The print omits the constant speed condition.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "For a vertical circle at constant speed,",
+    "to": "**Note:** The paper does not say that the circle is vertical and the speed is constant. The answer assumes both.\n\nFor a vertical circle at constant speed,"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "6d72d98a",
+  "verdict": "sound",
+  "print": "Q15, 15 May Evening: 'What is IUPAC name of allylbromide ?' (A) 1-Bromopropene (B) 2-Bromopropene (C) 3-Bromopropene (D) 1-Bromoprop-2-ene; our key C.",
+  "why": "D draws the same structure but is not a correct IUPAC name: the double bond takes the lower locant before the bromo prefix. Only C is correct, so the doubt is mistaken.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "ee4f12b6",
+  "verdict": "solution-only",
+  "print": "Q5, 15 May Evening: 'What is bond order in N2 molecule?' options 1, 2, 3, 4; our key C (3).",
+  "why": "10 bonding and 4 antibonding are counts for all 14 electrons, not valence electrons (those are 8 and 2). Bond order is 3 either way.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "has \\(10\\) bonding and \\(4\\) antibonding valence electrons, so",
+    "to": "has \\(14\\) electrons, \\(10\\) in bonding and \\(4\\) in antibonding molecular orbitals, so"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "c686b392",
+  "verdict": "faulty-in-print",
+  "print": "Q131, 16 April Morning: 'magnetic moment produced in a sample of 2 gram is 8×10^-7 A/m^2. If its density is 4 g/cm^3 ...' options 1.6, 1.2, 1.4, 1.8; our key A.",
+  "why": "Print itself has A/m^2; moment is in A m^2. Volume 5×10^-7 m^3, M=1.6 A/m; also mass/density in SI (0.002/4000) gives the same.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "The volume is",
+    "to": "**Note:** The paper prints the unit of magnetic moment as \\(\\mathrm{A/m^2}\\). It should be \\(\\mathrm{A\\,m^2}\\).\n\nThe volume is"
+   },
+   {
+    "field": "solution",
+    "from": " (The moment's unit is \\(\\mathrm{A\\,m^2}\\).)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "dba3e5fb",
+  "verdict": "faulty-in-print",
+  "print": "Q141, 17 April Morning: '... width of the second slit is double the width of first slit, consequently the amplitude of the light from two slits. Im is the maximum intensity ...' options as ours; our key A.",
+  "why": "Sentence is cut short in the print. Wider slit gives double amplitude: I = a²(1+8cos²(φ/2)), Im=9a²; at φ=π, I=a²=Im/9. The solution says the same thing twice.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** The paper's sentence is cut short and does not say how the amplitudes compare. The answer takes the amplitudes from the two slits as \\(a\\) and \\(2a\\).\n\nThe stem (cut short as printed) intends the amplitude from the second slit to be double that from the first: \\(a\\) and \\(2a\\).",
+    "to": "**Note:** The paper's sentence is cut short and does not say how the amplitudes compare. The answer takes the amplitude from the wider slit as double, so the amplitudes are \\(a\\) and \\(2a\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "3711a9fc",
+  "verdict": "faulty-in-print",
+  "print": "Q51, 17 April Evening: 'tan A and tan B are the roots of 5x^2 - 4x + 1 = 0, then the value of A + B is...' options π/6, π/4, π/3, π/2; our key B.",
+  "why": "Discriminant 16-20<0, so no real tan A, tan B; also sin and cos form gives only the formal tan(A+B)=(4/5)/(1-1/5)=1. The existing Note already tells the student this.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "95edd996",
+  "verdict": "faulty-in-print",
+  "print": "Q37, 17 April Evening: '2-Chloro-2-methylbutane is reacted with sodium metal in presence of dry ether?' (D) 3,3,4,4-tetramethylhexane; our key D.",
+  "why": "A tertiary halide with Na mainly eliminates, so the coupled alkane is a very minor product. Among the options only D is the Wurtz product (C8 + C2 chain check: C10H22, longest chain 6).",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Wurtz coupling joins two",
+    "to": "**Note:** In practice a tertiary halide like this mainly undergoes elimination with sodium, so very little coupled alkane forms. The paper treats it as an ordinary Wurtz reaction.\n\nWurtz coupling joins two"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "d34a45d0",
+  "verdict": "faulty-in-print",
+  "print": "Q58, 17 April Evening: 'S3 : ∀ n ∈ N, x^2 + 3x − 10 = 0.' Options (A) S1 and S2 (B) S1 and S3 (C) Only S3 (D) S2 and S4; our key C.",
+  "why": "Print has x under a quantifier on n. Read as n²+3n−10=0 it holds only for n=2, so S3 is false; S1 (n=1), S2 (x=1), S4 are true.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(S_1\\) is true (\\(n = 1\\) gives 4).",
+    "to": "**Note:** In \\(S_3\\) the paper writes \\(x\\) where it should write \\(n\\). Read it as \\(n^2 + 3n - 10 = 0\\).\n\n\\(S_1\\) is true (\\(n = 1\\) gives 4)."
+   },
+   {
+    "field": "solution",
+    "from": "\\(x^2 + 3x - 10 = 0\\) holds only for \\(x = 2\\) (and \\(-5\\)), not for every value.",
+    "to": "\\(n^2 + 3n - 10 = 0\\) holds only for \\(n = 2\\) among natural numbers, not for every \\(n\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "1f0884d1",
+  "verdict": "copy-mistake",
+  "print": "The mass of the particle is [g = 9.8 m/s^2]. Options 2, 2.2, 20, 4 x 10^-16 kg.",
+  "why": "The square brackets round the value of g were lost. m = qV/(gd) = 2 x 10^-16 kg, so key A is right.",
+  "edits": [
+   {
+    "field": "text",
+    "from": "The mass of the particle is \\(g = 9.8\\) m/s\\(^2\\)",
+    "to": "The mass of the particle is [\\(g = 9.8\\) m/s\\(^2\\)]"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option A: \\(2 \\times 10^{-16}\\) kg.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "35c9dc15",
+  "verdict": "solution-only",
+  "print": "( = angle of incidence, i_e = critical angle); (c) denser to rarer and i > i_e; other options use i_c.",
+  "why": "The print itself uses i_e, and the stem defines it as the critical angle, so option C is still right and our row stands. Only the checking phrase in the solution goes.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option C.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a861acca",
+  "verdict": "solution-only",
+  "print": "A water drop is divided into 8 equal droplets... (b) half of that for smaller droplet. Same as our row.",
+  "why": "A water drop has one surface, so excess pressure is 2T/R. r = R/2, so the big drop's value is half the droplet's. Key B is right.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(\\Delta P = \\frac{4T}{R}\\)",
+    "to": "\\(\\Delta P = \\frac{2T}{R}\\)"
+   },
+   {
+    "field": "solution",
+    "from": "\\(\\Delta P_{small} = \\frac{4T}{r} = \\frac{8T}{R} = 2\\Delta P_{big}\\)",
+    "to": "\\(\\Delta P_{small} = \\frac{2T}{r} = \\frac{4T}{R} = 2\\Delta P_{big}\\)"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "ffadbb1a",
+  "verdict": "solution-only",
+  "print": "Same stem and options as our row; (a) 2R/sqrt(15).",
+  "why": "(3/2)mr^2 = (2/5)mR^2 gives r = 2R/sqrt(15). Only the key note needs to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Option (a), the official key.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "29c764e0",
+  "verdict": "faulty-in-print",
+  "print": "Two charged particles each having charge 'q' and mass 'm' are held at rest while their separation is 'r'... (c) q/sqrt(4 pi e0 m r).",
+  "why": "Like charges released at rest move apart and never reach r/2. With q and -q, energy gives mv^2 = kq^2/r, which is option C. Our Note already tells the student this, so no edit is needed.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "5994f5c6",
+  "verdict": "solution-only",
+  "print": "Void volume of 'boc' unit cell... volume is .5 x 10^-22 cm^3; (a) 4.8 x 10^-23. The answer file works with 1.5 x 10^-22.",
+  "why": "The question file dropped the 1, and the paper's own answer working uses 1.5, so our stem is right. 0.32 x 1.5 x 10^-22 = 4.8 x 10^-23.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option A. (The source transcription prints the cell volume as \".5 × 10⁻²²\"; 1.5 is the only value consistent with the key.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "32c46b8d",
+  "verdict": "solution-only",
+  "print": "(b) k = G 1/a, (c) k = (1/R)(a/1), where 1 stands for l; NOT correct. Same as our row.",
+  "why": "k = G l/a = (1/R)(l/a), so C has the ratio upside down. The solution wrongly calls that expression conductance.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Conductivity \\(k = G\\times(l/a)\\) where l is cell length and a is area. Option C writes \\(k = (1/R)\\cdot(a/l)\\) which is actually conductance, not conductivity — the ratio l/a (cell constant) should divide, not multiply. Matches option C.",
+    "to": "Conductivity is \\(k = G\\cdot\\dfrac{l}{a}\\), where \\(l\\) is the distance between the electrodes and \\(a\\) is their area. Since the conductance is \\(G = \\dfrac{1}{R}\\), this gives \\(k = \\dfrac{1}{R}\\cdot\\dfrac{l}{a}\\).\n\nOption C has \\(\\dfrac{a}{l}\\), which is the cell constant upside down, so it is not correct."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "7722ac35",
+  "verdict": "faulty-in-print",
+  "print": "Container of height 30 cm... If is is to appear half filled to the observer viewed from the top... (c) 20 cm. Answer file takes apparent depth = 15 cm.",
+  "why": "Seen from the top, water looks 3h/4 deep with 30 - h of air above, so half filled means h = 120/7 = 17.1 cm. Check: apparent total 30 - h/4, half of it = 3h/4, again h = 120/7. Not an option; 20 sets 3h/4 = 15.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Let real depth = \\(d\\). Apparent depth = \\(d/n = 3d/4\\). The water should appear to fill half = 15 cm: \\(3d/4 = 15 \\Rightarrow d = 20\\) cm. Matches option C: 20 cm.",
+    "to": "**Note:** This question is faulty: a container that looks half filled from the top needs about 17.1 cm of water, which is not among the options. The paper took 20 cm, by setting the apparent depth of the water equal to half the height of the container.\n\nFor water of depth \\(h\\), the apparent depth is \\(\\dfrac{h}{\\mu} = \\dfrac{3h}{4}\\).\n\nThe paper's working: \\(\\dfrac{3h}{4} = 15\\), so \\(h = 20\\) cm.\n\nCorrect condition: the apparent depth of water must equal the empty part above it, \\(\\dfrac{3h}{4} = 30 - h\\), so \\(h = \\dfrac{120}{7} \\approx 17.1\\) cm."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a980607f",
+  "verdict": "solution-only",
+  "print": "(tan^-1 sqrt3 - sec^-1(-2)) / (cosec^-1(-sqrt2) + cos^-1(-1/2)); (b) -4/5. Same as our row.",
+  "why": "(pi/3 - 2pi/3) / (-pi/4 + 2pi/3) = -4/5. The closing bracketed note is checking talk.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\n\n[Note: the negative arguments are what make this question work: \\(\\sec^{-1}\\) and \\(\\cos^{-1}\\) return an obtuse angle in the second quadrant, while \\(\\text{cosec}^{-1}\\) returns a negative angle, because their principal ranges differ. Reading the last term as \\(\\cos^{-1}\\left(-\\tfrac{1}{\\sqrt{2}}\\right) = \\tfrac{3\\pi}{4}\\) instead gives \\(-\\tfrac{2}{3}\\), which is not among the options.]",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "61925ffe",
+  "verdict": "solution-only",
+  "print": "2021 Q17 matches our row; options 1:4, 4:1, 2:1, 1:2; printed answer (b) 4:1.",
+  "why": "Equal B with r_A = 2r_B and equal turns gives I_A = 2I_B; R_A = 2R_B; so V_A/V_B = 4. The solution never shows this.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Since same wire is used, resistance \\(R \\propto l \\propto 2\\pi r \\cdot n\\). Field at centre \\(B = \\frac{\\mu_0 n I}{2r}\\). For same \\(B\\), with \\(r_A = 2r_B\\), we get \\(n_A I_A / r_A = n_B I_B / r_B\\). Using \\(V = IR\\) and wire length constraint, ratio \\(V_A/V_B = 4:1\\). Common mistake: not accounting for the difference in number of turns caused by wire length constraint.",
+    "to": "Take both coils with the same number of turns \\(n\\). The field at the centre is \\(B = \\frac{\\mu_0 n I}{2r}\\). The fields are equal and \\(r_A = 2r_B\\), so \\(\\frac{I_A}{r_A} = \\frac{I_B}{r_B}\\), which gives \\(I_A = 2I_B\\).\n\nThe wire is the same, so resistance is proportional to its length \\(2\\pi r n\\). Hence \\(R_A = 2R_B\\).\n\nTherefore \\(\\frac{V_A}{V_B} = \\frac{I_A R_A}{I_B R_B} = 2 \\times 2 = 4\\), so the ratio is \\(4:1\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "71c369f4",
+  "verdict": "solution-only",
+  "print": "2021 Q42 stem matches; print option (b) is h/sqrt(mu - 1) (a misprint our row corrects); printed answer (b).",
+  "why": "r = h tan C = h/sqrt(mu^2 - 1), so the row's key is right. Only the checking notes need removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (b), the official key. (The extracted paper printed this option as \\(\\frac{h}{\\sqrt{\\mu - 1}}\\), with the square lost.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "77131cc0",
+  "verdict": "solution-only",
+  "print": "2021 Q43 matches; figure shows 30 degrees and mu = 1.5; options 27, 32, 37, 42; printed answer (c) 37.",
+  "why": "i = 30, sin r = 1.5 x 0.5 = 0.75, r = 48.6; each ray deviates 18.6, so the angle between them is 37.2. Key right, solution wrong.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "For a prism with apex angle \\(A\\), rays incident normally undergo refraction at the exit face. The deviation for each ray depends on the angle of incidence at the exit face. The angle between emergent rays equals twice the apex angle in specific symmetric prism configurations, here \\(= 37^\\circ\\). Common mistake: confusing the angle of prism with the angle between emergent rays.",
+    "to": "Each ray enters normally, so it is not bent at the first face. At the slanted face the angle of incidence equals the prism angle, \\(i = 30^\\circ\\).\n\nSnell's law for glass to air: \\(1.5\\sin 30^\\circ = \\sin r\\), so \\(\\sin r = 0.75\\) and \\(r \\approx 48.6^\\circ\\).\n\nEach ray deviates by \\(r - i \\approx 18.6^\\circ\\). The two rays bend towards each other, so the angle between them is \\(2 \\times 18.6^\\circ \\approx 37^\\circ\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "be4e5cb5",
+  "verdict": "solution-only",
+  "print": "2021 Q91 matches; options sec-butyl, n-propyl, n-butyl, tert-butyl bromide; printed answer (d).",
+  "why": "Two sec-butyl groups joined at C2 give 3,4-dimethylhexane, not 2,3-dimethylbutane.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "2,3-dimethylbutane, not tetramethylbutane",
+    "to": "3,4-dimethylhexane, not tetramethylbutane"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "03a658a3",
+  "verdict": "solution-only",
+  "print": "2022 Q32 matches; options 20 g, 10 g, 40 g, 5 g; printed answer (a) 20 g, which is the mass per metre.",
+  "why": "Pipe 100 Hz; (1/0.5) sqrt(50/mu) = 100 gives mu = 0.02 kg/m; times 0.5 m = 10 g. Key B right; remove the key note.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(= 10\\) g, option (b). The answer key gives (a) 20 g: it computes the mass per unit length, 20 g/m, and reports it as the mass.",
+    "to": "\\(= 10\\) g."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "8d1fd0ae",
+  "verdict": "solution-only",
+  "print": "2023 10 May Shift 1 Q42 matches; figure has 100 V, 5 V and 19 ohm in one loop; printed answer (d) 5 A.",
+  "why": "(100 - 5)/19 = 5 A. Only the key note needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\(I = \\dfrac{95}{19} = 5\\) A, option (d). The answer key agrees.",
+    "to": "\\(I = \\dfrac{95}{19} = 5\\) A."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "ca9e74ad",
+  "verdict": "solution-only",
+  "print": "2023 10 May Shift 1 Q13 matches, all four options; printed answer (a).",
+  "why": "1/mu = sin(i - delta)/sin i = cos delta - sin delta/tan i. Only the key phrase needs removing.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\\cos\\delta - \\dfrac{\\sin\\delta}{\\tan i}\\), option (a), as the answer key gives.",
+    "to": "\\cos\\delta - \\dfrac{\\sin\\delta}{\\tan i}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "fa674505",
+  "verdict": "faulty-in-print",
+  "print": "2023 10 May Shift 1 Q43: 'location of a point on the x-axis from the origin ... (r = required distance)'; options r = sqrt2/(sqrt5 - sqrt2) etc. with no L, 'right to pt.B'. Printed answer (a), worked as the distance from B.",
+  "why": "10/(L+r)^2 = 4/r^2 gives r = sqrt2 L/(sqrt5 - sqrt2) from B. Check: x/(x-L) = sqrt(5/2) gives x = sqrt5 L/(sqrt5 - sqrt2) from origin. Options drop L and measure from B.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Zero field point is beyond the smaller (negative) charge. Setting field magnitudes equal: \\(\\frac{10q}{(L+r)^2}=\\frac{4q}{r^2}\\), solving gives \\(r=\\frac{L}{\\sqrt{5/2}-1}=\\frac{\\sqrt{2}\\,L}{\\sqrt{5}-\\sqrt{2}}\\) to the right of B. Matches option A.",
+    "to": "**Note:** The options leave out \\(L\\) and give the distance from point B (the charge \\(-4q\\)), not from the origin A. The paper took option A; from the origin the point is at \\(\\frac{\\sqrt{5}\\,L}{\\sqrt{5}-\\sqrt{2}}\\).\n\nThe zero field point lies beyond the smaller charge, at a distance \\(r\\) to the right of B. Setting the field magnitudes equal, \\(\\frac{10q}{(L+r)^2}=\\frac{4q}{r^2}\\), so \\(r=\\frac{\\sqrt{2}\\,L}{\\sqrt{5}-\\sqrt{2}}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "ac0a98eb",
+  "verdict": "solution-only",
+  "print": "2023 10 May Shift 2 Q45 matches; options large and large, large and small, small and large, small and small; answer file prints (b).",
+  "why": "A compound microscope objective has a short focal length and a small aperture, so D is right. Remove the key note.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "So both are small, option (d). The answer key prints (b), 'large and small', but a large focal length would defeat the objective's purpose.",
+    "to": "So both are small."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "85d2441d",
+  "verdict": "solution-only",
+  "print": "Q111 prints (tan^-1 x)^2 + (cot^-1 x^2) = 5π²/8, options -2, -1, 1, 2. Answer file: (b), worked with (cot^-1 x)^2.",
+  "why": "With t = tan^-1 x: 2t² - πt - 3π²/8 = 0, so t = -π/4 and x = -1. The print has a misplaced square (no option satisfies it literally); our stem already carries the intended form. Only the checking note needs to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (b). (The paper prints the second term as \\(\\cot^{-1}x^2\\); the squared form is the only reading that gives an option.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "0b02ad69",
+  "verdict": "faulty-in-print",
+  "print": "Q22: \"By adding soluble impurity in a liquid, angle of contact\" (a) decreases (b) increases (c) remains unchanged (d) first increases and then decreases. Answer file: (a) decreases (Conceptual).",
+  "why": "The row matches the print. The effect depends on the impurity: a surfactant lowers surface tension and the contact angle, while a salt such as NaCl raises surface tension. The intended answer is the wetting-agent case.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Adding a soluble impurity (like a detergent or surfactant) reduces surface tension, which decreases the angle of contact making the liquid more wetting. Matches option A: decreases.",
+    "to": "**Note:** The question does not say which impurity is dissolved: a detergent lowers the surface tension of water, but a salt such as NaCl raises it. The paper took the detergent-like case, so its answer is \"decreases\".\n\nA detergent lowers the surface tension of the liquid. The liquid then spreads more easily on the solid and wets it better, so the angle of contact decreases."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "3df762ae",
+  "verdict": "solution-only",
+  "print": "Q73: \"Identify the gas produced due to reduction of NH4+ ions at cathode during working of dry cell\" (a) Ammonia (b) Hydrogen (c) Hydrogen chloride (d) Chlorine. Answer file: (b) Hydrogen.",
+  "why": "The row matches the print. In the textbook mechanism 2NH4+ + 2e- gives 2NH3 + H2, and H2 is the reduction product; MnO2 then oxidises it. Ammonia comes from NH4+ losing H+, so the key stands. The working needs the second step and no option letter.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "At the cathode of a dry cell: \\(2NH_4^+ + 2e^- \\to 2NH_3 + H_2\\). Hydrogen gas is produced. Matches option B: Hydrogen.",
+    "to": "At the cathode of a dry cell, \\(NH_4^+\\) ions are reduced: \\(2NH_4^+ + 2e^- \\to 2NH_3 + H_2\\). The reduction product is hydrogen gas (ammonia is what is left of \\(NH_4^+\\) after it gives up hydrogen).\n\nThe hydrogen does not collect in the cell, because \\(MnO_2\\) oxidises it: \\(H_2 + 2MnO_2 \\to Mn_2O_3 + H_2O\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "acaf4a2a",
+  "verdict": "faulty-in-print",
+  "print": "Q9: cross-sectional area is blank before \"m²\" (checked in the docx XML); \"maximum power dissipated\"; options 6, 9, 12, 24 W. Answer file: (c), P_max = E0²/2R = 12 W.",
+  "why": "E0 = NABω = 100 x 2 x 0.02 x 30 = 120 V with A = 2 m². Average E0²/2R = 12 W; peak E0²/R = 24 W, also Vrms²/R = (120/√2)²/600 = 12 W. Key kept; the note is reworded to remove old key talk.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** The paper leaves the coil's area blank; 2 m\\(^2\\) is the value its answer key's working uses. The key also takes the average power, \\(\\dfrac{E_0^2}{2R} = 12\\) W, for 'maximum power'; the maximum instantaneous power is \\(\\dfrac{E_0^2}{R} = 24\\) W, option D. The answer shown follows the paper's key.",
+    "to": "**Note:** The printed question leaves out the coil's area (2 m\\(^2\\) is used here). It says \"maximum power\" but the paper took the average power, 12 W; the peak instantaneous power would be \\(\\dfrac{E_0^2}{R} = 24\\) W."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "b27faf44",
+  "verdict": "faulty-in-print",
+  "print": "Q67: \"What is IUPAC name of propylene glycerol?\" (a) Propane-1,2-diol (b) Propane-1,3-diol (c) Propane-1,2,3-triol (d) Propene-1,2,3-triol. Answer file: table \"Propylene glycerol ... Propane-1,2,3-triol\".",
+  "why": "The row matches the print. \"Propylene glycerol\" mixes propylene glycol (propane-1,2-diol, option A) and glycerol (propane-1,2,3-triol, option C). The paper took glycerol.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Glycerol has three –OH groups on a 3-carbon chain at positions 1, 2, and 3: propane-1,2,3-triol. Matches option C.",
+    "to": "**Note:** \"Propylene glycerol\" is not a correct name: propylene glycol is propane-1,2-diol, while glycerol is propane-1,2,3-triol. The paper meant glycerol, so its answer is propane-1,2,3-triol.\n\nGlycerol is \\(CH_2OH-CHOH-CH_2OH\\): a three-carbon chain with an –OH group on carbons 1, 2 and 3, so its IUPAC name is propane-1,2,3-triol."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "6e701d58",
+  "verdict": "solution-only",
+  "print": "Q5: discs of same material and thickness, radii R and 3R; options 3:1, 1:9, 1:81, 1:27. Answer file: (b), taking \"same mass\" and giving 1/9.",
+  "why": "M is proportional to R², so I = MR²/2 is proportional to R⁴ and the ratio is 1:81. Our key C is right and the printed answer is wrong. Only the checking note needs to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " The AK incorrectly used \\(I \\propto R^2\\) (valid only for equal masses); here the masses differ because both discs are of the same material and thickness, so mass scales with \\(R^2\\) as well, giving the extra factor.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "8c11fab0",
+  "verdict": "solution-only",
+  "print": "Q65: options print exactly \"Chlorobenzene\", \"Benzene sulphonyl acid\", \"Benz enamine\", \"Isopropyl benzene\". Answer file: (d), cumene process.",
+  "why": "The options match the print; the odd names are only in wrong options and the key is unambiguous. Only the option-letter line is removed.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option D.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "a424fd5f",
+  "verdict": "solution-only",
+  "print": "Q76: \"Identify the type of defect from following in stainless steel.\" Substitutional / Interstitial / Metal excess / Frenkel. Answer file: (b), no working.",
+  "why": "The row matches the print. The intended answer is the carbon in interstitial sites, the usual textbook example. Real stainless steel also has Cr and Ni substituting for Fe, so the working should say why carbon is meant.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Stainless steel is an interstitial alloy in which small carbon atoms occupy the interstitial sites between the larger iron atoms. This is an interstitial impurity defect. Matches option B.",
+    "to": "Steel contains small carbon atoms that sit in the interstitial spaces between the larger iron atoms. This is an interstitial impurity defect, and it is the defect this question means. (The chromium and nickel in stainless steel take the places of some iron atoms, but the standard example here is the interstitial carbon.)"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "4f830dbd",
+  "verdict": "solution-only",
+  "print": "Q52 prints the cell volume as \".2 × 10^-23 cm³\" (first digit missing, checked in the docx XML). Options as ours. Answer file: (c), 0.34 × 8.2×10^-23 = 2.788×10^-23.",
+  "why": "bcc has 2 particles and 68% packing, so one particle is 0.34 × 8.2e-23 = 2.788e-23 cm³. The stem's 8.2 agrees with the answer file. Only the checking note and option letter need to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option C. (The source transcription prints the cell volume as \".2 × 10⁻²³\"; 8.2 is the only value consistent with the key.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "2e625047",
+  "verdict": "faulty-in-print",
+  "print": "Q56: \"...conductivity ... 1.90 × 10^-6 S cm^-1 ... cell constant?\" (a) 0.165 (b) 1.601 (c) 218.5 (d) 0.218 cm^-1. Printed answer (c): k×R = 1.90×10^-6 × 115 = 218.5.",
+  "why": "1.90e-6 × 115 = 2.185e-4 cm^-1, no option. Reverse check: 218.5/115 = 1.90 S cm^-1, so 218.5 needs the power of ten dropped.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "**Note:** As printed the cell constant is \\(115 \\times 1.90 \\times 10^{-6} = 2.185 \\times 10^{-4}\\) cm\\(^{-1}\\), which is not an option. The paper's key, 218.5 cm\\(^{-1}\\), drops the power of ten.\n\nCell constant \\(= \\kappa\\times R\\). With the printed conductivity \\(1.90\\times10^{-6}\\) S cm\\(^{-1}\\) and \\(R=115\\,\\Omega\\), this gives \\(2.185\\times10^{-4}\\) cm\\(^{-1}\\), not among the options; the official key (c) \\(218.5\\) cm\\(^{-1}\\) corresponds to \\(\\kappa = 1.90\\) S cm\\(^{-1}\\) (the printed \\(\\times10^{-6}\\) appears erroneous). Matches option C (official key): \\(218.5\\) cm\\(^{-1}\\).",
+    "to": "**Note:** The printed conductivity gives a cell constant of \\(2.185 \\times 10^{-4}\\) cm\\(^{-1}\\), which is not an option. The paper took 218.5 cm\\(^{-1}\\), which needs a conductivity of 1.90 S cm\\(^{-1}\\).\n\nCell constant \\(= \\kappa \\times R = 1.90 \\times 115 = 218.5\\) cm\\(^{-1}\\)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "28160466",
+  "verdict": "solution-only",
+  "print": "Q70: 1-Bromo-1-methylcyclohexane; pictures (a) toluene, (b) o-xylene, (c) 1-methylcyclohexene, (d) toluene. Printed answer (c).",
+  "why": "The print itself has toluene twice, but only (c) is an alkene, so the answer is unique. Only the 'Matches option' line needs to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option C.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "4fdf79e9",
+  "verdict": "faulty-in-print",
+  "print": "Question paper Q9: (a) Refraction (b) Angular dispersion (c) angular deviation (d) Total internal reflection. Answer file Q9: \"(c) Interference\".",
+  "why": "A secondary bow uses refraction, dispersion, deviation and two internal reflections, so no printed option is absent. The paper's own answer file reads (c) as Interference.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Secondary rainbow involves two total internal reflections, refraction, and dispersion. Angular deviation as a standalone listed process is not specifically required. Matches option C.",
+    "to": "**Note:** All four printed options take part in forming a secondary rainbow, including angular deviation. The paper took (c), which its answer key reads as interference.\n\nA secondary rainbow forms when sunlight is refracted into a raindrop, reflected twice inside it and refracted out again. The colours separate by angular dispersion and the light is deviated from its path. Interference is not needed to form it."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "7678e0af",
+  "verdict": "solution-only",
+  "print": "Q17: truth table rows 001, 010, 101, 11S (misprint for 1); circuit Y = A OR G(A,B); (a) AND (b) NAND (c) OR (d) NOR. Printed answer (d).",
+  "why": "G(0,0)=1 and G(0,1)=0 gives NOR. Our stem already shows 1, so the bracketed note is not for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " (The paper prints the last row's output as 'S'; with A = 1 the OR makes it 1.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "e88248ba",
+  "verdict": "solution-only",
+  "print": "Q2: C1 = 3 µF, C2 = 2 µF in series, 100 V; (a) 2:3 (b) 3:2 (c) 5:6 (d) 5:6. Printed answer (b).",
+  "why": "V2/V1 = C1/C2 = 3/2. The repeated 5:6 is in the print and does not affect the single right option.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option B: 3:2.",
+    "to": " The ratio is 3:2."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "e8e20455",
+  "verdict": "faulty-in-print",
+  "print": "Q69: Benzene diazonium chloride + R → Benzene; (a) HCl (b) H3PO2/H2O (c) H2O/HCl (d) CH3-CH2-OH. Printed answer (d), R = CH3CH2OH.",
+  "why": "Both H3PO2/H2O and ethanol reduce a diazonium salt to benzene (standard textbook reactions). The stored Note already says so correctly, so no edit.",
+  "edits": [],
+  "sure": "high"
+ },
+ {
+  "id": "98bb87a4",
+  "verdict": "solution-only",
+  "print": "Q41: first overtone of wire 1 = 2nd overtone of wire 2, radius 1 twice radius 2; (a) 1:3 (b) 3:1 (c) 1:9 (d) 9:1. Printed answer (a).",
+  "why": "f = (n/2L)√(T/(πr²ρ)) = (n/(2Lr))√(T/(πρ)). 2/(2L1·2r) = 3/(2L2·r) gives L1/L2 = 1/3.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Frequency \\(f=\\frac{n}{2L\\pi r}\\sqrt{\\frac{T}{\\rho}}\\).",
+    "to": "Frequency \\(f=\\frac{n}{2Lr}\\sqrt{\\frac{T}{\\pi\\rho}}\\)."
+   },
+   {
+    "field": "solution",
+    "from": "\\(f_1=\\frac{2}{2L_1\\pi(2r)}\\sqrt{\\frac{T}{\\rho}}\\)",
+    "to": "\\(f_1=\\frac{2}{2L_1(2r)}\\sqrt{\\frac{T}{\\pi\\rho}}\\)"
+   },
+   {
+    "field": "solution",
+    "from": "\\(f_2=\\frac{3}{2L_2\\pi r}\\sqrt{\\frac{T}{\\rho}}\\)",
+    "to": "\\(f_2=\\frac{3}{2L_2 r}\\sqrt{\\frac{T}{\\pi\\rho}}\\)"
+   },
+   {
+    "field": "solution",
+    "from": " Matches option A: 1:3.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "14b3a1dc",
+  "verdict": "solution-only",
+  "print": "Q43: 2 Ω, 100 µH, 400 pF, e_rms = 0.1 V; (a) 25 V (b) 2.5 V (c) 250 V (d) 20 V. Answer working ends V_L = 25 V.",
+  "why": "ω = 5×10^6 rad/s, X_L = 500 Ω, I = 0.05 A, V_L = 25 V. The bracket about the answer key is not for students.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " (The 12 May 2024 S2 answer key prints the letter (c), but its own working ends at \\(V_L = 25\\) V.)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "01b5f855",
+  "verdict": "solution-only",
+  "print": "Q23: equal radii convex lens, one surface ground plane; (a) 2f/3, 2P/3 (b) √(2/f), √(P/2) (c) f/2, 2P (d) 2f, P/2. Answer working gives f' = 2f.",
+  "why": "1/f' = (μ-1)/R = 1/(2f), so f' = 2f and P' = P/2. Only the answer-key phrase needs to go.",
+  "edits": [
+   {
+    "field": "solution",
+    "from": ", option (d), as the answer key gives.",
+    "to": ", option (d)."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "e8533030",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (b), the official key.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "e20e8b54",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option (a), the official key.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "ea133655",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "\nBy symmetry the region for \\(x\\ge0\\) (with \\(y=|x|=x\\)) gives this; the answer is \\(\\dfrac{8}{3}\\) sq. units.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "5424dc41",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Common mistake: computing the square root integral incorrectly or missing the factor from the parabola orientation.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "b4f5eb9a",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Common mistake: incorrect setup of limits of integration for the two bounding curves.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "f3fcb841",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Common mistake: computing the area as a full quarter-circle sector or using the wrong angle.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "59d9c881",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": " Matches option C (the paper's key).",
+    "to": " Option C."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "b7a5f2b2",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "a strong, bulky base",
+    "to": "a strong base"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "48fa0134",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "the last double bond starts at C-15, which is the third carbon from the methyl end",
+    "to": "the last double bond is between C-15 and C-16, and C-16 is the third carbon counted from the methyl end"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "664695a8",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "(out of page)",
+    "to": "(towards B)"
+   },
+   {
+    "field": "solution",
+    "from": "(into page)",
+    "to": "(away from C)"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "7f6e3300",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "(10 electrons)",
+    "to": "(14 electrons)"
+   },
+   {
+    "field": "solution",
+    "from": " Common mistake: using Lewis structure and confusing with a double bond.",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "346e5f7d",
+  "verdict": "solution-only",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "solution",
+    "from": "Based on the answer key, option C shows the secondary benzylic alcohol. Matches option C.",
+    "to": "Option C shows this."
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "3a944dd9",
+  "verdict": "copy-mistake",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "optionC",
+    "from": "\\(\\frac{W_1}{D_1} = \\frac{W_2}{D_2} = \\frac{W_3}{D_3} = \\frac{W_3}{D_3}\\)",
+    "to": "\\(W_1\\sqrt{D_1} = W_2\\sqrt{D_2} = W_3\\sqrt{D_3} = W_4\\sqrt{D_4}\\)"
+   },
+   {
+    "field": "optionD",
+    "from": "\\(D_1 W_1 = D_2 W_2 = D_3 W_3 = D_4 W_4\\)",
+    "to": "\\(D_1\\sqrt{W_1} = D_2\\sqrt{W_2} = D_3\\sqrt{W_3} = D_4\\sqrt{W_4}\\)"
+   }
+  ],
+  "sure": "high"
+ },
+ {
+  "id": "1d0eb009",
+  "verdict": "copy-mistake",
+  "print": "",
+  "why": "our wording only",
+  "edits": [
+   {
+    "field": "optionA",
+    "from": " (Option A)",
+    "to": ""
+   },
+   {
+    "field": "optionB",
+    "from": " (Option B)",
+    "to": ""
+   },
+   {
+    "field": "optionC",
+    "from": " (Option C)",
+    "to": ""
+   },
+   {
+    "field": "optionD",
+    "from": " (Option D)",
+    "to": ""
+   }
+  ],
+  "sure": "high"
+ }
+]

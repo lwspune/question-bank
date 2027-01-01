@@ -92,17 +92,20 @@ describe.each(LESSON_OPENERS.map((o) => [o.slug, o] as const))("opener %s", (_sl
   });
   it("names the paper's real size", () => {
     if (o.exam === "NDA") expect(JSON.stringify(slides[0])).toMatch(/120/);
+    if (o.exam === "MHT-CET") expect(JSON.stringify(slides[0])).toMatch(/\b50\b/);
   });
   it("belongs to a chapter with sessions and is found by its slug", () => {
     expect(sessionsByChapter().find((g) => g.opener === o)?.sessions.length).toBeGreaterThan(0);
     expect(findSession(o.slug)).toBe(o);
   });
-  it.runIf(o.exam === "NDA")("goes back only to an NDA chapter the class has already met", () => {
-    const order = [...new Set(LESSON_SESSIONS.filter((s) => s.exam === o.exam).map((s) => s.chapter))];
+  it.runIf(o.exam !== "CDS")("goes back only to a chapter of its own exam the class has already met", () => {
+    const order = [...new Set(LESSON_SESSIONS.filter((s) => s.exam === o.exam && s.subject === o.subject).map((s) => s.chapter))];
+    // Physics may send the class to a Maths chapter: the three subjects run side by side.
+    const beside = new Set(LESSON_SESSIONS.filter((s) => s.exam === o.exam && s.subject !== o.subject).map((s) => s.chapter));
     const here = order.indexOf(o.chapter);
     for (const { slide } of flattenSession(o)) {
       const back = slide.kind === "check" && slide.more?.match(new RegExp(`${o.exam} (.+), session \\d`))?.[1];
-      if (back) expect(order.slice(0, here), `${o.slug}: ${back}`).toContain(back);
+      if (back && !beside.has(back)) expect(order.slice(0, here), `${o.slug}: ${back}`).toContain(back);
     }
   });
   it("checks four or five skills, each with a reminder, most with a session to go back to", () => {
@@ -119,7 +122,7 @@ describe.each(LESSON_OPENERS.map((o) => [o.slug, o] as const))("opener %s", (_sl
     expect(bankQuestionIds(o)).toEqual([]);
   });
   it("asks nothing the chapter's own sessions ask", () => {
-    const own = LESSON_SESSIONS.filter((s) => s.chapter === o.chapter && s.exam === o.exam).flatMap(flattenSession);
+    const own = LESSON_SESSIONS.filter((s) => s.chapter === o.chapter && s.subject === o.subject && s.exam === o.exam).flatMap(flattenSession);
     const asked = new Set(own.flatMap(({ slide }) => (slide.kind === "try" ? [slide.prompt] : [])));
     expect(checks.filter((c) => asked.has(c.prompt))).toEqual([]);
   });
@@ -134,7 +137,7 @@ describe.each(LESSON_OPENERS.map((o) => [o.slug, o] as const))("opener %s", (_sl
   });
 });
 
-it.each(["CDS", "NDA"])("opens every %s chapter", (exam) => {
+it.each(["CDS", "NDA", "MHT-CET"])("opens every %s chapter", (exam) => {
   expect(sessionsByChapter().filter((g) => g.exam === exam && !g.opener).map((g) => g.chapter)).toEqual([]);
 });
 

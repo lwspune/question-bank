@@ -31,7 +31,8 @@ Run the brief for the chapter before writing (section 6). It gives all four.
 
 1. **What is asked, and how often.** The daily homework plan groups past questions into *repeats* (the same question
    again) and *types* (the same method again), each with its papers. Types asked most get the most class time. Every type
-   that came in 3 or more papers must appear in the chapter, in class or as homework (daily live test).
+   that came in 3 or more papers must appear in the chapter, in class or as homework (daily live test). One exception: when every bank question
+   of the type carries a **Note:**, our own question teaches it.
    The slide says it by itself: "Past question, CDS 2024, this type came in 8 papers".
 2. **What students get wrong.** `scripts/lessons/errors.sql`: questions 20 or more students answered where one wrong
    option drew at least 30% of them. Few exams have enough answers of their own, so read the same topic in every exam: a
@@ -83,7 +84,7 @@ Run the brief for the chapter before writing (section 6). It gives all four.
 
 ## 7. A whole subject with agents
 
-Used for CDS Maths and NDA Maths (2026-12-31). Agents only when the owner has said so, and as many as the owner said.
+Used for CDS Maths, NDA Maths (2026-12-31) and MHT-CET Physics, Chemistry and Maths (2027-01-01). Agents only when the owner has said so, and as many as the owner said.
 
 1. **Write one or two chapters yourself first.** They are the example every agent copies.
 2. **One writer per group of close chapters**, so its new pictures serve the whole group. The brief: this file, the example
@@ -103,5 +104,14 @@ Used for CDS Maths and NDA Maths (2026-12-31). Agents only when the owner has sa
 9. **Tell checkers to work out every "faster" and "trap" line.** On NDA most of what they fixed was there: a faster line that three
    options also passed, a trap that led to no option.
 10. Every agent's slide walk leaves a browser folder; clear them as you go, this laptop's disk is nearly full.
+
+11. **Draw the picture kit before the writers start** when a subject has its own pictures (circuits, waves, molecules): six kits served
+    54 Physics and Chemistry chapters, and a fault fixed in the kit was fixed everywhere.
+12. **Check a chapter on its own, off the registry:** `scripts/lessons/check.ts <session file> <out folder>` (rules, live questions,
+    slides as text, picture sheets) and `checkOpeners.ts` for openers; `sheet.ts` draws one sheet again. Typecheck the lesson files alone.
+13. **Two more readers after the first checker still found faults on MHT-CET**, nearly all in trap lines, faster lines and pictures.
+    Plan for a second look at every chapter, and a third where the second changed much.
+14. **Before a question goes on the doubtful list, open the paper it came from.** About a third were our copy, not the paper.
+15. **Load the page with its figures twice before calling one missing:** under load a figure can be late, not lost.
 
 A new lesson learnt goes into this file, and into a test when a test can hold it.

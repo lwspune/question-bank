@@ -33,7 +33,7 @@ const Kicker = ({ children }: { children: ReactNode }) => (
 function Beside({ slide, shown, children }: { slide: Slide; shown: number; children: ReactNode }) {
   if (!("picture" in slide) || !slide.picture) return <>{children}</>;
   return (
-    <div className="lg:grid lg:grid-cols-[11fr_9fr] lg:items-start lg:gap-[1em]">
+    <div className="lg:grid lg:grid-cols-[minmax(min-content,11fr)_9fr] lg:items-start lg:gap-[1em]">
       <div className={cn("min-w-0 lg:order-2", slide.picture.withAnswer && "max-lg:hidden")}>
         {pictureOpen(slide, shown) && <LessonPicture picture={slide.picture} />}
       </div>
@@ -106,7 +106,7 @@ function Question({
       <BlockText text={tight(q.text)} />
       {q.imageUrl && <Diagram url={q.imageUrl} supabaseUrl={supabaseUrl} tall="max-h-[30vh]" />}
       <Beside slide={slide} shown={shown}>
-        <ul className={cn("mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2", slide.picture && (q.options.some((o) => longOption(o.text)) ? "lg:grid-cols-1" : "lg:grid-cols-[auto_auto] lg:justify-start"))}>
+        <ul className={cn("mt-[0.7em] grid list-none gap-x-[1.5em] gap-y-[0.3em] sm:grid-cols-2", slide.picture && (q.options.some((o) => longOption(o.text)) ? "lg:grid-cols-[1fr]" : "lg:grid-cols-[auto_auto] lg:justify-start"))}>
           {options.map((o) => {
             const right = shown > 0 && o.label === q.answer?.correctLabel;
             return (

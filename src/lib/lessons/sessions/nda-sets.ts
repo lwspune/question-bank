@@ -64,7 +64,7 @@ export const NDA_SETS: LessonSession[] = chapter(
         ask("Which part?", r`On two circles, which part is $A - B$?`, "Only in A.", undefined, after(two("a"))),
         idea("Three parts", r`A\cup B = (A-B)\cup(A\cap B)\cup(B-A)`, [r`$A - B = A \cap B'$. It never meets B.`, r`$(A-B)\cup(A\cap B) = A$.`, "De Morgan: a complement swaps ∪ and ∩."], two("a", "both", "b")),
         q("1b2b9fd7-2adf-4649-8fb7-e406c761ae31", after(two("a", "both", "b")), { faster: "Shade each side on two circles. Statement 1 gives A ∪ B, not A." }),
-        q("3fec3a58-1019-438a-92de-9340f26379b7", after(two("a", "b")), { trap: "C holds what is in exactly one of A, B. Take away the middle." }),
+        ask("Exactly one", r`$C = (A\cap B')\cup(A'\cap B)$. Write C using only $A\cup B$ and $A\cap B$.`, r`$C = (A\cup B) - (A\cap B)$: take away the middle.`, undefined, after(two("a", "b"))),
         q("7847127c-3651-487c-bb83-d72e74769154", after(two("a", "both")), { faster: "Try A = {1}, B = {2}: statement 1 gives {1, 2}, not A. Only one option drops it." }),
       ],
       build: [
