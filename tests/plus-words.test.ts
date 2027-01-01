@@ -1,6 +1,6 @@
 /** V+ (0402): what it says to the student (lib/plus/words.ts). */
 import { describe, expect, it } from "vitest";
-import { afterHow, marksLine, minutesFor, todayLine, weekly } from "@/lib/plus/words";
+import { afterHow, marksLine, plainName, minutesFor, todayLine, weekly } from "@/lib/plus/words";
 import type { Evidence } from "@/lib/plus/ideas";
 
 describe("V+'s lines", () => {
@@ -9,6 +9,12 @@ describe("V+'s lines", () => {
     expect(marksLine(0.8)).toBe("It carries about 1 mark in every paper.");
     expect(marksLine(0.5)).toBe("It carries about 1 mark in every 2 papers.");
     expect(marksLine(0.03)).toBe("It comes now and then.");
+  });
+
+  it("says an idea's name without a long dash", () => {
+    expect(plainName("Implicit Differentiation — the Core Method")).toBe("Implicit Differentiation: the Core Method");
+    expect(plainName("Area – Two Forms")).toBe("Area: Two Forms");
+    expect(plainName("Cauchy–Schwarz, n − 1")).toBe("Cauchy–Schwarz, n − 1");
   });
 
   it("says why this idea, from what happened last", () => {

@@ -19,7 +19,7 @@ const PLAY_GAME = /^\/play\/[^/]+\/?$/;
 const STUDY = /^\/study\/?$/;
 
 // V+ (0402): a full-screen tutor of its own, so V, the circles and the cart stay away.
-const PLUS = /^\/plus\/?$/;
+const PLUS = /^\/plus(\/|$)/;
 
 // The paper editor: staff build the paper there, and its cards hide the + too.
 const PAPER_EDITOR = /^\/dashboard\/papers\/[^/]+\/?$/;

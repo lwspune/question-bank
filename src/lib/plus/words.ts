@@ -15,6 +15,9 @@ export const STATE_LABEL: Record<IdeaState, string> = {
   unseen: "Not tried",
 };
 
+/** A notes heading in V+'s own voice: its spaced long dash is a colon. */
+export const plainName = (name: string): string => name.replace(/\s+[\u2013\u2014]\s+/g, ": ");
+
 export function marksLine(marks: number): string {
   if (marks >= 0.75) return `It carries about ${Math.round(marks)} ${Math.round(marks) === 1 ? "mark" : "marks"} in every paper.`;
   if (marks >= 0.1) return `It carries about 1 mark in every ${Math.round(1 / marks)} papers.`;
