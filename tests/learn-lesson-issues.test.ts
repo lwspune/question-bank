@@ -32,9 +32,15 @@ describe("lessonIssues", () => {
 
   it("flags maths KaTeX cannot render, naming where", () => {
     const bad = lesson({ items: [item(1, "Broken $\\frac{1$ here"), item(2), item(3)] });
-    expect(lessonIssues(bad)).toEqual(["maths does not render in question C01-Q1"]);
+    expect(lessonIssues(bad)).toEqual(["maths or code does not render in question C01-Q1"]);
     const badSlide = lesson({ slides: [slide("idea", "Bad $\\notacommand{x}$."), slide("questions", "")] });
-    expect(lessonIssues(badSlide)).toEqual(["maths does not render on slide idea"]);
+    expect(lessonIssues(badSlide)).toEqual(["maths or code does not render on slide idea"]);
+  });
+
+  it("flags raw code marks, and passes code that was read", () => {
+    const fence = "`".repeat(3);
+    expect(lessonIssues(lesson({ slides: [slide("idea", `Save \`a.html\`:\n${fence}html\n<p>\n\n</p>\n${fence}`)] }))).toEqual([]);
+    expect(lessonIssues(lesson({ slides: [slide("idea", `${fence}html\n<p>`)] }))).toEqual(["maths or code does not render on slide idea"]);
   });
 
   it("flags a question without four options", () => {
