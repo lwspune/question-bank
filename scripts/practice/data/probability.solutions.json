@@ -309,7 +309,7 @@
   },
   {
     "number": 781,
-    "solution": "Mutually exclusive with \\(A \\cup B = S\\) gives \\(P(A) + P(B) = 1\\). With \\(P(A) = \\dfrac{1}{2}P(B)\\), \\(P(B) = 2P(A)\\), so \\(3P(A) = 1\\) and \\(P(A) = \\dfrac{1}{3}\\)."
+    "solution": "Since \\(A\\) and \\(B\\) are mutually exclusive and \\(A \\cup B = S\\), \\(P(A) + P(B) = 1\\).\nGiven \\(P(A) = \\dfrac12 P(B)\\), so \\(P(B) = 2P(A)\\).\nThen \\(3P(A) = 1\\), so \\(P(A) = \\dfrac13\\), option (b)."
   },
   {
     "number": 782,
@@ -433,7 +433,7 @@
   },
   {
     "number": 812,
-    "solution": "Independence gives \\(P(A^C \\cap B) = (1 - P(A))P(B) = \\dfrac{2}{15}\\) and \\(P(A \\cap B^C) = P(A)(1 - P(B)) = \\dfrac{1}{6}\\). Solving, the values \\(\\{P(A), P(B)\\}\\) are \\(\\dfrac{1}{5}\\) and \\(\\dfrac{1}{6}\\) (one branch), matching the pair \\(\\dfrac{1}{6}, \\dfrac{1}{5}\\)."
+    "solution": "Let \\(P(A) = p\\) and \\(P(B) = q\\). Independence gives \\((1-p)q = \\dfrac{2}{15}\\) and \\(p(1-q) = \\dfrac16\\).\n\nSubtracting, \\(p - q = \\dfrac{1}{30}\\), so \\(p = q + \\dfrac{1}{30}\\). Putting this in \\((1-p)q = \\dfrac{2}{15}\\) gives \\(30q^2 - 29q + 4 = 0\\), that is \\((6q-1)(5q-4)=0\\).\n\nSo \\(P(B) = \\dfrac16\\) or \\(\\dfrac45\\), option (b)."
   },
   {
     "number": 813,
