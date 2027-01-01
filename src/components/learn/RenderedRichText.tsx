@@ -12,8 +12,9 @@ export function RenderedInlineNodes({ nodes }: { nodes: RenderedInline[] }) {
       const math = <span dangerouslySetInnerHTML={{ __html: n.html }} />;
       const inner = n.bold ? <strong>{math}</strong> : <span>{math}</span>;
       if (!n.before && !n.after) return <span key={i}>{inner}</span>;
+      // Punctuation stays on the formula's line; a formula wider than the whole line may break between its own pieces.
       return (
-        <span key={i} className="whitespace-nowrap">
+        <span key={i} className="inline-block max-w-full whitespace-nowrap [&_.katex-html]:whitespace-normal">
           {n.before}
           {inner}
           {n.after}

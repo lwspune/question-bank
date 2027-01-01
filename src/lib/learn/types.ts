@@ -31,8 +31,10 @@ export type FigureElement = {
   /** Colour role (default: accent for the main object). */
   tone?: "accent" | "muted" | "good" | "bad";
 } & (
-  /** `hollow` marks an excluded point (e.g. the start of a ray). */
-  | { kind: "point"; at: Pt; hollow?: boolean }
+  /** `hollow` marks an excluded point (e.g. the start of a ray); `small` draws an electron's dot. */
+  | { kind: "point"; at: Pt; hollow?: boolean; small?: boolean }
+  /** An atom or ion: a disc of radius `r` with its symbol (the label) in the middle, hiding the bonds listed before it. */
+  | { kind: "atom"; at: Pt; r: number }
   /** An arrow; `from` defaults to the origin. */
   | { kind: "vector"; from?: Pt; to: Pt }
   /** `ticks` marks equal sides: 1 to 3 short strokes across its middle, the same count on each equal side. */
@@ -78,8 +80,8 @@ export type FigureElement = {
    * a flowchart step, a timeline band, a pyramid tier.
    */
   | { kind: "box"; at: Pt; w: number; h: number }
-  /** A filled shape through `points`, closed back to the first: a map region, an outline. Its label sits at its middle. */
-  | { kind: "area"; points: Pt[] }
+  /** A filled shape through `points`, closed back to the first: a map region, an outline. Its label sits at its middle. `solid` fills it fully (a wedge bond). */
+  | { kind: "area"; points: Pt[]; solid?: boolean }
   /**
    * A picture (a textbook figure) filling the rectangle whose top-left corner is `at`, `w` wide and `h` tall.
    * `src` is "/figures/<chapter>/<name>.webp", served from the learn-figures bucket (lib/learn/figures/imageSrc).
@@ -87,6 +89,46 @@ export type FigureElement = {
    */
   | { kind: "image"; src: string; at: Pt; w: number; h: number }
 );
+
+/**
+ * The fields each kind of element may carry beyond `step`, `label`, `labelAt` and `tone`. The import
+ * (lib/learn/bundle.ts) refuses a drawing that uses anything else: FigureView would leave it out, and the
+ * lesson would show half a picture (2026-12-30: a new "atom" shape, 428 molecules drawn as bonds alone).
+ * Typed from FigureElement, so a kind or field added there must be listed here.
+ */
+type KindFields = { [K in FigureElement["kind"]]: Record<Exclude<keyof Extract<FigureElement, { kind: K }>, "kind" | "step" | "label" | "labelAt" | "tone">, true> };
+const KIND_FIELDS: KindFields = {
+  point: { at: true, hollow: true, small: true },
+  atom: { at: true, r: true },
+  vector: { from: true, to: true },
+  segment: { from: true, to: true, dashed: true, ticks: true },
+  line: { through: true, dashed: true },
+  ray: { from: true, angle: true },
+  circle: { centre: true, r: true, dashed: true },
+  ellipse: { centre: true, rx: true, ry: true, dashed: true },
+  hyperbola: { centre: true, a: true, b: true, axis: true, branch: true, dashed: true },
+  curve: { points: true, dashed: true },
+  arc: { centre: true, r: true, from: true, to: true },
+  turn: { centre: true, r: true, from: true, to: true },
+  angle: { at: true, from: true, to: true },
+  rightAngle: { at: true, from: true },
+  label: { at: true },
+  region: { within: true },
+  box: { at: true, w: true, h: true },
+  area: { points: true, solid: true },
+  image: { src: true, at: true, w: true, h: true },
+};
+export const FIGURE_KINDS = Object.keys(KIND_FIELDS) as FigureElement["kind"][];
+const SHARED_FIELDS = new Set(["kind", "step", "label", "labelAt", "tone"]);
+
+/** What FigureView could not draw in a stored element ("shape helix", "glow on a point"), else null. */
+export function undrawable(el: Record<string, unknown>): string | null {
+  const kind = String(el.kind);
+  if (!Object.hasOwn(KIND_FIELDS, kind)) return `shape ${kind}`;
+  const known = KIND_FIELDS[kind as FigureElement["kind"]] as Record<string, true>;
+  const extra = Object.keys(el).find((k) => !SHARED_FIELDS.has(k) && !Object.hasOwn(known, k));
+  return extra ? `a ${kind}'s "${extra}"` : null;
+}
 
 /** Where a figure's picture comes from, printed under it. */
 export type FigureCredit = { text: string; from: "textbook" | "library" };

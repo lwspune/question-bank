@@ -43,6 +43,7 @@ export const ALIASES: Readonly<Record<string, string>> = {
   "jee-mains-chemistry/organic-chemistry": "Organic Chemistry - Some Basic Principles and Techniques",
   "mh-sb-11-maths/permutations-and-combinations": "Permutations and Combination",
   "cbse-12-chemistry/d-and-f-block-elements": "The d-and f-Block Elements",
+  "up-board-12-chemistry/d-and-f-block-elements": "The d-and f-Block Elements",
   "mht-cet-chemistry/p-block-16-17-18": "Elements of Group 16, 17 and 18",
   "mht-cet-chemistry/halogen-derivatives": "Halogen Derivatives of Alkanes",
 };
