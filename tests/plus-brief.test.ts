@@ -1,6 +1,6 @@
 /** What V is told about a V+ student (lib/plus/brief.ts), and when it offers to teach (lib/plus/ask.ts). */
 import { describe, expect, it } from "vitest";
-import { offerTeach, weakestFirst } from "@/lib/plus/ask";
+import { offerTeach, shortName, weakestFirst } from "@/lib/plus/ask";
 import { plusBrief, type PlusBriefInput } from "@/lib/plus/brief";
 import type { IdeaState } from "@/lib/plus/ideas";
 
@@ -56,5 +56,13 @@ describe("Teach me this now", () => {
   it("takes the weakest idea of a question with several", () => {
     const rows = [r("fading"), r("knows", true), r("missing"), r("guessed")];
     expect(weakestFirst(rows, (x) => x).map((x) => x.state)).toEqual(["missing", "guessed", "fading"]);
+  });
+});
+
+describe("an idea's name in V's window", () => {
+  it("keeps the part before the colon when the whole name is long", () => {
+    expect(shortName("Touching a Line or an Axis: Radius = Distance From the Centre; Contact Point = Foot of the Perpendicular")).toBe("Touching a Line or an Axis");
+    expect(shortName("Related Rates: Cone and Cylinder")).toBe("Related Rates: Cone and Cylinder");
+    expect(shortName("Extreme Value at a Given Point, Then Solve for Parameters")).toBe("Extreme Value at a Given Point, Then Solve for Parameters");
   });
 });

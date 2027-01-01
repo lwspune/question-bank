@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GraduationCap } from "lucide-react";
 import { toast } from "sonner";
@@ -38,7 +38,7 @@ export function VPlusToday({ otherwise }: { otherwise: string }) {
   return <>{today ? `Today: ${today}` : plus ? "Your own tutor" : otherwise}</>;
 }
 
-export function VPlusTeach({ questionId, disabled, onGo }: { questionId: string; disabled: boolean; /** Close the window. */ onGo: () => void }) {
+export function VPlusTeach({ questionId, disabled, onGo, onShown }: { questionId: string; disabled: boolean; /** Close the window. */ onGo: () => void; /** It arrives after the reply: keep it in view. */ onShown: () => void }) {
   const plus = useVPlus();
   const router = useRouter();
   const [offer, setOffer] = useState<Offer | null>(null);
@@ -52,6 +52,11 @@ export function VPlusTeach({ questionId, disabled, onGo }: { questionId: string;
       active = false;
     };
   }, [plus, questionId]);
+  const shown = useRef(onShown);
+  shown.current = onShown;
+  useEffect(() => {
+    if (offer) shown.current();
+  }, [offer]);
   if (!offer) return null;
 
   async function go() {

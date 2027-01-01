@@ -2557,7 +2557,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   )}
                   {/* V+ (0406): a lesson on the idea behind this question, under the latest explanation only. */}
                   {rateable && t.explained && !signInNeeded && i === lastExplainedAt && t.explainedQuestionId && (
-                    <VPlusTeach questionId={t.explainedQuestionId} disabled={sending} onGo={close} />
+                    <VPlusTeach questionId={t.explainedQuestionId} disabled={sending} onGo={close} onShown={() => followRef.current.on && scrollList()} />
                   )}
                   {/* "Try it first" (2026-12-15): the offer before an explanation, the hint button first. */}
                   {t.tryFirst && choicesOpen(turns, i) && (
@@ -2970,7 +2970,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               </button>
             </div>
             <p className="mt-1.5 px-1 text-[11px] leading-snug text-muted-foreground">
-              V can make errors. Chats are saved to improve V.
+              <VName /> can make errors. Chats are saved to improve <VName />.
             </p>
           </form>
           )}

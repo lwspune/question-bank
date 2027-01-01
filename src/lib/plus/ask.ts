@@ -18,3 +18,6 @@ export const offerTeach = (r: Standing): boolean => rank(r) >= 0 && !(r.state ==
 export function weakestFirst<T>(rows: readonly T[], reading: (row: T) => Standing): T[] {
   return rows.filter((r) => offerTeach(reading(r))).sort((a, b) => rank(reading(a)) - rank(reading(b)));
 }
+
+/** A long idea name as V's small window shows it: the part before the colon. */
+export const shortName = (name: string): string => (name.length > 40 ? name.split(": ")[0] : name);

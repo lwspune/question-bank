@@ -7,6 +7,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
+import { shortName } from "@/lib/plus/ask";
 import { readPlusInV } from "@/lib/plus/inV";
 import { nameOf } from "@/lib/plus/names";
 import { revising } from "@/lib/plus/plan";
@@ -33,10 +34,10 @@ export async function GET(request: NextRequest) {
     if (question.data === null) {
       const [rows, examOn, open] = await Promise.all([getBelief(member, now), examOnFor(member, now), loadOpenLesson(admin, user.id, now)]);
       const idea = open ? (open.gap ?? open.idea) : todayOf(rows, now, revising(examOn, now)).idea?.idea;
-      return reply({ ok: true, today: idea ? await nameOf(rows.find((r) => r.idea === idea) ?? { idea, name: null }) : null });
+      return reply({ ok: true, today: idea ? shortName(await nameOf(rows.find((r) => r.idea === idea) ?? { idea, name: null })) : null });
     }
     const row = await askedIdea(admin, await getBelief(member, now), question.data);
-    return reply({ ok: true, offer: row ? { name: await nameOf(row), why: todayLine(row.reading.state, row.reading.lastRight) } : null });
+    return reply({ ok: true, offer: row ? { name: shortName(await nameOf(row)), why: todayLine(row.reading.state, row.reading.lastRight) } : null });
   } catch (err) {
     console.error("v+ idea route error", err);
     return reply({ ok: false, error: "Something went wrong." }, 500);
