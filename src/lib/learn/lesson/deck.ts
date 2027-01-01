@@ -19,7 +19,7 @@ export type SlideSpec = { id: string; title: string } & (
 
 /**
  * Splits authored text into slide-sized sections at blank lines. A blank line
- * inside display math ($$…$$) never splits, and a paragraph ending in a colon
+ * inside display math ($$…$$) or a fenced code block never splits, and a paragraph ending in a colon
  * keeps what it introduces; lists stay with their lead-in because authors
  * write them without a blank line before.
  */
@@ -28,7 +28,8 @@ function sections(text: string): string[] {
   for (const part of text.split(/\n\s*\n/)) {
     const prev = out.at(-1);
     const insideDisplayMath = prev !== undefined && (prev.match(/\$\$/g) ?? []).length % 2 === 1;
-    if (insideDisplayMath || prev?.endsWith(":")) out[out.length - 1] = `${prev}\n\n${part.trim()}`;
+    const insideCode = prev !== undefined && (prev.match(/^[ \t]*```/gm) ?? []).length % 2 === 1;
+    if (insideDisplayMath || insideCode || prev?.endsWith(":")) out[out.length - 1] = `${prev}\n\n${part.trim()}`;
     else out.push(part.trim());
   }
   return out.filter((s) => s.length > 0);

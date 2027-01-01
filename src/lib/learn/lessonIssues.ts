@@ -17,9 +17,9 @@ export function lessonIssues(lesson: Lesson): string[] {
   if (lesson.items.length < MASTERY_NEEDED) {
     issues.push(`only ${lesson.items.length} checked question${lesson.items.length === 1 ? "" : "s"}; mastery needs ${MASTERY_NEEDED}`);
   }
-  for (const s of teaching) if (slideBroken(s)) issues.push(`maths does not render on slide ${s.id}`);
+  for (const s of teaching) if (slideBroken(s)) issues.push(`maths or code does not render on slide ${s.id}`);
   for (const i of lesson.items) {
-    if (blocksBroken(i.stem) || i.options.some((o) => inlineBroken(o.text))) issues.push(`maths does not render in question ${i.code}`);
+    if (blocksBroken(i.stem) || i.options.some((o) => inlineBroken(o.text))) issues.push(`maths or code does not render in question ${i.code}`);
     if (i.options.length !== 4) issues.push(`question ${i.code} has ${i.options.length} options`);
   }
   return issues;
@@ -27,9 +27,10 @@ export function lessonIssues(lesson: Lesson): string[] {
 
 // A parse error is a `katex-error` span; an unknown command is drawn in KaTeX's error colour with no class.
 const broken = (html: string) => html.includes("katex-error") || html.includes("#cc0000");
-const inlineBroken = (nodes: RenderedInline[]) => nodes.some((n) => n.type === "math" && broken(n.html));
+// A backtick left in the text is code the parser did not read: raw marks on screen (HSC Computer Science, 2026-12-27).
+const inlineBroken = (nodes: RenderedInline[]) => nodes.some((n) => (n.type === "math" ? broken(n.html) : n.type === "text" && n.text.includes("`")));
 const blocksBroken = (blocks: RenderedBlock[]) =>
-  blocks.some((b) => (b.type === "math" ? broken(b.html) : b.type === "list" ? b.items.some(inlineBroken) : inlineBroken(b.inline)));
+  blocks.some((b) => (b.type === "math" ? broken(b.html) : b.type === "code" ? false : b.type === "list" ? b.items.some(inlineBroken) : inlineBroken(b.inline)));
 
 function slideBroken(s: RenderedSlide): boolean {
   if (inlineBroken(s.heading)) return true;

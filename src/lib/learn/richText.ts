@@ -1,4 +1,4 @@
-// Copied from Concept Ladder (src/lib/richText.ts, 806bca7).
+// Copied from Concept Ladder (src/lib/richText.ts, 2a059ea), without its book markers: the export resolves them.
 import katex from "katex";
 // Registers \ce and \pu (chemical formulas, equations and units) on KaTeX, as Concept Ladder does.
 // Lessons are drawn on the server, so a phone downloads none of it.
@@ -7,18 +7,32 @@ import type { RenderedBlock, RenderedInline } from "./renderedText";
 
 /**
  * Minimal rich text for authored content: `$…$` inline math, `$$…$$` display
- * math, `**bold**`, `*italic*`, `- ` list lines, blank-line paragraphs.
- * Text stays text (React escapes it); only KaTeX output is HTML.
+ * math, `**bold**`, `*italic*`, `- ` list lines, blank-line paragraphs, and code:
+ * a backtick span inline, a fenced block (three backticks and a language from
+ * CODE_LANGS, on lines of their own) where text has paragraphs. Nothing inside
+ * code is parsed. Text stays text (React escapes it); only KaTeX output is HTML.
  */
 
 export type Inline =
   | { type: "text"; text: string; bold: boolean; italic: boolean }
-  | { type: "math"; tex: string; bold: boolean };
+  | { type: "math"; tex: string; bold: boolean }
+  | { type: "code"; text: string };
 
 export type Block =
   | { type: "paragraph"; inline: Inline[] }
   | { type: "list"; items: Inline[][] }
-  | { type: "math"; tex: string };
+  | { type: "math"; tex: string }
+  | { type: "code"; lang: string; text: string };
+
+/** A fenced block: the opening fence (with its language) and the closing one each on a line of their own. */
+const FENCE = /^[ \t]*```([A-Za-z0-9+-]*)[ \t]*\n([\s\S]*?)\n[ \t]*```[ \t]*$/gm;
+
+/** Drops the indent every non-blank line shares. */
+function dedent(text: string): string {
+  const lines = text.split("\n");
+  const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^[ \t]*/)![0].length));
+  return lines.map((l) => l.slice(Number.isFinite(indent) ? indent : 0)).join("\n");
+}
 
 export function parseInline(src: string): Inline[] {
   const out: Inline[] = [];
@@ -33,7 +47,21 @@ export function parseInline(src: string): Inline[] {
 
   for (let i = 0; i < src.length; i++) {
     const ch = src[i];
-    if (ch === "$") {
+    if (ch === "`") {
+      // A run of n backticks opens code that the next run of exactly n closes; unmatched, it is text.
+      const run = src.slice(i).match(/^`+/)![0];
+      const close = new RegExp(`(?<!\`)${run}(?!\`)`, "g");
+      close.lastIndex = i + run.length;
+      const m = close.exec(src);
+      if (!m || m.index === i + run.length) {
+        buf += run;
+        i += run.length - 1;
+        continue;
+      }
+      flush();
+      out.push({ type: "code", text: src.slice(i + run.length, m.index) });
+      i = m.index + run.length - 1;
+    } else if (ch === "$") {
       const end = src.indexOf("$", i + 1);
       if (end === -1) {
         buf += src.slice(i);
@@ -58,6 +86,18 @@ export function parseInline(src: string): Inline[] {
 }
 
 export function parseRichText(src: string): Block[] {
+  const blocks: Block[] = [];
+  let at = 0;
+  for (const m of src.matchAll(FENCE)) {
+    blocks.push(...parseMathBlocks(src.slice(at, m.index)));
+    blocks.push({ type: "code", lang: m[1], text: dedent(m[2]) });
+    at = m.index + m[0].length;
+  }
+  blocks.push(...parseMathBlocks(src.slice(at)));
+  return blocks;
+}
+
+function parseMathBlocks(src: string): Block[] {
   const blocks: Block[] = [];
   const parts = src.split(/\$\$([\s\S]*?)\$\$/);
   parts.forEach((part, i) => {
@@ -141,10 +181,13 @@ function renderInline(nodes: Inline[]): RenderedInline[] {
   return out.filter((n) => n.type === "math" || n.text !== "");
 }
 
-/** Parses and pre-renders math on the server; the result is safe to send to the client. */
+/**
+ * Parses and pre-renders math on the server; the result is safe to send to the client.
+ */
 export function renderRichText(src: string): RenderedBlock[] {
   return parseRichText(src).map((b) => {
     if (b.type === "math") return { type: "math", html: renderMath(b.tex, true) };
+    if (b.type === "code") return b;
     if (b.type === "list") return { type: "list", items: b.items.map(renderInline) };
     return { type: "paragraph", inline: renderInline(b.inline) };
   });
