@@ -1,15 +1,14 @@
 "use client";
 
 /** V+ teaches one idea in short steps (lib/plus/teach, 0404): a thing said, a quick question on it, then the next. */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, X } from "lucide-react";
 import { CHOICES, FILLED } from "@/app/study/styles";
 import VLine from "@/app/study/VLine";
 import BlockText from "@/components/math/BlockText";
-import SceneSvg from "@/components/visuals/SceneSvg";
 import { stepDone, type TeachStep, type Teaching } from "@/lib/plus/teach/core";
-import { figureShapes, parseFigure } from "@/lib/visuals/figure";
 import { cn } from "@/lib/utils";
+import Drawn from "./drawn";
 
 const OPTION =
   "flex min-h-[3.25rem] w-full items-center gap-3 rounded-xl border bg-card px-4 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -20,19 +19,6 @@ const Said = ({ text, className }: { text: string; className?: string }) => (
     <BlockText text={text} />
   </div>
 );
-
-function Drawn({ figure }: { figure: unknown }) {
-  const drawn = useMemo(() => {
-    const f = parseFigure(figure);
-    return "error" in f ? null : { title: f.title, ...figureShapes(f) };
-  }, [figure]);
-  if (!drawn) return null;
-  return (
-    <div className="viz max-w-[15rem] rounded-lg border bg-card p-2">
-      <SceneSvg shapes={drawn.shapes} w={drawn.w} h={drawn.h} label={drawn.title} />
-    </div>
-  );
-}
 
 /** `onTap` keeps each answer; `onDone` once all steps are read. */
 export function TeachSteps({ teaching, taps: before, onTap, onDone, under }: { teaching: Teaching; /** What they tapped on each step, when it is opened again halfway. */ taps: number[][]; onTap: (step: number, pick: number, seconds: number) => void; onDone: () => void; /** Under a step's question: Ask V+. `here`: it is the step they are on. */ under: (step: number, here: boolean) => ReactNode }) {

@@ -16,9 +16,14 @@
  *
  * Pure: the call is tutorAi.ts, the storage talk.ts. Spec: tests/plus-tutor.test.ts.
  */
+import { FIGURE_FORMAT } from "@/lib/visuals/figureGuide";
 import { REASONS, isReason, type Reason } from "./session";
 
 export type Moment = "how" | "teach" | "check" | "try" | "after";
+/** Does a picture help on an idea? Decided ahead by reviewers who write no replies (picture.ts). */
+export type PictureMark = "helps" | "some" | "never";
+/** What V+ wanted to draw, and why; `dropped`: our code did not show it, and the reason. */
+export type Picture = { shows: string; figure: unknown } | { shows: string; dropped: string };
 export type TutorReply = {
   /** The student's working as it was read, line by line. */
   read: string;
@@ -30,6 +35,7 @@ export type TutorReply = {
   say: string;
   /** They have put it right, or understood. */
   done: boolean;
+  picture?: Picture;
 };
 export type Turn = { id: string; moment: Moment; /** The question or the quick question; null while teaching. */ ref: string | null; /** The teaching step. */ step: number | null; said: string | null; photo: boolean; /** Null: no reply came. */ reply: TutorReply | null; at: string };
 /** `label` is empty where the screen shows no letters. */
@@ -52,6 +58,10 @@ export type TutorFacts = {
   /** The idea being taught: our note, and the steps they went through with what they answered (lib/plus/teach). */
   idea: { name: string; note: string; steps?: string | null } | null;
   pattern: string | null;
+  /** Absent: nobody has looked at this idea, so none. */
+  pictures?: PictureMark;
+  /** Figures they are looking at: the steps', and those of earlier replies. */
+  onScreen?: unknown[];
 };
 
 /** Replies at one step. "how" is short on purpose: the solution waits behind it. */
@@ -76,7 +86,7 @@ export const turnCostUsd = (tokensIn: number, tokensOut: number) => tokensIn * I
 export const TUTOR_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["read", "wrong_line", "sure", "kind", "say", "done"],
+  required: ["read", "wrong_line", "sure", "kind", "say", "done", "picture_shows", "picture"],
   properties: {
     read: { type: "string", description: "Their working, copied line by line, maths as LaTeX inside \\( \\). Empty when there is none." },
     wrong_line: { type: "string", description: "The first line that goes wrong, copied from `read`. Empty when no line is wrong or you are not sure." },
@@ -84,6 +94,8 @@ export const TUTOR_SCHEMA = {
     kind: { type: "string", enum: Object.keys(REASONS) },
     say: { type: "string", description: "What the student reads." },
     done: { type: "boolean" },
+    picture_shows: { type: "string", description: "What the picture lets them see that your words do not, in one line. Empty when you send none." },
+    picture: { type: "string", description: "The figure, as JSON text. Empty when you send none." },
   },
 } as const;
 
@@ -151,10 +163,19 @@ ${KINDS} While teaching, use "formula" unless another fits better.
 
 ${VOICE}`,
 };
-export function tutorSystem(m: Moment, open: boolean): string {
-  if (m === "teach" && open) return TEACHING_OPEN;
-  if (m === "check" && !open) return CHECK_DONE;
-  return SYSTEM[m];
+const NO_PICTURE = "Leave picture and picture_shows empty. If they ask you to draw, say in one sentence that this one is clearer in words, and give it in words.";
+const picturing = (open: boolean) => `PICTURES. You may put one small picture under your words. The message says what reviewers decided for this idea:
+- helps: send one that shows the very point your words make, with your own example if the one on their screen did not help. Not when they ask only about a word, a formula or a line of arithmetic or algebra.
+- some: send one only when what they ask is about a position, a direction, a size, a region or the shape of a graph.
+First write in picture_shows what they will see there faster than they can read it. If you have nothing to write, send none. Never decorate, never repeat a picture that is on their screen.
+Your words must be complete without it: our code drops a picture that is wrong, so never write "the picture" or "below" in say.
+${open ? "The answer is hidden, so the picture must not give it away. It is drawn to scale: use numbers of your own, never the question's, and no label with the right answer. On a quick question, show only what is being asked, never the idea it tests.\n" : ""}At most 10 parts, and 8 labels with the names of points counted. Always flat: something in space is drawn from the side, a plane as one line, or not at all. Hide the name of a point that needs none. Every label must be true of the drawing.
+${FIGURE_FORMAT}
+To shade one side of a line, give that polygon "edge":false: the side has no other end, and an outline would look like one.
+Labels are short plain text, no LaTeX.`;
+export function tutorSystem(m: Moment, open: boolean, pictures: PictureMark = "never"): string {
+  const base = m === "teach" && open ? TEACHING_OPEN : m === "check" && !open ? CHECK_DONE : SYSTEM[m];
+  return `${base}\n\n${pictures === "never" ? NO_PICTURE : picturing(open)}`;
 }
 
 const optionLine = (o: TutorOption) => (o.label ? `${o.label}. ${o.text}` : `- ${o.text}`);
@@ -172,6 +193,10 @@ export function tutorText(f: TutorFacts, before: readonly Turn[], said: string |
   if (f.idea) parts.push(`THE NOTE ON THE IDEA: ${f.idea.name}\n${f.idea.note}`);
   if (f.idea?.steps) parts.push(`THE STEPS YOU TOOK THEM THROUGH\n${f.idea.steps}`);
   if (f.pattern) parts.push(`From earlier lessons: ${f.pattern} Mention it only if this is the same again.`);
+  if (f.pictures && f.pictures !== "never") {
+    const titles = (f.onScreen ?? []).flatMap((p) => ((p as { title?: unknown } | null)?.title ? [`"${(p as { title: unknown }).title}"`] : []));
+    parts.push(`PICTURES ON THIS IDEA: ${f.pictures}.${titles.length ? ` Already on their screen: ${titles.join(", ")}.` : ""}`);
+  }
   for (const t of before) {
     if (!t.reply) continue;
     parts.push(`EARLIER, they sent:\n${asStudent(said_([t.said, t.reply.read].filter(Boolean).join("\n"), t.photo))}\nYou said: ${t.reply.say}`);
@@ -196,15 +221,28 @@ export function parseTutor(text: string): TutorReply | null {
   if (typeof r.say !== "string" || typeof r.read !== "string" || typeof r.wrong_line !== "string" || typeof r.sure !== "boolean" || typeof r.done !== "boolean" || !isReason(r.kind)) return null;
   const say = plain(r.say).slice(0, 1200);
   if (!say) return null;
-  return { read: r.read.trim().slice(0, 4000), wrongLine: r.wrong_line.trim().slice(0, 300), sure: r.sure, kind: r.kind, say, done: r.done };
+  return { read: r.read.trim().slice(0, 4000), wrongLine: r.wrong_line.trim().slice(0, 300), sure: r.sure, kind: r.kind, say, done: r.done, ...pictureIn(r) };
+}
+
+/** As it was sent; picture.ts decides whether it is shown. */
+function pictureIn(r: Record<string, unknown>): { picture?: Picture } {
+  const sent = typeof r.picture === "string" ? r.picture.trim() : "";
+  if (!sent) return {};
+  let figure: unknown = null;
+  try {
+    figure = JSON.parse(sent);
+  } catch {
+    // Left null: refused, and the words still go out.
+  }
+  return { picture: { shows: typeof r.picture_shows === "string" ? plain(r.picture_shows).slice(0, 300) : "", figure } };
 }
 
 /** Maths compared as written, whatever its spacing and brackets. */
-const bare = (s: string) => s.replace(/\\[()[\]]|\\(?:left|right|,|;|!|quad)|[\s{}$]/g, "").toLowerCase();
+export const bare = (s: string) => s.replace(/\\[()[\]]|\\(?:left|right|,|;|!|quad)|[\s{}$]/g, "").toLowerCase();
 /** A shorter value turns up by chance ("7" in "line 7"): that one tells only when it is said as the answer. */
-const VALUE_MIN = 4;
-const spaced = (s: string) => s.replace(/\\[()[\]]|\\(?:left|right|,|;|!|quad)|[{}$*]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
-function saysShort(say: string, value: string): boolean {
+export const VALUE_MIN = 4;
+export const spaced = (s: string) => s.replace(/\\[()[\]]|\\(?:left|right|,|;|!|quad)|[{}$*]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+export function saysShort(say: string, value: string): boolean {
   const v = spaced(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return v.length > 0 && new RegExp(`(?:=|\\b(?:is|are|gives|get|makes|equals|answer))\\s*:?\\s*${v}(?![\\w^_]|[.,]\\d)`).test(spaced(say));
 }

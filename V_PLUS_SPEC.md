@@ -129,6 +129,17 @@ after coming back: phone and computer, light and dark, a free student beside a m
 - **One limit: 40 messages a day**, lessons and Ask V+ together, in place of V's hourly limit for members. Five
   replies a step, three when missed twice. The month's limit for all members stays $15.
 - **Report** is on every step.
+- **A picture under V+'s words, when one helps (owner, 2027-01-01).** Three judges, none of them the tutor that
+  wants to draw:
+  1. *Before:* every idea is marked helps, some or never by two reviewers who write no replies (581 ideas: they
+     agreed on 515, the other 66 were settled by hand; 126 helps, 99 some, 356 never). `lib/plus/pictureMarks.ts`.
+  2. *During:* V+ must say what the picture shows that its words do not. Our code drops a picture on a "never"
+     idea, one with no reason, one that is not true to its own labels, a crowded one, one already on the screen,
+     and one that carries the answer or the question's numbers while the answer is hidden. The words still go out.
+     `lib/plus/picture.ts`. The owner's page shows each picture, its reason, or why it was dropped.
+  3. *After:* `scripts/plus/pictures-readout.sql`: are they right more often after a reply with a picture? Read
+     it at about 30 replies on each side, and re-mark ideas from it.
+  Cost: an estimated 1 cent more a reply; the paid trial gives the real figure.
 
 ### Stage 6: what they say changes the plan
 - When a student says they are stuck on an idea, V asks "Shall I put this in your plan?" One tap adds it.

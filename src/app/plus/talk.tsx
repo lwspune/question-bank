@@ -12,6 +12,8 @@ import type { AskOn } from "@/lib/plus/point";
 import type { SeenTurn, TalkResult, TalkState } from "@/lib/plus/talk";
 import { DAY_LINE, SAID_MAX, turnsMax, type Moment } from "@/lib/plus/tutor";
 
+import Drawn from "./drawn";
+
 type Shot = { blob: Blob; thumb: string };
 type Line = SeenTurn & { thumb?: string };
 
@@ -114,6 +116,11 @@ export function TalkPart({
               <div className="leading-relaxed">
                 <BlockText text={t.say} />
               </div>
+              {t.figure !== null && (
+                <div className="mt-3">
+                  <Drawn figure={t.figure} wide />
+                </div>
+              )}
             </VLine>
           </div>
         ))}

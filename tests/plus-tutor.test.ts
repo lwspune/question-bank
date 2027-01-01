@@ -47,7 +47,7 @@ describe("reading the AI's reply", () => {
     expect(r.read.length).toBeLessThanOrEqual(4000);
   });
   it("asks for exactly the fields it reads", () => {
-    expect([...TUTOR_SCHEMA.required].sort()).toEqual(["done", "kind", "read", "say", "sure", "wrong_line"]);
+    expect([...TUTOR_SCHEMA.required].sort()).toEqual(["done", "kind", "picture", "picture_shows", "read", "say", "sure", "wrong_line"]);
     expect(TUTOR_SCHEMA.additionalProperties).toBe(false);
   });
 });

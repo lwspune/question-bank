@@ -29,6 +29,7 @@ import { POST } from "@/app/api/plus/route";
 import { GET as IDEA } from "@/app/api/plus/idea/route";
 import { POST as TALK } from "@/app/api/plus/talk/route";
 import { dayIsFull, loadUsage } from "@/lib/plus/day";
+import { IDEA_MARKS } from "@/lib/plus/pictureMarks";
 import { talkState } from "@/lib/plus/talk";
 import { MESSAGES_A_DAY } from "@/lib/plus/tutor";
 import { lessonNow, loadBelief, loadCatalog, loadLastLessons, loadMember, loadOpenLesson, loadPast, type Member } from "@/lib/plus/query";
@@ -328,7 +329,18 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     expect(ai.ask.mock.lastCall![0].text).toContain("STILL OPEN");
     expect(ai.ask.mock.lastCall![0].text).not.toContain("Second thing.");
     for (const [i, s] of [0, 1].entries()) expect((await post({ action: "teach", step: s, pick: (await getTeaching(idea("base")))!.steps[i].right })).status).toBe(200);
+    // A picture: not on an idea nobody has marked, then shown, kept with its reason, and told apart from words only.
+    expect(first.body.turn.figure).toBeNull();
+    const figure = { title: "A walk", points: { A: [0, 0], B: [7, 0] }, items: [{ kind: "arrow", from: "A", to: "B", label: "7" }] };
+    ai.ask.mockResolvedValue(replies({ say: "Think of a smaller one. What is it?", kind: "formula", picture_shows: "how far it goes", picture: JSON.stringify(figure) }));
+    expect((await say({ ...whole, said: "can you draw it" })).body.turn.figure).toBeNull();
+    expect((await turnsOf()).at(-1)!.reply.picture).toEqual({ shows: "how far it goes", dropped: "this idea is marked never" });
+    IDEA_MARKS[idea("base")] = "helps";
     const t = await say({ ...whole, said: "I am lost at the second line" });
+    delete IDEA_MARKS[idea("base")];
+    expect(t.body.turn.figure).toEqual(figure);
+    expect((await turnsOf()).at(-1)!.reply.picture).toEqual({ shows: "how far it goes", figure });
+    expect(ai.ask.mock.lastCall![0].system).toContain("You send numbers");
     expect(t.body).toMatchObject({ status: "said", turn: { said: "I am lost at the second line", say: "Think of a smaller one. What is it?", done: false } });
     expect(ai.ask.mock.lastCall![0].text).toContain("Said plainly.");
     expect(ai.ask.mock.lastCall![0].text).toContain("1. First thing.");
@@ -378,7 +390,7 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const calls = ai.ask.mock.calls.length;
     expect((await say(how)).status).toBe(409);
     expect(ai.ask.mock.calls).toHaveLength(calls);
-    expect((await turnsOf()).map((x) => `${x.moment} ${x.n} ${x.status}`)).toEqual(["teach 1 ok", "teach 1 ok", "try 1 ok", "try 2 ok", "try 3 ok", "how 1 ok", "how 2 failed", "how 2 ok"]);
+    expect((await turnsOf()).map((x) => `${x.moment} ${x.n} ${x.status}`)).toEqual(["teach 1 ok", "teach 1 ok", "teach 2 ok", "try 1 ok", "try 2 ok", "try 3 ok", "how 1 ok", "how 2 failed", "how 2 ok"]);
 
     // It closes as it does without the AI.
     expect((await post({ action: "how", questionId: q.main5, reason: "slip" })).body.shown.correctLabel).toBe("A");

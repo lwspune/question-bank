@@ -11,6 +11,7 @@ import { getBelief } from "@/lib/plus/service";
 import { REASONS, lessonEnd, type Reason } from "@/lib/plus/session";
 import { loadUsage } from "@/lib/plus/day";
 import { loadTurns, type TurnRow } from "@/lib/plus/talk";
+import Drawn from "@/app/plus/drawn";
 import { MESSAGES_A_DAY, MONTH_USD, type Moment, kindWords, mistakeCounts } from "@/lib/plus/tutor";
 import { STATE_LABEL, weekly } from "@/lib/plus/words";
 import { PHOTO_BUCKET } from "@/lib/chat/photo";
@@ -170,6 +171,12 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
                     {t.reply?.read && <div className="text-muted-foreground">Read as: <BlockText text={t.reply.read} /></div>}
                     {t.reply?.wrongLine && <div>Wrong line: <BlockText text={t.reply.wrongLine} /></div>}
                     {t.reply ? <div>V+ said: <BlockText text={t.reply.say} /></div> : <p>No reply: {t.error ?? "still waiting"}</p>}
+                    {t.reply?.picture && (
+                      <div>
+                        {"figure" in t.reply.picture ? <Drawn figure={t.reply.picture.figure} /> : <p>Picture not shown: {t.reply.picture.dropped}.</p>}
+                        <p className="text-muted-foreground">What it was for: {t.reply.picture.shows || "not said"}</p>
+                      </div>
+                    )}
                     {t.held && <div>Held back, it gave the answer away: <BlockText text={t.held} /></div>}
                   </div>
                 ))}

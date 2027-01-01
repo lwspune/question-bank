@@ -16,6 +16,7 @@ import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import { loadUsage } from "./day";
 import { pointOf, type AskOn, type Point } from "./point";
+import { judgePicture, pictureMark } from "./picture";
 import { loadEvents, type Member } from "./query";
 import { questionStep, type PlusEvent, type PlusLesson, type Reason } from "./session";
 import { getTeaching } from "./teach";
@@ -45,8 +46,9 @@ export async function loadTurns(admin: SupabaseClient, lessonIds: readonly strin
 }
 
 /** What the student sees of one turn. */
-export type SeenTurn = Pick<Point, "moment" | "ref" | "step"> & { id: string; said: string | null; photo: boolean; say: string; kind: Reason; done: boolean };
-const seen = (t: Omit<SeenTurn, "say" | "kind" | "done">, r: TutorReply): SeenTurn => ({ id: t.id, moment: t.moment, ref: t.ref, step: t.step, said: t.said, photo: t.photo, say: r.say, kind: r.kind, done: r.done });
+export type SeenTurn = Pick<Point, "moment" | "ref" | "step"> & { id: string; said: string | null; photo: boolean; say: string; kind: Reason; done: boolean; /** Null: words only. */ figure: unknown };
+const figureOf = (r: TutorReply | null) => (r?.picture && "figure" in r.picture ? r.picture.figure : null);
+const seen = (t: Omit<SeenTurn, "say" | "kind" | "done" | "figure">, r: TutorReply): SeenTurn => ({ id: t.id, moment: t.moment, ref: t.ref, step: t.step, said: t.said, photo: t.photo, say: r.say, kind: r.kind, done: r.done, figure: figureOf(r) });
 export type TalkState = { live: boolean; /** Today's messages are used up. */ full: boolean; turns: SeenTurn[] };
 export const OFF: TalkState = { live: false, full: false, turns: [] };
 
@@ -95,14 +97,20 @@ export async function talk(admin: SupabaseClient, m: Member, lesson: PlusLesson,
   if (claim.error) throw new Error(`v+ turn: ${claim.error.message}`);
 
   try {
-    const facts =
+    const asked =
       moment === "teach" ? await ideaFacts(admin, idea, lesson.chapterId, at, events, teaching)
       : moment === "check" ? await checkFacts(admin, lesson, at, events)
       : await questionFacts(admin, m, at, events);
+    const facts = {
+      ...asked,
+      // What they ask about, not always what the lesson set out to fix.
+      pictures: pictureMark(moment === "check" ? lesson.checks.find((c) => c.checkId === ref)!.idea : (lesson.recall.find((r) => r.questionId === ref)?.idea ?? idea)),
+      onScreen: [...(moment === "teach" ? (teaching?.steps.slice(0, step! + 1).flatMap((s) => s.figure ?? []) ?? []) : []), ...before.flatMap((t) => figureOf(t.reply) ?? [])],
+    };
     const [got, path] = await Promise.all([
       askTutor({
         moment,
-        system: tutorSystem(moment, at.open),
+        system: tutorSystem(moment, at.open, facts.pictures),
         text: tutorText(facts, before, said, i.photo !== null),
         photo: i.photo && { base64: Buffer.from(i.photo.bytes).toString("base64"), mediaType: i.photo.type },
         figure: facts.figure,
@@ -111,7 +119,8 @@ export async function talk(admin: SupabaseClient, m: Member, lesson: PlusLesson,
     ]);
     const raw = got.text ? parseTutor(got.text) : null;
     const working = [...before.flatMap((t) => [t.said, t.reply?.read]), said].filter(Boolean).join("\n");
-    const reply = raw && guard(raw, facts, working);
+    const guarded = raw && guard(raw, facts, working);
+    const reply = guarded && judgePicture(guarded, facts, guarded.say !== raw!.say);
     if (!reply) console.error("v+ tutor", got.error ?? "not the agreed shape");
     const saved = await admin.from("v_plus_turns").update({
       status: reply ? "ok" : "failed",

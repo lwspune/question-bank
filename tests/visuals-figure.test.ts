@@ -203,6 +203,14 @@ describe("what V really writes (Haiku agents playing V, 2026-12-28)", () => {
     expect(err(f)).toMatch(/circle/);
     expect(err({ ...f, items: [...f.items, { kind: "circle", center: [0, 0], r: 3 }] })).toBe("");
   });
+  it("a shaded side of a line can go without an edge: it has no other end", () => {
+    const side = (edge?: boolean) => {
+      const f = ok({ title: "One side of x + y = 5", axes: true, items: [{ kind: "polygon", points: [[-1, -1], [6, -1], [-1, 6]], ...(edge === undefined ? {} : { edge }) }, { kind: "line", through: [[5, 0], [0, 5]], label: "x + y = 5" }] });
+      return figureShapes(f).shapes.find((s) => s.kind === "path" && s.fill === "goodSoft")!;
+    };
+    expect(side()).toHaveProperty("stroke", "good");
+    expect((side(false) as { stroke?: string }).stroke).toBeUndefined();
+  });
   it("a chain of equals is checked link by link", () => {
     expect(err({ ...poles, check: ["AC = 2*AE = 16"] })).toBe("");
     expect(err({ ...poles, check: ["AC = 2*AE = 17"] })).not.toBe("");

@@ -78,9 +78,21 @@ const FAKE: Record<Moment, string[]> = {
   after: ["The last term is there because the two arrows do not point the same way. When the angle is a right angle that term is zero, and you get the rule you already know.", "Next time, look for the angle first. It tells you whether that term is there."],
 };
 
+/** The walk in the first "teach" line: 3 east, then 4 north. */
+const FAKE_PICTURE = {
+  title: "3 steps east, then 4 steps north",
+  points: { A: [0, 0], B: [3, 0], C: [3, 4] },
+  names: { A: "start", B: "", C: "end" },
+  items: [
+    { kind: "arrow", from: "A", to: "B", label: "3" },
+    { kind: "arrow", from: "B", to: "C", label: "4" },
+    { kind: "segment", from: "A", to: "C", dash: true, tone: "amber" },
+  ],
+};
+
 function fakeReply(i: AskInput): AskResult {
   const said = (i.text.match(/^You said: /gm) ?? []).length;
   const how = i.moment === "how";
-  const body = { read: i.photo ? "|a + b|^2 = |a|^2 + |b|^2\n= 9 + 16 = 25" : "", wrong_line: how ? "\\(|a+b|^2 = |a|^2 + |b|^2\\)" : "", sure: true, kind: "formula", say: FAKE[i.moment][said % FAKE[i.moment].length], done: how ? said === 2 : true };
+  const body = { read: i.photo ? "|a + b|^2 = |a|^2 + |b|^2\n= 9 + 16 = 25" : "", wrong_line: how ? "\\(|a+b|^2 = |a|^2 + |b|^2\\)" : "", sure: true, kind: "formula", say: FAKE[i.moment][said % FAKE[i.moment].length], done: how ? said === 2 : true, ...(i.moment === "teach" && said === 0 ? { picture_shows: "The straight way back is shorter than the two walks.", picture: JSON.stringify(FAKE_PICTURE) } : {}) };
   return { text: JSON.stringify(body), error: null, model: "fake", tokensIn: 0, tokensOut: 0 };
 }
