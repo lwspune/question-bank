@@ -254,7 +254,7 @@ export const CET_PHYSICS_MAGNETIC_FIELDS = chapter(
       close: [
         wrong("Adding at the middle", "Same direction currents, so add the two fields.", "At the middle they point opposite ways. Same direction: subtract.", midway("same way: one field up, one down", "I₁", "I₂", false, "d")),
         recap("One wire: 2×10⁻⁷ I / d.", "Midway: same way subtract, opposite add.", "Right angle at P: square, add, root.", "Ampere: only enclosed current, with signs."),
-        ...homework("3844f079-fb2a-4601-bb34-e143cb249652", "3af49c1a-6ce3-4e58-87a2-f0f508f44868", "f250d803-b60c-4ea7-93b5-df9d842a7614", "e4c953aa-5ce6-431f-a99d-1a94aedb7b9d", "dc1ec973-3113-4195-969a-3d9bdc7d4a5f", "f3bf402c-a161-425f-a25d-a2275c9dc4cc", "a189c474-bd77-4145-967c-f5bd3ad88e36", "17870e1d-d17c-4243-8023-97b7e39b3f5a", "3a32c47e-467c-476c-ade8-649d75ef657d"),
+        ...homework("3844f079-fb2a-4601-bb34-e143cb249652", "3af49c1a-6ce3-4e58-87a2-f0f508f44868", "f250d803-b60c-4ea7-93b5-df9d842a7614", "e4c953aa-5ce6-431f-a99d-1a94aedb7b9d", "dc1ec973-3113-4195-969a-3d9bdc7d4a5f", "f3bf402c-a161-425f-a25d-a2275c9dc4cc", "42f22b77-4d2c-408d-8180-82951517870c", "17870e1d-d17c-4243-8023-97b7e39b3f5a", "3a32c47e-467c-476c-ade8-649d75ef657d"),
       ],
     },
     {
@@ -301,7 +301,7 @@ export const CET_PHYSICS_MAGNETIC_FIELDS = chapter(
         idea("On the axis", r`B = \frac{\mu_0 N I R^2}{2(R^2 + x^2)^{3/2}}`, [r`$\frac{B_{\text{axis}}}{B_{\text{centre}}} = \left(\frac{R}{\text{slant}}\right)^3$.`, r`Far away: $B = \frac{\mu_0}{4\pi}\frac{2m}{x^3}$, with $m = NIA$.`], axis("radius, distance and slant", 1.6, "x", "√(R²+x²)")),
         q("f78ee8bd-b8d3-4768-ae9a-17756f38fb1e", { trap: "8 : 1 is centre : axis. The question asks axis : centre.", faster: "x = √3R makes the slant 2R. The field falls by 2³ = 8." }, after(axis("x is root 3 R, slant 2R", Math.sqrt(3), "√3 R", "2R"))),
         q("eaeb0e9c-27d1-4c7d-ab69-85d159b27df7", { faster: "8 = 2³, so the slant is 2R. Then x = √3 R." }, after(axis("slant 2R", Math.sqrt(3), "x = ?", "2R"))),
-        q("9b4d58e4-9a8e-48cf-9c59-e55721c4b832", { faster: "x = 2√2 r makes the slant 3r: divide the centre field by 27." }, after(axis("x is 2 root 2 r, slant 3r", 2 * Math.SQRT2, "2√2 r", "3r", "r"))),
+        ask("Slant first, then cube", r`A coil has radius $r$. What fraction of the centre field is left on the axis at $x = 2\sqrt2\,r$?`, r`The slant is $\sqrt{r^2 + 8r^2} = 3r$. So $\frac{1}{3^3} = \frac{1}{27}$ is left.`, undefined, after(axis("x is 2 root 2 r, slant 3r", 2 * Math.SQRT2, "2√2 r", "3r", "r"))),
       ],
       build: [
         idea("A charge going round", r`I = qf, \qquad B = \frac{\mu_0 q f}{2r}`, ["One charge round a circle is a ring of current.", "f is the number of turns per second.", r`A charged ring spinning: the same formula.`], goingRound("a charge going round a circle", "q", "f per second")),

@@ -280,7 +280,7 @@ export const CET_CHEMISTRY_COORDINATION_COMPOUNDS = chapter(
       close: [
         wrong("Counting every chlorine", r`$[\text{Co(NH}_3)_5\text{Cl}]\text{Cl}_2$ gives 3 AgCl.`, "It gives 2. The Cl inside the bracket stays with cobalt.", beaker("[Co(NH₃)₅Cl]²⁺", 2, "1 Cl held")),
         recap("Only ions outside the bracket react.", "Water moves: solvate. Anions swap: ionisation.", "Square MA₂B₂ and MA₂BC: cis and trans.", "Cu²⁺ complexes are the most stable, Cd²⁺ the least."),
-        ...homework("080213be-ab92-41bd-a62e-ed822701a417", "6df27f2a-f4d5-44ec-abb0-100ed9a00271", "0382c7f4-117f-49c1-8bd4-71ebfec70ad0", "22184f6a-ee0a-44c6-bb53-dc656b166e2e", "155fac17-768e-40b8-b654-57bef8ab037e", "139fd0f3-d777-48d7-bf4f-189fcb61c05c"),
+        ...homework("080213be-ab92-41bd-a62e-ed822701a417", "6df27f2a-f4d5-44ec-abb0-100ed9a00271", "7b3b67e3-fdc2-444d-8a5b-b87714a96d24", "22184f6a-ee0a-44c6-bb53-dc656b166e2e", "155fac17-768e-40b8-b654-57bef8ab037e", "139fd0f3-d777-48d7-bf4f-189fcb61c05c"),
       ],
     },
     {
