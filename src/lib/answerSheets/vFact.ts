@@ -15,7 +15,7 @@ export function answerCheckVFact(pricePaise: number | null): string {
       : `every sheet after that costs ${formatPrice(pricePaise, "INR")}, paid once in the upload box`;
   return [
     "Answer-sheet checking: on a board past paper at /question-papers, a student writes the paper on paper, then uploads photos of their answers in the paper's \"Get your answers checked\" box.",
-    "Every question is marked, with what earned the marks and what was missing, within 48 hours; the report is at /me/answer-sheets, with the marks added up chapter by chapter, weakest first, each with a practice link, and a PDF to download.",
+    "Every question is marked (what earned marks, what was missing) within 48 hours; the report, with marks chapter by chapter, is at /me/answer-sheets.",
     `A student's first sheet is checked free; ${price}.`,
     "It is not part of any pass, so a Premium Pass holder pays for a sheet too.",
     "A paid check is not refundable, used or not; if we cannot read a sheet, they can upload again free.",
