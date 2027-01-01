@@ -1778,8 +1778,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "surface_viewed 'v_basics' (shown, yes, no, stop, done, learn; once a day per question), 'back_basics' (shown, list, idea), the picks in step_check_answers (v_basics, back_basics), and chat_interactions.understood on explanations after a check against those with the offer turned down. scripts/chat/basics-check-readout.sql",
     rule: `Keep the offer if ${V_BASICS_YES_KEEP_PCT}%+ of students offered say Yes and ${V_BASICS_DONE_KEEP_PCT}%+ of checks started are finished, and explanations after a check are marked understood at least as often as those after Not now. If few start, read the questions offered before changing the words.`,
-    // The merge date; reset to the day the switch is turned on.
-    liveSince: "2026-12-30",
+    // The day the switch was turned on.
+    liveSince: "2027-01-01",
     windowDays: 28,
     readout: "v-basics-check",
     status: "running",
@@ -1793,8 +1793,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "surface_viewed 'v_screen' (once a day per question: shown, tap, typed, ask, yes, different, other, not_this, picked, none), and the share of wrong answers asked about in V within an hour against the 28 days before (1.3%). scripts/chat/knows-screen-readout.sql",
     rule: `Keep the guess if at most ${V_SCREEN_WRONG_MAX_PCT}% of the times V names a question the student says it is not that one, and keep the button if ${V_SCREEN_TAP_KEEP_PCT}%+ of the students who see it tap it. If the guess is wrong more often, make V ask first every time before switching it off.`,
-    // The merge date; reset to the day the switch is turned on.
-    liveSince: "2026-12-31",
+    // The day the switch was turned on.
+    liveSince: "2027-01-01",
     windowDays: 28,
     readout: "v-knows-screen",
     status: "running",
@@ -1808,8 +1808,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "public.v_lessons: started, finished within a day, and the later day's question answered right, with surface_viewed 'study' (home_offer, home_carryOn, home_recall, plan, none, end) for how many who saw it started. scripts/chat/study-readout.sql",
     rule: `Keep it if ${STUDY_FINISH_KEEP_PCT}%+ of the lessons started are finished within a day and ${STUDY_RECALL_KEEP_PCT}%+ of the later day's questions are answered right. If many start and few finish, look at which part they leave at before anything else.`,
-    // The merge date; reset to the day the switch is turned on.
-    liveSince: "2026-12-31",
+    // The day the switch was turned on.
+    liveSince: "2027-01-01",
     windowDays: 28,
     readout: "study-with-v",
     status: "running",
