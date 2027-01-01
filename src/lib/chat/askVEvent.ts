@@ -216,16 +216,18 @@ export function askVAbout(detail: AskVDetail): void {
  * separate event from ASK_V_EVENT, whose detail always names a question.
  */
 export const ASK_V_TEXT_EVENT = "v:ask-text";
-export type AskVTextDetail = { message: string };
+/** `typed`: the student wrote it themselves (Study with V's ask box), so V reads it with the question on screen. */
+export type AskVTextDetail = { message: string; typed?: true };
 const ASK_V_TEXT_MAX = 300;
 
 export function isAskVTextDetail(d: unknown): d is AskVTextDetail {
   if (!d || typeof d !== "object") return false;
-  const { message } = d as { message?: unknown };
+  const { message, typed } = d as { message?: unknown; typed?: unknown };
+  if (typed !== undefined && typed !== true) return false;
   return typeof message === "string" && message.trim().length > 0 && message.length <= ASK_V_TEXT_MAX;
 }
 
-export function askVText(message: string): void {
+export function askVText(message: string, opts: { typed?: true } = {}): void {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent<AskVTextDetail>(ASK_V_TEXT_EVENT, { detail: { message } }));
+  window.dispatchEvent(new CustomEvent<AskVTextDetail>(ASK_V_TEXT_EVENT, { detail: { message, ...opts } }));
 }

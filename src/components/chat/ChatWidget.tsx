@@ -1,13 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 import { useIntlSite } from "@/lib/sites/useIntlSite";
 import { STUDY_PATH } from "@/lib/study/path";
+import { cameFromV, forgetFromV, markFromV, reopenOn } from "@/lib/study/fromV";
+import { lessonPlace, watchLessonPlace } from "@/lib/study/place";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Camera, Check, CircleHelp, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Camera, Check, ChevronLeft, CircleHelp, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, answersTeachPick, teachChapterMessage } from "@/lib/chat/teachChapter";
 import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
@@ -163,7 +165,7 @@ import {
   questionForRequest,
   type AskVDetail,
 } from "@/lib/chat/askVEvent";
-import { MESSAGE_IN, USER_BUBBLE, V_BUBBLE, V_WINDOW, V_WINDOW_HEADER } from "./chatStyles";
+import { MESSAGE_IN, USER_BUBBLE, V_BUBBLE, V_WINDOW, V_WINDOW_DOCKED, V_WINDOW_HEADER } from "./chatStyles";
 import VReactionBadge from "./VReactionBadge";
 import { isVReaction } from "@/lib/chat/reaction";
 import PracticeBuilder, { logBuilderStep } from "./PracticeBuilder";
@@ -607,11 +609,11 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     return () => window.removeEventListener(ASK_V_EVENT, onAsk);
   }, []);
   // "Ask V this" with no question attached (the stuck offer's Teach me the idea, 2026-11-10).
-  const onAskTextRef = useRef<(message: string) => void>(() => {});
+  const onAskTextRef = useRef<(message: string, typed?: true) => void>(() => {});
   useEffect(() => {
     function onAskText(e: Event) {
       const d = (e as CustomEvent<unknown>).detail;
-      if (isAskVTextDetail(d)) onAskTextRef.current(d.message);
+      if (isAskVTextDetail(d)) onAskTextRef.current(d.message, d.typed);
     }
     window.addEventListener(ASK_V_TEXT_EVENT, onAskText);
     return () => window.removeEventListener(ASK_V_TEXT_EVENT, onAskText);
@@ -715,6 +717,25 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   const intl = useIntlSite();
   const cart = useCart();
   const placement = vPlacement(pathname, cart);
+  // Study with V (2027-01-01): what the lesson under this window shows, when it is over one.
+  const lessonAt = useSyncExternalStore(watchLessonPlace, lessonPlace, () => null);
+  // From lg up V stands beside the lesson, so the lesson stays usable.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const read = () => setWide(mq.matches);
+    read();
+    mq.addEventListener("change", read);
+    return () => mq.removeEventListener("change", read);
+  }, []);
+  // The lesson moved to another question: the chat is no longer about the last one.
+  const lessonKey = lessonAt?.key ?? null;
+  useEffect(() => {
+    if (!lessonKey) return;
+    setAsked(null);
+    setWorkingFor(null);
+    setReplyingTo(null);
+  }, [lessonKey]);
 
   // A repeat Ask V tap (2026-11-07) shows the explanation already given: the list
   // scrolls to that tap rather than to the bottom, until the next message.
@@ -801,7 +822,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   // The launcher is hidden while V is open, so it takes focus back once it shows again.
   const wasOpen = useRef(false);
   useEffect(() => {
-    if (!open && wasOpen.current) launcherRef.current?.focus();
+    // In a lesson there is no button: focus goes to the lesson's top bar, never its text box, which would open a phone's keyboard.
+    if (!open && wasOpen.current) (launcherRef.current ?? document.getElementById("study-top"))?.focus({ preventScroll: true });
     wasOpen.current = open;
   }, [open]);
 
@@ -866,6 +888,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     return {
       last: readLastAnswer(),
       pageQuestion: readPageQuestion(),
+      noQuestionHere: pathname === STUDY_PATH && readPageQuestion() === null,
       path: pathname,
       now: Date.now(),
       chatAt: turnsRef.current.length > 0 ? lastAtRef.current : 0,
@@ -976,14 +999,16 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       }).catch(() => {});
     }
     void loadAccountConversation();
-    if (mode === "chat" && dayDue()) void loadDay();
-    if (mode === "chat") showWaitingGift();
+    // Over a lesson V answers the doubt: the day card, a gift and V's own offer wait for the next page.
+    const inLesson = pathname === STUDY_PATH;
+    if (mode === "chat" && !inLesson && dayDue()) void loadDay();
+    if (mode === "chat" && !inLesson) showWaitingGift();
     else setPanelGift(null);
     // V comes back: today's offer stands in front of the day card, and the bubble goes.
     setComeBackBubble(null);
     setLaterSaid(null);
     const mark = comeBackMarkRef.current;
-    if (mode === "chat" && comeBackOffer && comeBackWaiting(comeBackOffer, mark)) {
+    if (mode === "chat" && !inLesson && comeBackOffer && comeBackWaiting(comeBackOffer, mark)) {
       setPanelComeBack(comeBackOffer);
       const markedToday = mark?.day === comeBackOffer.day && mark.questionId === comeBackOffer.questionId;
       if (!markedToday) noteComeBack(comeBackOffer, "shown");
@@ -1751,15 +1776,33 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     }
   }
 
-  onAskTextRef.current = (message: string) => {
+  onAskTextRef.current = (message: string, typed?: true) => {
     setMode("chat");
     openChat();
     setAsked(null);
     setWorkingFor(null);
     setReplyingTo(null);
     focusTurnRef.current = null;
-    void askTyped(message, null);
+    void (typed ? askTyped(message, undefined, { typed }) : askTyped(message, null));
   };
+
+  // Study with V (2027-01-01): a lesson opened from this chat comes back to it, on the page it was opened from.
+  const seenPathRef = useRef(pathname);
+  useEffect(() => {
+    if (!conversationId) return;
+    const left = seenPathRef.current === STUDY_PATH && pathname !== STUDY_PATH;
+    const moved = seenPathRef.current !== pathname;
+    seenPathRef.current = pathname;
+    const from = cameFromV();
+    // The tap that leads to the lesson sets the mark on this same page: only a new page acts on it.
+    if (from && !moved && pathname !== STUDY_PATH) return;
+    const next = reopenOn(from, pathname);
+    if (next !== "wait") forgetFromV();
+    if (next === "open") {
+      if (!open) openChat();
+    } else if (left) close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per page reached
+  }, [pathname, conversationId]);
 
   // What V's launcher caught before this window loaded (PAGE_WEIGHT_SPEC.md item 2): a tap on
   // the button or an Ask V. Acted on once each, and only after the saved chat is read above,
@@ -1776,7 +1819,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         onAskRef.current(start.detail);
         break;
       case "askText":
-        onAskTextRef.current(start.message);
+        onAskTextRef.current(start.message, start.typed);
         break;
       case "quiet":
         break;
@@ -1851,6 +1894,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       label?: string;
       /** The three basics were offered on this question just before (0398): V adds no check of its own. */
       basicsAsked?: boolean;
+      /** The student's own words from the lesson's ask box (Study with V), read like the draft; no reply or earlier tap goes with them. */
+      typed?: true;
     } = {}
   ) {
     const text = (override ?? draft).trim();
@@ -1874,7 +1919,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     // question" goes with that question; an unclear one is asked about first, once a question; the rest is left alone.
     let screenRead: string | null = null;
     let screen: { id: string; chose: string | null } | null = null;
-    if (override === undefined && about === undefined && !replyingTo && !workingFor && signedIn && features.screen) {
+    const ownWords = opts.typed || (override === undefined && !replyingTo && !workingFor);
+    if (ownWords && about === undefined && signedIn && features.screen) {
       const now = screenState();
       const plan = screenPlan(text, now);
       const askKey = plan ? `screen:${plan.questionId}` : "";
@@ -1899,7 +1945,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     const { id: sessionId, fresh } = currentSessionId();
     // A new session drops the old tapped question and reply; a button send never carries a reply.
     // `about` null = explicitly no question (a concept request); undefined = the tapped one, if any.
-    const question = about === null ? null : (about ?? (fresh ? null : askedOnPage(asked, pathname)));
+    const question = about === null ? null : (about ?? (fresh || opts.typed ? null : askedOnPage(asked, pathname)));
     // The student's answer to "How did you get it?": a typed draft, in the same session, about that tap.
     const working = override === undefined && !fresh && !replyingTo && workingFor && !workingFor.notes ? workingFor : null;
     if (override === undefined || fresh) setWorkingFor(null);
@@ -1947,6 +1993,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           ...(opts.photoId ? { photoId: opts.photoId } : {}),
           ...(screen && !question && !working ? { screen } : {}),
           ...(picksChapter ? { teachPick: true } : {}),
+          ...(lessonAt && ownWords ? { lesson: lessonAt.lesson } : {}),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -2145,7 +2192,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       tucked={tucked}
       badge={launcherBadge}
       aboveCart={placement.aboveCart}
-      aboveBar={placement.aboveBar}
+      noButton={placement.noButton}
       onClick={() => (open ? close() : openChat())}
       buttonRef={launcherRef}
       bubble={
@@ -2181,10 +2228,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         <div
           ref={panelRef}
           role="dialog"
-          aria-modal="true"
+          aria-modal={lessonAt && wide ? undefined : "true"}
           aria-label={building ? "Build a practice test with V" : plus ? "Chat with V+" : "Chat with V"}
           style={box ?? undefined}
-          className={V_WINDOW}
+          className={lessonAt ? `${V_WINDOW} ${V_WINDOW_DOCKED}` : V_WINDOW}
           onKeyDown={(e) => {
             // The download box is a portal: its keys bubble here through React,
             // and its own Escape must not close V too.
@@ -2202,7 +2249,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   {building ? "Build a practice test" : <>Ask <VName /></>}
                 </p>
                 <p className="truncate text-xs text-white/85">
-                  {building ? "V picks the questions for you" : <VPlusToday otherwise="Your PYQ Vault study guide" />}
+                  {building ? "V picks the questions for you" : lessonAt ? `Helping with your ${lessonAt.chapter} lesson` : <VPlusToday otherwise="Your PYQ Vault study guide" />}
                 </p>
               </div>
             </div>
@@ -2229,6 +2276,21 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               </button>
             </div>
           </div>
+
+          {/* The way back to the lesson under V; from lg up the lesson is beside it. */}
+          {lessonAt && (
+            <button
+              type="button"
+              onClick={close}
+              className="flex min-h-14 w-full shrink-0 items-center gap-3 border-b bg-card px-4 py-2 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:hidden"
+            >
+              <ChevronLeft className="h-5 w-5 shrink-0" aria-hidden />
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-brand-accent">{lessonAt.line ? "Back to the question" : "Back to the lesson"}</span>
+                <span className="block truncate text-xs text-muted-foreground">{lessonAt.line ? `${lessonAt.line}. ` : ""}Your place is kept.</span>
+              </span>
+            </button>
+          )}
 
           {building ? (
             <PracticeBuilder initial={resume} onExit={() => setMode("chat")} onClose={close} />
@@ -2811,7 +2873,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               </div>
             )}
             {/* A chapter lesson's own buttons stand in for these while it is the latest reply (2026-11-21). */}
-            {!lessonOpen && (
+            {!lessonOpen && !lessonAt && (
             <div className="flex flex-wrap gap-2 px-3 pb-1 pt-3">
               {!intl && (
                 <button
@@ -2840,7 +2902,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                 <Link
                   href={STUDY_PATH}
                   prefetch={false}
-                  onClick={close}
+                  onClick={() => {
+                    markFromV(window.location.pathname + window.location.search);
+                    close();
+                  }}
                   className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden />

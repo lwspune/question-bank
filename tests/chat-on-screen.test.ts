@@ -216,3 +216,18 @@ describe("parseLastAnswer: what the tab kept", () => {
     }
   });
 });
+
+describe("in a Study with V lesson (2027-01-01)", () => {
+  it("an unclear message on a new question is not about the one answered before it", () => {
+    const s = state({ path: "/study", pageQuestion: Q2, last: last({ path: "/study" }) });
+    expect(screenPlan("I don't understand", s)).toBeNull();
+    expect(screenPlan("I don't understand", { ...s, pageQuestion: Q1 })?.kind).toBe("ask");
+    expect(screenQuestion(s)).toEqual({ id: Q2, chose: null });
+  });
+  it("on a part with no bank question of its own, an earlier answer is never read in", () => {
+    const s = state({ path: "/study", last: last({ path: "/study" }), noQuestionHere: true });
+    for (const m of ["explain this", "why is my answer wrong", "I don't understand"]) expect(screenPlan(m, s), m).toBeNull();
+    expect(screenQuestion(s)).toBeNull();
+    expect(justAnswered(s)).toBeNull();
+  });
+});

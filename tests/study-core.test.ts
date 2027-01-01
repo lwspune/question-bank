@@ -4,7 +4,6 @@ import type { DueQuestion } from "@/lib/drill/select";
 import { DEFAULT_CHAT_SETTINGS } from "@/lib/chat/settings";
 import {
   LESSON,
-  leftLine,
   lengthThatFits,
   recallIdea,
   lessonPart,
@@ -206,16 +205,6 @@ describe("a lesson fits in today's free questions", () => {
     expect(lengthThatFits(20, 5)).toBe(10);
     expect(lengthThatFits(20, 2)).toBeNull();
     expect(lengthThatFits(10, 2)).toBeNull();
-  });
-});
-
-describe("what is left, on the Stop screen", () => {
-  it("names each part still to do and the minutes", () => {
-    expect(leftLine({ checks: 2, learn: true, practice: 5, fix: true }, 19)).toBe(
-      "Left: 2 quick questions, the ideas you miss, 5 practice questions and 1 old mistake. About 19 minutes."
-    );
-    expect(leftLine({ checks: 0, learn: false, practice: 1, fix: true }, 4)).toBe("Left: 1 practice question and 1 old mistake. About 4 minutes.");
-    expect(leftLine({ checks: 0, learn: false, practice: 0, fix: true }, 1)).toBe("Left: 1 old mistake. About 1 minute.");
   });
 });
 

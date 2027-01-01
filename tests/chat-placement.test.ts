@@ -83,9 +83,9 @@ describe("vPlacement", () => {
     }
     expect(vPlacement("/plus-size", empty).hidden).toBe(false);
   });
-  it("keeps V on /study, lifted over the lesson's own bottom bar, with no cart pill there (2026-12-31)", () => {
+  it("keeps V's window on /study but not its button: the lesson has its own ask box (2027-01-01)", () => {
     expect(siteCartPillShown("/study")).toBe(false);
-    expect(vPlacement("/study", { hydrated: true, count: 3 })).toEqual({ hidden: false, aboveCart: false, aboveBar: true });
-    expect(vPlacement("/studying", empty).aboveBar).toBeUndefined();
+    expect(vPlacement("/study", { hydrated: true, count: 3 })).toEqual({ hidden: false, aboveCart: false, noButton: true });
+    expect(vPlacement("/studying", empty).noButton).toBeUndefined();
   });
 });

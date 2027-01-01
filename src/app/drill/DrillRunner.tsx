@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { toast } from "sonner";
 import { ArrowRight, Check, Clock, Loader2, RefreshCw, RotateCcw, X } from "lucide-react";
@@ -21,6 +22,7 @@ import { drillHref } from "@/lib/drill/from";
 import PushOptIn from "@/components/push/PushOptIn";
 import RepeatLineView from "@/components/question/RepeatLineView";
 import { VaultPointsStatus } from "@/components/billing/useFixPoints";
+import { shortOptions } from "@/lib/questions/shortOptions";
 import { noteStudyQuestion } from "@/lib/studyTime/clientStore";
 
 // The scope's shape and every line about it live in lib/drill/scope (2026-11-06).
@@ -57,6 +59,9 @@ export default function DrillRunner({
   place = null,
   lastLabel = "Finish",
   onAnswered,
+  onShow,
+  bar,
+  pairShort = false,
 }: {
   questions: ServedQuestion[];
   dueTotal: number;
@@ -78,8 +83,14 @@ export default function DrillRunner({
   place?: { done: number; total: number } | null;
   /** The button after the last answer. */
   lastLabel?: string;
-  /** Called once per answer the server kept. */
-  onAnswered?: () => void;
+  /** Called once per answer the server kept, with the option picked (null on a written question). */
+  onAnswered?: (questionId: string, chose: string | null) => void;
+  /** Called with each question as it is shown. */
+  onShow?: (questionId: string) => void;
+  /** The caller's own bar for the forward button (Study with V); null while it mounts. */
+  bar?: HTMLElement | null;
+  /** Short options two in a row on a wide screen. */
+  pairShort?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [verdicts, setVerdicts] = useState<Record<string, AnswerOutcome & { chose: string }>>({});
@@ -95,8 +106,10 @@ export default function DrillRunner({
   // from the moment it is shown.
   const questionId = question?.id;
   useEffect(() => {
-    if (questionId) noteStudyQuestion(questionId);
-  }, [questionId]);
+    if (!questionId) return;
+    noteStudyQuestion(questionId);
+    onShow?.(questionId);
+  }, [questionId, onShow]);
   const isLast = index === questions.length - 1;
   const correctCount = Object.values(verdicts).filter((v) => v.correct).length;
   const vSays = answered ? drillVSays(answered) : null;
@@ -127,7 +140,7 @@ export default function DrillRunner({
       // The header badge counts this pool; a recorded answer is one of the two
       // moments it changes, so refresh it now rather than at the next page.
       invalidatePulse();
-      onAnswered?.();
+      onAnswered?.(question.id, written ? null : label);
     } catch {
       toast.error("Couldn't reach the server. Check your connection.");
     } finally {
@@ -189,8 +202,19 @@ export default function DrillRunner({
 
   if (!question) return null;
 
+  const forward = (
+    <button
+      type="button"
+      onClick={next}
+      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-base font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
+    >
+      {isLast ? lastLabel : "Next question"}
+      <ArrowRight className="h-5 w-5" aria-hidden />
+    </button>
+  );
+
   return (
-    <div className="pb-24">
+    <div className={bar === undefined ? "pb-24" : undefined}>
       {/* Progress — a count and a bar, not a question palette. Five questions
           do not need navigation, and a palette would invite skipping ahead. */}
       <div className={cn("flex items-center justify-between gap-3 text-sm", onFinish && "hidden")}>
@@ -339,7 +363,7 @@ export default function DrillRunner({
           </div>
         )}
 
-        <ul className={cn("mt-4 space-y-2", written && "hidden")}>
+        <ul className={cn("mt-4", pairShort && shortOptions(question.options) ? "grid gap-2 sm:grid-cols-2" : "space-y-2", written && "hidden")}>
           {question.options.map((opt) => {
             const isChosen = answered?.chose === opt.label;
             const isPending = pending === opt.label;
@@ -498,18 +522,10 @@ export default function DrillRunner({
           `drill-bar-offset` (globals.css) lifts it above MobileTabBar below
           sm; without it the bar sat UNDER the tabs on phones. z-30 keeps it
           beneath the tab bar (z-40) so the two never trade places. */}
-      {answered && (
+      {answered && bar && createPortal(forward, bar)}
+      {answered && bar === undefined && (
         <div className="drill-bar-offset fixed inset-x-0 z-30 border-t bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-          <div className="mx-auto flex max-w-2xl justify-end">
-            <button
-              type="button"
-              onClick={next}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-base font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
-            >
-              {isLast ? lastLabel : "Next question"}
-              <ArrowRight className="h-5 w-5" aria-hidden />
-            </button>
-          </div>
+          <div className="mx-auto flex max-w-2xl justify-end">{forward}</div>
         </div>
       )}
 

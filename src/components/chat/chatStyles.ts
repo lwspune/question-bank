@@ -28,6 +28,9 @@ export const MESSAGE_IN = "motion-safe:animate-in motion-safe:fade-in motion-saf
 export const V_WINDOW =
   "fixed inset-0 flex h-[100dvh] w-full flex-col overflow-hidden bg-background sm:fixed sm:inset-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-4 sm:top-4 sm:h-auto sm:w-[30rem] sm:max-w-[calc(100vw-2rem)] sm:rounded-2xl sm:border sm:border-border sm:shadow-[0_28px_64px_-24px_rgb(15_29_74/0.55)] motion-safe:sm:animate-in motion-safe:sm:fade-in motion-safe:sm:slide-in-from-bottom-4 motion-safe:sm:duration-200";
 
+/** Over a Study with V lesson, from lg up: flush at the right edge, with the lesson beside it (globals.css `.study-frame`). Added after V_WINDOW. */
+export const V_WINDOW_DOCKED = "lg:bottom-0 lg:right-0 lg:top-0 lg:rounded-none lg:border-y-0 lg:border-r-0 lg:shadow-none";
+
 /** The window's header band. */
 export const V_WINDOW_HEADER =
   "hero-brand flex shrink-0 items-center justify-between px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-3";

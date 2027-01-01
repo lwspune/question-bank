@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import AppHeader from "@/components/AppHeader";
 import PremiumLimitCard from "@/components/premium/PremiumLimitCard";
 import { getSessionUser } from "@/lib/auth";
 import { logActivityOnce } from "@/lib/activity/service";
@@ -23,7 +21,6 @@ import {
   LESSON,
   STUDY_PATH,
   lengthThatFits,
-  lessonLeft,
   lessonResult,
   minutesLeft,
   parseMinutes,
@@ -39,8 +36,9 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import LessonShell from "./LessonShell";
 import { CheckPart, LearntButton, QuestionsPart, RecallPart } from "./parts";
+import StudyFrame from "./StudyFrame";
 import { CHOICES, FILLED } from "./styles";
-import { EndView, LearnView, PlanView, Title, chapterLine } from "./views";
+import { EndView, LearnView, PlanView, chapterLine } from "./views";
 import VLine from "./VLine";
 
 /**
@@ -88,28 +86,19 @@ export default async function StudyPage(props: { searchParams: Promise<Record<st
 
   if (one(sp.done)) {
     if (!last || ctx.now.getTime() - Date.parse(last.finishedAt!) > DONE_HOURS * 3_600_000) redirect(STUDY_PATH);
-    return <Frame>{await endView(ctx, last)}</Frame>;
+    return endView(ctx, last);
   }
   if (one(sp.recall)) {
     const id = await dueRecall(admin, user.id, last, ctx.now);
     if (!id) redirect(STUDY_PATH);
-    return <Frame>{await recallView(ctx, last!, id)}</Frame>;
+    return recallView(ctx, last!, id);
   }
   if (open && !chapterId && !minutes) {
     const state = await lessonNow(ctx.db, admin, user.id, open, ctx.now);
     if (state.part.part === "end") redirect(`${STUDY_PATH}?done=1`);
-    return <Frame>{await lessonView(ctx, state)}</Frame>;
+    return lessonView(ctx, state);
   }
-  return <Frame>{await planView(ctx, { chapterId, minutes, open })}</Frame>;
-}
-
-function Frame({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <AppHeader />
-      <main className="mx-auto max-w-2xl px-4 pb-40 pt-5 sm:px-6 sm:pt-8">{children}</main>
-    </>
-  );
+  return planView(ctx, { chapterId, minutes, open });
 }
 
 /* ---------------------------------------------------------------- the plan */
@@ -133,8 +122,7 @@ async function planView({ db, userId, admin, now }: Ctx, ask: { chapterId?: stri
 
   if (!found) {
     return (
-      <>
-        <Title>A short lesson, led by V</Title>
+      <StudyFrame sub="A short lesson, led by V">
         <VLine>
           <p>I have no lesson for you right now. I make one when you have 3 or more mistakes waiting in a chapter of JEE Main, NDA, MHT-CET, CBSE Class 12 or Maharashtra HSC.</p>
         </VLine>
@@ -143,7 +131,7 @@ async function planView({ db, userId, admin, now }: Ctx, ask: { chapterId?: stri
             Go to your mistakes
           </Link>
         </div>
-      </>
+      </StudyFrame>
     );
   }
 
@@ -153,10 +141,9 @@ async function planView({ db, userId, admin, now }: Ctx, ask: { chapterId?: stri
   const { chapter, plan } = found;
   if (!minutes) {
     return (
-      <>
-        <Title>{chapterLine(chapter)}</Title>
+      <StudyFrame sub={chapterLine(chapter)}>
         {await limitCard({ db, userId, now }, allowance, "Your lesson waits here. A short one needs 3 free questions, and more come back tomorrow.", studyHref({ chapterId: chapter.chapterId }))}
-      </>
+      </StudyFrame>
     );
   }
 
@@ -178,7 +165,7 @@ async function planView({ db, userId, admin, now }: Ctx, ask: { chapterId?: stri
 async function lessonView({ db, admin, userId, now }: Ctx, s: LessonNow) {
   const { lesson, answers, servable, part } = s;
   const { chapter } = await loadChapterName(admin, lesson.chapterId);
-  const shell = { chapter, minutes: minutesLeft(lesson, answers, servable), left: lessonLeft(lesson, answers, servable) };
+  const shell = { chapter, minutes: minutesLeft(lesson, answers, servable) };
   const times = LESSON[lesson.minutes].minutes;
   // A new part is a new screen, never the last one's state.
   const key = now.getTime();
@@ -211,7 +198,7 @@ async function lessonView({ db, admin, userId, now }: Ctx, s: LessonNow) {
             return { name: names[idea], note: notes[i], check: (c && hosts.get(c.questionId)?.set.steps[c.step]?.check) ?? null };
           })}
         />
-        <LearntButton lessonId={lesson.id} />
+        <LearntButton lessonId={lesson.id} ideas={ideas} />
       </LessonShell>
     );
   }
@@ -284,14 +271,13 @@ async function recallView({ db, admin, userId, now }: Ctx, last: Lesson, id: str
   if (!question && allowance.kind !== "locked") redirect(STUDY_PATH);
   const name = idea ? names[idea] : null;
   return (
-    <>
-      <Title>{chapter}</Title>
+    <StudyFrame sub={chapter} chapter={chapter} ask={allowance.kind !== "locked" && !!question}>
       {allowance.kind === "locked" || !question ? (
         await limitCard({ db, userId, now }, allowance, "Your question waits here. More free questions come back tomorrow.", `${STUDY_PATH}?recall=1`)
       ) : (
         <RecallPart question={question} idea={name} supabaseUrl={SUPABASE_URL} />
       )}
-    </>
+    </StudyFrame>
   );
 }
 

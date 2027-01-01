@@ -102,7 +102,7 @@ export default function RoomsLauncher() {
     }
   }
 
-  if (!signedIn || placement.hidden) return null;
+  if (!signedIn || placement.hidden || placement.noButton) return null;
 
   const hidden = buttonHidden(hiddenUntil, Date.now());
   const unread = state?.unread ?? 0;

@@ -15,7 +15,7 @@ const WELCOME = /^\/welcome\/?$/;
 // the other games' controls. The /play hub keeps V.
 const PLAY_GAME = /^\/play\/[^/]+\/?$/;
 
-// Study with V (2026-12-31): the student may ask V anything during a lesson, so V stays.
+// Study with V (2026-12-31): a full-screen lesson with its own ask box, so V's window stays and its button goes (2027-01-01).
 const STUDY = /^\/study\/?$/;
 
 // V+ (0402): a full-screen tutor of its own, so V, the circles and the cart stay away.
@@ -42,8 +42,8 @@ export type VPlacement = {
   hidden: boolean;
   /** A cart pill owns the same corner; V sits above it while it shows. */
   aboveCart: boolean;
-  /** The lesson's Next bar has the bottom edge on /study; V sits above it. */
-  aboveBar?: true;
+  /** /study: V opens from the lesson's own ask box, so no round button (nor the circles') sits over it. */
+  noButton?: true;
 };
 
 export function vPlacement(pathname: string, cart: CartState): VPlacement {
@@ -52,5 +52,5 @@ export function vPlacement(pathname: string, cart: CartState): VPlacement {
   // renders nothing): /browse's own pill, or the site-wide one elsewhere.
   const pillHere = pathname === "/browse" || siteCartPillShown(pathname);
   const aboveCart = pillHere && cart.hydrated && cart.count > 0;
-  return STUDY.test(pathname) ? { hidden, aboveCart, aboveBar: true } : { hidden, aboveCart };
+  return STUDY.test(pathname) ? { hidden, aboveCart, noButton: true } : { hidden, aboveCart };
 }

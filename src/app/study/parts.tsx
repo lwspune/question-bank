@@ -1,8 +1,7 @@
 "use client";
 
 /** What a student taps in each part of a lesson (LessonShell holds the frame, page.tsx picks the part). */
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -13,8 +12,10 @@ import { saveBasicPick } from "@/lib/basics/savePick";
 import { askVText } from "@/lib/chat/askVEvent";
 import type { ServedQuestion } from "@/lib/drill/service";
 import { STUDY_PATH, type Minutes } from "@/lib/study/core";
+import { noteAnswered, notePageQuestion } from "@/lib/chat/onScreen";
 import { cn } from "@/lib/utils";
 import { useLesson } from "./LessonShell";
+import { Forward, LeaveLink, useBar, usePlace } from "./StudyFrame";
 import { CHOICES, FILLED, OUTLINED, PLAIN } from "./styles";
 import VLine from "./VLine";
 
@@ -75,6 +76,8 @@ export function CheckPart({ basics, done, total }: { basics: Basic[]; done: numb
   }, [at]);
 
   const basic = basics[at];
+  const label = `Question ${done + at + 1} of ${total}`;
+  usePlace(basic.checkId, label, { ideas: basic.concept ? [basic.concept] : [], check: { questionId: basic.questionId, step: basic.step } });
   const save = (p: number) => (saving.current = saveBasicPick(basic, p, (Date.now() - shownAt.current) / 1000, "study"));
   const pick = (p: number) => {
     if (picked !== null) return;
@@ -104,18 +107,18 @@ export function CheckPart({ basics, done, total }: { basics: Basic[]; done: numb
         check={{ ...basic, after: 1 }}
         picked={picked}
         onPick={pick}
-        label={`Question ${done + at + 1} of ${total}`}
+        label={label}
         rightLine="Right."
         review={false}
         roomy
       />
       {picked !== null && (
-        <div className={CHOICES}>
-          <button type="button" disabled={busy || loading} onClick={() => void forward()} className={FILLED}>
+        <Forward>
+          <button type="button" disabled={busy || loading} onClick={() => void forward()} className={cn(FILLED, "min-h-12")}>
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
             {at === basics.length - 1 ? "Go on" : "Next question"}
           </button>
-        </div>
+        </Forward>
       )}
     </div>
   );
@@ -133,7 +136,8 @@ export function AnotherWay({ idea }: { idea: string }) {
   );
 }
 
-export function LearntButton({ lessonId }: { lessonId: string }) {
+export function LearntButton({ lessonId, ideas }: { lessonId: string; ideas: string[] }) {
+  usePlace(`learn:${lessonId}`, null, { ideas });
   const { next, loading } = useLesson();
   const [busy, setBusy] = useState(false);
   const go = async () => {
@@ -164,11 +168,37 @@ export function QuestionsPart({
   supabaseUrl: string;
 }) {
   const { answered, next } = useLesson();
+  return <Questions questions={questions} place={place} supabaseUrl={supabaseUrl} lastLabel="Go on" onAnswered={answered} onFinish={next} />;
+}
+
+/** The runner inside the lesson's screen: its way on is in the bottom bar, and V knows which question is up. */
+function Questions({
+  questions,
+  place = null,
+  onAnswered,
+  ...rest
+}: Pick<ComponentProps<typeof DrillRunner>, "questions" | "place" | "supabaseUrl" | "lastLabel" | "onFinish"> & { onAnswered?: () => void }) {
+  const bar = useBar();
+  const [shown, setShown] = useState<string | null>(null);
+  const [answeredId, setAnsweredId] = useState<string | null>(null);
+  const at = questions.findIndex((q) => q.id === shown);
+  usePlace(shown, place ? `Question ${place.done + at + 1} of ${place.total}` : null, { ideas: [], unanswered: answeredId !== shown });
+  useEffect(() => (shown ? notePageQuestion(shown) : undefined), [shown]);
   return (
-    // The runner keeps room for its bar below it; here the page does, under the ask box.
-    <div className="!-mb-20">
-      <DrillRunner questions={questions} dueTotal={0} supabaseUrl={supabaseUrl} place={place} lastLabel="Go on" onAnswered={answered} onFinish={next} />
-    </div>
+    <DrillRunner
+      questions={questions}
+      dueTotal={0}
+      place={place}
+      bar={bar}
+      pairShort
+      onShow={setShown}
+      onAnswered={(id, chose) => {
+        setAnsweredId(id);
+        noteAnswered(id, chose);
+        onAnswered?.();
+      }}
+      {...rest}
+    />
   );
 }
 
@@ -187,14 +217,7 @@ export function RecallPart({ question, idea, supabaseUrl }: { question: ServedQu
         <VLine>
           <p>{idea ? `From our last lesson: ${idea}.` : "From our last lesson."} One quick question, to see if it stayed.</p>
         </VLine>
-        <div className="!-mb-20">
-          <DrillRunner questions={[question]} dueTotal={0} supabaseUrl={supabaseUrl} lastLabel="Done" onFinish={(o) => setRight(o.correct)} />
-        </div>
-        <div className={CHOICES}>
-          <Link href="/me" prefetch={false} className={PLAIN}>
-            Not now
-          </Link>
-        </div>
+        <Questions questions={[question]} supabaseUrl={supabaseUrl} lastLabel="Done" onFinish={(o) => setRight(o.correct)} />
       </div>
     );
   }
@@ -208,9 +231,9 @@ export function RecallPart({ question, idea, supabaseUrl }: { question: ServedQu
       </VLine>
       {/* Full loads: Home and the next lesson are read again with this answer. */}
       <div className={CHOICES}>
-        <a href="/me" className={FILLED}>
+        <LeaveLink full className={FILLED}>
           Done
-        </a>
+        </LeaveLink>
         <a href={`${STUDY_PATH}?minutes=10`} className={OUTLINED}>
           Study for 10 minutes
         </a>

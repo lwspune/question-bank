@@ -126,32 +126,6 @@ export function minutesLeft(l: Lesson, a: LessonAnswers, servable: ReadonlySet<s
   return Math.max(1, Math.round(total));
 }
 
-export type LessonLeft = { checks: number; learn: boolean; practice: number; fix: boolean };
-
-export function lessonLeft(l: Lesson, a: LessonAnswers, servable: ReadonlySet<string>): LessonLeft {
-  const now = lessonPart(l, a, servable);
-  const early = now.part === "check" || now.part === "pick";
-  return {
-    checks: now.part === "check" ? l.checks.length - now.at : 0,
-    learn: early || now.part === "learn",
-    practice: early ? LESSON[l.minutes].practice : now.part === "learn" ? l.practice.length : now.part === "practise" ? now.left.length : 0,
-    fix: now.part !== "end" && l.fixId !== null && !a.questions.has(l.fixId),
-  };
-}
-
-/** "Left: 5 practice questions and 1 old mistake. About 12 minutes." */
-export function leftLine(left: LessonLeft, minutes: number): string {
-  const many = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
-  const parts = [
-    left.checks > 0 ? many(left.checks, "quick question") : null,
-    left.learn ? "the ideas you miss" : null,
-    left.practice > 0 ? many(left.practice, "practice question") : null,
-    left.fix ? "1 old mistake" : null,
-  ].filter((p): p is string => p !== null);
-  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
-  return `Left: ${list}. About ${many(minutes, "minute")}.`;
-}
-
 /** The idea a later day's question is on: the first missed, else the one practised. */
 export function recallIdea(l: Pick<Lesson, "ideas" | "practice">): string | null {
   return l.ideas?.[0] ?? l.practice.find((p) => p.idea)?.idea ?? null;
@@ -282,4 +256,4 @@ export function whyLine(waiting: number): string {
 
 /** What V is told (lib/chat/facts.ts), while the switch is on. */
 export const STUDY_V_FACT =
-  "/study: Study with V, a 10 or 20 minute lesson on a chapter with 3+ of their mistakes waiting (needs an account): quick questions, the ideas they missed, practice, one old mistake again. It uses none of their messages to you. They can stop and carry on later.";
+  "/study: Study with V, a 10 or 20 minute lesson on a chapter with 3+ of their mistakes waiting (needs an account): quick questions, the ideas they missed, practice, one old mistake again. It uses none of their messages to you. It fills the screen, they can ask you a doubt from inside it, and Close keeps their place.";
