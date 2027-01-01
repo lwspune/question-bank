@@ -48,12 +48,12 @@ type Row = {
   set_id: string | null;
   subject: { name: string } | null;
   chapter: { name: string } | null;
-  options: { label: string; text: string; is_correct: boolean }[];
+  options: { label: string; text: string; is_correct: boolean; image_url: string | null }[];
 };
 
 const SELECT =
   "id, question_format, publish_blocked, cancelled_note, solution, numeric_answer, numeric_answer_max, image_url, " +
-  "solution_image_url, text, context, set_id, subject:subjects(name), chapter:chapters(name), options(label, text, is_correct)";
+  "solution_image_url, text, context, set_id, subject:subjects(name), chapter:chapters(name), options(label, text, is_correct, image_url)";
 
 function args() {
   const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
@@ -184,7 +184,17 @@ async function main() {
         text: r.text,
         options:
           r.question_format === "mcq"
-            ? r.options.map((o) => ({ label: o.label.toUpperCase(), text: o.text, correct: o.is_correct })).sort((a, b) => a.label.localeCompare(b.label))
+            ? (
+                await Promise.all(
+                  r.options.map(async (o) => ({
+                    label: o.label.toUpperCase(),
+                    text: o.text,
+                    correct: o.is_correct,
+                    // Students see these pictures; without them a drafter calls the options "missing" (23 questions, 2027-01-01).
+                    ...(o.image_url ? { image: await download(o.image_url, `${r.id}-${o.label.toLowerCase()}`) } : {}),
+                  }))
+                )
+              ).sort((a, b) => a.label.localeCompare(b.label))
             : [],
         numericAnswer: r.question_format === "numeric" ? r.numeric_answer : null,
         numericAnswerMax: r.question_format === "numeric" ? r.numeric_answer_max : null,

@@ -1,11 +1,12 @@
 /**
- * Score 17 JEE Mains questions normally again (owner, 2027-01-01). Each was
+ * Score 17 JEE Mains and 19 MHT-CET and NDA questions normally again
+ * (owner, 2027-01-01). Each was
  * grace because its stem was misprinted; the stem is now corrected
- * (scripts/reviews/apply-jee-owner-all.ts) and it is off
+ * (scripts/reviews/apply-owner-settle.ts) and it is off
  * src/lib/mocks/flawed.json. regrace-flawed.ts only ever adds grace.
  *
- *   npx tsx scripts/mocks/ungrace-jee-owner-2027-01.ts            # dry run
- *   npx tsx scripts/mocks/ungrace-jee-owner-2027-01.ts --apply
+ *   npx tsx scripts/mocks/ungrace-owner-2027-01.ts            # dry run
+ *   npx tsx scripts/mocks/ungrace-owner-2027-01.ts --apply
  *
  * Refuses a question still on flawed.json, and a mock somebody is sitting now.
  * Submitted attempts keep the score they were given.
@@ -18,6 +19,27 @@ import type { MockQuestionSnapshot } from "../../src/lib/mocks/reconstruct";
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
 const IDS = [
+  // MHT-CET and NDA
+  "7692fb49-a012-4954-a1a3-92fe5012adaa",
+  "737ed947-36f8-42f7-a512-b5d1ece1c386",
+  "4bfdcf1f-0d5c-4fac-b65d-4d40ab547294",
+  "3a21388d-d9be-45c0-9bd6-1df3a85d1b47",
+  "3b434363-9610-4942-81c2-d1936d474619",
+  "d51815df-63ef-4177-97d1-a4dfb915fad9",
+  "08ff0715-3d99-4a07-85e0-45966be6edb9",
+  "dd4d0fa5-16f4-4413-9c0a-2e023a27f425",
+  "f77d62c3-b9fc-4da3-aac5-48f608f44d0f",
+  "f60b0780-bf4e-4232-8272-83fdff337bb4",
+  "11181aba-e433-427e-bc3c-d1572d1c78f7",
+  "3f3bc59c-10bd-4bdb-a667-af6b4100ea19",
+  "9efcd1d4-a4e0-4467-8659-38fc4563bfe6",
+  "6243df5f-b5f8-4fe6-94d8-2f57389419ca",
+  "d10047b6-f5d6-4745-a876-e8f52774ff86",
+  "f1df27c9-64d0-4f81-947c-167bdbd1a903",
+  "7404efd2-a78f-48d5-84b0-58536257d503",
+  "d8992a46-faa2-4e49-bd2b-e149b2aba4d1",
+  "fb76c38a-1808-488e-886f-191ce0d5d6a6",
+  // JEE Mains
   "781aee4f-f606-4c0a-a316-116948bc7a60",
   "10b44539-78d7-437d-b0c5-8e7d8f600da2",
   "217d8af1-7262-4c27-baab-7f1a476ba7f3",

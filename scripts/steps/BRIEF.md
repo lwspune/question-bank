@@ -14,7 +14,7 @@ write your drafts file. Do not print files back to the terminal.
 
 `questions-NNN.json`: an array. Each question has `id`, `exam`, `subject`,
 `chapter`, `format` (`mcq` | `subjective` | `numeric`), `context` (a shared
-passage or null), `text`, `options` (MCQ only, `correct: true` on the key), `numericAnswer` and
+passage or null), `text`, `options` (MCQ only, `correct: true` on the key; `image` when the option is a picture: open it, students see it), `numericAnswer` and
 `numericAnswerMax` (numeric only: the keyed value, and the top of its range
 or null),
 `solution` (the worked solution you split), `image` (a figure path, or null,

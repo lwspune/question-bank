@@ -1,11 +1,11 @@
 /**
- * The rest of the JEE Mains questions in scripts/steps/NEEDS_OWNER.md, settled in
- * one pass (owner, 2027-01-01: "You fix all").
+ * Doubtful questions of scripts/steps/NEEDS_OWNER.md, settled in one pass (owner,
+ * 2027-01-01: "You fix all" for JEE Mains, then the same for MHT-CET and NDA).
  *
- *   npx tsx scripts/reviews/apply-jee-owner-all.ts <decisions.json>            # dry run
- *   npx tsx scripts/reviews/apply-jee-owner-all.ts <decisions.json> --apply
+ *   npx tsx scripts/reviews/apply-owner-settle.ts <decisions.json> --run=<label>            # dry run
+ *   npx tsx scripts/reviews/apply-owner-settle.ts <decisions.json> --run=<label> --apply
  *
- * Each decision may carry a new solution, stem edits, one option edit, a new
+ * Each decision may carry a new solution, stem edits, option edits, a new
  * key, a new number (or range), or a new figure. The decisions file is working
  * data (generated-papers/); every row written gets a question_reviews entry
  * saying what changed and why, which is the lasting record.
@@ -18,6 +18,9 @@
  * An animated solution is tied to its sentences, so when the text changes its
  * steps are moved to the matching sentences; `dropVisualMatch` leaves it stale
  * (hidden) where it no longer shows what the solution says.
+ *
+ * A question with a Hindi translation must bring the same change for it
+ * (`hindiSolution`, `hindiStem`), or the row is refused.
  */
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -25,22 +28,26 @@ import { dirname, join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { contentHash, numericContentHash } from "../../src/lib/upload/hash";
 import { sentenceStarts, solutionFingerprint } from "../../src/lib/visuals/visual";
+import { latexToPlainText } from "../grounding/lib";
 import { solutionProblems } from "../lib/solutionText";
 
-const RUN = "steps-jee-owner-2027-01-01";
+const RUN = process.argv.find((a) => a.startsWith("--run="))?.slice(6) ?? "";
 type Edit = { from: string; to: string };
+type OptionEdit = Edit & { label: string };
 type Decision = {
   id: string; verdict: string; before: string | null; solutionBefore?: string; solution?: string; stem?: Edit[];
-  optionFix?: Edit & { label: string }; newKey?: string; newNumeric?: number; newNumericMax?: number;
+  optionFix?: OptionEdit | OptionEdit[]; newKey?: string; newNumeric?: number; newNumericMax?: number;
   proof?: string; left?: string; dropVisualMatch?: boolean; figure?: string;
   /** The stored hash was made from an older text (checked by eye): write the right one. */
   oldHash?: boolean;
+  hindiSolution?: string; hindiStem?: Edit[];
 };
 type Visual = { fingerprint: string; steps: { from: number }[] };
 type Row = {
   id: string; text: string; context: string | null; solution: string; content_hash: string; question_format: string; numeric_answer: number | null;
-  image_url: string | null; solution_visual: Visual | null; exam_id: string; org_id: string;
+  plain_text: string | null; image_url: string | null; solution_visual: Visual | null; exam_id: string; org_id: string;
   options: { id: string; label: string; text: string; is_correct: boolean }[];
+  question_translations: { lang: string; text: string; solution: string | null }[];
 };
 
 const once = (text: string, e: Edit): string => {
@@ -81,6 +88,7 @@ function moveVisual(v: Visual, before: string, after: string): { visual: Visual;
 async function main() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
   const file = process.argv[2];
+  if (!/^[a-z0-9-]+$/.test(RUN)) throw new Error("--run=<label> is required");
   const apply = process.argv.includes("--apply");
   const decisions = JSON.parse(readFileSync(file, "utf8")) as Decision[];
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
@@ -89,14 +97,14 @@ async function main() {
   for (let i = 0; i < decisions.length; i += 100) {
     const { data, error } = await db
       .from("questions")
-      .select("id, text, context, solution, content_hash, question_format, numeric_answer, image_url, solution_visual, exam_id, org_id, options(id, label, text, is_correct)")
+      .select("id, text, context, solution, content_hash, question_format, numeric_answer, plain_text, image_url, solution_visual, exam_id, org_id, options(id, label, text, is_correct), question_translations(lang, text, solution)")
       .in("id", decisions.slice(i, i + 100).map((d) => d.id));
     if (error) throw error;
     for (const r of data as unknown as Row[]) rows.set(r.id, r);
   }
 
   const problems: string[] = [];
-  const plans: { d: Decision; row: Row; patch: Record<string, unknown>; optionPatch: { id: string; set: Record<string, unknown> }[]; hash: string; note: string; verdict: string }[] = [];
+  const plans: { d: Decision; row: Row; patch: Record<string, unknown>; optionPatch: { id: string; set: Record<string, unknown> }[]; hindi: Record<string, unknown>; hash: string; note: string; verdict: string }[] = [];
   for (const d of decisions) {
     try {
       const row = rows.get(d.id);
@@ -107,10 +115,11 @@ async function main() {
       const hashOf = (text: string, o: typeof opts) =>
         numeric ? numericContentHash(text, row.context) : contentHash(text, o.map((x) => x.text), o.find((x) => x.is_correct)!.label);
 
+      const optionEdits = [d.optionFix ?? []].flat();
       const text = (d.stem ?? []).reduce(once, row.text);
       const next = opts.map((o) => ({
         ...o,
-        text: d.optionFix?.label === o.label ? once(o.text, d.optionFix) : o.text,
+        text: optionEdits.filter((e) => e.label === o.label).reduce(once, o.text),
         is_correct: d.newKey ? o.label === d.newKey : o.is_correct,
       }));
       if (d.newKey && next.filter((o) => o.is_correct).length !== 1) throw new Error("new key is not one option");
@@ -129,7 +138,10 @@ async function main() {
         }
       }
       const patch: Record<string, unknown> = {};
-      if (text !== row.text) patch.text = text;
+      if (text !== row.text) {
+        patch.text = text;
+        if (row.plain_text) patch.plain_text = latexToPlainText([row.context, text].filter(Boolean).join("\n"));
+      }
       if (hash !== row.content_hash) patch.content_hash = hash;
       if (d.newNumeric !== undefined) Object.assign(patch, { numeric_answer: d.newNumeric, numeric_answer_max: d.newNumericMax ?? null });
       if (d.solution) {
@@ -142,6 +154,14 @@ async function main() {
           console.log(`  ${d.id.slice(0, 8)} animation steps ${moves.join(", ")}`);
         }
       }
+      const hi = row.question_translations.find((t) => t.lang === "hi");
+      const hindi: Record<string, unknown> = {};
+      if (hi) {
+        if (d.solution && hi.solution && !d.hindiSolution) throw new Error("its Hindi solution needs the same change");
+        if (text !== row.text && !d.hindiStem) throw new Error("its Hindi text needs the same change");
+        if (d.hindiSolution) hindi.solution = d.hindiSolution;
+        if (d.hindiStem) hindi.text = d.hindiStem.reduce(once, hi.text);
+      }
       const optionPatch = next.flatMap((o, i) => {
         const set: Record<string, unknown> = {};
         if (o.text !== opts[i].text) set.text = o.text;
@@ -152,13 +172,13 @@ async function main() {
       const newKey = numeric ? `${num}${d.newNumericMax ? ` to ${d.newNumericMax}` : ""}` : next.find((o) => o.is_correct)?.label;
       const what = [
         d.stem?.map((e) => `stem "${e.from}" -> "${e.to}"`).join("; "),
-        d.optionFix && `option ${d.optionFix.label} "${d.optionFix.from}" -> "${d.optionFix.to}"`,
+        optionEdits.map((e) => `option ${e.label} "${e.from}" -> "${e.to}"`).join("; "),
         oldKey !== newKey && `key ${oldKey} -> ${newKey}`,
         d.figure && "figure rebuilt from the source paper",
         d.solution && "solution rewritten",
       ].filter(Boolean).join("; ");
       const verdict = oldKey !== newKey ? "key_fixed" : d.stem || d.optionFix || d.figure ? "stem_fixed" : "solution_rewritten";
-      plans.push({ d, row, patch, optionPatch, hash, verdict, note: `${what}. ${d.proof ?? d.left ?? "Doubt settled: a note added or the working made clear."} Owner: settle all, 2027-01-01.` });
+      plans.push({ d, row, patch, optionPatch, hindi, hash, verdict, note: `${what}. ${d.proof ?? d.left ?? "Doubt settled: a note added or the working made clear."} Owner: settle all, 2027-01-01.` });
       if (verdict !== "solution_rewritten") console.log(`${d.id.slice(0, 8)} ${verdict}: ${what}`);
     } catch (e) {
       problems.push(`${d.id}: ${(e as Error).message}`);
@@ -168,7 +188,7 @@ async function main() {
   for (const p of problems) console.log(`  !! ${p}`);
   if (!apply) return console.log("DRY RUN. Re-run with --apply to write.");
 
-  for (const { d, row, patch, optionPatch, hash, verdict, note } of plans) {
+  for (const { d, row, patch, optionPatch, hindi, hash, verdict, note } of plans) {
     if (d.figure) {
       const path = `${row.org_id}/${randomUUID()}.png`;
       const { error } = await db.storage.from("question-images").upload(path, readFileSync(join(dirname(file), d.figure)), { contentType: "image/png", upsert: false });
@@ -182,6 +202,10 @@ async function main() {
     for (const o of [...optionPatch].sort((a, b) => Number(a.set.is_correct === true) - Number(b.set.is_correct === true))) {
       const { error: oErr } = await db.from("options").update(o.set).eq("id", o.id);
       if (oErr) throw new Error(`${row.id}: option not written: ${oErr.message}`);
+    }
+    if (Object.keys(hindi).length) {
+      const { error: hErr } = await db.from("question_translations").update({ ...hindi, updated_at: new Date().toISOString() }).eq("question_id", row.id).eq("lang", "hi");
+      if (hErr) throw new Error(`${row.id}: Hindi not written: ${hErr.message}`);
     }
     const { error: rErr } = await db.from("question_reviews").insert({
       question_id: row.id, reviewed_content_hash: hash, method: verdict === "solution_rewritten" ? "solution_audit" : "blind_rederivation",
