@@ -18,6 +18,7 @@ import jeeMainsPhysics from "./jee-mains-physics.json";
 import mhHsc12Biology from "./mh-hsc-12-biology.json";
 import mhHsc12Chemistry from "./mh-hsc-12-chemistry.json";
 import mhHsc12ComputerScience from "./mh-hsc-12-computer-science.json";
+import mhHsc12Geography from "./mh-hsc-12-geography.json";
 import mhHsc12Physics from "./mh-hsc-12-physics.json";
 import mhSb11Biology from "./mh-sb-11-biology.json";
 import mhSb11Chemistry from "./mh-sb-11-chemistry.json";
@@ -40,6 +41,10 @@ import ndaPolity from "./nda-polity.json";
 import neetBiology from "./neet-biology.json";
 import neetChemistry from "./neet-chemistry.json";
 import neetPhysics from "./neet-physics.json";
+import upBoard12Biology from "./up-board-12-biology.json";
+import upBoard12Chemistry from "./up-board-12-chemistry.json";
+import upBoard12Maths from "./up-board-12-maths.json";
+import upBoard12Physics from "./up-board-12-physics.json";
 
 export type LessonTopicFile = Readonly<Record<string, Readonly<Record<string, readonly string[]>>>>;
 
@@ -57,6 +62,7 @@ export const LESSON_TOPIC_FILES: Readonly<Record<string, LessonTopicFile>> = {
   "mh-hsc-12-biology": mhHsc12Biology,
   "mh-hsc-12-chemistry": mhHsc12Chemistry,
   "mh-hsc-12-computer-science": mhHsc12ComputerScience,
+  "mh-hsc-12-geography": mhHsc12Geography,
   "mh-hsc-12-physics": mhHsc12Physics,
   "mh-sb-11-biology": mhSb11Biology,
   "mh-sb-11-chemistry": mhSb11Chemistry,
@@ -79,4 +85,8 @@ export const LESSON_TOPIC_FILES: Readonly<Record<string, LessonTopicFile>> = {
   "neet-biology": neetBiology,
   "neet-chemistry": neetChemistry,
   "neet-physics": neetPhysics,
+  "up-board-12-biology": upBoard12Biology,
+  "up-board-12-chemistry": upBoard12Chemistry,
+  "up-board-12-maths": upBoard12Maths,
+  "up-board-12-physics": upBoard12Physics,
 };

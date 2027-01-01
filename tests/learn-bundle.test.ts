@@ -52,6 +52,19 @@ describe("readBundle", () => {
     expect(out.warnings).toEqual([]);
   });
 
+  // 2026-12-30: 428 chemistry drawings used a new "atom" shape the site could not draw (bonds, no atoms).
+  it("refuses a drawing with a shape or option the site cannot draw", () => {
+    const draw = (el: Record<string, unknown>) => {
+      const { manifest, bundle } = fixture();
+      const withFigure = { ...bundle.chapters[0].concepts[0], body: { hook: { figure: { alt: "x", elements: [el] } } } };
+      const chapters = [{ ...bundle.chapters[0], concepts: [withFigure, ...bundle.chapters[0].concepts.slice(1)] }];
+      return () => readBundle(manifest, { ...bundle, chapters });
+    };
+    expect(draw({ kind: "atom", at: [0, 0], r: 1, label: "C" })).not.toThrow();
+    expect(draw({ kind: "helix", at: [0, 0] })).toThrow(/matrices\/C01.*helix/);
+    expect(draw({ kind: "point", at: [0, 0], glow: true })).toThrow(/point.*glow/);
+  });
+
   it("refuses a bundle not from Concept Ladder, unverified, or from a dirty tree", () => {
     for (const patch of [{ source: "elsewhere" }, { verified: false }, { dirty: true }, { commit: "abc" }, { exportedAt: "soon" }]) {
       const { manifest, bundle } = fixture();

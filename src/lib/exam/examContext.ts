@@ -1119,6 +1119,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "UP Board Class 12", // must match the `exams` DB row exactly
     guidesPath: null,
     notesPath: null, // boards get no notes (owner)
+    learnPath: "/learn",
     // UPMSP's Class 12 board papers 2025 + 2026, Mathematics (324), Physics
     // (346), Chemistry (347); Biology skipped (owner, 2026-11-17). Same source,
     // method and language set-up as up-board-10.

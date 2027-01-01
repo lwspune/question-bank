@@ -10,6 +10,7 @@
 import { isExamSlug } from "@/lib/exam/examContext";
 import { type LearnSubject, isLearnSubject } from "./subjects";
 import { learnFigureObjectPath } from "./figures/imageSrc";
+import { undrawable } from "./types";
 
 export type LearnCourseChapter = {
   slug: string;
@@ -73,6 +74,22 @@ function picturedFigures(v: unknown, out: { srcs: string[]; credited: boolean }[
   return out;
 }
 
+/** Everything in `v`'s figures the site cannot draw, each once. */
+function undrawables(v: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(v)) v.forEach((x) => undrawables(x, out));
+  else if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    if (Array.isArray(o.elements)) {
+      for (const el of o.elements) {
+        const problem = undrawable((el ?? {}) as Record<string, unknown>);
+        if (problem) out.add(problem);
+      }
+    }
+    Object.values(o).forEach((x) => undrawables(x, out));
+  }
+  return out;
+}
+
 export function readBundle(manifestIn: unknown, bundleIn: unknown): ReadBundle {
   const manifest = (manifestIn ?? {}) as Manifest;
   const bundle = (bundleIn ?? {}) as { courses?: LearnCourse[]; chapters?: LearnChapterPayload[] };
@@ -122,6 +139,12 @@ export function readBundle(manifestIn: unknown, bundleIn: unknown): ReadBundle {
   for (const fig of picturedFigures(chapters)) {
     if (!fig.credited) errors.push(`a figure drawing ${fig.srcs[0]} has no credit (its book and figure number)`);
     for (const src of fig.srcs) if (!inManifest.has(src)) errors.push(`picture ${src} is drawn but not in the manifest's images`);
+  }
+
+  for (const ch of chapters) {
+    for (const c of ch.concepts) {
+      for (const problem of undrawables(c)) errors.push(`${ch.slug}/${c.code}: the site cannot draw ${problem} (add it to FigureView and lib/learn/types first)`);
+    }
   }
 
   if (errors.length) throw new Error(`bundle refused:\n  ${errors.join("\n  ")}`);
