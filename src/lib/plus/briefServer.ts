@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { daysUntilIst } from "@/lib/exam/calendar";
 import { plusBrief } from "./brief";
 import { nameOf } from "./names";
+import { openCards } from "./pick";
 import { mondayOf, revising } from "./plan";
 import { loadEvents, loadLastLessons, loadMember, loadOpenLesson, todayOf } from "./query";
 import { examOnFor, getBelief } from "./service";
@@ -30,7 +31,8 @@ export async function plusBriefFor(admin: SupabaseClient, userId: string, now: D
   /** The newest lesson on each idea. */
   const taught = new Map<string, string>();
   for (const l of last) if (!taught.has(l.gap ?? l.idea)) taught.set(l.gap ?? l.idea, l.finishedAt!);
-  const slipped = [...new Set(last.flatMap((l) => lessonEnd(l, events.get(l.id) ?? []).slipped))].filter((i) => stateOf(i) !== "knows");
+  const slipped = [...new Set(last.flatMap((l) => lessonEnd(l, events.get(l.id) ?? []).slipped))].filter((i) => stateOf(i) !== "knows" && rows.find((r) => r.idea === i)?.card.choice !== "out");
+  const wanted = openCards(rows.map((r) => r.card), now).filter((c) => c.choice === "in");
   const monday = mondayOf(now);
   return plusBrief({
     now,
@@ -41,6 +43,7 @@ export async function plusBriefFor(admin: SupabaseClient, userId: string, now: D
     today: today && { name: await name(today.idea), chapter: today.chapter, state: today.reading.state, lastRight: today.reading.lastRight, marks: today.card.marks },
     open: open && (await name(open.gap ?? open.idea)),
     taught: await Promise.all([...taught].slice(0, TAUGHT).map(async ([idea, at]) => ({ name: await name(idea), at, state: stateOf(idea) ?? "unseen" }))),
+    wanted: await Promise.all(wanted.slice(0, TAUGHT).map((c) => name(c.idea))),
     slipped: await Promise.all(slipped.slice(0, TAUGHT).map(name)),
   });
 }

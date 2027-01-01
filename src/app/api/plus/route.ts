@@ -2,7 +2,8 @@
  * POST /api/plus: V+ (0402, src/lib/plus), for its members only.
  *
  *   { action: "start" }                                   the lesson set aside, else today's, picked by the server
- *   { action: "teach-me", questionId }                    a lesson on the idea behind a question V explained (0406)
+ *   { action: "teach-me", questionId?, idea? }            a lesson on the idea behind a question V explained (0406), or on the idea its card named (0408)
+ *   { action: "choose", to, idea | chapterId }            put in the plan ("in", one idea), take out ("out"), or forget that ("back") (0408)
  *   { action: "pick", questionId, label, seconds }        one try; the key is held back until the question is closed
  *   { action: "how", questionId, reason, note? }          after the second wrong try; answers with the solution
  *   { action: "check", checkId, pick | null, seconds }    a quick question (null = skipped)
@@ -18,7 +19,7 @@ import { z } from "zod";
 import { getSessionUser } from "@/lib/auth";
 import { revising } from "@/lib/plus/plan";
 import { readPlusInV } from "@/lib/plus/inV";
-import { answerCheck, answerQuestion, answerTeach, askedIdea, loadMember, loadOpenLesson, markTaught, resumeLesson, sayHow, setDays, startAsked, startLesson } from "@/lib/plus/query";
+import { answerCheck, answerQuestion, answerTeach, askedIdea, choose, firstTaught, loadMember, loadOpenLesson, markTaught, resumeLesson, sayHow, setDays, startAsked, startLesson } from "@/lib/plus/query";
 import { examOnFor, getBelief } from "@/lib/plus/service";
 import { DAYS_MAX, DAYS_MIN, REASONS, type Reason } from "@/lib/plus/session";
 import { checkAndIncrement } from "@/lib/rate-limit";
@@ -28,9 +29,11 @@ const NO_STORE = { "Cache-Control": "no-store" };
 /** An hour: far above real use. */
 const LIMIT = 300;
 const seconds = z.number().finite().min(0).max(1e6).transform((s) => Math.min(3600, Math.round(s))).nullable().default(null);
+const IDEA = z.string().min(3).max(300);
 const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("start") }),
-  z.object({ action: z.literal("teach-me"), questionId: z.uuid() }),
+  z.object({ action: z.literal("teach-me"), questionId: z.uuid().nullable().default(null), idea: IDEA.nullable().default(null) }),
+  z.object({ action: z.literal("choose"), to: z.enum(["in", "out", "back"]), idea: IDEA.nullable().default(null), chapterId: z.uuid().nullable().default(null) }),
   z.object({ action: z.literal("pick"), questionId: z.uuid(), label: z.string().regex(/^[A-F]$/), seconds }),
   z.object({ action: z.literal("how"), questionId: z.uuid(), reason: z.enum(Object.keys(REASONS) as [Reason, ...Reason[]]), note: z.string().trim().max(500).nullable().default(null) }),
   z.object({ action: z.literal("check"), checkId: z.uuid(), pick: z.number().int().min(0).max(2).nullable(), seconds }),
@@ -57,14 +60,22 @@ export async function POST(request: NextRequest) {
     const [member, rl, lesson] = await Promise.all([
       loadMember(admin, user.id),
       checkAndIncrement(admin, `v-plus:${user.id}`, { limit: LIMIT, windowMs: 60 * 60 * 1000 }),
-      b.action === "days" || b.action === "teach-me" ? null : loadOpenLesson(admin, user.id, now),
+      b.action === "days" || b.action === "teach-me" || b.action === "choose" ? null : loadOpenLesson(admin, user.id, now),
     ]);
     if (!member) return fail("Not found.", 404);
     if (!rl.ok) return fail("Too many requests. Please try again in a little while.", 429);
 
     if (b.action === "teach-me") {
-      const row = (await readPlusInV(user.id)) ? await askedIdea(admin, await getBelief(member, now), b.questionId) : null;
+      const rows = (await readPlusInV(user.id)) ? await getBelief(member, now) : [];
+      const row = b.idea ? await firstTaught(rows.filter((r) => r.idea === b.idea)) : b.questionId ? await askedIdea(admin, rows, b.questionId) : null;
       return row && (await startAsked(admin, member, row, b.questionId, now)) ? ok() : fail("There is no lesson for this one yet.", 409);
+    }
+    if (b.action === "choose") {
+      const rows = (await getBelief(member, now)).filter((r) => (b.idea ? r.idea === b.idea : r.chapterId === b.chapterId));
+      // What goes first is taught, so it needs its steps; a whole chapter cannot go first.
+      if (rows.length === 0 || (b.to === "in" && (!b.idea || !(await firstTaught(rows))))) return fail("That is not something I can plan yet.", 409);
+      await choose(admin, member, rows.map((r) => r.idea), b.to, now);
+      return ok();
     }
     if (b.action === "start") {
       if (lesson || (await resumeLesson(admin, user.id, now))) return ok();

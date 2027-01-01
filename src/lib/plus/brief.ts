@@ -25,6 +25,8 @@ export type PlusBriefInput = {
   /** Newest first. */
   taught: readonly { name: string; at: string; state: IdeaState }[];
   slipped: readonly string[];
+  /** Put in the plan by them (0408), the first to come first. */
+  wanted: readonly string[];
 };
 
 const PLAN_PATH = `${PLUS_PATH}/plan`;
@@ -50,9 +52,10 @@ export function plusBrief(i: PlusBriefInput): string {
   if (i.daysLeft !== null) out.push(`- Exam: ${weeksWords(i.daysLeft)}`);
   if (i.taught.length > 0) out.push(`- Taught last: ${i.taught.map((t) => `${t.name} (${lower(dayWords(t.at, i.now))}): ${STANDS[t.state]}`).join("; ")}`);
   if (i.slipped.length > 0) out.push(`- Came back wrong after a lesson: ${i.slipped.join(", ")}`);
+  if (i.wanted.length > 0) out.push(`- They put in their plan themselves, next to come: ${i.wanted.join(", ")}`);
   out.push(`- Their limit: ${MESSAGES_A_DAY} messages a day to you, in lessons and in this chat counted together. The hourly limits above are not theirs.`);
   out.push(
-    `How to use it: when their question rests on one of these ideas, say so in one short line and build on it. Asked what to study, give today's idea or the open lesson and the link. "My plan" means this plan: answer from these lines with ${PLAN_PATH}, and never call my_plan or plan_week or offer another plan unless they ask for a timetable of days. V+ is already theirs; you have no price for it, so if they ask, say so and give /contact. Say nothing about their plan or progress that is not written here. Never mention lessons or days missed.`
+    `How to use it: when their question rests on one of these ideas, say so in one short line and build on it. Asked what to study, give today's idea or the open lesson and the link. "My plan" means this plan: answer from these lines with ${PLAN_PATH}, and never call my_plan or plan_week or offer another plan unless they ask for a timetable of days. V+ is already theirs; you have no price for it, so if they ask, say so and give /contact. When they say they are stuck, a card under your reply asks whether to put the idea in their plan: you cannot change the plan, so never offer to or say you did. They take ideas out, or put them back, at ${PLAN_PATH}. Say nothing about their plan or progress that is not written here. Never mention lessons or days missed.`
   );
   return out.join("\n");
 }

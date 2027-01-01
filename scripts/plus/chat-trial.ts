@@ -34,9 +34,9 @@ const FULL: PlusBriefInput = {
   now, exam: "MHT-CET", daysLeft: 98, days: 5, doneThisWeek: 2, open: null,
   today: { name: "Tangents From an External Point", chapter: "Circle", state: "missing", lastRight: false, marks: 1 },
   taught: [{ name: "Dot Product and the Angle Between Vectors", at: ago(1), state: "shaky" }, { name: "Cross Product as Area", at: ago(3), state: "missing" }, { name: "Centre-Radius and General Forms", at: ago(6), state: "knows" }],
-  slipped: ["Cross Product as Area"],
+  slipped: ["Cross Product as Area"], wanted: [],
 };
-const NEW: PlusBriefInput = { now, exam: "MHT-CET", daysLeft: null, days: null, doneThisWeek: 0, open: null, today: null, taught: [], slipped: [] };
+const NEW: PlusBriefInput = { now, exam: "MHT-CET", daysLeft: null, days: null, doneThisWeek: 0, open: null, today: null, taught: [], slipped: [], wanted: [] };
 const CASES: [key: string, message: string, plus: PlusBriefInput][] = [
   ["today", "what should i study today", FULL],
   ["who", "are you V or V+? whats the difference", FULL],
