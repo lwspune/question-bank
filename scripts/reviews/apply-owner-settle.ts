@@ -25,6 +25,11 @@
  * back, `figure: null` takes the figure away, `optionFigures` gives new option
  * pictures, and `clearVisual` / `visualEdits` drop or relabel its animation.
  *
+ * `hint`, `steps` (the Step by step set) and `visual` (a whole new animation)
+ * replace what the card shows beside the solution. A row whose solution changes
+ * must bring new `steps` when it has a set, or the set would silently go stale.
+ * `retag` moves a question to another topic of its chapter with its notes tag.
+ *
  * A question with a Hindi translation must bring the same change for it
  * (`hindiSolution`, `hindiStem`), or the row is refused.
  */
@@ -33,9 +38,15 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { rowHash } from "../lib/rowHash";
-import { sentenceStarts, solutionFingerprint } from "../../src/lib/visuals/visual";
+import { solutionHash } from "../../src/lib/chat/boardAnswer";
+import { loadChapterMetas } from "../../src/lib/notes/chapterMetaSource";
+import { hintProblems } from "../../src/lib/questions/hintCheck";
+import { type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
+import { checkVisual, parseSolutionVisual, sentenceStarts, solutionFingerprint, stepTexts } from "../../src/lib/visuals/visual";
 import { latexToPlainText } from "../grounding/lib";
 import { solutionProblems } from "../lib/solutionText";
+import { stepSetProblems } from "../lib/stepSetCheck";
+import { chapterConcepts } from "../steps/lib";
 
 const RUN = process.argv.find((a) => a.startsWith("--run="))?.slice(6) ?? "";
 type Edit = { from: string; to: string };
@@ -51,11 +62,15 @@ type Decision = {
   /** The stored hash was made from an older text (checked by eye): write the right one. */
   oldHash?: boolean;
   hindiSolution?: string; hindiStem?: Edit[];
+  hint?: string; steps?: StoredStepSet; visual?: Visual;
+  /** [subtopic name, notes subtopic slug, notes concept slug]: the question now belongs to another topic of its chapter. */
+  retag?: [string, string, string];
 };
 type Visual = { fingerprint: string; steps: { from: number }[] };
 type Row = {
   id: string; text: string; context: string | null; solution: string; content_hash: string; question_format: string; numeric_answer: number | null;
-  plain_text: string | null; image_url: string | null; solution_visual: Visual | null; exam_id: string; org_id: string;
+  plain_text: string | null; image_url: string | null; solution_visual: Visual | null; exam_id: string; org_id: string; chapter_id: string; hint: string | null;
+  question_steps: { steps: StoredStepSet; solution_hash: string } | null; question_concept_tags: { subtopic_slug: string; concept_slug: string }[];
   options: { id: string; label: string; text: string; is_correct: boolean; image_url: string | null }[];
   question_translations: { lang: string; text: string; solution: string | null }[];
 };
@@ -107,14 +122,27 @@ async function main() {
   for (let i = 0; i < decisions.length; i += 100) {
     const { data, error } = await db
       .from("questions")
-      .select("id, text, context, solution, content_hash, question_format, numeric_answer, plain_text, image_url, solution_visual, exam_id, org_id, options(id, label, text, is_correct, image_url), question_translations(lang, text, solution)")
+      .select("id, text, context, solution, content_hash, question_format, numeric_answer, plain_text, image_url, solution_visual, exam_id, org_id, chapter_id, hint, question_steps(steps, solution_hash), question_concept_tags(subtopic_slug, concept_slug), options(id, label, text, is_correct, image_url), question_translations(lang, text, solution)")
       .in("id", decisions.slice(i, i + 100).map((d) => d.id));
     if (error) throw error;
     for (const r of data as unknown as Row[]) rows.set(r.id, r);
   }
 
+  const banks = new Map<string, Map<string, SharedCheck>>();
+  const bankOf = async (chapter: string) => {
+    if (!banks.has(chapter)) {
+      const { data, error } = await db.from("step_checks").select("*").eq("chapter_id", chapter).is("retired_at", null);
+      if (error) throw error;
+      banks.set(chapter, new Map(data.map((c) => [c.id, { id: c.id, kind: c.kind, concept: c.concept, conceptName: c.concept_name, question: c.question, options: c.options, right: c.right_option } as SharedCheck])));
+    }
+    return banks.get(chapter)!;
+  };
+  // The published summaries: loading every chapter's source here opens thousands of files.
+  const metas = decisions.some((d) => d.steps || d.retag) ? await loadChapterMetas() : new Map();
+  const conceptTree = [...metas].map(([key, m]) => [key, "", m.subtopics]) as unknown as Parameters<typeof chapterConcepts>[0];
+
   const problems: string[] = [];
-  const plans: { d: Decision; row: Row; patch: Record<string, unknown>; optionPatch: { id: string; set: Record<string, unknown> }[]; hindi: Record<string, unknown>; newOptions: Record<string, unknown>[] | null; hash: string; note: string; verdict: string }[] = [];
+  const plans: { d: Decision; row: Row; patch: Record<string, unknown>; optionPatch: { id: string; set: Record<string, unknown> }[]; hindi: Record<string, unknown>; newOptions: Record<string, unknown>[] | null; hash: string; note: string; verdict: string; steps: Record<string, unknown> | null }[] = [];
   for (const d of decisions) {
     try {
       const row = rows.get(d.id);
@@ -126,12 +154,15 @@ async function main() {
       if (toNumeric !== numeric && (toNumeric ? d.newNumeric === undefined : Object.keys(d.options ?? {}).length !== 4 || !d.newKey)) {
         throw new Error("a format change needs the number, or four options and a key");
       }
-      const hashOf = (text: string, o: typeof opts, asNumeric = numeric) =>
-        rowHash(asNumeric ? "numeric" : row.question_format === "subjective" ? "subjective" : "mcq", text, row.context, o);
+      /** A written or number question that becomes an MCQ gets its four options now. */
+      const gainsOptions = row.question_format !== "mcq" && d.format === "mcq";
+      if (gainsOptions && (Object.keys(d.options ?? {}).length !== 4 || !d.newKey)) throw new Error("a format change needs the number, or four options and a key");
+      const nextFormat = d.format ?? row.question_format;
+      const hashOf = (text: string, o: typeof opts, format = row.question_format) => rowHash(format, text, row.context, o);
 
       const optionEdits = [d.optionFix ?? []].flat();
       const text = (d.stem ?? []).reduce(once, d.text ?? row.text);
-      const base = numeric && !toNumeric ? ["A", "B", "C", "D"].map((label) => ({ id: "", label, text: "", is_correct: false, image_url: null })) : opts;
+      const base = gainsOptions ? ["A", "B", "C", "D"].map((label) => ({ id: "", label, text: "", is_correct: false, image_url: null })) : opts;
       const next = base.map((o) => ({
         ...o,
         text: optionEdits.filter((e) => e.label === o.label).reduce(once, d.options?.[o.label] ?? o.text),
@@ -145,7 +176,7 @@ async function main() {
       let hash = row.content_hash;
       if (moved) {
         if (!d.oldHash && hashOf(row.text, opts) !== row.content_hash) throw new Error("stored hash cannot be reproduced");
-        hash = hashOf(text, next, toNumeric);
+        hash = hashOf(text, next, nextFormat);
         if (hash !== row.content_hash) {
           const { data: clash, error } = await db.from("questions").select("id").eq("exam_id", row.exam_id).eq("org_id", row.org_id).eq("content_hash", hash);
           if (error) throw error;
@@ -159,19 +190,55 @@ async function main() {
       }
       if (hash !== row.content_hash) patch.content_hash = hash;
       if (d.newNumeric !== undefined) Object.assign(patch, { numeric_answer: d.newNumeric, numeric_answer_max: d.newNumericMax ?? null });
-      if (toNumeric !== numeric) Object.assign(patch, { question_format: toNumeric ? "numeric" : "mcq" }, toNumeric ? {} : { numeric_answer: null, numeric_answer_max: null });
+      if (nextFormat !== row.question_format) Object.assign(patch, { question_format: toNumeric ? "numeric" : "mcq" }, toNumeric ? {} : { numeric_answer: null, numeric_answer_max: null });
       if (d.clearVisual) patch.solution_visual = null;
       const visual = row.solution_visual && (JSON.parse((d.visualEdits ?? []).reduce((t, [from, to]) => t.split(from).join(to), JSON.stringify(row.solution_visual))) as Visual);
       if (d.solution) {
         const bad = solutionProblems(d.solution);
         if (bad.length) throw new Error(`solution: ${bad.join("; ")}`);
         patch.solution = d.solution;
-        if (visual && !d.dropVisualMatch && !d.clearVisual) {
+        if (visual && !d.dropVisualMatch && !d.clearVisual && !d.visual) {
           const { visual: moved, moves } = moveVisual(visual, row.solution, d.solution);
           if (d.visualFrom) moved.steps = moved.steps.map((s, i) => ({ ...s, from: d.visualFrom![i] }));
           patch.solution_visual = moved;
           console.log(`  ${d.id.slice(0, 8)} animation steps ${d.visualFrom?.join(", ") ?? moves.join(", ")}`);
         }
+      }
+      const solution = d.solution ?? row.solution;
+      if (d.visual) {
+        const parsed = parseSolutionVisual({ ...d.visual, fingerprint: solutionFingerprint(solution) });
+        if (!parsed.ok) throw new Error(`animation: ${parsed.error}`);
+        const check = checkVisual(parsed.visual);
+        if (!check.ok) throw new Error(`animation: its own working gives ${check.value}, its answer says ${parsed.visual.answer.value}`);
+        const texts = stepTexts(parsed.visual, solution);
+        if (!texts) throw new Error("animation: its steps do not fit the solution");
+        patch.solution_visual = { ...d.visual, fingerprint: solutionFingerprint(solution) };
+        if (process.argv.includes("--show")) texts.forEach((t, i) => console.log(`  ${d.id.slice(0, 8)} ${d.visual!.steps[i].from} ${t.replace(/\s+/g, " ").slice(0, 150)}`));
+      }
+      const key = next.find((o) => o.is_correct);
+      if (d.hint) {
+        const bad = hintProblems(d.hint, { format: nextFormat as "mcq", text, context: row.context, options: next.map((o) => ({ label: o.label, text: o.text, isCorrect: o.is_correct })), numericAnswer: num });
+        if (bad.length) throw new Error(`hint: ${bad.join("; ")}`);
+        patch.hint = d.hint;
+      }
+      const tags = d.retag ? [d.retag[1]] : row.question_concept_tags.map((t) => t.subtopic_slug);
+      const live = row.question_steps?.solution_hash === solutionHash(row.solution) ? row.question_steps.steps : null;
+      if (d.solution && live && !d.steps) throw new Error("its step set needs the same change");
+      const set = d.steps ?? (moved ? live : null);
+      if (set) {
+        const bad = stepSetProblems(set, {
+          stem: text, context: row.context, correctLabel: key?.label ?? null, correctOptionText: key?.text ?? null, numericAnswer: toNumeric ? num : null,
+          concepts: chapterConcepts(conceptTree, tags), bank: await bankOf(row.chapter_id),
+        });
+        if (bad.length) throw new Error(`steps: ${bad.join("; ")}`);
+      }
+      const steps = d.steps ? { steps: d.steps, solution_hash: solutionHash(solution), checks: d.steps.steps.filter((s) => s.check).length, updated_at: new Date().toISOString() } : null;
+      if (d.retag) {
+        if (!chapterConcepts(conceptTree, tags).has(`${d.retag[1]}/${d.retag[2]}`)) throw new Error("retag: no such notes concept");
+        const { data: sub, error } = await db.from("subtopics").select("id").eq("chapter_id", row.chapter_id).eq("name", d.retag[0]);
+        if (error) throw error;
+        if (sub.length !== 1) throw new Error(`retag: no topic "${d.retag[0]}" in its chapter`);
+        patch.subtopic_id = sub[0].id;
       }
       const hi = row.question_translations.find((t) => t.lang === "hi");
       const hindi: Record<string, unknown> = {};
@@ -181,7 +248,7 @@ async function main() {
         if (d.hindiSolution) hindi.solution = d.hindiSolution;
         if (d.hindiStem) hindi.text = d.hindiStem.reduce(once, hi.text);
       }
-      const newOptions = numeric && !toNumeric ? next.map((o) => ({ question_id: row.id, label: o.label, text: o.text, is_correct: o.is_correct })) : null;
+      const newOptions = gainsOptions ? next.map((o) => ({ question_id: row.id, label: o.label, text: o.text, is_correct: o.is_correct })) : null;
       const optionPatch = (newOptions || toNumeric ? [] : next).flatMap((o, i) => {
         const set: Record<string, unknown> = {};
         if (o.text !== opts[i].text) set.text = o.text;
@@ -193,7 +260,7 @@ async function main() {
       const what = [
         d.text && `text replaced by the paper's: was "${row.text}"`,
         d.options && Object.entries(d.options).map(([l, t]) => `option ${l} "${opts.find((o) => o.label === l)?.text ?? ""}" -> "${t}"`).join("; "),
-        d.format && toNumeric !== numeric && `${row.question_format} -> ${d.format}`,
+        nextFormat !== row.question_format && `${row.question_format} -> ${d.format}`,
         d.stem?.map((e) => `stem "${e.from}" -> "${e.to}"`).join("; "),
         optionEdits.map((e) => `option ${e.label} "${e.from}" -> "${e.to}"`).join("; "),
         oldKey !== newKey && `key ${oldKey} -> ${newKey}`,
@@ -201,9 +268,13 @@ async function main() {
         d.figure === null && "figure removed",
         d.optionFigures && `option pictures ${Object.keys(d.optionFigures).join(", ")} redrawn from the source paper`,
         d.solution && "solution rewritten",
+        d.hint && "hint rewritten",
+        d.steps && "step set rewritten",
+        d.visual && "animation redrawn",
+        d.retag && `topic moved to ${d.retag[0]}`,
       ].filter(Boolean).join("; ");
       const verdict = oldKey !== newKey ? "key_fixed" : d.stem || d.text || d.options || d.optionFix || d.optionFigures || d.figure !== undefined ? "stem_fixed" : "solution_rewritten";
-      plans.push({ d, row, patch, optionPatch, hindi, newOptions, hash, verdict, note: `${what}. ${d.proof ?? d.left ?? "Doubt settled: a note added or the working made clear."} Owner: settle all, 2027-01-01.` });
+      plans.push({ d, row, patch, optionPatch, hindi, newOptions, hash, verdict, steps, note: `${what}. ${d.proof ?? d.left ?? "Doubt settled: a note added or the working made clear."} Owner: settle all, 2027-01-01.` });
       if (verdict !== "solution_rewritten") console.log(`${d.id.slice(0, 8)} ${verdict}: ${what}`);
     } catch (e) {
       problems.push(`${d.id}: ${(e as Error).message}`);
@@ -213,7 +284,7 @@ async function main() {
   for (const p of problems) console.log(`  !! ${p}`);
   if (!apply) return console.log("DRY RUN. Re-run with --apply to write.");
 
-  for (const { d, row, patch, optionPatch, hindi, newOptions, hash, verdict, note } of plans) {
+  for (const { d, row, patch, optionPatch, hindi, newOptions, hash, verdict, note, steps } of plans) {
     const upload = async (png: string) => {
       const path = `${row.org_id}/${randomUUID()}.png`;
       const { error } = await db.storage.from("question-images").upload(path, readFileSync(join(dirname(file), png)), { contentType: "image/png", upsert: false });
@@ -248,6 +319,20 @@ async function main() {
     if (Object.keys(hindi).length) {
       const { error: hErr } = await db.from("question_translations").update({ ...hindi, updated_at: new Date().toISOString() }).eq("question_id", row.id).eq("lang", "hi");
       if (hErr) throw new Error(`${row.id}: Hindi not written: ${hErr.message}`);
+    }
+    if (steps) {
+      const { error: sErr } = await db.from("question_steps").update(steps).eq("question_id", row.id);
+      if (sErr) throw new Error(`${row.id}: step set not written: ${sErr.message}`);
+    }
+    if (d.retag) {
+      // Insert first, so a failure never leaves the question with no tag.
+      const { error: iErr } = await db.from("question_concept_tags").upsert({ question_id: row.id, subtopic_slug: d.retag[1], concept_slug: d.retag[2], tagged_by_llm: true });
+      if (iErr) throw new Error(`${row.id}: tag not added: ${iErr.message}`);
+      for (const t of row.question_concept_tags) {
+        if (t.subtopic_slug === d.retag[1] && t.concept_slug === d.retag[2]) continue;
+        const { error: tErr } = await db.from("question_concept_tags").delete().eq("question_id", row.id).eq("subtopic_slug", t.subtopic_slug).eq("concept_slug", t.concept_slug);
+        if (tErr) throw new Error(`${row.id}: old tag not removed: ${tErr.message}`);
+      }
     }
     const { error: rErr } = await db.from("question_reviews").insert({
       question_id: row.id, reviewed_content_hash: hash, method: verdict === "solution_rewritten" ? "solution_audit" : "blind_rederivation",
