@@ -22,10 +22,11 @@ import {
   type Reason,
   type Step,
 } from "./session";
+import { trippedOn, type Past } from "./memory";
 import { getTeaching } from "./teach";
 import { TEACH_LABELS, stepDone, tapsOn } from "./teach/core";
 
-export type Member = { userId: string; examId: string; subjects: string[]; /** The AI is on for them (0403). */ live: boolean };
+export type Member = { userId: string; examId: string; /** Its name. */ exam: string; /** Days a week they can study; null = not asked yet (0405). */ days: number | null; subjects: string[]; /** The AI is on for them (0403). */ live: boolean };
 export type CatalogIdea = { idea: string; name: string | null; chapterId: string; chapter: string; subject: string; pyq: number; usable: number };
 export type Catalog = { papers: Record<string, number>; ideas: CatalogIdea[] };
 export type IdeaRow = CatalogIdea & { reading: IdeaReading; card: IdeaCard; evidence: Evidence[] };
@@ -35,12 +36,12 @@ export const OPEN_DAYS = 3;
 
 /** Who has V+. Null also when the table is not there yet, so the page is simply not found; a missing `live` column reads as off. */
 export async function loadMember(admin: SupabaseClient, userId: string): Promise<Member | null> {
-  const { data, error } = await admin.from("v_plus_members").select("*").eq("user_id", userId).eq("active", true).maybeSingle();
+  const { data, error } = await admin.from("v_plus_members").select("*, exams(name)").eq("user_id", userId).eq("active", true).maybeSingle();
   if (error) {
     console.error("v+ member", error.message);
     return null;
   }
-  return data ? { userId, examId: data.exam_id as string, subjects: data.subjects as string[], live: data.live === true } : null;
+  return data ? { userId, examId: data.exam_id as string, exam: String([data.exams].flat()[0]?.name ?? ""), days: (data.days as number | null | undefined) ?? null, subjects: data.subjects as string[], live: data.live === true } : null;
 }
 
 export async function loadCatalog(admin: SupabaseClient, examId: string): Promise<Catalog> {
@@ -146,6 +147,20 @@ export async function loadLastLessons(admin: SupabaseClient, userId: string, lim
   return (data as LessonRow[]).map(toLesson);
 }
 
+export async function setDays(admin: SupabaseClient, userId: string, days: number): Promise<void> {
+  const { error } = await admin.from("v_plus_members").update({ days }).eq("user_id", userId);
+  if (error) throw new Error(`v+ days: ${error.message}`);
+}
+
+/** Lessons with what was tapped in them and the teaching step that caught the student (memory.ts). */
+export async function loadPast(admin: SupabaseClient, lessons: readonly PlusLesson[]): Promise<Past[]> {
+  const [events, teachings] = await Promise.all([loadEvents(admin, lessons.map((l) => l.id)), Promise.all(lessons.map((l) => (l.gap && l.taughtAt ? getTeaching(l.gap) : null)))]);
+  return lessons.map((lesson, i) => {
+    const own = events.get(lesson.id) ?? [];
+    return { lesson, events: own, tripped: teachings[i] ? trippedOn(teachings[i], own) : null };
+  });
+}
+
 type Fresh = { question_id: string; idea: string; difficulty: string };
 const EASE: Record<string, number> = { EASY: 0, MODERATE: 1, HARD: 2 };
 
@@ -178,17 +193,18 @@ async function loadChecks(admin: SupabaseClient, m: Member, idea: string): Promi
 
 export type Today = { idea: IdeaRow | null; back: IdeaRow[] };
 
-export function todayOf(rows: readonly IdeaRow[], now: Date): Today {
+/** `revise`: the last weeks before the exam (plan.ts). */
+export function todayOf(rows: readonly IdeaRow[], now: Date, revise = false): Today {
   const cards = rows.map((r) => r.card);
   const at = (c: IdeaCard) => rows.find((r) => r.card === c)!;
   const back = dueBack(cards, now);
-  const pick = pickIdea(cards.filter((c) => !back.includes(c)), now) ?? back[0] ?? null;
+  const pick = pickIdea(cards.filter((c) => !back.includes(c)), now, revise) ?? back[0] ?? null;
   return { idea: pick ? at(pick) : null, back: back.filter((c) => c !== pick).map(at) };
 }
 
 /** Starts today's lesson; one left open is dropped. Null when there is nothing to teach. */
-export async function startLesson(admin: SupabaseClient, m: Member, rows: readonly IdeaRow[], now: Date): Promise<PlusLesson | null> {
-  const { idea, back } = todayOf(rows, now);
+export async function startLesson(admin: SupabaseClient, m: Member, rows: readonly IdeaRow[], now: Date, revise = false): Promise<PlusLesson | null> {
+  const { idea, back } = todayOf(rows, now, revise);
   if (!idea) return null;
   const [fresh, checks] = await Promise.all([loadFresh(admin, m, back.map((b) => b.idea)), loadChecks(admin, m, idea.idea)]);
   const recall = back.flatMap((b) => {

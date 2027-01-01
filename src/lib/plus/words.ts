@@ -4,6 +4,7 @@ import { moments, type Evidence, type IdeaState } from "./ideas";
 import type { Reason } from "./session";
 
 export const PLUS_PATH = "/plus";
+export const PLAN_PATH = "/plus/plan";
 
 export const STATE_LABEL: Record<IdeaState, string> = {
   knows: "You know it",
@@ -13,6 +14,9 @@ export const STATE_LABEL: Record<IdeaState, string> = {
   missing: "Missing",
   unseen: "Not tried",
 };
+
+/** A notes heading in V+'s own voice: its spaced long dash is a colon. */
+export const plainName = (name: string): string => name.replace(/\s+[\u2013\u2014]\s+/g, ": ");
 
 export function marksLine(marks: number): string {
   if (marks >= 0.75) return `It carries about ${Math.round(marks)} ${Math.round(marks) === 1 ? "mark" : "marks"} in every paper.`;

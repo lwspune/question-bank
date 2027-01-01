@@ -76,6 +76,13 @@ describe("vPlacement", () => {
     expect(vPlacement("/drill", { hydrated: true, count: 3 }).aboveCart).toBe(false);
   });
 
+  it("leaves every V+ page to V+ (2027-01-01)", () => {
+    for (const p of ["/plus", "/plus/", "/plus/plan"]) {
+      expect(vPlacement(p, empty).hidden).toBe(true);
+      expect(siteCartPillShown(p)).toBe(false);
+    }
+    expect(vPlacement("/plus-size", empty).hidden).toBe(false);
+  });
   it("keeps V on /study, lifted over the lesson's own bottom bar, with no cart pill there (2026-12-31)", () => {
     expect(siteCartPillShown("/study")).toBe(false);
     expect(vPlacement("/study", { hydrated: true, count: 3 })).toEqual({ hidden: false, aboveCart: false, aboveBar: true });

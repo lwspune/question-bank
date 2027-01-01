@@ -29,6 +29,9 @@ export const TRIES = 2;
 export const TRY_QUESTIONS = 3;
 export const CHECKS = 3;
 const ENOUGH = 2;
+/** Days a week they can say they study (0405). */
+export const DAYS_MIN = 1;
+export const DAYS_MAX = 7;
 
 export type PlusCheck = { checkId: string; /** Where the check is read from: a question using it, and its step. */ questionId: string; step: number; idea: string };
 export type PlusLesson = {

@@ -13,7 +13,7 @@ import BlockText from "@/components/math/BlockText";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import type { ServedQuestion } from "@/lib/drill/service";
 import type { PickResult, Shown } from "@/lib/plus/query";
-import { REASONS, type Reason } from "@/lib/plus/session";
+import { DAYS_MAX, REASONS, type Reason } from "@/lib/plus/session";
 import type { TalkState } from "@/lib/plus/talk";
 import { stepDone, type Teaching } from "@/lib/plus/teach/core";
 import { PLUS_PATH, afterHow } from "@/lib/plus/words";
@@ -67,6 +67,44 @@ export function StartButton({ label = "Start" }: { label?: string }) {
       {busy && <Spin />}
       {label}
     </button>
+  );
+}
+
+/** Days a week they can study (0405): asked once, changed on the plan page. */
+export function DaysPart({ days }: { days: number | null }) {
+  const { loading, on } = useOn();
+  const [picked, setPicked] = useState(days);
+  const [busy, setBusy] = useState(false);
+  const pick = async (n: number) => {
+    const before = picked;
+    setPicked(n);
+    setBusy(true);
+    const ok = await send({ action: "days", days: n });
+    setBusy(false);
+    if (ok) on();
+    else setPicked(before);
+  };
+  return (
+    <fieldset disabled={busy || loading}>
+      <legend className="text-sm">How many days a week can you study with me? One lesson a day, about 15 minutes.</legend>
+      <div className="mt-3 flex gap-1.5">
+        {Array.from({ length: DAYS_MAX }, (_, i) => i + 1).map((n) => (
+          <button
+            key={n}
+            type="button"
+            aria-pressed={picked === n}
+            aria-label={`${n} ${n === 1 ? "day" : "days"} a week`}
+            onClick={() => void pick(n)}
+            className={cn(
+              "h-11 min-w-0 flex-1 rounded-xl border text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:max-w-14",
+              picked === n ? "border-brand bg-brand text-white" : "bg-card hover:bg-accent/50"
+            )}
+          >
+            {n}
+          </button>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
