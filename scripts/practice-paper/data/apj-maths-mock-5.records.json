@@ -1305,7 +1305,7 @@
   "stem": "Let \\(A = \\begin{pmatrix} 3 & -3 & 4 \\\\ 2 & -3 & 4 \\\\ 0 & -1 & 1 \\end{pmatrix}\\). What is \\(A(\\operatorname{adj}\\ A)\\) equal to?",
   "optA": "\\(5I\\)",
   "optB": "\\(2I\\)",
-  "optC": "\\(12I\\)",
+  "optC": "\\(\\frac{1}{2}I\\)",
   "optD": "\\(I\\)",
   "answer": "D",
   "solution": "For any square matrix, \\(A(\\operatorname{adj}A)=|A|\\,I\\). Expanding \\(|A|\\) along the first column: \\(3\\begin{vmatrix}-3&4\\\\-1&1\\end{vmatrix}-2\\begin{vmatrix}-3&4\\\\-1&1\\end{vmatrix}+0=3(-3+4)-2(-3+4)=3(1)-2(1)=1\\). Hence \\(A(\\operatorname{adj}A)=1\\cdot I=I\\). Matches option D."
@@ -1318,7 +1318,7 @@
   "difficulty": "HARD",
   "stem": "Let \\(A = \\begin{pmatrix} 3 & -3 & 4 \\\\ 2 & -3 & 4 \\\\ 0 & -1 & 1 \\end{pmatrix}\\). What is \\(A^{-1}\\) equal to?",
   "optA": "\\(\\begin{pmatrix} 1 & -1 & 0 \\\\ -2 & 3 & -4 \\\\ -2 & 3 & -3 \\end{pmatrix}\\)",
-  "optB": "\\(\\begin{pmatrix} 1/2 & -1/2 & 0 \\\\ -1/3 & 1 & -2 \\\\ -1/3 & 2 & -3/2 \\end{pmatrix}\\)",
+  "optB": "\\(\\begin{pmatrix} 1/2 & -1/2 & 0 \\\\ -1 & 3/2 & -2 \\\\ -1 & 3/2 & -3/2 \\end{pmatrix}\\)",
   "optC": "\\(\\begin{pmatrix} 2 & -2 & 0 \\\\ -4 & 6 & -8 \\\\ -4 & 6 & -6 \\end{pmatrix}\\)",
   "optD": "\\(\\begin{pmatrix} 1/5 & -1/5 & 0 \\\\ -2/5 & 3/5 & -4/5 \\\\ -2/5 & 3/5 & -3/5 \\end{pmatrix}\\)",
   "answer": "A",
