@@ -187,7 +187,8 @@ def q135(d, elm):
     d += elm.Line().at((6, 3)).to((7, 3))
     d += elm.Line().at((7, 3)).to((7, 0))
     d += elm.Dot(open=True).at((7, 0)).label("$B$", loc="bottom")
-    d += elm.Arrow().at((0, 1.0)).to((0, 1.9)).label("$i$", loc="right")
+    d += elm.Arrow().at((0, 1.0)).to((0, 1.9))
+    d += elm.Label().at((0.45, 1.6)).label("$i$", loc="center", ofst=0)
 
 
 circuit(f"{D}/q135.png", q135)

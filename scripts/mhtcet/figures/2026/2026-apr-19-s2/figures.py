@@ -107,11 +107,11 @@ def q150(d, elm):
     d += elm.Label().at((6.3, 1.5)).label("mA", loc="center", ofst=0)
     d += elm.Line().at(m.end).to((5.4, 0))
     d += elm.Line().at((5.4, 0)).to((3.2, 0))
-    bat = d.add(elm.BatteryCell().at((3.2, 0)).left(1.6))
+    bat = d.add(elm.BatteryCell().at((1.6, 0)).right(1.6))  # long plate (+) on the left, as printed
     d += elm.Label().at((2.0, -0.6)).label("$+$", loc="center", ofst=0)
     d += elm.Label().at((2.8, -0.6)).label("$-$", loc="center", ofst=0)
     d += elm.Label().at((2.4, -1.2)).label("5V", loc="center", ofst=0)
-    d += elm.Line().at(bat.end).to((0, 0))
+    d += elm.Line().at(bat.start).to((0, 0))
     d += elm.Line().at((0, 0)).to((0, 3))
 
 
