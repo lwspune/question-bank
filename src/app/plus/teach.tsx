@@ -125,7 +125,7 @@ export function TeachSteps({ teaching, taps: before, onTap, onDone }: { teaching
 
 function Ask({ step: s, struck, done, onPick }: { step: TeachStep; struck: number[]; done: boolean; onPick: (p: number) => void }) {
   return (
-    <div role="group" aria-label="Quick question" className="ml-10 space-y-2">
+    <div role="group" aria-label="Quick question" className="space-y-2 sm:ml-10">
       <Said text={s.ask} className="font-semibold" />
       {s.options.map((o, p) => {
         const wrong = struck.includes(p);
