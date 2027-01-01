@@ -66,17 +66,22 @@ cost.** A sheet whose moved marks fail the checker, or whose total would change,
 is put back exactly as it was. Close any open graded PDF first: Windows will not
 let it be replaced.
 
-**Chapter-wise strength** (2026-12-28): when the test is a past paper the bank
-holds (a board paper very often is),
+**Chapter-wise strength is in every report** (owner, 2027-01-02). Give
+`--exam="<bank exam name>" --subject=<name>` once, on any run of the test: they
+are kept in `state.json`, and as soon as the scheme is approved its questions are
+given their chapters, before a sheet is marked. A run without them warns.
+For sheets graded before that,
 `npm run grading:offline -- "<test folder>" --chapters --exam="<bank exam name>" --subject=<name>`
 gives each scheme question the chapter of the bank question it is
-(`offline/chapters.ts`: the sitting whose questions match the most by number
+(`src/lib/answerSheets/chapterStrength.ts`: the sitting whose questions match the most by number
 and words, then a word match across the subject for the rest) into the class's
 `chapters.json`, and rebuilds every graded report with a "Chapter-wise
 strength" bar section, weakest first. The exam name is the bank's (e.g.
 "Maharashtra HSC Class 12"); main checkout only, as it reads the bank. **No API
 call, no cost; the bank is only read.** `scheme.json` is not touched (that
-would undo its approval). A question with no match shows under "Other". Sheets
+would undo its approval). A question with no match shows under "Other": write its chapter into
+`chapters.json` and run `--chapters` again (a chapter written by hand is kept
+where the bank has no match). Sheets
 graded after it get the section on their own, and `tracker-grade:send` carries
 each question's chapter to the tracker. Read the printed sitting and the count
 of questions with a chapter before trusting it.

@@ -79,13 +79,15 @@ describe("reportPayload", () => {
   it("gives the PDF the paper, the summary and every question's line", () => {
     const r = check(file());
     if (!r.ok) throw new Error(r.errors.join("\n"));
-    const p = reportPayload({ title: "Physics 2025", gradedOn: "21 Oct 2026", totalMax: 5, check: r });
+    const p = reportPayload({ title: "Physics 2025", gradedOn: "21 Oct 2026", totalMax: 5, check: r, chapters: { rows: [{ chapter: "Gravitation", awarded: 3, max: 5, pct: 60, questions: 2 }], leftOut: 0 } });
     expect(p).toMatchObject({ title: "Physics 2025", gradedOn: "21 Oct 2026", pageCount: 2, wentWell: "Clear diagram." });
     expect(p.grades.map((g) => [g.label, g.awarded])).toEqual([
       ["Q.1", 2],
       ["Q.2", 1],
     ]);
     expect(p.report.total).toBe(3);
+    expect(p.chapters).toEqual([{ chapter: "Gravitation", awarded: 3, max: 5, pct: 60, questions: 2 }]);
+    expect(p.chaptersLeftOut).toBe(0);
     expect(p.report.focus[0].heading).toBe("Learn this again: Value of g");
   });
 });

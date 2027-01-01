@@ -3,6 +3,7 @@
  *
  *   npm run tracker-grade:send -- <testId>            # dry run: what would be sent
  *   npm run tracker-grade:send -- <testId> --apply    # draw, upload the pages, post the report
+ *   ... --no-chapters                                 # a test on no bank chapter; refused without it
  *
  * Reads grading:offline's files for grading-inbox/tracker/<testId>/ and sends
  * every ROUND whose sheets are all graded or "needs a person" (graded in parts,
@@ -25,7 +26,7 @@ import { join } from "node:path";
 import { INBOX, runPages } from "../grading/inbox";
 import { slug } from "../grading/offline/folder";
 import type { Scheme } from "../grading/offline/scheme";
-import { buildWrittenReport, markRoundSent, readyRounds, withoutScores, type PendingRound, type SheetInput } from "./core";
+import { buildWrittenReport, chaptersProblem, markRoundSent, readyRounds, withoutScores, type PendingRound, type SheetInput } from "./core";
 import { TRACKER_INBOX, admin, post, readTestFile, type Target, type TestFile } from "./pull";
 
 type StudentState = { status: string; total?: number };
@@ -129,6 +130,8 @@ function reportFor(test: TestFile, round: PendingRound, cls: OfflineState["class
   }
   const tagged = join(classDir, "chapters.json");
   const chapters = existsSync(tagged) ? readJson<{ chapters: Record<string, string | null> }>(tagged).chapters : undefined;
+  const problem = chaptersProblem(chapters, join(TRACKER_INBOX, test.testId), process.argv.includes("--no-chapters"));
+  if (problem) throw new Error(problem);
   const built = buildWrittenReport({ testId: test.testId, round: round.round, maxMarks: test.maxMarks, scheme, sheets, expected: round.lwsIds, chapters });
   if (!built.ok) throw new Error(`round ${round.round}: ${built.errors.join("\n")}`);
   return built.payload;

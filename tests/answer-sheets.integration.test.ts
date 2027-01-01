@@ -10,6 +10,7 @@
  * Migration 0175 adds a cause to every question that lost marks, and the marks
  * drawn on the student's pages, saved with the grade in the same commit.
  */
+import { getOwnReport } from "@/lib/answerSheets/query";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { mustSignIn } from "./helpers/fixture";
@@ -241,6 +242,24 @@ describe.skipIf(!HAS_ENV)("answer sheets (migration 0153)", () => {
       "score",
       "score",
     ]);
+    await admin.from("answer_submissions").delete().eq("id", id);
+  });
+
+  // The report page's own loader, as the student: a wrong column or a table the
+  // student may not read would break every report, and no other test calls it.
+  it("gives the student their report with its chapters, reading the paper's choices, and another student nothing", async () => {
+    const [a, b] = students;
+    const id = await submitted(a.id);
+    const { data: items } = await admin.from("board_paper_items").select("position, question_id").eq("paper_id", paperId).order("position");
+    const withIds = grades().map((g, i) => ({ ...g, questionId: items![i].question_id as string })) as unknown as ReturnType<typeof grades>;
+    expect((await commit(id, withIds)).error).toBeNull();
+    const report = await getOwnReport(a.client, id);
+    const rows = report!.chapterStrength.rows;
+    // The blank side of the OR costs nothing: 2 + 3 marks, not 2 + 2 + 3.
+    expect(rows.reduce((t, r) => t + r.max, 0)).toBe(5);
+    expect(rows.reduce((t, r) => t + r.awarded, 0)).toBe(4.5);
+    expect(report!.chapterStrength.leftOut).toBe(0);
+    expect(await getOwnReport(b.client, id)).toBeNull();
     await admin.from("answer_submissions").delete().eq("id", id);
   });
 

@@ -34,8 +34,12 @@
  * their pages split now and every mark moved onto the page it sat on; marks and
  * report are rebuilt from the answer they were graded with. No API call, no cost.
  *
- * --chapters --exam="<bank exam name>" --subject=<name> (2026-12-28): give each
- * scheme question the chapter of the bank question it is (chapters.ts, reading
+ * --exam="<bank exam name>" --subject=<name> on any run (2027-01-02): every
+ * approved scheme's questions get their chapters before the sheets are marked,
+ * so every report has chapter-wise strength. Kept in state.json: give them once.
+ *
+ * --chapters (2026-12-28), for sheets already graded: give each
+ * scheme question the chapter of the bank question it is (chapterStrength.ts, reading
  * the bank only) into the class's chapters.json, then rebuild every graded
  * sheet's report with a chapter-wise strength section. No API call, no cost.
  * scheme.json is left alone (editing it would undo its approval).
@@ -45,8 +49,9 @@ config({ path: ".env.local", override: true });
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { basename, join, resolve } from "node:path";
-import { reportPayload } from "../../../src/lib/answerSheets/marking";
+import { chapterStrength, keepHandTags, matchChapters } from "../../../src/lib/answerSheets/chapterStrength";
 import { INBOX, fail, runPages } from "../inbox";
+import { dayLabel, drawReport } from "../report";
 import {
   GRADE_SCHEMA,
   SCHEME_SCHEMA,
@@ -69,7 +74,6 @@ import { discoverTest, reportFileName, slug, type ClassGroup, type Student, type
 import { gradeSheet, type ModelGrade } from "./grading";
 import { graderChange, providerFor, type Provider, type ProviderName, type Settings } from "./providers";
 import { loadBankRows } from "./bank";
-import { chapterStrength, matchChapters } from "./chapters";
 import { autoApproval, schemeMarkdown, schemeStateWithFile, validateScheme, type Scheme } from "./scheme";
 import { classSheetRows, writeWorkbook, type StudentResult } from "./workbook";
 
@@ -104,7 +108,11 @@ type State = {
   spent: number;
   pending: Pending[];
   classes: Record<string, ClassState>;
+  /** The bank's exam and subject (--exam, --subject), for each question's chapter. Kept, so later runs need no flags. */
+  bank?: { exam: string; subject: string };
 };
+
+type ChaptersFile = { exam: string; subject: string; sitting: string | null; chapters: Record<string, string | null>; unmatched: string[] };
 
 const MAX_ATTEMPTS = 2;
 /** Rough output per sheet (thinking + the grade) for --dry. Measured figures replace it after a real run. */
@@ -118,8 +126,6 @@ const flagValue = (name: string) => flag(name)?.split("=").slice(1).join("=") ||
 const log = (line: string) => console.log(line);
 
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
-const gradedOn = () =>
-  new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
 function readTree(dir: string): Tree {
   const entries = readdirSync(dir, { withFileTypes: true });
@@ -149,11 +155,13 @@ function main() {
   const save = () => writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n");
 
   const ctx = new Run(root, work, classes, state, save, provider);
+  const exam = flagValue("exam");
+  const subject = flagValue("subject");
+  if (Boolean(exam) !== Boolean(subject)) fail('--exam="<bank exam name>" and --subject=<name> go together.');
+  if (exam && subject) state.bank = { exam, subject };
   if (flag("chapters")) {
-    const exam = flagValue("exam");
-    const subject = flagValue("subject");
-    if (!exam || !subject) fail('--chapters needs --exam="<bank exam name>" and --subject=<name>');
-    return ctx.chapters(exam, subject);
+    if (!state.bank) fail('--chapters needs --exam="<bank exam name>" and --subject=<name>');
+    return ctx.chapters();
   }
   if (flag("session")) return ctx.session();
   return flag("resplit") ? ctx.resplit() : ctx.go();
@@ -233,6 +241,7 @@ class Run {
   async session() {
     log(`Grader: ${this.provider.label}. Work folder: ${this.work}`);
     this.approve();
+    await this.tagChapters();
     for (const c of this.classes) {
       const cs = this.state.classes[c.name];
       if (cs.scheme !== "approved") {
@@ -285,6 +294,7 @@ class Run {
 
     // Rounds: the scheme drafts and the sheets, then retries, until nothing is left to send.
     for (let round = 0; round < MAX_ATTEMPTS + 1; round++) {
+      if (!this.dry) await this.tagChapters();
       const requests = [...this.schemeRequests(), ...this.gradeRequests()];
       if (requests.length === 0 || this.dry) break;
       const meta = new Map(requests.map((r) => [r.job.id, r.meta]));
@@ -544,23 +554,14 @@ class Run {
     if (!result.ok) return { ok: false as const, errors: result.errors };
 
     writeFileSync(join(dir, "grade.json"), JSON.stringify(result.gradeFile, null, 2) + "\n");
-    const preview = join(dir, "preview");
-    rmSync(preview, { recursive: true, force: true });
-    mkdirSync(preview, { recursive: true });
-    writeFileSync(join(preview, "marks.json"), result.check.payloadJson);
-    runPages("draw", dir);
-    const payload = reportPayload({ title: scheme.title, gradedOn: gradedOn(), totalMax: scheme.totalMarks, check: result.check });
-    const tagged = existsSync(this.chaptersPath(c)) ? (JSON.parse(readFileSync(this.chaptersPath(c), "utf8")) as { chapters: Record<string, string | null> }) : null;
-    const chapters = tagged
-      ? chapterStrength(
-          scheme,
-          result.check.grade.rows.map((r) => ({ label: r.printedNumber, outcome: r.outcome, awarded: r.awarded })),
-          tagged.chapters,
-        )
-      : [];
-    writeFileSync(join(preview, "report.json"), JSON.stringify(chapters.length ? { ...payload, chapters } : payload));
-    runPages("report", dir);
-    copyFileSync(join(preview, "report.pdf"), join(this.root, ...s.path, reportFileName(s.name)));
+    // An approved scheme adds up to the paper's total, so nothing is ever left out of the bars.
+    const rows = chapterStrength(
+      scheme,
+      result.check.grade.rows.map((r) => ({ label: r.printedNumber, outcome: r.outcome, awarded: r.awarded })),
+      this.chaptersFile(c)?.chapters ?? {},
+    );
+    drawReport({ dir, title: scheme.title, totalMax: scheme.totalMarks, check: result.check, chapters: { rows, leftOut: 0 } });
+    copyFileSync(join(dir, "preview", "report.pdf"), join(this.root, ...s.path, reportFileName(s.name)));
 
     Object.assign(st, { status: "graded", errors: undefined, total: result.check.grade.totalAwarded, checkThese: result.checkThese });
     return { ok: true as const, total: result.check.grade.totalAwarded, max: scheme.totalMarks, checkThese: result.checkThese };
@@ -617,15 +618,44 @@ class Run {
     log(`${changed} sheet(s) split. No API call was made.`);
   }
 
+  private chaptersFile(c: ClassGroup): ChaptersFile | null {
+    return existsSync(this.chaptersPath(c)) ? (JSON.parse(readFileSync(this.chaptersPath(c), "utf8")) as ChaptersFile) : null;
+  }
+
+  /** Give every approved scheme its chapters before its sheets are marked. A class already tagged whole is left alone. */
+  private async tagChapters() {
+    for (const c of this.classes) {
+      const cs = this.state.classes[c.name];
+      if (cs.scheme !== "approved") continue;
+      const have = this.chaptersFile(c);
+      const scheme = JSON.parse(readFileSync(this.schemePath(c), "utf8")) as Scheme;
+      if (have && scheme.questions.every((q) => q.number in have.chapters)) continue;
+      const bank = this.state.bank ?? (have ? { exam: have.exam, subject: have.subject } : null);
+      if (!bank) {
+        log(`! ${c.name}: no chapters, so its reports would have no chapter-wise strength. Run again with --exam="<bank exam name>" --subject=<name> (sheets already graded: add --chapters).`);
+        continue;
+      }
+      await this.tagClass(c, scheme, bank);
+    }
+  }
+
+  private bankRows = new Map<string, ReturnType<typeof loadBankRows>>();
+  private async tagClass(c: ClassGroup, scheme: Scheme, bank: { exam: string; subject: string }) {
+    const key = `${bank.exam} / ${bank.subject}`;
+    if (!this.bankRows.has(key)) this.bankRows.set(key, loadBankRows(bank.exam, bank.subject));
+    const m = keepHandTags(matchChapters(scheme.questions, await this.bankRows.get(key)!), this.chaptersFile(c)?.chapters ?? {});
+    const file: ChaptersFile = { ...bank, ...m };
+    writeFileSync(this.chaptersPath(c), JSON.stringify(file, null, 2) + "\n");
+    log(`  ${c.name} (${key}): ${m.sitting ? `the ${m.sitting} paper` : "no sitting matched"}; ${scheme.questions.length - m.unmatched.length} of ${scheme.questions.length} questions have a chapter${m.unmatched.length ? `. None for ${m.unmatched.join(", ")}: write them into ${this.chaptersPath(c)}, then run --chapters` : ""}.`);
+  }
+
   /**
    * --chapters: tag each class's scheme questions with their bank chapter
    * (chapters.json), then rebuild every graded sheet's marks and report from
    * the answer it was graded with, so its report gains the chapter bars. A
    * sheet whose rebuilt total differs from the graded one is left as it was.
    */
-  async chapters(exam: string, subject: string) {
-    const bank = await loadBankRows(exam, subject);
-    log(`${exam} / ${subject}: ${bank.length} past-paper questions in the bank.`);
+  async chapters() {
     let rebuilt = 0;
     for (const c of this.classes) {
       const cs = this.state.classes[c.name];
@@ -634,9 +664,7 @@ class Run {
         continue;
       }
       const scheme = JSON.parse(readFileSync(this.schemePath(c), "utf8")) as Scheme;
-      const m = matchChapters(scheme.questions, bank);
-      writeFileSync(this.chaptersPath(c), JSON.stringify({ exam, subject, ...m }, null, 2) + "\n");
-      log(`  ${c.name}: ${m.sitting ? `the ${m.sitting} paper` : "no sitting matched"}; ${scheme.questions.length - m.unmatched.length} of ${scheme.questions.length} questions have a chapter${m.unmatched.length ? ` (none: ${m.unmatched.join(", ")})` : ""}.`);
+      await this.tagClass(c, scheme, this.state.bank!);
       for (const s of c.students) {
         const st = cs.students[s.name];
         const dir = this.studentDir(c, s);
@@ -668,7 +696,7 @@ class Run {
   private writeWorkbook() {
     const sheets: { name: string; rows: (string | number)[][] }[] = [];
     const notes = [
-      `Graded by grading:offline on ${gradedOn()} with ${this.grader()}. Spent so far: ${usd(this.state.spent)}.`,
+      `Graded by grading:offline on ${dayLabel()} with ${this.grader()}. Spent so far: ${usd(this.state.spent)}.`,
       "The red marks on each graded PDF were placed by the model, unseen by a person: look through the PDFs before handing them out.",
       "",
     ];

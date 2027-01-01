@@ -4,7 +4,7 @@
  * every PUBLIC or PRIVATE row, since a teacher's paper may be one not yet public.
  */
 import { createClient } from "@supabase/supabase-js";
-import type { BankRow } from "./chapters";
+import type { BankRow } from "../../../src/lib/answerSheets/chapterStrength";
 
 const PAGE = 1000;
 

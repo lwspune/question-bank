@@ -6,6 +6,7 @@ import {
   buildWrittenReport,
   withoutScores,
   feedbackRows,
+  chaptersProblem,
   gradeCommand,
   UNREADABLE_REASON,
   planPull,
@@ -160,6 +161,15 @@ describe("feedbackRows", () => {
     expect(rows[0]).toMatchObject({ org_id: "org-1", tracker_test_id: "wt_1", lws_id: "L1", label: "1", kind: "changed", ai_awarded: 1, awarded: 2, comment: "unit is on the next line" });
     expect(rows[1]).toMatchObject({ kind: "flagged_accepted", label: "2a", check_this: "faint" });
     expect(rows[2]).toMatchObject({ kind: "typed_total", label: "", awarded: 4, comment: "marked by hand" });
+  });
+});
+
+describe("chaptersProblem", () => {
+  it("stops a test nobody tagged, and lets a tagged one or --no-chapters through", () => {
+    expect(chaptersProblem(undefined, "f", false)).toMatch(/--chapters --exam=/);
+    expect(chaptersProblem({ "1": null }, "f", false)).toMatch(/No question has a chapter/);
+    expect(chaptersProblem({ "1": "Circle", "2": null }, "f", false)).toBeNull();
+    expect(chaptersProblem(undefined, "f", true)).toBeNull();
   });
 });
 

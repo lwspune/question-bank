@@ -15,6 +15,12 @@ too: [OFFLINE.md](OFFLINE.md). It sends the sections from `## grade.json` up to
 `## Rejecting a sheet`, plus the Ledger, as Claude's instructions, so keep those
 headings (a test fails if they go).
 
+**One report for every lane (owner, 2027-01-02).** A student's own sheet and a
+written test from nda-tracker are drawn by the same code: the checker
+(`lib/answerSheets/marking.ts`), the chapter count
+(`lib/answerSheets/chapterStrength.ts`) and the drawing (`scripts/grading/report.ts`
+over `pages.py`). Add anything new to the report there, never in one lane.
+
 ## The routine
 
 1. `npm run grading:pull` fetches every waiting sheet into `grading-inbox/<id>/`
@@ -42,8 +48,11 @@ headings (a test fails if they go).
 5. Fill `grade.json`: the grades (with a `cause` wherever marks were lost), then
    the `marks` on the pages, placed by reading positions off `grid/`.
 6. `npm run grading:preview -- <id>` draws the marks onto `preview/NN.jpg` and
-   builds `preview/report.pdf`, the report the student downloads (summary, then
-   these pages). **Read every preview page.** These exact images are what the
+   builds `preview/report.pdf`, the report the student downloads (summary with
+   **chapter-wise strength**, then these pages). Every report carries the chapter
+   bars (owner, 2027-01-02); nothing to fill in, each question's chapter comes
+   from the bank. The run prints them: a "! No chapter section" line means the
+   paper's questions have no chapter, so fix that before committing. **Read every preview page.** These exact images are what the
    student sees. Any mark not where it belongs: fix its `x`/`y` and preview
    again. The commit refuses marks that were not previewed as they stand.
 7. `npm run grading:commit -- <id> --dry` until the check passes, then

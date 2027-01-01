@@ -5,6 +5,7 @@ import type { OwnReport } from "@/lib/answerSheets/query";
 import type { ReportGrade } from "@/lib/answerSheets/report";
 import { buildPaperReport } from "@/lib/answerSheets/paperReport";
 import type { MarkedFiles } from "@/lib/answerSheets/service";
+import ChapterStrength from "./ChapterStrength";
 import QuestionGrade from "./QuestionGrade";
 import { MarkedPages, PaperSummaryCard, SummaryHeadline } from "./PaperSummary";
 
@@ -140,6 +141,14 @@ export default function AnswerSheetReport({
               <KatexRenderer text={report.nextSteps ?? ""} className="mt-2 block text-sm text-muted-foreground" />
             </div>
           </section>
+
+          <ChapterStrength
+            chapters={report.chapterStrength}
+            practiseHref={(name) => {
+              const ch = self ? [...report.chapters.values()].find((c) => c.name === name) : undefined;
+              return ch ? practiseHref(report, ch.id) : null;
+            }}
+          />
 
           {summary && <PaperSummaryCard summary={summary} anchors={anchorsOf(report.grades)} />}
 

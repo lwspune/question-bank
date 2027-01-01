@@ -4,13 +4,15 @@
  * marks roll up per chapter for the bar graph (graded PDF, nda-tracker).
  */
 import { describe, expect, it } from "vitest";
+import type { PaperItemRow } from "@/lib/questionPapers/listing";
 import {
   chapterStrength,
-  classChapterStrength,
+  keepHandTags,
   matchChapters,
   normalizeNumber,
+  paperChapterStrength,
   type BankRow,
-} from "../scripts/grading/offline/chapters";
+} from "@/lib/answerSheets/chapterStrength";
 
 describe("normalizeNumber", () => {
   it("reads the scheme's and the bank's ways of printing a number as one", () => {
@@ -84,9 +86,9 @@ describe("chapterStrength", () => {
       { label: "4", outcome: "not_attempted", awarded: null },
     ];
     expect(chapterStrength(scheme, grades, chapters)).toEqual([
-      { chapter: "Population", awarded: 3, max: 5, pct: 60 },
-      { chapter: "Settlements", awarded: 4.5, max: 6, pct: 75 },
-      { chapter: "Other", awarded: 0, max: 4, pct: 0 },
+      { chapter: "Population", awarded: 3, max: 5, pct: 60, questions: 2 },
+      { chapter: "Settlements", awarded: 4.5, max: 6, pct: 75, questions: 2 },
+      { chapter: "Other", awarded: 0, max: 4, pct: 0, questions: 1 },
     ]);
   });
 
@@ -101,10 +103,10 @@ describe("chapterStrength", () => {
     ];
     // Group needs 2: 3 (3) answered, the shortfall of 1 falls on 3 (1); 3 (2) is not counted.
     expect(chapterStrength(scheme, grades, chapters)).toEqual([
-      { chapter: "Settlements", awarded: 0, max: 3, pct: 0 },
-      { chapter: "Mining", awarded: 2, max: 3, pct: 67 },
-      { chapter: "Population", awarded: 5, max: 5, pct: 100 },
-      { chapter: "Other", awarded: 4, max: 4, pct: 100 },
+      { chapter: "Settlements", awarded: 0, max: 3, pct: 0, questions: 1 },
+      { chapter: "Mining", awarded: 2, max: 3, pct: 67, questions: 1 },
+      { chapter: "Population", awarded: 5, max: 5, pct: 100, questions: 2 },
+      { chapter: "Other", awarded: 4, max: 4, pct: 100, questions: 1 },
     ]);
   });
 
@@ -119,9 +121,9 @@ describe("chapterStrength", () => {
     ];
     // Best 2 of the group: 3 (2) and 3 (3); 3 (1) is dropped as the total drops it.
     expect(chapterStrength(scheme, grades, chapters)).toEqual([
-      { chapter: "Mining", awarded: 2, max: 3, pct: 67 },
-      { chapter: "Population", awarded: 5, max: 5, pct: 100 },
-      { chapter: "Settlements", awarded: 3, max: 3, pct: 100 },
+      { chapter: "Mining", awarded: 2, max: 3, pct: 67, questions: 1 },
+      { chapter: "Population", awarded: 5, max: 5, pct: 100, questions: 2 },
+      { chapter: "Settlements", awarded: 3, max: 3, pct: 100, questions: 1 },
     ]);
   });
 
@@ -130,15 +132,85 @@ describe("chapterStrength", () => {
   });
 });
 
-describe("classChapterStrength", () => {
-  it("pools the class's marks per chapter (not an average of percentages), weakest first, with how many students", () => {
-    const r = classChapterStrength([
-      [{ chapter: "Population", awarded: 3, max: 5, pct: 60 }, { chapter: "Mining", awarded: 3, max: 3, pct: 100 }],
-      [{ chapter: "Population", awarded: 5, max: 5, pct: 100 }],
-    ]);
-    expect(r).toEqual([
-      { chapter: "Population", awarded: 8, max: 10, pct: 80, students: 2 },
-      { chapter: "Mining", awarded: 3, max: 3, pct: 100, students: 1 },
-    ]);
+describe("keepHandTags", () => {
+  it("keeps a chapter a person wrote where the match finds none, and the match where it finds one", () => {
+    const m = { sitting: null, chapters: { "1": "Circle", "2": null, "3": null }, unmatched: ["2", "3"] };
+    expect(keepHandTags(m, { "1": "Old", "2": "Similarity", "9": "Gone" })).toEqual({
+      sitting: null,
+      chapters: { "1": "Circle", "2": "Similarity", "3": null },
+      unmatched: ["3"],
+    });
+  });
+});
+
+// A board paper from /question-papers: its choices are the OR links and the
+// section notes the paper page prints. A count that does not come to the
+// paper's own total is never shown as if it did.
+describe("paperChapterStrength", () => {
+  const item = (position: number, section: string, marks: number, over: Partial<PaperItemRow> = {}): PaperItemRow => ({
+    position, printedNumber: String(position), section, marks, alternativeTo: null, partOf: null, caseKey: null, questionId: `q${position}`, ...over,
+  });
+  const sec = (key: string, note: string) => ({ key, title: key, note });
+  const got = (position: number, awarded: number | null, outcome = awarded === null ? "not_attempted" : "scored") => ({ position, outcome, awarded });
+  const names: Record<string, string> = { q1: "Circle", q2: "Circle", q3: "Similarity", q4: "Trigonometry", q5: "Trigonometry" };
+  const chapterOf = (id: string) => names[id] ?? null;
+
+  it("reads 'attempt any N' for a section: blanks beyond the choice cost nothing", () => {
+    const r = paperChapterStrength({
+      items: [item(1, "A", 1), item(2, "B", 3), item(3, "B", 3), item(4, "B", 3)],
+      sections: [sec("A", "1 mark each"), sec("B", "3 marks each · attempt any 2")],
+      totalMarks: 7,
+      grades: [got(1, 1), got(2, 2), got(3, 3), got(4, null)],
+      chapterOf,
+    });
+    expect(r).toEqual({
+      rows: [
+        { chapter: "Circle", awarded: 3, max: 4, pct: 75, questions: 2 },
+        { chapter: "Similarity", awarded: 3, max: 3, pct: 100, questions: 1 },
+      ],
+      leftOut: 0,
+    });
+  });
+
+  it("counts a blank the student needed, against its chapter", () => {
+    const r = paperChapterStrength({
+      items: [item(1, "B", 3), item(3, "B", 3), item(4, "B", 3)],
+      sections: [sec("B", "3 marks each · attempt any 2")],
+      totalMarks: 6,
+      grades: [got(1, 3), got(3, null), got(4, null)],
+      chapterOf,
+    });
+    expect(r.leftOut).toBe(0);
+    expect(r.rows[0]).toEqual({ chapter: "Similarity", awarded: 0, max: 3, pct: 0, questions: 1 });
+  });
+
+  it("reads 'any N of Q.a to Q.b', several to a section, and both sides of an OR that share one printed number", () => {
+    const r = paperChapterStrength({
+      items: [item(1, "B", 2), item(2, "B", 2), item(3, "B", 5), item(4, "C", 4, { printedNumber: "9" }), item(5, "C", 4, { printedNumber: "9", alternativeTo: 4 })],
+      sections: [sec("B", "Answer any 1 of Q.1 to Q.2; Answer any 1 of Q.3 to Q.3"), sec("C", "4 marks each")],
+      totalMarks: 11,
+      grades: [got(1, 2), got(2, null), got(3, 4), got(4, null), got(5, 4)],
+      chapterOf,
+    });
+    expect(r.leftOut).toBe(0);
+    expect(r.rows.map((x) => [x.chapter, x.awarded, x.max])).toEqual([["Similarity", 4, 5], ["Circle", 2, 2], ["Trigonometry", 4, 4]]);
+  });
+
+  it("falls back to the answered questions, and says how many marks are left out, when the choices cannot be read", () => {
+    const r = paperChapterStrength({
+      items: [item(1, "B", 3), item(3, "B", 3), item(4, "B", 3)],
+      sections: [sec("B", "choose as printed")],
+      totalMarks: 6,
+      grades: [got(1, 2), got(3, null), got(4, null)],
+      chapterOf,
+    });
+    expect(r).toEqual({ rows: [{ chapter: "Circle", awarded: 2, max: 3, pct: 67, questions: 1 }], leftOut: 3 });
+  });
+
+  it("leaves a part of a question out, and gives no rows when no question has a chapter", () => {
+    const items = [item(1, "A", 2), { ...item(2, "A", 1), marks: null, partOf: 1 }];
+    const base = { items, sections: [], totalMarks: 2, grades: [got(1, 2)] };
+    expect(paperChapterStrength({ ...base, chapterOf }).rows[0].questions).toBe(1);
+    expect(paperChapterStrength({ ...base, chapterOf: () => null })).toEqual({ rows: [], leftOut: 0 });
   });
 });

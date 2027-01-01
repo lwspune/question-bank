@@ -120,6 +120,8 @@ export type SheetMeta = {
   paperUrl: string | null;
   totalAwarded: number | null;
   totalMax: number | null;
+  /** When it was first checked; null before. */
+  gradedAt: string | null;
   /** The scans (and marked pages) were purged 30 days after checking. */
   scansDeleted: boolean;
   /** Each page's quarter-turns at the last commit (0175), for a regrade pull; null before. */
@@ -129,7 +131,7 @@ export type SheetMeta = {
 export async function readSheetMeta(admin: SupabaseClient, id: string): Promise<SheetMeta> {
   const { data, error } = await admin
     .from("answer_submissions")
-    .select("status, user_id, total_awarded, total_max, scans_deleted_at, page_turns, board_papers(title, group_slug, exams(name), subjects(name))")
+    .select("status, user_id, graded_at, total_awarded, total_max, scans_deleted_at, page_turns, board_papers(title, group_slug, exams(name), subjects(name))")
     .eq("id", id)
     .single();
   if (error) throw new Error(`answer sheet ${id}: ${error.message}`);
@@ -143,6 +145,7 @@ export async function readSheetMeta(admin: SupabaseClient, id: string): Promise<
     paperTitle: p?.title ?? "your board paper",
     paperUrl:
       p && examSlug ? `${SITE_URL}/question-papers/${examSlug}/${slugify(one(p.subjects)?.name ?? "")}/${p.group_slug}` : null,
+    gradedAt: (data.graded_at as string | null) ?? null,
     totalAwarded: data.total_awarded === null ? null : Number(data.total_awarded),
     totalMax: data.total_max === null ? null : Number(data.total_max),
     scansDeleted: data.scans_deleted_at !== null,

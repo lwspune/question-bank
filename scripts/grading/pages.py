@@ -690,11 +690,14 @@ def report_html(d):
         out.append(f'<tr><th style="width:170pt">Chapter</th><th style="width:{BAR_PT}pt"></th>'
                    '<th class="num" style="width:55pt">Marks</th><th class="num" style="width:40pt"></th></tr>')
         for ch in d['chapters']:
-            out.append(f'<tr><td>{esc(ch["chapter"])}</td><td>{strength_bar(ch["pct"])}</td>'
+            n = ch['questions']
+            out.append(f'<tr><td>{esc(ch["chapter"])} <span class="muted">({n} question{"" if n == 1 else "s"})</span></td><td>{strength_bar(ch["pct"])}</td>'
                        f'<td class="num">{fmt(ch["awarded"])} / {fmt(ch["max"])}</td>'
                        f'<td class="num"><b>{ch["pct"]}%</b></td></tr>')
         out.append('</table>')
-        out.append(f'<p class="muted">Green 75% and over, amber 50 to 74%, red under 50%.</p>')
+        left = d.get('chaptersLeftOut') or 0
+        blank = f' {fmt(left)} mark{"" if left == 1 else "s"} on questions left blank {"is" if left == 1 else "are"} not in these bars.' if left else ''
+        out.append(f'<p class="muted">Green 75% and over, amber 50 to 74%, red under 50%.{blank}</p>')
 
     if r['lost']:
         widest = max(l['marks'] for l in r['lost'])

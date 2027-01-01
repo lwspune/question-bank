@@ -32,7 +32,8 @@ each round costs only its own sheets.
    `rounds` = one entry each) and the tracker is told the round was pulled. The
    run prints the command for step 2.
 2. `npm run grading:offline -- "<folder>" --auto-approve --total=<max marks> --dry`
-   prints the pages and the expected cost. **The first real run needs the
+   prints the pages and the expected cost. Add `--exam="<bank exam name>"
+   --subject="<bank subject>"` once: every report carries chapter-wise strength. **The first real run needs the
    owner's OK** (about 11 cents a sheet with Claude Opus 5.6, batch). Then the
    same command without `--dry`. The scheme is drafted from the paper and, with
    `--auto-approve`, approved in the same run when it passes its check and adds
@@ -42,6 +43,8 @@ each round costs only its own sheets.
    these"). On a later round the same command grades only the new students:
    grading:offline marks every sheet not yet graded against the approved scheme.
 3. `npm run tracker-grade:send -- <testId>` (dry run), then `-- --apply`. It
+   refuses a test whose questions have no chapters (`--no-chapters` only for a
+   test on no bank chapter). It
    sends every round whose sheets are all graded or "needs a person" (a round
    still being graded waits, and the run says for whom); a sheet that needs a
    person goes as unreadable and the teacher types its total. Each graded
