@@ -69,6 +69,34 @@ Each stage is useful alone, has its own switch, and is shown to the owner before
 - **Good when:** V's answers to members name the right idea and never a fact that is not in the brief (V's own
   test cases, run only after the owner allows the spend).
 
+**Build plan (from reading the code, 2027-01-01).** In this order, each with its tests first:
+
+1. **Migration 0406.** `v_plus_members.in_v` (the switch, per member, off by default: never on `chat_settings`,
+   where a missing column turns V off for everyone). `v_plus_lessons.paused_at`, with the one-open rule changed
+   to "one open and not paused". New columns only, so the deployed app is not affected.
+2. **Who is a member, in the browser.** One more field in the header's own answer (`/api/me/header`), read by
+   `useViewerSession`. No second request, signed-out visitors ask for nothing, and cached pages stay cached.
+   If the read fails the student sees plain V.
+3. **The name and mark.** One small component used in `AskVButton`, the chat window's header, its loading
+   frame, V's name above a reply and the round button. Exam circles keep "Ask V": that reply is public.
+4. **V knows the plan.** `lib/plus/brief.ts`, pure: today's idea and why, lessons done this week, weeks to the
+   exam, the last 3 ideas taught and how each stands now, ideas that came back wrong. Added to the brief the
+   typed route already sends, under its 3-second limit and its 10-minute memory. Members get the whole brief
+   whichever half of `v-student-brief` they are in, and are left out of that experiment's numbers.
+5. **"Teach me this now".** After an explanation the window asks `/api/plus/idea?question=`: the question's
+   idea, how it stands, and whether we have steps for it. The button shows only for a weak idea with steps.
+   Worked out from stored answers, so it adds no AI cost.
+6. **An unfinished lesson is kept.** Starting an asked lesson pauses the open one; finishing it brings the
+   paused one back at the same step. One paused more than 3 days is dropped, as an open one is today.
+7. **The header link** to `/plus`, members only, and one fact so V can answer "what is V+?" for a member.
+
+**Tests:** the brief never states a number it was not given; not a member = no mark, no link, no extra text in
+the prompt; the button is absent for a known idea and for one without steps; pausing and coming back; two taps
+at once make one lesson; the header answer without the table.
+**Screens for the owner:** a question card, the chat window, the button under a reply, the header, and a lesson
+after coming back: phone and computer, light and dark, a free student beside a member.
+**Not run without a yes:** V's own test cases, which use the paid AI.
+
 ### Stage 5: ask inside a lesson
 - An "Ask" box on every step. V gets the step, its correct answer and what the student picked. It stays on
   that step and cannot give away the next question.
