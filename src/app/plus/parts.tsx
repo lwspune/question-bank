@@ -1,12 +1,12 @@
 "use client";
 
 /** What the student taps in V+ (0402, lib/plus). page.tsx picks the screen from the stored answers; `router.refresh()` asks it again. */
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
-import { CHOICES, FILLED, OUTLINED } from "@/app/study/styles";
+import { CHOICES, FILLED, OUTLINED, PLAIN } from "@/app/study/styles";
 import VLine from "@/app/study/VLine";
 import VCheckCard from "@/components/chat/VCheckCard";
 import BlockText from "@/components/math/BlockText";
@@ -14,19 +14,23 @@ import SolutionViews from "@/components/visuals/SolutionViews";
 import type { ServedQuestion } from "@/lib/drill/service";
 import type { PickResult, Shown } from "@/lib/plus/query";
 import { REASONS, type Reason } from "@/lib/plus/session";
+import type { TalkState } from "@/lib/plus/talk";
+import { stepDone, type Teaching } from "@/lib/plus/teach/core";
 import { PLUS_PATH, afterHow } from "@/lib/plus/words";
 import type { StepCheck } from "@/lib/steps/core";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { cn } from "@/lib/utils";
+import { TalkPart, useTalk } from "./talk";
+import { TeachSteps } from "./teach";
 
-async function send<T>(body: Record<string, unknown>): Promise<T | null> {
+async function send<T>(body: Record<string, unknown>, quiet = false): Promise<T | null> {
   try {
     const res = await fetch("/api/plus", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const got = (await res.json().catch(() => ({}))) as { error?: string };
     if (res.ok) return got as T;
-    toast.error(got.error ?? "That did not work. Please try again.");
+    if (!quiet) toast.error(got.error ?? "That did not work. Please try again.");
   } catch {
-    toast.error("Couldn't reach the server. Check your connection.");
+    if (!quiet) toast.error("Couldn't reach the server. Check your connection.");
   }
   return null;
 }
@@ -66,21 +70,72 @@ export function StartButton({ label = "Start" }: { label?: string }) {
   );
 }
 
-export function TaughtButton() {
+/** The idea in short steps, then the way on. The full note stays one tap away. */
+export function TeachPart({ teaching, taps, state, children }: { teaching: Teaching; taps: number[][]; state: TalkState; /** The full note. */ children: ReactNode }) {
+  const [done, setDone] = useState(() => teaching.steps.every((s, i) => stepDone(s, taps[i])));
+  // One after another, so they are kept in the order made. One that fails costs only the place they come back to.
+  const saving = useRef<Promise<unknown>>(Promise.resolve());
+  const save = (step: number, pick: number, seconds: number) => {
+    saving.current = saving.current.then(() => send({ action: "teach", step, pick, seconds }, true));
+  };
+  return (
+    <div className="space-y-4">
+      <TeachSteps teaching={teaching} taps={taps} onTap={save} onDone={() => setDone(true)} />
+      {done && (
+        <>
+          <TaughtPart state={state} before={() => saving.current} />
+          <details className="rounded-2xl border bg-card px-4 sm:px-6">
+            <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Read the full note</summary>
+            <div className="pb-4">{children}</div>
+          </details>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** After the idea: on to a question, or say what is not clear when V+ can answer it (0403). `before`: what must be kept first. */
+export function TaughtPart({ state, before }: { state: TalkState; before?: () => Promise<unknown> }) {
   const { loading, on } = useOn();
   const [busy, setBusy] = useState(false);
+  const talk = useTalk(state.turns);
+  const [asking, setAsking] = useState(state.turns.length > 0);
+  const [away, setAway] = useState(false);
+  const [text, setText] = useState("");
   const go = async () => {
     setBusy(true);
+    await before?.();
     const ok = await send({ action: "taught" });
     setBusy(false);
     if (ok) on();
   };
+  const canAsk = state.live && !away && !talk.over;
   return (
-    <div className={CHOICES}>
-      <button type="button" disabled={busy || loading} onClick={() => void go()} className={FILLED}>
-        {(busy || loading) && <Spin />}
-        Got it, let me try one
-      </button>
+    <div className="space-y-4">
+      {asking && (
+        <>
+          <VLine>
+            <p>Tell me which part loses you. If you tried something, send a photo of it.</p>
+          </VLine>
+          {(canAsk || talk.turns.length > 0) && <TalkPart talk={canAsk ? talk : { ...talk, over: true }} moment="teach" questionId={null} text={text} setText={setText} onAway={() => setAway(true)} />}
+        </>
+      )}
+      {away && (
+        <VLine>
+          <p>I cannot answer that just now. {before ? "Open the full note below" : "Read the note once more"}, then try the question. If it does not go, we will come back to this.</p>
+        </VLine>
+      )}
+      <div className={CHOICES}>
+        <button type="button" disabled={busy || loading || talk.busy} onClick={() => void go()} className={asking && canAsk ? OUTLINED : FILLED}>
+          {(busy || loading) && <Spin />}
+          Got it, let me try one
+        </button>
+        {canAsk && !asking && (
+          <button type="button" onClick={() => setAsking(true)} className={PLAIN}>
+            I do not get this
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -97,25 +152,29 @@ function useClock(key: unknown) {
 export function CheckPart({ check }: { check: StepCheck }) {
   const { loading, on } = useOn();
   const [picked, setPicked] = useState<number | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [waiting, setWaiting] = useState(false);
   const secs = useClock(check.checkId);
-  const save = async (p: number) => {
-    const ok = await send({ action: "check", checkId: check.checkId, pick: p < 0 ? null : p, seconds: secs() });
-    setSaved(ok !== null);
-    return ok !== null;
-  };
+  const saving = useRef<Promise<boolean> | null>(null);
+  const save = (p: number) => (saving.current = send({ action: "check", checkId: check.checkId, pick: p < 0 ? null : p, seconds: secs() }).then((ok) => ok !== null));
   const pick = (p: number) => {
     if (picked !== null) return;
     setPicked(p);
     void save(p);
+  };
+  // "Go on" waits for the save already running: a second one would be refused. Only a failed one is sent again.
+  const next = async (p: number) => {
+    setWaiting(true);
+    const ok = (await saving.current) || (await save(p));
+    setWaiting(false);
+    if (ok) on();
   };
   return (
     <div className="space-y-4">
       <VCheckCard check={{ ...check, after: 1 }} picked={picked} onPick={pick} label="Quick question" rightLine="Right." review={false} roomy />
       {picked !== null && (
         <div className={CHOICES}>
-          <button type="button" disabled={loading} onClick={() => void (saved ? on() : save(picked).then((ok) => ok && on()))} className={FILLED}>
-            {loading && <Spin />}
+          <button type="button" disabled={loading || waiting} onClick={() => void next(picked)} className={FILLED}>
+            {(loading || waiting) && <Spin />}
             Go on
           </button>
         </div>
@@ -139,6 +198,7 @@ export function QuestionPart({
   hint,
   last,
   supabaseUrl,
+  talk: talkBefore,
 }: {
   question: ServedQuestion;
   /** Options already tried, when the page is opened again halfway. */
@@ -147,6 +207,7 @@ export function QuestionPart({
   hint: string | null;
   last: string;
   supabaseUrl: string;
+  talk: TalkState;
 }) {
   const { loading, on } = useOn();
   const [struck, setStruck] = useState(struckBefore);
@@ -251,7 +312,7 @@ export function QuestionPart({
             </button>
           </div>
         )}
-        {phase.at === "how" && <HowPart questionId={question.id} onDone={(line, shown) => setPhase({ at: "closed", line, right: false, shown })} />}
+        {phase.at === "how" && <HowPart questionId={question.id} state={talkBefore} onDone={(line, shown) => setPhase({ at: "closed", line, right: false, shown })} />}
         {phase.at === "closed" && (
           <>
             <VLine>
@@ -292,38 +353,67 @@ export function QuestionPart({
   );
 }
 
-function HowPart({ questionId, onDone }: { questionId: string; onDone: (line: string, shown: Shown) => void }) {
+/** After the second wrong try: their working, when V+ can read it (0403), else one tap. Either way the solution is never further than two taps. */
+function HowPart({ questionId, state, onDone }: { questionId: string; state: TalkState; onDone: (line: string, shown: Shown) => void }) {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState<Reason | null>(null);
+  const talk = useTalk(state.turns);
+  const [reasons, setReasons] = useState(!state.live && state.turns.length === 0);
+  const [away, setAway] = useState(false);
+  const kind = talk.last?.kind ?? null;
+  const canTalk = state.live && !away && !reasons;
   const say = async (reason: Reason) => {
     setBusy(reason);
-    const got = await send<{ shown: Shown }>({ action: "how", questionId, reason, note: note.trim() || null });
+    const got = await send<{ shown: Shown }>({ action: "how", questionId, reason, note: note.trim().slice(0, 500) || null });
     setBusy(null);
     if (got) onDone(afterHow(reason), got.shown);
   };
   return (
     <div className="space-y-4">
       <VLine>
-        <p>Let us stop here. Before I show you the answer, tell me how you got there.</p>
+        <p>{canTalk || kind ? "Let us stop here. Show me how you worked it, and I will find the line where it turned." : "Let us stop here. Before I show you the answer, tell me how you got there."}</p>
       </VLine>
+      {(canTalk || kind) && (
+        <TalkPart talk={canTalk ? talk : { ...talk, over: true }} moment="how" questionId={questionId} text={note} setText={setNote} onAway={() => (setAway(true), setReasons(kind === null))} />
+      )}
+      {away && (
+        <VLine>
+          <p>{kind ? "I cannot read more of it just now, so let us look at the solution." : "I cannot read your working just now. Tell me in one tap instead."}</p>
+        </VLine>
+      )}
       <div className={CHOICES}>
-        <label htmlFor="plus-note" className="self-stretch text-sm text-muted-foreground">
-          In your own words, if you like
-          <textarea
-            id="plus-note"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            maxLength={500}
-            rows={2}
-            className="mt-1 block w-full rounded-lg border bg-card p-3 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          />
-        </label>
-        {(Object.keys(REASONS) as Reason[]).map((r) => (
-          <button key={r} type="button" disabled={busy !== null} onClick={() => void say(r)} className={OUTLINED}>
-            {busy === r && <Spin />}
-            {REASONS[r]}
+        {kind ? (
+          <button type="button" disabled={busy !== null || talk.busy} onClick={() => void say(kind)} className={canTalk && !talk.over ? PLAIN : FILLED}>
+            {busy && <Spin />}
+            Show me the solution
           </button>
-        ))}
+        ) : reasons ? (
+          <>
+            {!away && (
+              <label htmlFor="plus-note" className="self-stretch text-sm text-muted-foreground">
+                In your own words, if you like
+                <textarea
+                  id="plus-note"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  maxLength={500}
+                  rows={2}
+                  className="mt-1 block w-full rounded-lg border bg-card p-3 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </label>
+            )}
+            {(Object.keys(REASONS) as Reason[]).map((r) => (
+              <button key={r} type="button" disabled={busy !== null} onClick={() => void say(r)} className={OUTLINED}>
+                {busy === r && <Spin />}
+                {REASONS[r]}
+              </button>
+            ))}
+          </>
+        ) : (
+          <button type="button" disabled={talk.busy} onClick={() => setReasons(true)} className={PLAIN}>
+            I have no working to show
+          </button>
+        )}
       </div>
     </div>
   );

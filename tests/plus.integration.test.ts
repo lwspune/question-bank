@@ -9,14 +9,29 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { solutionHash } from "@/lib/chat/boardAnswer";
 import { mustSignIn, SIGN_IN_TEST_TIMEOUT_MS } from "./helpers/fixture";
 import { testRunId } from "./helpers/runId";
+import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 
 const session = vi.hoisted(() => ({ user: null as { id: string; email: string } | null }));
 vi.mock("@/lib/auth", () => ({ getSessionUser: async () => session.user }));
 vi.mock("next/cache", async (orig) => ({ ...(await orig<typeof import("next/cache")>()), unstable_cache: <T,>(fn: T) => fn }));
 
+const ai = vi.hoisted(() => ({ ask: vi.fn() }));
+vi.mock("@/lib/plus/tutorAi", () => ({ askTutor: ai.ask }));
+vi.mock("@/lib/basics/checkService", () => ({ getIdeaNote: async () => ({ kind: "formula", name: "The base idea", intuition: "Walk it.", definition: "Said plainly.", formula: { latex: "a+b" } }) }));
+
+vi.mock("@/lib/plus/teach", async () => {
+  const { step, teaching } = await import("@/lib/plus/teach/core");
+  const two = teaching("Keep it.", step("First thing.", "Ask one?", "yes one", [["no one", "because one"], ["not one", "since one"]], "Simply one."), step("Second thing.", "Ask two?", "yes two", [["no two", "because two"], ["not two", "since two"]], "Simply two."));
+  return { getTeaching: async (i: string) => (i.startsWith("plus-topic-") && i.endsWith("/base") ? two : null) };
+});
+
 import { POST } from "@/app/api/plus/route";
+import { POST as TALK } from "@/app/api/plus/talk/route";
+import { talkState } from "@/lib/plus/talk";
 import { lessonNow, loadBelief, loadCatalog, loadLastLessons, loadMember, loadOpenLesson, type Member } from "@/lib/plus/query";
 import { lessonEnd } from "@/lib/plus/session";
+import { getTeaching } from "@/lib/plus/teach";
+import { teachAt } from "@/lib/plus/teach/core";
 
 const HAS_ENV = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 const STAMP = testRunId();
@@ -50,13 +65,13 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const made = await admin.auth.admin.createUser({ email, password: `Pw-${STAMP}-plus`, email_confirm: true });
     if (made.error) throw new Error(made.error.message);
     session.user = { id: made.data.user!.id, email };
-    const org = await admin.from("questions").select("org_id").eq("visibility", "PUBLIC").order("created_at").limit(1).single();
+    const org = await admin.from("questions").select("org_id").eq("visibility", "PUBLIC").like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`).limit(1).single();
     const exam = await admin.from("exams").select("id").eq("name", "NDA").single();
     const subject = await admin.from("subjects").select("id").eq("exam_id", exam.data!.id).eq("name", "Mathematics").single();
     const ch = await admin.from("chapters").insert({ subject_id: subject.data!.id, name: `Plus ${STAMP}` }).select("id").single();
     if (ch.error) throw new Error(ch.error.message);
     chapterId = ch.data.id as string;
-    member = { userId: session.user.id, examId: exam.data!.id as string, subjects: ["Mathematics"] };
+    member = { userId: session.user.id, examId: exam.data!.id as string, subjects: ["Mathematics"], live: false };
     const must = async (p: PromiseLike<{ error: { message: string } | null }>) => {
       const { error } = await p;
       if (error) throw new Error(error.message);
@@ -125,7 +140,7 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     await admin.from("step_checks").delete().in("id", Object.values(CHECKS));
     if (chapterId) await admin.from("chapters").delete().eq("id", chapterId);
     if (member) {
-      await admin.from("rate_limits").delete().eq("bucket", `v-plus:${member.userId}`);
+      await admin.from("rate_limits").delete().in("bucket", [`v-plus:${member.userId}`, `v-plus-talk:${member.userId}`]);
       await admin.from("user_activity").delete().eq("user_id", member.userId);
       await admin.auth.admin.deleteUser(member.userId);
     }
@@ -155,8 +170,9 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const signed = make();
     await mustSignIn("v+ student", signed, { email, password: `Pw-${STAMP}-plus` });
     for (const c of [make(), signed]) {
-      for (const t of ["v_plus_members", "v_plus_lessons", "v_plus_events"]) expect((await c.from(t).select("*").limit(1)).error).not.toBeNull();
+      for (const t of ["v_plus_members", "v_plus_lessons", "v_plus_events", "v_plus_turns"]) expect((await c.from(t).select("*").limit(1)).error).not.toBeNull();
       expect((await c.rpc("get_v_plus_history", { p_user: member.userId, p_exam: member.examId })).error).not.toBeNull();
+      expect((await c.rpc("get_v_plus_usage", { p_user: member.userId, p_day: "2027-01-01", p_month: "2027-01-01" })).error).not.toBeNull();
       expect((await c.rpc("get_v_plus_fresh", { p_user: member.userId, p_exam: member.examId, p_ideas: [] })).error).not.toBeNull();
     }
   }, SIGN_IN_TEST_TIMEOUT_MS);
@@ -192,6 +208,21 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
 
     // Nothing can be answered before the idea is read.
     const [one, two, three] = s.lesson.questions;
+
+    // The idea, step by step: each tap is graded here and kept, a repeat and a finished step are refused.
+    const t = (await getTeaching(idea("base")))!;
+    const [wrong, other] = [0, 1, 2].filter((p) => p !== t.steps[0].right);
+    expect((await post({ action: "teach", step: 0, pick: wrong, seconds: 4 })).status).toBe(200);
+    expect((await post({ action: "teach", step: 0, pick: wrong })).status).toBe(409);
+    expect(teachAt(t, (await now()).events)).toBe(0);
+    expect((await post({ action: "teach", step: 0, pick: t.steps[0].right })).status).toBe(200);
+    expect((await post({ action: "teach", step: 0, pick: other })).status).toBe(409);
+    expect((await post({ action: "teach", step: 7, pick: 0 })).status).toBe(409);
+    expect((await post({ action: "teach", step: 1, pick: 3 })).status).toBe(400);
+    const read = await now();
+    expect(read.step.step).toBe("teach");
+    expect(teachAt(t, read.events)).toBe(1);
+    expect(read.events.filter((e) => e.kind === "teach").map((e) => [e.step, e.correct, e.seconds])).toEqual([[0, false, 4], [0, true, null]]);
     expect((await post({ action: "pick", questionId: one, label: "A" })).status).toBe(409);
     expect((await post({ action: "taught" })).status).toBe(200);
 
@@ -212,7 +243,7 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const end = await now();
     expect(end.step).toEqual({ step: "end" });
     expect(lessonEnd(end.lesson, end.events)).toEqual({ right: 2, total: 3, stayed: [], slipped: [], gap: idea("base") });
-    expect(end.events[1]).toMatchObject({ kind: "pick", label: "B", seconds: 10 });
+    expect(end.events.find((e) => e.kind === "pick")).toMatchObject({ kind: "pick", label: "B", seconds: 10 });
     expect(await loadOpenLesson(admin, member.userId, new Date())).toBeNull();
     expect((await loadLastLessons(admin, member.userId, 5)).map((l) => l.id)).toEqual([started.id]);
 
@@ -248,6 +279,86 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     expect([today.idea?.idea, ...today.back.map((b) => b.idea)]).toEqual([idea("base"), idea("main")]);
     const again = (await startLesson(admin, member, rows, new Date()))!;
     expect(again.idea).toBe(idea("base"));
+  });
+
+  const say = async (f: Record<string, string | File>) => {
+    const form = new FormData();
+    for (const [k, v] of Object.entries(f)) form.set(k, v);
+    const res = await TALK(new NextRequest("http://localhost:3000/api/plus/talk", { method: "POST", body: form }));
+    return { status: res.status, body: await res.json() };
+  };
+  const replies = (o: object = {}) => ({ text: JSON.stringify({ read: "a = b", wrong_line: "a = b", sure: true, kind: "slip", say: "Why is a the same as b here?", done: false, ...o }), error: null, model: "m", tokensIn: 1000, tokensOut: 100 });
+  const turnsOf = async () => (await admin.from("v_plus_turns").select("*").eq("user_id", member.userId).order("created_at")).data!;
+
+  it("reads their working after the second wrong try, and only then, once the AI is on for them", async () => {
+    // A lesson at a question missed twice.
+    await admin.from("v_plus_lessons").update({ dropped_at: new Date().toISOString() }).eq("user_id", member.userId).is("finished_at", null).is("dropped_at", null);
+    const l = await admin.from("v_plus_lessons").insert({ user_id: member.userId, chapter_id: chapterId, idea: idea("main"), gap: idea("base"), planned_at: new Date().toISOString(), questions: [q.main5] }).select("id").single();
+    expect(l.error).toBeNull();
+    const how = { moment: "how", questionId: q.main5, said: "a = b, write to me at x@y.com" };
+    const state = () => talkState(admin, { ...member, live: true }, l.data!.id, "how", q.main5, new Date());
+
+    // Off: the lesson goes on without it, and nothing is asked.
+    expect((await say({ moment: "teach", said: "what is this" })).body).toEqual({ ok: true, status: "away" });
+    await admin.from("v_plus_members").update({ live: true }).eq("user_id", member.userId);
+    expect(await loadMember(admin, member.userId)).toMatchObject({ live: true });
+
+    // Teaching: the note goes with it.
+    ai.ask.mockResolvedValue(replies({ say: "Think of a smaller one. What is it?", kind: "formula" }));
+    expect((await say(how)).status).toBe(409);
+    const t = await say({ moment: "teach", said: "I am lost at the second line" });
+    expect(t.body).toMatchObject({ status: "said", turn: { said: "I am lost at the second line", say: "Think of a smaller one. What is it?", done: false } });
+    expect(ai.ask.mock.lastCall![0].text).toContain("Said plainly.");
+    expect(ai.ask.mock.lastCall![0].text).toContain("1. First thing.");
+    expect((await post({ action: "taught" })).status).toBe(200);
+
+    // Not before the second wrong try.
+    expect((await say(how)).status).toBe(409);
+    await post({ action: "pick", questionId: q.main5, label: "B" });
+    expect((await say(how)).status).toBe(409);
+    await post({ action: "pick", questionId: q.main5, label: "C" });
+    expect(await state()).toEqual({ live: true, turns: [] });
+
+    // Nothing in it, or a file that is no photo.
+    expect((await say({ moment: "how", questionId: q.main5 })).status).toBe(400);
+    expect((await say({ ...how, photo: new File(["%PDF"], "x.jpg") })).status).toBe(400);
+
+    // A reply that gives the answer away is held back; the student gets the line.
+    ai.ask.mockResolvedValue(replies({ say: "The answer is A." }));
+    const one = await say({ ...how, photo: new File([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], "w.jpg", { type: "image/jpeg" }) });
+    expect(one.body.turn).toMatchObject({ said: "a = b, write to me at [email]", photo: true, done: false });
+    expect(one.body.turn.say).toContain("a = b");
+    expect(one.body.turn.say).not.toContain("answer is A");
+    expect(JSON.stringify(one.body)).not.toContain("answer is A");
+    const asked = ai.ask.mock.lastCall![0];
+    expect(asked.text).toContain("They picked: B, then C");
+    expect(asked.text).not.toContain("x@y.com");
+    expect(asked.photo.mediaType).toBe("image/jpeg");
+    const row = (await turnsOf()).at(-1)!;
+    expect(row).toMatchObject({ status: "ok", held: "The answer is A.", tokens_in: 1000, n: 1 });
+    expect((await admin.storage.from("v-photos").remove([row.storage_path])).data).toHaveLength(1);
+
+    // The AI fails: said so, not counted, and it can be sent again.
+    ai.ask.mockResolvedValue({ text: null, error: "stopped: refusal", model: "m", tokensIn: 5, tokensOut: 0 });
+    expect((await say(how)).body).toEqual({ ok: true, status: "away" });
+    ai.ask.mockResolvedValue(replies({ done: true, say: "Yes. Carry it through." }));
+    expect((await say(how)).body.turn).toMatchObject({ done: true });
+    expect((await state()).turns.map((x) => x.done)).toEqual([false, true]);
+    // Settled: nothing more is asked.
+    const calls = ai.ask.mock.calls.length;
+    expect((await say(how)).status).toBe(409);
+    expect(ai.ask.mock.calls).toHaveLength(calls);
+    expect((await turnsOf()).map((x) => `${x.moment} ${x.n} ${x.status}`)).toEqual(["teach 1 ok", "how 1 ok", "how 2 failed", "how 2 ok"]);
+
+    // It closes as it does without the AI.
+    expect((await post({ action: "how", questionId: q.main5, reason: "slip" })).body.shown.correctLabel).toBe("A");
+    expect((await say(how)).status).toBe(409);
+  }, 60_000);
+
+  it("stops at the month's money for everyone", async () => {
+    const [first] = await turnsOf();
+    await admin.from("v_plus_turns").update({ tokens_out: 1_000_000 }).eq("id", first.id);
+    expect((await talkState(admin, { ...member, live: true }, first.lesson_id, "teach", null, new Date())).live).toBe(false);
   });
 
   it("says no to a signed-out visitor and to a body it cannot read", async () => {
