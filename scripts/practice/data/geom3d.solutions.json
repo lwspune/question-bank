@@ -233,7 +233,7 @@
   },
   {
     "number": 2028,
-    "solution": "\\( (2\\lambda+1)x + (3-\\lambda)y + z = 4 \\Rightarrow \\lambda(2x - y) + (x + 3y + z - 4) = 0 \\). For all \\( \\lambda \\): \\( 2x - y = 0 \\) and \\( x + 3y + z = 4 \\). The line of intersection: from \\( y = 2x \\), at \\( x = k \\), \\( y = 2k \\), \\( z = 4 - k - 6k = 4 - 7k \\). So \\( \\frac{x}{1} = \\frac{y}{2} = \\frac{z-4}{-7} \\). Matches option C."
+    "solution": "\\((2\\lambda+1)x+(3-\\lambda)y+z=4\\) can be written as \\(\\lambda(2x-y)+(x+3y+z-4)=0\\). It holds for every \\(\\lambda\\) on the line \\(2x-y=0\\), \\(x+3y+z-4=0\\).\n\nPutting \\(x=k\\) gives \\(y=2k\\) and \\(z=4-7k\\), so the line is \\(\\dfrac{x}{1}=\\dfrac{y}{2}=\\dfrac{z-4}{-7}\\), option (c)."
   },
   {
     "number": 2029,

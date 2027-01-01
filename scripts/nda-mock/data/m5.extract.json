@@ -689,7 +689,7 @@
       },
       {
         "label": "C",
-        "text": "375"
+        "text": "374"
       },
       {
         "label": "D",
@@ -698,7 +698,7 @@
     ],
     "answer": "C",
     "answerSource": "tail-key",
-    "solution": "Required number of numbers = \\(3 \\times 5 \\times 5 \\times 5 = 375\\)",
+    "solution": "A four digit number below 4000 has first digit \\(1, 2\\) or \\(3\\): \\(3\\) choices. Each of the other three places can take any of the five digits. So there are \\(3 \\times 5 \\times 5 \\times 5 = 375\\) numbers from 1000 up to below 4000.\n\nThe number 1000 itself is one of them, and it is not greater than 1000. So the count is \\(375-1=374\\), option (c).",
     "defects": []
   },
   {
