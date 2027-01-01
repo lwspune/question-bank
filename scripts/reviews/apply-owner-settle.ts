@@ -1,6 +1,7 @@
 /**
  * Doubtful questions of scripts/steps/NEEDS_OWNER.md, settled in one pass (owner,
- * 2027-01-01: "You fix all" for JEE Mains, then the same for MHT-CET and NDA).
+ * 2027-01-01: "You fix all" for JEE Mains, then the same for MHT-CET and NDA,
+ * then CBSE 12 and HSC 12, checked against their printed papers and books).
  *
  *   npx tsx scripts/reviews/apply-owner-settle.ts <decisions.json> --run=<label>            # dry run
  *   npx tsx scripts/reviews/apply-owner-settle.ts <decisions.json> --run=<label> --apply
@@ -31,7 +32,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { contentHash, numericContentHash } from "../../src/lib/upload/hash";
+import { rowHash } from "../lib/rowHash";
 import { sentenceStarts, solutionFingerprint } from "../../src/lib/visuals/visual";
 import { latexToPlainText } from "../grounding/lib";
 import { solutionProblems } from "../lib/solutionText";
@@ -45,6 +46,8 @@ type Decision = {
   proof?: string; left?: string; dropVisualMatch?: boolean; figure?: string | null;
   text?: string; options?: Record<string, string>; format?: "mcq" | "numeric"; optionFigures?: Record<string, string>;
   clearVisual?: boolean; visualEdits?: [string, string][];
+  /** The sentence each animation step starts at, set by hand where the match by words goes wrong. */
+  visualFrom?: number[];
   /** The stored hash was made from an older text (checked by eye): write the right one. */
   oldHash?: boolean;
   hindiSolution?: string; hindiStem?: Edit[];
@@ -124,7 +127,7 @@ async function main() {
         throw new Error("a format change needs the number, or four options and a key");
       }
       const hashOf = (text: string, o: typeof opts, asNumeric = numeric) =>
-        asNumeric ? numericContentHash(text, row.context) : contentHash(text, o.map((x) => x.text), o.find((x) => x.is_correct)!.label);
+        rowHash(asNumeric ? "numeric" : row.question_format === "subjective" ? "subjective" : "mcq", text, row.context, o);
 
       const optionEdits = [d.optionFix ?? []].flat();
       const text = (d.stem ?? []).reduce(once, d.text ?? row.text);
@@ -165,8 +168,9 @@ async function main() {
         patch.solution = d.solution;
         if (visual && !d.dropVisualMatch && !d.clearVisual) {
           const { visual: moved, moves } = moveVisual(visual, row.solution, d.solution);
+          if (d.visualFrom) moved.steps = moved.steps.map((s, i) => ({ ...s, from: d.visualFrom![i] }));
           patch.solution_visual = moved;
-          console.log(`  ${d.id.slice(0, 8)} animation steps ${moves.join(", ")}`);
+          console.log(`  ${d.id.slice(0, 8)} animation steps ${d.visualFrom?.join(", ") ?? moves.join(", ")}`);
         }
       }
       const hi = row.question_translations.find((t) => t.lang === "hi");
