@@ -125,6 +125,35 @@ export type PaperSpec = {
 };
 
 export const PAPERS: Record<string, PaperSpec> = {
+  // --- Tracker paper: Chemistry Redox Test (LWS Pune, sat 2026-12-28) ---------
+  // The first paper through scripts/tracker-qp. It is itself a PYQ Vault download, so
+  // all 25 are existing bank rows (existingId) and nothing new is committed. Q11-25 are
+  // MHT-CET rows ("Redox Reactions"): their records name the nearest NDA chapter, since
+  // this is an NDA paper, but the tags sent carry the bank row's own chapter.
+  "tracker-chem-redox-dec2026": {
+    slug: "tracker-chem-redox-dec2026",
+    title: "Chemistry Redox Test (28 Dec 2026)",
+    recordsFile: "tracker-chem-redox-dec2026.records.json",
+    outName: "Tags_Chemistry_Redox_Test_Dec2026",
+    sourceFile: "tracker:exam_1798531910639",
+    subjectName: "Chemistry",
+    chapters: {
+      "Chemical Bonding": ["Ionic and Covalent Bonding"],
+      "Matter and Its States": ["Colloids and Suspensions"],
+      "Metals and Non-Metals": [
+        "Alloys and Their Composition",
+        "Corrosion and Its Prevention",
+        "Reactivity Series and Reactions with Water",
+      ],
+      "Chemical Reactions": ["Redox: Oxidation, Reduction and Reducing Agents"],
+    },
+    pyqNote: "LWS Pune class test, Chemistry Redox Test, 28 Dec 2026",
+    examName: "NDA",
+    section: { key: "chemistry", label: "Chemistry" },
+    bankAdd: true,
+    trackerExamId: "exam_1798531910639",
+  },
+
   // --- JEE Mains: Allen "Compound Angles" module exercise ---------------------
   // A Nurture-course module exercise set, NOT a single printed test: six independently
   // numbered exercises. Only the four that the bank can represent as single-correct
