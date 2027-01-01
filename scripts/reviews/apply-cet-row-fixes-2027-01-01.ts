@@ -146,7 +146,7 @@ const FROM: Record<string, number[]> = {
 type Line = Record<string, unknown> & { tex: string; note?: string };
 type Anim = { params: { lines: Line[]; vars?: Record<string, unknown>; answer: string }; steps: SolutionVisual["steps"]; answer: { label: string; value: number } };
 /** Edits to an animation that showed the old or the wrong working. */
-const VISUALS: Record<string, (v: Anim) => void> = {
+const VISUALS: Record<string, ((v: Anim) => void) | undefined> = {
   "3bbd9263": (v) => {
     Object.assign(v.params.lines[3], { f: "3-5", tex: "\\sum k_i=3-5=-2", value: "-2", note: "k = 2 gives parallel lines" });
     v.params.answer = "-2";
@@ -245,7 +245,7 @@ async function run(db: Client) {
   const tally: Record<string, number> = {};
   // Bulk reads (locked), so a run is mostly its writes.
   const ids = [...before.values()].map((b) => b.id);
-  const by = async (q: string) => Map.groupBy((await db.query(q, [ids])).rows, (x: { qid: string }) => x.qid);
+  const by = async (q: string) => Map.groupBy((await db.query(q, [ids])).rows as any[], (x): string => x.qid);
   const liveRows = await by("SELECT id AS qid, text, context, solution, content_hash, plain_text, hint, solution_visual, org_id, exam_id FROM questions WHERE id = ANY($1::uuid[]) FOR UPDATE");
   const liveOptions = await by("SELECT question_id AS qid, label::text AS l, text AS t, is_correct AS c FROM options WHERE question_id = ANY($1::uuid[]) ORDER BY label");
   const liveSteps = await by("SELECT question_id AS qid, steps::text AS steps, solution_hash FROM question_steps WHERE question_id = ANY($1::uuid[])");
