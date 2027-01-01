@@ -406,7 +406,7 @@ export const CET_PHYSICS_WAVE_OPTICS = chapter(
         q("064d3c24-22f7-4458-ab4d-44df57d7f388", after(shifted()), { faster: "Shifts go as μ − 1: 0.66/0.44 = 3/2." }),
       ],
       exam: [
-        q("5864dafe-aaad-43bf-aa0f-de25979b9bb5", after(slits("2 mm", "1 m", "0.04 mm")), { faster: "(μ − 1)t = 0.02 mm, and D/d = 500. So 10 mm = 1 cm." }),
+        ask("Shift in centimetres", r`The slits are 2 mm apart and the screen is 1 m away. A sheet of $\mu = 1.5$, 0.04 mm thick, covers one slit. How far do the fringes move?`, r`$(\mu - 1)t = 0.02$ mm and $\frac{D}{d} = 500$. So $0.02 \times 500 = 10$ mm $= 1$ cm.`, undefined, after(slits("2 mm", "1 m", "0.04 mm"))),
         q("e965a45d-13af-493d-8d69-560b1b7b7b3a", after(figure("the central maximum moves up two fringes towards the covered slit", 200, [1, 2, 3, 4, 5].map((i) => box(250, i * 36 - 18, 60, 18, { fill: 0 })), words(330, 135, "old centre", { side: "start" }), words(330, 63, "new centre", { side: "start", step: 1 }), arrow([230, 135], [230, 63], { ink: 1, step: 1 }))), { trap: "The plate is on the upper beam, so the pattern moves up. It never moves away from the covered slit." }),
         q("6b051e2d-3a7b-494d-b70c-659c580eb225", after(screen("the same point goes from fifth dark to seventh bright", -0.6, 7.8, [[4.5, "dark 5"], [7, "bright 7"]], [4.5, 7, "2.5λ"])), { trap: "5th dark is 4.5λ, not 5.5λ. The change is 7 − 4.5 = 2.5λ." }),
         challenge("05e6b372-b5f0-47f1-a628-3134f3d7e743", after(slits("d", "D", "1.51", "1.55")), { faster: "One sheet on each side: use only the difference, (1.55 − 1.51) × 10⁻⁴ m / 4 × 10⁻⁷ m = 10." }),

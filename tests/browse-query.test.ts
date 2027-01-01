@@ -3,7 +3,7 @@
  * Uses the live DB and the 150 questions already seeded in LWS Pune org.
  * Skipped if env is not present.
  */
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, beforeAll, vi } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { queryQuestions } from "@/lib/questions/query";
 import type { Filters } from "@/lib/questions/filters";
@@ -403,22 +403,26 @@ describe.skipIf(!HAS_ENV)("queryQuestions (against LWS Pune seed)", () => {
     it("'all' is a true no-op — same rows as a caller that never knew the field", async () => {
       // The guard that keeps every pre-existing URL, guide CTA and notes drill
       // link returning exactly what it returned before this filter shipped.
-      const withDefault = await queryQuestions(
-        client,
-        orgId,
-        { ...EMPTY_FILTERS, examId },
-        25
-      );
-      const explicit = await queryQuestions(
-        client,
-        orgId,
-        { ...EMPTY_FILTERS, examId, format: "all" },
-        25
-      );
-      expect(explicit.totalCount).toBe(withDefault.totalCount);
-      expect(explicit.rows.map((r) => r.id)).toEqual(
-        withDefault.rows.map((r) => r.id)
-      );
+      // Other test files add rows to this exam while this runs, so the two reads
+      // can straddle an insert. Read the pair again then; a real difference stays.
+      await vi.waitFor(async () => {
+        const withDefault = await queryQuestions(
+          client,
+          orgId,
+          { ...EMPTY_FILTERS, examId },
+          25
+        );
+        const explicit = await queryQuestions(
+          client,
+          orgId,
+          { ...EMPTY_FILTERS, examId, format: "all" },
+          25
+        );
+        expect(explicit.totalCount).toBe(withDefault.totalCount);
+        expect(explicit.rows.map((r) => r.id)).toEqual(
+          withDefault.rows.map((r) => r.id)
+        );
+      }, { timeout: 15000, interval: 200 });
     });
   });
 });
