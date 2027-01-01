@@ -51,7 +51,7 @@
     "options": [
       {
         "label": "A",
-        "text": "\\(\\sim p \\land (q \\rightarrow \\sim r)\\)"
+        "text": "\\(\\sim p \\land (\\sim q \\rightarrow \\sim r)\\)"
       },
       {
         "label": "B",
@@ -59,15 +59,15 @@
       },
       {
         "label": "C",
-        "text": "\\(\\sim p \\vee (q \\rightarrow \\sim r)\\)"
+        "text": "\\(\\sim p \\land (\\sim q \\rightarrow r)\\)"
       },
       {
         "label": "D",
-        "text": "\\(p \\rightarrow (q \\land r)\\)"
+        "text": "\\(p \\rightarrow (q \\land \\sim r)\\)"
       }
     ],
-    "answer": "C",
-    "solution": "**(C)** — but see the note below; this question is defective as printed.\n\nBy De Morgan's law, and using \\(\\sim (q \\rightarrow r) \\equiv q \\land \\sim r\\):\n\n\\(\\sim [p \\land (q \\rightarrow r)] \\equiv \\sim p \\vee (q \\land \\sim r)\\)\n\nNo printed option is this expression — the combination \\((q \\land \\sim r)\\) appears in none of the four. Option (C) reads \\(\\sim p \\vee (q \\rightarrow \\sim r)\\), which is the correct answer with a single connective mis-set, so it is the intended key.\n\n[Board misprint: as printed, none of the four options is the negation of the given statement. \\(\\sim (p \\land (q \\rightarrow r)) \\equiv \\sim p \\vee (q \\land \\sim r)\\), and the combination \\((q \\land \\sim r)\\) does not appear in any option. Option (c) is that expression with a single connective wrong — it prints \\(\\sim p \\vee (q \\rightarrow \\sim r)\\) — and the March 2016 paper sets this identical question with the correct form as its option (D), so (c) is what the board intended. Keyed (c) on that basis; a student who found no correct option has read the question correctly.]",
+    "answer": "D",
+    "solution": "**(D)** \\(p \\rightarrow (q \\land \\sim r)\\)\n\nBy De Morgan's law,\n\n\\(\\sim [p \\land (q \\rightarrow r)] \\equiv \\sim p \\lor \\sim (q \\rightarrow r)\\)\n\nThe negation of an implication is \\(\\sim (q \\rightarrow r) \\equiv q \\land \\sim r\\), so\n\n\\(\\sim [p \\land (q \\rightarrow r)] \\equiv \\sim p \\lor (q \\land \\sim r)\\)\n\nSince \\(\\sim a \\lor b \\equiv a \\rightarrow b\\), this is\n\n\\(p \\rightarrow (q \\land \\sim r)\\)\n\nwhich is option (D).\n\n**Why the others fail.** Take \\(p\\) true, \\(q\\) true, \\(r\\) false: the given statement is false, so its negation is true. Options (A) and (C) start with \\(\\sim p \\land\\), so both are false here. Now take \\(p\\), \\(q\\), \\(r\\) all true: the given statement is true, so its negation is false, but option (B) is true.",
     "difficulty": "MODERATE"
   },
   {

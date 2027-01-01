@@ -403,7 +403,7 @@
     "pyqMonth": "March",
     "format": "mcq",
     "subtopic": "Solution of Triangle: Sine, Cosine and Projection Rules",
-    "stem": "In \\(\\bigtriangleup ABC\\), if \\(c^{2} = a^{2} + b^{2} = ac\\), then \\(\\angle B\\) = ?",
+    "stem": "In \\(\\bigtriangleup ABC\\), if \\(c^{2} + a^{2} - b^{2} = ac\\), then \\(\\angle B\\) = ?",
     "options": [
       {
         "label": "A",
@@ -423,7 +423,7 @@
       }
     ],
     "answer": "B",
-    "solution": "**(B)**\n\nThe stem as printed reads \\(c^{2} = a^{2} + b^{2} = ac\\), a double equality no triangle can satisfy. The question is answered on the intended condition \\(c^{2} + a^{2} - b^{2} = ac\\), which is how the same question is printed in the March 2023 paper and how the Balbharati textbook carries it.\n\nBy the cosine rule,\n\n\\(\\cos B = \\dfrac{c^{2} + a^{2} - b^{2}}{2ac}\\)\n\nSubstituting the given condition \\(c^{2} + a^{2} - b^{2} = ac\\):\n\n\\(\\cos B = \\dfrac{ac}{2ac} = \\dfrac{1}{2}\\)\n\nSince \\(0 < B < \\pi\\), the only such angle is\n\n\\(B = \\dfrac{\\pi}{3}\\)\n\nwhich is option (B).",
+    "solution": "**(B)**\n\nBy the cosine rule,\n\n\\(\\cos B = \\dfrac{c^{2} + a^{2} - b^{2}}{2ac}\\)\n\nSubstituting the given condition \\(c^{2} + a^{2} - b^{2} = ac\\):\n\n\\(\\cos B = \\dfrac{ac}{2ac} = \\dfrac{1}{2}\\)\n\nSince \\(0 < B < \\pi\\), the only such angle is\n\n\\(B = \\dfrac{\\pi}{3}\\)\n\nwhich is option (B).",
     "difficulty": "MODERATE"
   },
   {
