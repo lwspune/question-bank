@@ -40,6 +40,6 @@ describe("notes scripts can run under tsx", () => {
       expect(read(script), `${script} exists`).not.toBeNull();
       const offenders = [...collectImports(script, read, { valueOnly: true })].filter((f) => SERVER_ONLY.test(read(f) ?? ""));
       expect(offenders).toEqual([]);
-    }, 60_000);
+    }, 240_000); // 13,000 files: 29 s alone, over 60 s beside the full suite (2027-01-01)
   }
 });
