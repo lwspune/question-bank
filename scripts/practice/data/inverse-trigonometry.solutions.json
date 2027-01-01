@@ -409,7 +409,7 @@
   },
   {
     "number": 1393,
-    "solution": "Write \\(\\cos^{-1}[\\cos(\\sin^{-1}x)] = \\cos^{-1}\\left[\\sin\\left(\\dfrac{\\pi}{2} - \\sin^{-1}x\\right)\\right]\\) carefully: using \\(\\cos(\\sin^{-1}x) = \\sin(\\cos^{-1}x)\\) symmetry, both terms reduce so that \\(\\cos^{-1}[\\cos(\\sin^{-1}x)] + \\cos^{-1}[\\sin(\\cos^{-1}x)] = \\left(\\dfrac{\\pi}{2} - \\sin^{-1}x\\right) + \\left(\\dfrac{\\pi}{2} - \\cos^{-1}x\\right) = \\pi - (\\sin^{-1}x + \\cos^{-1}x) = \\pi - \\dfrac{\\pi}{2} = \\dfrac{\\pi}{2}\\). Hence (C)."
+    "solution": "\\(\\cos(\\sin^{-1}x)=\\sqrt{1-x^2}\\) and \\(\\sin(\\cos^{-1}x)=\\sqrt{1-x^2}\\), for \\(-1 \\leq x \\leq 1\\).\n\nSo the expression is \\(\\sin^{-1}\\sqrt{1-x^2}+\\cos^{-1}\\sqrt{1-x^2}\\).\n\nSince \\(\\sin^{-1}t+\\cos^{-1}t=\\dfrac{\\pi}{2}\\) for every \\(t\\) from \\(-1\\) to \\(1\\), the value is \\(\\dfrac{\\pi}{2}\\), option (c)."
   },
   {
     "number": 1394,

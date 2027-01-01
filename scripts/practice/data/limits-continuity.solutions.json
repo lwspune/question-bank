@@ -309,7 +309,7 @@
   },
   {
     "number": 2301,
-    "solution": "Factor the numerator: \\(6^x - 3^x - 2^x + 1 = 3^x(2^x - 1) - (2^x - 1) = (3^x - 1)(2^x - 1)\\). So \\(\\dfrac{6^x - 3^x - 2^x + 1}{x^2} = \\dfrac{3^x - 1}{x}\\cdot\\dfrac{2^x - 1}{x} \\to (\\log 3)(\\log 2) = (\\log 2)(\\log 3)\\). Matches option A. Hence (A)."
+    "solution": "\\(6^x-3^x-2^x+1=(3^x-1)(2^x-1)\\).\n\nSo the limit is \\(\\lim_{x\\to0}\\dfrac{3^x-1}{x}\\cdot\\dfrac{2^x-1}{x}=(\\log_e 3)(\\log_e 2)\\), option (a)."
   },
   {
     "number": 2302,

@@ -413,7 +413,7 @@
   },
   {
     "number": 1898,
-    "solution": "\\( \\vec{a}\\cdot\\vec{b} = \\vec{a}\\cdot\\vec{c} \\Rightarrow \\vec{a}\\cdot(\\vec{b}-\\vec{c}) = 0 \\), which means either \\( \\vec{a}\\perp(\\vec{b}-\\vec{c}) \\) or \\( \\vec{b} = \\vec{c} \\). Matches option D (book: option B 'either...'). Key says D."
+    "solution": "\\(\\vec{a}\\cdot\\vec{b} = \\vec{a}\\cdot\\vec{c}\\) gives \\(\\vec{a}\\cdot(\\vec{b}-\\vec{c}) = 0\\).\n\nA dot product with the non-zero vector \\(\\vec{a}\\) is zero in two cases: \\(\\vec{b}-\\vec{c}\\) is a non-zero vector perpendicular to \\(\\vec{a}\\), or \\(\\vec{b}-\\vec{c}=\\vec{0}\\), that is \\(\\vec{b}=\\vec{c}\\).\n\nOptions (c) and (d) each give only one of these cases, and option (a) need not hold. So the complete answer is option (b)."
   },
   {
     "number": 1899,
@@ -557,7 +557,7 @@
   },
   {
     "number": 1934,
-    "solution": "\\( (\\hat{i}+\\hat{j})\\times(\\hat{j}+\\hat{k}) = \\hat{i}-\\hat{j}+\\hat{k} \\), magnitude \\( \\sqrt{3} \\). Unit \\( = \\frac{\\hat{i}-\\hat{j}+\\hat{k}}{\\sqrt{3}} \\). Matches option B."
+    "solution": "A vector perpendicular to both is their cross product: \\((\\hat i+\\hat j)\\times(\\hat j+\\hat k)=\\hat i-\\hat j+\\hat k\\).\n\nIts length is \\(\\sqrt{1+1+1}=\\sqrt3\\), so a unit vector perpendicular to both is \\(\\dfrac{\\hat i-\\hat j+\\hat k}{\\sqrt3}\\), option (b)."
   },
   {
     "number": 1935,

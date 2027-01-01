@@ -1,5 +1,7 @@
 # MHT-CET and NDA: what is different from OWNER_FIX_BRIEF.md (2027-01-01)
 
+**Check the original first:** see that section of OWNER_FIX_BRIEF.md. A doubt is most often our own copying mistake.
+
 Read BRIEF.md, then OWNER_FIX_BRIEF.md, then this. Here the files are in
 `generated-papers/steps/cn-all/`: you read `own-NN.json`, you write `out-NN.json`.
 

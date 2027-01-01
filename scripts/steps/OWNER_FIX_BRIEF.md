@@ -1,5 +1,24 @@
 # Settling doubtful questions, then stepping them (owner, 2027-01-01: "You fix all")
 
+## Check the original first (owner, 2027-01-01)
+
+When a question or an option looks wrong, **open the original before you solve
+or repair anything**. Most often we copied it wrongly. On 2027-01-01 the 500
+doubtful MHT-CET and NDA questions were settled by solving, then checked
+against the print: 29 were our own copying mistakes, 16 of them had been called
+faulty or given a note, and 2 had been given a wrong new answer.
+
+- The print is right: make our copy match it, and keep its answer.
+- The print has the mistake: say so, then repair or add a notice as this brief says.
+- No original found: say "original not found". Do not guess.
+- **Look at the page as a picture, not its text layer**: a text layer drops
+  parts of formulas.
+- LWS mocks have a teacher's draft and a printed booklet. The booklet
+  (`Anuj_Sir` folder) is corrected, so it is the original.
+- Where the originals are: `C:/Vilas/PYQVault/PYQs/<Exam>/` (past papers),
+  `C:/tmp/Practice/Maths/` (the NDA Maths practice book),
+  `C:/Vilas/LWS_Pune/NDA_Subjects_Content/Test_Series/` (mocks).
+
 Each question in your slice was skipped by the step drafters because something
 about it is in doubt. For each one: work it out yourself, choose ONE verdict,
 write the corrected text the verdict needs, and draft the steps.

@@ -281,7 +281,7 @@
   },
   {
     "number": 3021,
-    "solution": "The intended equation yields a cubic relation between \\(x\\) and \\(y\\). Treating it in the form that gives \\(d(y^{3/2}) - 3\\,d(xy) = 0\\) and integrating produces \\(y^{3/2} - 3xy = C\\), the listed answer. Hence (A)."
+    "solution": "Write \\(\\dfrac{dx}{dy}=\\dfrac{y^2-x}{y}=y-\\dfrac{x}{y}\\), so \\(\\dfrac{dx}{dy}+\\dfrac{x}{y}=y\\). This is linear in \\(x\\).\n\nThe integrating factor is \\(e^{\\int dy/y}=y\\). Hence \\(xy=\\displaystyle\\int y^2\\,dy=\\dfrac{y^3}{3}+c\\).\n\nMultiplying by 3, \\(y^3-3xy=C\\), option (a)."
   },
   {
     "number": 3022,
@@ -305,11 +305,11 @@
   },
   {
     "number": 3027,
-    "solution": "Rearranged as \\(x\\dfrac{dy}{dx} = xe^{x/y} - y\\); treating it as homogeneous in \\(y/x\\) and integrating, one obtains a relation of the form \\(e^{-y/x} = \\log x + c\\). Applying \\(y(1) = 0\\): \\(e^{0} = \\log 1 + c\\) gives \\(1 = 0 + c\\), so \\(c = 1\\) and \\(e^{-y/x} = \\log x + 1\\). Hence (C)."
+    "solution": "Put \\(y=vx\\), so \\(\\dfrac{dy}{dx}=v+x\\dfrac{dv}{dx}\\). Dividing the equation by \\(x\\), \\(v+x\\dfrac{dv}{dx}=v+e^{v}\\), that is \\(e^{-v}\\,dv=\\dfrac{dx}{x}\\).\n\nIntegrating, \\(-e^{-v}=\\log x-c\\), so \\(e^{-y/x}+\\log x=c\\).\n\nAt \\(x=1,\\ y=0\\) this gives \\(1+0=c\\). Hence \\(e^{-y/x}+\\log x=1\\), option (c)."
   },
   {
     "number": 3028,
-    "solution": "Linear with \\(P = \\dfrac{1}{x}\\), IF \\(= e^{\\int \\frac{1}{x}\\,dx} = x\\). Then \\(yx = \\int x\\cdot x^2\\,dx = \\dfrac{x^4}{4} + c\\), so \\(y = \\dfrac{x^3}{4}\\cdot\\) ... renaming, \\(y = \\dfrac{x^3}{4} + \\dfrac{c}{x}\\). Hence (A)."
+    "solution": "The equation is linear with \\(P=\\dfrac{1}{x}\\), so the integrating factor is \\(e^{\\int \\frac{1}{x}\\,dx}=x\\).\n\nThen \\(xy=\\displaystyle\\int x\\cdot x^{3}\\,dx=\\dfrac{x^{5}}{5}+C\\), so \\(y=\\dfrac{x^{4}}{5}+\\dfrac{C}{x}\\), option (a)."
   },
   {
     "number": 3029,
@@ -433,7 +433,7 @@
   },
   {
     "number": 3059,
-    "solution": "Write the linear equation in \\(y\\) with \\(x\\) as independent variable. With IF \\(= e^{\\int \\frac{dx}{\\sqrt{x}}} = e^{2\\sqrt{x}}\\), the equation \\(\\dfrac{dy}{dx} + \\dfrac{y}{\\sqrt{x}} = e^{-2\\sqrt{x}}\\) gives \\(y\\,e^{2\\sqrt{x}} = \\int e^{2\\sqrt{x}}\\cdot e^{-2\\sqrt{x}}\\,dx = \\int dx = x + c\\). Thus, in the printed form, \\(2ye^{2\\sqrt{x}} = x + c\\). Hence (A)."
+    "solution": "The equation gives \\(\\dfrac{dy}{dx}+\\dfrac{y}{\\sqrt{x}}=e^{-2\\sqrt{x}}\\), which is linear in \\(y\\). The integrating factor is \\(e^{\\int dx/\\sqrt{x}}=e^{2\\sqrt{x}}\\).\n\nSo \\(ye^{2\\sqrt{x}}=\\displaystyle\\int e^{2\\sqrt{x}}\\,e^{-2\\sqrt{x}}\\,dx=x+c\\), option (a)."
   },
   {
     "number": 3060,
