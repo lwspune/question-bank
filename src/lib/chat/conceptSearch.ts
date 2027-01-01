@@ -141,6 +141,12 @@ function sameRoot(w: string, nw: string): boolean {
   return nw.startsWith(w.slice(0, 6)) || w.startsWith(nw.slice(0, 6));
 }
 
+/** Every search word lands on a word of the text. */
+export function holdsWords(words: readonly string[], text: string): boolean {
+  const ws = nameWords(text);
+  return words.every((w) => ws.some((nw) => sameRoot(w, nw)));
+}
+
 /**
  * Concept cards whose name or subtopic title holds every word, or, with 3+ words, all but one (2026-11-08:
  * "percentage error product quotient powers" missed "Percentage Errors Through Products and Powers" on the

@@ -2131,7 +2131,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   // V's latest reply (index into `turns`): a chapter lesson there puts its buttons under it and hides V's own.
   let lastReplyAt = turns.length - 1;
   while (lastReplyAt >= 0 && turns[lastReplyAt].role !== "assistant") lastReplyAt -= 1;
-  const lastExplainedAt = turns.findLastIndex((t) => t.role === "assistant" && !!t.explainedQuestionId);
+  const lastExplainedAt = turns.findLastIndex((t) => t.role === "assistant" && !!t.explained);
   // A Learn map and a notes map the student picks from have no buttons of their own (2026-11-27), so V's stay.
   const lessonOpen = lastReplyAt >= 0 && !!turns[lastReplyAt].lesson && lessonHasButtons(turns[lastReplyAt].lesson!);
 
@@ -2555,9 +2555,9 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       )}
                     </div>
                   )}
-                  {/* V+ (0406): a lesson on the idea behind this question, under the latest explanation only. */}
-                  {rateable && t.explained && !signInNeeded && i === lastExplainedAt && t.explainedQuestionId && (
-                    <VPlusTeach questionId={t.explainedQuestionId} disabled={sending} onGo={close} onShown={() => followRef.current.on && scrollList()} />
+                  {/* V+ (0406, 0408): a lesson on the idea behind this, and the plan when they are stuck, under the latest explanation only. */}
+                  {rateable && t.explained && !signInNeeded && i === lastExplainedAt && (
+                    <VPlusTeach replyId={t.id} questionId={t.explainedQuestionId} disabled={sending} onGo={close} onShown={() => followRef.current.on && scrollList()} />
                   )}
                   {/* "Try it first" (2026-12-15): the offer before an explanation, the hint button first. */}
                   {t.tryFirst && choicesOpen(turns, i) && (

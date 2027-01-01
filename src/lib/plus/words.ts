@@ -6,6 +6,9 @@ import type { Reason } from "./session";
 export { PLUS_PATH } from "./path";
 export const PLAN_PATH = "/plus/plan";
 
+/** Under an idea they put in the plan themselves (0408). */
+export const ASKED_LINE = "You asked for this one.";
+
 export const STATE_LABEL: Record<IdeaState, string> = {
   knows: "You know it",
   fading: "Getting old",

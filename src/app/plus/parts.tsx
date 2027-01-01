@@ -2,6 +2,7 @@
 
 /** What the student taps in V+ (0402, lib/plus). page.tsx picks the screen from the stored answers; `router.refresh()` asks it again. */
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { Check, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -12,6 +13,7 @@ import VCheckCard from "@/components/chat/VCheckCard";
 import BlockText from "@/components/math/BlockText";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import type { ServedQuestion } from "@/lib/drill/service";
+import { TAKE_OUT } from "@/lib/plus/choice";
 import type { PickResult, Shown } from "@/lib/plus/query";
 import { DAYS_MAX, REASONS, type Reason } from "@/lib/plus/session";
 import type { TalkState } from "@/lib/plus/talk";
@@ -112,6 +114,68 @@ export function DaysPart({ days }: { days: number | null }) {
         ))}
       </div>
     </fieldset>
+  );
+}
+
+/** One line of the plan, and the way to take it out: the first tap asks, the second does it. */
+export function PlanRow({ what, name, says, children }: { what: { idea: string } | { chapterId: string }; name: string; /** What goes with it. */ says: string; children: ReactNode }) {
+  const { loading, on } = useOn();
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const keep = useRef<HTMLButtonElement>(null);
+  const first = useRef<HTMLButtonElement>(null);
+  const ask = (to: boolean) => {
+    flushSync(() => setAsking(to));
+    (to ? keep : first).current?.focus();
+  };
+  const out = async () => {
+    setBusy(true);
+    const ok = await send({ action: "choose", to: "out", ...what });
+    setBusy(false);
+    if (ok) on();
+  };
+  return (
+    <li className="py-1.5">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0 flex-1 py-1.5 text-sm">{children}</div>
+        {!asking && (
+          <button ref={first} type="button" onClick={() => ask(true)} aria-label={`${TAKE_OUT}: ${name}`} className={cn(PLAIN, "shrink-0 px-2 font-medium text-muted-foreground")}>
+            {TAKE_OUT}
+          </button>
+        )}
+      </div>
+      {asking && (
+        <div className="pb-2">
+          <p className="text-sm">{says}</p>
+          <div className="mt-2 flex flex-wrap justify-end gap-2">
+            <button ref={keep} type="button" disabled={busy || loading} onClick={() => ask(false)} className={OUTLINED}>
+              Keep it
+            </button>
+            <button type="button" disabled={busy || loading} onClick={() => void out()} className={OUTLINED}>
+              {busy || loading ? <Spin /> : null}
+              Take it out
+            </button>
+          </div>
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function PutBack({ what, name }: { what: { idea: string } | { chapterId: string }; name: string }) {
+  const { loading, on } = useOn();
+  const [busy, setBusy] = useState(false);
+  const back = async () => {
+    setBusy(true);
+    const ok = await send({ action: "choose", to: "back", ...what });
+    setBusy(false);
+    if (ok) on();
+  };
+  return (
+    <button type="button" disabled={busy || loading} onClick={() => void back()} aria-label={`Put back: ${name}`} className={cn(PLAIN, "shrink-0 px-2")}>
+      {busy || loading ? <Spin /> : null}
+      Put back
+    </button>
   );
 }
 

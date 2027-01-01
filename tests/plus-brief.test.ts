@@ -6,7 +6,7 @@ import { plusBrief, plusLinks, type PlusBriefInput } from "@/lib/plus/brief";
 import type { IdeaState } from "@/lib/plus/ideas";
 
 const NOW = new Date("2027-01-08T12:00:00+05:30"); // a Friday
-const input = (o: Partial<PlusBriefInput> = {}): PlusBriefInput => ({ now: NOW, exam: "MHT-CET", daysLeft: null, days: null, doneThisWeek: 0, today: null, open: null, taught: [], slipped: [], ...o });
+const input = (o: Partial<PlusBriefInput> = {}): PlusBriefInput => ({ now: NOW, exam: "MHT-CET", daysLeft: null, days: null, doneThisWeek: 0, today: null, open: null, taught: [], slipped: [], wanted: [], ...o });
 const today = { name: "Dot product", chapter: "Vectors", state: "missing" as const, lastRight: false, marks: 1.2 };
 
 describe("the V+ part of the brief", () => {
@@ -50,6 +50,12 @@ describe("the V+ part of the brief", () => {
     expect(plusBrief(input({ doneThisWeek: 2 }))).toContain("Lessons finished this week: 2\n");
     // Nothing done is not news, and not to be held against them.
     expect(plusBrief(input({ days: 4 }))).not.toContain("this week");
+  });
+  it("gives what they put in themselves, and says that V cannot change the plan (0408)", () => {
+    const b = plusBrief(input({ wanted: ["Bayes' Theorem", "Dot product"] }));
+    expect(b).toContain("They put in their plan themselves, next to come: Bayes' Theorem, Dot product");
+    expect(b).toMatch(/you cannot change the plan/);
+    expect(plusBrief(input())).not.toContain("put in their plan themselves");
   });
   it("gives the last ideas taught and how each stands now", () => {
     const b = plusBrief(input({ taught: [{ name: "Dot product", at: "2027-01-05T18:00:00+05:30", state: "shaky" }, { name: "Cross product", at: "2026-12-20T10:00:00+05:30", state: "knows" }], slipped: ["Unit vectors"] }));

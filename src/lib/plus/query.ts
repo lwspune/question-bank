@@ -8,6 +8,7 @@ import { gradeDrillAnswer } from "@/lib/drill/query";
 import type { StepCheck } from "@/lib/steps/core";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import { weakestFirst } from "./ask";
+import { liveChoice, type Choice } from "./choice";
 import { readIdea, type Evidence, type IdeaReading } from "./ideas";
 import { dueBack, marksAPaper, pickIdea, type IdeaCard } from "./pick";
 import {
@@ -53,13 +54,30 @@ export async function loadCatalog(admin: SupabaseClient, examId: string): Promis
   return { ...catalog, ideas: catalog.ideas.map((i) => ({ ...i, chapter: i.chapter.trim() })) };
 }
 
+/** What they put in or took out (0408). The table is not there yet, or cannot be read: nothing chosen, and the plan still works. */
+async function loadChoices(admin: SupabaseClient, userId: string): Promise<Map<string, { choice: Choice; at: string }>> {
+  const { data, error } = await admin.from("v_plus_choices").select("idea, choice, created_at").eq("user_id", userId).limit(1000);
+  if (error) console.error("v+ choices", error.message);
+  return new Map(((data ?? []) as { idea: string; choice: Choice; created_at: string }[]).map((r) => [r.idea, { choice: r.choice, at: r.created_at }]));
+}
+
+/** "back" forgets the choice. */
+export async function choose(admin: SupabaseClient, m: Member, ideas: readonly string[], to: Choice | "back", now: Date): Promise<void> {
+  const { error } =
+    to === "back"
+      ? await admin.from("v_plus_choices").delete().eq("user_id", m.userId).in("idea", [...ideas])
+      : await admin.from("v_plus_choices").upsert(ideas.map((idea) => ({ user_id: m.userId, idea, choice: to, created_at: now.toISOString() })));
+  if (error) throw new Error(`v+ choose: ${error.message}`);
+}
+
 type History = { answers: { idea: string; questionId: string; at: string; correct: boolean | null }[]; checks: { idea: string; at: string; correct: boolean | null }[] };
 
 /** Everything V+ believes about this student, idea by idea, in the subjects they sit. */
 export async function loadBelief(admin: SupabaseClient, m: Member, catalog: Catalog, now: Date): Promise<IdeaRow[]> {
-  const [history, lessons] = await Promise.all([
+  const [history, lessons, choices] = await Promise.all([
     admin.rpc("get_v_plus_history", { p_user: m.userId, p_exam: m.examId }),
     admin.from("v_plus_lessons").select("idea, gap, planned_at, finished_at").eq("user_id", m.userId).not("planned_at", "is", null).order("planned_at", { ascending: false }).limit(1000),
+    loadChoices(admin, m.userId),
   ]);
   if (history.error) throw new Error(`v+ history: ${history.error.message}`);
   if (lessons.error) throw new Error(`v+ lessons: ${lessons.error.message}`);
@@ -70,8 +88,10 @@ export async function loadBelief(admin: SupabaseClient, m: Member, catalog: Cata
   for (const c of checks) add(c.idea, { kind: "check", at: c.at, correct: c.correct });
   // The idea it opened for and the gap it taught: both were worked on, so neither is proved that day and both come back.
   const taught = new Map<string, string[]>();
+  const ended = new Map<string, string[]>();
   for (const l of lessons.data as { idea: string; gap: string | null; planned_at: string; finished_at: string | null }[]) {
     for (const idea of new Set([l.idea, l.gap ?? l.idea])) taught.set(idea, [...(taught.get(idea) ?? []), l.finished_at ?? l.planned_at]);
+    if (l.finished_at) ended.set(l.gap ?? l.idea, [...(ended.get(l.gap ?? l.idea) ?? []), l.finished_at]);
   }
   return catalog.ideas
     .filter((i) => m.subjects.includes(i.subject))
@@ -88,6 +108,8 @@ export async function loadBelief(admin: SupabaseClient, m: Member, catalog: Cata
         lastRight: reading.lastRight,
         lastAt: reading.lastAt,
         taughtAt: taught.get(i.idea)?.[0] ?? null,
+        choice: liveChoice(choices.get(i.idea), ended.get(i.idea) ?? []),
+        choiceAt: choices.get(i.idea)?.at ?? null,
       };
       return { ...i, reading, card, evidence: own };
     });
@@ -230,20 +252,31 @@ export function todayOf(rows: readonly IdeaRow[], now: Date, revise = false): To
   const at = (c: IdeaCard) => rows.find((r) => r.card === c)!;
   const back = dueBack(cards, now);
   const pick = pickIdea(cards.filter((c) => !back.includes(c)), now, revise) ?? back[0] ?? null;
-  return { idea: pick ? at(pick) : null, back: back.filter((c) => c !== pick).map(at) };
+  // One they asked for opens straight into teaching (startLesson).
+  return { idea: pick ? at(pick) : null, back: pick?.choice === "in" ? [] : back.filter((c) => c !== pick).map(at) };
 }
 
-/** The idea to teach behind a question V just explained (ask.ts): the weakest with steps written for it. */
-export async function askedIdea(admin: SupabaseClient, rows: readonly IdeaRow[], questionId: string): Promise<IdeaRow | null> {
+/**
+ * The idea to teach behind a question V just explained (ask.ts): the weakest
+ * with steps written for it, and none they took out. `stuck`: they say they do
+ * not have it, so any of its ideas will do, the weak ones first.
+ */
+export async function askedIdea(admin: SupabaseClient, rows: readonly IdeaRow[], questionId: string, stuck = false): Promise<IdeaRow | null> {
   const { data, error } = await admin.from("question_concept_tags").select("subtopic_slug, concept_slug").eq("question_id", questionId);
   if (error) throw new Error(`v+ question's ideas: ${error.message}`);
   const ideas = new Set((data as { subtopic_slug: string; concept_slug: string }[]).map((t) => `${t.subtopic_slug}/${t.concept_slug}`));
-  for (const row of weakestFirst(rows.filter((r) => ideas.has(r.idea)), (r) => r.reading)) if (await getTeaching(row.idea)) return row;
+  const own = rows.filter((r) => ideas.has(r.idea) && (stuck || r.card.choice !== "out"));
+  const weak = weakestFirst(own, (r) => r.reading);
+  return firstTaught(stuck ? [...weak, ...own.filter((r) => !weak.includes(r)).sort((a, b) => b.card.marks - a.card.marks)] : weak);
+}
+
+export async function firstTaught(rows: readonly IdeaRow[]): Promise<IdeaRow | null> {
+  for (const row of rows) if (await getTeaching(row.idea)) return row;
   return null;
 }
 
 /** A lesson they asked for: straight to teaching. The open one is set aside, not dropped. */
-export async function startAsked(admin: SupabaseClient, m: Member, row: IdeaRow, questionId: string, now: Date): Promise<PlusLesson | null> {
+export async function startAsked(admin: SupabaseClient, m: Member, row: IdeaRow, questionId: string | null, now: Date): Promise<PlusLesson | null> {
   const [open, fresh] = await Promise.all([loadOpenLesson(admin, m.userId, now), loadFresh(admin, m, [row.idea])]);
   if (open && (open.idea === row.idea || open.gap === row.idea)) return open;
   // By id, never "the open one": a second tap must not set aside the lesson the first one made.
@@ -275,6 +308,8 @@ export async function startAsked(admin: SupabaseClient, m: Member, row: IdeaRow,
 export async function startLesson(admin: SupabaseClient, m: Member, rows: readonly IdeaRow[], now: Date, revise = false): Promise<PlusLesson | null> {
   const { idea, back } = todayOf(rows, now, revise);
   if (!idea) return null;
+  // They said they do not have it (0408): nothing to find out first.
+  if (idea.card.choice === "in") return startAsked(admin, m, idea, null, now);
   const [fresh, checks] = await Promise.all([loadFresh(admin, m, back.map((b) => b.idea)), loadChecks(admin, m, idea.idea)]);
   const recall = back.flatMap((b) => {
     const [first] = fresh.get(b.idea) ?? [];

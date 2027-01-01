@@ -19,7 +19,7 @@ import { CHECKS, lessonEnd, questionStep, type PlusLesson } from "@/lib/plus/ses
 import { OFF, talkState } from "@/lib/plus/talk";
 import { getTeaching } from "@/lib/plus/teach";
 import { tapsOn } from "@/lib/plus/teach/core";
-import { PLAN_PATH, PLUS_PATH, STATE_LABEL, marksLine, minutesFor, todayLine } from "@/lib/plus/words";
+import { ASKED_LINE, PLAN_PATH, PLUS_PATH, STATE_LABEL, marksLine, minutesFor, todayLine } from "@/lib/plus/words";
 import { isIntlHost } from "@/lib/sites/intl";
 import { loadFreshStepsMany } from "@/lib/steps/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -119,7 +119,7 @@ async function lessonView(member: Member, s: PlusNow, now: Date) {
                 <p>Let us build it up, one small step at a time.</p>
               </>
             ) : (
-              <p>{lesson.asked ? "You asked for this one." : "This is the one thing in the way."} Let us build it up, one small step at a time.</p>
+              <p>{lesson.asked ? ASKED_LINE : "This is the one thing in the way."} Let us build it up, one small step at a time.</p>
             )}
           </VLine>
           <TeachPart idea={step.idea} name={name} teaching={teaching} taps={teaching.steps.map((_, i) => tapsOn(events, i))} state={note ? talk : OFF}>
@@ -279,10 +279,10 @@ async function homeView(member: Member, now: Date) {
             </p>
             <h1 className="text-lg font-semibold leading-snug">{name(idea.idea)}</h1>
             <p>
-              {todayLine(idea.reading.state, idea.reading.lastRight)} {marksLine(idea.card.marks)}
+              {idea.card.choice === "in" ? ASKED_LINE : todayLine(idea.reading.state, idea.reading.lastRight)} {marksLine(idea.card.marks)}
             </p>
             {back.length > 0 && <p>First, a quick look at what we did before: {back.map((b) => name(b.idea)).join(", ")}.</p>}
-            <p className="text-sm text-muted-foreground">About {minutesFor({ recall: back.length, checks: CHECKS })} minutes. You can leave at any point and carry on later.</p>
+            <p className="text-sm text-muted-foreground">About {minutesFor({ recall: back.length, checks: idea.card.choice === "in" ? 0 : CHECKS })} minutes. You can leave at any point and carry on later.</p>
           </VLine>
           <div className={CHOICES}>
             <StartButton />

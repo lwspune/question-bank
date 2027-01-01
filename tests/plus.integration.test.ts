@@ -174,7 +174,7 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const signed = make();
     await mustSignIn("v+ student", signed, { email, password: `Pw-${STAMP}-plus` });
     for (const c of [make(), signed]) {
-      for (const t of ["v_plus_members", "v_plus_lessons", "v_plus_events", "v_plus_turns"]) expect((await c.from(t).select("*").limit(1)).error).not.toBeNull();
+      for (const t of ["v_plus_members", "v_plus_lessons", "v_plus_events", "v_plus_turns", "v_plus_choices"]) expect((await c.from(t).select("*").limit(1)).error).not.toBeNull();
       expect((await c.rpc("get_v_plus_history", { p_user: member.userId, p_exam: member.examId })).error).not.toBeNull();
       expect((await c.rpc("get_v_plus_usage", { p_user: member.userId, p_day: "2027-01-01", p_month: "2027-01-01" })).error).not.toBeNull();
       expect((await c.rpc("get_v_plus_fresh", { p_user: member.userId, p_exam: member.examId, p_ideas: [] })).error).not.toBeNull();
@@ -499,6 +499,50 @@ describe.skipIf(!HAS_ENV)("V+ (0402)", () => {
     const old = new Date(Date.now() - 4 * DAY).toISOString();
     expect((await admin.from("v_plus_lessons").update({ paused_at: old, started_at: old }).eq("id", before.id)).error).toBeNull();
     expect(await resumeLesson(admin, member.userId, new Date())).toBeNull();
+  }, 90_000);
+
+  it("puts an idea in the plan when they say they are stuck and tap, and takes out what they do not want (0408)", async () => {
+    const { startLesson, todayOf } = await import("@/lib/plus/query");
+    await admin.from("v_plus_lessons").update({ dropped_at: new Date().toISOString() }).eq("user_id", member.userId).is("finished_at", null).is("dropped_at", null);
+    const conversation = randomUUID();
+    const said = async (message: string, o: object = {}) => {
+      const { data, error } = await admin.from("chat_interactions").insert({ user_id: member.userId, event_type: "typed_question", message, conversation_id: conversation, asked_question_id: q.base1, ...o }).select("id").single();
+      expect(error).toBeNull();
+      const res = await IDEA(new NextRequest(`http://localhost:3000/api/plus/idea?question=${q.base1}&reply=${data!.id}`));
+      return (await res.json()).offer;
+    };
+    // Only when they say so, and only from their own message.
+    expect(await said("explain this")).toMatchObject({ idea: idea("base"), plan: null });
+    expect(await said("I am stuck on this one", { user_id: null })).toMatchObject({ plan: null });
+    expect(await said("I am stuck on this one")).toMatchObject({ idea: idea("base"), plan: "ask" });
+    const choices = async () => (await admin.from("v_plus_choices").select("idea, choice").eq("user_id", member.userId).order("idea")).data;
+    expect(await choices()).toEqual([]);
+
+    // One tap. Then it is today's, straight into teaching, until a lesson on it has ended.
+    expect((await post({ action: "choose", to: "in", idea: idea("base") })).status).toBe(200);
+    expect(await said("still stuck")).toMatchObject({ plan: "in" });
+    let rows = await belief();
+    expect(todayOf(rows, new Date())).toMatchObject({ idea: { idea: idea("base") }, back: [] });
+    const lesson = (await startLesson(admin, member, rows, new Date()))!;
+    expect(lesson).toMatchObject({ idea: idea("base"), gap: idea("base"), checks: [], recall: [] });
+    expect((await belief()).find((r) => r.idea === idea("base"))!.card.choice).toBe("in");
+    await admin.from("v_plus_lessons").update({ finished_at: new Date(Date.now() + 1000).toISOString() }).eq("id", lesson.id);
+    expect((await belief()).find((r) => r.idea === idea("base"))!.card.choice).toBeNull();
+
+    // No steps written, no such idea, or a whole chapter: none can be put first.
+    for (const what of [{ idea: idea("main") }, { idea: "no/such" }, { chapterId }]) expect((await post({ action: "choose", to: "in", ...what })).status).toBe(409);
+
+    // Taken out, then put back: one idea, and the whole chapter.
+    expect((await post({ action: "choose", to: "out", idea: idea("main") })).status).toBe(200);
+    rows = await belief();
+    expect(todayOf(rows, new Date()).idea?.idea).not.toBe(idea("main"));
+    expect((await post({ action: "choose", to: "out", chapterId })).status).toBe(200);
+    expect(todayOf(await belief(), new Date())).toEqual({ idea: null, back: [] });
+    expect(await choices()).toEqual([{ idea: idea("base"), choice: "out" }, { idea: idea("main"), choice: "out" }]);
+    expect((await offer(q.base1)).body.offer).toBeNull();
+    expect((await post({ action: "choose", to: "back", chapterId })).status).toBe(200);
+    expect(await choices()).toEqual([]);
+    await admin.from("chat_interactions").delete().eq("conversation_id", conversation);
   }, 90_000);
 
   it("tells V the plan in words, for this student alone (0406)", async () => {

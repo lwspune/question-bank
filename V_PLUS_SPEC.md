@@ -1,6 +1,6 @@
 # V+: the upgrade of V (spec, 2027-01-01)
 
-**Status: Stages 4 and 5 are built (2027-01-01), nothing is switched on. Stages 6 to 8 wait for the owner's OK.**
+**Status: Stages 4 to 6 are built (2027-01-01), nothing is switched on. Stages 7 and 8 wait for the owner's OK.**
 V's own rules stay in [V_SPEC.md](V_SPEC.md); this file says only what V+ adds.
 
 ## 1. What V+ is
@@ -20,6 +20,7 @@ One tutor, not two. The student never has to choose between "Ask V" and "V+".
 | 3 | Remembers mistakes; plan up to the exam by days a week | built |
 | 4 | V is V+ for a member and knows the plan | built, off |
 | 5 | Ask at every step of a lesson | built, off |
+| 6 | What they say changes the plan | built, off |
 | - | Teaching steps for MHT-CET Maths: 563 ideas, 108 topics | built |
 | - | Teaching steps for Physics and Chemistry | not started |
 
@@ -146,6 +147,19 @@ after coming back: phone and computer, light and dark, a free student beside a m
   Never added silently.
 - Only the idea and the day are stored, not their words.
 - Two quick taps to remove anything from the plan.
+
+**Built 2027-01-01** (branch `feat/v-plus-add-to-plan`, migration 0408: in the test database; goes to production
+before the push; seen only by a member with `in_v` on). What was decided while building:
+
+- **Our code decides when to ask, not the AI**, so it costs nothing: the message says they are stuck (English,
+  Hindi, Marathi, or No under "Did you understand?"). The idea is the one behind the question V explained, else
+  the topic V looked up. When more than three ideas could be meant, or none has teaching steps, it does not ask.
+- **An idea they put in comes before all the others** and opens straight into teaching: they said they do not
+  have it, so there is nothing to find out first. It leaves when a lesson on it has ended.
+- **What they take out stays out until they put it back**, one idea or a whole chapter. The second tap says how
+  many marks go with it. "You took out" on the plan page lists it all.
+- **Not inside a lesson:** the idea there is already being taught.
+- **V never says it changed the plan.** It is told that only the student's tap can.
 
 ### Stage 7: Physics and Chemistry
 - The same short steps for MHT-CET Physics and Chemistry, by the same method: written, solved blind twice,

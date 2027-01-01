@@ -4,7 +4,7 @@ import BlockText from "@/components/math/BlockText";
 import BackToDashboard from "@/app/dashboard/BackToDashboard";
 import { getSessionSuperadmin } from "@/lib/auth";
 import type { IdeaState } from "@/lib/plus/ideas";
-import { worth } from "@/lib/plus/pick";
+import { openCards } from "@/lib/plus/pick";
 import { loadEvents, loadLastLessons, loadMember, todayOf, type IdeaRow } from "@/lib/plus/query";
 import { nameOf } from "@/lib/plus/names";
 import { getBelief } from "@/lib/plus/service";
@@ -50,12 +50,13 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
   const signed = paths.length > 0 ? ((await admin.storage.from(PHOTO_BUCKET).createSignedUrls(paths, 3600)).data ?? []) : [];
   const photoOf = new Map(signed.map((x) => [x.path, x.signedUrl ?? undefined]));
   const met = rows.filter((r) => r.reading.state !== "unseen");
+  const chosen = rows.filter((r) => r.card.choice).sort((a, b) => Date.parse(b.card.choiceAt!) - Date.parse(a.card.choiceAt!));
   // A lesson can teach an idea outside the exam's own list, so its ideas are named too.
-  const named = new Set([...met.map((r) => r.idea), ...lessons.flatMap((l) => [l.idea, ...(l.gap ? [l.gap] : []), ...l.checks.map((c) => c.idea)])]);
+  const named = new Set([...[...met, ...chosen].map((r) => r.idea), ...lessons.flatMap((l) => [l.idea, ...(l.gap ? [l.gap] : []), ...l.checks.map((c) => c.idea)])]);
   const names = new Map(await Promise.all([...named].map(async (idea) => [idea, await nameOf(rows.find((r) => r.idea === idea) ?? { idea, name: null })] as const)));
   const label = (idea: string) => names.get(idea) ?? idea;
   const today = todayOf(rows, now);
-  const next = [...rows].sort((a, b) => worth(b.card) - worth(a.card)).slice(0, 10);
+  const next = openCards(rows.map((r) => r.card), now).slice(0, 10).map((c) => rows.find((r) => r.card === c)!);
   const nextNames = await Promise.all(next.map((r) => nameOf(r)));
   const chapters = new Map<string, IdeaRow[]>();
   for (const r of met) chapters.set(`${r.subject} · ${r.chapter}`, [...(chapters.get(`${r.subject} · ${r.chapter}`) ?? []), r]);
@@ -118,7 +119,7 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
         <section className="space-y-2">
           <h2 className="text-base font-semibold">What it would take up next</h2>
           <p className="text-sm text-muted-foreground">
-            Marks in a paper, times the chance of losing them, times the chance one lesson fixes it, for each minute it takes. Today: {today.idea ? await nameOf(today.idea) : "nothing"}.
+            Marks in a paper, times the chance of losing them, times the chance one lesson fixes it, for each minute it takes. What they put in themselves comes first. Today: {today.idea ? await nameOf(today.idea) : "nothing"}.
           </p>
           <ol className="divide-y rounded-2xl border bg-card px-4 text-sm">
             {next.map((r, i) => (
@@ -131,6 +132,22 @@ export default async function PlusBeliefPage(props: { params: Promise<{ userId: 
             ))}
           </ol>
         </section>
+
+        {chosen.length > 0 && (
+          <section className="space-y-2">
+            <h2 className="text-base font-semibold">What they changed in the plan</h2>
+            <ul className="divide-y rounded-2xl border bg-card px-4 text-sm">
+              {chosen.map((r) => (
+                <li key={r.idea} className="py-2.5">
+                  <span className="font-medium">{label(r.idea)}</span>{" "}
+                  <span className="text-muted-foreground">
+                    {r.chapter}. {r.card.choice === "in" ? "Put in" : "Taken out"} {when(r.card.choiceAt!)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="space-y-2">
           <h2 className="text-base font-semibold">Last lessons</h2>
