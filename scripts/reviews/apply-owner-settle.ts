@@ -30,6 +30,11 @@
  * must bring new `steps` when it has a set, or the set would silently go stale.
  * `retag` moves a question to another topic of its chapter with its notes tag.
  *
+ * Any change to what the question says (text, options, key, number, figure) is
+ * refused unless `source` says what the original prints, where, and whose slip
+ * it was (scripts/lib/settleSource.ts). `questionNumber` corrects the printed
+ * number alone.
+ *
  * A question with a Hindi translation must bring the same change for it
  * (`hindiSolution`, `hindiStem`), or the row is refused.
  */
@@ -37,13 +42,14 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { rowHash } from "../lib/rowHash";
+import { rowHash, storedRowHash } from "../lib/rowHash";
 import { solutionHash } from "../../src/lib/chat/boardAnswer";
 import { loadChapterMetas } from "../../src/lib/notes/chapterMetaSource";
 import { hintProblems } from "../../src/lib/questions/hintCheck";
 import { type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
 import { checkVisual, parseSolutionVisual, sentenceStarts, solutionFingerprint, stepTexts } from "../../src/lib/visuals/visual";
 import { latexToPlainText } from "../grounding/lib";
+import { type Source, sourceProblem } from "../lib/settleSource";
 import { solutionProblems } from "../lib/solutionText";
 import { stepSetProblems } from "../lib/stepSetCheck";
 import { chapterConcepts } from "../steps/lib";
@@ -65,10 +71,12 @@ type Decision = {
   hint?: string; steps?: StoredStepSet; visual?: Visual;
   /** [subtopic name, notes subtopic slug, notes concept slug]: the question now belongs to another topic of its chapter. */
   retag?: [string, string, string];
+  questionNumber?: Edit;
+  source?: Source;
 };
 type Visual = { fingerprint: string; steps: { from: number }[] };
 type Row = {
-  id: string; text: string; context: string | null; solution: string; content_hash: string; question_format: string; numeric_answer: number | null;
+  id: string; question_number: string | null; text: string; context: string | null; solution: string; content_hash: string; question_format: string; numeric_answer: number | null;
   plain_text: string | null; image_url: string | null; solution_visual: Visual | null; exam_id: string; org_id: string; chapter_id: string; hint: string | null;
   question_steps: { steps: StoredStepSet; solution_hash: string } | null; question_concept_tags: { subtopic_slug: string; concept_slug: string }[];
   options: { id: string; label: string; text: string; is_correct: boolean; image_url: string | null }[];
@@ -110,6 +118,9 @@ function moveVisual(v: Visual, before: string, after: string): { visual: Visual;
   return { visual: { ...v, steps, fingerprint: solutionFingerprint(after) }, moves };
 }
 
+/** A corrected number says nothing about the answer, so it must not be recorded as the answer worked again. */
+const numberOnly = (d: Decision) => Boolean(d.questionNumber) && !d.text && !d.stem && !d.options && !d.optionFix && !d.newKey && !d.solution;
+
 async function main() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
   const file = process.argv[2];
@@ -122,7 +133,7 @@ async function main() {
   for (let i = 0; i < decisions.length; i += 100) {
     const { data, error } = await db
       .from("questions")
-      .select("id, text, context, solution, content_hash, question_format, numeric_answer, plain_text, image_url, solution_visual, exam_id, org_id, chapter_id, hint, question_steps(steps, solution_hash), question_concept_tags(subtopic_slug, concept_slug), options(id, label, text, is_correct, image_url), question_translations(lang, text, solution)")
+      .select("id, question_number, text, context, solution, content_hash, question_format, numeric_answer, plain_text, image_url, solution_visual, exam_id, org_id, chapter_id, hint, question_steps(steps, solution_hash), question_concept_tags(subtopic_slug, concept_slug), options(id, label, text, is_correct, image_url), question_translations(lang, text, solution)")
       .in("id", decisions.slice(i, i + 100).map((d) => d.id));
     if (error) throw error;
     for (const r of data as unknown as Row[]) rows.set(r.id, r);
@@ -148,6 +159,9 @@ async function main() {
       const row = rows.get(d.id);
       if (!row) throw new Error("no such question");
       if (d.verdict === "leave" && !d.solution) continue; // already warns; nothing to write
+      const unsourced = sourceProblem(d);
+      if (unsourced) throw new Error(unsourced);
+      if (d.questionNumber && row.question_number !== d.questionNumber.from) throw new Error(`its number is "${row.question_number}", not "${d.questionNumber.from}"`);
       const opts = [...row.options].sort((a, b) => a.label.localeCompare(b.label));
       const numeric = row.question_format === "numeric";
       const toNumeric = d.format ? d.format === "numeric" : numeric;
@@ -158,7 +172,7 @@ async function main() {
       const gainsOptions = row.question_format !== "mcq" && d.format === "mcq";
       if (gainsOptions && (Object.keys(d.options ?? {}).length !== 4 || !d.newKey)) throw new Error("a format change needs the number, or four options and a key");
       const nextFormat = d.format ?? row.question_format;
-      const hashOf = (text: string, o: typeof opts, format = row.question_format) => rowHash(format, text, row.context, o);
+      const hashOf = (text: string, o: typeof opts, format: string) => rowHash(format, text, row.context, o);
 
       const optionEdits = [d.optionFix ?? []].flat();
       const text = (d.stem ?? []).reduce(once, d.text ?? row.text);
@@ -175,7 +189,7 @@ async function main() {
       if (d.solutionBefore !== undefined && row.solution !== d.solutionBefore) throw new Error("the solution changed since the review");
       let hash = row.content_hash;
       if (moved) {
-        if (!d.oldHash && hashOf(row.text, opts) !== row.content_hash) throw new Error("stored hash cannot be reproduced");
+        if (!d.oldHash && storedRowHash(row.question_format, row.text, row.context, opts) !== row.content_hash) throw new Error("stored hash cannot be reproduced");
         hash = hashOf(text, next, nextFormat);
         if (hash !== row.content_hash) {
           const { data: clash, error } = await db.from("questions").select("id").eq("exam_id", row.exam_id).eq("org_id", row.org_id).eq("content_hash", hash);
@@ -184,6 +198,7 @@ async function main() {
         }
       }
       const patch: Record<string, unknown> = {};
+      if (d.questionNumber) patch.question_number = d.questionNumber.to;
       if (text !== row.text) {
         patch.text = text;
         if (row.plain_text) patch.plain_text = latexToPlainText([row.context, text].filter(Boolean).join("\n"));
@@ -272,8 +287,10 @@ async function main() {
         d.steps && "step set rewritten",
         d.visual && "animation redrawn",
         d.retag && `topic moved to ${d.retag[0]}`,
+        d.questionNumber && `question number "${d.questionNumber.from}" -> "${d.questionNumber.to}"`,
+        d.source && `original (${d.source.file}, ${d.source.at}) prints: ${d.source.prints}; slip: ${d.source.slip}`,
       ].filter(Boolean).join("; ");
-      const verdict = oldKey !== newKey ? "key_fixed" : d.stem || d.text || d.options || d.optionFix || d.optionFigures || d.figure !== undefined ? "stem_fixed" : "solution_rewritten";
+      const verdict = oldKey !== newKey ? "key_fixed" : d.stem || d.text || d.options || d.optionFix || d.optionFigures || d.figure !== undefined || d.questionNumber ? "stem_fixed" : "solution_rewritten";
       plans.push({ d, row, patch, optionPatch, hindi, newOptions, hash, verdict, steps, note: `${what}. ${d.proof ?? d.left ?? "Doubt settled: a note added or the working made clear."} Owner: settle all, 2027-01-01.` });
       if (verdict !== "solution_rewritten") console.log(`${d.id.slice(0, 8)} ${verdict}: ${what}`);
     } catch (e) {
@@ -335,7 +352,7 @@ async function main() {
       }
     }
     const { error: rErr } = await db.from("question_reviews").insert({
-      question_id: row.id, reviewed_content_hash: hash, method: verdict === "solution_rewritten" ? "solution_audit" : "blind_rederivation",
+      question_id: row.id, reviewed_content_hash: hash, method: verdict === "solution_rewritten" ? "solution_audit" : numberOnly(d) ? "structural_probe" : "blind_rederivation",
       verdict, run_label: RUN, derived_model: "claude-opus-5-6", source: "live", note,
     });
     if (rErr) throw new Error(`${row.id}: review not written: ${rErr.message}`);

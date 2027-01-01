@@ -52,7 +52,13 @@ export const SOURCE_ROOT =
   "C:\\Vilas\\LWS_Pune\\NDA_Subjects_Content\\Subjects\\Maths\\State_Board\\Question_Paper";
 /** The chapterwise compilation (the ingestion source). */
 export const COMPILATION = join(SOURCE_ROOT, "Chapterwise_PYQs");
-/** Raw board papers — a REPAIR source only. 2022 + 2023 have text layers; the
+/** Before changing a live row, open the printed paper: the compilation mis-copies it
+ *  (numbers, signs, options). Local copies, 2027-01-01: Maths
+ *  C:/Vilas/PYQVault/PYQs/MH_State_Board/Question_Paper (2015-2025), Chemistry
+ *  C:/Vilas/LWS_Pune/NDA_Subjects_Content/Subjects/Chem/State_Board/Question_Papers
+ *  (2014-2026). `settleSource.ts` refuses a change that does not say what it prints.
+ *
+ *  Raw board papers — a REPAIR source only. 2022 + 2023 have text layers; the
  *  other eight (2015-2020, 2024, 2025) are scanned and need render + vision. */
 export const RAW_PAPERS = SOURCE_ROOT;
 

@@ -6,26 +6,26 @@
     "pyqMonth": "March",
     "format": "mcq",
     "subtopic": "Rate of Reaction",
-    "stem": "The rate of reaction for certain reaction is expressed as: $\\(- \\frac{1}{3}\\frac{\\text{d}\\lbrack A\\rbrack}{\\text{d}t} = \\frac{1}{2}\\frac{\\text{d}\\lbrack B\\rbrack}{\\text{d}t} = \\frac{\\text{d}\\lbrack C\\rbrack}{\\text{d}t}\\)\\( The reaction is ______. \\)",
+    "stem": "The rate of reaction for certain reaction is expressed as: \\(\\frac{1}{3}\\frac{\\text{d}[\\text{A}]}{\\text{d}t} = -\\frac{1}{2}\\frac{\\text{d}[\\text{B}]}{\\text{d}t} = -\\frac{\\text{d}[\\text{C}]}{\\text{d}t}\\). The reaction is ______.",
     "options": [
       {
         "label": "A",
-        "text": "\\(\\)3A + 2B \\rightarrow C"
+        "text": "\\(\\text{3A} \\rightarrow \\text{2B} + \\text{C}\\)"
       },
       {
         "label": "B",
-        "text": "\\(\\)2B \\rightarrow 3A + C"
+        "text": "\\(\\text{2B} \\rightarrow \\text{3A} + \\text{C}\\)"
       },
       {
         "label": "C",
-        "text": "\\(\\)2B + C \\rightarrow 3A"
+        "text": "\\(\\text{2B} + \\text{C} \\rightarrow \\text{3A}\\)"
       },
       {
         "label": "D",
-        "text": "\\(\\)3A + 2B \\rightarrow C$"
+        "text": "\\(\\text{3A} + \\text{2B} \\rightarrow \\text{C}\\)"
       }
     ],
-    "solution": "The rate of a reaction is written by dividing the rate of change of concentration of each species by its stoichiometric coefficient, with a minus sign on a reactant, whose concentration falls with time, and a plus sign on a product, whose concentration rises.\n\nReading the given expression term by term:\n\n\\(-\\dfrac{1}{3}\\dfrac{d[\\mathrm{A}]}{dt}\\) carries a minus sign and the coefficient \\(3\\), so A is a reactant with coefficient \\(3\\).\n\n\\(+\\dfrac{1}{2}\\dfrac{d[\\mathrm{B}]}{dt}\\) carries a plus sign and the coefficient \\(2\\), so B is a product with coefficient \\(2\\).\n\n\\(+\\dfrac{d[\\mathrm{C}]}{dt}\\) carries a plus sign and the coefficient \\(1\\), so C is a product with coefficient \\(1\\).\n\n\\(\\therefore\\) the reaction is \\(\\mathrm{3A \\longrightarrow 2B + C}\\)\n\nNone of the four printed alternatives is \\(\\mathrm{3A \\longrightarrow 2B + C}\\). Each of them would require a different set of signs in the given expression: \\(\\mathrm{3A + 2B \\longrightarrow C}\\) needs a minus sign on the B term as well as on the A term; \\(\\mathrm{2B \\longrightarrow 3A + C}\\) needs the minus sign on the B term and a plus sign on the A term; and \\(\\mathrm{2B + C \\longrightarrow 3A}\\) needs minus signs on the B and the C terms together with a plus sign on the A term. As printed, the question has no correct answer among its alternatives.",
+    "solution": "The rate of a reaction is the rate of change of concentration of a species divided by its stoichiometric coefficient. A reactant carries a minus sign, because its concentration falls with time. A product carries a plus sign, because its concentration rises.\n\nReading the given expression term by term:\n\n\\(+\\dfrac{1}{3}\\dfrac{d[\\mathrm{A}]}{dt}\\) has a plus sign and the coefficient \\(3\\), so A is a product with coefficient \\(3\\).\n\n\\(-\\dfrac{1}{2}\\dfrac{d[\\mathrm{B}]}{dt}\\) has a minus sign and the coefficient \\(2\\), so B is a reactant with coefficient \\(2\\).\n\n\\(-\\dfrac{d[\\mathrm{C}]}{dt}\\) has a minus sign and the coefficient \\(1\\), so C is a reactant with coefficient \\(1\\).\n\n\\(\\therefore\\) the reaction is \\(\\mathrm{2B + C \\longrightarrow 3A}\\)",
     "difficulty": "MODERATE"
   },
   {
@@ -92,7 +92,7 @@
   },
   {
     "ref": "chemical-kinetics-12-pyq#9",
-    "questionNumber": "Q.2.ii",
+    "questionNumber": "Q.3.ii",
     "pyqYear": 2016,
     "pyqMonth": "March",
     "format": "subjective",
@@ -322,7 +322,7 @@
   },
   {
     "ref": "chemical-kinetics-12-pyq#24",
-    "questionNumber": "Q.4.iv",
+    "questionNumber": "Q.3.iv",
     "pyqYear": 2017,
     "pyqMonth": "March",
     "format": "subjective",
