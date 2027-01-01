@@ -8,7 +8,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
 import { ArrowRight, BookOpen, CalendarCheck, Camera, Check, CircleHelp, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
-import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
+import { TEACH_ANY_CHAPTER, answersTeachPick, teachChapterMessage } from "@/lib/chat/teachChapter";
 import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
   carriedLesson,
@@ -1906,6 +1906,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     if (working) sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "typed", questionId: working.questionId });
     // Explain on a step replies to its explanation (opts.replyTo); a new session drops it, as the server would.
     const replyTo = fresh ? null : (opts.replyTo ?? (override === undefined ? replyingTo : null));
+    // A chapter typed under "Which one?": V never saw that question, so it is told.
+    const picksChapter = override === undefined && !replyTo && !working && answersTeachPick(turns);
     // An Ask V tap shows its question above the message (owner, 2026-10-23).
     const askedCard = about && !opts.hideAsked ? askedCardOf(about, pathname) : null;
     if (opts.said) {
@@ -1944,6 +1946,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           ...(replyTo?.step ? { replyStep: replyTo.step } : {}),
           ...(opts.photoId ? { photoId: opts.photoId } : {}),
           ...(screen && !question && !working ? { screen } : {}),
+          ...(picksChapter ? { teachPick: true } : {}),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {

@@ -74,3 +74,22 @@ export function teachChapterMessage(opts: {
     : `${head}.`;
   return msg.length > MAX ? `${msg.slice(0, MAX - 1)}…` : msg;
 }
+
+/**
+ * Whether a typed message is the first since V's "Which one?" (2027-01-01). That
+ * question is drawn by the window and never sent, so without this V gets
+ * "MHTCET vectors" alone and answers it as a search.
+ */
+export function answersTeachPick(turns: readonly { role: "user" | "assistant"; teachPick?: readonly unknown[] }[]): boolean {
+  const from = turns.map((t) => t.role).lastIndexOf("user") + 1;
+  return turns.slice(from).some((t) => t.teachPick !== undefined);
+}
+
+/** What V is told before that message. The message itself is sent and kept as typed. */
+export function teachPickNote(): string {
+  return [
+    '[The student tapped "Teach me a chapter" and you asked "Which one?". Their message below is the answer.',
+    "If it names a chapter or topic, they want to be taught it: call chapter_overview with it, as for \"teach me <chapter>\", and do not answer with links to questions or a formula sheet.",
+    "If it says anything else, answer that as usual.]",
+  ].join("\n");
+}

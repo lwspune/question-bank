@@ -910,6 +910,28 @@ it("keeps the conversation: stores its id and page, returns the row id, and give
       expect(data).toEqual([{ message: `route-${RUN}-rep why`, reply_to_id: target }]);
     });
 
+    // 2027-01-01: a chapter typed under "Sure. Which one?" reached V as two bare words, and got links.
+    it("tells V when a typed message answers which chapter to teach, and stores the message as typed", async () => {
+      const on = { ai_enabled: true, explain_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 };
+      await setSettings(on);
+      askV.mockReset();
+      askV.mockResolvedValue({ ok: true, reply: "ok", tokensIn: 1, tokensOut: 1 });
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const send = (name: string, extra: Record<string, unknown>) => POST(post({ message: `route-${RUN}-pick ${name}`, conversationId: randomUUID(), ...extra }));
+      await send("vectors", { teachPick: true });
+      await send("plain", {});
+      await send("junk", { teachPick: "yes" });
+      await setSettings({ ...on, explain_enabled: false });
+      await send("off", { teachPick: true });
+      const sent = askV.mock.calls.map((c) => c[0].message as string);
+      expect(sent).toHaveLength(4);
+      expect(sent[0]).toContain("chapter_overview");
+      expect(sent[0].endsWith(`route-${RUN}-pick vectors`)).toBe(true);
+      for (const other of sent.slice(1)) expect(other).not.toContain("Which one?");
+      const { data } = await admin.from("chat_interactions").select("message").eq("message", `route-${RUN}-pick vectors`);
+      expect(data).toHaveLength(1);
+    });
+
     it("tells V only the step a Reply on one step is about, and stores the step (step chips, 0259)", async () => {
       await setSettings({ ai_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
       askV.mockReset();
