@@ -1,0 +1,8 @@
+[
+ {
+  "id": "a7426a42-9e16-4aa6-a567-5624cd37e369",
+  "before": "038e4ee5",
+  "solution": "**Note:** The numbers do not fit a semiconductor. Its resistance rises when it is cooled, but here the bridge balances only if it falls from \\(3\\) to \\(2.4\\ m\\Omega\\), which would make \\(\\alpha\\) positive. The paper's key, (c), takes the size from the numbers and the minus sign from the material, as below.\n\nThe arrangement is a Wheatstone bridge with \\(AB = 0.8\\ m\\Omega\\), \\(AD = 1\\ m\\Omega\\), \\(DC = 3\\ m\\Omega\\) and the semiconductor in \\(BC\\). Null deflection needs \\[\\frac{AB}{BC} = \\frac{AD}{DC}\\ \\Rightarrow\\ \\frac{0.8}{R} = \\frac{1}{3}\\ \\Rightarrow\\ R = 2.4\\ m\\Omega.\\] Cooling at \\(2^{\\circ}C/s\\) for \\(10\\text{ }s\\) lowers the temperature by \\(20^{\\circ}C\\), and the resistance changes by \\(0.6\\ m\\Omega\\) from \\(3\\ m\\Omega\\): \\[|\\alpha| = \\frac{0.6}{3 \\times 20} = 1 \\times 10^{-2}\\ ^{\\circ}C^{-1}.\\] A semiconductor has a negative coefficient, so \\(\\alpha = -1 \\times 10^{-2}\\ ^{\\circ}C^{-1}\\), option (c).",
+  "note": "Key (c) kept (owner 2027-01-01). The sign problem moved from the end to a Note at the top."
+ }
+]
