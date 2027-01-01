@@ -46,7 +46,7 @@ export const AP_SEQ_NOTE: SubtopicNote = {
         { prompt: "The 12th term from the end of \\(2,5,8,\\dots,62\\)?", answer: "\\(29\\)" },
         { prompt: "\\(d\\) when 9 means are inserted between 1 and 31?", answer: "\\(3\\)" },
       ],
-      pyqExampleId: "5719230f-d1e5-45ee-ae3f-965d64d819a5", // 2026 — d of one AP from b31, b43; the other's a1 from a18
+      pyqExampleId: "5719230f-d1e5-45ee-ae3f-965d64d819a5", // 2026 — d of one AP from b31, b43; the other's a1 from a78
       traps: [
         {
           title: "Count steps, not terms",
