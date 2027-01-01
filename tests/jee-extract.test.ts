@@ -20,7 +20,7 @@ import {
   segmentQuestions,
   dropProseHardBreaks,
 } from "../scripts/jee/lib";
-import { isCommittable } from "../scripts/jee/config";
+import { isCommittable, isNumericRow } from "../scripts/jee/config";
 import { subtopicNameFrom, parseGap } from "../scripts/jee/promote-gaps";
 import {
   normalizeMathFunctions,
@@ -559,6 +559,30 @@ describe("isCommittable — numericOverride of 0 (config.ts)", () => {
   });
   it("still commits clean MCQ rows regardless of overrides", () => {
     expect(isCommittable("ok", 1, paper({}))).toBe(true);
+  });
+});
+
+describe("isNumericRow: number question or multiple choice (config.ts)", () => {
+  const paper = (o: Record<string, unknown>) => ({ classification: {}, ...o }) as never;
+  const four = { A: "1", B: "2", C: "3", D: "4" };
+
+  it("a row the extract read as a number is one", () => {
+    expect(isNumericRow("numeric", 21, paper({}))).toBe(true);
+  });
+  it("a numericOverride makes any row one, even when it is 0", () => {
+    expect(isNumericRow("ok", 21, paper({ numericOverrides: { "21": 0 } }))).toBe(true);
+  });
+  it("four supplied options and an answer letter make it multiple choice", () => {
+    // 2021-p13 Q21: our copy lost the options NTA prints.
+    expect(
+      isNumericRow("numeric", 21, paper({ optionOverrides: { "21": four }, answerOverrides: { "21": "D" } })),
+    ).toBe(false);
+  });
+  it("options without an answer letter change nothing", () => {
+    expect(isNumericRow("numeric", 21, paper({ optionOverrides: { "21": four } }))).toBe(true);
+  });
+  it("a clean multiple choice row is not one", () => {
+    expect(isNumericRow("ok", 21, paper({}))).toBe(false);
   });
 });
 

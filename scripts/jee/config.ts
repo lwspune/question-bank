@@ -68,6 +68,19 @@ export function isCommittable(status: string, questionNumber: number, paper: Pap
   );
 }
 
+/**
+ * Whether a row is committed as a number (NAT) question. A numericOverride says
+ * yes. Four supplied options plus an answer letter say no, whatever the extract
+ * read: a compilation can lose the options the real paper prints (2021-p13 Q21).
+ */
+export function isNumericRow(status: string, questionNumber: number, paper: PaperData): boolean {
+  const k = String(questionNumber);
+  if (paper.numericOverrides?.[k] !== undefined) return true;
+  const o = paper.optionOverrides?.[k];
+  const suppliedMcq = !!(o?.A && o.B && o.C && o.D) && paper.answerOverrides?.[k] !== undefined;
+  return status === "numeric" && !suppliedMcq;
+}
+
 const OUT = join(__dirname, "out");
 const PAPERS = join(__dirname, "papers");
 

@@ -907,7 +907,7 @@
     "105": "Both diodes are forward biased. Take the usual drops, \\(0.3\\ V\\) for germanium and \\(0.7\\ V\\) for silicon: \\(1\\ V\\) together. The current is \\[i = \\frac{15 - 1}{1.5 + 2.5}\\ mA = \\frac{14}{4} = 3.5\\ mA,\\] and the load voltage is \\(V_{L} = 3.5\\ mA \\times 2.5\\ k\\Omega = 8.75\\ V\\). Hence option (a).",
     "106": "Monoatomic \\(f_{1} = 3\\), diatomic \\(f_{2} = 5\\). The mixture behaves like a gas with the mole-weighted mean: \\[f = \\frac{3 \\times 3 + 2 \\times 5}{3 + 2} = \\frac{19}{5}.\\] Then \\(\\gamma = 1 + \\frac{2}{f} = 1 + \\frac{10}{19} = \\frac{29}{19} \\approx 1.52\\). Hence option (c).",
     "109": "Gauss's law of magnetostatics says the net magnetic flux through a closed surface is zero, \\(\\oint \\overrightarrow{B}\\cdot\\overrightarrow{da} = 0\\): A-II. Faraday's law relates the EMF round a loop to the rate of change of flux: B-III. Ampere's law is \\(\\oint \\overrightarrow{B}\\cdot\\overrightarrow{dl} = \\mu_{0}I\\): C-IV. Gauss's law of electrostatics is \\(\\oint \\overrightarrow{E}\\cdot\\overrightarrow{da} = \\frac{1}{\\varepsilon_{0}}\\int\\rho\\,dV\\): D-I. Hence option (d).",
-    "110": "Both projectiles start from the same point on the tower. Equal ranges in equal times need equal horizontal components of velocity. Equal times of flight from the same height need equal vertical components too, because the time to fall \\(400\\ m\\) fixes the vertical component uniquely: \\(-400 = u_{y}T - \\frac{1}{2}gT^{2}\\). The two velocities would then be identical, which is impossible for two different directions (\\(45^{\\circ}\\) and \\(60^{\\circ}\\) with the vertical). No ratio of speeds meets both conditions, so none of the listed ratios is correct: option (d).",
+    "110": "**Note:** No two such projectiles can have both the same range and the same time of flight, and NTA dropped this question. Option (d) is what the equal time of flight alone gives.\n\nBoth start from the same height, so the same time of flight \\(T\\) needs the same vertical component, from \\(-400 = u_yT - \\dfrac{1}{2}gT^2\\). With the angles measured from the vertical, \\(v_A\\cos 45^\\circ = v_B\\cos 60^\\circ\\), so \\(v_A : v_B = \\dfrac{1}{2} : \\dfrac{1}{\\sqrt2} = 1 : \\sqrt2\\), option (d).\n\nThe same range in the same time also needs the same horizontal component, \\(v_A\\sin 45^\\circ = v_B\\sin 60^\\circ\\), which gives a different ratio. So both conditions cannot hold together.",
     "119": "For a point source the intensity falls as \\(\\frac{1}{r^{2}}\\). The intensity cannot be meant at the origin itself (it is infinite at the source); the answer reads \\(16 \\times 10^{-8}\\ W\\,m^{-2}\\) as the intensity at \\(1\\ m\\). Then \\[I(2\\ m) = \\frac{16 \\times 10^{-8}}{2^{2}} = 4 \\times 10^{-8}\\ W\\,m^{-2},\\qquad I(4\\ m) = \\frac{16 \\times 10^{-8}}{4^{2}} = 1 \\times 10^{-8}\\ W\\,m^{-2}.\\] The difference is \\(3 \\times 10^{-8}\\ W\\,m^{-2}\\), so the answer is 3.",
     "121": "Differential extraction separates a compound from an aqueous solution by shaking with an immiscible organic solvent in which the compound is far more soluble, so it is governed purely by the relative solubility in two different solvents. Sublimation exploits the ability to pass directly from solid to vapour, distillation exploits differences in boiling point, and column chromatography exploits differential adsorption on a stationary phase. Hence the answer is option (D).",
     "122": "Phenol treated with chloroform and aqueous sodium hydroxide at 340 K undergoes the Reimer-Tiemann reaction. Hydroxide deprotonates \\(CHCl_{3}\\) to give dichlorocarbene \\(:CCl_{2}\\), which attacks the electron-rich ortho position of the phenoxide ion; hydrolysis of the resulting benzal chloride gives the \\(-CHO\\) group, producing salicylaldehyde. The reagent pair is therefore \\(HCCl_{3}\\) and \\(NaOH\\), option (D); \\(CO_{2}/NaOH\\) would instead give salicylic acid by the Kolbe reaction.",
@@ -946,7 +946,8 @@
     "171": "The tangent at \\((x,y)\\) has slope \\(m=Y'(x)\\) and cuts the axes at \\(x-\\frac{y}{m}\\) and \\(y-mx\\). The area it encloses is \\(-\\frac{(y-mx)^2}{2m}\\). Setting this equal to \\(-\\frac{y^2}{2m}+1\\): \\(y^2-2mxy+m^2x^2=y^2-2m\\), so \\(2xy-mx^2=2\\) and \\(Y'-\\frac{2}{x}Y=-\\frac{2}{x^2}\\). With integrating factor \\(\\frac1{x^2}\\): \\(\\frac{Y}{x^2}=\\frac{2}{3x^3}+C\\). \\(Y(1)=1\\) gives \\(C=\\frac13\\), so \\(Y=\\frac{2}{3x}+\\frac{x^2}{3}\\) and \\(Y(2)=\\frac13+\\frac43=\\frac53\\). Hence \\(12Y(2)=20\\).",
     "176": "Let \\(a,b,c\\) be the numbers chosen from A, B, C, with \\(a+b+c=15\\), \\(4\\le a\\le8\\), \\(4\\le b,c\\le6\\). \\(a=7\\): \\((4,4)\\): \\(\\binom87\\binom64^2=1800\\). \\(a=6\\): \\((4,5),(5,4)\\): \\(2\\binom86\\binom64\\binom65=5040\\). \\(a=5\\): \\((4,6),(6,4),(5,5)\\): \\(\\binom85(15+15+36)=3696\\). \\(a=4\\): \\((5,6),(6,5)\\): \\(\\binom84\\cdot12=840\\). Total \\(=11376\\).",
     "179": "The line \\(x=2y-4\\) touches the parabola \\(x=(y-2)^2+1\\): substituting gives \\((y-3)^2=0\\), so they touch at \\((2,3)\\). The parabola meets the \\(x\\)-axis at \\((5,0)\\) and the line meets the \\(y\\)-axis at \\((0,2)\\). Area \\(=\\int_0^3\\big((y-2)^2+1\\big)dy\\) minus the triangle between the line and the \\(y\\)-axis for \\(2\\le y\\le3\\), \\(=6-\\frac12\\cdot1\\cdot2=5\\).",
-    "180": "\\(N=\\sum f_i=22\\) and \\(\\sum f_ix_i=0+2+15+12+60+36+51=176\\), so \\(\\bar x=8\\). \\(\\sum f_ix_i^2=0+2+75+72+600+432+867=2048\\). Variance \\(=\\frac{2048}{22}-8^2=\\frac{1024}{11}-64=\\frac{320}{11}\\approx29.09\\). The exact value is not an integer; the accepted answer is the nearest integer, 29."
+    "180": "\\(N=\\sum f_i=22\\) and \\(\\sum f_ix_i=0+2+15+12+60+36+51=176\\), so \\(\\bar x=8\\). \\(\\sum f_ix_i^2=0+2+75+72+600+432+867=2048\\). Variance \\(=\\frac{2048}{22}-8^2=\\frac{1024}{11}-64=\\frac{320}{11}\\approx29.09\\). The exact value is not an integer; the accepted answer is the nearest integer, 29.",
+    "167": "**Note:** No such numbers exist, so NTA dropped this question. The answer shown, 8, is the one NTA's first key gave.\n\nThe four terms are \\(\\ ^{n}C_{r},\\ ^{n}C_{r + 1},\\ ^{n}C_{r + 2},\\ ^{n}C_{r + 3}\\). Adding them in pairs gives\n\\[\\ ^{n + 1}C_{r + 1} = (2 - p) + p = 2, \\qquad \\ ^{n + 1}C_{r + 3} = (2 - \\alpha) + \\alpha = 2.\\]\nA binomial coefficient equals 2 only in \\(\\ ^{2}C_{1}\\), so both cannot hold.\n\nIf all four coefficients are taken as 1, so that \\(p = \\alpha = 1\\), the expression becomes \\(1 - 1 + 6 + 2 = 8\\), option (c)."
   },
   "stemOverrides": {
     "1": "Match List-I with List-II.\n\n| List-I | List-II |\n|---|---|\n| A. Coefficient of viscosity | I. \\(\\left[ML^{2}\\,T^{-2}\\right]\\) |\n| B. Surface Tension | II. \\(\\left[ML^{2}\\,T^{-1}\\right]\\) |\n| C. Angular momentum | III. \\(\\left[ML^{-1}\\,T^{-1}\\right]\\) |\n| D. Rotational kinetic energy | IV. \\(\\left[ML^{0}\\,T^{-2}\\right]\\) |\n\nChoose the correct answer from the options given below:",
@@ -1042,6 +1043,18 @@
     "165": {
       "C": "\\(xf'(x) + f(x) = 2024\\)",
       "D": "\\(xf'(x) - 2023f(x) = 0\\)"
+    },
+    "110": {
+      "A": "\\(1:\\sqrt{3}\\)",
+      "B": "\\(\\sqrt{2}:1\\)",
+      "C": "\\(1:2\\)",
+      "D": "\\(1:\\sqrt{2}\\)"
+    },
+    "167": {
+      "A": "4",
+      "B": "10",
+      "C": "8",
+      "D": "6"
     }
   },
   "answerOverrides": {
@@ -1085,7 +1098,8 @@
     "137": "B",
     "138": "A",
     "139": "C",
-    "140": "B"
+    "140": "B",
+    "167": "C"
   },
   "skip": [
     56

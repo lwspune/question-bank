@@ -288,7 +288,9 @@
     "36": "Spin only magnetic moment of \\(Fe^{2 +}\\) with weak field ligand is:",
     "37": "1-Allyl-4-bromobenzene is treated with benzoic anhydride and the reagents (i) HBr, (ii) \\(CaF_2\\). The product A is:",
     "49": "The sum of all the local minimum values of the twice differentiable function \\(f:R \\rightarrow R\\) defined by \\(f(x) = x^{3} - 3x^{2} - \\frac{3f''(2)}{2}x + f''(1)\\) is :",
-    "58": "In a triangle \\(ABC\\), if \\(|\\overrightarrow{BC}| = 3,|\\overrightarrow{CA}| = 5\\) and \\(|\\overrightarrow{BA}| = 7\\), then the projection of the vector \\(\\overrightarrow{BA}\\) on \\(\\overrightarrow{BC}\\) is equal to"
+    "58": "In a triangle \\(ABC\\), if \\(|\\overrightarrow{BC}| = 3,|\\overrightarrow{CA}| = 5\\) and \\(|\\overrightarrow{BA}| = 7\\), then the projection of the vector \\(\\overrightarrow{BA}\\) on \\(\\overrightarrow{BC}\\) is equal to",
+    "6": "Consider a binary star system of star A and star B with masses \\(m_{A}\\) and \\(m_{B}\\) revolving in circular orbits of radii \\(r_{A}\\) and \\(r_{B}\\), respectively. If \\(T_{A}\\) and \\(T_{B}\\) are the time periods of star A and star B, respectively, then:",
+    "26": "Bakelite is a cross-linked polymer of formaldehyde and:"
   },
   "notes": {
     "18": "Source solution had a trailing-backslash KaTeX break; replaced with an authored solution.",
@@ -301,7 +303,7 @@
     "3": "With constant power, \\(Fv = P\\), so \\(mv\\frac{dv}{dt} = P\\). Starting from rest, \\(\\int_{0}^{v} v\\,dv = \\frac{P}{m}\\int_{0}^{t} dt\\) gives \\(v = \\sqrt{\\frac{2P}{m}}\\,t^{1/2}\\). Then \\(\\frac{dx}{dt} = \\sqrt{\\frac{2P}{m}}\\,t^{1/2}\\), and with \\(x = 0\\) at \\(t = 0\\), \\[x = \\sqrt{\\frac{2P}{m}}\\cdot\\frac{2}{3}\\,t^{3/2} \\propto t^{3/2}.\\] Hence option (b).",
     "4": "As printed the data cannot happen: light of wavelength \\(2\\lambda\\) carries less energy per photon, so its stopping potential must be smaller, not three times larger. Solving the printed equations, \\(eV_{0} = \\frac{hc}{\\lambda} - \\phi\\) and \\(3eV_{0} = \\frac{hc}{2\\lambda} - \\phi\\): multiply the first by 3 and equate, \\(\\frac{3hc}{\\lambda} - 3\\phi = \\frac{hc}{2\\lambda} - \\phi\\), so \\(\\phi = \\frac{5hc}{4\\lambda}\\) and \\(\\lambda_{0} = \\frac{hc}{\\phi} = \\frac{4\\lambda}{5}\\), option (b), the official answer. But then \\(\\lambda\\) is longer than the threshold wavelength and could not eject electrons at all. (With the two potentials swapped, \\(3V_{0}\\) at \\(\\lambda\\) and \\(V_{0}\\) at \\(2\\lambda\\), the threshold is \\(4\\lambda\\).)",
     "5": "For an isothermal process \\(W = P_{1}V_{1}\\ln\\frac{V_{2}}{V_{1}}\\). From the graph \\(P_{1}V_{1} = 400 \\times 2 = 800\\ J\\) and \\(\\frac{V_{2}}{V_{1}} = 2\\): \\[W = 800\\ln 2 \\approx 800 \\times 0.7 = 560\\ J.\\] Hence option (c), the official key. (Exactly, \\(800\\ln 2 = 554.5\\ J\\). And the printed \\(T = 300\\ K\\), \\(n = 1\\) would give \\(nRT = 2494\\ J\\), not \\(800\\ J\\); the answer uses the graph's \\(P\\) and \\(V\\).)",
-    "6": "Both stars turn about their centre of mass with the same angular speed \\(\\omega\\), separated by \\(r_{1} + r_{2}\\). For star 1: \\(\\frac{Gm_{1}m_{2}}{\\left(r_{1} + r_{2}\\right)^{2}} = m_{1}\\omega^{2}r_{1}\\). The centre of mass gives \\(m_{1}r_{1} = m_{2}r_{2}\\), so \\(r_{1} = \\frac{m_{2}\\left(r_{1} + r_{2}\\right)}{m_{1} + m_{2}}\\). Substituting, \\[\\omega^{2} = \\frac{G\\left(m_{1} + m_{2}\\right)}{\\left(r_{1} + r_{2}\\right)^{3}},\\qquad T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi\\left(r_{1} + r_{2}\\right)^{3/2}}{\\sqrt{G\\left(m_{1} + m_{2}\\right)}}.\\] Option (c). As printed, option (a) \\(2\\pi\\sqrt{\\frac{\\left(r_{1} + r_{2}\\right)^{3}}{G\\left(m_{1} + m_{2}\\right)}}\\) is the same expression, so (a) is equally correct; the key follows the booklet.",
+    "6": "The two stars pull each other with equal and opposite forces, and both turn about their common centre of mass. The centre of mass stays on the line joining them, so the stars are always on opposite sides of it.\n\nFor this to hold at every moment, both must turn through the same angle in the same time. So they have the same angular speed \\(\\omega\\), and \\(T = \\dfrac{2\\pi}{\\omega}\\) is the same for both, whatever their masses and radii: \\(T_{A} = T_{B}\\), option (a).\n\nKepler's rule \\(T^2 \\propto r^3\\) in option (c) is for bodies moving around the same fixed centre of force, which is not the case here.",
     "10": "Let the path length be \\(L\\). Walking on the stationary escalator takes \\(t_{1}\\), so the boy's walking speed is \\(\\frac{L}{t_{1}}\\). Standing on the moving escalator takes \\(t_{2}\\), so the escalator's speed is \\(\\frac{L}{t_{2}}\\). Walking on the moving escalator, the speeds add: \\[v = L\\left(\\frac{1}{t_{1}} + \\frac{1}{t_{2}}\\right).\\] The time is \\(\\frac{L}{v} = \\frac{t_{1}t_{2}}{t_{1} + t_{2}}\\), option (d).",
     "15": "An electron of de Broglie wavelength \\(\\lambda\\) has momentum \\(p = \\frac{h}{\\lambda}\\) and kinetic energy \\(K = \\frac{p^{2}}{2m} = \\frac{h^{2}}{2m\\lambda^{2}}\\). The cut-off wavelength \\(\\lambda_{0}\\) is produced when all of this energy goes into one photon: \\[\\frac{hc}{\\lambda_{0}} = \\frac{h^{2}}{2m\\lambda^{2}}\\ \\Rightarrow\\ \\lambda_{0} = \\frac{2mc\\lambda^{2}}{h}.\\] Hence option (a).",
     "18": "The relation \\(\\tan\\delta' = \\frac{\\tan\\delta}{\\cos\\alpha}\\) uses the angle \\(\\alpha\\) between the plane of the dip circle and the magnetic meridian: only \\(B_{H}\\cos\\alpha\\) lies in that plane, while \\(B_{V}\\) is unchanged. The question says \"geographical\" meridian; the options assume the two meridians coincide (zero declination). With \\(\\alpha = 30^{\\circ}\\) and \\(\\delta' = 45^{\\circ}\\), \\[\\tan\\delta = \\tan 45^{\\circ}\\cos 30^{\\circ} = \\frac{\\sqrt{3}}{2},\\] so \\(\\delta = \\tan^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right)\\). Hence option (a).",
@@ -337,6 +339,25 @@
     "55": "Let \\(P=(p,4p^2+1)\\); foot on \\(y=x\\) is \\(Q=\\left(\\tfrac{p+4p^2+1}{2},\\tfrac{p+4p^2+1}{2}\\right)\\). Midpoint \\((x,y)\\) gives \\(3x-y=2p\\) and \\(x-3y=-8p^2-2\\). Eliminating \\(p\\): \\(2(3x-y)^2 + (x-3y) + 2 = 0.\\)",
     "56": "\\(\\begin{vmatrix}3&-1&4\\\\1&2&-3\\\\6&5&k\\end{vmatrix}=7k+35=0\\) gives \\(k=-5\\). Check consistency: the third equation is \\((\\text{eq }1)+3(\\text{eq }2)\\), since \\((3+3,\\ -1+6,\\ 4-9)=(6,5,-5)\\) and \\(3-6=-3\\). So \\(k=-5\\) gives infinitely many solutions.",
     "57": "The \\(n\\)-th term is \\(\\log_{9^{1/(n+1)}}X = (n+1)\\log_9 X\\). The first 21 terms have coefficients \\(2,3,\\dots,22\\), summing to \\(252\\). So \\(252\\log_9 X = 504 \\Rightarrow \\log_9 X = 2 \\Rightarrow X = 81.\\)",
-    "58": "With \\(a=BC=3,\\ b=CA=5,\\ c=BA=7\\): \\(\\cos B = \\frac{a^2+c^2-b^2}{2ac} = \\frac{9+49-25}{42} = \\frac{11}{14}\\). Projection of \\(\\overrightarrow{BA}\\) on \\(\\overrightarrow{BC}\\) \\(= |BA|\\cos B = 7\\cdot\\frac{11}{14} = \\frac{11}{2}.\\)"
+    "58": "With \\(a=BC=3,\\ b=CA=5,\\ c=BA=7\\): \\(\\cos B = \\frac{a^2+c^2-b^2}{2ac} = \\frac{9+49-25}{42} = \\frac{11}{14}\\). Projection of \\(\\overrightarrow{BA}\\) on \\(\\overrightarrow{BC}\\) \\(= |BA|\\cos B = 7\\cdot\\frac{11}{14} = \\frac{11}{2}.\\)",
+    "26": "Phenol and formaldehyde first give novolac, a linear polymer in which the rings are joined by \\(\\mathrm{-CH_2-}\\) groups. Heating novolac with more formaldehyde joins the chains to each other, and the cross-linked solid formed is bakelite. So the answer is option (d), novolac.\n\nPHBV and dacron are polyesters, and Buna-S is a rubber made from butadiene and styrene."
+  },
+  "optionOverrides": {
+    "6": {
+      "A": "\\(T_{A} = T_{B}\\)",
+      "B": "\\(T_{A} > T_{B}\\) (if \\(r_{A} > r_{B}\\))",
+      "C": "\\(\\frac{T_{A}}{T_{B}} = \\left( \\frac{r_{A}}{r_{B}} \\right)^{\\frac{3}{2}}\\)",
+      "D": "\\(T_{A} > T_{B}\\) (if \\(m_{A} > m_{B}\\))"
+    },
+    "26": {
+      "A": "PHBV",
+      "B": "Dacron",
+      "C": "Buna-S",
+      "D": "Novolac"
+    }
+  },
+  "answerOverrides": {
+    "6": "A",
+    "26": "D"
   }
 }

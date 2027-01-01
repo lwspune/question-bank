@@ -784,7 +784,8 @@
     "139": "Expand: \\(\\cos2x=1-2x^2+\\frac23x^4-\\cdots\\) and \\(a\\cos4x=a\\left(1-8x^2+\\frac{32}{3}x^4-\\cdots\\right)\\). The numerator is \\((1+a-b)-(2+8a)x^2+\\left(\\frac23+\\frac{32a}{3}\\right)x^4+\\cdots\\). A finite limit over \\(x^4\\) needs \\(1+a-b=0\\) and \\(2+8a=0\\), so \\(a=-\\frac14\\) and \\(b=\\frac34\\). Hence \\(a+b=\\frac12\\).",
     "141": "The figure has rows of 3, 2 and 3 boxes. Placing the 5 letters in 5 of the 8 boxes: \\(\\binom85\\cdot5!=6720\\). Subtract the placements that leave a row empty. Rows 1 and 3 together have 6 boxes: \\(\\binom65\\cdot5!=720\\) leave row 2 empty. Rows 2 and 3 (or rows 1 and 2) have 5 boxes: \\(5!=120\\) each. No placement leaves two rows empty. The count is \\(6720-720-120-120=5760\\).",
     "149": "Area of \\(\\triangle ABC=\\frac12|4(1+3)+2(1-9)+1(-3-9)|=\\frac12|16-16-12|=6\\). If \\(AF=k\\cdot AB\\), then \\(FD\\parallel AC\\) gives \\(AE=FD=(1-k)AC\\), so the parallelogram \\(AFDE\\) has area \\(2k(1-k)\\cdot[ABC]\\le\\frac12[ABC]\\), with equality at \\(k=\\frac12\\). Maximum area \\(=\\frac12\\cdot6=3\\).",
-    "150": "For \\((1-a)x^2+2(a-3)x+9=0\\) to have both roots positive: (i) \\(D\\ge0\\): \\(4(a-3)^2-36(1-a)=4(a^2+3a)\\ge0\\), so \\(a\\le-3\\) or \\(a\\ge0\\); (ii) product \\(\\frac{9}{1-a}>0\\), so \\(a<1\\); (iii) sum \\(\\frac{2(a-3)}{a-1}>0\\), so \\(a<1\\) or \\(a>3\\). Together \\(a\\in(-\\infty,-3]\\cup[0,1)\\), so \\(\\alpha=3,\\ \\beta=0,\\ \\gamma=1\\) and \\(2\\alpha+\\beta+\\gamma=7\\)."
+    "150": "For \\((1-a)x^2+2(a-3)x+9=0\\) to have both roots positive: (i) \\(D\\ge0\\): \\(4(a-3)^2-36(1-a)=4(a^2+3a)\\ge0\\), so \\(a\\le-3\\) or \\(a\\ge0\\); (ii) product \\(\\frac{9}{1-a}>0\\), so \\(a<1\\); (iii) sum \\(\\frac{2(a-3)}{a-1}>0\\), so \\(a<1\\) or \\(a>3\\). Together \\(a\\in(-\\infty,-3]\\cup[0,1)\\), so \\(\\alpha=3,\\ \\beta=0,\\ \\gamma=1\\) and \\(2\\alpha+\\beta+\\gamma=7\\).",
+    "74": "**Note:** The paper's key, 4949, counts only the 18 progressions with a whole number ratio. With fractional ratios, such as 4, 6, 9, there are 28, which gives 2477.\n\n\\(\\ 1 \\leq a < ar < {ar}^{2} \\leq 40\\)\n(If \\(r \\in N\\) )\nIf \\(r = 2\\) \\[\\begin{matrix} & 1 \\leq a < 2a < 4a \\leq 40 \\\\ & a \\in \\{ 1,\\ldots\\ldots,10\\} \\end{matrix}\\] If \\(r = 3\\) \\[\\begin{matrix} & 1 \\leq a < 3a < 9a \\leq 40 \\\\ & a \\in \\{ 1,2,3,4\\} \\end{matrix}\\] If \\(r = 4\\) \\[\\begin{matrix} & 1 \\leq a < 4a < 16a \\leq 40 \\\\ & a \\in \\{ 1,2\\} \\end{matrix}\\] If \\(r = 5\\) \\[\\begin{matrix} & 1 \\leq a < 5a < 25a \\leq 40 \\\\ & a \\in \\{ 1\\} \\end{matrix}\\] If \\(r = 6\\) \\[\\begin{matrix} & 1 \\leq a < 6a < 36a \\leq 40 \\\\ & a \\in \\{ 1\\} \\end{matrix}\\] So whole-number ratios give \\(10 + 4 + 2 + 1 + 1 = 18\\) G.P.s. The ratio can also be a fraction, \\(r \\notin N\\): \\[r = \\frac{3}{2}\\] \\[{ar}^{2} = \\frac{9a}{4};a = 4k\\] \\[\\left. \\ \\begin{matrix} (4,6,9) \\\\ (8,12,18) \\\\ (12,18,27) \\\\ (16,24,36) \\end{matrix} \\right\\} 4GP\\] \\[r = \\frac{5}{2}\\ {ar}^{2} = \\frac{25a}{4};a = 4k\\] \\[(4,10,25)\\] \\[\\text{~(1) GP~}\\] \\[r = \\frac{4}{3}\\ {ar}^{2} = \\frac{16a}{9} \\rightarrow a = 9k\\] \\[(9,12,16),(18,24,32)\\] \\[\\text{(2) GP~}\\] \\[r = \\frac{5}{3}\\ {ar}^{2} = \\frac{25a}{9};a = 9k\\] \\[(9,15,25)\\] \\[\\text{(1) GP}\\] \\[r = \\frac{5}{4}\\ {ar}^{2} = \\frac{25a}{16};a = 16k\\] \\[(16,20,25)\\] \\[\\text{(1) GP~}\\] \\[r = \\frac{6}{5}\\ {ar}^{2} = \\frac{36a}{25};a = 25k\\] \\[(25,30,36)\\] \\[\\text{(1) GP~}\\] \\[\\text{Total~} = 18 + 10 = 28\\] \\[P = \\frac{28}{\\ ^{40}C_{3}} = \\frac{28}{9880} = \\frac{7}{2470} \\Rightarrow m + n = 2477\\]"
   },
   "answerOverrides": {
     "26": "D",
@@ -860,6 +861,12 @@
     },
     "89": {
       "A": "\\(\\frac{1}{2}\\)"
+    },
+    "105": {
+      "A": "Sodium ion",
+      "B": "Sulphate ion",
+      "C": "Sulphide ion",
+      "D": "Sulphite ion"
     }
   },
   "stemOverrides": {
