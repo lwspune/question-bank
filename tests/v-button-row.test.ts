@@ -29,7 +29,7 @@ describe("slideStep: one press of the arrow", () => {
 
 describe("V's button row", () => {
   const html = renderToStaticMarkup(
-    createElement(VButtonRow, null, createElement("button", null, createElement(VRowPill, { filled: true, children: "One" }))),
+    createElement(VButtonRow, null, createElement("button", null, createElement(VRowPill, null, "One"))),
   );
   it("is one line that slides and names itself", () => {
     expect(html).toContain("overflow-x-auto");
