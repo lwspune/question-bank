@@ -72,6 +72,7 @@ import {
   replyContext,
   stepQuestionIdOf,
 } from "@/lib/chat/conversation";
+import { teachPickNote } from "@/lib/chat/teachChapter";
 import { replyParts } from "@/lib/chat/stepChips";
 import { createProgressMemo } from "@/lib/chat/progress";
 import { getOwnPerformance } from "@/lib/performance/service";
@@ -319,7 +320,7 @@ export async function POST(request: NextRequest) {
       userId = null;
     }
 
-    let raw: { message?: unknown; conversationId?: unknown; pagePath?: unknown; question?: unknown; replyTo?: unknown; replyStep?: unknown; photoId?: unknown; screen?: unknown };
+    let raw: { message?: unknown; conversationId?: unknown; pagePath?: unknown; question?: unknown; replyTo?: unknown; replyStep?: unknown; photoId?: unknown; screen?: unknown; teachPick?: unknown };
     try {
       raw = (await request.json()) as typeof raw;
     } catch {
@@ -398,6 +399,8 @@ export async function POST(request: NextRequest) {
     const askedNotes = settings.explainEnabled ? parseNotesItemRef((raw.question as { notes?: unknown } | null)?.notes) : null;
     // The question last on their screen (0400, lib/chat/onScreen), sent with a message that names none.
     const onScreen = settings.explainEnabled && settings.knowsScreen && userId && !asked && !askedNotes ? parseAskedQuestion(raw.screen) : null;
+    // A chapter typed under the window's own "Which one?" (lib/chat/teachChapter); the lesson needs explanations on.
+    const picksChapter = settings.explainEnabled && raw.teachPick === true;
     // "Show me where I went wrong" on a follow-up card (V_LEARNING_LOOP.md step 2): the question V explained before.
     const followsUpId = asked ? parseFollowsUp((raw.question as { after?: unknown } | null)?.after) : null;
 
@@ -712,7 +715,7 @@ export async function POST(request: NextRequest) {
             message,
             // A photo's text and what to do with it go before the message, like a Reply's context.
             replyTo:
-              [replyTarget ? replyContext(replyTarget, replyStep) : null, photo ? photoNote(photo.read, { notMine: photoNotMine }) : null]
+              [replyTarget ? replyContext(replyTarget, replyStep) : null, photo ? photoNote(photo.read, { notMine: photoNotMine }) : null, picksChapter && !replyTarget && !photo ? teachPickNote() : null]
                 .filter(Boolean)
                 .join("\n\n") || null,
             history,

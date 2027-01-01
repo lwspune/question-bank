@@ -5,7 +5,7 @@
  * starting from the student's waiting mistakes. Pure core: src/lib/chat/teachChapter.ts.
  */
 import { describe, it, expect } from "vitest";
-import { examOfPlace, teachChapterMessage } from "@/lib/chat/teachChapter";
+import { answersTeachPick, examOfPlace, teachChapterMessage, teachPickNote } from "@/lib/chat/teachChapter";
 import { isAskVTextDetail } from "@/lib/chat/askVEvent";
 
 describe("teachChapterMessage", () => {
@@ -47,5 +47,30 @@ describe("examOfPlace", () => {
     expect(examOfPlace("Mathematics")).toBeNull();
     expect(examOfPlace("")).toBeNull();
     expect(examOfPlace(undefined)).toBeNull();
+  });
+});
+
+// 2027-01-01 (owner's screenshot): "Teach me a chapter", then "MHTCET vectors" typed instead of a button
+// tapped. V was sent those two words alone and answered with links.
+describe("a chapter typed after \"Which one?\"", () => {
+  const pick = { role: "assistant" as const, teachPick: [{}] };
+  const user = { role: "user" as const };
+
+  it("counts only as the very next message", () => {
+    expect(answersTeachPick([user, pick])).toBe(true);
+    expect(answersTeachPick([user, pick, user, { role: "assistant" }])).toBe(false);
+    expect(answersTeachPick([user, { role: "assistant" }])).toBe(false);
+    expect(answersTeachPick([])).toBe(false);
+  });
+
+  it("still counts when V added a line of its own under it", () => {
+    expect(answersTeachPick([user, pick, { role: "assistant" }])).toBe(true);
+  });
+
+  it("the note asks for the lesson, and leaves anything else to be answered as usual", () => {
+    const note = teachPickNote();
+    expect(note).toContain("Which one?");
+    expect(note).toContain("chapter_overview");
+    expect(note).toMatch(/anything else/i);
   });
 });
