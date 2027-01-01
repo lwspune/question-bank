@@ -15,7 +15,7 @@ export const TEACH: TeachSet = {
       r`$e^2 = 1 - \frac{16}{25}$.`
     ),
     step(
-      r`$a^2$ is always the bigger number. If the bigger one sits under $y^2$, the ellipse is tall. Still put the smaller over the bigger.`,
+      r`In an ellipse, $a^2$ is always the bigger number. If the bigger one sits under $y^2$, the ellipse is tall. Still put the smaller over the bigger.`,
       r`What is $e$ of $\frac{x^2}{5} + \frac{y^2}{9} = 1$?`,
       r`$\dfrac{2}{3}$`,
       [[r`$\dfrac{2}{\sqrt{5}}$`, r`You divided by the smaller number. Use the bigger one at the bottom.`], [r`$\dfrac{4}{9}$`, r`That is $e^2$. Take the root.`]],
@@ -29,7 +29,7 @@ export const TEACH: TeachSet = {
       r`$e^2 = 1 + \frac{16}{9}$.`
     ),
     step(
-      r`If the curve is not in this shape, complete the square first, then divide so the right side is 1. For example $4x^2 + 3y^2 - 8x = 8$ becomes $\frac{(x-1)^2}{3} + \frac{y^2}{4} = 1$.`,
+      r`If the curve is not in this shape, complete the square first, then divide so the right side is 1. For example $4x^2 + 3y^2 - 8x = 8$: add 4 to both sides to get $4(x-1)^2 + 3y^2 = 12$, that is $\frac{(x-1)^2}{3} + \frac{y^2}{4} = 1$.`,
       r`What is $e$ of $9x^2 + 4y^2 - 18x = 27$?`,
       r`$\dfrac{\sqrt{5}}{3}$`,
       [[r`$\dfrac{\sqrt{5}}{2}$`, r`Put the bigger number at the bottom. Check which one is bigger.`], [r`$\dfrac{5}{9}$`, r`That is $e^2$. Take the root.`]],
@@ -58,15 +58,15 @@ export const TEACH: TeachSet = {
       r`A line meeting the x axis at $p$ and the y axis at $q$ makes a triangle of area $\frac{1}{2}|pq|$ with the axes. For a tangent $y = mx + c$, $q = c$ and $p = -\frac{c}{m}$.`,
       r`A tangent of slope $-1$ to $\frac{x^2}{16} + \frac{y^2}{9} = 1$ is $y = -x + 5$. What area does it cut off with the axes?`,
       r`$\dfrac{25}{2}$`,
-      [[r`$25$`, r`A right triangle is half of the product.`], [r`$\dfrac{5}{2}$`, r`Both cuts are 5 long. Multiply them first.`]],
+      [[r`$25$`, r`A right triangle is half of the product.`], [r`$\dfrac{5}{2}$`, r`You halved only one cut. Take half of the two cuts multiplied.`]],
       r`Find where $y = 0$ and where $x = 0$.`
     ),
     step(
-      r`Curves cross at right angles when their tangents there are perpendicular. For an ellipse and a hyperbola with centre at 0, this happens when they have the same foci.`,
+      r`Curves cross at right angles when their tangents there are perpendicular. For an ellipse and a hyperbola with centre at 0, this happens when they have the same foci. The distance from centre to focus is $\sqrt{a^2 - b^2}$ for an ellipse and $\sqrt{a^2 + b^2}$ for a hyperbola.`,
       r`Which hyperbola crosses $\frac{x^2}{25} + \frac{y^2}{9} = 1$ at right angles?`,
       r`$\frac{x^2}{9} - \frac{y^2}{7} = 1$`,
-      [[r`$\frac{x^2}{16} - \frac{y^2}{9} = 1$`, r`Its foci distance is $\sqrt{16+9}$. The ellipse has a different one.`], [r`$\frac{x^2}{25} - \frac{y^2}{9} = 1$`, r`Changing the sign moves the foci. Find each focus distance.`]],
-      r`The ellipse has $ae = \sqrt{25 - 9}$. For a hyperbola use $\sqrt{a^2 + b^2}$.`
+      [[r`$\frac{x^2}{16} - \frac{y^2}{9} = 1$`, r`Its foci are $\sqrt{16+9} = 5$ from the centre. Find that distance for the ellipse.`], [r`$\frac{x^2}{25} - \frac{y^2}{9} = 1$`, r`Changing the sign moves the foci. Find each focus distance.`]],
+      r`The ellipse gives $\sqrt{25 - 9} = 4$. So the hyperbola needs $a^2 + b^2 = 16$.`
     )
   ),
 };

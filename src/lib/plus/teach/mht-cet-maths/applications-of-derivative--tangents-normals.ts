@@ -24,7 +24,7 @@ export const TEACH: TeachSet = {
       { title: "Tangent and normal at P", points: { P: [1, 1], T: [2, 3], N: [3, 0] }, names: { T: "", N: "" }, items: [{ kind: "curve", f: "x^2", x: [-0.8, 1.9] }, { kind: "segment", from: [0.2, -0.6], to: "T", label: "tangent" }, { kind: "segment", from: "P", to: "N", label: "normal" }, { kind: "angle", at: "P", from: "N", to: "T" }] }
     ),
     step(
-      r`A slope is also $\tan$ of the angle with the positive $x$ axis. If the angle of the normal is given, first get the normal's slope, then turn to the tangent.`,
+      r`A slope is also $\tan$ of the angle with the positive $x$ axis (the inclination). If the angle of the normal is given, first get the normal's slope, then turn to the tangent.`,
       r`The normal makes $60^\circ$ with the positive $x$ axis. What is the slope of the tangent?`,
       r`$-\frac{1}{\sqrt{3}}$`,
       [[r`$\sqrt{3}$`, r`That is the slope of the normal itself.`], [r`$\frac{1}{\sqrt{3}}$`, r`The two slopes multiply to minus 1, so the sign changes.`]],
@@ -157,7 +157,7 @@ export const TEACH: TeachSet = {
       r`On $x = t^2$, $y = 2t$, which $t$ gives the point $(4, -4)$?`,
       r`$-2$`,
       [[r`2`, r`It fits $x$, but then $y$ is plus 4.`], [r`4`, r`4 is the $x$. Here $t^2 = 4$.`]],
-      r`Use $2t = -4$.`
+      r`$y = 2t$ must be minus 4. Find $t$ from that.`
     ),
     step(
       r`For $\frac{d^2y}{dx^2}$: differentiate the slope by $t$, and then divide by $\frac{dx}{dt}$ once more.`,
@@ -178,11 +178,11 @@ export const TEACH: TeachSet = {
       r`The tangent is at right angles to a slope of 2.`
     ),
     step(
-      r`Now put the derivative equal to that slope. This gives the point.`,
-      r`Where on $y = x^2$ is the normal parallel to $x + 4y = 1$?`,
-      r`$(2, 4)$`,
-      [[r`$(-\frac{1}{8}, \frac{1}{64})$`, r`There the tangent is parallel to the line, not the normal.`], [r`$(4, 16)$`, r`The slope is $2x$, so $2x = 4$.`]],
-      r`The line has slope $-\frac{1}{4}$, so the tangent slope is 4.`
+      r`Now put the derivative equal to that slope to get the point. The line may be hidden: equal intercepts on both axes, as in $x+y=5$, means slope $-1$.`,
+      r`On $y = x^2$, where does the normal make equal intercepts on the axes?`,
+      r`$(\frac{1}{2}, \frac{1}{4})$`,
+      [[r`$(-\frac{1}{2}, \frac{1}{4})$`, r`There the tangent has slope $-1$. It is the normal that has slope $-1$.`], [r`$(1, 1)$`, r`There the tangent slope is 2. You need $2x = 1$.`]],
+      r`The normal has slope $-1$, so the tangent slope is 1.`
     ),
     step(
       r`A common curve is $y = x\log x$. By the product rule its derivative is $1 + \log x$.`,
@@ -291,10 +291,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`The distance of a line $Ax+By+C = 0$ from the origin is $\dfrac{|C|}{\sqrt{A^2+B^2}}$. For normals with $\theta$ in them, use $\sin^2\theta + \cos^2\theta = 1$.`,
-      r`A normal is $x\cos\theta + y\sin\theta = 5$. How far is it from the origin?`,
-      r`5`,
-      [[r`$\dfrac{5}{\cos\theta+\sin\theta}$`, r`The bottom is the root of the sum of squares.`], [r`$5\cos\theta$`, r`Nothing with $\theta$ stays. The squares add to 1.`]],
-      r`Here $A = \cos\theta$, $B = \sin\theta$ and $C = -5$.`
+      r`A normal is $3x\cos\theta + 3y\sin\theta = 12$. How far is it from the origin?`,
+      r`4`,
+      [[r`12`, r`You did not divide by the root of the sum of squares.`], [r`$\dfrac{4}{\cos\theta+\sin\theta}$`, r`The bottom is the root of the sum of squares, not the sum.`]],
+      r`Here $A = 3\cos\theta$, $B = 3\sin\theta$ and $C = -12$.`
     )
   ),
 };

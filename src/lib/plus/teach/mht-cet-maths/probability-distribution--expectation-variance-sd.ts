@@ -8,14 +8,14 @@ export const TEACH: TeachSet = {
   "cetpd-expectation-idea": teaching(
     r`$E(X)$ is the sum of value times chance. It is the long-run average.`,
     step(
-      r`In 10 games you score 2 seven times and 12 three times. The average is $2 \times 0.7 + 12 \times 0.3 = 5$. Each value counts as often as it comes: that is $E(X)$.`,
+      r`$X$ is your score in a game: 2 in 7 games of 10, and 12 in 3. Average score: $2 \times 0.7 + 12 \times 0.3 = 5$. This average is called $E(X)$, or the mean.`,
       r`$X$ is 0 with chance 0.8, and 10 with chance 0.2. What is $E(X)$?`,
       r`2`,
       [[r`5`, r`That treats both values as equally likely.`], [r`8`, r`You gave 10 the chance that belongs to 0.`]],
       r`Work out $0 \times 0.8$ and $10 \times 0.2$, then add.`
     ),
     step(
-      r`If one chance is missing, find it first: they all add to 1. Then multiply and add.`,
+      r`$P(X = 1)$ means the chance that $X$ is 1. All the chances add to 1, so find a missing one first. Then multiply and add.`,
       r`$X$ takes 1, 2, 3. $P(X = 1) = 0.5$ and $P(X = 2) = 0.3$. What is $E(X)$?`,
       r`1.7`,
       [[r`2`, r`That is the plain middle of 1, 2, 3. The chances are not equal.`], [r`1.1`, r`You left out $X = 3$. It has a chance too.`]],
@@ -26,14 +26,14 @@ export const TEACH: TeachSet = {
       r`$E(X) = 2$. What is $E(3X - 1)$?`,
       r`5`,
       [[r`6`, r`You left out the $-1$.`], [r`3`, r`Multiply by 3 first, then take 1 away.`]],
-      r`Put 2 in place of $X$.`
+      r`Put 2 where $E(X)$ goes in the rule.`
     )
   ),
 
   "cetpd-mean-from-pmf": teaching(
     r`Find every chance first, then add $x$ times $P(x)$. For a sum, add the means.`,
     step(
-      r`With an unknown $k$, find it first. For $P = kx$ at $x = 1, 2, 3$: $6k = 1$. Then $E(X) = \frac{1 + 4 + 9}{6}$.`,
+      r`Let the chance of $x$ be $kx$, for $x = 1, 2, 3$. The chances $k$, $2k$, $3k$ add to 1, so $k = \frac{1}{6}$. Then $E(X) = \frac{1 \times 1 + 2 \times 2 + 3 \times 3}{6}$.`,
       r`$P = kx^2$ at $x = 1, 2$. What is $E(X)$?`,
       r`$\frac{9}{5}$`,
       [[r`$\frac{5}{3}$`, r`You used $kx$. The rule here is $kx^2$.`], [r`9`, r`You did not use $k$. Find it from the total.`]],
@@ -50,7 +50,7 @@ export const TEACH: TeachSet = {
       r`For a sum, you can add the means: $E(X + Y) = E(X) + E(Y)$. One fair die has mean 3.5, so two dice give 7.`,
       r`Three fair dice are thrown. What is the mean of the total?`,
       r`10.5`,
-      [[r`9`, r`The mean of one die is not 3. Add 1 to 6 and divide by 6.`], [r`3.5`, r`That is one die. There are three.`]],
+      [[r`9`, r`The mean of one die is not 3. Add the numbers 1 to 6, then divide by 6.`], [r`3.5`, r`That is one die. There are three.`]],
       r`Add the mean of one die three times.`
     )
   ),
@@ -65,7 +65,7 @@ export const TEACH: TeachSet = {
       r`The mean is 5. Square each distance from it.`
     ),
     step(
-      r`A quicker way is the average of the squares minus the square of the average: $E(X^2) - [E(X)]^2$.`,
+      r`A quicker way: $\mathrm{Var}(X) = E(X^2) - [E(X)]^2$. For $E(X^2)$, square each value, multiply by its chance, and add.`,
       r`$X$ is 0 with chance 0.8, and 5 with chance 0.2. What is $\mathrm{Var}(X)$?`,
       r`4`,
       [[r`5`, r`That is $E(X^2)$. Take away the square of the mean.`], [r`0`, r`The average of the squares is not the square of the average.`]],
@@ -79,7 +79,7 @@ export const TEACH: TeachSet = {
       r`First find $13 - 3^2$.`
     ),
     step(
-      r`If $F(x)$ is given, first find the chances by taking jumps: $P(x) = F(x) - F(\text{before})$. Then use them.`,
+      r`$F(x)$ is the chance that $X$ is $x$ or less. The first chance is $F$ itself. Each next chance is the jump: $F(x) - F(\text{before})$.`,
       r`$X$ takes 1 and 2, with $F(1) = 0.3$, $F(2) = 1$. What is $E(X)$?`,
       r`1.7`,
       [[r`2.3`, r`You used $F$ as the chances. $F(2)$ is a total.`], [r`1.5`, r`The two chances are not equal.`]],
@@ -104,11 +104,11 @@ export const TEACH: TeachSet = {
       r`$9 \times \frac{1}{4} = x \times \frac{3}{4}$.`
     ),
     step(
-      r`Count the chances with care. With three coins, "all heads or all tails" is 2 results out of 8.`,
+      r`Count the chances by listing results. Two coins give HH, HT, TH, TT. So "both the same" is 2 results out of 4.`,
       r`Three coins: you win Rs 6 if all show the same face, else you lose Rs 2. Expected gain?`,
       r`0`,
       [[r`$-1$`, r`All the same happens in two ways: all heads and all tails.`], [r`2`, r`Winning and losing are not equally likely.`]],
-      r`Use $\frac{1}{4}$ to win and $\frac{3}{4}$ to lose.`
+      r`Three coins give 8 results. Count those that are HHH or TTT.`
     ),
     step(
       r`For the variance of the winnings, use the money as $X$: $E(X^2) - [E(X)]^2$.`,
@@ -139,14 +139,14 @@ export const TEACH: TeachSet = {
       r`Since $n^2 - 1 = (n - 1)(n + 1)$, dividing variance by mean leaves $\dfrac{n - 1}{6}$. This finds $n$ fast.`,
       r`$\mathrm{Var}(X) = 2\,E(X)$ for this list. What is $n$?`,
       r`13`,
-      [[r`7`, r`That is when the two are equal. Here the ratio is 2.`], [r`12`, r`$n - 1 = 12$, so add 1.`]],
+      [[r`7`, r`That is when the two are equal. Here the ratio is 2.`], [r`12`, r`That is $n - 1$. The question asks for $n$.`]],
       r`$\dfrac{n - 1}{6} = 2$.`
     ),
     step(
       r`$P(x) = \dfrac{2x}{n(n+1)}$ is not equally likely: big $x$ is more likely. Then $E(X) = \dfrac{2n+1}{3}$.`,
       r`$P(x) = \dfrac{x}{10}$ for $x = 1$ to 4. What is $E(X)$?`,
       r`3`,
-      [[r`$\frac{5}{2}$`, r`That is for equal chances. Here 4 is more likely than 1.`], [r`10`, r`That is $\sum x$. Multiply each $x$ by its chance.`]],
+      [[r`$\frac{5}{2}$`, r`That is for equal chances. Here 4 is more likely than 1.`], [r`10`, r`That is $1 + 2 + 3 + 4$. Multiply each $x$ by its chance.`]],
       r`$n = 4$. Or add $x \times \frac{x}{10}$.`
     )
   ),
@@ -175,10 +175,10 @@ export const TEACH: TeachSet = {
       r`$1 \times a$ plus $3 \times 2a$.`
     ),
     step(
-      r`If the chances depend on $p$, each one must be from 0 to 1. That gives the range of $p$.`,
+      r`If the chances depend on $p$, each one must be from 0 to 1. That gives the range of $p$. The smallest and largest mean come at the ends of this range.`,
       r`The chances are $p$, $1 - 2p$, $p$. Which values can $p$ take?`,
       r`$0 \leq p \leq \frac{1}{2}$`,
-      [[r`$0 \leq p \leq 1$`, r`At $p = 1$ the middle chance is $-1$.`], [r`$p \geq \frac{1}{2}$`, r`Then $1 - 2p$ is 0 or minus.`]],
+      [[r`$0 \leq p \leq 1$`, r`At $p = 1$ the middle chance is $-1$.`], [r`$p \geq \frac{1}{2}$`, r`Above $\frac{1}{2}$, the middle chance $1 - 2p$ goes below 0.`]],
       r`Check the middle one: $1 - 2p$ must not be below 0.`
     )
   ),
@@ -186,7 +186,7 @@ export const TEACH: TeachSet = {
   "cetpd-standard-distribution-means": teaching(
     r`Wait for first success: $\frac{1}{p}$. Drawing without putting back: $\frac{nK}{N}$.`,
     step(
-      r`Throw a die until a six comes. A six comes once in 6 throws on average, so the mean number of throws is 6. In general it is $\frac{1}{p}$.`,
+      r`Throw a die until a six comes. A six comes once in 6 throws on average, so the mean number of throws is 6. In general it is $\frac{1}{p}$, where $p$ is the chance of success in one try.`,
       r`A die is thrown until 5 or 6 comes. What is the mean number of throws?`,
       r`3`,
       [[r`$\frac{1}{3}$`, r`That is the chance of success. Turn it over.`], [r`6`, r`Two faces count as success here, not one.`]],
@@ -207,11 +207,11 @@ export const TEACH: TeachSet = {
       r`$\dfrac{2N}{6 + N} = 1$.`
     ),
     step(
-      r`For the larger of two numbers drawn from 1 to $m$: $k$ is the larger when the other is below it. So $P(X = k) = \dfrac{k - 1}{^{m}C_2}$.`,
-      r`Two numbers are drawn from 1, 2, 3, 4. $X$ is the larger. What is $P(X = 3)$?`,
-      r`$\frac{1}{3}$`,
-      [[r`$\frac{1}{4}$`, r`The larger values are not equally likely.`], [r`$\frac{1}{2}$`, r`That is for the larger being 4. With 3, only 1 or 2 can be below.`]],
-      r`There are 6 pairs. Which of them have 3 as the larger?`
+      r`Draw two numbers from 1 to $m$. $k$ is the larger when the other is below it, so $P(X = k) = \dfrac{k - 1}{^{m}C_2}$, where $^{m}C_2 = \dfrac{m(m - 1)}{2}$ counts the pairs. Then add $k$ times $P(X = k)$.`,
+      r`Two numbers are drawn from 1, 2, 3, 4. $X$ is the larger. What is $E(X)$?`,
+      r`$\frac{10}{3}$`,
+      [[r`$\frac{5}{2}$`, r`That is the average of all four numbers. $X$ is the larger one.`], [r`3`, r`That takes 2, 3, 4 as equally likely. Bigger values come up more often.`]],
+      r`There are 6 pairs. Write the larger number of each, then average.`
     )
   ),
 };

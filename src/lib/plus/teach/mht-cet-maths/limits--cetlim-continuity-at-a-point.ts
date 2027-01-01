@@ -8,7 +8,7 @@ export const TEACH: TeachSet = {
   "cetlim-three-part-continuity-test": teaching(
     r`Continuous at c: the left limit, the right limit and the value $f(c)$ are all the same number.`,
     step(
-      r`A graph is continuous at a point if your pen need not lift there. Near the point the graph heads to some height, called the limit. The dot $f(c)$ must sit at that same height.`,
+      r`A graph is continuous at a point if your pen need not lift there. As $x \to c$ ($x$ gets close to $c$), the graph heads to a height, called the limit. The dot at height $f(c)$ must sit there too.`,
       r`As $x \to 2$, $f(x) \to 4$, but $f(2) = 5$. Is $f$ continuous at 2?`,
       r`No, 4 and 5 differ`,
       [[r`Yes, the limit exists`, r`A limit alone is not enough. Look at where the dot is.`], [r`Yes, $f(2)$ exists`, r`Having a value is only one part. It must be the right value.`]],
@@ -27,7 +27,7 @@ export const TEACH: TeachSet = {
       r`2`,
       [[r`0`, r`That is the top alone. Cancel the common factor first.`], [r`1`, r`That is the value of $x$. Find the height the graph heads to.`]],
       r`The top is $(x - 1)(x + 1)$. Cancel, then put $x = 1$.`,
-      { title: "A dot away from the graph", axes: { ticks: false }, x: [-1, 4], y: [0, 8], points: { D: [1, 7] }, names: { D: "f(1)" }, items: [{ kind: "curve", f: "x + 1", x: [-1, 4] }] }
+      { title: "A dot away from the graph", axes: { ticks: false }, x: [-1, 4], y: [0, 8], points: { D: [1, 7] }, names: { D: "f(1)" }, items: [{ kind: "curve", f: "x + 1", x: [-1, 0.9] }, { kind: "curve", f: "x + 1", x: [1.1, 4] }] }
     ),
     step(
       r`Watch $e^{1/x}$ near 0. From the right it is huge, so $\frac{e^{1/x} - 1}{e^{1/x} + 1}$ is near 1. From the left, $e^{1/x}$ is near 0.`,
@@ -55,7 +55,7 @@ export const TEACH: TeachSet = {
       r`After cancelling you have $\frac{1}{\sqrt{x + 9} + 3}$.`
     ),
     step(
-      r`For cube roots and higher, differentiate the top and the bottom separately, then put the number in. Remember the number in front of $x$ inside the bracket.`,
+      r`With $\frac{0}{0}$ you can also differentiate the top and the bottom separately, then put the number in. Use this for cube roots. Still $\frac{0}{0}$? Do it again. Remember the number in front of $x$ in a bracket.`,
       r`$f(x) = \frac{(8 + 3x)^{1/3} - 2}{x}$ is continuous at 0. What is $f(0)$?`,
       r`$\frac{1}{4}$`,
       [[r`$\frac{1}{12}$`, r`You left out the 3 that comes from $3x$.`], [r`$\frac{3}{4}$`, r`The power $\frac{1}{3}$ must come down in front as well.`]],
@@ -66,7 +66,7 @@ export const TEACH: TeachSet = {
       r`$f(x) = \frac{x + x^2 + x^3 + x^4 - 4}{x - 1}$ is continuous at 1. What is $f(1)$?`,
       r`10`,
       [[r`4`, r`That counts the pieces. Each piece gives its own power.`], [r`0`, r`The bottom is also 0, so split before putting 1.`]],
-      r`The four pieces give 1, 2, 3 and 4.`
+      r`Make four fractions like $\frac{x^n - 1}{x - 1}$. Near 1, the one with $x^3$ gives 3. Do the same for the others.`
     )
   ),
 
@@ -80,7 +80,7 @@ export const TEACH: TeachSet = {
       r`It is $e^u - 1$. What is $u$ here?`
     ),
     step(
-      r`One is different: $1 - \cos u$ behaves like $\frac{u^2}{2}$. The whole of $u$ is squared.`,
+      r`One is different: $1 - \cos u$ behaves like $\frac{u^2}{2}$. The whole of $u$ is squared. If $u$ is itself $1 - \cos$, use this rule on the inside first, then again outside.`,
       r`Near $x = 0$, what does $1 - \cos 4x$ behave like?`,
       r`$8x^2$`,
       [[r`$2x^2$`, r`The 4 must be squared too.`], [r`$16x^2$`, r`You forgot to halve.`]],
@@ -116,10 +116,10 @@ export const TEACH: TeachSet = {
       r`What is $\lim_{x \to \pi/2} \frac{1 - \sin x}{(\pi - 2x)^2}$?`,
       r`$\frac{1}{8}$`,
       [[r`$\frac{1}{2}$`, r`The bottom is $(2h)^2$, so there is a 4 below.`], [r`$\frac{1}{4}$`, r`$(2h)^2$ is $4h^2$, not $2h^2$.`]],
-      r`It is $\frac{1 - \cos h}{4h^2}$, and $1 - \cos h$ behaves like $\frac{h^2}{2}$.`
+      r`It is $\frac{1 - \cos h}{(2h)^2}$. Now use the short rule for $1 - \cos h$.`
     ),
     step(
-      r`If the bottom is just a straight line in $x$, it is quicker to differentiate the top and the bottom, each on its own. Then put the point in.`,
+      r`If you have $\frac{0}{0}$ and the bottom is just a straight line in $x$, it is quicker to differentiate the top and the bottom, each on its own. Then put the point in.`,
       r`What is $\lim_{x \to \pi/4} \frac{\tan x - 1}{4x - \pi}$?`,
       r`$\frac{1}{2}$`,
       [[r`$\frac{1}{4}$`, r`$\sec^2 \frac{\pi}{4}$ is 2, not 1.`], [r`$-\frac{1}{2}$`, r`Both derivatives are plus here. Check the signs.`]],
@@ -137,7 +137,7 @@ export const TEACH: TeachSet = {
   "cetlim-one-to-infinity-in-continuity": teaching(
     r`Base near 1, power huge: the value is e raised to the limit of (base minus 1) times power.`,
     step(
-      r`$1^\infty$ means the base heads to 1 while the power grows without end. This is not simply 1. Both parts must be true to use the special rule.`,
+      r`$1^\infty$ means the base heads to 1 while the power gets huge, plus or minus. The answer need not be 1. Both parts must be true to use the special rule.`,
       r`As $x \to 0$ from the right, which one is of the $1^\infty$ kind?`,
       r`$(1 + 3x)^{1/x}$`,
       [[r`$(\frac{4}{5})^{1/x}$`, r`The base stays $\frac{4}{5}$. It never heads to 1.`], [r`$(1 + x)^{x}$`, r`Here the power heads to 0, not to something huge.`]],
@@ -187,10 +187,10 @@ export const TEACH: TeachSet = {
       r`What is $\lim_{x \to 0} \frac{\cos x - \cos 3x}{x^2}$?`,
       r`4`,
       [[r`$-4$`, r`The order flips: it is $9 - 1$ over 2.`], [r`8`, r`Each part has a half in it.`]],
-      r`$(1 - \cos 3x) - (1 - \cos x)$ behaves like $\frac{9x^2}{2} - \frac{x^2}{2}$.`
+      r`Write the top as $(1 - \cos 3x) - (1 - \cos x)$. Use $\frac{u^2}{2}$ on each part.`
     ),
     step(
-      r`An integral up to $f(x)$ can be differentiated: put $f(x)$ into the inside, then multiply by $f'(x)$. Use it when the ratio is $\frac{0}{0}$.`,
+      r`To differentiate an integral from a fixed number up to $f(x)$, put $f(x)$ into the inside, then multiply by $f'(x)$. With $\frac{0}{0}$, do this on top and differentiate the bottom too.`,
       r`$g(x) = \frac{\int_2^{f(x)} 2t\,dt}{x - 2}$, $f(2) = 2$, $f'(2) = \frac{1}{8}$. What is $\lim_{x \to 2} g(x)$?`,
       r`$\frac{1}{2}$`,
       [[r`4`, r`You left out $f'(2)$.`], [r`$\frac{1}{8}$`, r`That is only $f'(2)$. Multiply by the inside value.`]],

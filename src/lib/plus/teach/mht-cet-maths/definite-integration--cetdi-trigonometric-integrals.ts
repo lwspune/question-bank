@@ -22,14 +22,14 @@ export const TEACH: TeachSet = {
       r`It is $\int_0^1 \frac{dt}{(1 + t)^2}$.`
     ),
     step(
-      r`Sometimes a second letter helps. Dividing $\frac{\cos^2 x \sin^2 x}{(\cos^3 x + \sin^3 x)^2}$ by $\cos^6 x$ gives $\frac{\tan^2 x\sec^2 x}{(1 + \tan^3 x)^2}$. Then put $u = 1 + \tan^3 x$.`,
+      r`Sometimes a second letter helps. Dividing $\frac{\cos^2 x \sin^2 x}{(\cos^3 x + \sin^3 x)^2}$ by $\cos^6 x$ gives $\frac{\tan^2 x\sec^2 x}{(1 + \tan^3 x)^2}$. Then put $u = 1 + \tan^3 x$, so $du = 3\tan^2 x\sec^2 x\,dx$.`,
       r`What is this integral from 0 to $\frac{\pi}{4}$?`,
       r`$\frac{1}{6}$`,
       [[r`$\frac{1}{2}$`, r`$du$ has a 3 in it, so there is a $\frac{1}{3}$ in front.`], [r`$-\frac{1}{6}$`, r`The function is never minus, so the answer is not.`]],
       r`It is $\frac{1}{3}\int_1^2 \frac{du}{u^2}$.`
     ),
     step(
-      r`Odd powers work too. $\sec^{2/3}x\,\csc^{4/3}x$ becomes $\frac{\sec^2 x}{\tan^{4/3}x}$, so you need $\int t^{-4/3}\,dt$.`,
+      r`Fraction powers work too. Here $\frac{2}{3} + \frac{4}{3} = 2$, so $\sec^{2/3}x\,\csc^{4/3}x = \frac{\sec^2 x}{\tan^{4/3}x}$. With $t = \tan x$ you need $\int t^{-4/3}\,dt$.`,
       r`What is $\int t^{-4/3}\,dt$?`,
       r`$-3t^{-1/3}$`,
       [[r`$-\frac{1}{3}t^{-1/3}$`, r`Divide by the new power, which is $-\frac{1}{3}$.`], [r`$3t^{-1/3}$`, r`The new power is minus, so the sign is minus.`]],
@@ -38,9 +38,9 @@ export const TEACH: TeachSet = {
   ),
 
   "cetdi-half-angle-and-weierstrass-forms": teaching(
-    r`$1 + \cos x = 2\cos^2\frac{x}{2}$. For $0$ to $\pi$: $\int \frac{dx}{a + b\cos x} = \frac{\pi}{\sqrt{a^2 - b^2}}$.`,
+    r`$1 + \cos x = 2\cos^2\frac{x}{2}$. For $0$ to $\pi$, with $a > |b|$: $\int \frac{dx}{a + b\cos x} = \frac{\pi}{\sqrt{a^2 - b^2}}$.`,
     step(
-      r`$1 + \cos x$ is hard to integrate under a 1, but it equals $2\cos^2\frac{x}{2}$. Then you get a sec square.`,
+      r`$\frac{1}{1 + \cos x}$ is hard to integrate as it is. But $1 + \cos x$ equals $2\cos^2\frac{x}{2}$. Then you get a sec square.`,
       r`What is $\frac{1}{1 + \cos x}$?`,
       r`$\frac{1}{2}\sec^2\frac{x}{2}$`,
       [[r`$\sec^2\frac{x}{2}$`, r`The 2 stays in the bottom.`], [r`$\frac{1}{2}\csc^2\frac{x}{2}$`, r`That comes from $1 - \cos x$, which has sin.`]],
@@ -61,7 +61,7 @@ export const TEACH: TeachSet = {
       r`Here $\frac{x}{2}$ goes to $\frac{\pi}{2}$. What does tan do there?`
     ),
     step(
-      r`Doing this from 0 to $\pi$ gives a handy result when $a > |b|$: $\frac{\pi}{\sqrt{a^2 - b^2}}$.`,
+      r`Doing this gives a handy result when $a > |b|$: $\int_0^{\pi} \frac{dx}{a + b\cos x} = \frac{\pi}{\sqrt{a^2 - b^2}}$.`,
       r`What is $\int_0^{\pi} \frac{dx}{5 + 3\cos x}$?`,
       r`$\frac{\pi}{4}$`,
       [[r`$\frac{\pi}{16}$`, r`The bottom has a square root.`], [r`$\frac{\pi}{\sqrt{34}}$`, r`Take the squares away, do not add them.`]],
@@ -86,14 +86,14 @@ export const TEACH: TeachSet = {
       r`$\csc x = \frac{1}{\sin x}$.`
     ),
     step(
-      r`The minus from $dt$ turns the limits round. For arctan answers use $\tan^{-1}A - \tan^{-1}B = \tan^{-1}\frac{A - B}{1 + AB}$.`,
+      r`Here $dt = -\csc x\cot x\,dx$, so you get $\int_2^1 \frac{-dt}{1 + t^2}$. The minus turns the limits round: $\int_1^2 \frac{dt}{1 + t^2}$, a $\tan^{-1}$ form. For plus numbers $A$ and $B$, $\tan^{-1}A - \tan^{-1}B = \tan^{-1}\frac{A - B}{1 + AB}$.`,
       r`What is $\tan^{-1}3 - \tan^{-1}1$?`,
       r`$\tan^{-1}\frac{1}{2}$`,
       [[r`$\tan^{-1}2$`, r`You cannot just take the numbers away.`], [r`$\tan^{-1}\left(-\frac{1}{2}\right)$`, r`3 is bigger than 1, so the result is plus.`]],
       r`$\frac{3 - 1}{1 + 3 \times 1}$.`
     ),
     step(
-      r`For $\int_{\pi/3}^{\pi/2} \frac{\sqrt{1 + \cos x}}{(1 - \cos x)^{5/2}}\,dx$, multiply top and bottom by $\sqrt{1 - \cos x}$. You get $\frac{\sin x}{(1 - \cos x)^3}$. Put $t = 1 - \cos x$, from $\frac{1}{2}$ to 1.`,
+      r`For $\int_{\pi/3}^{\pi/2} \frac{\sqrt{1 + \cos x}}{(1 - \cos x)^{5/2}}\,dx$, multiply top and bottom by $\sqrt{1 - \cos x}$. As $\sqrt{1 - \cos^2 x} = \sin x$, you get $\frac{\sin x}{(1 - \cos x)^3}$. Put $t = 1 - \cos x$, from $\frac{1}{2}$ to 1.`,
       r`What is $\int_{1/2}^{1} t^{-3}\,dt$?`,
       r`$\frac{3}{2}$`,
       [[r`$-\frac{3}{2}$`, r`The function is plus, so the answer is plus.`], [r`3`, r`You left out the $\frac{1}{2}$ that comes from dividing by $-2$.`]],
@@ -111,21 +111,21 @@ export const TEACH: TeachSet = {
       r`$\sqrt{\frac{\sin x}{\cos x}} = \frac{\sin x}{\sqrt{\sin x\cos x}}$.`
     ),
     step(
-      r`Now look for a $t$ whose derivative is the top. The derivative of $\sin x - \cos x$ is $\cos x + \sin x$.`,
+      r`Now look for a $t$ whose derivative is the top, or minus the top. The derivative of $\sin x - \cos x$ is $\cos x + \sin x$.`,
       r`If the top were $\sin x - \cos x$, what would you take as $t$?`,
       r`$\sin x + \cos x$`,
       [[r`$\sin x - \cos x$`, r`Its derivative is the other one, with a plus.`], [r`$\sin x\cos x$`, r`Its derivative has squares in it.`]],
       r`Which one differentiates to $\cos x - \sin x$, that is, minus the top?`
     ),
     step(
-      r`The bottom also needs $t$. Square it: $(\sin x - \cos x)^2 = 1 - 2\sin x\cos x$.`,
+      r`The bottom also needs $t$. Square $t = \sin x - \cos x$: $(\sin x - \cos x)^2 = 1 - 2\sin x\cos x$.`,
       r`With $t = \sin x - \cos x$, what is $\sin x\cos x$?`,
       r`$\frac{1 - t^2}{2}$`,
       [[r`$\frac{t^2 - 1}{2}$`, r`Rearrange $t^2 = 1 - 2\sin x\cos x$ carefully.`], [r`$1 - t^2$`, r`There is a 2 in front, so divide.`]],
       r`Move $2\sin x\cos x$ to one side and $t^2$ to the other.`
     ),
     step(
-      r`From 0 to $\frac{\pi}{4}$, $t$ runs from $-1$ to 0. The integral becomes $\sqrt{2}\int_{-1}^{0} \frac{dt}{\sqrt{1 - t^2}}$, a $\sin^{-1}$ form.`,
+      r`From 0 to $\frac{\pi}{4}$, $t$ runs from $-1$ to 0. The top times $dx$ is $dt$, and $\sin x\cos x = \frac{1 - t^2}{2}$. So the integral becomes $\sqrt{2}\int_{-1}^{0} \frac{dt}{\sqrt{1 - t^2}}$, a $\sin^{-1}$ form.`,
       r`What is $\int_0^{\pi/4} (\sqrt{\tan x} + \sqrt{\cot x})\,dx$?`,
       r`$\frac{\pi}{\sqrt{2}}$`,
       [[r`$\frac{\pi}{2}$`, r`Keep the $\sqrt{2}$ in front.`], [r`$\sqrt{2}\,\pi$`, r`$t$ runs only from $-1$ to 0, half of the full way.`]],

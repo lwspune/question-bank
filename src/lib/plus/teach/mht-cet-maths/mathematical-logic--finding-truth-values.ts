@@ -22,18 +22,18 @@ export const TEACH: TeachSet = {
       r`$p \wedge q$ is T. $r \vee s$ is F. What does each one force?`
     ),
     step(
-      r`A $\sim$ inside turns the value over. If $\sim s$ must be F, then $s$ itself is T. Check each letter for a $\sim$ before you write it.`,
+      r`A $\sim$ inside turns the value over. If $\sim t$ must be F, then $t$ itself is T. Check each letter for a $\sim$ before you write it.`,
       r`$(p \wedge \sim q) \to (r \vee \sim s)$ is false. What are p, q, r, s in order?`,
       r`T, F, F, T`,
       [[r`T, F, F, F`, r`$\sim s$ is F, so s is the other value.`], [r`T, T, F, T`, r`$\sim q$ is T here. So what is q?`]],
       r`First mark $p$, $\sim q$, $r$, $\sim s$. Then turn over the ones with $\sim$.`
     ),
     step(
-      r`A true arrow forces nothing by itself, because three cases give T. So look for a false arrow, a true AND or a false OR first.`,
-      r`Which fact alone tells you both p and q?`,
-      r`$p \vee q$ is false`,
-      [[r`$p \to q$ is true`, r`Three different pairs make this true.`], [r`$p \wedge q$ is false`, r`Only one of them needs to be false, so we cannot tell which.`]],
-      r`Pick the fact that only one pair of values can give.`
+      r`A true OR or a true arrow forces nothing alone, because three cases give T. So use a sure part first, then come back to it.`,
+      r`$[(p \vee q) \wedge \sim q] \to r$ is false. What are p, q, r?`,
+      r`T, F, F`,
+      [[r`F, F, F`, r`Then $p \vee q$ is F, so the left side is not true.`], [r`T, T, F`, r`Then $\sim q$ is F, so the left side is not true.`]],
+      r`The left side is T, so both parts of the AND are T. Start with $\sim q$.`
     )
   ),
 
@@ -54,7 +54,7 @@ export const TEACH: TeachSet = {
       r`What is $p \wedge q$ when q is false? Then r must match it.`
     ),
     step(
-      r`$(p \vee \sim q) \wedge (\sim p \vee q)$ is a well known pair. It is $(q \to p)$ and $(p \to q)$ together, so it is true exactly when p and q match.`,
+      r`$(p \vee \sim q) \wedge (\sim p \vee q)$ is a well known pair. $p \vee \sim q$ is false only when q is T and p is F, just like $q \to p$. The other bracket is $p \to q$. So both are true exactly when p and q match.`,
       r`$(p \vee \sim q) \wedge (\sim p \vee q)$ is true, and p is F. What is q?`,
       r`F`,
       [[r`T`, r`Then $\sim p \vee q$ is fine, but $p \vee \sim q$ fails.`], [r`It can be T or F`, r`Try q true in the first bracket and see.`]],
@@ -89,7 +89,7 @@ export const TEACH: TeachSet = {
       r`Some questions hide the signs as $*$. Put the known values in, then try each choice until every fact fits.`,
       r`p is T and q is F. $p * q$ is false and $q * p$ is true. Which sign is $*$?`,
       r`$\to$`,
-      [[r`$\wedge$`, r`AND gives the same value both ways, and here it is false.`], [r`$\vee$`, r`OR with one true part is true, so the first fact fails.`]],
+      [[r`$\wedge$`, r`F AND T is F, so $q * p$ would not be true.`], [r`$\vee$`, r`OR with one true part is true, so the first fact fails.`]],
       r`You need a sign where the order of the two letters matters.`
     )
   ),
@@ -104,7 +104,7 @@ export const TEACH: TeachSet = {
       r`Look for an arrow that starts with a false letter.`
     ),
     step(
-      r`Read what is asked. It may be "which is NOT true?". Then three options are true, and you want the one that is not.`,
+      r`Read what is asked. It may be "which is NOT true?". Then all the other options are true, and you want the one that is not.`,
       r`p is F, q is F, r is T. Which of these is not true?`,
       r`$r \to (p \vee q)$`,
       [[r`$p \to r$`, r`This starts false, so it is true. The question wants the false one.`], [r`$\sim q \wedge r$`, r`$\sim q$ is T and r is T, so this one is true.`]],

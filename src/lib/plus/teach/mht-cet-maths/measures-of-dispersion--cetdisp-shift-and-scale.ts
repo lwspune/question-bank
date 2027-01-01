@@ -21,10 +21,10 @@ export const TEACH: TeachSet = {
       r`6`,
       [[r`14`, r`You added the 8 to the variance. Adding moves only the centre.`], [r`48`, r`Adding does not multiply the spread.`]],
       r`Do the gaps between values change?`,
-      draw("The same values, moved along", { A: [1, 1], B: [2, 1], C: [4, 1], D: [6, 0], E: [7, 0], F: [9, 0] }, [side("A", "C", undefined, false), side("D", "F", undefined, false), side("A", "D"), side("C", "F")])
+      draw("The same values, moved along", { A: [2, 2], B: [4, 2], C: [6, 2], D: [12, 0], E: [14, 0], F: [16, 0] }, [side("A", "C", undefined, false), side("D", "F", undefined, false), side("A", "D"), side("B", "E"), side("C", "F")], { A: "2", B: "4", C: "6", D: "12", E: "14", F: "16" })
     ),
     step(
-      r`So when you see "each increased" or "each decreased", change the mean only.`,
+      r`A question may ask for both at once. Take the mean and the variance one at a time.`,
       r`Mean 12 and variance 9. Each value is decreased by 2. What are the new mean and variance?`,
       r`10 and 9`,
       [[r`10 and 7`, r`The 2 does not come off the variance.`], [r`12 and 9`, r`The values moved, so the mean moves.`]],
@@ -36,20 +36,20 @@ export const TEACH: TeachSet = {
     r`Times $\lambda$: mean times $\lambda$, SD times $|\lambda|$, variance times $\lambda^2$.`,
     step(
       r`Multiply every value by 3 and every gap becomes 3 times wider. So the mean and the standard deviation are both multiplied by 3.`,
-      r`Mean 8, standard deviation 2. Each value is multiplied by 3. What are the new mean and SD?`,
-      r`24 and 6`,
-      [[r`24 and 2`, r`The gaps are stretched too, so the SD changes.`], [r`11 and 5`, r`Multiply by 3. Do not add 3.`]],
-      r`Both are multiplied by 3.`
+      r`Mean 8, standard deviation 2. Each value is multiplied by 5. What are the new mean and SD?`,
+      r`40 and 10`,
+      [[r`40 and 2`, r`The gaps are stretched too, so the SD changes.`], [r`13 and 7`, r`You added 5. The values are multiplied by 5.`]],
+      r`Each value is 5 times as big. So is each gap between values.`
     ),
     step(
       r`Variance is the square of the SD. So it is multiplied by the square of the number, $3^2 = 9$.`,
-      r`The variance is 16. Each value is multiplied by 3. What is the new variance?`,
-      r`144`,
-      [[r`48`, r`Variance takes the square of 3, not 3.`], [r`16`, r`Multiplying stretches the spread, so it does change.`]],
-      r`Multiply 16 by $3^2$.`
+      r`The variance is 6. Each value is multiplied by 5. What is the new variance?`,
+      r`150`,
+      [[r`30`, r`Variance takes the square of 5, not 5.`], [r`6`, r`Multiplying stretches the spread, so it does change.`]],
+      r`The SD grows 5 times. The variance is the SD squared.`
     ),
     step(
-      r`A minus number turns the values round, but a spread is never negative. The SD uses the size $|\lambda|$, and the variance uses $\lambda^2$.`,
+      r`Call the multiplier $\lambda$. A minus $\lambda$ flips the values, but a spread is never negative. The SD uses $|\lambda|$, the number without its sign. The variance uses $\lambda^2$.`,
       r`The variance is 5. Each value is multiplied by $-2$. What is the new variance?`,
       r`20`,
       [[r`$-20$`, r`A variance is never negative.`], [r`10`, r`Use the square of $-2$.`]],
@@ -67,7 +67,7 @@ export const TEACH: TeachSet = {
   "cetdisp-combined-transformation-solve-for-parameters": teaching(
     r`New mean $= p\bar{x} - q$ and new SD $= |p|\sigma$. The SD gives two values of $p$. Check both.`,
     step(
-      r`If $y = px - q$, the mean follows the rule all the way: $p\bar{x} - q$. The SD sees only the multiply: $|p|\sigma$.`,
+      r`Each old value $x$ becomes $y = px - q$. Write $\bar{x}$ for the old mean and $\sigma$ for the old SD. The new mean is $p\bar{x} - q$. The SD sees only the multiply: it is $|p|\sigma$.`,
       r`Mean 10 and SD 3. For $y = 2x - 4$, what are the new mean and SD?`,
       r`16 and 6`,
       [[r`16 and 2`, r`The 4 moves the values but not the spread.`], [r`20 and 6`, r`The mean must still lose the 4.`]],
@@ -85,7 +85,7 @@ export const TEACH: TeachSet = {
       r`Mean 8, SD 2. $y = px - q$ has mean 4 and SD 1, with $q \neq 0$. What is $q$?`,
       r`$-8$`,
       [[r`0`, r`That is not allowed here. Try the other sign of $p$.`], [r`8`, r`Put $p$ in $8p - q = 4$ and watch the signs.`]],
-      r`$p = -\frac{1}{2}$ gives $-4 - q = 4$.`
+      r`The SD gives two values of $p$. Find $q$ for each. Keep the $q$ that is not 0.`
     ),
     step(
       r`Read the order. $px - q$ takes $q$ away after multiplying, but $p(x - q)$ takes it away first. The SD is the same either way.`,
@@ -107,24 +107,24 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Subtracting $k$ shifts the mean to $\bar{x} - k$ and keeps the variance. So the mean of $(x - k)^2$ is $\sigma^2 + (\bar{x} - k)^2$.`,
-      r`Mean 10 and variance 4. What is the mean of $(x - 7)^2$?`,
-      r`13`,
-      [[r`7`, r`Square the gap between the mean and 7.`], [r`104`, r`That is the mean of $x^2$. Use the gap $10 - 7$.`]],
-      r`$4 + (10 - 7)^2$.`
+      r`Mean 10 and variance 4. What is the mean of $(x - 6)^2$?`,
+      r`20`,
+      [[r`8`, r`Square the gap between the mean and 6 before you add.`], [r`104`, r`That is the mean of $x^2$. Use the gap $10 - 6$.`]],
+      r`$4 + (10 - 6)^2$.`
     ),
     step(
       r`$\sigma^2$ is fixed, and $(\bar{x} - k)^2$ is never negative. So the sum is smallest when that bracket is 0.`,
       r`Mean 12 and variance 5. Which $k$ makes the mean of $(x - k)^2$ smallest?`,
       r`12`,
-      [[r`0`, r`Then the bracket is $12^2$, which is large.`], [r`5`, r`5 is the spread. Look at the bracket $12 - k$.`]],
+      [[r`0`, r`Then the bracket is $12^2$, which is large.`], [r`5`, r`5 is the variance. Look at the bracket $12 - k$.`]],
       r`Make $(12 - k)^2$ as small as you can.`
     ),
     step(
-      r`A CET twist: three numbers $a$, $b$, $c$ with $b = a + c$. Their sum is $a + b + c = 2b$. So the mean is $\frac{2b}{3}$.`,
-      r`$b = a + c$ and $b = 9$. What is the mean of $a$, $b$, $c$?`,
-      r`6`,
-      [[r`3`, r`The other two add to 9 as well. Count them.`], [r`18`, r`That is the sum. Divide by 3.`]],
-      r`$a + b + c$ is $9 + 9$.`
+      r`A CET form: $b = a + c$, and the SD of $a+2$, $b+2$, $c+2$ is $d$. Adding 2 keeps the spread, so $d$ is the SD of $a$, $b$, $c$. Since $a + c = b$, their sum is $2b$ and their mean is $\frac{2b}{3}$. So $d^2 = \frac{a^2+b^2+c^2}{3} - \frac{4b^2}{9}$.`,
+      r`Multiply every term by 9. What do you get?`,
+      r`$9d^2 = 3(a^2 + c^2) - b^2$`,
+      [[r`$9d^2 = 3(a^2 + c^2) - 4b^2$`, r`There is also a $3b^2$ from the first fraction. Add it to $-4b^2$.`], [r`$9d^2 = a^2 + b^2 + c^2 - 4b^2$`, r`9 divided by 3 is 3. The first fraction becomes 3 times the squares.`]],
+      r`The first part becomes $3a^2 + 3b^2 + 3c^2$. The second becomes $4b^2$.`
     )
   ),
 };

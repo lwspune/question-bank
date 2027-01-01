@@ -24,10 +24,10 @@ export const TEACH: TeachSet = {
       r`Half of $\pi r^2$, with $r = 4$.`
     ),
     step(
-      r`A line through the centre cuts off a slice, called a sector. Its area is $\frac{1}{2}r^2\theta$, with the angle in radians. No integral is needed.`,
+      r`A line through the centre cuts off a slice, called a sector. Its area is $\frac{1}{2}r^2\theta$, with the angle in radians ($\pi$ means $180^\circ$). No integral is needed.`,
       r`In the first quadrant, what is the area inside $x^2 + y^2 = 16$ between the $x$ axis and $y = x$?`,
       r`$2\pi$`,
-      [[r`$4\pi$`, r`That is the whole quarter. The line cuts it in two.`], [r`$8\pi$`, r`The formula starts with a half.`]],
+      [[r`$4\pi$`, r`That is the whole quarter. The line cuts it in two.`], [r`$8\pi$`, r`That is half the circle. Find the angle between the $x$ axis and the line.`]],
       r`The line $y = x$ is at angle $\frac{\pi}{4}$.`,
       draw("A sector cut by a line", { O: [0, 0], A: [4, 0], B: [2.828, 2.828] }, [side("O", "A"), side("O", "B"), { kind: "arc", center: "O", r: 4, from: 0, to: 45 }], { A: "", B: "" })
     ),
@@ -51,7 +51,7 @@ export const TEACH: TeachSet = {
       draw("The cap cut off by x = c", { O: [0, 0], A: [2.5, 4.33], B: [2.5, -4.33] }, [{ kind: "circle", center: "O", r: 5 }, side("A", "B"), side("O", "A", "a", false)], { A: "", B: "" })
     ),
     step(
-      r`There is a quicker way. Join the centre to the two ends of the line. In the right triangle, $\cos\theta = \dfrac{c}{a}$: distance to the line over radius.`,
+      r`There is a quicker way. Join the centre to the two ends of the cut. Let $\theta$ be the angle between the $x$ axis and one radius. Then $\cos\theta = \dfrac{c}{a}$: distance to the line over radius.`,
       r`For radius 6 and the line $x = 3$, what is $\theta$?`,
       r`$\frac{\pi}{3}$`,
       [[r`$\frac{\pi}{6}$`, r`That is where sin is $\frac{1}{2}$. Use cos.`], [r`$\frac{2\pi}{3}$`, r`That is the full angle between both radii. $\theta$ is half of it.`]],
@@ -65,7 +65,7 @@ export const TEACH: TeachSet = {
       r`$a^2\theta = 36 \times \frac{\pi}{3}$.`
     ),
     step(
-      r`The slice is the cap plus a triangle. That triangle is $\frac{1}{2}a^2\sin 2\theta$. So take it away from the slice.`,
+      r`The slice is the cap plus a triangle. That triangle is $\frac{1}{2}a^2\sin 2\theta$. So take it away from the slice. For a wide angle, $\sin 120^\circ = \sin 60^\circ$.`,
       r`What is the smaller part of $x^2 + y^2 = 36$ cut off by $x = 3$?`,
       r`$12\pi - 9\sqrt{3}$`,
       [[r`$12\pi + 9\sqrt{3}$`, r`The triangle lies inside the slice. Take it away.`], [r`$6\pi - \frac{9\sqrt{3}}{2}$`, r`That is the part above the axis only.`]],
@@ -98,11 +98,11 @@ export const TEACH: TeachSet = {
       r`You have both areas already: $3\pi$ and 6.`
     ),
     step(
-      r`Sometimes the curve is written as $y = b\sqrt{1 - x^2}$. Square it and you see an ellipse with $a = 1$. It is the top half only.`,
+      r`Sometimes the curve is written as $y = b\sqrt{1 - x^2}$. Square it: $x^2 + \dfrac{y^2}{b^2} = 1$, an ellipse with $a = 1$. It is the top half only.`,
       r`What is the area between $y = 4\sqrt{1 - x^2}$ and the $x$ axis?`,
       r`$2\pi$`,
-      [[r`$4\pi$`, r`That is the whole ellipse. The root gives only the top half.`], [r`$8\pi$`, r`Here $a = 1$, $b = 4$, and you need half of $\pi ab$.`]],
-      r`Half of $\pi \times 1 \times 4$.`
+      [[r`$4\pi$`, r`That is the whole ellipse. The root gives only the top half.`], [r`$8\pi$`, r`That is half a circle of radius 4. Here $a$ is 1, not 4.`]],
+      r`Here $a = 1$ and $b = 4$. Only the part above the axis counts.`
     )
   ),
 
@@ -131,11 +131,13 @@ export const TEACH: TeachSet = {
       r`$a = 4$ and $e = \sqrt{2}$.`
     ),
     step(
-      r`The cap runs from the vertex to that line, above and below. Use $\int\sqrt{x^2 - a^2}\,dx$, which gives a log. There is a cap on each side, so double again if both are counted.`,
+      r`The cap runs from the vertex to that line, above and below. With $R = \sqrt{x^2 - a^2}$:
+$\int R\,dx = \frac{x}{2}R - \frac{a^2}{2}\log(x + R)$
+There is a cap on each side, so double again if both are counted.`,
       r`Which gives the right-hand cap of $x^2 - y^2 = 16$?`,
       r`$2\int_4^{4\sqrt{2}}\sqrt{x^2 - 16}\,dx$`,
       [[r`$\int_4^{4\sqrt{2}}\sqrt{x^2 - 16}\,dx$`, r`That is only the part above the axis.`], [r`$2\int_0^{4\sqrt{2}}\sqrt{x^2 - 16}\,dx$`, r`There is no curve between $x = 0$ and $x = 4$.`]],
-      r`Start at the vertex, end at the latus rectum, and take both halves.`
+      r`Find where the curve meets the $x$ axis. Remember the part below the axis.`
     )
   ),
 };

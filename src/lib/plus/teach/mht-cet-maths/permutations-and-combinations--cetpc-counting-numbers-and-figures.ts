@@ -20,14 +20,14 @@ export const TEACH: TeachSet = {
       r`Using 0, 1, 2, 3 without repeats, how many 3 digit numbers divide by 3?`,
       r`10`,
       [[r`12`, r`One of your sets has a 0. That 0 cannot come first.`], [r`6`, r`You found only one set. Look for a second set whose sum divides by 3.`]],
-      r`The sets that work are $\{1, 2, 3\}$ and $\{0, 1, 2\}$. Arrange each one.`
+      r`Find every set of three digits that adds to 3 or 6. Then arrange each set.`
     ),
     step(
       r`By 5, the last digit is 0 or 5. By 25, the last two digits are 00, 25, 50 or 75. Fill those end places first, then the rest.`,
       r`How many 3 digit numbers from 1, 2, 3, 5, 7, without repeats, divide by 25?`,
       r`6`,
       [[r`3`, r`You used only one ending. Look for one more.`], [r`10`, r`The two digits in the ending are used up. They cannot come again in front.`]],
-      r`The endings can be 25 or 75. Each leaves 3 digits for the first place.`
+      r`See which of the four endings these digits can make. Then count what can go in front.`
     ),
     step(
       r`For "greater than", go from the left. A bigger first digit always works. An equal first digit works only if the next digits are big enough.`,
@@ -45,7 +45,7 @@ export const TEACH: TeachSet = {
       r`How many two digit numbers are multiples of 4?`,
       r`22`,
       [[r`24`, r`That counts from 1. The one digit multiples must come out.`], [r`25`, r`99 is not a multiple of 4. Keep only the whole part, then remove the small ones.`]],
-      r`Up to 99 there are 24 of them. Now remove 4 and 8.`
+      r`Divide 99 by 4 and keep the whole part. Then take away the one digit multiples.`
     ),
     step(
       r`To count numbers that divide by 2 or 3, add the two counts. A number like 6 got counted twice, so take the shared ones away once.`,
@@ -62,32 +62,32 @@ export const TEACH: TeachSet = {
       r`Find the even number that does not divide by 4 or by 3.`
     ),
     step(
-      r`So start with the even numbers. Remove those that divide by 4 or by 6. Use "add both, take away the overlap" for what you remove. The overlap is 12.`,
+      r`So start with the even numbers. Remove those that divide by 4, and those that divide by 6 (even and divisible by 3). Use "add both, take away the overlap" for what you remove. The overlap is the multiples of 12.`,
       r`From 1 to 36, how many numbers have gcd 2 with 36?`,
       r`6`,
       [[r`3`, r`You removed the multiples of 12 twice. Put them back once.`], [r`9`, r`You removed only the 4s. Numbers like 6 and 18 are still there.`]],
-      r`Even numbers: 18. By 4: 9. By 6: 6. By 12: 3.`
+      r`Up to 36, count four things: even numbers, multiples of 4, of 6 and of 12.`
     )
   ),
 
   "cetpc-handshakes-diagonals-and-nc2-equations": teaching(
     r`Pairs: $\frac{n(n-1)}{2}$. Diagonals: $\frac{n(n-3)}{2}$, pairs of corners minus the sides.`,
     step(
-      r`Five people each shake hands once with every other person. Each shakes 4 hands: $5 \times 4 = 20$. Each handshake was counted twice, so there are 10. This is $^5C_2$.`,
+      r`Five people each shake hands once with every other person. Each shakes 4 hands: $5 \times 4 = 20$. Each handshake was counted twice, so there are 10. This is $^5C_2$, the number of ways to pick 2 from 5.`,
       r`How many handshakes are there among 6 people?`,
       r`15`,
       [[r`30`, r`One handshake belongs to two people. You counted it twice.`], [r`11`, r`You added 6 and 5. Multiply them, then fix the double count.`]],
       r`Each of the 6 shakes 5 hands. Then halve.`
     ),
     step(
-      r`CET often gives the count and asks for n. With 45 handshakes, $\frac{n(n-1)}{2} = 45$, so $n(n-1) = 90$. Two neighbours that multiply to 90 are 10 and 9. So $n = 10$.`,
+      r`Sometimes the count is given and you must find n. With 45 handshakes, $\frac{n(n-1)}{2} = 45$, so $n(n-1) = 90$. Two neighbours that multiply to 90 are 10 and 9. So $n = 10$.`,
       r`There are 28 handshakes. How many people are there?`,
       r`8`,
       [[r`7`, r`That is the smaller of the two neighbours. n is the bigger one.`], [r`14`, r`You halved 28. Double it first, then find two neighbours.`]],
       r`$n(n-1) = 56$.`
     ),
     step(
-      r`Join every pair of corners of a polygon. Some of those lines are the sides. The rest are diagonals: $^nC_2 - n = \frac{n(n-3)}{2}$.`,
+      r`Join every pair of corners of a polygon. Some of those lines are the sides. The rest are diagonals: $^nC_2 - n = \frac{n(n-3)}{2}$. Given 20 diagonals, $n(n-3) = 40 = 8 \times 5$, two numbers 3 apart, so $n = 8$.`,
       r`How many diagonals does a hexagon (6 sides) have?`,
       r`9`,
       [[r`15`, r`That counts every pair of corners. Some of those are sides.`], [r`18`, r`$6 \times 3$ counts each diagonal from both ends.`]],
@@ -111,28 +111,28 @@ export const TEACH: TeachSet = {
       r`19`,
       [[r`20`, r`That keeps the pick of the 3 points in a line. It makes no triangle.`], [r`17`, r`You took away the 3 points. Take away the number of flat picks.`]],
       r`$^6C_3 = 20$. Count the picks of 3 from the line.`,
-      draw("Three of the points are in a line", { A: [0, 0], B: [2, 0], C: [4, 0], D: [1, 2], E: [3, 3], F: [5, 2] }, [side("A", "C", undefined, false)])
+      draw("Three of the points are in a line", { A: [0, 0], B: [2, 0], C: [4, 0], D: [1, 2], E: [3.4, 2.4] }, [side("A", "C", undefined, false)], { A: "A", B: "B", C: "C", D: "D", E: "E" })
     ),
     step(
       r`If m points are in a line, every pick of 3 from those m is flat. So the triangles are $^nC_3 - {}^mC_3$.`,
       r`8 points, 4 of them in a line. How many triangles?`,
       r`52`,
       [[r`55`, r`4 points in a line hold more than one flat set of 3.`], [r`50`, r`You took away pairs from the line. A triangle needs 3 points.`]],
-      r`$^8C_3 = 56$ and $^4C_3 = 4$.`
+      r`Find all picks of 3 from 8. Then find the picks of 3 from the 4 in the line.`
     ),
     step(
       r`For 4 sided figures, a pick fails if all 4 are on the line. It also fails if 3 are on the line and 1 is off it. Take away both kinds.`,
       r`7 points, 4 of them in a line. How many quadrilaterals?`,
       r`22`,
-      [[r`34`, r`You removed only 4 from the line. 3 from the line plus 1 outside also fails.`], [r`23`, r`You forgot the pick with all 4 points from the line.`]],
-      r`$^7C_4 = 35$. Bad picks: $^4C_4$ and $^4C_3 \times 3$.`
+      [[r`34`, r`You removed only the pick with all 4 on the line. 3 on the line plus 1 outside also fails.`], [r`23`, r`You forgot the pick with all 4 points from the line.`]],
+      r`Start with all picks of 4 from 7. For 3 on the line and 1 off it, multiply the two counts.`
     ),
     step(
       r`In a polygon, "no side used": from all triangles, remove those with 2 sides (3 corners in a row, n of them) and with 1 side (a side, then a corner not next to it: $n(n-4)$).`,
       r`How many triangles from a hexagon's corners use no side of it?`,
       r`2`,
       [[r`14`, r`You removed only the triangles with 2 sides. Those with 1 side go too.`], [r`8`, r`You removed only the triangles with 1 side. Those with 2 sides go too.`]],
-      r`Total 20. With 2 sides: 6. With 1 side: $6 \times 2$.`
+      r`Find all picks of 3 from 6. Then put $n = 6$ into both counts and take them away.`
     )
   ),
 };

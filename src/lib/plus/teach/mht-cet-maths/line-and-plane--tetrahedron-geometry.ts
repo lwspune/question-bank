@@ -24,50 +24,50 @@ export const TEACH: TeachSet = {
       r`Add each column, then divide by 4.`
     ),
     step(
-      r`When the centroid is given and a corner is missing, first multiply back: sum of corners equals 3 or 4 times G. Then take away the corners you know.`,
+      r`When the centroid G is given and a corner is missing, first multiply back: sum of corners equals 3 or 4 times G. Then take away the corners you know.`,
       r`A triangle has corners $(1,2,0)$, $(3,0,4)$ and C. Its centroid is $(2,1,1)$. What is C?`,
       r`$(2,1,-1)$`,
       [[r`$(4,2,0)$`, r`You used 4 times G. A triangle needs 3 times G.`], [r`$(6,3,3)$`, r`That is the sum of all three corners. Take away the two you know.`]],
       r`Sum of corners is $(6,3,3)$. Take away $(4,2,4)$.`
     ),
     step(
-      r`Some questions hide one letter in each of three corners. Solve one column at a time. Often they then ask for the distance of $(a,b,c)$ from the origin.`,
-      r`Four corners have $x$ numbers $0, a, 1, 2$. The centroid has $x = 2$. What is $a$?`,
-      r`5`,
-      [[r`3`, r`There are four corners, so the sum is 8, not 6.`], [r`$-1$`, r`2 is the average. The sum is 4 times 2.`]],
-      r`$0 + a + 1 + 2 = 8$.`
+      r`Some questions hide one letter in each of three corners. Solve one column at a time. Then they may ask how far $(a,b,c)$ is from the origin: $\sqrt{a^2+b^2+c^2}$.`,
+      r`The triangle $(a,1,2)$, $(1,b,0)$, $(2,2,c)$ has centroid $(2,2,2)$. How far is $(a,b,c)$ from the origin?`,
+      r`$\sqrt{34}$`,
+      [[r`10`, r`You added $a$, $b$ and $c$. Square them, add, then take the root.`], [r`34`, r`That is the sum of the squares. Take its root.`]],
+      r`Each column adds to 6. So $a = 3$, $b = 3$ and $c = 4$.`
     )
   ),
 
   "cetlp-tetrahedron-volume-triple-product": teaching(
     r`Volume is $\frac{1}{6}$ of the size of the determinant of three edges from one corner.`,
     step(
-      r`Take one corner A. The three edges from it are $@{AB}$, $@{AC}$, $@{AD}$. Each is end take away A.`,
+      r`Take one corner A. The three edges from it are $@{AB}$, $@{AC}$, $@{AD}$. Each is end take away A. Edges that start at one corner are called coterminous.`,
       r`$A(1,2,3)$ and $D(1,0,7)$. What is $@{AD}$?`,
       r`$(0,-2,4)$`,
       [[r`$(0,2,-4)$`, r`That is DA. Take A from D.`], [r`$(2,2,10)$`, r`You added the points.`]],
       r`Take each number of A from the same number of D.`
     ),
     step(
-      r`The determinant of the three edges gives the volume of a slanted box on them. The tetrahedron is one sixth of that box.`,
-      r`The edges from one corner are $(3,0,0)$, $(0,4,0)$, $(0,0,2)$. What is the volume?`,
+      r`The determinant of the three edges gives the volume of a slanted box on them. The tetrahedron is one sixth of that box. If the edges lie along the three axes, the box is just the three lengths multiplied.`,
+      r`The edges from one corner are $(3,0,0)$, $(0,4,0)$, $(0,0,2)$. What is the volume of the tetrahedron?`,
       r`4`,
       [[r`24`, r`24 is the whole box. Take one sixth.`], [r`8`, r`You took one third. It is one sixth.`]],
-      r`The determinant is $3 \times 4 \times 2$. Divide by 6.`
+      r`The box is $3 \times 4 \times 2$. Divide by 6.`
     ),
     step(
-      r`A volume is never minus, so drop the sign of the determinant.`,
-      r`The determinant of the three edges is $-30$. What is the volume?`,
+      r`To work out a determinant, cover one top number's column. In the two rows below, do first times last minus the other pair, then multiply by that top number. Add the three with signs plus, minus, plus. A volume is never minus, so drop a minus sign.`,
+      r`The edges from one corner are $(1,2,0)$, $(3,1,0)$, $(0,0,6)$. What is the volume of the tetrahedron?`,
       r`5`,
-      [[r`$-5$`, r`A volume cannot be minus.`], [r`30`, r`Take one sixth of it.`]],
-      r`Drop the sign, then divide by 6.`
+      [[r`$-5$`, r`A volume cannot be minus. Drop the sign.`], [r`7`, r`The middle term takes a minus sign.`]],
+      r`The top row gives $1 \times 6$, then minus $2 \times 18$, then 0.`
     ),
     step(
       r`If the volume is given and a number is unknown, multiply the volume by 6 first. The determinant is plus or minus that.`,
-      r`The determinant is $2p + 4$, the volume is 3 and $p > 0$. What is $p$?`,
-      r`7`,
-      [[r`$-\frac{1}{2}$`, r`You put the determinant equal to the volume. First multiply the volume by 6.`], [r`$-11$`, r`It fits the volume, but the question says $p > 0$.`]],
-      r`$2p + 4$ is $18$ or $-18$.`
+      r`The determinant is $2p - 4$, the volume is 3 and $p > 0$. What is $p$?`,
+      r`11`,
+      [[r`$\frac{7}{2}$`, r`You put the determinant equal to the volume. First multiply the volume by 6.`], [r`7`, r`Check the sign. The minus 4 moves across as plus 4.`]],
+      r`$2p - 4$ is $18$ or $-18$.`
     )
   ),
 
@@ -88,11 +88,11 @@ export const TEACH: TeachSet = {
       r`$2 \times 3 \times 5$, then divide by 6.`
     ),
     step(
-      r`Sometimes the plane is parallel to two lines. Then its normal is the cross product of their directions. A point on the plane gives the constant.`,
-      r`A normal is $(1,1,1)$ and the plane passes through $(1,2,3)$. What is its equation?`,
+      r`Sometimes the plane is parallel to two lines. Its normal (at right angles to the plane) is the cross product: $(a,b,c) \times (d,e,f) = (bf-ce,\ cd-af,\ ae-bd)$. These go in front of $x, y, z$. A point on the plane gives the constant.`,
+      r`A plane is parallel to $(1,0,-1)$ and $(0,1,-1)$ and passes through $(1,2,3)$. What is its equation?`,
       r`$x+y+z=6$`,
-      [[r`$x+y+z=0$`, r`That plane goes through the origin, not through $(1,2,3)$.`], [r`$x+2y+3z=6$`, r`The numbers in front come from the normal, not from the point.`]],
-      r`Write $x + y + z = k$ and put the point in.`
+      [[r`$x+y+z=0$`, r`That plane goes through the origin, not through $(1,2,3)$.`], [r`$x+y-2z=-3$`, r`You added the two directions. The normal is their cross product.`]],
+      r`Cross the two directions to get the normal. Then put the point in to find the constant.`
     ),
     step(
       r`You may be asked for the area of triangle ABC. With cut lengths $a, b, c$ it is $\frac{1}{2}\sqrt{(ab)^2+(bc)^2+(ca)^2}$.`,

@@ -9,7 +9,7 @@ export const TEACH: TeachSet = {
   "cetsl-distance-from-a-point-to-a-line": teaching(
     r`Distance $= \dfrac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}$. "At distance $d$" gives two answers.`,
     step(
-      r`The distance from a point to a line means the shortest one, straight across. From the origin to $ax + by + c = 0$ it is $\dfrac{|c|}{\sqrt{a^2 + b^2}}$.`,
+      r`The distance from a point to a line means the shortest one, straight across. From the origin to $ax + by + c = 0$ it is $\dfrac{|c|}{\sqrt{a^2 + b^2}}$. The bars in $|c|$ mean: drop any minus sign.`,
       r`How far is the origin from $3x - 4y + 10 = 0$?`,
       r`2`,
       [[r`10`, r`Divide by $\sqrt{a^2 + b^2}$.`], [r`$\frac{2}{5}$`, r`Take the root of $9 + 16$.`]],
@@ -83,7 +83,7 @@ export const TEACH: TeachSet = {
       r`Solve $x + y = 5$ with $x - y = -1$.`
     ),
     step(
-      r`One line does both: $\dfrac{h - x_1}{a} = \dfrac{k - y_1}{b} = -\dfrac{ax_1 + by_1 + c}{a^2 + b^2}$. Keep the minus sign.`,
+      r`Call the foot $(h, k)$, the point $(x_1, y_1)$ and the line $ax + by + c = 0$. One formula gives the foot: $\dfrac{h - x_1}{a} = \dfrac{k - y_1}{b} = -\dfrac{ax_1 + by_1 + c}{a^2 + b^2}$. Keep the minus sign.`,
       r`What is the foot from $(0, 0)$ to $3x + 4y - 25 = 0$?`,
       r`$(3, 4)$`,
       [[r`$(-3, -4)$`, r`You lost the minus in front. Check it is on the line.`], [r`$(4, 3)$`, r`$h$ goes with 3 and $k$ with 4.`]],
@@ -106,7 +106,7 @@ export const TEACH: TeachSet = {
       r`$y = 2x - 1$`,
       [[r`$y = 2x$`, r`That does not pass through $(1, 1)$.`], [r`$x + 2y = 3$`, r`That is perpendicular to $y = 2x$. Keep the same slope.`]],
       r`$y - 1 = 2(x - 1)$.`,
-      { title: "Two ways to the same line", axes: true, x: [-1, 9], y: [-1, 7], points: { P: [1, 1] }, items: [{ kind: "line", through: [[2, 6], [6, 2]], label: "x + y = 8" }, { kind: "segment", from: "P", to: [4, 4], dash: true }, { kind: "segment", from: "P", to: [7, 1], tone: "amber" }] }
+      { title: "Two ways to the same line", axes: true, x: [-1, 9], y: [-1, 7], points: { P: [1, 1] }, items: [{ kind: "line", through: [[2, 6], [6, 2]], label: "x + y = 8" }, { kind: "segment", from: "P", to: [4, 4], dash: true, label: "shortest" }, { kind: "segment", from: "P", to: [7, 1], tone: "amber", label: "sideways" }] }
     ),
     step(
       r`Next solve the path with the target line. That gives the point where you arrive.`,

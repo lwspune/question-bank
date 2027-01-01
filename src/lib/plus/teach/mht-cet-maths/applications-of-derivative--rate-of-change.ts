@@ -16,7 +16,7 @@ export const TEACH: TeachSet = {
       r`$\dfrac{dA}{dt} = \dfrac{\sqrt{3}}{4} \times 2s \times \dfrac{ds}{dt}$.`
     ),
     step(
-      r`"How fast is it being forgotten" is also a derivative. For $(1 - 0.1t)^2$ it is $2(1 - 0.1t)$ times the derivative of the inside. The magnitude drops the minus.`,
+      r`"How fast is it being forgotten" is also a derivative. For $(1 - 0.1t)^2$ it is $2(1 - 0.1t)$ times the derivative of the inside. Magnitude means the size only, so drop the minus.`,
       r`Facts remembered after $t$ days: $50(1 - 0.1t)^2$. What is the magnitude of the rate of forgetting at $t = 4$?`,
       r`$6$`,
       [[r`$18$`, r`That is how many are still remembered, not how fast they go.`], [r`$60$`, r`You forgot the derivative of the inside, which is $-0.1$.`]],
@@ -73,17 +73,17 @@ export const TEACH: TeachSet = {
   "cetaod-related-rates-cone-bowl-cylinder": teaching(
     r`Get $V$ with only one letter, then differentiate. A melting coat uses the outer radius.`,
     step(
-      r`A cylinder's radius stays fixed, so $V = \pi R^2 h$ has only one thing changing: $h$. Then $\dfrac{dV}{dt} = \pi R^2\dfrac{dh}{dt}$.`,
-      r`A tank has radius 5 m. The water level rises 2 m/s. How fast does the volume grow?`,
-      r`$50\pi$ m$^3$/s`,
-      [[r`$10\pi$ m$^3$/s`, r`The radius is squared.`], [r`$20\pi$ m$^3$/s`, r`$R$ does not change, so do not differentiate $R^2$.`]],
-      r`$\pi \times 25 \times 2$.`
+      r`A cylinder's radius stays fixed, so in $V = \pi R^2 h$ only $h$ changes. A round bowl of radius $R$ is the same idea: water of depth $x$ has $V = \pi\left(Rx^2 - \dfrac{x^3}{3}\right)$, and only $x$ changes.`,
+      r`A bowl has $R = 5$ cm. The water depth rises at 1 cm/s. How fast does the volume grow when $x = 2$ cm?`,
+      r`$16\pi$ cm$^3$/s`,
+      [[r`$20\pi$ cm$^3$/s`, r`You left out the $\dfrac{x^3}{3}$ part. It changes too.`], [r`$\dfrac{52\pi}{3}$ cm$^3$/s`, r`That is the volume of water. Differentiate it first.`]],
+      r`$\dfrac{dV}{dt} = \pi(2Rx - x^2)\dfrac{dx}{dt}$. Put in the numbers.`
     ),
     step(
-      r`A cone has two lengths, $r$ and $h$. Use how they are tied, and replace $r$ BEFORE you differentiate. With $r = \frac{h}{2}$, $V = \frac{1}{3}\pi r^2h$ becomes $\dfrac{\pi h^3}{12}$.`,
+      r`A cone has two lengths, $r$ and $h$. The shape ties them, so replace $r$ BEFORE you differentiate. The water in a cone tank has the same shape as the tank, so $\dfrac{r}{h}$ never changes. For a tank of height 8 and radius 4, $r = \frac{h}{2}$. Then $V = \frac{1}{3}\pi r^2h$ becomes $\dfrac{\pi h^3}{12}$.`,
       r`A cone has $r = \frac{h}{3}$. What is $V$ using only $h$?`,
       r`$\dfrac{\pi h^3}{27}$`,
-      [[r`$\dfrac{\pi h^3}{9}$`, r`You left out the $\frac{1}{3}$ of the cone formula.`], [r`$\dfrac{\pi h^2}{9}$`, r`$r$ must be squared before you multiply by $h$.`]],
+      [[r`$\dfrac{\pi h^3}{9}$`, r`You left out the $\frac{1}{3}$ of the cone formula.`], [r`$\dfrac{\pi h^2}{27}$`, r`You squared $r$ but left out the $h$ of the cone formula.`]],
       r`Put $r = \frac{h}{3}$ into $\frac{1}{3}\pi r^2 h$.`
     ),
     step(
@@ -106,7 +106,7 @@ export const TEACH: TeachSet = {
   "cetaod-ladder-sliding-rod": teaching(
     r`Write $x^2 + y^2 = L^2$ and differentiate it. Keep one unit.`,
     step(
-      r`A ladder against a wall makes a right triangle. Its length never changes, so $x^2 + y^2 = L^2$ at every moment.`,
+      r`A ladder against a wall makes a right triangle. Call the foot's distance from the wall $x$ and the top's height $y$. The length $L$ never changes, so $x^2 + y^2 = L^2$ at every moment.`,
       r`A 10 m ladder has its foot 6 m from the wall. How high up is its top?`,
       r`$8$ m`,
       [[r`$4$ m`, r`Subtract the squares, not the lengths.`], [r`$\sqrt{136}$ m`, r`The ladder is the longest side, so take away.`]],
@@ -128,7 +128,7 @@ export const TEACH: TeachSet = {
       r`Fall speed is $\dfrac{3}{4} \times 0.4$ m/s. Then change to cm.`
     ),
     step(
-      r`For a plane flying level at height $h$, the distance from you is $z$, with $z^2 = x^2 + h^2$. Since $h$ is fixed, $\dfrac{dz}{dt} = \dfrac{x}{z}\dfrac{dx}{dt}$.`,
+      r`A plane flies level at height $h$. Its distance along the ground is $x$ and its straight distance from you is $z$, with $z^2 = x^2 + h^2$. Since $h$ is fixed, $\dfrac{dz}{dt} = \dfrac{x}{z}\dfrac{dx}{dt}$.`,
       r`A plane 3 km high flies towards you at 500 km/h. How fast does the distance shrink when it is 5 km from you?`,
       r`$400$ km/h`,
       [[r`$500$ km/h`, r`Only part of the speed goes towards you.`], [r`$300$ km/h`, r`The top of the fraction is the ground distance, not the height.`]],
@@ -161,12 +161,12 @@ export const TEACH: TeachSet = {
       r`Top: $3 \times 1 + 4 \times 2$. $D = 5$.`
     ),
     step(
-      r`A triangle with one moving corner: write its area in $x$ first. With $A(a, 0)$, $B(0, b)$ and $C(x, x)$ between $O$ and $AB$, the area is $\frac{1}{2}\left(ab - (a+b)x\right)$.`,
+      r`A triangle with one moving corner: write its area in $x$ first. Here $C(x, x)$ is inside triangle $OAB$. So area $ABC$ is triangle $OAB$ minus triangles $OAC$ and $OBC$.`,
       r`$A(4, 0)$, $B(0, 2)$ and $C(x, x)$ is near $O$. What is $\dfrac{ds}{dx}$ for the area $s$?`,
       r`$-3$`,
       [[r`$3$`, r`As $C$ moves towards $AB$, the area gets smaller.`], [r`$-6$`, r`You lost the half in the area.`]],
-      r`$s = \frac{1}{2}(8 - 6x)$. Differentiate.`,
-      draw("The moving corner C", { O: [0, 0], A: [4, 0], B: [0, 2], C: [0.8, 0.8] }, [side("A", "B", undefined, false), side("A", "C", undefined, false), side("B", "C", undefined, false), side("O", "A"), side("O", "B")], { O: "O", A: "A", B: "B", C: "C" })
+      r`$OAB$ is $\frac{1}{2} \times 4 \times 2$, and $OAC$ is $\frac{1}{2} \times 4 \times x$. Find $OBC$ the same way, subtract, then differentiate.`,
+      draw("The moving corner C", { O: [0, 0], A: [4, 0], B: [0, 2], C: [0.8, 0.8] }, [side("A", "B", undefined, false), side("A", "C", undefined, false), side("B", "C", undefined, false), side("O", "A"), side("O", "B"), side("O", "C")], { O: "O", A: "A", B: "B", C: "C" })
     )
   ),
 
@@ -187,7 +187,7 @@ export const TEACH: TeachSet = {
       r`$v = 24 - 6t = 0$, then find $s$ at that $t$.`
     ),
     step(
-      r`For a ball thrown up, "hits the ground" means $s = 0$ again. Find that $t$, then $v$. Going down, $v$ is minus.`,
+      r`For a ball thrown up, $s$ is its height. "Hits the ground" means $s = 0$ again. Find that $t$, then $v$. Going down, $v$ is minus.`,
       r`$s = 64t - 16t^2$. What is the velocity when it hits the ground?`,
       r`$-64$`,
       [[r`0`, r`$v = 0$ is at the top of the flight.`], [r`64`, r`On the way down the velocity is minus.`]],
@@ -205,21 +205,21 @@ export const TEACH: TeachSet = {
   "cetaod-integrate-rate-back": teaching(
     r`Rate given, quantity wanted: integrate, and add the starting value.`,
     step(
-      r`This is the reverse of differentiating. Acceleration is the rate of velocity, so integrate it to get velocity. From rest, $v = 0$ at $t = 0$.`,
+      r`Integrating is the reverse of differentiating. Acceleration is the rate of velocity, so integrate it to get velocity. To integrate $t^n$, raise the power by 1 and divide by the new power. From rest, $v = 0$ at $t = 0$.`,
       r`A particle starts from rest with $a = 3t^2$. What is $v$ at $t = 2$?`,
       r`8`,
       [[r`12`, r`That is the acceleration at that time. Integrate it.`], [r`24`, r`When you integrate, divide by the new power.`]],
       r`The integral of $3t^2$ is $t^3$.`
     ),
     step(
-      r`Often the moment is hidden: "when the acceleration is zero". First solve $a = 0$ for $t$, then find $v$ at that $t$.`,
+      r`Often the moment is hidden: "when the acceleration is zero". First solve $a = 0$ for $t$, then find $v$ at that $t$. A plain number like 5 integrates to $5t$.`,
       r`A particle starts from rest with $a = 6 - t$. What is $v$ when the acceleration is zero?`,
       r`18`,
-      [[r`6`, r`That is the time. Now find the velocity at it.`], [r`36`, r`The integral of $t$ is $\dfrac{t^2}{2}$.`]],
+      [[r`6`, r`That is the time. Now find the velocity at it.`], [r`36`, r`You integrated only the 6. The minus $t$ part counts too.`]],
       r`$v = 6t - \dfrac{t^2}{2}$. Which $t$ makes $a = 0$?`
     ),
     step(
-      r`For production, the integral gives only the extra made. Add what was made before: new level $= P_0 + \displaystyle\int_0^n \dfrac{dP}{dx}\,dx$.`,
+      r`For production, the integral gives only the extra made. Add what was made before, $P_0$: new level $= P_0 + \displaystyle\int_0^n \dfrac{dP}{dx}\,dx$. The $\int_0^n$ means integrate, put in $n$, then take away the value at 0. Write $\sqrt{x}$ as $x^{1/2}$.`,
       r`A firm makes 500 items. $\dfrac{dP}{dx} = 30 - 3\sqrt{x}$ for extra workers $x$. What is the level with 4 more workers?`,
       r`604`,
       [[r`104`, r`That is only the extra. Add the 500.`], [r`596`, r`The integral of $3\sqrt{x}$ is $2x^{3/2}$.`]],

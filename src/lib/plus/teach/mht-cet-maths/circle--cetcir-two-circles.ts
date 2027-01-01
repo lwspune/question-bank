@@ -7,7 +7,7 @@ const r = String.raw;
 /** MHT-CET Maths, Circle: Two Circles. */
 export const TEACH: TeachSet = {
   "cetcir-relative-position-and-common-tangents": teaching(
-    r`Compare $d$ with $r_1 + r_2$ and the gap of the radii. Apart to nested: 4, 3, 2, 1, 0 tangents.`,
+    r`Compare $d$ with $r_1 + r_2$ and the gap of the radii. From far apart to one inside the other: 4, 3, 2, 1, 0 tangents.`,
     step(
       r`A common tangent is one line that touches both circles. Picture two circles far apart. Some lines pass with both circles on one side, some cross between them.`,
       r`How many common tangents do two circles far apart have?`,
@@ -17,7 +17,7 @@ export const TEACH: TeachSet = {
       draw("Two circles far apart", { C: [0, 0], D: [7, 0] }, [{ kind: "circle", center: "C", r: 2 }, { kind: "circle", center: "D", r: 3 }, side("C", "D", "d")], { C: "", D: "" })
     ),
     step(
-      r`Find $d$, the distance between centres. Apart is $d > r_1 + r_2$, and touching outside, $d = r_1 + r_2$, has 3. Closer than that they cross, and 2 remain.`,
+      r`Let $d$ be the distance between centres. Apart, $d > r_1 + r_2$, gives 4. Touching, $d = r_1 + r_2$, gives 3. Move them a little closer so they cross: 2 remain.`,
       r`The radii are 2 and 3, and $d = 4$. How many common tangents?`,
       r`$2$`,
       [[r`$3$`, r`3 needs $d = 5$. Here the circles overlap.`], [r`$4$`, r`4 needs $d$ bigger than 5.`]],
@@ -50,7 +50,7 @@ export const TEACH: TeachSet = {
       draw("Touching from outside", { C: [0, 0], D: [5, 0], T: [2, 0] }, [{ kind: "circle", center: "C", r: 2 }, { kind: "circle", center: "D", r: 3 }, side("C", "D", undefined, false)], { C: "", D: "", T: "T" })
     ),
     step(
-      r`When one touches the other from inside, the centres are close. The distance is the difference: $d = |r_1 - r_2|$.`,
+      r`When one touches the other from inside, the centres are close. The distance between centres is the difference: $d = |r_1 - r_2|$.`,
       r`A circle of radius 7 has a smaller one touching it inside. The centres are 3 apart. What is the small radius?`,
       r`$4$`,
       [[r`$10$`, r`That is bigger than the outer circle.`], [r`$3$`, r`3 is $d$, the gap between the centres.`]],
@@ -58,10 +58,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`With an unknown, find $d$ and $r$ from the equations. Write the touching rule and square to remove the root.`,
-      r`$\sqrt{a^2 + 1} = 5 - |a|$. What is $|a|$?`,
+      r`A circle with centre $(-a, -1)$ and radius $|a|$ touches $x^2 + y^2 = 25$ from inside. What is $|a|$?`,
       r`$\frac{12}{5}$`,
-      [[r`$\frac{13}{5}$`, r`The 25 crosses the equals sign with a minus.`], [r`$4$`, r`Square the whole right side, with its middle term.`]],
-      r`$a^2 + 1 = 25 - 10|a| + a^2$.`
+      [[r`$\frac{13}{5}$`, r`Check the sign of the 1 when you move it across.`], [r`$2$`, r`The root of $a^2 + 1$ is not $a + 1$. Square both sides.`]],
+      r`$d = \sqrt{a^2 + 1}$, and this equals $5 - |a|$. Square both sides.`
     ),
     step(
       r`The touch point lies on the line of centres. For touching inside, the small centre is between the big centre and that point.`,

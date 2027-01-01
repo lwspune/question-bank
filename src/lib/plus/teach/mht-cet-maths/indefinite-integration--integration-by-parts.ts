@@ -15,7 +15,7 @@ export const TEACH: TeachSet = {
       r`Find the two parts in the list and see which comes first.`
     ),
     step(
-      r`Then $\int u\,dv = uv - \int v\,du$. For $\int x e^x\,dx$, $u = x$ and $v = e^x$. So it is $xe^x - \int e^x\,dx = xe^x - e^x + c$.`,
+      r`Then $\int u\,dv = uv - \int v\,du$, where $du$ is the derivative of $u$ times $dx$, and $v$ is the integral of the $dv$ part. For $\int x e^x\,dx$: $u = x$, so $du = dx$, and $dv = e^x\,dx$, so $v = e^x$. So it is $xe^x - \int e^x\,dx = xe^x - e^x + c$.`,
       r`What is $\int x\cos x\,dx$?`,
       r`$x\sin x + \cos x + c$`,
       [[r`$x\sin x - \cos x + c$`, r`$\int \sin x\,dx$ is $-\cos x$, and it is taken away.`], [r`$\frac{x^2}{2}\sin x + c$`, r`You cannot integrate the two parts one by one in a product.`]],
@@ -29,7 +29,7 @@ export const TEACH: TeachSet = {
       r`It is $x\tan^{-1}x - \int \frac{x}{1 + x^2}\,dx$.`
     ),
     step(
-      r`Do not forget to integrate the second part fully. It is $\int v\,du$, where $du$ is the derivative of $u$ times $dx$.`,
+      r`Do not forget to integrate the second part, $\int v\,du$, fully. First multiply $v$ and $du$ and make it simple.`,
       r`What is $\int x\log x\,dx$?`,
       r`$\frac{x^2}{2}\log x - \frac{x^2}{4} + c$`,
       [[r`$\frac{x^2}{2}\log x - \frac{x^2}{2} + c$`, r`$\int \frac{x}{2}\,dx$ has one more 2 below.`], [r`$\frac{x^2}{2}\log x - x + c$`, r`$v\,du$ is $\frac{x^2}{2} \cdot \frac{1}{x}$, which still has an $x$.`]],
@@ -47,7 +47,7 @@ export const TEACH: TeachSet = {
       r`$v = e^x$ and $du = -\sin x\,dx$.`
     ),
     step(
-      r`So $I = e^x\sin x - e^x\cos x - I$. The same $I$ came back. Do not do parts again. Move $I$ to the left.`,
+      r`Put that in: $I = e^x\sin x - (e^x\cos x + I)$. So $I = e^x\sin x - e^x\cos x - I$. The same $I$ came back. Do not do parts again. Move $I$ to the left.`,
       r`What is $I$?`,
       r`$\frac{e^x(\sin x - \cos x)}{2} + c$`,
       [[r`$e^x(\sin x - \cos x) + c$`, r`On the left you have $2I$. Halve it.`], [r`$\frac{e^x(\sin x + \cos x)}{2} + c$`, r`The $\cos x$ term keeps its minus.`]],
@@ -93,7 +93,7 @@ export const TEACH: TeachSet = {
       r`What is the derivative of $\frac{1}{x}$?`
     ),
     step(
-      r`Often an identity is needed first. Half angle formulas turn $\frac{1 + \sin x}{1 + \cos x}$ into $\frac{1}{2}\sec^2\frac{x}{2} + \tan\frac{x}{2}$.`,
+      r`Often an identity is needed first. Use $1 + \cos x = 2\cos^2\frac{x}{2}$ and $\sin x = 2\sin\frac{x}{2}\cos\frac{x}{2}$. They turn $\frac{1 + \sin x}{1 + \cos x}$ into $\frac{1}{2}\sec^2\frac{x}{2} + \tan\frac{x}{2}$.`,
       r`What is $\int e^x\,\frac{1 + \sin x}{1 + \cos x}\,dx$?`,
       r`$e^x\tan\frac{x}{2} + c$`,
       [[r`$\frac{e^x}{2}\sec^2\frac{x}{2} + c$`, r`That is the derivative part, not $f$.`], [r`$e^x\tan x + c$`, r`The angle is half here.`]],
@@ -104,7 +104,7 @@ export const TEACH: TeachSet = {
   "root-quadratic-standard-results": teaching(
     r`$\frac{x}{2} \times$ the root, then $\pm\frac{a^2}{2} \times$ ($\sin^{-1}\frac{x}{a}$ or the log). Minus only for $\sqrt{x^2 - a^2}$.`,
     step(
-      r`In the picture, the area under a circle is a triangle plus a slice. So $\int\sqrt{a^2 - x^2}\,dx = \frac{x}{2}\sqrt{a^2 - x^2} + \frac{a^2}{2}\sin^{-1}\frac{x}{a}$.`,
+      r`In the picture, the area under the circle from 0 to $x$ is a triangle plus a slice. So $\int\sqrt{a^2 - x^2}\,dx = \frac{x}{2}\sqrt{a^2 - x^2} + \frac{a^2}{2}\sin^{-1}\frac{x}{a}$.`,
       r`What is $\int\sqrt{16 - x^2}\,dx$?`,
       r`$\frac{x}{2}\sqrt{16 - x^2} + 8\sin^{-1}\frac{x}{4} + c$`,
       [[r`$\frac{x}{2}\sqrt{16 - x^2} + 16\sin^{-1}\frac{x}{4} + c$`, r`The number is $a^2$ halved.`], [r`$\frac{x}{2}\sqrt{16 - x^2} + 8\sin^{-1}\frac{x}{16} + c$`, r`Inside, divide by $a$, not $a^2$.`]],
@@ -125,7 +125,7 @@ export const TEACH: TeachSet = {
       }
     ),
     step(
-      r`With $\sqrt{x^2 + a^2}$, the slice part is a log: $\frac{x}{2}\sqrt{x^2 + a^2} + \frac{a^2}{2}\log|x + \sqrt{x^2 + a^2}|$.`,
+      r`With $\sqrt{x^2 + a^2}$, the second part is a log: $\frac{x}{2}\sqrt{x^2 + a^2} + \frac{a^2}{2}\log|x + \sqrt{x^2 + a^2}|$.`,
       r`What is $\int\sqrt{x^2 + 4}\,dx$?`,
       r`$\frac{x}{2}\sqrt{x^2 + 4} + 2\log|x + \sqrt{x^2 + 4}| + c$`,
       [[r`$\frac{x}{2}\sqrt{x^2 + 4} - 2\log|x + \sqrt{x^2 + 4}| + c$`, r`The minus belongs to $x^2 - a^2$.`], [r`$\frac{x}{2}\sqrt{x^2 + 4} + 4\log|x + \sqrt{x^2 + 4}| + c$`, r`Halve $a^2$.`]],
@@ -150,7 +150,7 @@ export const TEACH: TeachSet = {
   "tabular-by-parts": teaching(
     r`Polynomial times easy function: differentiate down, integrate across, and alternate $+, -, +, -$.`,
     step(
-      r`If one part is a power of $x$, write its derivatives until 0, and integrate the other part again and again. Then $\int uv\,dx = uv_1 - u'v_2 + u''v_3$, where $v_1, v_2, v_3$ are the integrals.`,
+      r`If one part is a power of $x$, call it $u$ and the other part $v$. Differentiate $u$ until you get 0, and integrate $v$ again and again. Then $\int uv\,dx = uv_1 - u'v_2 + u''v_3 - \dots$, where $v_1, v_2, v_3$ are those integrals of $v$.`,
       r`$\int x^2 e^x\,dx = e^x f(x) + c$. What is $f(x)$?`,
       r`$x^2 - 2x + 2$`,
       [[r`$x^2 + 2x + 2$`, r`The signs take turns, plus and minus.`], [r`$x^2 - 2x$`, r`The derivatives go on to 2 before they reach 0.`]],
@@ -167,11 +167,11 @@ export const TEACH: TeachSet = {
       r`Now put them together for $\int x^3\cos x\,dx$: $u = x^3$, $u' = 3x^2$, $u'' = 6x$, $u''' = 6$. The signs are $+, -, +, -$.`,
       r`What is $\int x^3\cos x\,dx$?`,
       r`$x^3\sin x + 3x^2\cos x - 6x\sin x - 6\cos x + c$`,
-      [[r`$x^3\sin x + 3x^2\cos x - 6x\sin x + 6\cos x + c$`, r`The last term has two minuses to join: the sign and $v_4 = \cos x$.`], [r`$x^3\sin x - 3x^2\cos x - 6x\sin x + 6\cos x + c$`, r`$-u'v_2$ has $v_2 = -\cos x$, so it turns plus.`]],
+      [[r`$x^3\sin x + 3x^2\cos x - 6x\sin x + 6\cos x + c$`, r`Check the last sign. It is $-u'''v_4$, and $v_4 = \cos x$.`], [r`$x^3\sin x - 3x^2\cos x - 6x\sin x + 6\cos x + c$`, r`$-u'v_2$ has $v_2 = -\cos x$, so it turns plus.`]],
       r`Use $v_1 = \sin x$, $v_2 = -\cos x$, $v_3 = -\sin x$, $v_4 = \cos x$.`
     ),
     step(
-      r`Questions may then ask about $f(x)$, like its smallest value. Complete the square to find it.`,
+      r`Sometimes you need the smallest value of this $f(x)$. Complete the square: a square is never below 0.`,
       r`What is the smallest value of $f(x) = x^2 - 2x + 2$?`,
       r`1`,
       [[r`2`, r`That is $f(0)$. The curve goes lower.`], [r`0`, r`The square is never below 0, but something is left beside it.`]],

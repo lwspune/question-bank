@@ -7,7 +7,7 @@ const r = String.raw;
 /** MHT-CET Maths, Pair of Straight Lines: General Second-Degree Equation. */
 export const TEACH: TeachSet = {
   "cetpsl-condition-for-a-pair": teaching(
-    r`Two lines when $abc + 2fgh - af^2 - bg^2 - ch^2 = 0$. Here $f, g, h$ are halves.`,
+    r`A pair of lines needs $abc + 2fgh - af^2 - bg^2 - ch^2 = 0$, with $f, g, h$ as halves. Then check each answer.`,
     step(
       r`$(x - 1)(y - 2) = 0$ is two lines. Open it: $xy - 2x - y + 2 = 0$. The general shape is $ax^2 + 2hxy + by^2 + 2gx + 2fy + c = 0$.`,
       r`In $x^2 + 4xy + y^2 + 6x - 8y + 2 = 0$, what is $g$?`,
@@ -19,7 +19,7 @@ export const TEACH: TeachSet = {
       r`Most such equations are not two lines. They are only when $abc + 2fgh - af^2 - bg^2 - ch^2 = 0$. An unknown number comes out of this.`,
       r`$x^2 - y^2 + 2x + k = 0$ is a pair of lines. What is $k$?`,
       r`$1$`,
-      [[r`$-1$`, r`Here $-bg^2$ is plus 1, since $b = -1$.`], [r`$0$`, r`Put $b = -1$ and $g = 1$ in the rule. It does not give 0.`]],
+      [[r`$-1$`, r`Here $-bg^2$ is plus 1, since $b = -1$.`], [r`$0$`, r`You lost the $-bg^2$ part. It is not 0 here.`]],
       r`$a = 1$, $b = -1$, $g = 1$, $f = 0$, $h = 0$, $c = k$.`
     ),
     step(
@@ -30,7 +30,7 @@ export const TEACH: TeachSet = {
       r`Write the equation with $k = 0$. Is it two lines?`
     ),
     step(
-      r`To find where the two lines cross, differentiate with respect to $x$, then $y$. Put each result equal to 0 and solve.`,
+      r`To find where the two lines cross, differentiate for $x$, keeping $y$ fixed: $x^2$ gives $2x$, $xy$ gives $y$, $x$ gives 1, a term with no $x$ gives 0. Do the same for $y$. Put both results equal to 0 and solve.`,
       r`Where do the lines $x^2 - y^2 - 2x + 4y - 3 = 0$ cross?`,
       r`$(1, 2)$`,
       [[r`$(-1, -2)$`, r`$2x - 2 = 0$ gives a plus value. Watch the sign.`], [r`$(2, 4)$`, r`Divide by the 2 that comes from differentiating.`]],
@@ -56,11 +56,11 @@ export const TEACH: TeachSet = {
       draw("The gap between two parallel lines", { A: [2, 0], B: [0, 2], C: [3, 0], D: [0, 3], P: [1, 1], Q: [1.5, 1.5] }, [{ kind: "line", through: ["A", "B"], label: "x + y = 2" }, { kind: "line", through: ["C", "D"], label: "x + y = 3" }, side("P", "Q", "gap")])
     ),
     step(
-      r`If there is a $k$ inside, the gap has $k$ in it. $(x - 2y)^2 + k(x - 2y) = 0$ is $x - 2y = 0$ and $x - 2y = -k$, with gap $\dfrac{|k|}{\sqrt{5}}$.`,
-      r`The lines $(x + 3y)^2 + k(x + 3y) = 0$ are 3 apart, with $k > 0$. What is $k$?`,
+      r`It may come opened up. $x^2 - 4xy + 4y^2 + kx - 2ky = 0$ is $(x - 2y)^2 + k(x - 2y) = 0$. So $x - 2y = 0$ or $-k$, and the gap is $\dfrac{|k|}{\sqrt{5}}$.`,
+      r`The lines $x^2 + 6xy + 9y^2 + kx + 3ky = 0$ are 3 apart, with $k > 0$. What is $k$?`,
       r`$3\sqrt{10}$`,
       [[r`$3$`, r`$k$ is the difference of the constants. The gap still divides it by a root.`], [r`$3\sqrt{5}$`, r`The root uses the numbers in $x + 3y$.`]],
-      r`$\dfrac{k}{\sqrt{1 + 9}} = 3$.`
+      r`It is $(x + 3y)^2 + k(x + 3y) = 0$. Find the two lines first.`
     ),
     step(
       r`The line halfway between the two has the same left side. Its constant is the average of the two constants.`,
@@ -72,7 +72,7 @@ export const TEACH: TeachSet = {
   ),
 
   "cetpsl-product-of-distances-from-a-point": teaching(
-    r`Product of distances: put the point in the left side, then divide by $\sqrt{(a - b)^2 + 4h^2}$.`,
+    r`Pair through the origin: put the point in the left side, drop the sign, divide by $\sqrt{(a - b)^2 + 4h^2}$.`,
     step(
       r`First split the pair into two lines. The distance from $(x_1, y_1)$ to $ax + by = 0$ is $\dfrac{|ax_1 + by_1|}{\sqrt{a^2 + b^2}}$.`,
       r`How far is $(2, 1)$ from the line $x - y = 0$?`,
@@ -88,7 +88,7 @@ export const TEACH: TeachSet = {
       r`One is $\frac{2}{\sqrt{2}}$. Find the other, then multiply.`
     ),
     step(
-      r`A shortcut for a pair through the origin: no need to split. It is $\dfrac{|ax_1^2 + 2hx_1y_1 + by_1^2|}{\sqrt{(a - b)^2 + 4h^2}}$.`,
+      r`For $ax^2 + 2hxy + by^2 = 0$ there is a shortcut, with no splitting. The product is $\dfrac{|ax_1^2 + 2hx_1y_1 + by_1^2|}{\sqrt{(a - b)^2 + 4h^2}}$.`,
       r`What is the product of distances from $(1, 1)$ to $3x^2 + 8xy - 3y^2 = 0$?`,
       r`$\frac{4}{5}$`,
       [[r`$\frac{4}{3}$`, r`The bottom also has $4h^2$.`], [r`$8$`, r`That is only the top. Divide by the root.`]],

@@ -22,7 +22,7 @@ export const TEACH: TeachSet = {
       r`Look for the one where every term on the top has one degree, and the bottom has it too.`
     ),
     step(
-      r`A function of $\frac{y}{x}$ alone, like $\sin\frac{y}{x}$, is fine. Doubling both $x$ and $y$ does not change it. A function of $x$ or $y$ on its own changes.`,
+      r`Another test: double both $x$ and $y$. A homogeneous expression comes out as a number times what it was. $\sin\frac{y}{x}$ does not change at all, so the number is 1.`,
       r`Which is not homogeneous?`,
       r`$x + \sin y$`,
       [[r`$e^{y/x}$`, r`This depends only on $\frac{y}{x}$.`], [r`$\sqrt{x^2 + y^2}$`, r`Doubling $x$ and $y$ just doubles this, so it has degree 1.`]],
@@ -54,11 +54,11 @@ export const TEACH: TeachSet = {
       r`Write $v$ as $\dfrac{v(1 + v)}{1 + v}$.`
     ),
     step(
-      r`Now $v$ and $x$ separate. With $x\frac{dv}{dx} = \frac{1}{v}$ you get $v\,dv = \frac{dx}{x}$, so $v^2 = 2\log x + c$.`,
-      r`Separate $x\,\dfrac{dv}{dx} = 1 + v^2$.`,
-      r`$\dfrac{dv}{1 + v^2} = \dfrac{dx}{x}$`,
-      [[r`$(1 + v^2)\,dv = \dfrac{dx}{x}$`, r`$1 + v^2$ multiplies on the right, so it divides on the left.`], [r`$\dfrac{dv}{1 + v^2} = x\,dx$`, r`$x$ is on the left side, so it moves down on the right.`]],
-      r`Divide by $1 + v^2$ and by $x$.`
+      r`Now separate: $v$ goes with $dv$, $x$ with $dx$. With $x\frac{dv}{dx} = \frac{1}{v}$, $v\,dv = \frac{dx}{x}$. If the $v$ side is a fraction with two terms on top, split it in two. Useful: $\int\frac{dv}{1 + v^2} = \tan^{-1}v$, and a top that is the derivative of the bottom gives $\log$ of the bottom.`,
+      r`$x\,\dfrac{dv}{dx} = \dfrac{1 + v^2}{1 - v}$. What is the integral on the $v$ side?`,
+      r`$\tan^{-1}v - \frac{1}{2}\log(1 + v^2)$`,
+      [[r`$\tan^{-1}v - \log(1 + v^2)$`, r`The derivative of $\log(1 + v^2)$ has a 2 on top, so you need a half.`], [r`$\tan^{-1}v + \frac{1}{2}\log(1 + v^2)$`, r`The second part is $-\frac{v}{1 + v^2}$, so its integral stays minus.`]],
+      r`Turn the fraction over to get $\dfrac{1 - v}{1 + v^2}\,dv$. Then split the top.`
     ),
     step(
       r`Last, put $v = \frac{y}{x}$ back. The answer must be in $x$ and $y$.`,
@@ -83,7 +83,7 @@ export const TEACH: TeachSet = {
       r`Same curves, but $y(1) = 4$. What is $c$?`,
       r`8`,
       [[r`16`, r`Do not forget the 2 in front of the bracket.`], [r`2`, r`$y^2$ is 16, not 4.`]],
-      r`$16 = 2(0 + c)$.`
+      r`Put $x = 1$ and $y = 4$ in the equation. $\log 1$ is 0.`
     ),
     step(
       r`$(x^2 + y^2)\,dy = xy\,dx$ gives, after $y = vx$, the answer $\log y - \frac{x^2}{2y^2} = c$.`,
@@ -108,10 +108,10 @@ export const TEACH: TeachSet = {
       r`Slope is $\dfrac{y}{x} + \tan\dfrac{y}{x}$. What is $x\,\dfrac{dv}{dx}$?`,
       r`$\tan v$`,
       [[r`$v + \tan v$`, r`The $v$ on the left takes away the $v$ on the right.`], [r`$\cot v$`, r`Nothing is turned over here.`]],
-      r`Write $v + x\,v' = v + \tan v$ and cancel.`
+      r`Start with $v + x\frac{dv}{dx}$ on the left, then cancel.`
     ),
     step(
-      r`With $\sec v$: $x\frac{dv}{dx} = \sec v$, so $\cos v\,dv = \frac{dx}{x}$. Then $\sin v = \log x + c$.`,
+      r`If the slope is $\frac{y}{x} + \sec\frac{y}{x}$, then $x\frac{dv}{dx} = \sec v$, so $\cos v\,dv = \frac{dx}{x}$. Then $\sin v = \log x + c$.`,
       r`The curve passes through $\left(1, \dfrac{\pi}{6}\right)$. What is $c$?`,
       r`$\frac{1}{2}$`,
       [[r`$\frac{\pi}{6}$`, r`Take the sin of $\frac{\pi}{6}$ first.`], [r`$\frac{\sqrt{3}}{2}$`, r`That is cos of $\frac{\pi}{6}$. We need sin.`]],
@@ -122,10 +122,10 @@ export const TEACH: TeachSet = {
       r`Integrate $-\sec^2 v\,dv = \dfrac{dx}{x}$.`,
       r`$\tan v = c - \log x$`,
       [[r`$\tan v = \log x + c$`, r`The minus sign in front of $\sec^2 v$ was lost.`], [r`$\sec v = c - \log x$`, r`$\sec^2 v$ is the derivative of $\tan v$.`]],
-      r`The left side is $-\tan v$.`
+      r`$\tan v$ has derivative $\sec^2 v$. Keep the minus in front.`
     ),
     step(
-      r`Use the point $\left(1, \frac{\pi}{4}\right)$ to get $c = 1$, so $\tan\frac{y}{x} = 1 - \log x$. Then make $y$ the subject.`,
+      r`Use the point $\left(1, \frac{\pi}{4}\right)$ to get $c = 1$, so $\tan\frac{y}{x} = 1 - \log x$, also written $\log\frac{e}{x}$. Then make $y$ the subject.`,
       r`Which is the curve?`,
       r`$y = x\tan^{-1}(1 - \log x)$`,
       [[r`$y = \tan^{-1}(1 - \log x)$`, r`$v$ is $\frac{y}{x}$, so multiply by $x$.`], [r`$y = \dfrac{1}{x}\tan^{-1}(1 - \log x)$`, r`$\frac{y}{x}$ needs $x$ to multiply, not divide.`]],

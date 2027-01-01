@@ -8,14 +8,14 @@ export const TEACH: TeachSet = {
   "cetsrf-evaluate-a-composite-at-a-point": teaching(
     r`Work from the inside out, one function at a time, with numbers.`,
     step(
-      r`$f(g(2))$ is a chain. Work out the inside, $g(2)$, first. Then give that number to $f$.`,
+      r`$f(g(2))$, also written $(f \circ g)(2)$, is a chain. Work out the inside, $g(2)$, first. Then give that number to $f$.`,
       r`$f(x) = x^2 + 1$ and $g(x) = 3x$. What is $f(g(2))$?`,
       r`37`,
       [[r`15`, r`You ran $f$ first. The inner function goes first.`], [r`30`, r`You multiplied $f(2)$ by $g(2)$. A chain is not a product.`]],
       r`Find $g(2)$, then put it into $x^2 + 1$.`
     ),
     step(
-      r`The order matters: $f(g(x))$ and $g(f(x))$ are usually different. $[x]$ means the greatest whole number not more than $x$.`,
+      r`The order matters: $f(g(x))$ and $g(f(x))$ are usually different. $[x]$ means the greatest integer not more than $x$.`,
       r`$f(x) = x^2$, $g(x) = [x]$. What is $g(f(\frac{5}{2}))$?`,
       r`6`,
       [[r`4`, r`That is $f(g(\frac{5}{2}))$. Here the square comes first.`], [r`$\frac{25}{4}$`, r`Now apply $[\,]$ to the result.`]],
@@ -58,11 +58,11 @@ export const TEACH: TeachSet = {
       r`For this $f$, what is $f(f(f(2)))$?`,
       r`$-\frac{1}{3}$`,
       [[r`2`, r`Two of the three cancel. One $f$ is still left.`], [r`$\frac{1}{3}$`, r`$1 - 2$ is $-1$. Keep the sign.`]],
-      r`It is the same as $f(2)$.`
+      r`Pair up two of the $f$'s. How many are left over?`
     ),
     step(
       r`If $f(f(x)) = x$ for all $x$, compare both sides. With $f(x) = \dfrac{ax}{x+1}$ we get $f(f(x)) = \dfrac{a^2x}{(a+1)x + 1}$.`,
-      r`Which $a$ makes this equal to $x$?`,
+      r`Which $a$ makes this equal to $x$ for all $x$?`,
       r`$a = -1$`,
       [[r`$a = 1$`, r`Then the bottom is $2x + 1$, not 1.`], [r`$a = 1$ or $-1$`, r`$a^2 = 1$ is not enough. The $x$ on the bottom must also vanish.`]],
       r`The bottom must be 1 and the top must be $x$.`
@@ -87,10 +87,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`If $g(f(x))$ is given and $f(2)$ is asked, put $x = 2$ at once. Then $f(2)$ is one unknown number $k$ in $g(k)$.`,
-      r`$g(x) = x^2 + x$, $g(f(1)) = 6$ and $f(1) > 0$. What is $f(1)$?`,
+      r`$g(x) = x^2 + x$, $g(f(x)) = 4x^2 + 2x$ and $f(1) > 0$. What is $f(1)$?`,
       r`2`,
-      [[r`6`, r`6 is $g(f(1))$. Solve $k^2 + k = 6$.`], [r`3`, r`The roots of $k^2 + k - 6$ are 2 and $-3$.`]],
-      r`Solve $k^2 + k - 6 = 0$.`
+      [[r`6`, r`6 is $g(f(1))$, not $f(1)$. Call $f(1)$ by $k$.`], [r`3`, r`Check it: $3^2 + 3$ is 12, not 6.`]],
+      r`Put $x = 1$ on the right side. Then $k^2 + k$ equals that number.`
     ),
     step(
       r`If $g(f(x))$ is a quadratic and $g$ is one too, $f$ is often linear. Try the choices, or find the $f$ that fits by completing the square.`,
@@ -102,7 +102,7 @@ export const TEACH: TeachSet = {
   ),
 
   "cetsrf-log-functional-identities": teaching(
-    r`Work out $1-u$ and $1+u$ apart. A power comes out of a log. In other rules, put in a clever value.`,
+    r`Work out $1-u$ and $1+u$ apart. A power comes out of a log. In other rules, put in a clever value. $f(-x) = f(x)$ means even.`,
     step(
       r`Take $f(x) = \log\dfrac{1-x}{1+x}$ and $u = \dfrac{2x}{1+x^2}$. To find $f(u)$, work out $1-u$ and $1+u$ one at a time, over $1+x^2$.`,
       r`What is $1 - u$?`,
@@ -115,7 +115,7 @@ export const TEACH: TeachSet = {
       r`So what is $f(u)$?`,
       r`$2f(x)$`,
       [[r`$(f(x))^2$`, r`The square is inside the log, so it comes out as a multiplier.`], [r`$-2f(x)$`, r`That is the ratio turned upside down. $1-x$ is still on top.`]],
-      r`$\log A^2 = 2\log A$.`
+      r`$f(u)$ is the log of that square. Where does a power go in a log?`
     ),
     step(
       r`If a rule has $f(x)$ and $f(1-x)$, write it again with $1-x$ in place of $x$. Now you have two equations. Solve them for $f(x)$.`,

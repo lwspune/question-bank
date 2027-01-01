@@ -1,5 +1,4 @@
 import { step, teaching } from "../core";
-import { side } from "../draw";
 import type { TeachSet } from "..";
 
 const r = String.raw;
@@ -14,7 +13,7 @@ export const TEACH: TeachSet = {
       r`$-3$`,
       [[r`$-2$`, r`$-2$ is above a number like $-2.1$. Go down.`], [r`$-1$`, r`$-1$ is above $x$. Go down, not up.`]],
       r`Take $x = -2.1$. Which integer sits just below it?`,
-      { title: "The staircase [x]", axes: true, x: [0, 4], y: [-0.5, 3.5], points: { A: [0, 0], B: [1, 0], C: [1, 1], D: [2, 1], E: [2, 2], F: [3, 2], G: [3, 3], H: [4, 3] }, names: { A: "", B: "", C: "", D: "", E: "", F: "", G: "", H: "" }, items: [side("A", "B", undefined, false), side("C", "D", undefined, false), side("E", "F", undefined, false), side("G", "H", undefined, false)] }
+      { title: "The staircase [x]", axes: true, x: [0, 4], y: [-0.5, 3.5], points: { A: [0, 0], B: [1, 1], C: [2, 2], D: [3, 3] }, names: { A: "", B: "", C: "", D: "" }, items: [{ kind: "segment", from: "A", to: [1, 0] }, { kind: "segment", from: "B", to: [2, 1] }, { kind: "segment", from: "C", to: [3, 2] }, { kind: "segment", from: "D", to: [4, 3] }] }
     ),
     step(
       r`So the jumps are exactly at the integers. For an open interval, count the integers strictly inside it. Remember 0.`,
@@ -24,8 +23,8 @@ export const TEACH: TeachSet = {
       r`List them: start at $-2$ and stop before 4.`
     ),
     step(
-      r`On a closed interval, the left end has no left side, so it is not a jump. The right end has no right side, but its left side still differs.`,
-      r`How many points of discontinuity does $[x]$ have on $[0, 3]$?`,
+      r`At the ends of a closed interval, check only the side inside. At an integer left end, $[x]$ agrees with its right side. At an integer right end, the left side is 1 less than the value there.`,
+      r`How many points of discontinuity (jumps) does $[x]$ have on $[0, 3]$?`,
       r`3`,
       [[r`4`, r`At 0 there is only the right side, and it agrees with $[0]$.`], [r`2`, r`Check 3: just before it $[x] = 2$, but $[3] = 3$.`]],
       r`Test 0, 1, 2 and 3 one at a time.`
@@ -63,7 +62,7 @@ export const TEACH: TeachSet = {
       r`On the left the sign is $-1$. On the right it is 1.`
     ),
     step(
-      r`When the top has the same factors as the bottom, they cancel up to sign. Each factor inside the modulus still leaves a jump.`,
+      r`When the top holds the factors of the bottom, do not just cancel. Each such pair leaves a sign. If what is left over is not 0 there, that point is a jump.`,
       r`Where is $\frac{x^2 - 5x + 6}{|(x - 2)(x - 3)|}$ discontinuous?`,
       r`At 2 and 3`,
       [[r`Nowhere`, r`The factors do not simply cancel. A sign is left over.`], [r`Only at 2`, r`Check 3 too. The sign also changes there.`]],
@@ -91,7 +90,7 @@ export const TEACH: TeachSet = {
       r`At a closed end only one side exists. At the right end, the left limit must equal the value.`,
       r`$f(x) = x + [x]$ on $[0, 2]$. Is it continuous at 2?`,
       r`No, 3 and 4 differ`,
-      [[r`Yes, $f(2) = 4$ exists`, r`A value alone is not enough. Compare it with the left side.`], [r`Yes, it is the end`, r`An end still has one side to check.`]],
+      [[r`Yes, $f(2) = 4$ exists`, r`A value alone is not enough. Compare it with the left side.`], [r`No, it has no right side`, r`An end needs only the side inside the interval.`]],
       r`Find the limit from below 2, then $f(2)$.`
     ),
     step(
@@ -138,7 +137,7 @@ export const TEACH: TeachSet = {
   "cetlim-vanishing-factor-swallows-the-jump": teaching(
     r`A jump times a factor that is 0 there disappears. Check the other factor at each integer.`,
     step(
-      r`$[x]$ jumps at integers. But multiply it by something that is 0 right there, and both sides come down to 0.`,
+      r`$[x]$ jumps at integers. But multiply it by a smooth factor that is 0 right there, and both sides come down to 0.`,
       r`What is $\lim_{x \to 2} (x - 2)[x]$?`,
       r`0`,
       [[r`1`, r`That is $[x]$ just below 2. Multiply by $x - 2$.`], [r`2`, r`That is $[x]$ just above 2. Multiply by $x - 2$.`]],

@@ -34,14 +34,14 @@ export const TEACH: TeachSet = {
       cooling
     ),
     step(
-      r`Newton's law: the rate of cooling is proportional to that gap. With body temperature $\theta$ and surroundings $\theta_s$, $\frac{d\theta}{dt} = -k(\theta - \theta_s)$, where $k$ is positive.`,
+      r`Newton's law: the rate of cooling is proportional to that gap. With body temperature $\theta$ and surroundings $\theta_s$, and $\frac{d\theta}{dt}$ for how fast $\theta$ changes, $\frac{d\theta}{dt} = -k(\theta - \theta_s)$, where $k$ is positive.`,
       r`Water is cooling in a room at $20^\circ$. Which equation is right?`,
       r`$\frac{d\theta}{dt} = -k(\theta - 20)$`,
       [[r`$\frac{d\theta}{dt} = -k\theta$`, r`This uses the temperature itself, not the gap.`], [r`$\frac{d\theta}{dt} = k(\theta - 20)$`, r`With $k$ positive, this makes hot water get hotter.`]],
       r`Put the room temperature in the bracket and keep the sign for cooling.`
     ),
     step(
-      r`So the cooling gets slower as the body comes close to the temperature of its surroundings.`,
+      r`The same equation says this: when the gap is half as big, the body cools half as fast.`,
       r`In air at $20^\circ$, a body cools from $100^\circ$ to $80^\circ$ in 5 minutes. How long for $80^\circ$ to $60^\circ$?`,
       r`More than 5 minutes`,
       [[r`Exactly 5 minutes`, r`The drop is the same, but the gap is now smaller.`], [r`Less than 5 minutes`, r`A smaller gap cools more slowly, not faster.`]],
@@ -50,7 +50,7 @@ export const TEACH: TeachSet = {
   ),
 
   "cetde-solving-log-form": teaching(
-    r`$\theta - \theta_s = (\theta_0 - \theta_s)e^{-kt}$. Work with the gap, then add the surroundings back.`,
+    r`$\theta - \theta_s = (\theta_0 - \theta_s)e^{-kt}$, where $\theta_0$ is the start. Shrink the gap, then add the surroundings back.`,
     step(
       r`Separate: $\frac{d\theta}{\theta - \theta_s} = -k\,dt$. Integrating gives $\log(\theta - \theta_s) = -kt + c$. The log is of the gap.`,
       r`The room is at $20^\circ$ and the body at $70^\circ$. Which number goes inside the log?`,
@@ -73,7 +73,7 @@ export const TEACH: TeachSet = {
       r`The starting gap is 50. Halve it, then add 20.`
     ),
     step(
-      r`To find a time, count how many times the gap halves to reach the one you want. Each halving takes the same time.`,
+      r`To find a time when the gap halves in the given time: each further halving takes that same time. Count the halvings to the gap you want.`,
       r`In air at 290 K, a body cools from 370 K to 330 K in 10 minutes. When does it reach 295 K?`,
       r`After 40 minutes`,
       [[r`After 50 minutes`, r`Count the halvings, not the gaps in your list.`], [r`After 30 minutes`, r`After three halvings the gap is still 10 K.`]],
@@ -98,7 +98,7 @@ export const TEACH: TeachSet = {
       r`The gap went from 50 to 30. Apply the same multiplier to 30, then add the room.`
     ),
     step(
-      r`For more intervals, raise the multiplier to the number of intervals. With 15 minute intervals, 60 minutes is 4 of them.`,
+      r`For more intervals, multiply by the same number once for each one. With 15 minute intervals, 60 minutes is 4 intervals, so the gap is multiplied 4 times.`,
       r`In a room at $25^\circ$, a body cools from $89^\circ$ to $57^\circ$ in 10 minutes. What is it after 30 minutes?`,
       r`$33^\circ$`,
       [[r`$41^\circ$`, r`That is after two intervals. Count again.`], [r`$8^\circ$`, r`That is the gap. Add the room back.`]],
@@ -131,7 +131,7 @@ export const TEACH: TeachSet = {
       r`Solve $(80 - \theta_s)^2 = (100 - \theta_s)(65 - \theta_s)$.`
     ),
     step(
-      r`For a time question, halve or multiply the gap until you reach the one wanted. Then multiply the number of steps by the step length.`,
+      r`For a time question, keep multiplying the gap by $r$ until you reach the one you want. Then multiply the number of steps by the step length.`,
       r`In a room at $20^\circ$, a body cools from $100^\circ$ to $60^\circ$ in 20 minutes. After how long in all is it at $30^\circ$?`,
       r`60 minutes`,
       [[r`35 minutes`, r`You used a steady 2 degrees a minute. Cooling slows down.`], [r`80 minutes`, r`That is four halvings, which is past $30^\circ$.`]],

@@ -89,11 +89,11 @@ export const TEACH: TeachSet = {
       r`$a - b = 3$ and $h = 3$.`
     ),
     step(
-      r`Since the bisectors are at right angles, their $x^2$ and $y^2$ numbers always add to 0. Use this to throw out wrong choices fast.`,
-      r`Which can be a pair of bisectors?`,
-      r`$5x^2 + 3xy - 5y^2 = 0$`,
-      [[r`$5x^2 + 3xy + 5y^2 = 0$`, r`$5 + 5$ is 10, not 0.`], [r`$x^2 + 4xy - 3y^2 = 0$`, r`$1 - 3$ is not 0.`]],
-      r`Add the number with $x^2$ to the number with $y^2$.`
+      r`A letter may be inside. Use the same formula to write the bisectors. Make the $x^2$ number 1, then match the $xy$ numbers.`,
+      r`The bisectors of $x^2 - 2pxy - y^2 = 0$ are $x^2 - 6xy - y^2 = 0$. What is $p$?`,
+      r`$-\frac{1}{3}$`,
+      [[r`$\frac{1}{3}$`, r`Keep the minus sign of $h$. Here $h = -p$.`], [r`$-\frac{1}{6}$`, r`You took $h = -2p$. It is half of the $xy$ number.`]],
+      r`$a = 1$, $b = -1$, $h = -p$. So $\dfrac{x^2 - y^2}{2} = \dfrac{xy}{-p}$.`
     )
   ),
 };

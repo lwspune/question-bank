@@ -8,18 +8,11 @@ export const TEACH: TeachSet = {
   "cetdiff-wrt-method": teaching(
     r`$\dfrac{du}{dv} = \dfrac{du/dx}{dv/dx}$. Put the point in at the end.`,
     step(
-      r`To differentiate $x^3$ against $x^2$, see how fast each changes with $x$, then divide: $\dfrac{3x^2}{2x} = \dfrac{3x}{2}$.`,
+      r`To differentiate $x^3$ against $x^2$, see how fast each changes with $x$, then divide: $\dfrac{3x^2}{2x} = \dfrac{3x}{2}$. The first one named goes on top.`,
       r`What is the derivative of $x^5$ with respect to $x^2$?`,
       r`$\dfrac52 x^3$`,
       [[r`$5x^4$`, r`That is against $x$. Divide by the rate of $x^2$.`], [r`$\dfrac{2}{5x^3}$`, r`The first function goes on top.`]],
       r`Find $\frac{du}{dx}$ and $\frac{dv}{dx}$, then divide.`
-    ),
-    step(
-      r`The first one named is the top. The one after "with respect to" is the bottom.`,
-      r`What is the derivative of $\log x$ with respect to $x^2$?`,
-      r`$\dfrac{1}{2x^2}$`,
-      [[r`$2x^2$`, r`It is upside down. $\log x$ goes on top.`], [r`$\dfrac{1}{2x}$`, r`Divide $\frac1x$ by $2x$, not just put 2 below $x$.`]],
-      r`$\frac1x$ divided by $2x$.`
     ),
     step(
       r`With a point given, form the ratio, simplify, then put the point in.`,
@@ -29,11 +22,18 @@ export const TEACH: TeachSet = {
       r`$\frac{2\sin x\cos x}{-\sin x}$.`
     ),
     step(
-      r`With inverse functions, shorten each first. For example, $\tan^{-1}\dfrac{x}{\sqrt{1-x^2}}$ is just $\sin^{-1}x$.`,
-      r`Find the derivative of $\tan^{-1}x$ with respect to $\sin^{-1}x$ at $x = \dfrac12$.`,
+      r`Shorten inverse functions first. Put $x = \sin\theta$. Then $\dfrac{x}{\sqrt{1-x^2}} = \dfrac{\sin\theta}{\cos\theta}$, so $\tan^{-1}$ of it is $\theta = \sin^{-1}x$. Rates: $\sin^{-1}x$ gives $\dfrac{1}{\sqrt{1-x^2}}$, $\tan^{-1}x$ gives $\dfrac{1}{1+x^2}$.`,
+      r`Find the derivative of $\tan^{-1}x$ with respect to $\cos^{-1}\sqrt{1-x^2}$ at $x = \dfrac12$.`,
       r`$\dfrac{2\sqrt3}{5}$`,
       [[r`$\dfrac45$`, r`That is only the rate of $\tan^{-1}x$. Divide by the other.`], [r`$\dfrac{5}{2\sqrt3}$`, r`It is turned over.`]],
-      r`Divide $\frac{1}{1+x^2}$ by $\frac{1}{\sqrt{1-x^2}}$.`
+      r`Put $x = \sin\theta$ in the second one. What is $\sqrt{1-x^2}$ then?`
+    ),
+    step(
+      r`With $1+x^2$ inside, put $x = \tan\theta$ instead, so $\theta = \tan^{-1}x$. Then $\sqrt{1+x^2} = \sec\theta$. Also useful: $\dfrac{1-\cos\theta}{\sin\theta} = \tan\dfrac{\theta}{2}$.`,
+      r`What is the derivative of $\tan^{-1}\dfrac{\sqrt{1+x^2}-1}{x}$ with respect to $\tan^{-1}x$?`,
+      r`$\dfrac12$`,
+      [[r`$2$`, r`It is turned over. The long function goes on top.`], [r`$1$`, r`The long function is not equal to $\theta$. Write it using $\sin\theta$ and $\cos\theta$.`]],
+      r`The inside is $\dfrac{\sec\theta - 1}{\tan\theta}$. Multiply top and bottom by $\cos\theta$.`
     )
   ),
 

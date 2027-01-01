@@ -55,7 +55,7 @@ export const TEACH: TeachSet = {
   "cetdiff-inverse-trig-derivatives": teaching(
     r`$\sin^{-1}$, $\tan^{-1}$, $\sec^{-1}$ are plus. The co ones are minus. Then multiply by the inside's derivative.`,
     step(
-      r`If $y = \sin^{-1}x$, then $\sin y = x$, which gives $y' = \dfrac{1}{\sqrt{1-x^2}}$. Also $\tan^{-1}x$ gives $\dfrac{1}{1+x^2}$. The co partners are the same with a minus.`,
+      r`If $y = \sin^{-1}x$, then $\sin y = x$, which gives $y' = \dfrac{1}{\sqrt{1-x^2}}$. Also $\tan^{-1}x$ gives $\dfrac{1}{1+x^2}$. Each co one (like $\cos^{-1}$ for $\sin^{-1}$) has the same derivative with a minus.`,
       r`What is the derivative of $\cot^{-1}x$?`,
       r`$-\dfrac{1}{1+x^2}$`,
       [[r`$\dfrac{1}{1+x^2}$`, r`That is $\tan^{-1}x$. The co one has a minus.`], [r`$-\dfrac{1}{\sqrt{1-x^2}}$`, r`That belongs to the co partner of $\sin^{-1}$.`]],
@@ -69,14 +69,14 @@ export const TEACH: TeachSet = {
       r`Inside $u = 3x$: use $\frac{u'}{\sqrt{1-u^2}}$.`
     ),
     step(
-      r`$\sec^{-1}x$ gives $\dfrac{1}{|x|\sqrt{x^2-1}}$, and $\text{cosec}^{-1}x$ gives the same with a minus. The $|x|$ is never negative.`,
+      r`$\sec^{-1}x$ gives $\dfrac{1}{|x|\sqrt{x^2-1}}$, and $\text{cosec}^{-1}x$ gives the same with a minus. Here $|x|$ means $x$ without its sign.`,
       r`What is the slope of $\text{cosec}^{-1}x$ at $x = -2$?`,
       r`$-\dfrac{1}{2\sqrt3}$`,
       [[r`$\dfrac{1}{2\sqrt3}$`, r`$|x|$ is $+2$. The minus in front stays.`], [r`$-\dfrac{1}{\sqrt3}$`, r`The $|x|$ in front is missing.`]],
       r`$|x| = 2$ and $x^2 - 1 = 3$.`
     ),
     step(
-      r`If the inverse is inside another function, work from outside. For $\sin(2\sin^{-1}x)$, first $\cos(2\sin^{-1}x)$, then times $\dfrac{2}{\sqrt{1-x^2}}$.`,
+      r`If the inverse is inside another function, work from outside. For $\sin(2\sin^{-1}x)$, the $\sin$ turns into $\cos(2\sin^{-1}x)$, then times $\dfrac{2}{\sqrt{1-x^2}}$. By $\cos 2A = 1-2\sin^2A$, that $\cos$ is $1-2x^2$.`,
       r`$y = \sin(3\tan^{-1}x)$. What is $\dfrac{dy}{dx}$ at $x = 0$?`,
       r`3`,
       [[r`1`, r`The inside $3\tan^{-1}x$ has a 3 in it.`], [r`0`, r`The outside gives $\cos$, and $\cos 0$ is not 0.`]],
@@ -94,7 +94,7 @@ export const TEACH: TeachSet = {
       r`$\tan^{-1}(\tan 3\theta) = 3\theta$. Now write $\theta$ in $x$.`
     ),
     step(
-      r`The shape tells you what to put.` + "\n" + r`| Shape | Put |` + "\n" + r`|---|---|` + "\n" + r`| $\frac{2x}{1+x^2}$ | $x=\tan\theta$ |` + "\n" + r`| $3x-4x^3$ | $x=\sin\theta$ |` + "\n" + r`| $4x^3-3x$ | $x=\cos\theta$ |`,
+      r`The shape tells you what to put.` + "\n" + r`| Shape | Put | It is |` + "\n" + r`|---|---|---|` + "\n" + r`| $\frac{2x}{1+x^2}$ | $x=\tan\theta$ | $\sin 2\theta$ |` + "\n" + r`| $\frac{1-x^2}{1+x^2}$ | $x=\tan\theta$ | $\cos 2\theta$ |` + "\n" + r`| $2x\sqrt{1-x^2}$ | $x=\sin\theta$ | $\sin 2\theta$ |` + "\n" + r`| $3x-4x^3$ | $x=\sin\theta$ | $\sin 3\theta$ |` + "\n" + r`| $4x^3-3x$ | $x=\cos\theta$ | $\cos 3\theta$ |`,
       r`For small $x$, what is the derivative of $\sin^{-1}(3x-4x^3)$?`,
       r`$\dfrac{3}{\sqrt{1-x^2}}$`,
       [[r`$\dfrac{3}{1+x^2}$`, r`That is the derivative of $3\tan^{-1}x$. Put $x = \sin\theta$.`], [r`$\dfrac{1}{\sqrt{1-x^2}}$`, r`The angle is $3\theta$. The 3 stays.`]],
@@ -126,25 +126,25 @@ export const TEACH: TeachSet = {
       r`The two add to a fixed number for any inside.`
     ),
     step(
-      r`Run the $\tan$ addition rule backwards: $\dfrac{a+b}{1-ab}$ splits into $\tan^{-1}a + \tan^{-1}b$. So $\tan^{-1}\dfrac{5x}{1-6x^2}$ is $\tan^{-1}3x + \tan^{-1}2x$.`,
+      r`Run the $\tan$ addition rule backwards: $\tan^{-1}\dfrac{a+b}{1-ab}$ splits into $\tan^{-1}a + \tan^{-1}b$. So $\tan^{-1}\dfrac{5x}{1-6x^2}$ is $\tan^{-1}3x + \tan^{-1}2x$.`,
       r`For small $x$, what is the derivative of $\tan^{-1}\dfrac{4x}{1-3x^2}$?`,
       r`$\dfrac{3}{1+9x^2} + \dfrac{1}{1+x^2}$`,
       [[r`$\dfrac{4}{1+16x^2}$`, r`The bottom $1 - 3x^2$ cannot be thrown away.`], [r`$\dfrac{1}{1+9x^2} + \dfrac{1}{1+x^2}$`, r`The part $\tan^{-1}3x$ needs the chain rule.`]],
       r`Find two terms that add to $4x$ and multiply to $3x^2$.`
     ),
     step(
-      r`With minus: $\dfrac{a-b}{1+ab}$ gives $\tan^{-1}a - \tan^{-1}b$. So $\dfrac{1}{x^2+x+1}$, written as $\dfrac{(x+1)-x}{1+x(x+1)}$, gives $\tan^{-1}(x+1) - \tan^{-1}x$.`,
+      r`With minus: $\tan^{-1}\dfrac{a-b}{1+ab}$ gives $\tan^{-1}a - \tan^{-1}b$. So $\dfrac{1}{x^2+x+1}$, written as $\dfrac{(x+1)-x}{1+x(x+1)}$, gives $\tan^{-1}(x+1) - \tan^{-1}x$.`,
       r`How does $\tan^{-1}\dfrac{1}{x^2+3x+3}$ split?`,
       r`$\tan^{-1}(x+2) - \tan^{-1}(x+1)$`,
       [[r`$\tan^{-1}(x+2) + \tan^{-1}(x+1)$`, r`A plus in the bottom $1 + ab$ means a difference.`], [r`$\tan^{-1}(x+3) - \tan^{-1}x$`, r`Then $ab$ would be $x^2+3x$, and $1+ab$ would not match.`]],
       r`You need $1 + ab = x^2+3x+3$ with $a - b = 1$.`
     ),
     step(
-      r`When many such terms are added, the middle ones cancel. For $n$ terms of this chain, only $\tan^{-1}(x+n) - \tan^{-1}x$ is left.`,
-      r`Take $n = 2$. What is the slope of this sum at $x = 0$?`,
+      r`Terms can come in a chain: $\tan^{-1}$ of $\frac{1}{x^2+x+1}$, then of $\frac{1}{x^2+3x+3}$, and so on. Split each one and add. The middle parts cancel: with $n$ terms, only $\tan^{-1}(x+n) - \tan^{-1}x$ is left.`,
+      r`Add the first 2 terms of this chain. What is the slope of the sum at $x = 0$?`,
       r`$-\dfrac45$`,
       [[r`$\dfrac15$`, r`The second part, $\tan^{-1}x$, also has a slope.`], [r`$\dfrac45$`, r`You took the two slopes in the wrong order.`]],
-      r`$\frac{1}{1+(x+2)^2} - \frac{1}{1+x^2}$ at $0$.`
+      r`Only $\tan^{-1}(x+2) - \tan^{-1}x$ is left. Find its slope.`
     )
   ),
 
@@ -165,14 +165,14 @@ export const TEACH: TeachSet = {
       r`$\frac{2x}{1+x^2} = \sin 2\theta$.`
     ),
     step(
-      r`If one uses $\cos^{-1}x$ and one uses $\sin^{-1}x$, change one: $\cos^{-1}x = \dfrac\pi2 - \sin^{-1}x$. The minus matters.`,
+      r`If one uses $\cos^{-1}x$ and one uses $\sin^{-1}x$, change one: $\cos^{-1}x = \dfrac\pi2 - \sin^{-1}x$. Also $\cot^{-1}x = \dfrac\pi2 - \tan^{-1}x$. The minus matters.`,
       r`For small $x$, find the derivative of $\sin^{-1}(3x-4x^3)$ with respect to $\cos^{-1}x$.`,
       r`$-3$`,
       [[r`3`, r`$\cos^{-1}x$ goes down when $\sin^{-1}x$ goes up.`], [r`$-\dfrac13$`, r`The first function's number goes on top.`]],
       r`Top is $3\theta$, bottom is $\frac\pi2 - \theta$.`
     ),
     step(
-      r`Some hide half an angle. With $x = \tan\theta$, $\tan^{-1}\dfrac{\sqrt{1+x^2}-1}{x}$ is $\dfrac\theta2$.`,
+      r`Some hide half an angle. With $x = \tan\theta$, $\tan^{-1}\dfrac{\sqrt{1+x^2}-1}{x}$ is $\dfrac\theta2$, as the inside equals $\tan\dfrac\theta2$.`,
       r`Find the derivative of that with respect to $\tan^{-1}\dfrac{2x}{1-x^2}$, for small $x$.`,
       r`$\dfrac14$`,
       [[r`$\dfrac12$`, r`The second function is not $\theta$. Simplify it too.`], [r`4`, r`It is turned over. The first one is on top.`]],
@@ -204,7 +204,7 @@ export const TEACH: TeachSet = {
       r`$h = e^{\cot^{-1}x}$.`
     ),
     step(
-      r`To see if a function rises, check the sign of its slope. For $g(u) = 2\tan^{-1}(e^u) - \dfrac\pi2$, the slope is $\dfrac{2e^u}{1+e^{2u}}$.`,
+      r`To see if a function rises, check the sign of its slope: plus means it rises, minus means it falls. For $g(u) = 2\tan^{-1}(e^u) - \dfrac\pi2$, the slope is $\dfrac{2e^u}{1+e^{2u}}$.`,
       r`What does this say about $g$?`,
       r`It rises for all $u$`,
       [[r`It falls for all $u$`, r`$e^u$ is positive, so look at the sign of the slope.`], [r`It rises only for $u > 0$`, r`$e^u$ is positive even when $u$ is negative.`]],

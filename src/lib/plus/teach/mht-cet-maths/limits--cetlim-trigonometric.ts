@@ -30,7 +30,7 @@ export const TEACH: TeachSet = {
       r`Write the angles in place of $\tan$ and $\sin$.`
     ),
     step(
-      r`$\cot$ is 1 over $\tan$, and a squared one gives a squared angle. So $x \cot 4x = \frac{x}{\tan 4x}$ heads to $\frac{1}{4}$.`,
+      r`$\cot$ is 1 over $\tan$. So $x \cot 4x = \frac{x}{\tan 4x}$ heads to $\frac{1}{4}$. If $\cot$ is squared, its angle gets squared too.`,
       r`What is $\lim_{x\to0} x^2 \cot^2 3x$?`,
       r`$\frac{1}{9}$`,
       [[r`$\frac{1}{3}$`, r`The 3 is squared too.`], [r`9`, r`$\cot$ is 1 over $\tan$. Check where the 3 ends up.`]],
@@ -41,12 +41,12 @@ export const TEACH: TeachSet = {
   "cetlim-one-minus-cos-family": teaching(
     r`$1 - \cos kx$ acts like $\frac{(kx)^2}{2}$. It is a square, so put $x^2$ with it.`,
     step(
-      r`$1 - \cos x = 2\sin^2\frac{x}{2}$, and $\sin\frac{x}{2}$ acts like $\frac{x}{2}$. So $1 - \cos x$ acts like $\frac{x^2}{2}$. It is much smaller than $x$.`,
+      r`$1 - \cos x = 2\sin^2\frac{x}{2}$, and $\sin\frac{x}{2}$ acts like $\frac{x}{2}$. So $1 - \cos x$ acts like $2 \times \left(\frac{x}{2}\right)^2 = \frac{x^2}{2}$.`,
       r`What is $\lim_{x\to0} \frac{1 - \cos x}{x}$?`,
       r`0`,
       [[r`$\frac{1}{2}$`, r`$\frac{1}{2}$ comes with $x^2$ below, not $x$.`], [r`1`, r`$1 - \cos x$ does not act like $x$.`]],
       r`Write $\frac{x^2/2}{x}$ and simplify.`,
-      { title: "1 - cos x is flat like a square", axes: { ticks: false }, x: [-2.5, 2.5], y: [-0.5, 3], items: [{ kind: "curve", f: "1-cos(x)", x: [-2.5, 2.5], label: "1 - cos x" }, { kind: "curve", f: "x^2/2", x: [-2.2, 2.2], tone: "muted" }] }
+      { title: "Near 0, 1 - cos x hugs x²/2", axes: { ticks: false }, x: [-2.5, 2.5], y: [-0.5, 3], items: [{ kind: "curve", f: "1-cos(x)", x: [-2.5, 2.5], label: "1 - cos x" }, { kind: "curve", f: "x^2/2", x: [-2.2, 2.2], tone: "muted", label: "x²/2" }] }
     ),
     step(
       r`With $kx$, the whole angle is squared: $1 - \cos kx$ acts like $\frac{k^2x^2}{2}$. For $k = 3$ it is $\frac{9x^2}{2}$.`,
@@ -56,11 +56,11 @@ export const TEACH: TeachSet = {
       r`It is $\frac{k^2}{2}$ with $k = 4$.`
     ),
     step(
-      r`In a bigger fraction, swap each piece for its small form, then compare powers of $x$.`,
-      r`What is $\lim_{x\to0} \frac{1 - \cos 2x}{x \tan 3x}$?`,
-      r`$\frac{2}{3}$`,
-      [[r`$\frac{4}{3}$`, r`Top is $\frac{4x^2}{2}$, not $4x^2$.`], [r`$\frac{1}{3}$`, r`Square the 2 first: $(2x)^2 = 4x^2$.`]],
-      r`Top: $\frac{(2x)^2}{2}$. Bottom: $x \times 3x$.`
+      r`A long line can hide two brackets: $1 - p - q + pq = (1 - p)(1 - q)$. Swap each bracket for its small form and multiply.`,
+      r`What is $\lim_{x\to0} \frac{1 - \cos x - \cos 2x + \cos x \cos 2x}{x^4}$?`,
+      r`1`,
+      [[r`4`, r`Each bracket has its own half.`], [r`$\frac{5}{2}$`, r`The two brackets are multiplied, not added.`]],
+      r`Here $p = \cos x$ and $q = \cos 2x$. Do one bracket at a time.`
     ),
     step(
       r`If $1 - \cos$ is inside another one, work inside first. $1 - \cos x$ is about $\frac{x^2}{2}$, and $1 - \cos$ of that is half its square: $\frac{x^4}{8}$.`,
@@ -74,28 +74,28 @@ export const TEACH: TeachSet = {
   "cetlim-identity-before-limit": teaching(
     r`First use an identity to get a small angle. Then use the small forms.`,
     step(
-      r`$\cos^2 x$ heads to 1, so $\pi\cos^2 x$ is not tiny. Use $\sin(\pi - \theta) = \sin\theta$: then $\sin(\pi\cos^2 x) = \sin(\pi\sin^2 x)$, which has a tiny angle.`,
+      r`$\pi\cos^2 x$ is not tiny. But it is $\pi - \pi\sin^2 x$, and $\sin(\pi - \theta) = \sin\theta$. So $\sin(\pi\cos^2 x) = \sin(\pi\sin^2 x)$, with a tiny angle.`,
       r`What is $\lim_{x\to0} \frac{\sin(\pi\cos^2 x)}{x^2}$?`,
       r`$\pi$`,
       [[r`0`, r`The angle $\pi\sin^2 x$ is tiny, but so is $x^2$.`], [r`1`, r`$\pi$ stays with the angle.`]],
       r`Swap $\sin(\pi\sin^2 x)$ for $\pi\sin^2 x$.`
     ),
     step(
-      r`For a difference of cosines: $\cos A - \cos B = -2\sin\frac{A+B}{2}\sin\frac{A-B}{2}$. So $\cos 3x - \cos 5x = 2\sin 4x \sin x$.`,
+      r`For a difference of cosines: $\cos A - \cos B = -2\sin\frac{A+B}{2}\sin\frac{A-B}{2}$. Since $\sin(-x) = -\sin x$, this gives $\cos 3x - \cos 5x = 2\sin 4x \sin x$.`,
       r`What is $\lim_{x\to0} \frac{\cos x - \cos 3x}{x^2}$?`,
       r`4`,
       [[r`$-4$`, r`$\sin(-x)$ is minus, and it meets the $-2$.`], [r`2`, r`Keep the 2 in front.`]],
       r`It becomes $\frac{2\sin 2x \sin x}{x^2}$.`
     ),
     step(
-      r`$\sqrt{2 - 2\cos\theta} = 2\left|\sin\frac{\theta}{2}\right|$. A square root is never minus, so keep the modulus and look at the side.`,
+      r`$\sqrt{2 - 2\cos\theta} = 2\left|\sin\frac{\theta}{2}\right|$. A square root is never minus, so keep the bars: they drop any minus sign. $x\to0^-$ means $x$ comes from below 0.`,
       r`What is $\lim_{x\to0^-} \frac{\sqrt{2 - 2\cos 3x}}{x}$?`,
       r`$-3$`,
       [[r`3`, r`Left of 0, the bottom is minus and the top is plus.`], [r`$-6$`, r`The angle is halved: $\frac{3x}{2}$.`]],
       r`The top acts like $2 \times \left|\frac{3x}{2}\right|$.`
     ),
     step(
-      r`If the angle factorises, one factor cancels. $x^2 - 6x + 8 = (x - 2)(x - 4)$, so $\frac{\sin(x^2 - 6x + 8)}{x - 4}$ acts like $x - 2$.`,
+      r`Let $x$ head to 4. The angle $x^2 - 6x + 8 = (x - 2)(x - 4)$ is tiny, so $\frac{\sin(x^2 - 6x + 8)}{x - 4}$ acts like $x - 2$, which heads to 2.`,
       r`What is $\lim_{x\to2} \frac{\sin(x^2 - 7x + 10)}{x - 2}$?`,
       r`$-3$`,
       [[r`1`, r`The bottom is not the whole angle.`], [r`3`, r`Check the sign of $2 - 5$.`]],
@@ -110,7 +110,7 @@ export const TEACH: TeachSet = {
       r`Then $\cos x$ is`,
       r`$\sin h$`,
       [[r`$\cos h$`, r`Cos of $\frac{\pi}{2} - h$ turns into the other function.`], [r`$-\sin h$`, r`That is for $\frac{\pi}{2} + h$.`]],
-      r`It is the co-function: sine and cosine change places.`
+      r`Take a tiny $h$, so $x$ is just below $90^\circ$. Is $\cos x$ near 1 or near 0? Is it plus or minus?`
     ),
     step(
       r`Also $\pi - 2x = \pi - 2(\frac{\pi}{2} - h) = 2h$. In a power, the 2 is raised too: $(\pi - 2x)^2 = 4h^2$.`,
@@ -163,14 +163,14 @@ export const TEACH: TeachSet = {
       r`What is $\lim_{x\to0} \frac{\cos x^\circ - \cos 3x^\circ}{x^2}$?`,
       r`$\frac{\pi^2}{8100}$`,
       [[r`4`, r`That is the answer with radians. These are degrees.`], [r`$-\frac{\pi^2}{8100}$`, r`$\cos 3x^\circ$ is smaller than $\cos x^\circ$ here, so it is plus.`]],
-      r`It is $\frac{9 - 1}{2}\times\left(\frac{\pi}{180}\right)^2$.`
+      r`Find the small form of $1 - \cos 3x^\circ$ and of $1 - \cos x^\circ$. Then take one from the other.`
     )
   ),
 
   "cetlim-expand-to-the-needed-order": teaching(
     r`If the first terms cancel, go on to $x^3$ or $x^4$, as far as the bottom needs.`,
     step(
-      r`Sometimes the $x$ parts cancel, so we need the next term. $\sin x = x - \frac{x^3}{6}$ and $\tan x = x + \frac{x^3}{3}$, near 0.`,
+      r`Sometimes the $x$ parts cancel, so we need the next term. Near 0, $\sin x$ is about $x - \frac{x^3}{6}$ and $\tan x$ is about $x + \frac{x^3}{3}$. Such a sum of powers is called a series.`,
       r`What is $\lim_{x\to0} \frac{x - \sin x}{x^3}$?`,
       r`$\frac{1}{6}$`,
       [[r`0`, r`$\sin x$ is not exactly $x$. Keep the $x^3$ part.`], [r`$-\frac{1}{6}$`, r`You take away $\sin x$, so the minus turns to plus.`]],
@@ -181,7 +181,7 @@ export const TEACH: TeachSet = {
       r`What is $\lim_{x\to0} \frac{\tan x - \sin x}{x^3}$?`,
       r`$\frac{1}{2}$`,
       [[r`$\frac{1}{6}$`, r`Taking away $-\frac{x^3}{6}$ adds it.`], [r`0`, r`Only the $x$ terms cancel.`]],
-      r`$\frac{x^3}{3} - \left(-\frac{x^3}{6}\right)$.`
+      r`Write both series, then take the sine one from the tan one.`
     ),
     step(
       r`With $kx$, put the whole $kx$ into the series. For example $\tan 2x = 2x + \frac{8x^3}{3}$.`,

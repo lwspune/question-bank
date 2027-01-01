@@ -16,10 +16,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`"I will have tea or coffee." To make this wrong, I must take neither. So not (p or q) means not p AND not q.`,
-      r`Which is the same as $\sim (p \vee q)$?`,
-      r`$\sim p \wedge \sim q$`,
-      [[r`$\sim p \vee \sim q$`, r`You kept OR. To deny "one of them", both must fail.`], [r`$p \wedge q$`, r`Both letters need a $\sim$.`]],
-      r`An OR is false only in one case. What are p and q there?`
+      r`What is the negation of "Asha sings or Asha dances"?`,
+      r`Asha does not sing and does not dance`,
+      [[r`Asha does not sing or does not dance`, r`You kept "or". To deny "one of them", both must fail.`], [r`Asha sings and Asha dances`, r`You changed the joining word but did not add "not".`]],
+      r`An OR is false only in one case. What does Asha do then?`
     ),
     step(
       r`If a part already has a $\sim$, negating it gives two of them, and they cancel: $\sim (\sim q)$ is just $q$.`,
@@ -54,7 +54,7 @@ export const TEACH: TeachSet = {
       r`Keep p. Use AND. What is not of $\sim q$?`
     ),
     step(
-      r`The two parts can be big brackets. The rule does not change: the whole left side, AND the negation of the whole right side.`,
+      r`The two parts can be big brackets. The rule does not change: the whole left side, AND the negation of the whole right side. If the answer needs both p and $\sim p$ to be true, it can never be true. That is called a contradiction.`,
       r`What is the negation of $(p \wedge q) \to (r \vee s)$?`,
       r`$(p \wedge q) \wedge (\sim r \wedge \sim s)$`,
       [[r`$(p \wedge q) \wedge (\sim r \vee \sim s)$`, r`Negating an OR turns it into AND.`], [r`$(\sim p \vee \sim q) \wedge (r \vee s)$`, r`You negated the left side. It is the right side that is denied.`]],
@@ -76,13 +76,13 @@ export const TEACH: TeachSet = {
       r`"A shape is a square if and only if it is red." What is the negation?`,
       r`It is a square and not red, or it is red and not a square`,
       [[r`It is not a square if and only if it is not red`, r`This says the same as the first sentence.`], [r`It is not a square and it is not red`, r`Here the two still agree, as both are false.`]],
-      r`Find the answer that makes one half true and the other half false, in both orders.`
+      r`The sentence fails for a blue square and also for a red circle. Which answer covers both?`
     ),
     step(
       r`There is a short form too. $\sim (p \leftrightarrow q)$ is the same as $p \leftrightarrow \sim q$. Put the $\sim$ on one side only.`,
       r`Which is the same as the negation of $p \leftrightarrow \sim q$?`,
       r`$p \leftrightarrow q$`,
-      [[r`$\sim p \leftrightarrow q$`, r`That is the same as the pattern you started with.`], [r`$p \to q$`, r`One arrow checks only one direction.`]],
+      [[r`$\sim p \leftrightarrow q$`, r`This means the same as $p \leftrightarrow \sim q$, the very thing you are denying.`], [r`$p \to q$`, r`One arrow checks only one direction.`]],
       r`One more negation on a side that already has one: the two cancel.`
     )
   ),
@@ -107,7 +107,7 @@ export const TEACH: TeachSet = {
       r`After you write the symbols, negate them and read them back. In an "if" sentence, everything between "if" and "then" stays as it is.`,
       r`What is the negation of "If a number is more than 4 and less than 8, then it is even"?`,
       r`A number is more than 4 and less than 8, and it is not even`,
-      [[r`A number is not more than 4 or not less than 8, and it is even`, r`You denied the first part. Only the part after "then" is denied.`], [r`If a number is more than 4 and less than 8, then it is not even`, r`That is still an "if" sentence. One bad example is all you claim.`]],
+      [[r`A number is not more than 4 or not less than 8, and it is even`, r`You denied the "if" part and kept the "then" part. Do it the other way round.`], [r`If a number is more than 4 and less than 8, then it is not even`, r`That is still an "if" sentence. One bad example is all you claim.`]],
       r`Keep all of the "if" part. Deny only the "then" part, and join with "and".`
     )
   ),
@@ -122,7 +122,7 @@ export const TEACH: TeachSet = {
       r`What is the smallest thing that would prove it wrong?`
     ),
     step(
-      r`The other way round: to deny "there exists one", you must say that all of them fail. The signs are $\forall$, for all, and $\exists$, there exists.`,
+      r`The other way round: to deny "there exists one", you must say that all of them fail. The signs are $\forall$, for all, and $\exists$, there exists. $x \in N$ means x is 1, 2, 3 and so on.`,
       r`What is the negation of $\exists x \in N$ such that $x + 3 = 1$?`,
       r`$\forall x \in N$, $x + 3 \neq 1$`,
       [[r`$\exists x \in N$ such that $x + 3 \neq 1$`, r`"There exists" must change to "for all".`], [r`$\forall x \in N$, $x + 3 = 1$`, r`The claim inside must be negated too.`]],

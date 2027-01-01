@@ -9,7 +9,7 @@ export const TEACH: TeachSet = {
   "cetlpp-corner-point-theorem": teaching(
     r`Find every corner, put each one into $Z$, then pick the largest or smallest.`,
     step(
-      r`$Z = ax + by$ scores each point of the region. Points with the same score form a straight line. Slide that line across, and the last point it touches is a corner. So test only corners.`,
+      r`$Z = ax + by$ scores each point of the region. Points with the same score form a straight line. Slide that line across, and the last point it touches is a corner. So in a closed in region, test only corners.`,
       r`The corners are $(0, 0)$, $(3, 0)$ and $(0, 4)$. What is the largest value of $Z = 2x + y$?`,
       r`6`,
       [[r`4`, r`That is the value at $(0, 4)$. Test the other corners too.`], [r`10`, r`You used $x$ from one corner and $y$ from another. Use one point at a time.`]],
@@ -63,7 +63,7 @@ export const TEACH: TeachSet = {
       r`The point has $x = 3$. Compare with each condition.`
     ),
     step(
-      r`Now put it together. On each axis, take the meeting point nearer to $(0, 0)$. Add the crossing point. Keep fractions as they are until you compare the values.`,
+      r`Now put it together. With $\le$ rules, take the meeting point nearer to $(0, 0)$ on each axis. Add the crossing point. Keep fractions as they are until you compare the values.`,
       r`$2x + y \le 8$, $x + 2y \le 7$, $x, y \ge 0$. What is the maximum of $Z = 4x + 5y$?`,
       r`22`,
       [[r`$\frac{35}{2}$`, r`That is at $(0, \frac{7}{2})$. Test the crossing point too.`], [r`16`, r`That is at $(4, 0)$. Test the other corners too.`]],
@@ -82,11 +82,11 @@ export const TEACH: TeachSet = {
       r`Work out $4x + 6y$ at all three.`
     ),
     step(
-      r`A minus in $Z$ changes things: now a big $y$ pulls $Z$ down. So never judge by position. Put each corner in, with its sign.`,
+      r`A minus before $y$ in $Z$ changes things: now a big $y$ pulls $Z$ down. So never judge by position. Put each corner in, with its sign.`,
       r`The corners are $(0, 20)$, $(0, 5)$ and $(15, 5)$. What is the maximum of $Z = 7x - 8y$?`,
       r`65`,
       [[r`160`, r`At $(0, 20)$, $Z$ is minus 160. The minus sign matters.`], [r`$-40$`, r`That is at $(0, 5)$. Another corner is higher.`]],
-      r`At $(15, 5)$ it is $105 - 40$. Do the other two as well.`
+      r`At $(0, 20)$ it is $0 - 160$. Do the other two in the same way.`
     ),
     step(
       r`"Difference of maximum and minimum" is the largest value minus the smallest value. Taking away a minus number adds it.`,

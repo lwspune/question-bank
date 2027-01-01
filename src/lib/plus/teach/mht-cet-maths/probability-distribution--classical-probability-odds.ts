@@ -50,34 +50,34 @@ export const TEACH: TeachSet = {
   ),
 
   "cetpd-combinatorial-counting": teaching(
-    r`Count all cases and good cases the same way. For no two together, seat the others first and use the gaps.`,
+    r`Count all and good cases the same way. Together: tie into one block. No two together: seat the others first, then use the gaps.`,
     step(
-      r`A bag has 3 red and 2 black balls. Draw 2 together. Their order does not matter, so the number of pairs is $^5C_2 = 10$.`,
+      r`A bag has 3 red and 2 black balls. Draw 2 together. Their order does not matter, so the number of pairs is $^5C_2 = \frac{5 \times 4}{2} = 10$. Here $^nC_r$ means the ways to choose $r$ things from $n$.`,
       r`In how many ways can 2 balls be drawn from 6 balls?`,
       r`$15$`,
       [[r`$30$`, r`This counts each pair twice. Order does not matter.`], [r`$12$`, r`$6 \times 2$ is not a way of choosing.`]],
       r`Work out $^6C_2$, which is $\frac{6 \times 5}{2}$.`
     ),
     step(
-      r`Count the good cases the same way. For both red from those 3 red: $^3C_2 = 3$, so the chance is $\frac{3}{10}$.`,
-      r`A bag has 4 red and 3 black balls. 2 are drawn together. What is the chance both are red?`,
-      r`$\frac27$`,
-      [[r`$\frac{16}{49}$`, r`That puts the first ball back. Here they are drawn together.`], [r`$\frac47$`, r`That is the chance for just one ball to be red.`]],
-      r`Good pairs are $^4C_2$. All pairs are $^7C_2$.`
+      r`$n$ different things stand in a row in $n!$ ways: $3! = 3 \times 2 \times 1 = 6$. To keep two together, tie them into one block. The two can swap inside the block.`,
+      r`$A, B, C, D$ stand in a row at random. What is the chance $A$ and $B$ are together?`,
+      r`$\frac12$`,
+      [[r`$\frac14$`, r`The block can be $AB$ or $BA$. Count both.`], [r`$\frac1{12}$`, r`$AB$ and $BA$ are only the orders inside the block. The block also moves among $C$ and $D$.`]],
+      r`Arrange the block, $C$ and $D$. Double it for the swap. All rows are $4!$.`
     ),
     step(
-      r`For one ball of each colour, count each colour by itself and multiply the counts.`,
+      r`For one ball of each colour, choose 1 from each colour and multiply the counts. Choosing 1 from 5 is 5 ways. Choosing 3 from $n$ is $\frac{n(n-1)(n-2)}{6}$ ways.`,
       r`From 3 red, 4 blue and 2 green balls, 3 are drawn. What is the chance of one of each?`,
       r`$\frac27$`,
       [[r`$\frac{3}{28}$`, r`You added the counts of the colours. Multiply them.`], [r`$\frac1{84}$`, r`There is more than one red, blue and green ball to choose.`]],
-      r`Good ways are $3 \times 4 \times 2$. All ways are $^9C_3 = 84$.`
+      r`Good: choose one red, one blue and one green. All: choose any 3 of the 9 balls.`
     ),
     step(
-      r`For "no two boys together" in a circle, seat the girls first in $(g - 1)!$ ways. Then put the boys in different gaps between them. With no rule, $n$ people sit in $(n - 1)!$ ways.`,
+      r`For "no two boys together" in a circle, seat the $g$ girls first, in $(g - 1)!$ ways. That makes $g$ gaps. Each boy takes his own gap: $g$ choices for the first, $g - 1$ for the next. With no rule, $n$ people sit in $(n - 1)!$ ways.`,
       r`2 boys and 4 girls sit in a circle. What is the chance the boys are not together?`,
       r`$\frac35$`,
       [[r`$\frac25$`, r`That is the chance that they are together.`], [r`$\frac3{10}$`, r`The two boys are different people, so which gap each takes matters.`]],
-      r`Girls: $3!$ ways. Boys into 4 gaps: $4 \times 3$ ways. All seatings: $5!$.`
+      r`Seat the 4 girls first. Count the gaps, then give the first boy a gap and then the second.`
     )
   ),
 

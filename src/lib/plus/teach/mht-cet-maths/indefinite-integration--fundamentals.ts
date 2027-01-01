@@ -20,21 +20,21 @@ export const TEACH: TeachSet = {
       r`$x^3 + x$`,
       [[r`$x^3 + 5$`, r`The 5 adds no slope, so this one does give $3x^2$.`], [r`$x^3 - 2$`, r`The $-2$ adds no slope, so this one does give $3x^2$.`]],
       r`Which added part has a slope of its own?`,
-      { title: "Same slope, moved up or down", axes: { ticks: false }, items: [{ kind: "curve", f: "x^2/2", x: [-2, 2] }, { kind: "curve", f: "x^2/2+1.5", x: [-2, 2] }, { kind: "curve", f: "x^2/2-1.5", x: [-2, 2] }] }
+      { title: "Same slope, moved up or down", axes: { ticks: false }, items: [{ kind: "curve", f: "x^3", x: [-1.3, 1.3] }, { kind: "curve", f: "x^3+1.5", x: [-1.3, 1.3] }, { kind: "curve", f: "x^3-1.5", x: [-1.3, 1.3] }] }
     ),
     step(
-      r`We cannot tell which number was there. So we write $+C$ for any number: $\int 2x\,dx = x^2 + C$.`,
+      r`We cannot tell which number was there. So we write $+C$ for any number: $\int 2x\,dx = x^2 + C$. Read $\int \ldots dx$ as: integrate this, with $x$ as the letter.`,
       r`What is $\int 4x^3\,dx$?`,
       r`$x^4 + C$`,
       [[r`$x^4$`, r`That is only one of the answers. Any number can be added.`], [r`$12x^2 + C$`, r`You differentiated. Integrate instead.`]],
       r`Which function has the slope $4x^3$? Then allow any number.`
     ),
     step(
-      r`So if a question gives you the result of an integral, differentiate it. That gives back what was inside.`,
-      r`$\int g(x)\,dx = x e^x + C$. What is $g(x)$?`,
-      r`$e^x + x e^x$`,
-      [[r`$x e^x$`, r`That is the result itself. Differentiate it.`], [r`$e^x$`, r`$x e^x$ is a product. Use the product rule.`]],
-      r`Differentiate $x$ times $e^x$, one part at a time.`
+      r`So if a question gives you the result of an integral, differentiate it. That gives back everything that was inside. Then compare the two sides.`,
+      r`$\int g(x)\,e^x\,dx = x e^x + C$. What is $g(x)$?`,
+      r`$x + 1$`,
+      [[r`$x$`, r`That is read off the result. Differentiate $x e^x$ first, then compare.`], [r`$x e^x + e^x$`, r`That is all of $g(x)\,e^x$. Take the $e^x$ out to leave $g(x)$.`]],
+      r`Product rule: the slope of $x$ times $e^x$, plus $x$ times the slope of $e^x$, which is $e^x$.`
     )
   ),
 
@@ -62,7 +62,7 @@ export const TEACH: TeachSet = {
       r`Check each term by differentiating it.`
     ),
     step(
-      r`$\int \frac{dx}{\sqrt{a^2 - u^2}} = \sin^{-1}\frac{u}{a} + C$, with $u = x - k$. First make a square: $2x - x^2 = 1 - (x - 1)^2$.`,
+      r`One more: $\int \frac{dx}{\sqrt{a^2 - (x - k)^2}} = \sin^{-1}\frac{x - k}{a} + C$, for $a > 0$. To use it, first make a square: $2x - x^2 = 1 - (x - 1)^2$.`,
       r`What is $\int \frac{dx}{\sqrt{4x - x^2}}$?`,
       r`$\sin^{-1}\frac{x - 2}{2} + C$`,
       [[r`$\sin^{-1}(x - 2) + C$`, r`Here $a^2$ is 4, so divide by $a = 2$.`], [r`$\sin^{-1}\frac{x + 2}{2} + C$`, r`$(x + 2)^2$ would give $-4x$. Check the sign.`]],
@@ -94,11 +94,11 @@ export const TEACH: TeachSet = {
       r`Start with $\log|1 - 3x|$ and fix the number.`
     ),
     step(
-      r`It fails when the inside is not linear, like $x^2$ or $\sqrt{x}$. Their slope is not one fixed number.`,
+      r`We could divide because the slope of $ax + b$ is one fixed number, $a$. Such an inside is called linear. If the slope of the inside changes with $x$, this shortcut fails.`,
       r`For which one can you just divide by a number?`,
       r`$\int \cos(4x - 1)\,dx$`,
       [[r`$\int \cos(x^2)\,dx$`, r`The slope of $x^2$ is $2x$, which changes with $x$.`], [r`$\int (x^2 + 1)^5\,dx$`, r`The inside has $x^2$, so it is not linear.`]],
-      r`Look for an inside with $x$ only to the power 1.`
+      r`Find the slope of each inside. Which one has no $x$ left in it?`
     )
   ),
 
@@ -119,7 +119,7 @@ export const TEACH: TeachSet = {
       r`It splits into $x$ and $\frac{3}{x}$.`
     ),
     step(
-      r`If the top's power is as big as the bottom's, make the bottom appear on top: $x^2 = (x^2 + 1) - 1$.`,
+      r`If the top's power is as big as the bottom's, make the bottom appear on top: $x^2 = (x^2 + 1) - 1$. Also use $\int \frac{dx}{x^2 + 1} = \tan^{-1} x + C$.`,
       r`What is $\int \frac{x^2}{x^2 + 1}\,dx$?`,
       r`$x - \tan^{-1} x + C$`,
       [[r`$x + \tan^{-1} x + C$`, r`A 1 was taken away, so the second part is minus.`], [r`$\log(x^2 + 1) + C$`, r`The slope of the bottom is $2x$, and the top is not that.`]],
@@ -130,7 +130,7 @@ export const TEACH: TeachSet = {
       r`What is $\int (\sin^{-1} x + \cos^{-1} x)\,dx$?`,
       r`$\frac{\pi x}{2} + C$`,
       [[r`$\frac{\pi}{2} + C$`, r`That is what is inside. Now integrate it.`], [r`$C$`, r`The two angles add to a right angle, not to 0.`]],
-      r`First find what the two add to.`
+      r`$\sin^{-1} x$ means the angle whose sine is $x$. In a right triangle, what do the two sharp angles add to?`
     )
   ),
 
@@ -151,10 +151,10 @@ export const TEACH: TeachSet = {
       r`Start from $4x^{-3}$.`
     ),
     step(
-      r`Now find $C$ only after the whole integral is done.`,
+      r`With two terms it is the same. Integrate every term first, keep $C$, and only then put in the point.`,
       r`$f'(x) = 3x^2 - \frac{1}{x^2}$ and $f(1) = 5$. What is $C$?`,
       r`3`,
-      [[r`5`, r`$C$ is what is left after taking away the other terms at $x = 1$.`], [r`1`, r`5 is $f(1)$. Find the other terms at 1 and subtract.`]],
+      [[r`5`, r`Check a sign. $-\frac{1}{x^2}$ integrates to plus $\frac{1}{x}$.`], [r`7`, r`You added the other terms to 5. Take them away.`]],
       r`$f(x) = x^3 + \frac{1}{x} + C$.`
     ),
     step(
@@ -176,10 +176,10 @@ export const TEACH: TeachSet = {
       r`Write $f$ of $(x + 2)$.`
     ),
     step(
-      r`With a fraction, do the same. Then multiply top and bottom by the small bottom to clear it.`,
+      r`With a fraction, do the same. Then multiply top and bottom by the bottom of the small fraction to clear it.`,
       r`$f(x) = \frac{x}{1 - x}$. What is $f(f(x))$?`,
       r`$\frac{x}{1 - 2x}$`,
-      [[r`$\frac{x^2}{(1 - x)^2}$`, r`That is $f$ times $f$.`], [r`$\frac{x}{1 - x^2}$`, r`The new bottom is $1 - x - x$.`]],
+      [[r`$\frac{x^2}{(1 - x)^2}$`, r`That is $f$ times $f$.`], [r`$\frac{x}{1 - x^2}$`, r`In the new bottom, $x$ is taken away again, not multiplied.`]],
       r`It is $\frac{x}{1 - x}$ divided by $1 - \frac{x}{1 - x}$.`
     ),
     step(
@@ -201,14 +201,14 @@ export const TEACH: TeachSet = {
   "cetii-trig-simplification-toolkit": teaching(
     r`$1 + \cos x = 2\cos^2\frac{x}{2}$, $1 - \cos x = 2\sin^2\frac{x}{2}$. A root of a square needs the sign checked.`,
     step(
-      r`One plus or minus a cosine becomes one square, and the angle halves: $1 - \cos 4x = 2\sin^2 2x$. With plus you get $\cos^2$.`,
+      r`One plus or minus a cosine becomes 2 times a square, and the angle halves: $1 - \cos 4x = 2\sin^2 2x$. With plus you get $\cos^2$.`,
       r`What is $1 + \cos 6x$?`,
       r`$2\cos^2 3x$`,
       [[r`$2\cos^2 6x$`, r`The angle must halve.`], [r`$2\sin^2 3x$`, r`$\sin^2$ goes with the minus sign.`]],
       r`Plus means cos. Take half of $6x$.`
     ),
     step(
-      r`This turns a hard bottom into a standard integral. $\frac{1}{1 + \cos x} = \frac{1}{2}\sec^2\frac{x}{2}$, and its integral is $\tan\frac{x}{2} + C$.`,
+      r`This turns a hard bottom into a standard integral. $\frac{1}{1 + \cos x} = \frac{1}{2}\sec^2\frac{x}{2}$, and its integral is $\tan\frac{x}{2} + C$. Its partner: the slope of $\cot x$ is $-\csc^2 x$, where $\csc x = \frac{1}{\sin x}$.`,
       r`What is $\int \frac{dx}{1 - \cos x}$?`,
       r`$-\cot\frac{x}{2} + C$`,
       [[r`$\cot\frac{x}{2} + C$`, r`The slope of $\cot$ is minus $\csc^2$.`], [r`$-\frac{1}{2}\cot\frac{x}{2} + C$`, r`Dividing by the $\frac{1}{2}$ from $\frac{x}{2}$ doubles it.`]],
@@ -222,11 +222,11 @@ export const TEACH: TeachSet = {
       r`Below $45^\circ$, which is bigger: sin or cos?`
     ),
     step(
-      r`Two more to know: $\sec x + \tan x = \tan\left(\frac{\pi}{4} + \frac{x}{2}\right)$, and with minus, $\tan\left(\frac{\pi}{4} - \frac{x}{2}\right)$.`,
-      r`For small $x$, what is $\tan^{-1}(\sec x - \tan x)$?`,
-      r`$\frac{\pi}{4} - \frac{x}{2}$`,
-      [[r`$\frac{\pi}{4} + \frac{x}{2}$`, r`That belongs to the plus sign.`], [r`$\frac{\pi}{4} - x$`, r`The angle is halved.`]],
-      r`First write the inside as one tan. Then $\tan^{-1}$ undoes it.`
+      r`Two more to know: $\sec x + \tan x = \tan\left(\frac{\pi}{4} + \frac{x}{2}\right)$ and $\sec x - \tan x = \tan\left(\frac{\pi}{4} - \frac{x}{2}\right)$. Then $\tan^{-1}$ can undo the tan.`,
+      r`For small $x$, what is $\int \tan^{-1}(\sec x - \tan x)\,dx$?`,
+      r`$\frac{\pi x}{4} - \frac{x^2}{4} + C$`,
+      [[r`$\frac{\pi x}{4} + \frac{x^2}{4} + C$`, r`That comes from the plus sign, $\sec x + \tan x$.`], [r`$\frac{\pi}{4} - \frac{x}{2} + C$`, r`That is what is inside. Now integrate it.`]],
+      r`Write the inside as one tan, drop the $\tan^{-1}$, then integrate term by term.`
     )
   ),
 };

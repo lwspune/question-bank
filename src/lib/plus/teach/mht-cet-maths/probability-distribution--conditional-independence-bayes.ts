@@ -31,7 +31,7 @@ export const TEACH: TeachSet = {
       r`Write the even numbers. How many of them are bigger than 3?`
     ),
     step(
-      r`We write this $P(A \mid B)$: the chance of A, given B. Take the part of A that is inside B, and divide by B: $\dfrac{P(A \cap B)}{P(B)}$.`,
+      r`We write this $P(A \mid B)$ or $P(A/B)$: the chance of A, given B. $A \cap B$ means both A and B. Take the chance of both, and divide by the chance of B: $\dfrac{P(A \cap B)}{P(B)}$.`,
       r`$P(B) = \frac{1}{2}$ and $P(A \cap B) = \frac{1}{5}$. What is $P(A \mid B)$?`,
       r`$\frac{2}{5}$`,
       [[r`$\frac{1}{10}$`, r`You multiplied. The given event goes underneath.`], [r`$\frac{1}{5}$`, r`That is the overlap alone. Now divide it by $P(B)$.`]],
@@ -46,7 +46,7 @@ export const TEACH: TeachSet = {
       r`First $\frac{1}{2} \times \frac{1}{3}$. Then divide by $\frac{1}{4}$.`
     ),
     step(
-      r`$A'$ means not A. "$A'$ or B" fails in only one case: A happens and B does not. So $P(A' \cup B) = 1 - [P(A) - P(A \cap B)]$.`,
+      r`$A'$ means not A. "$A'$ or B", written $A' \cup B$, fails in only one case: A happens and B does not. So $P(A' \cup B) = 1 - [P(A) - P(A \cap B)]$.`,
       r`$P(A) = \frac{1}{2}$ and $P(A \cap B) = \frac{1}{5}$. What is $P(A' \cup B)$?`,
       r`$\frac{7}{10}$`,
       [[r`$\frac{3}{10}$`, r`That is A without B, the case that fails. Take it from 1.`], [r`$\frac{4}{5}$`, r`You took the overlap from 1. Take away A without B.`]],
@@ -121,14 +121,14 @@ export const TEACH: TeachSet = {
       r`Find $P(A)$, $P(B)$ and $P(A \cap B)$. Then test the product.`
     ),
     step(
-      r`For independent events the union becomes $P(A \cup B) = P(A) + P(B) - P(A)\,P(B)$. With one value missing, put $x$ and solve.`,
+      r`$A \cup B$ means A or B. For independent events, $P(A \cup B) = P(A) + P(B) - P(A)\,P(B)$. With one value missing, put $x$ and solve.`,
       r`A and B are independent. $P(A) = \frac{1}{2}$, $P(A \cup B) = \frac{2}{3}$. What is $P(B)$?`,
       r`$\frac{1}{3}$`,
       [[r`$\frac{1}{6}$`, r`You only took $P(A)$ away. The overlap has to be counted too.`], [r`$\frac{2}{3}$`, r`That is the union itself. B is only a part of it.`]],
       r`$\frac{2}{3} = \frac{1}{2} + x - \frac{1}{2}x$.`
     ),
     step(
-      r`If A and B are independent, B tells nothing about "not A" either. So $P(A' \mid B) = P(A')$.`,
+      r`If A and B are independent, B tells nothing about "not A" either. So $P(A' \mid B) = P(A')$, and that is $1 - P(A)$.`,
       r`A and B are independent, $P(A) = \frac{1}{4}$, $P(B) = \frac{2}{5}$. What is $P(A' \mid B)$?`,
       r`$\frac{3}{4}$`,
       [[r`$\frac{1}{4}$`, r`That is for A. The question asks about not A.`], [r`$\frac{3}{10}$`, r`That is $P(A' \cap B)$. "Given B" still divides by $P(B)$.`]],
@@ -146,7 +146,7 @@ export const TEACH: TeachSet = {
   "cetpd-at-least-one-exactly-one": teaching(
     r`At least one: $1 -$ all fail. Exactly one: one wins and the rest fail, then add the cases.`,
     step(
-      r`A problem is solved if at least one student solves it. It stays unsolved only when all fail. So the chance is $1 - P(\text{all fail})$.`,
+      r`A problem is solved if at least one student solves it. It stays unsolved only when all fail. When each works alone, multiply the chances of failing. Then take that from 1.`,
       r`Two students solve it alone with chances $\frac{1}{2}$ and $\frac{1}{3}$. What is the chance it is solved?`,
       r`$\frac{2}{3}$`,
       [[r`$\frac{5}{6}$`, r`You added the chances. That counts "both solve" twice.`], [r`$\frac{1}{3}$`, r`That is the chance that both fail. Take it from 1.`]],
@@ -161,7 +161,7 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`"Hit by P or Q, but not by R": R must miss. So find the chance that P or Q hits, and multiply by the chance that R misses.`,
-      r`P, Q, R hit with chances $\frac{1}{2}$, $\frac{1}{2}$, $\frac{1}{3}$. What is the chance that P or Q hits but R does not?`,
+      r`P, Q, R shoot on their own. They hit with chances $\frac{1}{2}$, $\frac{1}{2}$, $\frac{1}{3}$. What is the chance that P or Q hits but R does not?`,
       r`$\frac{1}{2}$`,
       [[r`$\frac{3}{4}$`, r`That is P or Q hitting. You still need R to miss.`], [r`$\frac{1}{4}$`, r`You used the chance that R hits. R must miss.`]],
       r`P or Q hits is $1 -$ both miss. R misses is $1 - \frac{1}{3}$.`
@@ -193,23 +193,23 @@ export const TEACH: TeachSet = {
       r`A white moves with chance $\frac{2}{3}$, and then B has 2 white out of 3. Now do the black road.`
     ),
     step(
-      r`Sometimes the drawn ball goes back with more balls of the same colour. Update the bag for each colour before the second draw.`,
-      r`A bag has 2 red, 3 black. A red is drawn, and it goes back with 5 more red balls. What is the chance the next ball is red?`,
-      r`$\frac{7}{10}$`,
-      [[r`$\frac{2}{5}$`, r`That is the old bag. It has changed.`], [r`$\frac{2}{3}$`, r`The drawn ball goes back too.`]],
-      r`Count the red balls now, and all the balls now.`
+      r`Sometimes the drawn ball goes back with extra balls. You do not know the first colour, so there are two roads. On each road, count the new bag. Then multiply and add.`,
+      r`A bag has 2 red, 3 black. One ball is drawn. It goes back, with 5 balls of the other colour. What is the chance the next ball is red?`,
+      r`$\frac{1}{2}$`,
+      [[r`$\frac{2}{5}$`, r`That is the old bag. It changes before the next draw.`], [r`$\frac{21}{50}$`, r`That is only the road where black came first. Add the red road.`]],
+      r`Red first, with chance $\frac{2}{5}$: 5 black go in, so 2 of 10 are red. Now do black first.`
     )
   ),
 
   "cetpd-bayes-theorem": teaching(
-    r`$P(\text{route} \mid \text{result}) = \dfrac{\text{that road}}{\text{all roads to the result}}$.`,
+    r`$P(\text{road} \mid \text{result}) = \dfrac{\text{that road}}{\text{all roads to the result}}$.`,
     step(
       r`Now go backwards. A red ball has come out: which bag was it? Of all the roads that give red, see what share goes through that bag.`,
-      r`The road to red through Bag I has chance $\frac{3}{8}$, through Bag II $\frac{1}{8}$. Red came out. What is the chance it was Bag I?`,
-      r`$\frac{3}{4}$`,
+      r`The road to red through Bag I has chance $\frac{3}{8}$, through Bag II $\frac{1}{4}$. Red came out. What is the chance it was Bag I?`,
+      r`$\frac{3}{5}$`,
       [[r`$\frac{3}{8}$`, r`That is the road before you knew it was red. Divide by all the red roads.`], [r`$\frac{1}{2}$`, r`The bags are equal only before the draw. Red points more to one of them.`]],
-      r`All the red roads together are $\frac{3}{8} + \frac{1}{8}$.`,
-      bagTree("Red has come out", "3/4", "1/4")
+      r`All the red roads together are $\frac{3}{8} + \frac{1}{4}$.`,
+      bagTree("Red has come out", "3/4", "1/2")
     ),
     step(
       r`Each road is "how many of that group" times "how often it gives the result". If you know the literate part, take the illiterate part from 100% first.`,
@@ -219,7 +219,7 @@ export const TEACH: TeachSet = {
       r`The roads are $3 \times 10$ for men and $2 \times 30$ for women.`
     ),
     step(
-      r`If the routes are equally likely, that part is the same on top and bottom, so it cancels. Only the chances of the result are left.`,
+      r`If the roads are equally likely to be picked, that chance is the same on top and bottom, so it cancels. Only the chances of the result are left.`,
       r`$E_1$, $E_2$ are equally likely, and one of them must happen. $P(A \mid E_1) = 0.1$, $P(A \mid E_2) = 0.4$. What is $P(E_1 \mid A)$?`,
       r`$\frac{1}{5}$`,
       [[r`$\frac{1}{4}$`, r`The bottom is all the roads, its own one too.`], [r`$\frac{1}{10}$`, r`That is A given $E_1$. The question asks the other way.`]],

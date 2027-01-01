@@ -41,7 +41,7 @@ export const TEACH: TeachSet = {
   "cetcon-parabola-tangents": teaching(
     r`$y = mx + c$ touches $y^2 = 4ax$ when $c = \frac{a}{m}$, and touches $x^2 = 4ay$ when $c = -am^2$.`,
     step(
-      r`A line touches a parabola when they meet at just one point. For $y^2 = 4ax$ the line $y = mx + c$ does this when $c = \dfrac{a}{m}$.`,
+      r`A tangent is a line that just touches the curve and does not cut across it. For $y^2 = 4ax$ the line $y = mx + c$ is a tangent when $c = \dfrac{a}{m}$.`,
       r`Which line of slope 3 touches $y^2 = 12x$?`,
       r`$y = 3x + 1$`,
       [[r`$y = 3x + 3$`, r`You used $c = a$. Divide $a$ by the slope.`], [r`$y = 3x + 9$`, r`You multiplied $a$ by $m$. It is $a$ divided by $m$.`]],

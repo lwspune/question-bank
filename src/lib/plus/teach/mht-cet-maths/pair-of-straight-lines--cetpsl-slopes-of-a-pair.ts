@@ -6,7 +6,7 @@ const r = String.raw;
 /** MHT-CET Maths, Pair of Straight Lines: Slopes of a Homogeneous Pair. */
 export const TEACH: TeachSet = {
   "cetpsl-sum-and-product-of-slopes": teaching(
-    r`Slopes: sum $-\frac{2h}{b}$, product $\frac{a}{b}$. Divide by the number with $y^2$.`,
+    r`Slopes: sum $-\frac{2h}{b}$, product $\frac{a}{b}$. Divide by the number with $y^2$. Build other things from these two.`,
     step(
       r`$3x^2 + 4xy + y^2 = 0$ is two lines through the origin, each $y = mx$. Put $mx$ for $y$ and cancel $x^2$: $3 + 4m + m^2 = 0$. Its two roots are the two slopes.`,
       r`Put $y = mx$ in $x^2 - 5xy + 6y^2 = 0$. What do you get?`,
@@ -29,11 +29,11 @@ export const TEACH: TeachSet = {
       r`$(-1) \times m = 3$. Find $m$, add the two, and set that equal to $-k$.`
     ),
     step(
-      r`"One slope is 3 times the other" means: call them $m$ and $3m$. The sum is $4m$ and the product is $3m^2$.`,
-      r`In $Kx^2 - 8xy + y^2 = 0$ one slope is 3 times the other. What is $K$?`,
-      r`$12$`,
-      [[r`$4$`, r`That is $m^2$. The product is $m$ times $3m$.`], [r`$8$`, r`That is the sum of the slopes. $K$ is the product.`]],
-      r`First $4m = 8$. Then multiply the two slopes.`
+      r`Let the sum be $S$ and the product $P$. Then $m_1^2 + m_2^2 = S^2 - 2P$ and $m_1^3 + m_2^3 = S^3 - 3PS$. A slope is $\tan$ of the angle with the x-axis, so $\tan(\alpha + \beta) = \dfrac{S}{1 - P}$.`,
+      r`The lines $x^2 - 4xy + 2y^2 = 0$ make angles $\alpha$ and $\beta$ with the x-axis. What is $\tan(\alpha + \beta)$?`,
+      r`$4$`,
+      [[r`$\frac{4}{3}$`, r`The bottom is $1 - P$, not $1 + P$.`], [r`$2$`, r`That is only $S$. Now divide it by $1 - P$.`]],
+      r`Here $S = 2$ and $P = \frac{1}{2}$. Put them into $\dfrac{S}{1 - P}$.`
     )
   ),
 
@@ -62,10 +62,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`It works backwards too. Given a link between $h^2$ and $ab$, find $\frac{4h^2}{ab}$. Then see which ratio gives that number.`,
-      r`If $3h^2 = 4ab$, what is the ratio of the slopes?`,
-      r`$1 : 3$`,
-      [[r`$3 : 4$`, r`These are the numbers in the link, not the slopes.`], [r`$1 : 2$`, r`That ratio gives $\frac{9}{2}$. Check what $\frac{4h^2}{ab}$ is here.`]],
-      r`$\dfrac{h^2}{ab} = \dfrac{4}{3}$. Take 4 times that, then test each ratio.`
+      r`If $5h^2 = 9ab$, what is the ratio of the slopes?`,
+      r`$1 : 5$`,
+      [[r`$5 : 9$`, r`These are the numbers in the link, not the slopes.`], [r`$1 : 3$`, r`That ratio gives $\frac{16}{3}$. Check what $\frac{4h^2}{ab}$ is here.`]],
+      r`$\dfrac{h^2}{ab} = \dfrac{9}{5}$. Take 4 times that, then test each ratio.`
     )
   ),
 

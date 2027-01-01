@@ -54,7 +54,7 @@ export const TEACH: TeachSet = {
       r`Here $P = 2$. Find $\int 2\,dx$, then raise $e$ to it.`
     ),
     step(
-      r`After multiplying, the left side is always the derivative of $y \times$ IF. So integrate once: $y \times$ IF $= \int Q \times$ IF $dx + c$.`,
+      r`The derivative of the IF is $P \times$ IF. So after multiplying, the left side is the derivative of $y \times$ IF. Integrate once: $y \times$ IF $= \int Q \times$ IF $dx + c$.`,
       r`$\frac{dy}{dx} + 2y = e^{-2x}$ has IF $e^{2x}$. What is $ye^{2x}$?`,
       r`$x + c$`,
       [[r`$-\frac12 e^{-2x} + c$`, r`You integrated $Q$ alone. Multiply it by the IF first.`], [r`$\frac12 e^{2x} + c$`, r`You integrated the IF alone. Multiply it by $Q$ first.`]],
@@ -65,18 +65,18 @@ export const TEACH: TeachSet = {
       r`$ye^{x} = e^{x} + c$, and $y = 3$ at $x = 0$. What is $c$?`,
       r`$2$`,
       [[r`$3$`, r`The term $e^{x}$ on the right is not 0 at $x = 0$.`], [r`$4$`, r`$c$ is left after taking $e^0$ away from 3, not adding it.`]],
-      r`At $x = 0$, $e^{x} = 1$. So $3 = 1 + c$.`
+      r`Put $x = 0$ and $y = 3$ on both sides. Remember $e^0 = 1$.`
     )
   ),
 
   "cetde-simple-integrating-factors": teaching(
-    r`$P = \frac{n}{x}$ gives $x^n$, $P = k$ gives $e^{kx}$, $P = \cot x$ gives $\sin x$, $P = -\tan x$ gives $\cos x$.`,
+    r`IF: $P = \frac{n}{x}$ gives $x^n$, $P = k$ gives $e^{kx}$, $P = \cot x$ gives $\sin x$, $P = -\tan x$ gives $\cos x$.`,
     step(
       r`When $\int P\,dx$ is a log, $e$ and $\log$ undo each other: $e^{\log x} = x$. So for $P = \frac{1}{x}$ the IF is just $x$.`,
       r`What is the IF when $P = \frac{2}{x}$?`,
       r`$x^2$`,
       [[r`$2x$`, r`The 2 in $2\log x$ moves up as a power, not in front.`], [r`$e^{2/x}$`, r`You did not integrate $P$.`]],
-      r`$\int \frac{2}{x}\,dx = 2\log x = \log(x^2)$.`
+      r`First find $\int \frac{2}{x}\,dx$. Then write it as a single log, with no number in front.`
     ),
     step(
       r`If $P$ is just a number $k$, there is no log. $\int k\,dx = kx$, so the IF is $e^{kx}$.`,
@@ -125,7 +125,7 @@ export const TEACH: TeachSet = {
       r`$P = -1 + \frac{1}{1 + x}$. Integrate both pieces.`
     ),
     step(
-      r`If the bottom is a product, like $x(x - 1)$, use partial fractions. Then each piece integrates to a log.`,
+      r`If the bottom is a product, like $x(x - 1)$, split it into partial fractions, like $\frac{1}{x(x - 1)} = \frac{1}{x - 1} - \frac1x$. Then each piece integrates to a log.`,
       r`What is the IF when $P = -\frac{2}{x} + \frac{1}{x - 1}$?`,
       r`$\frac{x - 1}{x^2}$`,
       [[r`$\frac{x^2}{x - 1}$`, r`The two pieces have the other signs.`], [r`$x - 1 - x^2$`, r`Logs that subtract become a division, not a subtraction.`]],
@@ -189,7 +189,7 @@ export const TEACH: TeachSet = {
       r`$P = -\frac1x$. Integrate it and raise $e$ to it.`
     ),
     step(
-      r`For any power $y^n$ on the right, the swap is $v = y^{1-n}$. With $n = 2$ that gave $y^{-1}$.`,
+      r`For $y^n$ on the right ($n$ not 0 or 1), put $v = y^{1-n}$. With $n = 2$ that gave $y^{-1}$. Starting from $\frac{dy}{dx} + Py = Qy^n$, the new equation is $\frac{dv}{dx} + (1-n)Pv = (1-n)Q$.`,
       r`For $x\frac{dy}{dx} + y = x^3y^6$, what is $v$?`,
       r`$y^{-5}$`,
       [[r`$y^{-6}$`, r`The power is $1 - n$, not $-n$.`], [r`$y^{5}$`, r`Check the sign of $1 - 6$.`]],
@@ -200,7 +200,7 @@ export const TEACH: TeachSet = {
   "cetde-exact-grouping": teaching(
     r`$x\,dy + y\,dx = d(xy)$ and $x\,dy - y\,dx = x^2\,d\left(\frac{y}{x}\right)$. Group, then integrate.`,
     step(
-      r`The product rule gives $d(xy) = x\,dy + y\,dx$. When you see these two terms together, treat them as one piece.`,
+      r`The product rule gives $d(xy) = x\,dy + y\,dx$. When you see these two terms together, treat them as one piece. If $d$ of something is 0, that something never changes, so it equals a constant $c$.`,
       r`What is the solution of $x\,dy + y\,dx = 0$?`,
       r`$xy = c$`,
       [[r`$x + y = c$`, r`That comes from $dx + dy = 0$.`], [r`$\frac{y}{x} = c$`, r`A quotient needs a minus between the two terms.`]],
@@ -221,7 +221,7 @@ export const TEACH: TeachSet = {
       r`After dividing, you have $-d\left(\frac{x}{y}\right) = dy$.`
     ),
     step(
-      r`Sometimes the whole left side is one product. Check if the part with $y$ is the derivative of the part with $\frac{dy}{dx}$. Then it is $\frac{d}{dx}$ of that part times $y$.`,
+      r`Sometimes the whole left side is one product. Check if what multiplies $y$ is the derivative of what multiplies $\frac{dy}{dx}$. If so, take that second one, times $y$. The left side is its derivative.`,
       r`Solve $x\sin x\,\frac{dy}{dx} + (\sin x + x\cos x)y = \sin x$.`,
       r`$xy\sin x + \cos x = c$`,
       [[r`$xy\sin x - \cos x = c$`, r`$\int \sin x\,dx = -\cos x$. Watch the sign as it crosses.`], [r`$xy\sin x = \sin x + c$`, r`The right side was not integrated.`]],

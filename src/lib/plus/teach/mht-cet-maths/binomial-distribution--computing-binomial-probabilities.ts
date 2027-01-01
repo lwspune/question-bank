@@ -95,10 +95,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`To find the smallest $n$, write the rule: for a coin, $1 - (\frac{1}{2})^n > 0.9$ means $(\frac{1}{2})^n < \frac{1}{10}$, so $2^n > 10$.`,
-      r`What is the smallest whole $n$ with $2^n > 10$?`,
-      r`4`,
-      [[r`3`, r`$2^3 = 8$, which is not more than 10.`], [r`5`, r`A smaller $n$ already passes 10.`]],
-      r`Write the powers of 2 one by one: 2, 4, 8, and the next.`
+      r`A fair coin: what is the smallest $n$ so that the chance of at least one head is more than 0.95?`,
+      r`5`,
+      [[r`4`, r`With 4 tosses the chance is $\frac{15}{16}$, which is not more than 0.95.`], [r`6`, r`A smaller $n$ already passes 0.95.`]],
+      r`Here $(\frac{1}{2})^n < \frac{1}{20}$. Write the powers of 2 until one is more than 20.`
     )
   ),
 
@@ -127,7 +127,7 @@ export const TEACH: TeachSet = {
       r`The list is 1 to 5. Only 0 is missing.`
     ),
     step(
-      r`A condition on a total can be turned into one on $X$. A coin marked 5 and 3 is tossed $n$ times with $X$ fives: total $= 3n + 2X$.`,
+      r`A condition on a total can be turned into one on $X$. A coin marked 5 and 3 is tossed $n$ times with $X$ fives. Each toss gives 3, and each five gives 2 more: total $= 3n + 2X$.`,
       r`This coin is fair and tossed 3 times. Chance the total is more than 12?`,
       r`$\frac{1}{2}$`,
       [[r`$\frac{1}{8}$`, r`That is three fives only. Two fives give 13, which also counts.`], [r`$\frac{7}{8}$`, r`One five gives 11, which is not more than 12.`]],
@@ -136,12 +136,12 @@ export const TEACH: TeachSet = {
   ),
 
   "cetbd-special-counting": teaching(
-    r`Fair coin, even count: $\frac{1}{2}$. Repeated $N$ times: $N \times P$. A success fixed at the last trial stays fixed.`,
+    r`Fair coin, even count: $\frac{1}{2}$. Repeated $N$ times: $N \times P$. If the last trial must be a success, count the others before it.`,
     step(
       r`For a fair coin, look at the last toss. Whatever came before, it makes the number of heads even in one of its two results.`,
       r`A fair coin is tossed 51 times. Chance of an odd number of heads?`,
       r`$\frac{1}{2}$`,
-      [[r`$\frac{25}{51}$`, r`You counted values of $X$. They are not equally likely.`], [r`$\frac{1}{51}$`, r`Many counts are odd, not just one.`]],
+      [[r`$\frac{26}{51}$`, r`You counted the odd numbers up to 51 and divided by 51. The head counts are not equally likely.`], [r`$\frac{1}{51}$`, r`Many counts are odd, not just one.`]],
       r`The last toss can keep the count or change it by one, with equal chance.`
     ),
     step(
@@ -177,7 +177,7 @@ export const TEACH: TeachSet = {
       r`Take $99 - 10$, then add 1.`
     ),
     step(
-      r`Count the good numbers in order. For "digits multiply to 6" they are 16, 61, 23 and 32. Turning the digits gives a new number.`,
+      r`Count the good numbers in order. For "digits multiply to 6" they are 16, 61, 23 and 32. If the two digits differ, turning them gives a new number.`,
       r`From 00 to 99, how many have digits that multiply to 9?`,
       r`3`,
       [[r`4`, r`33 turned around is still 33. Count it once.`], [r`2`, r`Do not miss 33, as $3 \times 3 = 9$.`]],
@@ -191,7 +191,7 @@ export const TEACH: TeachSet = {
       r`The pairs are 2 and 9, or 3 and 6, in both orders.`
     ),
     step(
-      r`Then finish. "At least 3 times in 4" is $4p^3q + p^4$.`,
+      r`Then finish. "At least 3 times in 4" is $4p^3q + p^4$. To match an option, you may need to take out $p^3$: it becomes $p^3(4q + p)$.`,
       r`$p = \frac{1}{10}$. What is the chance of at least 3 in 4?`,
       r`$\frac{37}{10^4}$`,
       [[r`$\frac{36}{10^4}$`, r`You left out all four, which is $p^4$.`], [r`$\frac{1}{10^4}$`, r`That is all four only. Add exactly three.`]],

@@ -8,18 +8,18 @@ export const TEACH: TeachSet = {
   "cetsrf-sets-cartesian-product-and-subset-counts": teaching(
     r`$A \times B$ has $n(A) \times n(B)$ pairs. A set of $m$ things has $2^m$ subsets. For "at least", take away the small ones.`,
     step(
-      r`$A \times B$ is every pair (one from A, one from B), so it has $n(A) \times n(B)$ members. A set with $m$ members has $2^m$ subsets, as each member is either in or out.`,
+      r`$n(A)$ is how many members A has. $A \times B$ is every pair (one from A, one from B), so it has $n(A) \times n(B)$ members. A set with $m$ members has $2^m$ subsets, as each member is either in or out.`,
       r`$n(A) = 3$, $n(B) = 2$. How many subsets does $A \times B$ have?`,
       r`64`,
       [[r`32`, r`That is $2^{3+2}$. The pairs are 3 times 2, not 3 plus 2.`], [r`6`, r`6 counts the pairs. The question asks for subsets of those pairs.`]],
       r`First count the pairs. Then raise 2 to that number.`
     ),
     step(
-      r`"At least 2 members" means all subsets except those with 0 or 1. With $m$ members there is 1 empty subset and $m$ subsets with one member.`,
-      r`A set has 5 members. How many subsets have at least 2?`,
-      r`26`,
-      [[r`31`, r`You removed only the empty set. The single ones must go too.`], [r`16`, r`You removed the pairs as well. "At least 2" keeps them.`]],
-      r`There are 32 subsets. Remove the ones with 0 members and with 1 member.`
+      r`"At least 3 members" means all subsets except those with 0, 1 or 2. With $m$ members there is 1 empty subset, $m$ subsets with one member, and $\dfrac{m(m-1)}{2}$ with two.`,
+      r`A set has 5 members. How many subsets have at least 3?`,
+      r`16`,
+      [[r`31`, r`You removed only the empty set. Those with 1 or 2 members must go too.`], [r`26`, r`You kept the subsets with 2 members. "At least 3" leaves them out.`]],
+      r`There are 32 subsets. Remove the ones with 0, 1 and 2 members.`
     ),
     step(
       r`Students and clubs: count the (student, club) links in two ways. Students times clubs each, and clubs times students each. Both give the same number.`,
@@ -29,7 +29,7 @@ export const TEACH: TeachSet = {
       r`$40 \times 3 = 8 \times N$.`
     ),
     step(
-      r`Two sets given by rules in $\theta$: turn each rule into a value of $\tan\theta$ and compare. To clear a root below, use $\dfrac{1}{\sqrt{2}-1} = \sqrt{2}+1$.`,
+      r`Two sets of angles $\theta$, each with a rule: turn each rule into $\tan\theta = \dfrac{\sin\theta}{\cos\theta}$. Same value means same set. To clear a root below, multiply top and bottom by $\sqrt{2}+1$: $\dfrac{1}{\sqrt{2}-1} = \dfrac{\sqrt{2}+1}{2-1}$.`,
       r`If $\sin\theta + \cos\theta = \sqrt{3}\sin\theta$, what is $\tan\theta$?`,
       r`$\dfrac{\sqrt{3}+1}{2}$`,
       [[r`$\sqrt{3}-1$`, r`That is $\cot\theta$. Turn it over.`], [r`$\sqrt{3}+1$`, r`$(\sqrt{3}-1)(\sqrt{3}+1)$ is 2, not 1.`]],
@@ -38,7 +38,7 @@ export const TEACH: TeachSet = {
   ),
 
   "cetsrf-one-one-and-onto": teaching(
-    r`One-one: no two inputs share an output. Onto: every value in the codomain is reached.`,
+    r`One-one: no two inputs share an output. Onto: every value in the target set is reached.`,
     step(
       r`A function is one-one if different inputs always give different outputs. One pair of inputs with the same output is enough to break it.`,
       r`Which is not one-one on all real numbers?`,
@@ -50,18 +50,18 @@ export const TEACH: TeachSet = {
       r`Onto asks if every $y$ is reached. Put $y = f(x)$ and solve for $x$. For $y = \frac{x+2}{x-1}$ we get $x = \frac{y+2}{y-1}$, so $y = 1$ is never reached.`,
       r`Which value does $f(x) = \dfrac{3x+1}{x-2}$ never take?`,
       r`3`,
-      [[r`2`, r`2 is the input that is not allowed. The question is about outputs.`], [r`$-\frac{1}{3}$`, r`That input gives 0 above, so 0 is reached. It is not a missed output.`]],
+      [[r`2`, r`2 is the input that is not allowed. The question is about outputs.`], [r`$-\frac{1}{3}$`, r`$x = -\frac{1}{3}$ is only the input that makes the top 0. The question is about outputs.`]],
       r`Solve $y(x-2) = 3x+1$ for $x$. Which $y$ makes the bottom 0?`
     ),
     step(
-      r`A function that only goes up is one-one, so it meets the $x$ axis at most once. It only goes up when its slope $f'(x)$ is always plus.`,
+      r`A cubic runs from far below 0 to far above it, so it crosses at least once. If it only goes up, it cannot cross twice. It only goes up when its slope (derivative) $f'(x)$ is always plus: for $x^3 + x$ that is $3x^2 + 1$.`,
       r`How many real roots has $x^3 + 2x - 5 = 0$?`,
       r`Exactly one`,
       [[r`Three`, r`The degree gives the most possible. This curve never turns back.`], [r`None`, r`It goes from far below 0 to far above 0, so it must cross.`]],
       r`The slope is $3x^2 + 2$. Can that be minus?`
     ),
     step(
-      r`A parabola is not one-one on all real numbers. Keep only one side of its turning point and it becomes one-one. For $(x+1)^2 - 1$, keep $x \geq -1$.`,
+      r`A parabola is not one-one on all real numbers. Keep only one side of its turning point and it becomes one-one. $(x+1)^2 - 1$ turns where the bracket is 0, so keep $x \geq -1$.`,
       r`On which set is $(x-3)^2$ one-one?`,
       r`$x \geq 3$`,
       [[r`$x \geq 0$`, r`Here 2 and 4 are both allowed, and they give the same value.`], [r`All real $x$`, r`Both sides of the turning point give the same values.`]],
@@ -80,7 +80,7 @@ export const TEACH: TeachSet = {
       r`Find the whole number just to the left of $-1.4$.`
     ),
     step(
-      r`So $[x] = 2$ is true for 2, 2.5 and 2.99, but not for 3. The left end is kept and the right end is left out.`,
+      r`So $[x] = 2$ is true for 2, 2.5 and 2.99, but not for 3. We write this as $[2, 3)$: a square bracket keeps the end, a round one leaves it out.`,
       r`Which $x$ give $[x] = 5$?`,
       r`$[5, 6)$`,
       [[r`$[5, 6]$`, r`At the right end, $[x]$ has already moved up by one.`], [r`$(4, 5]$`, r`4.5 gives $[x] = 4$, so this is one step too low.`]],

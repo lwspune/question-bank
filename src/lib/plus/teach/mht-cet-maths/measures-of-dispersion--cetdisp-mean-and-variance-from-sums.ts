@@ -8,14 +8,14 @@ export const TEACH: TeachSet = {
   "cetdisp-variance-from-sum-of-squares": teaching(
     r`Variance is the mean of the squares minus the square of the mean. Turn it round to get $\sum x^2$.`,
     step(
-      r`Variance tells how spread out the numbers are. A quick way: the mean of the squares, take away the square of the mean. For 1 and 3 that is $5 - 4 = 1$.`,
+      r`Variance tells how spread out the numbers are. A quick way: the mean of the squares, take away the square of the mean. $\sum x^2$ means all the squares added. For 1 and 3: $\frac{10}{2} - 2^2 = 1$.`,
       r`For 2, 4, 6, 8 the mean is 5 and $\sum x^2 = 120$. What is the variance?`,
       r`5`,
       [[r`30`, r`That is the mean of the squares. Take away the square of the mean.`], [r`25`, r`That is the square of the mean. Take it away from the other part.`]],
       r`$\frac{120}{4} - 5^2$.`
     ),
     step(
-      r`Turn the formula round. Since $\sigma^2 = \frac{\sum x^2}{n} - \bar{x}^2$, we get $\sum x^2 = n(\sigma^2 + \bar{x}^2)$. Here $\sigma$ is the standard deviation.`,
+      r`Turn the formula round. Since $\sigma^2 = \frac{\sum x^2}{n} - \bar{x}^2$, we get $\sum x^2 = n(\sigma^2 + \bar{x}^2)$. Here $\bar{x}$ is the mean and $\sigma$ is the standard deviation, so $\sigma^2$ is the variance.`,
       r`$n = 10$, mean $= 4$, standard deviation $= 3$. What is $\sum x^2$?`,
       r`250`,
       [[r`90`, r`You left out the square of the mean.`], [r`190`, r`The formula takes the square of the standard deviation.`]],

@@ -19,7 +19,7 @@ export const TEACH: TeachSet = {
       r`From 3 women and 4 men, choose 2 women and 1 man. How many ways?`,
       r`12`,
       [[r`7`, r`You added. Both choices happen, so multiply.`], [r`24`, r`The order of the two women does not matter.`]],
-      r`$^3C_2 \times {}^4C_1$.`
+      r`Count the ways to pick the women, and the ways to pick the man. Both happen together.`
     ),
     step(
       r`Now add the cases, as they can never happen together. Never pick the "must" people first and then fill from the rest, since that counts teams twice.`,
@@ -33,7 +33,7 @@ export const TEACH: TeachSet = {
       r`A committee of 5 has at least 2 girls and at most 2 boys. How many girls can it have?`,
       r`3, 4 or 5`,
       [[r`2, 3, 4 or 5`, r`With 2 girls there are 3 boys, which is too many.`], [r`Only 3`, r`4 or 5 girls also leave 2 boys or fewer.`]],
-      r`At most 2 boys in 5 means at least 3 girls.`
+      r`Try 2, 3, 4 and 5 girls. Count the boys each time.`
     )
   ),
 
@@ -54,11 +54,11 @@ export const TEACH: TeachSet = {
       r`All: $^8C_3$. Both in: choose the third from 6.`
     ),
     step(
-      r`"Always in" people are already picked, so reduce both numbers. "Never in" people leave the list, so reduce only the list.`,
+      r`"Always in" people are already picked, so make the list and the team smaller. "Never in" people leave the list, so make only the list smaller.`,
       r`From 10 people choose 4. A is always in and B is never in. How many ways?`,
       r`56`,
       [[r`84`, r`B is not allowed, so it must leave the list too.`], [r`70`, r`A is already picked, so only 3 more are needed.`]],
-      r`Choose 3 from the other 8.`
+      r`Cross A and B off the list. How many places in the team are still empty?`
     )
   ),
 
@@ -69,7 +69,7 @@ export const TEACH: TeachSet = {
       r`From 6 players, choose a team of 3 with one captain among them. How many ways?`,
       r`60`,
       [[r`20`, r`That is the teams only. Each team can have different captains.`], [r`120`, r`The captain must be one of the 3 in the team.`]],
-      r`$^6C_3$ teams, each with 3 captains.`
+      r`Count the teams first. Then count who can be captain in one team.`
     ),
     step(
       r`With cases, add all the teams first. Every team has the same size, so the captain multiplies the total.`,
@@ -83,7 +83,7 @@ export const TEACH: TeachSet = {
       r`From 5 players choose 3, then a captain and a vice captain from them. How many ways?`,
       r`60`,
       [[r`30`, r`Swapping the captain and vice captain is a new choice.`], [r`90`, r`One player cannot hold both roles.`]],
-      r`$^5C_3$ times $3 \times 2$.`
+      r`First count the teams. Then pick a captain from the 3, and a vice captain from those left.`
     )
   ),
 };

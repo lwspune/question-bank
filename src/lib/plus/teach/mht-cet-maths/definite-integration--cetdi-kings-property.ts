@@ -17,10 +17,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`On 0 to $\frac{\pi}{2}$ the new thing is $\frac{\pi}{2} - x$. It changes sin into cos and tan into cot. On 0 to $\pi$, sin stays the same and cos changes sign.`,
-      r`On 0 to $\pi$, what does $\cos x$ become?`,
-      r`$-\cos x$`,
-      [[r`$\sin x$`, r`That happens with $\frac{\pi}{2} - x$. Here it is $\pi - x$.`], [r`$\cos x$`, r`sin stays as it is here, not cos.`]],
-      r`Try $x = 0$: what is $\cos(\pi - 0)$?`
+      r`On 0 to $\pi$, what does $\sin x + \cos x$ become?`,
+      r`$\sin x - \cos x$`,
+      [[r`$\sin x + \cos x$`, r`One of the two does change under $\pi - x$.`], [r`$-\sin x - \cos x$`, r`You turned both signs. Only one of them turns.`]],
+      r`Do the two terms one at a time. Try $x = 0$ in $\cos(\pi - x)$.`
     ),
     step(
       r`Now call the first form $I$ and the new form also $I$. Add them to get $2I$. The sum is often very simple. Halve at the end.`,
@@ -30,7 +30,7 @@ export const TEACH: TeachSet = {
       r`Integrate 6 from 0 to 4 first. Then halve.`
     ),
     step(
-      r`One known case: on 0 to $\frac{\pi}{4}$, $1 + \tan\left(\frac{\pi}{4} - x\right) = \dfrac{2}{1 + \tan x}$. So with $\log(1 + \tan x)$, adding the two forms leaves only $\log 2$.`,
+      r`One known case: on 0 to $\frac{\pi}{4}$, $1 + \tan\left(\frac{\pi}{4} - x\right) = \dfrac{2}{1 + \tan x}$. So with $\log(1 + \tan x)$, adding the two forms leaves only $\log 2$. Also remember $\int_0^{\pi}\log(\sin x)\,dx = -\pi\log 2$.`,
       r`What is $\int_0^{\pi/4}\log(1 + \tan x)\,dx$?`,
       r`$\dfrac{\pi}{8}\log 2$`,
       [[r`$\dfrac{\pi}{4}\log 2$`, r`That is $2I$. Halve it.`], [r`$\dfrac12\log 2$`, r`The integral of $\log 2$ also takes the width of the limits.`]],
@@ -59,7 +59,7 @@ export const TEACH: TeachSet = {
       r`$\int_{\pi/6}^{\pi/3}\dfrac{1}{1 + \sqrt{\tan x}}\,dx = \,?$`,
       r`$\dfrac{\pi}{12}$`,
       [[r`$\dfrac{\pi}{6}$`, r`That is the full width. Take half.`], [r`$\dfrac{\pi}{4}$`, r`$\frac{\pi}{4}$ is for 0 to $\frac{\pi}{2}$. Use these limits.`]],
-      r`The limits add to $\frac{\pi}{2}$. Find half of $\frac{\pi}{3} - \frac{\pi}{6}$.`
+      r`Write $\tan x$ as $\frac{\sin x}{\cos x}$. You get a top over itself plus its mirror.`
     ),
     step(
       r`With numbers on top, $\dfrac{a\sin x + b\cos x}{\sin x + \cos x}$ plus its mirror gives $a + b$. This is on 0 to $\frac{\pi}{2}$.`,
@@ -87,7 +87,7 @@ export const TEACH: TeachSet = {
       r`Multiply $\frac{\pi}{2}$ by the integral given.`
     ),
     step(
-      r`The limits need not be 0 and $\pi$. They only have to add to $\pi$. Then the number in front is half of that sum.`,
+      r`The limits need not be 0 and $\pi$. They only have to add to $\pi$. Then the number in front is half of that sum. To integrate $\dfrac{1}{1 + \sin x}$, multiply top and bottom by $1 - \sin x$. You get $\sec^2 x - \sec x\tan x$.`,
       r`$\int_{\pi/3}^{2\pi/3}\dfrac{dx}{1 + \sin x} = k$. What is $\int_{\pi/3}^{2\pi/3}\dfrac{x\,dx}{1 + \sin x}$?`,
       r`$\dfrac{\pi}{2}k$`,
       [[r`$\dfrac{\pi}{6}k$`, r`That uses half the width. Use half the sum of the limits.`], [r`$\pi k$`, r`That is $2I$. Halve it.`]],
@@ -115,15 +115,15 @@ export const TEACH: TeachSet = {
       r`Check which sum you need. For limits $-1$ and 2, the sum is 1. If $f(x) = f(1 - x)$, then $R_1 = \int_{-1}^{2} x f(x)\,dx$ equals $\int_{-1}^{2}(1 - x) f(x)\,dx$.`,
       r`$R_2 = \int_{-1}^{2} f(x)\,dx$. Which is true?`,
       r`$R_2 = 2R_1$`,
-      [[r`$R_2 = \frac12 R_1$`, r`Add the two forms: $2R_1$ is the integral of $f$ alone.`], [r`$R_2 = 3R_1$`, r`3 is the width of the limits. Use the sum of the limits.`]],
+      [[r`$R_2 = \frac12 R_1$`, r`This is the wrong way round. Add the two forms of $R_1$ again.`], [r`$R_2 = 3R_1$`, r`3 is the width of the limits. Use the sum of the limits.`]],
       r`Add: the $x$ and $-x$ cancel.`
     ),
     step(
       r`The given rule may be about a whole bracket. $x(1 - x)$ stays the same when $x$ becomes $1 - x$. So any $f(x(1 - x))$ stays the same too, and the sum of the limits here is 1.`,
       r`$I_2 = \int_{1/4}^{3/4} f(x(1 - x))\,dx$ and $I_1$ has an extra $x$ in front. What is $\dfrac{I_1}{I_2}$?`,
       r`$\dfrac12$`,
-      [[r`2`, r`You turned the ratio over. $I_1$ is the smaller one here.`], [r`1`, r`The $x$ does change things. Find the number it comes out as.`]],
-      r`Half of the sum of the limits.`
+      [[r`2`, r`You turned the ratio over. Check which integral is on top.`], [r`1`, r`The $x$ does change things. Find the number it comes out as.`]],
+      r`In $I_1$ the $x$ comes out as a number. Find it from the limits.`
     ),
     step(
       r`Another rule: $g(x) + g(a - x) = 4$, with $f(x) = f(a - x)$. The mirror turns $g$ into $4 - g$.`,
@@ -140,11 +140,11 @@ export const TEACH: TeachSet = {
       r`$\dfrac{1}{1 + e^x}$ and its mirror $\dfrac{1}{1 + e^{-x}}$ share a secret. The second is the same as $\dfrac{e^x}{1 + e^x}$.`,
       r`What is $\dfrac{1}{1 + 2^x} + \dfrac{1}{1 + 2^{-x}}$?`,
       r`1`,
-      [[r`$\dfrac{1}{2}$`, r`Try $x = 0$: each piece is a half, so two of them add up.`], [r`2`, r`Each piece is less than 1, and one shrinks as the other grows. Write both over one bottom.`]],
+      [[r`$\dfrac{1}{2}$`, r`Write both pieces over one bottom, then add the tops.`], [r`2`, r`Each piece is less than 1, and one shrinks as the other grows. Write both over one bottom.`]],
       r`The second one is $\dfrac{2^x}{2^x + 1}$.`
     ),
     step(
-      r`So on $-a$ to $a$ with an even $f$: add $I$ and its mirror, and $2I$ is the integral of $f$ alone. $f$ is even, so $I$ is just $\int_0^a f(x)\,dx$.`,
+      r`Let $I = \int_{-a}^{a}\dfrac{f(x)}{1 + e^x}\,dx$, with $f$ even. Add $I$ and its mirror: $2I$ is the integral of $f$ alone. $f$ is even, so $I$ is just $\int_0^a f(x)\,dx$.`,
       r`$\int_{-1}^{1}\dfrac{x^2}{1 + e^x}\,dx = \,?$`,
       r`$\dfrac13$`,
       [[r`$\dfrac23$`, r`That is $2I$. Halve it.`], [r`0`, r`The whole thing is not odd, because $1 + e^x$ is not even.`]],
@@ -161,7 +161,7 @@ export const TEACH: TeachSet = {
       r`The same trick works on 0 to $\pi$ with $2^{\cos x}$. The mirror $\pi - x$ turns $\cos x$ into $-\cos x$, so the two pieces again add to 1.`,
       r`$\int_0^{\pi}\dfrac{dx}{1 + 2^{\cos x}} = \,?$`,
       r`$\dfrac{\pi}{2}$`,
-      [[r`$\pi$`, r`That is $2I$. Halve it.`], [r`$\dfrac{\pi}{4}$`, r`The width here is $\pi$. Take half of it.`]],
+      [[r`$\pi$`, r`That is $2I$. Halve it.`], [r`$\dfrac{\pi}{4}$`, r`You halved once too often. Look at $2I$ again.`]],
       r`$2I = \int_0^{\pi} 1\,dx$.`
     )
   ),
@@ -183,10 +183,10 @@ export const TEACH: TeachSet = {
       r`The integral of $\tan^{-1}(1 - x)$ equals that of $\tan^{-1}x$.`
     ),
     step(
-      r`By parts, $\int_0^1\tan^{-1}x\,dx = \dfrac{\pi}{4} - \dfrac12\log 2$. A paper may also write the cot form as $\tan^{-1}$ of 1 over the bracket. It is the same function.`,
+      r`By parts, $\int_0^1\tan^{-1}x\,dx = \dfrac{\pi}{4} - \dfrac12\log 2$. The cot form may also be written as $\tan^{-1}$ of 1 over the bracket. It is the same function.`,
       r`What is $\int_0^1\tan^{-1}\dfrac{1}{1 - x + x^2}\,dx$?`,
       r`$\dfrac{\pi}{2} - \log 2$`,
-      [[r`$\dfrac{\pi}{4} - \dfrac12\log 2$`, r`That is one part. There are two.`], [r`$\log 2$`, r`That is the answer for $\tan^{-1}$ of the same thing. This one is $\cot^{-1}$.`]],
+      [[r`$\dfrac{\pi}{4} - \dfrac12\log 2$`, r`That is one part. There are two.`], [r`$\log 2$`, r`That goes with $\tan^{-1}$ of the bracket itself. Here it is 1 over the bracket.`]],
       r`Multiply both terms by 2.`
     ),
     step(

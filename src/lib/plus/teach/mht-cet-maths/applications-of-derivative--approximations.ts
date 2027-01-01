@@ -16,10 +16,10 @@ export const TEACH: TeachSet = {
       { title: "A curve and its tangent", points: { P: [1, 1] }, names: { P: "P" }, axes: { ticks: false }, items: [{ kind: "curve", f: "x^2", x: [-0.3, 2], label: "curve" }, { kind: "curve", f: "2*x-1", x: [0.4, 2.2], label: "tangent", tone: "amber" }] }
     ),
     step(
-      r`So to find a hard value, start at an easy point $a$ close by, and add the small rise: $f(a + h) \approx f(a) + h\,f'(a)$. The slope is taken at $a$.`,
+      r`So to find a hard value, start at an easy point $a$ close by, and add the small rise: $f(a + h) \approx f(a) + h\,f'(a)$. Here $h$ is the small step from $a$, and the slope is taken at $a$.`,
       r`$f(5) = 10$ and $f'(5) = 4$. What is $f(5.02)$, about?`,
       r`$10.08$`,
-      [[r`$10.02$`, r`You added only the gap. Multiply it by the slope.`], [r`$14$`, r`You added the whole slope. It is taken only for a step of $0.02$.`]],
+      [[r`$10.02$`, r`You added only the gap. Multiply it by the slope.`], [r`$14$`, r`The slope 4 is for a step of 1. The step here is only $0.02$.`]],
       r`Here $h = 0.02$. Find $h \times 4$ and add it to 10.`
     ),
     step(
@@ -48,7 +48,7 @@ export const TEACH: TeachSet = {
       r`Look for a decimal that is something cubed, close to $0.026$.`
     ),
     step(
-      r`A cube root is $f(x) = x^{1/3}$, and $f'(x) = \dfrac{1}{3x^{2/3}}$. Here $x^{2/3}$ means: take the cube root, then square it.`,
+      r`A cube root is $f(x) = x^{1/3}$, and $f'(x) = \dfrac{1}{3x^{2/3}}$. Here $x^{2/3}$ means: take the cube root, then square it. Decimals work too: $\sqrt[3]{0.008} = 0.2$, and $0.2^2 = 0.04$.`,
       r`What is $f'(8)$ for $f(x) = x^{1/3}$?`,
       r`$\dfrac{1}{12}$`,
       [[r`$\dfrac{1}{6}$`, r`You stopped at the cube root of 8. It still has to be squared.`], [r`$\dfrac{4}{3}$`, r`$x^{2/3}$ sits at the bottom, not on top.`]],
@@ -62,7 +62,7 @@ export const TEACH: TeachSet = {
       r`$a = 8$, $h = -0.12$, and the slope at 8 is $\dfrac{1}{12}$.`
     ),
     step(
-      r`Other powers work the same way. For $f(x) = x^{3/2}$ the slope is $\dfrac{3}{2}\sqrt{x}$, and a perfect square is the easy point.`,
+      r`Other powers work the same way. For $f(x) = x^{3/2}$ the slope is $\dfrac{3}{2}\sqrt{x}$. Here $x^{3/2}$ means: square root, then cube. A perfect square is the easy point.`,
       r`What is $(4.02)^{3/2}$, about?`,
       r`$8.06$`,
       [[r`$8.02$`, r`Multiply the gap by the slope before you add it.`], [r`$8.12$`, r`The slope uses $\sqrt{4}$, not $4$.`]],
@@ -80,7 +80,7 @@ export const TEACH: TeachSet = {
       r`The slope is $-\sin x$. Put in $60^\circ$.`
     ),
     step(
-      r`These slopes are true only in radians. So change the gap first: $1^\circ = 0.0175$ radian, and $60'$ make $1^\circ$.`,
+      r`These slopes are true only in radians. So change the gap first: $1^\circ = 0.0175$ radian. A dash, as in $60'$, means minutes, and $60'$ make $1^\circ$.`,
       r`What is the gap $30'$ in radians?`,
       r`$0.00875$`,
       [[r`$0.5$`, r`That is the gap in degrees. It still has to be changed to radians.`], [r`$0.525$`, r`$30'$ is 30 minutes, not $30^\circ$.`]],
@@ -94,7 +94,7 @@ export const TEACH: TeachSet = {
       r`$0.5 - 0.0175 \times 0.866$.`
     ),
     step(
-      r`For inverse functions, the gap is in $x$, so there are no degrees to change. Slopes: $\tan^{-1}x$ has $\dfrac{1}{1 + x^2}$, and $\sin^{-1}x$ has $\dfrac{1}{\sqrt{1 - x^2}}$.`,
+      r`For inverse functions the gap is in $x$, so leave it as it is. The value is an angle in radians, like $\sin^{-1}0.5 = \dfrac{\pi}{6}$. Slopes: $\tan^{-1}x$ has $\dfrac{1}{1 + x^2}$, and $\sin^{-1}x$ has $\dfrac{1}{\sqrt{1 - x^2}}$.`,
       r`$\tan^{-1}1 = 0.7854$. What is $\tan^{-1}(1.02)$, about?`,
       r`$0.7954$`,
       [[r`$0.8054$`, r`You added the whole gap. Multiply it by the slope at 1.`], [r`$0.7754$`, r`$1.02$ is above 1, and $\tan^{-1}$ goes up.`]],
@@ -105,7 +105,7 @@ export const TEACH: TeachSet = {
   "cetaod-log-exp-approximation": teaching(
     r`Slope of $\log_{10}x$ is $\dfrac{0.4343}{x}$. Slope of $a^x$ is $a^x \log a$.`,
     step(
-      r`The slope of the natural log $\log x$ is $\dfrac{1}{x}$. A base 10 log is smaller, so its slope is $\dfrac{0.4343}{x}$.`,
+      r`The slope of the natural log $\log x$ is $\dfrac{1}{x}$. A base 10 log grows more slowly. Its slope is $\dfrac{0.4343}{x}$.`,
       r`What is the slope of $\log_{10}x$ at $x = 100$?`,
       r`$0.004343$`,
       [[r`$0.01$`, r`That is the slope of the natural log. Base 10 needs its factor.`], [r`$0.4343$`, r`The number still has to be divided by $x$.`]],
@@ -151,14 +151,14 @@ export const TEACH: TeachSet = {
       r`$a = 2$, $h = -0.01$, and the slope is $3x^2$.`
     ),
     step(
-      r`Sometimes you get only $P(a)$, $P'(a)$ and $P''(a)$ of a square polynomial. Build it: $P(x) = P(a) + P'(a)(x - a) + \frac{1}{2}P''(a)(x - a)^2$.`,
+      r`Sometimes you get only $P(a)$, $P'(a)$ and $P''(a)$, where the highest power in $P$ is $x^2$. $P'$ is the slope, and $P''$ is the slope of $P'$. Build it: $P(x) = P(a) + P'(a)(x - a) + \frac{1}{2}P''(a)(x - a)^2$.`,
       r`$P(1) = 3$, $P'(1) = 0$, $P''(1) = 4$. What is $P(x)$?`,
       r`$3 + 2(x - 1)^2$`,
       [[r`$3 + 4(x - 1)^2$`, r`The last term has a half in front.`], [r`$3 + 2x^2$`, r`The square is of $x - a$, not of $x$.`]],
       r`The middle term is 0. The last is half of 4, times $(x - 1)^2$.`
     ),
     step(
-      r`The target may be near a different whole number than the one in the data. So build $P$ first, then start near the target.`,
+      r`The target may be near a different whole number than the one in the data. So build $P$ first, then start near the target. A square like $(x - 5)^2$ has slope $2(x - 5)$.`,
       r`$P(x) = (x - 3)^2 - 4$. What is $P(1.001)$, about?`,
       r`$-0.004$`,
       [[r`$0.004$`, r`The slope at 1 is $2(1 - 3)$, which is minus.`], [r`$-4$`, r`That is the value at 3. The target is near 1.`]],

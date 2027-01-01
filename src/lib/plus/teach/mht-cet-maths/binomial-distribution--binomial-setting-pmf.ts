@@ -40,25 +40,25 @@ export const TEACH: TeachSet = {
   "cetbd-single-pmf-term": teaching(
     r`$P(X = r) = {}^{n}C_r\,p^r q^{n-r}$. Decide first what success means.`,
     step(
-      r`Take one fixed order, like success, success, failure. The trials are independent, so multiply: $p \times p \times q$.`,
+      r`Take one fixed order, like success, success, failure. The trials are independent (no one affects another), so multiply: $p \times p \times q$. Here $p$ is the chance of success and $q = 1 - p$ of failure.`,
       r`$p = \frac{1}{3}$. Chance of failure, success, failure, in that order?`,
       r`$\frac{4}{27}$`,
       [[r`$\frac{2}{27}$`, r`That has two successes and one failure. Here it is the other way.`], [r`$\frac{1}{27}$`, r`A failure has chance $q = \frac{2}{3}$, not $p$.`]],
       r`Write $q$, then $p$, then $q$, and multiply.`
     ),
     step(
-      r`The successes can fall in different places, and each order has the same chance. The number of orders with $r$ successes in $n$ trials is $ {}^{n}C_r$.`,
+      r`The successes can fall in different places, and each order has the same chance. The number of orders with $r$ successes in $n$ trials is $ {}^{n}C_r$. For example $ {}^{5}C_2 = \frac{5 \times 4}{2 \times 1} = 10$, and $ {}^{5}C_4 = {}^{5}C_1 = 5$.`,
       r`In 4 tosses, how many orders give exactly 2 heads?`,
       r`6`,
       [[r`4`, r`4 is the number of orders with exactly 1 head.`], [r`2`, r`There are more places for the heads than that.`]],
-      r`Work out $ {}^{4}C_2$.`
+      r`Name the two tosses that show heads: 1 and 2, 1 and 3, and so on. Count all such pairs.`
     ),
     step(
       r`So $P(X = r) = {}^{n}C_r\,p^r q^{n-r}$. The power of $p$ is the number of successes. The power of $q$ is the number of failures.`,
       r`$n = 3$, $p = \frac{1}{4}$. What is $P(X = 2)$?`,
       r`$\frac{9}{64}$`,
       [[r`$\frac{3}{64}$`, r`You left out $ {}^{3}C_2 = 3$.`], [r`$\frac{27}{64}$`, r`$p$ and $q$ got swapped. $p$ takes the power 2.`]],
-      r`$3 \times (\frac{1}{4})^2 \times \frac{3}{4}$.`
+      r`You need two successes and one failure. Find the chance of one such order, then count the orders.`
     ),
     step(
       r`Check whose chance you are given. If you are told the chance of a failure, that is $q$. For none or all, $ {}^{n}C_r$ is 1.`,
@@ -89,7 +89,7 @@ export const TEACH: TeachSet = {
       r`One of the values must happen, so all the chances add to 1. This finds a missing entry, and catches a wrong table.`,
       r`$P(0) = \frac{9}{16}$, $P(2) = \frac{1}{16}$, and $X$ is 0, 1 or 2. What is $P(1)$?`,
       r`$\frac{3}{8}$`,
-      [[r`$\frac{5}{8}$`, r`That is the other two added. Now take it from 1.`], [r`$\frac{1}{2}$`, r`You took only $P(0)$ from 1, and $P(2)$ was also there. Take both.`]],
+      [[r`$\frac{5}{8}$`, r`That is the other two added. Now take it from 1.`], [r`$\frac{7}{16}$`, r`You took only $P(0)$ from 1. $P(2)$ must come out too.`]],
       r`Take $\frac{9}{16} + \frac{1}{16}$ away from 1.`
     ),
     step(
@@ -97,7 +97,7 @@ export const TEACH: TeachSet = {
       r`$n = 5$ and $p = \frac{1}{2}$. What is $P(X \le 2)$?`,
       r`$\frac{1}{2}$`,
       [[r`$\frac{5}{16}$`, r`That is only $X = 2$. Add 0 and 1 too.`], [r`$\frac{3}{16}$`, r`That stops at $X = 1$. Take 2 as well.`]],
-      r`Add $ {}^{5}C_0 + {}^{5}C_1 + {}^{5}C_2$ and divide by 32.`
+      r`Find the chances for 0, 1 and 2 successes, each over 32, and add them.`
     )
   ),
 };

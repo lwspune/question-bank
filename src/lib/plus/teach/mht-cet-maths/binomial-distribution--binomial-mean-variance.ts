@@ -22,7 +22,7 @@ export const TEACH: TeachSet = {
       r`Here $n = 30$ and $p = \frac{1}{6}$.`
     ),
     step(
-      r`Often you must find $p$ first. Count the good results on one trial. With replacement, $p$ stays the same each time.`,
+      r`Often you must find $p$ first. Count the good results on one trial. $p$ must be the same on every trial, as when a card drawn is put back.`,
       r`A die is thrown 12 times. A success is a prime number. What is the mean?`,
       r`6`,
       [[r`4`, r`There are three primes on a die: 2, 3 and 5.`], [r`8`, r`1 is not a prime number, so only three faces count.`]],
@@ -111,7 +111,7 @@ export const TEACH: TeachSet = {
       r`The mean is 5. Find $npq$ and add.`
     ),
     step(
-      r`Now put $q = 1 - p$, so only $p$ is unknown. Then $1 + q$ becomes $2 - p$.`,
+      r`Now put $q = 1 - p$, so only $p$ is unknown. Do this inside the bracket $1 + q$ as well.`,
       r`Mean plus variance is 1.8 for 5 trials. Which equation is right?`,
       r`$5p(2 - p) = 1.8$`,
       [[r`$5p(1 + p) = 1.8$`, r`$q$ is $1 - p$, so $1 + q$ is not $1 + p$.`], [r`$5p(1 - p) = 1.8$`, r`That is the variance alone.`]],

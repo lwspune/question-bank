@@ -8,7 +8,7 @@ export const TEACH: TeachSet = {
   "cetlim-what-a-limit-says": teaching(
     r`A limit is where the values head as $x$ gets close to $a$. The value at $a$ itself does not count.`,
     step(
-      r`Watch $x + 4$ as $x$ creeps towards 1. At $0.9$ it is $4.9$, at $0.99$ it is $4.99$. The values head to 5. That is the limit.`,
+      r`Watch $x + 4$ as $x$ creeps towards 1. At $0.9$ it is $4.9$, at $0.99$ it is $4.99$. The values head to 5. That is the limit, written $\lim_{x\to1} (x + 4) = 5$.`,
       r`$x$ is $2.9, 2.99, 3.01$. Where does $2x + 1$ head?`,
       r`7`,
       [[r`$6.98$`, r`That is its value at one point near 3. Move closer and it keeps changing.`], [r`6`, r`You left out the plus 1.`]],
@@ -40,7 +40,7 @@ export const TEACH: TeachSet = {
   "cetlim-one-sided-limits": teaching(
     r`Work the left side and the right side. Same number: that is the limit. Different: no limit.`,
     step(
-      r`Walk along this graph towards $x = 2$. From the left you are at height 1: the left-hand limit. From the right you are at height 3: the right-hand limit.`,
+      r`Walk along this graph towards $x = 2$. From the left you are at height 1: the left-hand limit. From the right you are at height 3: the right-hand limit. In short, $x \to 2^-$ means from the left and $x \to 2^+$ from the right.`,
       r`$f(x) = 2x$ for $x < 1$, and $x + 4$ for $x > 1$. What is the right-hand limit at 1?`,
       r`5`,
       [[r`2`, r`That is from the left piece. Right means $x$ is bigger than 1.`], [r`4`, r`You left out the $x$ in $x + 4$.`]],
@@ -62,7 +62,7 @@ export const TEACH: TeachSet = {
       r`Try $x = 3.9$: what are the top and the bottom?`
     ),
     step(
-      r`Do not decide from the modulus alone. For $\frac{x}{|x| + x^2}$, the right side heads to 1 and the left to $-1$. So there is no limit. Change the top and check again.`,
+      r`Do not decide just by seeing a modulus. Work both sides. For $\frac{x}{|x| + x^2}$, the right side is $\frac{x}{x + x^2} = \frac{1}{1 + x}$, heading to 1. The left is $\frac{x}{-x + x^2} = \frac{1}{x - 1}$, heading to $-1$. So it has no limit.`,
       r`What is $\lim_{x\to0} \frac{|x|}{|x| + x^2}$?`,
       r`1`,
       [[r`It does not exist`, r`The top is plus on both sides now. Work both sides.`], [r`0`, r`Top and bottom both go to 0. Divide by $|x|$ first.`]],
@@ -71,7 +71,7 @@ export const TEACH: TeachSet = {
   ),
 
   "cetlim-greatest-integer-and-sign-near-a-point": teaching(
-    r`$[x]$ is a step down from $x$. At a whole number $n$: left gives $n - 1$, right gives $n$.`,
+    r`$[x]$ rounds $x$ down to a whole number. At a whole number $n$: left gives $n - 1$, right gives $n$.`,
     step(
       r`$[x]$ is the biggest whole number that is not more than $x$. So $[2.7] = 2$ and $[5] = 5$. Its graph is a staircase.`,
       r`What is $[-0.4]$?`,
@@ -106,14 +106,14 @@ export const TEACH: TeachSet = {
   "cetlim-limits-at-infinity": teaching(
     r`As $x$ grows huge, only the highest powers matter. Divide by the highest power.`,
     step(
-      r`Let $x$ grow very big. Then $\frac{3}{x}$ gets tiny: at $x = 1000$ it is $0.003$. So a number divided by a huge $x$ heads to 0.`,
+      r`Let $x$ grow very big, written $x \to \infty$. Then $\frac{3}{x}$ gets tiny: at $x = 1000$ it is $0.003$. So a number divided by a huge $x$ heads to 0.`,
       r`As $x \to \infty$, what does $5 + \frac{3}{x}$ head to?`,
       r`5`,
       [[r`8`, r`That puts $x = 1$. Here $x$ is huge.`], [r`0`, r`Only the fraction goes to 0. The 5 stays.`]],
       r`What happens to the fraction? What stays?`
     ),
     step(
-      r`For a fraction of two polynomials, divide every term by the highest power of $x$. The small pieces die. With equal powers, the front numbers are left.`,
+      r`For a fraction of two polynomials, divide every term by the highest power of $x$. The small pieces die. With equal powers, the front numbers are left. The graph shows one such curve levelling off.`,
       r`What is $\lim_{x\to\infty} \frac{4x^2 + x}{2x^2 + 9}$?`,
       r`2`,
       [[r`4`, r`Divide by the front number below too.`], [r`$\frac{1}{2}$`, r`You turned it over. Top front number over bottom front number.`]],
@@ -139,14 +139,14 @@ export const TEACH: TeachSet = {
   "cetlim-finite-limit-forces-vanishing": teaching(
     r`Divide first. Make the $x$ term zero to get $a$. Then the constant gives $b$.`,
     step(
-      r`A limit can be a number only if nothing keeps growing. A leftover like $2x$ grows without end, so the $x$ terms must cancel.`,
+      r`A finite limit means the limit is a number. For that, nothing may keep growing. A leftover like $2x$ grows without end, so the $x$ terms must cancel.`,
       r`For which $a$ does $3x + 5 - ax$ have a finite limit as $x \to \infty$?`,
       r`3`,
       [[r`5`, r`5 is a constant. It does no harm.`], [r`0`, r`Then $3x$ stays and grows.`]],
       r`Collect the $x$ terms: $(3 - a)x + 5$.`
     ),
     step(
-      r`With a fraction, divide first: $\frac{x^2 + 2x + 3}{x + 1} = x + 1 + \frac{2}{x + 1}$. The last piece heads to 0.`,
+      r`With a fraction, divide first: $\frac{x^2 + 2x + 3}{x + 1} = x + 1 + \frac{2}{x + 1}$, because $(x + 1)(x + 1) = x^2 + 2x + 1$ and 2 is left over. The last piece heads to 0.`,
       r`$\frac{x^2 + 5x + 7}{x + 2}$ equals`,
       r`$x + 3 + \frac{1}{x + 2}$`,
       [[r`$x + 3 + \frac{7}{x + 2}$`, r`$(x + 2)(x + 3)$ already uses 6 of the 7.`], [r`$x + 5 + \frac{7}{x + 2}$`, r`That divides by $x$ only. The bottom is $x + 2$.`]],
@@ -192,11 +192,11 @@ export const TEACH: TeachSet = {
       r`The fraction becomes $\frac{6}{\sqrt{1 + 6/x} + 1}$.`
     ),
     step(
-      r`A cube root uses $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$. So below there are three terms, each like $x^2$. So $\sqrt[3]{x^3 + 6x^2} - x$ heads to $\frac{6}{3} = 2$.`,
+      r`For a cube root, call it $a$ and call $x$ $b$. Use $a - b = \frac{a^3 - b^3}{a^2 + ab + b^2}$. For $\sqrt[3]{x^3 + 6x^2} - x$ the top is $6x^2$. Below are three terms, each close to $x^2$. So it heads to $\frac{6}{3} = 2$.`,
       r`What is $\lim_{x\to\infty} (\sqrt[3]{x^3 + 9x^2} - x)$?`,
       r`3`,
       [[r`9`, r`Divide by the three terms below.`], [r`$\frac{9}{2}$`, r`A square root gives two terms below. A cube root gives three.`]],
-      r`The top is $9x^2$. The bottom is about $3x^2$.`
+      r`First find the top, $a^3 - b^3$. Then see what each term below is close to.`
     )
   ),
 };

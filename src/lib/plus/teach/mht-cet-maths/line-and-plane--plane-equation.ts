@@ -9,7 +9,7 @@ export const TEACH: TeachSet = {
   "cetlp-plane-forms-overview": teaching(
     r`The numbers in front of x, y, z give the normal. A point of the plane gives the number on the right.`,
     step(
-      r`A normal is an arrow standing straight up from a plane. It tells how the plane is tilted. In $ax + by + cz = d$ the normal is $a#i + b#j + c#k$: the numbers in front.`,
+      r`A normal is an arrow sticking straight out of a plane, at right angles to it. It tells how the plane is tilted. In $ax + by + cz = d$ the normal is $a#i + b#j + c#k$: the numbers in front.`,
       r`What is a normal of $2x - y + 4z = 7$?`,
       r`$2#i - #j + 4#k$`,
       [[r`$2#i + #j + 4#k$`, r`The y has a minus in front. Keep the sign.`], [r`$2#i - #j + 7#k$`, r`7 is not in front of any letter. Look at the number with z.`]],
@@ -31,10 +31,10 @@ export const TEACH: TeachSet = {
       r`The left side is $x + y + z$. Put $(1, 0, 2)$ into it.`
     ),
     step(
-      r`Two planes are parallel when their normals point the same way. They are perpendicular when the dot product of the normals is 0.`,
+      r`Two planes are parallel when one normal is a number times the other. They are perpendicular when the dot product of the normals is 0: multiply the matching numbers, then add.`,
       r`Which plane is perpendicular to $x + y + z = 1$?`,
       r`$x - y = 2$`,
-      [[r`$2x + 2y + 2z = 5$`, r`Its normal points the same way. That plane is parallel.`], [r`$x + y - z = 1$`, r`The dot product of the normals is $1 + 1 - 1 = 1$, not 0.`]],
+      [[r`$2x + 2y + 2z = 5$`, r`Its normal is 2 times the old one. That plane is parallel.`], [r`$x + y - z = 1$`, r`The dot product of the normals is $1 + 1 - 1 = 1$, not 0.`]],
       r`Dot each normal with $(1, 1, 1)$ and look for 0.`
     )
   ),
@@ -42,7 +42,7 @@ export const TEACH: TeachSet = {
   "cetlp-normal-direction-cosines": teaching(
     r`The squares of the three cosines add to 1. Acute picks the plus root.`,
     step(
-      r`A normal makes an angle with each axis. The cosines of these three angles are its direction cosines. Their squares always add to 1.`,
+      r`A normal makes an angle with each axis. We call them $\alpha$ (x), $\beta$ (y) and $\gamma$ (z). The cosines of these three angles are its direction cosines. Their squares always add to 1.`,
       r`A normal is at $60^\circ$ to the x axis and $60^\circ$ to the y axis. What is $\cos^2\gamma$ for the z axis?`,
       r`$\frac{1}{2}$`,
       [[r`0`, r`You added the cosines themselves. Square each one first.`], [r`$\frac{3}{4}$`, r`You took away only one square. There are two known angles.`]],
@@ -56,14 +56,14 @@ export const TEACH: TeachSet = {
       r`Take the root of $\frac{1}{4}$, then choose the sign for a wide angle.`
     ),
     step(
-      r`You may multiply all three cosines by the same number. This gives simpler direction ratios for the normal.`,
+      r`You may multiply all three cosines by the same number. This gives direction ratios: simpler numbers that point the same way.`,
       r`Cosines are $\frac{1}{\sqrt{2}}, \frac{1}{2}, \frac{1}{2}$. Which ratios match?`,
       r`$\sqrt{2}, 1, 1$`,
       [[r`$2, 1, 1$`, r`Twice $\frac{1}{\sqrt{2}}$ is $\sqrt{2}$, not 2.`], [r`$1, 1, 1$`, r`That needs three equal cosines. The first one here is bigger.`]],
       r`Multiply every one of the three by 2.`
     ),
     step(
-      r`Going the other way: if you have a normal, divide each part by its length to get the direction cosines.`,
+      r`Going the other way: if you have a normal, divide each part by its length to get the direction cosines. Length: square the parts, add, take the root.`,
       r`A normal is $2#i - 3#j + 6#k$. What are its direction cosines?`,
       r`$\frac{2}{7}, -\frac{3}{7}, \frac{6}{7}$`,
       [[r`$\frac{2}{49}, -\frac{3}{49}, \frac{6}{49}$`, r`49 is the sum of squares. The length is its root.`], [r`$\frac{2}{5}, -\frac{3}{5}, \frac{6}{5}$`, r`You added the parts. Square them, add, then take the root.`]],
@@ -97,25 +97,25 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Parallel to the z axis means you can go up or down and stay on the plane. So the equation has no z in it.`,
-      r`The plane $3x - 2y = q$ passes through $(1, -1, 2)$. What is $q$?`,
-      r`5`,
-      [[r`1`, r`$-2$ times $-1$ is plus 2.`], [r`$-1$`, r`You put the z value in place of y. z is not used here.`]],
-      r`Work out $3 \times 1 - 2 \times (-1)$.`
+      r`Which plane through $(1, -1, 2)$ is parallel to the z axis?`,
+      r`$3x - 2y = 5$`,
+      [[r`$3x - 2y = 1$`, r`$-2$ times $-1$ is plus 2, so the point does not fit.`], [r`$3x - 2z = -1$`, r`The point fits, but y is the missing letter here. That is parallel to the y axis.`]],
+      r`First see which letter must be missing. Then put the point in.`
     )
   ),
 
   "cetlp-plane-normal-foot-perpendicular": teaching(
-    r`Foot M from the origin: M is the normal, and the right side is the square of OM.`,
+    r`Foot M from the origin: OM is the normal, and the right side is the square of OM.`,
     step(
       r`Drop a line from the origin O straight onto a plane. It lands at M, the foot. The line OM stands straight up from the plane, so it is a normal.`,
       r`The foot is $M(2, 1, -2)$. Which is a normal of the plane?`,
       r`$2#i + #j - 2#k$`,
       [[r`$2#i + #j + 2#k$`, r`The z value of M is minus 2. Keep the sign.`], [r`$#i + #j + #k$`, r`That does not come from M. Use the arrow from O to M.`]],
       r`O is the origin, so look at where the arrow ends.`,
-      draw("OM stands straight up from the plane", { P: [-3, 2.5], Q: [3, 2.5], O: [0, 0], M: [0, 2.5] }, [side("P", "Q", "plane", false), arrow("O", "M"), angle("M", "Q", "O")], { O: "O", M: "M" })
+      draw("OM stands straight up from the plane", { P: [-3, 2.5], Q: [3, 2.5], O: [0, 0], M: [0, 2.5] }, [side("P", "M", "plane", false), side("M", "Q", undefined, false), arrow("O", "M"), angle("M", "Q", "O")], { O: "O", M: "M" })
     ),
     step(
-      r`M also lies on the plane. Put it into the left side: $2x + y - 2z$ becomes $2\times2 + 1\times1 + (-2)\times(-2)$. This is OM squared.`,
+      r`For $M(2, 1, -2)$ the left side is $2x + y - 2z$. M is on the plane, so put it in: $4 + 1 + 4 = 9$. That is OM squared.`,
       r`For $M(1, 2, 3)$, what is the right side of $x + 2y + 3z = d$?`,
       r`14`,
       [[r`$\sqrt{14}$`, r`That is the length OM. The right side is its square.`], [r`6`, r`You added the numbers of M. Square each before adding.`]],
@@ -125,7 +125,7 @@ export const TEACH: TeachSet = {
       r`So write the plane as: numbers of M in front of x, y, z, equal to the sum of their squares.`,
       r`The foot is $(-1, -1, 2)$. Which is the plane?`,
       r`$x + y - 2z + 6 = 0$`,
-      [[r`$x + y - 2z - 6 = 0$`, r`Put the foot in: $-1 - 1 - 4$ is $-6$, so this does not fit.`], [r`$x + y - 2z + \sqrt{6} = 0$`, r`No root is needed. The constant is the squared length.`]],
+      [[r`$x + y - 2z - 6 = 0$`, r`Put the foot in: the left side gives $-12$, not 0.`], [r`$x + y - 2z + \sqrt{6} = 0$`, r`No root is needed. The constant is the squared length.`]],
       r`Start with $-x - y + 2z = d$, and find $d$ from the squares.`
     ),
     step(
@@ -165,7 +165,7 @@ export const TEACH: TeachSet = {
       r`$x + y + \sqrt{2}z = d$ passes through $(1, 1, \sqrt{2})$. What is $d$?`,
       r`4`,
       [[r`$2 + \sqrt{2}$`, r`You added the point. Multiply the last number by $\sqrt{2}$ first.`], [r`3`, r`$\sqrt{2}$ times $\sqrt{2}$ is 2, not 1.`]],
-      r`$d = 1 + 1 + \sqrt{2}\times\sqrt{2}$.`
+      r`Multiply each number of the point by the number in front of its letter, then add.`
     )
   ),
 
@@ -179,7 +179,7 @@ export const TEACH: TeachSet = {
       r`You need a vector that is perpendicular to two vectors.`
     ),
     step(
-      r`To cross two vectors, cover one column at a time and cross multiply the other two. For the middle part $#j$, change the sign.`,
+      r`To cross two vectors, write one under the other. Cover one column, and from the other two take top left times bottom right, minus the other slant. For the middle part $#j$, change the sign.`,
       r`What is $(1, 2, 0)\times(0, 1, 1)$?`,
       r`$2#i - #j + #k$`,
       [[r`$2#i + #j + #k$`, r`The middle part needs its sign changed.`], [r`$2#j$`, r`You multiplied column by column. A cross product multiplies across.`]],
@@ -194,7 +194,7 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`A plane may hold a line and be perpendicular to another plane. Then cross the direction of the line with the normal of that plane. A point of the line goes in.`,
-      r`A line starts at $(2, 0, -1)$ with direction $(1, 1, 2)$. The plane has normal $(3, -1, 1)$. Which two do you cross?`,
+      r`A line starts at $(2, 0, -1)$ with direction $(1, 1, 2)$. The other plane has normal $(3, -1, 1)$. Which two do you cross?`,
       r`$(1, 1, 2)$ and $(3, -1, 1)$`,
       [[r`$(2, 0, -1)$ and $(3, -1, 1)$`, r`$(2, 0, -1)$ is a point of the line, not its direction.`], [r`$(2, 0, -1)$ and $(1, 1, 2)$`, r`This never uses the other plane.`]],
       r`Only directions and normals are crossed. Points are put in later.`
@@ -204,7 +204,7 @@ export const TEACH: TeachSet = {
   "cetlp-plane-parallel-two-lines": teaching(
     r`Parallel to two lines: cross their directions to get the normal, then put the point in.`,
     step(
-      r`A line written as fractions shows its direction in the bottom numbers. The top numbers show a point.`,
+      r`A line written as fractions shows its direction in the bottom numbers. The top numbers show a point. First make x, y, z stand alone on top: $2y + 1$ over 2 is $y + \frac{1}{2}$ over 1.`,
       r`What is the direction of $\frac{x-2}{1} = \frac{y+1}{2} = \frac{z}{-4}$?`,
       r`$(1, 2, -4)$`,
       [[r`$(2, -1, 0)$`, r`Those come from the top. They give a point.`], [r`$(1, 2, 4)$`, r`The last bottom number is minus 4. Keep the sign.`]],
@@ -258,7 +258,7 @@ export const TEACH: TeachSet = {
       r`Work out $3 + 0 - 1$.`
     ),
     step(
-      r`Some questions give the points as feet of perpendiculars. The foot on the YZ plane has $x = 0$, and the other numbers stay. A plane through the origin has 0 on the right.`,
+      r`Some questions give the points as feet of perpendiculars. The foot on the YZ plane has $x = 0$, and the other numbers stay. On the ZX plane it is $y = 0$. A plane through the origin has 0 on the right.`,
       r`What is the foot of the perpendicular from $(1, 2, 3)$ to the YZ plane?`,
       r`$(0, 2, 3)$`,
       [[r`$(1, 0, 0)$`, r`That is the foot on the x axis.`], [r`$(1, 2, 0)$`, r`That is the foot on the XY plane.`]],
@@ -291,18 +291,18 @@ export const TEACH: TeachSet = {
       r`Work out $2 + 2\times2 - 1$.`
     ),
     step(
-      r`Every point of this plane is equally far from P and from Q, like any point on a mirror between them.`,
-      r`A point on the plane is 7 from P. How far is it from Q?`,
-      r`7`,
-      [[r`$3.5$`, r`The distance is not shared between P and Q.`], [r`14`, r`That doubles it. Both sides match.`]],
-      r`The two sides of the plane are mirror pictures.`
+      r`Now do it all: find the middle, take PQ as the normal, then put the middle in. Every point of this plane is equally far from P and Q.`,
+      r`$P(1, 2, 0)$, $Q(3, 0, 2)$. Which plane cuts PQ in half at right angles?`,
+      r`$x - y + z = 2$`,
+      [[r`$x - y + z = -1$`, r`That puts P in. Use the middle point.`], [r`$2x + y + z = 6$`, r`You used the middle point as the normal. The normal comes from PQ.`]],
+      r`Do $Q - P$ for the normal. Add P and Q and halve for the point.`
     )
   ),
 
   "cetlp-plane-family-intersection": teaching(
-    r`Every plane through the common line is $P_1 + \lambda P_2 = 0$. One more condition fixes $\lambda$.`,
+    r`A plane through the common line is $P_1 + \lambda P_2 = 0$. One more condition fixes $\lambda$.`,
     step(
-      r`Two planes meet in a line. Many planes turn around that line. Each one is $P_1 + \lambda P_2 = 0$, where $P_1 = 0$ and $P_2 = 0$ are the two planes.`,
+      r`Two planes meet in a line. Many planes turn around that line. We write them as $P_1 + \lambda P_2 = 0$, where $P_1 = 0$ and $P_2 = 0$ are the two planes.`,
       r`A point is on the common line. What is the value of $P_1 + \lambda P_2$ there?`,
       r`0`,
       [[r`$\lambda$`, r`$\lambda$ multiplies the value of $P_2$ there. Find that value first.`], [r`1`, r`A point on a plane makes its left side zero, not one.`]],
@@ -310,7 +310,7 @@ export const TEACH: TeachSet = {
       draw("Seen end on, the line is one point", { O: [0, 0], A: [-3, 0], B: [3, 0], C: [-2.4, -1.8], D: [2.4, 1.8], E: [-1, 2.6], F: [1, -2.6] }, [side("A", "B", undefined, false), side("C", "D", undefined, false), side("E", "F")], { O: "line" })
     ),
     step(
-      r`One extra condition picks the plane. If it passes through a point, put that point in and solve for $\lambda$.`,
+      r`One extra condition picks the plane. If it passes through a point, put that point in and solve for $\lambda$. Each plane's numbers all go on the left: $x + y = 1$ gives $x + y - 1$.`,
       r`$(x + y - 1) + \lambda(z - 2) = 0$ passes through $(2, 1, 3)$. What is $\lambda$?`,
       r`$-2$`,
       [[r`2`, r`The first bracket gives 2, so $\lambda$ must cancel it.`], [r`$-\frac{1}{2}$`, r`You divided the wrong way round.`]],
@@ -389,11 +389,11 @@ export const TEACH: TeachSet = {
       r`Work out $-1 + 2 + 4$.`
     ),
     step(
-      r`To see if a point lies on the plane, put it in. Both sides must match.`,
-      r`Which point lies on $x + y + z = 1$?`,
-      r`$(1, -1, 1)$`,
-      [[r`$(1, 1, 1)$`, r`The left side gives 3 here.`], [r`$(-1, -1, 1)$`, r`The left side gives $-1$ here.`]],
-      r`Add the three numbers of each point and look for 1.`
+      r`To test points, first build the mirror plane. Then put each point in. Both sides must match.`,
+      r`P is $(4, 1, 1)$ and its image is $(0, 1, -1)$. Which point is on the mirror?`,
+      r`$(1, 5, 2)$`,
+      [[r`$(2, 0, 1)$`, r`These are the numbers of the normal. Put them into the plane: they do not fit.`], [r`$(1, 1, 1)$`, r`Put it into your plane: the two sides do not match.`]],
+      r`The middle is $(2, 1, 0)$. The join gives the normal. Now write the plane.`
     )
   ),
 };

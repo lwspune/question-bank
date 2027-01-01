@@ -54,7 +54,7 @@ export const TEACH: TeachSet = {
       r`Go backwards: it is $p \vee (q \wedge \sim q)$.`
     ),
     step(
-      r`The other laws cannot work through an arrow. So first change $p \to q$ into $\sim p \vee q$, then use De Morgan.`,
+      r`The other laws cannot work through an arrow. So first change $p \to q$ into $\sim p \vee q$. De Morgan: a $\sim$ taken inside a bracket swaps AND and OR, and goes on each part.`,
       r`What is $(p \wedge q) \to r$ equal to?`,
       r`$\sim p \vee \sim q \vee r$`,
       [[r`$(\sim p \wedge \sim q) \vee r$`, r`Negating an AND gives an OR.`], [r`$p \wedge q \wedge \sim r$`, r`That is the negation of the arrow, not the arrow itself.`]],
@@ -95,7 +95,7 @@ export const TEACH: TeachSet = {
   ),
 
   "mlog-tautology-contradiction-contingency": teaching(
-    r`Simplify. Only T left: tautology. Only F left: contradiction. A letter left: contingency.`,
+    r`Simplify. Only T left: tautology. Only F left: contradiction. A letter still changes it: contingency.`,
     step(
       r`You need not build the table. Simplify the pattern. If only T is left, it is a tautology. If only F is left, it is a contradiction.`,
       r`What is $(p \wedge \sim q) \wedge (\sim p \wedge q)$?`,
@@ -104,17 +104,17 @@ export const TEACH: TeachSet = {
       r`Put p next to $\sim p$ and q next to $\sim q$.`
     ),
     step(
-      r`If a letter is still there at the end, the value changes with it. That is a contingency.`,
+      r`Sometimes you cannot reach only T or only F. If the value still changes with a letter, it is a contingency.`,
       r`$(p \vee \sim p) \wedge q$ is what kind of pattern?`,
       r`A contingency`,
       [[r`A tautology`, r`The bracket is T, but the whole still depends on q.`], [r`A contradiction`, r`It is true whenever q is true.`]],
       r`Replace the bracket with T and see what is left.`
     ),
     step(
-      r`For arrows, use $p \to q \equiv \sim p \vee q$. Then a letter often meets its negation inside an OR, and gives T.`,
+      r`For arrows, use $p \to q \equiv \sim p \vee q$, one arrow at a time. Two more laws help: T OR anything is T, and F AND anything is F.`,
       r`What is $p \to (q \to p)$?`,
       r`A tautology`,
-      [[r`A contingency`, r`Write it as $\sim p \vee \sim q \vee p$ and look at p.`], [r`A contradiction`, r`Try p false. A false first part makes the arrow true.`]],
+      [[r`A contingency`, r`Two letters do not make it a contingency. Check if a letter meets its negation.`], [r`A contradiction`, r`Try p false. A false first part makes the arrow true.`]],
       r`Change both arrows into ORs.`
     )
   ),
@@ -122,18 +122,18 @@ export const TEACH: TeachSet = {
   "mlog-finding-r-for-a-tautology": teaching(
     r`$X \to r$ is a tautology when r is true wherever X is true. Simplify X first.`,
     step(
-      r`$X \to r$ is false only if X is true and r is false. To make it a tautology, r must be true in every row where X is true.`,
+      r`In $X \to r$, X is the whole left side. The arrow is false only if X is true and r is false. To make it a tautology, r must be true in every row where X is true.`,
       r`$(p \wedge q) \to r$ must be a tautology. Which can r be?`,
       r`$p \vee q$`,
       [[r`$\sim p$`, r`Take p and q both true. Then r is false.`], [r`$p \to \sim q$`, r`With p and q both true, this is false.`]],
       r`Only one row makes the left side true. Check each r in that row.`
     ),
     step(
-      r`First simplify the left side. A useful one: $(p \to q) \wedge \sim q$ becomes $\sim p \wedge \sim q$.`,
+      r`First simplify the left side: remove the arrow, open the bracket, and drop any part that is F. Then see where it is true.`,
       r`$[(p \to q) \wedge \sim q] \to r$ is a tautology. Which can r be?`,
       r`$\sim p$`,
       [[r`$q$`, r`The left side is true only when q is false.`], [r`$p \vee q$`, r`In the row where the left side is true, p and q are both false.`]],
-      r`The left side is true only when p and q are both false. Which r is true there?`
+      r`Write $(\sim p \vee q) \wedge \sim q$ and open it. One part is F.`
     ),
     step(
       r`r need not be true everywhere. It may be false in rows where X is false, as the arrow is true there anyway.`,
@@ -162,10 +162,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`An arrow has no swap of its own. First write it with OR, then take the dual. "p only if q" is $p \to q$.`,
-      r`What is the dual of $p \to q$?`,
+      r`What is the dual of "p only if q"?`,
       r`$\sim p \wedge q$`,
       [[r`$p \wedge \sim q$`, r`That is the negation of the arrow.`], [r`$\sim p \vee q$`, r`That is the arrow itself. Now swap the sign.`]],
-      r`Write $p \to q$ with an OR, then change only the OR.`
+      r`First write $p \to q$ with an OR. Then change only the OR.`
     )
   ),
 };

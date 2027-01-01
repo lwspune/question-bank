@@ -15,7 +15,7 @@ export const TEACH: TeachSet = {
       r`Keep both halves as they are. Change only their places.`
     ),
     step(
-      r`Keep the order but negate both halves, and you get the inverse: $\sim p \to \sim q$.`,
+      r`Keep the order but negate both halves, and you get the inverse: $\sim p \to \sim q$. Two nots cancel: $\sim (\sim q)$ is just $q$.`,
       r`What is the inverse of $a \to \sim b$?`,
       r`$\sim a \to b$`,
       [[r`$b \to \sim a$`, r`That swaps the halves. An inverse keeps the order.`], [r`$\sim a \to \sim b$`, r`The second half is $\sim b$. Negating it changes it.`]],
@@ -41,16 +41,16 @@ export const TEACH: TeachSet = {
     r`Only the contrapositive always matches $p \to q$. The converse and inverse match each other.`,
     step(
       r`"If it is a dog, it is an animal" is true. "If it is not an animal, it is not a dog" is also true. The contrapositive always has the same value.`,
-      r`$p \to q$ is false. What is the value of $\sim q \to \sim p$?`,
+      r`What is the truth value of the contrapositive of "if 9 is odd, then 9 is a prime number"?`,
       r`False`,
-      [[r`True`, r`The contrapositive is not the opposite of the arrow. It says the same thing.`], [r`It depends on more facts`, r`A false arrow fixes p and q. Put them in.`]],
-      r`A false arrow means p is T and q is F. Put these into $\sim q \to \sim p$.`
+      [[r`True`, r`Check the first arrow. Its first half is true, but 9 is not prime.`], [r`It cannot be found`, r`Both halves are facts you can check, so the value is fixed.`]],
+      r`You need not write the contrapositive. Find the value of the first arrow.`
     ),
     step(
       r`The converse can differ. "If it is an animal, it is a dog" is false, as a cat is an animal. So a true arrow says nothing about its converse.`,
       r`"If a number is a multiple of 10, it is even." Which is also true?`,
       r`If a number is not even, it is not a multiple of 10`,
-      [[r`If a number is even, it is a multiple of 10`, r`Try the number 4. It is even.`], [r`If a number is not a multiple of 10, it is not even`, r`Try the number 4 again. It is not a multiple of 10.`]],
+      [[r`If a number is even, it is a multiple of 10`, r`Try the number 4. It is even but not a multiple of 10.`], [r`If a number is not a multiple of 10, it is not even`, r`Try the number 4 again. It is not a multiple of 10, but it is even.`]],
       r`Only one form always keeps the truth: swap and negate.`
     ),
     step(
@@ -72,7 +72,7 @@ export const TEACH: TeachSet = {
       r`The part that moves to the front of the arrow gets negated.`
     ),
     step(
-      r`Now swap and negate as usual. If a half is a bracket, negate it with De Morgan: flip the sign and negate each part.`,
+      r`Now swap and negate as usual. If a half is a bracket, negate it with De Morgan: change AND to OR (or OR to AND) and negate each part.`,
       r`What is the contrapositive of $\sim p \vee (q \wedge r)$?`,
       r`$(\sim q \vee \sim r) \to \sim p$`,
       [[r`$(\sim q \wedge \sim r) \to \sim p$`, r`Negating an AND gives an OR.`], [r`$(q \wedge r) \to p$`, r`That is the converse. Negate both halves too.`]],
@@ -101,14 +101,14 @@ export const TEACH: TeachSet = {
       r`The contrapositive of $p \to (q \wedge r)$ is $(\sim q \vee \sim r) \to \sim p$. What is its negation?`,
       r`$(\sim q \vee \sim r) \wedge p$`,
       [[r`$(q \wedge r) \wedge \sim p$`, r`You negated the left side. Keep it, and negate the right side.`], [r`$(\sim q \vee \sim r) \wedge \sim p$`, r`The right side is $\sim p$. Its negation is not $\sim p$.`]],
-      r`Keep the left bracket, join with AND, and negate $\sim p$.`
+      r`The negation of $A \to B$ is $A \wedge \sim B$. Here B is $\sim p$.`
     ),
     step(
       r`One short cut: the contrapositive of the inverse is just the converse, because swapping and negating undoes the inverse's $\sim$.`,
       r`What is the contrapositive of the inverse of $\sim p \to q$?`,
       r`$q \to \sim p$`,
       [[r`$\sim q \to p$`, r`That is only the contrapositive of the first arrow.`], [r`$p \to \sim q$`, r`That is only the inverse. There is one more step.`]],
-      r`Just swap the two halves of the first arrow.`
+      r`The inverse is $p \to \sim q$. Now swap and negate that line.`
     )
   ),
 
@@ -123,24 +123,24 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`The same arrow in other words: "q is necessary for p" and "p is sufficient for q". Necessary goes after the arrow, sufficient goes before it.`,
-      r`p: it is a square. q: it is a rectangle. Which is true?`,
-      r`q is necessary for p`,
-      [[r`p is necessary for q`, r`A rectangle need not be a square.`], [r`q is sufficient for p`, r`Being a rectangle is not enough to be a square.`]],
-      r`Every square is a rectangle. So which one must be there, and which one is enough?`
+      r`p: it is a rectangle. q: it is a square. Which is true?`,
+      r`p is necessary for q`,
+      [[r`q is necessary for p`, r`That says every rectangle is a square. It is not.`], [r`p is sufficient for q`, r`Being a rectangle is not enough to be a square.`]],
+      r`Every square is a rectangle. Write that as an arrow, minding which letter is which.`
     ),
     step(
       r`"q if p" also means $p \to q$: the part after "if" goes first. Write the symbols before you take a converse or a negation.`,
       r`p: I study. q: I pass. What is the negation of the converse of "I pass if I study"?`,
       r`I pass and I do not study`,
       [[r`I study and I do not pass`, r`That negates the sentence itself. Take the converse first.`], [r`If I do not pass, I do not study`, r`That is the contrapositive. A negation has no "if".`]],
-      r`The converse is $q \to p$. Now keep the first half and deny the second.`
+      r`The sentence is $p \to q$. Write its converse. The negation of $A \to B$ is $A \wedge \sim B$.`
     ),
     step(
       r`$p \leftrightarrow q$ goes both ways. We say "p if and only if q", or "p is necessary and sufficient for q".`,
-      r`Which says: "n is even is necessary and sufficient for $n^2$ to be even"?`,
-      r`n is even if and only if $n^2$ is even`,
-      [[r`If n is even, then $n^2$ is even`, r`That gives only one direction.`], [r`n is even only if $n^2$ is even`, r`"Only if" is one arrow. Here both are needed.`]],
-      r`Necessary is one direction and sufficient is the other. You need both.`
+      r`Here x is a real number. p: $x = 2$. q: $x^2 = 4$. Which is true?`,
+      r`p is sufficient for q, but not necessary`,
+      [[r`p is necessary for q, but not sufficient`, r`You swapped the two words. If $x = 2$, then $x^2 = 4$ is sure.`], [r`p is necessary and sufficient for q`, r`That needs both arrows. Does $x^2 = 4$ force x to be 2?`]],
+      r`Test each way. Does p always give q? Does q always give p?`
     )
   ),
 };

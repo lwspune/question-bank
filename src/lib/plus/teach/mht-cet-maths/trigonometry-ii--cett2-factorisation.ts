@@ -8,28 +8,28 @@ export const TEACH: TeachSet = {
   "cett2-sum-to-product": teaching(
     r`Sum to product uses the average angle and half the difference. $\cos C - \cos D$ has a minus in front.`,
     step(
-      r`A sum of two sines can be made a product: $\sin C + \sin D = 2\sin\frac{C+D}{2}\cos\frac{C-D}{2}$. Take the average angle, then half the difference.`,
+      r`A sum of two sines can be made a product: $\sin C + \sin D = 2\sin\frac{C+D}{2}\cos\frac{C-D}{2}$. A difference: $\sin C - \sin D = 2\cos\frac{C+D}{2}\sin\frac{C-D}{2}$. Both use the average angle and half the difference.`,
       r`What is $\sin 75^\circ + \sin 15^\circ$?`,
       r`$\dfrac{\sqrt{6}}{2}$`,
       [[r`$1$`, r`You added the angles and took one sine. Sines do not add that way.`], [r`$\dfrac{\sqrt{2}}{2}$`, r`You used the form for a difference of sines. Here it is a sum.`]],
       r`It is $2\sin 45^\circ\cos 30^\circ$.`
     ),
     step(
-      r`For cosines, $\cos C + \cos D$ gives two cosines. The difference $\cos C - \cos D$ gives two sines with a minus: $-2\sin\frac{C+D}{2}\sin\frac{C-D}{2}$.`,
+      r`For cosines: $\cos C + \cos D = 2\cos\frac{C+D}{2}\cos\frac{C-D}{2}$. The difference $\cos C - \cos D$ gives two sines with a minus: $-2\sin\frac{C+D}{2}\sin\frac{C-D}{2}$.`,
       r`What is $\cos 75^\circ - \cos 15^\circ$?`,
       r`$-\dfrac{\sqrt{2}}{2}$`,
       [[r`$\dfrac{\sqrt{2}}{2}$`, r`The minus in front is lost. $\cos 75^\circ$ is smaller than $\cos 15^\circ$.`], [r`$-\dfrac{\sqrt{6}}{2}$`, r`The half difference is $30^\circ$, and it takes sin, not cos.`]],
       r`It is $-2\sin 45^\circ\sin 30^\circ$.`
     ),
     step(
-      r`Divide $\sin A + \sin B$ by $\cos A + \cos B$. The common $\cos$ part cancels and $\tan\frac{A+B}{2}$ is left. Then $\sin(A+B) = \dfrac{2t}{1+t^2}$ with that $t$.`,
+      r`Divide $\sin A + \sin B$ by $\cos A + \cos B$. Make both into products. The common $\cos\frac{A-B}{2}$ cancels, leaving $t = \tan\frac{A+B}{2}$. Then $\sin(A+B) = \dfrac{2t}{1+t^2}$.`,
       r`$\sin A + \sin B = \frac{1}{2}$ and $\cos A + \cos B = 1$. What is $\sin(A+B)$?`,
       r`$\dfrac{4}{5}$`,
       [[r`$\dfrac{1}{2}$`, r`That is $\tan$ of half of $A+B$. One more step.`], [r`$\dfrac{4}{3}$`, r`You used a minus in the bottom. That gives $\tan$, not $\sin$.`]],
       r`Here $t = \frac{1}{2}$. Put it in $\frac{2t}{1+t^2}$.`
     ),
     step(
-      r`For $3\sin\alpha = 5\sin\beta$, write $\frac{\sin\alpha}{\sin\beta} = \frac{5}{3}$. Add and subtract: $\frac{5+3}{5-3} = 4$. This equals $\tan\frac{\alpha+\beta}{2} \div \tan\frac{\alpha-\beta}{2}$.`,
+      r`For $3\sin\alpha = 5\sin\beta$, $\frac{\sin\alpha}{\sin\beta} = \frac{5}{3}$. So $\frac{\sin\alpha+\sin\beta}{\sin\alpha-\sin\beta} = \frac{5+3}{5-3} = 4$. Made into products, the left side is $\tan\frac{\alpha+\beta}{2} \div \tan\frac{\alpha-\beta}{2}$.`,
       r`$2\sin\alpha = 3\sin\beta$. What is $\tan\frac{\alpha+\beta}{2} \div \tan\frac{\alpha-\beta}{2}$?`,
       r`5`,
       [[r`$-5$`, r`You turned the sines the wrong way. Which sine is bigger here?`], [r`$\dfrac{3}{2}$`, r`That is only the ratio of the sines. Add and subtract the top and bottom.`]],
@@ -47,7 +47,7 @@ export const TEACH: TeachSet = {
       r`Add the two angles, then subtract them.`
     ),
     step(
-      r`Two sines: $2\sin A\sin B = \cos(A-B) - \cos(A+B)$. The difference angle comes first.`,
+      r`Two cosines: $2\cos A\cos B = \cos(A-B) + \cos(A+B)$. Two sines take a minus: $2\sin A\sin B = \cos(A-B) - \cos(A+B)$.`,
       r`What is $2\sin 2x\sin x$?`,
       r`$\cos x - \cos 3x$`,
       [[r`$\cos 3x - \cos x$`, r`The order is turned. The difference angle comes first.`], [r`$\cos x + \cos 3x$`, r`That is for two cosines. Two sines take a minus.`]],

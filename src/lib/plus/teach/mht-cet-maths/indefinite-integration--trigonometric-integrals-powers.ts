@@ -8,7 +8,7 @@ export const TEACH: TeachSet = {
   "standard-trig-integrals": teaching(
     r`tan gives $\log|\sec x|$, cot gives $\log|\sin x|$, sec gives $\log|\sec x + \tan x|$, cosec gives $\log|\mathrm{cosec}\,x - \cot x|$.`,
     step(
-      r`When the top is the derivative of the bottom, the integral is the log of the bottom. $\tan x = \frac{\sin x}{\cos x}$, and the top is minus the derivative of the bottom. So $\int \tan x\,dx = -\log|\cos x| + c$.`,
+      r`When the top is the derivative of the bottom, the integral is the log of the bottom. $\tan x = \frac{\sin x}{\cos x}$, and the top is minus the derivative of the bottom. So $\int \tan x\,dx = -\log|\cos x| + c$, which is also $\log|\sec x| + c$.`,
       r`Use the same idea. What is $\int \cot x\,dx$?`,
       r`$\log|\sin x| + c$`,
       [[r`$-\log|\sin x| + c$`, r`The derivative of $\sin x$ is plus $\cos x$, so no minus comes.`], [r`$\log|\cos x| + c$`, r`Take the log of the bottom. Write cot as a fraction and see what is below.`]],
@@ -114,11 +114,11 @@ export const TEACH: TeachSet = {
       r`Often the inside is not a plain tan yet. Use double angles: $\frac{\sin 2x}{1 + \cos 2x} = \frac{2\sin x\cos x}{2\cos^2 x} = \tan x$.`,
       r`So what is $\frac{\sin x}{1 + \cos x}$?`,
       r`$\tan\frac{x}{2}$`,
-      [[r`$\tan x$`, r`Compare with the example: the answer has half the angle you start with.`], [r`$\cot\frac{x}{2}$`, r`That is $\frac{1 + \cos x}{\sin x}$, the upside down one.`]],
+      [[r`$\tan x$`, r`That came from $\sin 2x$ over $1 + \cos 2x$. Here the angles are not $2x$.`], [r`$\cot\frac{x}{2}$`, r`That is $\frac{1 + \cos x}{\sin x}$, the upside down one.`]],
       r`The example had $2x$ and gave $x$. Here you start with $x$.`
     ),
     step(
-      r`If $\sin^{-1}$ has a cos inside, change the cos to a sin: $\cos x = \sin\left(\frac{\pi}{2} - x\right)$. Then the two cancel.`,
+      r`If $\sin^{-1}$ has a cos inside, change the cos to a sin: $\cos x = \sin\left(\frac{\pi}{2} - x\right)$. For $x$ between 0 and $\frac{\pi}{2}$ the two then cancel.`,
       r`What is $\int \sin^{-1}(\cos x)\,dx$?`,
       r`$\frac{\pi x}{2} - \frac{x^2}{2} + c$`,
       [[r`$\frac{\pi x}{2} + \frac{x^2}{2} + c$`, r`The minus in front of $x$ stays.`], [r`$\frac{\pi}{2} - x + c$`, r`That is the function after cancelling. Now integrate it.`]],

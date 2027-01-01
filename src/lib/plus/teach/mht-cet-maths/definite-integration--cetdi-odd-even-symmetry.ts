@@ -8,7 +8,7 @@ export const TEACH: TeachSet = {
   "cetdi-odd-even-test": teaching(
     r`From $-a$ to $a$: an odd function gives 0, an even one gives twice the part from 0 to $a$.`,
     step(
-      r`Look at $y = x$. Left of 0 it is below the axis, right of 0 it is above, and the two pieces have the same size. So they cancel. This happens when $f(-x) = -f(x)$: the function is odd.`,
+      r`Look at $y = x$. Left of 0 it is below the axis, right of 0 it is above, and the two pieces have the same size. From $-2$ to 2 they cancel. This happens when $f(-x) = -f(x)$: the function is odd.`,
       r`What is $\int_{-3}^{3} x^3\,dx$?`,
       r`0`,
       [[r`$\dfrac{81}{2}$`, r`You added both sides as plus. The left piece is below the axis.`], [r`$\dfrac{81}{4}$`, r`That is only the piece from 0 to 3. The left piece counts too.`]],
@@ -16,7 +16,7 @@ export const TEACH: TeachSet = {
       { title: "The two pieces of y = x", axes: true, points: {}, names: {}, items: [{ kind: "curve", f: "x", x: [-2, 2] }] }
     ),
     step(
-      r`If $f(-x) = f(x)$, the function is even. The left side is a mirror copy of the right side. So work from 0 to $a$ and double it.`,
+      r`If $f(-x) = f(x)$, the function is even. The left side is a mirror copy of the right side. So work from 0 to $a$ and double it. $|x|$, the size of $x$ without its sign, is even.`,
       r`What is $\int_{-1}^{1} 3x^2\,dx$?`,
       r`2`,
       [[r`0`, r`0 is for odd functions. $x^2$ stays plus on both sides.`], [r`1`, r`That is from 0 to 1 only. Double it.`]],
@@ -41,7 +41,7 @@ export const TEACH: TeachSet = {
   "cetdi-split-into-odd-and-even-parts": teaching(
     r`On $-a$ to $a$, cross out the odd terms and double the even ones from 0 to $a$. Do not lose the constant.`,
     step(
-      r`A long integrand is often a mix. Split it into terms. Odd powers like $x^5$ and $x$ give 0. Even powers and plain numbers stay.`,
+      r`A long integrand is often a mix. Split it into terms. From $-a$ to $a$, odd powers like $x^5$ and $x$ give 0. Even powers and plain numbers stay.`,
       r`What is $\int_{-1}^{1}(x^7 - x^3 + 4)\,dx$?`,
       r`8`,
       [[r`0`, r`The 4 is even. It does not go with the odd terms.`], [r`4`, r`From $-1$ to $1$ the width is 2, not 1.`]],
@@ -76,7 +76,7 @@ export const TEACH: TeachSet = {
       r`Some limits are like $\frac12$ and 2: one is 1 over the other. Here, try $x = \dfrac1t$. It changes $x$ into 1 over $x$.`,
       r`With $x = \dfrac1t$, what is $x - \dfrac1x$?`,
       r`$-\left(t - \dfrac1t\right)$`,
-      [[r`$t - \dfrac1t$`, r`The two parts swap places, so the sign changes.`], [r`$\dfrac{1}{t - 1/t}$`, r`Put $\frac1t$ for each $x$. Do not turn the whole thing over.`]],
+      [[r`$t - \dfrac1t$`, r`The two parts swap places. Look at which one now has the minus.`], [r`$\dfrac{1}{t - 1/t}$`, r`Put $\frac1t$ for each $x$. Do not turn the whole thing over.`]],
       r`$x$ is $\frac1t$, and $\frac1x$ is $t$. Subtract.`
     ),
     step(
@@ -87,11 +87,11 @@ export const TEACH: TeachSet = {
       r`Find $t$ at the lower limit first.`
     ),
     step(
-      r`Swap the limits back and one minus goes. The $-$ inside an odd function stays. So the integral $I$ turns into $-I$. Then $2I = 0$.`,
+      r`You now have two minus signs: one from $\frac{dx}{x}$, one inside the function. Swapping the limits back removes the first. An odd function lets the other come out in front. So you get the first integral again with a minus. The letter $t$ or $x$ makes no difference.`,
       r`$\int_{1/3}^{3}\dfrac1x\sin^3\left(x - \dfrac1x\right)dx = \,?$`,
       r`0`,
-      [[r`$2\int_{1}^{3}\dfrac1x\sin^3\left(x - \dfrac1x\right)dx$`, r`That is for the even case. Here the integral turns into its own minus.`], [r`$\dfrac83$`, r`That is only the gap between the limits. The function has not been integrated.`]],
-      r`$\sin^3$ of a minus is minus $\sin^3$. So $I = -I$.`
+      [[r`$2\int_{1}^{3}\dfrac1x\sin^3\left(x - \dfrac1x\right)dx$`, r`That is for an even function. $\sin^3$ is odd.`], [r`$\dfrac83$`, r`That is only the gap between the limits. The function has not been integrated.`]],
+      r`Call the integral $I$. After the change, is it $I$ again or $-I$?`
     ),
     step(
       r`All three must be there: limits $\frac1a$ and $a$, a $\frac1x$ in front, and an odd function of $x - \frac1x$.`,
@@ -103,7 +103,7 @@ export const TEACH: TeachSet = {
   ),
 
   "cetdi-even-does-not-mean-convergent": teaching(
-    r`First look for a blow-up between the limits. For $\int_{-\pi/4}^{\pi/4}\sin^{-4}x\,dx$ the option expected is $-\frac83$.`,
+    r`First look for a blow-up between the limits. Never put limits into a formula across it.`,
     step(
       r`Before using any rule, check that the function has a value at every point between the limits. $\dfrac1x$ has none at $x = 0$: near 0 it grows without end.`,
       r`Which one blows up between $-1$ and 1?`,
@@ -112,7 +112,7 @@ export const TEACH: TeachSet = {
       r`Look for a bottom that can become 0.`
     ),
     step(
-      r`$\dfrac1{x^2}$ is even and always plus. Still, doubling and using the formula across 0 gives a wrong thing. The curve climbs without end, so there is no area to give.`,
+      r`$\dfrac1{x^2}$ is even and always plus. But near 0 the area under it grows without end. So $\int_{-1}^{1}\dfrac{dx}{x^2}$ has no value, and putting limits into a formula gives nonsense.`,
       r`The formula gives $-\dfrac23$ for $\int_{-1}^{1}\dfrac{dx}{x^4}$. Why is that impossible?`,
       r`The function is plus everywhere and blows up at 0`,
       [[r`The area lies below the axis`, r`$\frac{1}{x^4}$ is never below the axis.`], [r`The limits are in the wrong order`, r`$-1$ to 1 is the right order.`]],
@@ -120,11 +120,11 @@ export const TEACH: TeachSet = {
       { title: "y = 1/x² near 0", axes: true, points: {}, names: {}, items: [{ kind: "curve", f: "1/x^2", x: [-2, -0.55] }, { kind: "curve", f: "1/x^2", x: [0.55, 2] }] }
     ),
     step(
-      r`$\sin^{-4}x$ also blows up at 0, so truly it has no value. Some papers still ask for it and want the formula's number. Use $F(x) = -\cot x - \dfrac{\cot^3 x}{3}$, upper minus lower. If "does not exist" is an option, mark that.`,
-      r`What is $F\left(\frac{\pi}{4}\right) - F\left(-\frac{\pi}{4}\right)$?`,
-      r`$-\dfrac83$`,
-      [[r`$\dfrac83$`, r`You took lower minus upper.`], [r`0`, r`$\cot$ is odd, so the two values are opposite. Subtracting does not cancel them.`]],
-      r`$\cot\frac{\pi}{4} = 1$ and $\cot\left(-\frac{\pi}{4}\right) = -1$.`
+      r`Trig can blow up too. $\sin^{-4}x$ is 1 over $\sin^4 x$, and $\sin 0 = 0$. So $\int_{-\pi/4}^{\pi/4}\sin^{-4}x\,dx$ has no value, even though $\sin^{-4}x$ is even.`,
+      r`Which of these has no value?`,
+      r`$\int_{-\pi/4}^{\pi/4}\cot^2 x\,dx$`,
+      [[r`$\int_{-\pi/4}^{\pi/4}\tan^2 x\,dx$`, r`$\tan x$ has a value at every point from $-\frac{\pi}{4}$ to $\frac{\pi}{4}$.`], [r`$\int_{\pi/4}^{\pi/2}\cot^2 x\,dx$`, r`$\sin x$ is never 0 between these limits.`]],
+      r`$\cot x$ has $\sin x$ at the bottom. Which limits have 0 between them or at an end?`
     )
   ),
 };

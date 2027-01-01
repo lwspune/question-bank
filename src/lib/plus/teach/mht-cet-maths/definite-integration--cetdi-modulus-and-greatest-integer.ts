@@ -75,15 +75,15 @@ export const TEACH: TeachSet = {
   "cetdi-piecewise-constant-by-inverse-trig-identity": teaching(
     r`$\tan^{-1}u + \tan^{-1}\frac1u$ is $\frac{\pi}{2}$ for plus $u$, $-\frac{\pi}{2}$ for minus $u$. Check the sign first.`,
     step(
-      r`For a plus $u$, $\tan^{-1}u$ and $\tan^{-1}\frac1u$ are the two small angles of a right triangle. So they add to $\dfrac{\pi}{2}$. For a minus $u$, both angles turn minus.`,
-      r`What is $\tan^{-1}(-1) + \tan^{-1}(-1)$?`,
+      r`$\tan^{-1}u$ is the angle whose tan is $u$. For a plus $u$, $\tan^{-1}u$ and $\tan^{-1}\frac1u$ are the two small angles of a right triangle. So they add to $\dfrac{\pi}{2}$. For a minus $u$, both angles turn minus.`,
+      r`What is $\tan^{-1}(-3) + \tan^{-1}\left(-\frac13\right)$?`,
       r`$-\dfrac{\pi}{2}$`,
-      [[r`$\dfrac{\pi}{2}$`, r`That is for a plus $u$. Here both angles are minus.`], [r`0`, r`The two angles are the same, not opposite.`]],
-      r`$\tan^{-1}(-1) = -\dfrac{\pi}{4}$.`,
-      draw("The two small angles", { A: [0, 0], B: [1.5, 0], C: [1.5, 1] }, [side("A", "B", "adjacent", false), side("B", "C", "opposite", false), side("A", "C", undefined, false), { kind: "angle", at: "B", from: "A", to: "C" }])
+      [[r`$\dfrac{\pi}{2}$`, r`That is for a plus $u$. Here both angles are minus.`], [r`0`, r`Both angles are minus, so they cannot cancel.`]],
+      r`First add the angles for $3$ and $\frac13$. Then think about the signs.`,
+      draw("The two small angles", { A: [0, 0], B: [1, 0], C: [1, 0.7] }, [side("A", "B", "1", false), side("B", "C", "u", false), side("A", "C", undefined, false), { kind: "angle", at: "B", from: "A", to: "C" }, { kind: "angle", at: "A", from: "B", to: "C", label: "tan⁻¹ u" }, { kind: "angle", at: "C", from: "A", to: "B", label: "tan⁻¹ 1/u" }])
     ),
     step(
-      r`Now $u = \dfrac{x}{x^2 + 1}$. The bottom is always plus, so $u$ has the sign of $x$. When $x$ is plus, the whole bracket is just the number $\dfrac{\pi}{2}$.`,
+      r`Now $u = \dfrac{x}{x^2 + 1}$, so $\dfrac1u = \dfrac{x^2 + 1}{x}$. The bottom is always plus, so $u$ has the sign of $x$. When $x$ is plus, the whole bracket is just the number $\dfrac{\pi}{2}$.`,
       r`What is $\int_1^{5}\left(\tan^{-1}\dfrac{x}{x^2+1} + \tan^{-1}\dfrac{x^2+1}{x}\right)dx$?`,
       r`$2\pi$`,
       [[r`$\dfrac{\pi}{2}$`, r`That is the height. Multiply by the width.`], [r`$\dfrac{5\pi}{2}$`, r`The width is top limit minus bottom limit.`]],
@@ -97,11 +97,11 @@ export const TEACH: TeachSet = {
       r`$2$ wide at $-\dfrac{\pi}{2}$, then $5$ wide at $\dfrac{\pi}{2}$.`
     ),
     step(
-      r`With $\cot^{-1}$ the angles lie from 0 to $\pi$. Plus $u$ gives $\dfrac{\pi}{2}$, minus $u$ gives $\dfrac{3\pi}{2}$. Some papers take $\dfrac{\pi}{2}$ everywhere, so if the true value is not among the options, use that.`,
-      r`What is $\cot^{-1}(-1) + \cot^{-1}(-1)$?`,
-      r`$\dfrac{3\pi}{2}$`,
-      [[r`$-\dfrac{\pi}{2}$`, r`$\cot^{-1}$ never gives a minus angle.`], [r`$\dfrac{\pi}{2}$`, r`That is for plus $u$. $\cot^{-1}$ of a minus number is more than $\frac{\pi}{2}$.`]],
-      r`$\cot^{-1}(-1) = \pi - \dfrac{\pi}{4}$.`
+      r`With $\cot^{-1}$ the angles lie from 0 to $\pi$, so a minus number gives an angle above $\frac{\pi}{2}$: $\cot^{-1}(-\sqrt3) = \pi - \frac{\pi}{6}$, that is, $\pi$ minus the angle for $+\sqrt3$. For plus $u$ the pair $\cot^{-1}u + \cot^{-1}\frac1u$ still adds to $\frac{\pi}{2}$. For minus $u$ the total is different, but the same for every minus $u$.`,
+      r`What is $\int_{-1}^{3}\left(\cot^{-1}\dfrac{x}{x^2+1} + \cot^{-1}\dfrac{x^2+1}{x}\right)dx$?`,
+      r`$3\pi$`,
+      [[r`$\pi$`, r`You used a minus height left of 0. $\cot^{-1}$ never gives a minus angle.`], [r`$2\pi$`, r`You used $\frac{\pi}{2}$ on both sides. Left of 0 both angles are bigger.`]],
+      r`For the height left of 0, try $u = -1$: find $\cot^{-1}(-1)$ and double it.`
     )
   ),
 };

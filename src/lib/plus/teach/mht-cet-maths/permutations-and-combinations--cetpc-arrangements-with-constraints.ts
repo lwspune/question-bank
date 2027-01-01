@@ -29,11 +29,11 @@ export const TEACH: TeachSet = {
       r`Arrange 1, 1, 3, 3 in four places. The 2s fill the other three.`
     ),
     step(
-      r`For the place of a word in a dictionary order, count the words that start with each earlier letter, block by block.`,
-      r`With the letters A, A, B, C, how many words start with A?`,
-      r`6`,
-      [[r`3`, r`One A is used up. The letters left are A, B, C, all different.`], [r`12`, r`12 is the count of all the words, whatever the first letter.`]],
-      r`Put A first and arrange A, B, C.`
+      r`To find the word at a given place in dictionary order, count block by block. With A, B, B: only 1 word starts with A, which is ABB. So the 2nd word is the first one with B: BAB.`,
+      r`With the letters A, A, B, C in dictionary order, which is the 7th word?`,
+      r`BAAC`,
+      [[r`ACBA`, r`That word still starts with A. It is the last of its block.`], [r`BACA`, r`That is one place too far.`]],
+      r`First count the words that start with A. Compare that number with 7.`
     )
   ),
 
@@ -54,18 +54,18 @@ export const TEACH: TeachSet = {
       r`First: 2 choices. Last: 3 choices. Middle: $3!$.`
     ),
     step(
-      r`"Alternate" fixes the pattern. With one more of one kind, that kind must take both ends. Then arrange each kind in its own places.`,
+      r`"Alternate" fixes the pattern. With one more of one kind, that kind must take both ends. Then arrange each kind in its own places. With equal numbers, either kind can start, so double it.`,
       r`3 boys and 2 girls stand in a row, boys and girls alternately. How many ways?`,
       r`12`,
       [[r`120`, r`That is every order. Only one pattern, BGBGB, is allowed.`], [r`24`, r`A girl cannot start here. The boys would be left together.`]],
       r`Arrange the boys among 3 places and the girls among 2.`
     ),
     step(
-      r`If one seat is taken and two people must sit side by side, list the pairs of free neighbouring seats. Do not guess their number.`,
-      r`6 seats in a row, and seat 3 is taken. How many pairs of neighbouring seats are free?`,
-      r`3`,
-      [[r`5`, r`Pairs that use seat 3 are lost.`], [r`4`, r`Seats 2 and 4 are not neighbours, since seat 3 is between them.`]],
-      r`The free seats are 1, 2, 4, 5, 6.`
+      r`One seat is taken and two people must sit side by side. List the free neighbouring pairs: with 5 seats and seat 2 taken, they are (3, 4) and (4, 5). In each pair the two can swap.`,
+      r`6 seats in a row, and seat 3 is taken. A and B must sit side by side. How many ways?`,
+      r`6`,
+      [[r`10`, r`You used pairs that include seat 3. It is not free.`], [r`3`, r`That counts the pairs of seats only. A and B can swap.`]],
+      r`The free seats are 1, 2, 4, 5, 6. First find which of them touch.`
     )
   ),
 
@@ -114,12 +114,12 @@ export const TEACH: TeachSet = {
       r`For three or more apart, stand the others first. The gaps between them, and the two ends, are the only places for the rest. One per gap.`,
       r`4 boys stand in a row. How many gaps, ends included?`,
       r`5`,
-      [[r`3`, r`Those are the gaps between them. Count both ends.`], [r`4`, r`There is one more gap than there are boys.`]],
+      [[r`3`, r`Those are the gaps between them. Count both ends.`], [r`4`, r`You missed a space. Check before the first boy and after the last.`]],
       r`Draw 4 boys and count the spaces around them.`,
       { title: "3 boys make 4 gaps", items: [{ kind: "label", at: [1, 0], text: "B" }, { kind: "label", at: [3, 0], text: "B" }, { kind: "label", at: [5, 0], text: "B" }, { kind: "segment", from: [-0.3, -0.5], to: [0.3, -0.5], tone: "brand" }, { kind: "segment", from: [1.7, -0.5], to: [2.3, -0.5], tone: "brand" }, { kind: "segment", from: [3.7, -0.5], to: [4.3, -0.5], tone: "brand" }, { kind: "segment", from: [5.7, -0.5], to: [6.3, -0.5], tone: "brand" }] }
     ),
     step(
-      r`Different people in different gaps: the order matters, so use $P$. With 3 boys there are 4 gaps.`,
+      r`Different people in different gaps: the order matters, so use $^nP_r$: multiply $r$ numbers going down from $n$. So 3 different people in 5 gaps is $^5P_3 = 5 \times 4 \times 3$.`,
       r`3 boys and 2 girls stand in a row with the girls apart. How many ways?`,
       r`72`,
       [[r`36`, r`The girls are different people. Swapping them is a new row.`], [r`12`, r`That places only the girls. The boys can be ordered too.`]],

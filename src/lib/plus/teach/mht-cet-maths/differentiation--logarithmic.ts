@@ -8,28 +8,28 @@ export const TEACH: TeachSet = {
   "cetdiff-log-diff-method": teaching(
     r`$x$ in the power: take $\log$, differentiate, then multiply by $y$.`,
     step(
-      r`In $y = x^x$, the power itself changes, so $nx^{n-1}$ does not work. Take $\log$ first: a power comes down in front. $\log x^x = x\log x$.`,
+      r`In $y = x^x$, the power itself changes, so $nx^{n-1}$ does not work. Take $\log$ (base $e$) first: a power comes down in front. $\log x^x = x\log x$.`,
       r`$y = x^{\sin x}$. What is $\log y$?`,
       r`$\sin x\,\log x$`,
       [[r`$\log(x\sin x)$`, r`The power comes outside the $\log$, in front of it.`], [r`$x\,\log(\sin x)$`, r`You swapped them. The power, not the base, comes to the front.`]],
       r`Use $\log a^p = p\log a$. Here $a$ is $x$. Which part is $p$?`
     ),
     step(
-      r`Now differentiate both sides. The left side $\log y$ gives $\dfrac{1}{y}\dfrac{dy}{dx}$, since $y$ depends on $x$. The right side is often a product, so use the product rule.`,
+      r`Now differentiate both sides. The left side $\log y$ gives $\dfrac{1}{y}\dfrac{dy}{dx}$, since $y$ depends on $x$. The right side is often a product: $(uv)' = u'v + uv'$. Remember $\log x$ gives $\dfrac{1}{x}$.`,
       r`$\log y = x\log x$. What is $\dfrac{1}{y}\dfrac{dy}{dx}$?`,
       r`$\log x + 1$`,
       [[r`$\frac{1}{x}$`, r`You differentiated both factors at once. The product rule takes one at a time.`], [r`$\log x$`, r`That is half of the product rule. $\log x$ must be differentiated too.`]],
       r`First factor changed: $1 \times \log x$. Then add $x$ times the derivative of $\log x$.`
     ),
     step(
-      r`The left side still has $\dfrac{1}{y}$. So multiply by $y$, and write $y$ as it was given.`,
+      r`The left side still has $\dfrac{1}{y}$. So multiply by $y$, and write $y$ as it was given. (If $y$ is a sum like $x^x + x^2$, differentiate each part on its own.)`,
       r`$y = x^{2x}$. What is $\dfrac{dy}{dx}$?`,
       r`$x^{2x}(2\log x + 2)$`,
       [[r`$2\log x + 2$`, r`That is $\frac{1}{y}\frac{dy}{dx}$. One more move is left.`], [r`$2x \cdot x^{2x-1}$`, r`That rule needs a fixed power. Here the power has $x$ in it.`]],
       r`$\log y = 2x\log x$. Differentiate, then multiply by $y$.`
     ),
     step(
-      r`It works for equations too. From $x^y y^x = 1$ we get $y\log x + x\log y = 0$. Differentiate each term, and every time you differentiate something with $y$, attach $\dfrac{dy}{dx}$.`,
+      r`It works for equations too. From $x^y y^x = 1$ we get $y\log x + x\log y = 0$. Differentiate each term, and every time you differentiate something with $y$, attach $\dfrac{dy}{dx}$. Then gather those terms and solve. You may put $y\log x = -x\log y$ in to tidy.`,
       r`What is the derivative of $x\log y$ with respect to $x$?`,
       r`$\log y + \dfrac{x}{y}\dfrac{dy}{dx}$`,
       [[r`$\log y + \dfrac{x}{y}$`, r`The derivative of $\log y$ needs $\frac{dy}{dx}$ after it.`], [r`$\dfrac{x}{y}\dfrac{dy}{dx}$`, r`It is a product. The $x$ in front must be differentiated too.`]],
@@ -93,7 +93,7 @@ export const TEACH: TeachSet = {
       r`The numbers before $x$ are 1 and 2. Then use the 3.`
     ),
     step(
-      r`With $n$ brackets, the numbers are $1, 2, \ldots, n$. Their sum is $\dfrac{n(n+1)}{2}$. (If they are $1, 4, 9, \ldots$, add squares instead.)`,
+      r`With $n$ brackets, the numbers are $1, 2, \ldots, n$. Their sum is $\dfrac{n(n+1)}{2}$. (If they are $1, 4, 9, \ldots$, add squares instead: $\dfrac{n(n+1)(2n+1)}{6}$.)`,
       r`$y = [(x+1)(2x+1)\cdots(nx+1)]^2$. What is $\dfrac{dy}{dx}$ at $x = 0$?`,
       r`$n(n+1)$`,
       [[r`$\dfrac{n(n+1)}{2}$`, r`This forgets the outer power.`], [r`$2n$`, r`The numbers before $x$ are not all 1.`]],
@@ -104,7 +104,7 @@ export const TEACH: TeachSet = {
   "cetdiff-change-of-base-log": teaching(
     r`Write $\log_a b$ as $\dfrac{\log b}{\log a}$ first, then differentiate.`,
     step(
-      r`We can only differentiate the natural $\log$. So change the base: $\log_a b = \dfrac{\log b}{\log a}$. The base goes to the bottom.`,
+      r`Our derivative rule is for plain $\log$, with base $e$. So change any other base: $\log_a b = \dfrac{\log b}{\log a}$. The base goes to the bottom.`,
       r`How do you write $\log_x 5$?`,
       r`$\dfrac{\log 5}{\log x}$`,
       [[r`$\dfrac{\log x}{\log 5}$`, r`This is upside down. The base goes to the bottom.`], [r`$\log 5 - \log x$`, r`That is $\log\frac{5}{x}$, not a change of base.`]],
@@ -118,11 +118,11 @@ export const TEACH: TeachSet = {
       r`$\log_5 x^2 = \frac{2\log x}{\log 5}$.`
     ),
     step(
-      r`A $\log$ of a $\log$ needs the chain rule. The derivative of $\log(\log x)$ is $\dfrac{1}{\log x}$ times $\dfrac{1}{x}$.`,
-      r`What is the derivative of $\log_7(\log x)$?`,
+      r`A $\log$ of a $\log$ needs the chain rule: $\log(\log x)$ gives $\dfrac{1}{\log x}\cdot\dfrac{1}{x}$. An inner base adds only a constant: $\log(\log_5 x) = \log(\log x) - \log(\log 5)$.`,
+      r`What is the derivative of $\log_7(\log_2 x)$?`,
       r`$\dfrac{1}{x\log x\,\log 7}$`,
-      [[r`$\dfrac{1}{x\log 7}$`, r`The outer $\log$ puts its inside, $\log x$, at the bottom too.`], [r`$\dfrac{1}{x\log x}$`, r`The base 7 has not been used.`]],
-      r`First write $\frac{\log(\log x)}{\log 7}$.`
+      [[r`$\dfrac{1}{x\log x\,\log 7\,\log 2}$`, r`The part with $\log 2$ alone is a constant. Its derivative is 0.`], [r`$\dfrac{1}{x\log 2\,\log 7}$`, r`The outer $\log$ puts its whole inside, $\log_2 x$, at the bottom.`]],
+      r`Write it as $\frac{\log(\log_2 x)}{\log 7}$. Then split $\log_2 x$ as $\frac{\log x}{\log 2}$.`
     ),
     step(
       r`If the base has $x$, write top over bottom and use $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$. Often the point makes $u = 0$, and then only $\dfrac{u'}{v}$ is left.`,
@@ -150,7 +150,7 @@ export const TEACH: TeachSet = {
       r`Derivative of the inside, over the inside. The inside is $1 - \sin x$.`
     ),
     step(
-      r`At $x = 0$ things are small: $\sin^{-1}0 = 0$ and its derivative $\dfrac{1}{\sqrt{1-x^2}}$ is 1. So $u = 0$, $u' = 1$ and $y = 1$.`,
+      r`Take $u = \sin^{-1}x$. At $x = 0$: $u = 0$, and $u' = \dfrac{1}{\sqrt{1-x^2}}$ is 1. So $y = 1$ too.`,
       r`$y = \sqrt{\dfrac{1+\sin^{-1}x}{1-\sin^{-1}x}}$. What is $\dfrac{dy}{dx}$ at $x = 0$?`,
       r`1`,
       [[r`$-1$`, r`That is for $1 - \sin^{-1}x$ on top. Check which is on top.`], [r`$\dfrac12$`, r`There are two terms inside the bracket. Both count.`]],

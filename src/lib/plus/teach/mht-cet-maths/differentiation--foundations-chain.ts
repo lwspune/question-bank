@@ -8,7 +8,7 @@ export const TEACH: TeachSet = {
   "cetdiff-standard-derivatives-rules": teaching(
     r`Learn the basic derivatives, then $(uv)' = u'v + uv'$ and $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$.`,
     step(
-      r`The derivative of $x^n$ is $nx^{n-1}$: bring the power down, and take 1 from it. This works for roots and for $\frac{1}{x} = x^{-1}$ too, which gives $-\frac{1}{x^2}$.`,
+      r`The derivative of $x^n$ is $nx^{n-1}$: bring the power down, and take 1 from it. This works for roots and for $\frac{1}{x} = x^{-1}$ too, which gives $-\frac{1}{x^2}$. In a sum, do each term: $3x + 1$ gives just 3.`,
       r`What is the derivative of $\frac{1}{x^2}$?`,
       r`$-\frac{2}{x^3}$`,
       [[r`$\frac{2}{x^3}$`, r`The power you bring down is minus.`], [r`$-\frac{2}{x}$`, r`Taking 1 from minus 2 gives minus 3.`]],
@@ -22,11 +22,11 @@ export const TEACH: TeachSet = {
       r`It is like $a^x$ with $a = 2$.`
     ),
     step(
-      r`Basic trig: $\sin x$ gives $\cos x$, $\cos x$ gives $-\sin x$, $\tan x$ gives $\sec^2 x$. For a product, $(uv)' = u'v + uv'$: differentiate one part at a time.`,
-      r`What is the derivative of $x\sin x$?`,
-      r`$\sin x + x\cos x$`,
-      [[r`$\cos x$`, r`You multiplied the two derivatives. Use the product rule.`], [r`$\sin x - x\cos x$`, r`The derivative of $\sin x$ is plus $\cos x$.`]],
-      r`First part's derivative times the second, plus the first times the second's derivative.`
+      r`$\sin x$ gives $\cos x$, $\cos x$ gives $-\sin x$, $\tan x$ gives $\sec^2 x$. For a product, $(uv)' = u'v + uv'$. Where one part is 0, its term drops out, even with many brackets.`,
+      r`What is the derivative of $(x - 2)\sin x$ at $x = 2$?`,
+      r`$\sin 2$`,
+      [[r`$\cos 2$`, r`You multiplied the two derivatives. Use the product rule.`], [r`0`, r`$y$ is 0 there, but one term of its derivative is not.`]],
+      r`$u = x - 2$ and $v = \sin x$. Write $u'v + uv'$, then put $x = 2$.`
     ),
     step(
       r`For a fraction, $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$. Top derivative comes first, and the bottom is squared.`,
@@ -61,7 +61,7 @@ export const TEACH: TeachSet = {
       r`Three layers: $e$, then sin, then $2x$.`
     ),
     step(
-      r`If $f$ is not given, only $f'$, use the same rule: $\frac{d}{dx}f(u) = f'(u) \times u'$. Take $f'$ at the inside value.`,
+      r`If $f$ is not given, only $f'$, use the same rule ($f'$ means the derivative of $f$): $\frac{d}{dx}f(u) = f'(u) \times u'$. Take $f'$ at the inside value.`,
       r`$f'(t) = t^2$ and $y = f(3x + 1)$. What is $\frac{dy}{dx}$ at $x = 1$?`,
       r`48`,
       [[r`16`, r`The derivative of $3x + 1$ is missing.`], [r`3`, r`$f'$ is taken at the inside value, not at $x = 1$.`]],
@@ -107,7 +107,7 @@ export const TEACH: TeachSet = {
       r`A messy fraction may be simple underneath. In $\frac{x^{1/2} + x^{-1/2}}{x^{1/2} - x^{-1/2}}$, multiply top and bottom by $x^{1/2}$ to get $\frac{x + 1}{x - 1}$.`,
       r`Simplify $\frac{x^{2/3} - x^{-1/3}}{x^{2/3} + x^{-1/3}}$.`,
       r`$\frac{x - 1}{x + 1}$`,
-      [[r`$\frac{x^2 - 1}{x^2 + 1}$`, r`When you multiply, the powers add: they are not doubled.`], [r`$\frac{x + 1}{x - 1}$`, r`The top has the minus.`]],
+      [[r`$1$`, r`$x^{-1/3}$ times $x^{1/3}$ is 1, not 0.`], [r`$\frac{x + 1}{x - 1}$`, r`The top has the minus.`]],
       r`Multiply top and bottom by $x^{1/3}$.`
     ),
     step(
@@ -125,10 +125,10 @@ export const TEACH: TeachSet = {
       r`Cancel $1 + x^2 + x^4$ first.`
     ),
     step(
-      r`A long series can be summed after differentiating. With $u = x - 1$, $f = \frac{u}{4} + \frac{u^3}{12} + \frac{u^5}{20} + \ldots$ gives $f' = \frac{1}{4}(1 + u^2 + u^4 + \ldots)$. That is $\frac{1}{4(1 - u^2)}$.`,
+      r`For $0 < x < 2$ put $u = x - 1$. Then $f = \frac{u}{4} + \frac{u^3}{12} + \frac{u^5}{20} + \ldots$ gives $f' = \frac{1}{4}(1 + u^2 + u^4 + \ldots)$. Each term is $u^2$ times the one before, and $u^2 < 1$. So the endless sum $1 + u^2 + u^4 + \ldots$ is $\frac{1}{1 - u^2}$.`,
       r`So what is $f'(x)$ in terms of $x$?`,
       r`$\frac{1}{4x(2 - x)}$`,
-      [[r`$\frac{1}{4x(x - 2)}$`, r`$1 - u^2$ is plus in the middle of 0 and 2.`], [r`$\frac{1}{4x(2 + x)}$`, r`Open $(x - 1)^2$ with care.`]],
+      [[r`$\frac{1}{4x(x - 2)}$`, r`The sign is turned round. Here $f'$ must be plus.`], [r`$\frac{1}{4x(2 + x)}$`, r`Open $(x - 1)^2$ with care.`]],
       r`Work out $1 - (x - 1)^2$.`
     )
   ),
@@ -171,7 +171,7 @@ export const TEACH: TeachSet = {
       r`What is $\log_{10}1002$, about?`,
       r`3.0008686`,
       [[r`3.8686`, r`Divide the slope by 1000.`], [r`2.9991314`, r`1002 is above 1000, so you go up.`]],
-      r`Add $2 \times \frac{0.4343}{1000}$ to 3.`
+      r`The step is $h = 2$. Find the slope at 1000 first.`
     )
   ),
 
@@ -209,7 +209,7 @@ export const TEACH: TeachSet = {
       r`Take $A = \frac{\pi}{4} - \frac{x}{2}$ and find $2A$.`
     ),
     step(
-      r`For $y = e^x\cos x$, $y' = e^x(\cos x - \sin x)$ and $y'' = -2e^x\sin x$. So $y'' = 0$ at $0$, $\pi$ and $2\pi$.`,
+      r`For $y = e^x\cos x$, $y' = e^x(\cos x - \sin x)$ and differentiating again, $y'' = -2e^x\sin x$. So $y'' = 0$ at $0$, $\pi$ and $2\pi$.`,
       r`For $0 \le x \le 2\pi$, where is the slope smallest?`,
       r`$\pi$`,
       [[r`0`, r`The slope there is 1. Another point goes lower.`], [r`$2\pi$`, r`The slope there is plus and very big.`]],
@@ -220,7 +220,7 @@ export const TEACH: TeachSet = {
   "cetdiff-differentiability": teaching(
     r`Differentiable means it is continuous and the left slope equals the right slope.`,
     step(
-      r`A derivative needs one slope from both sides. At the tip of $|x|$ the slope is $-1$ on the left and $1$ on the right. So there is no derivative at that corner.`,
+      r`$|x|$ is the size of $x$ without its sign. A derivative needs one slope from both sides. At the tip of $|x|$ the slope is $-1$ on the left and $1$ on the right. So there is no derivative at that corner: $|x|$ is not differentiable there.`,
       r`Where does $|x - 3|$ have no derivative?`,
       r`At $x = 3$`,
       [[r`At $x = 0$`, r`The corner is where the inside is 0.`], [r`At $x = -3$`, r`Put the inside equal to 0 and check the sign.`]],
@@ -239,14 +239,14 @@ export const TEACH: TeachSet = {
       r`Find $\frac{f(h)}{h}$ for a very small $h$ of each sign.`
     ),
     step(
-      r`For a function in two pieces, check two things: the values meet, and the slopes match. If the values do not meet, it is not differentiable.`,
+      r`For a function in two pieces, check two things. If the values meet, it is continuous. If the slopes match too, it is differentiable. No meeting means no derivative.`,
       r`$f = x^2$ for $x \le 1$ and $3x - 2$ for $x > 1$. At $x = 1$ it is`,
       r`Continuous, not differentiable`,
       [[r`Continuous and differentiable`, r`Compare the two slopes at 1.`], [r`Not continuous`, r`Put $x = 1$ in both pieces and compare.`]],
       r`Values: $1$ and $3 - 2$. Slopes: $2x$ and 3.`
     ),
     step(
-      r`If a piece is an integral $\int_0^x g(t)\,dt$, its slope is just $g(x)$.`,
+      r`If a piece is an integral $\int_0^x g(t)\,dt$, its slope is just $g(x)$. Here both pieces give 16 at 4, so the values meet.`,
       r`$f = 2x + 8$ for $x \le 4$, and $\int_0^x(|t - 2| + 3)\,dt$ for $x > 4$. What is the right slope at 4?`,
       r`5`,
       [[r`2`, r`That is the left piece. The right piece is the integral.`], [r`16`, r`That is the value of $f$, not its slope.`]],
@@ -271,7 +271,7 @@ export const TEACH: TeachSet = {
       r`In this range $\sin x$ is the bigger one.`
     ),
     step(
-      r`$\sec x + \tan x = \tan\left(\frac{\pi}{4} + \frac{x}{2}\right)$. So $\tan^{-1}$ of it is just $\frac{\pi}{4} + \frac{x}{2}$.`,
+      r`$\sec x + \tan x = \tan\left(\frac{\pi}{4} + \frac{x}{2}\right)$. $\tan^{-1}$ means the angle whose tan it is. So for $-\frac{\pi}{2} < x < \frac{\pi}{2}$, $\tan^{-1}$ of it is just $\frac{\pi}{4} + \frac{x}{2}$.`,
       r`What is the derivative of $\tan^{-1}(\sec x + \tan x)$?`,
       r`$\frac{1}{2}$`,
       [[r`1`, r`The angle has only half of $x$.`], [r`$-\frac{1}{2}$`, r`The minus comes for $\sec x - \tan x$.`]],

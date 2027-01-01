@@ -8,21 +8,21 @@ export const TEACH: TeachSet = {
   "cetsrf-domain-from-each-piece": teaching(
     r`One condition for each part, then keep only the $x$ that pass all of them.`,
     step(
-      r`The domain is all the $x$ a formula accepts. A square root needs $0$ or more inside. Under a fraction line, 0 is also out, so the inside must be more than 0.`,
+      r`The domain is all the $x$ a formula accepts. A square root needs $0$ or more inside. Under a fraction line, 0 is also out, so the inside must be more than 0. $|x|$ drops the sign: $|-2| = 2$.`,
       r`What is the domain of $\dfrac{1}{\sqrt{|x| + x}}$?`,
       r`$x > 0$`,
       [[r`$x \geq 0$`, r`At $x = 0$ the bottom is 0, and you cannot divide by 0.`], [r`All real $x$ except 0`, r`Try $x = -3$: $|x| + x$ becomes $3 - 3$.`]],
       r`Try a plus number, 0 and a minus number in $|x| + x$.`
     ),
     step(
-      r`A log needs more than 0 inside. $\sin^{-1}$ accepts only values from $-1$ to 1, both ends included.`,
+      r`A log needs more than 0 inside. $\sin^{-1}$ accepts only values from $-1$ to 1, both ends included. We write that $[-1, 1]$. A round bracket, as in $(0, 1)$, leaves the ends out.`,
       r`What is the domain of $\sin^{-1}(x - 5)$?`,
       r`$[4, 6]$`,
       [[r`$[-1, 1]$`, r`That range is for $x - 5$, not for $x$.`], [r`$(4, 6)$`, r`$\sin^{-1}$ accepts $-1$ and 1 too.`]],
       r`Write $-1 \leq x - 5 \leq 1$ and add 5.`
     ),
     step(
-      r`With several parts, find each condition. The domain is where all of them hold, so take the overlap and check every end.`,
+      r`With several parts, find each condition. The domain is where all of them hold, so take the overlap and check every end. Note $4 - x^2 > 0$ means $x^2 < 4$, so $-2 < x < 2$.`,
       r`Find the domain of $\dfrac{\sin^{-1}(x - 2)}{\sqrt{9 - x^2}}$.`,
       r`$[1, 3)$`,
       [[r`$[1, 3]$`, r`At $x = 3$ the root on the bottom is 0.`], [r`$(-3, 3)$`, r`That is only the root. $\sin^{-1}$ must also accept $x - 2$.`]],
@@ -47,21 +47,21 @@ export const TEACH: TeachSet = {
       r`Write $2|x| + 3 \leq x^2 + 2$ and take everything to the right.`
     ),
     step(
-      r`Put $t = |x|$, which is never minus. $t^2 - t - 4 \geq 0$ holds outside its two roots. One root is minus, so only $t \geq$ the bigger root is left.`,
+      r`Put $t = |x|$, which is never minus, and $x^2 = t^2$. $t^2 - t - 4 \geq 0$ holds outside its two roots. One root is minus, so only $t \geq$ the bigger root is left.`,
       r`For $t \geq 0$, solve $t^2 - t - 1 \geq 0$.`,
       r`$t \geq \dfrac{1 + \sqrt{5}}{2}$`,
       [[r`$t \geq \dfrac{\sqrt{5} - 1}{2}$`, r`The formula starts with $-b$, and here $-b$ is $+1$.`], [r`$0 \leq t \leq \dfrac{1 + \sqrt{5}}{2}$`, r`Between the roots the expression is minus. Try $t = 0$.`]],
       r`The roots are $t = \dfrac{1 \pm \sqrt{5}}{2}$.`
     ),
     step(
-      r`Now go back to $x$. $|x|$ is the distance from 0, so a large $|x|$ means $x$ far out on the right or far out on the left.`,
+      r`Now go back to $x$. $|x|$ is the distance from 0, so a large $|x|$ means $x$ far out on the right or far out on the left. $\infty$ means no end, and $\cup$ joins two parts.`,
       r`Which $x$ give $|x| \geq 3$?`,
       r`$(-\infty, -3] \cup [3, \infty)$`,
       [[r`$[3, \infty)$`, r`$x = -5$ also has $|x| = 5$. You lost the left side.`], [r`$[-3, 3]$`, r`Those are the points within 3 of zero.`]],
       r`Which numbers are 3 or more away from 0?`
     ),
     step(
-      r`A root of a quadratic needs it to be 0 or more. If $x^2$ has a minus in front, the curve opens down, so it is plus between the roots.`,
+      r`A square root needs 0 or more inside. If the inside has a minus in front of $x^2$, its curve opens down. So it is plus between the two points where it is 0.`,
       r`What is the domain of $\sqrt{4x - 3 - x^2}$?`,
       r`$[1, 3]$`,
       [[r`$(1, 3)$`, r`At the ends the root is $\sqrt{0}$, which is allowed.`], [r`$(-\infty, 1] \cup [3, \infty)$`, r`Try $x = 0$: inside you get $-3$.`]],
@@ -95,11 +95,11 @@ export const TEACH: TeachSet = {
       { title: "Near 1, never touching it", axes: true, y: [-0.5, 1.6], items: [{ kind: "curve", f: "x^2/(x^2+1)", x: [-5, 5], tone: "brand" }, { kind: "segment", from: [-5, 1], to: [5, 1], dash: true, tone: "muted" }] }
     ),
     step(
-      r`If the range is $[a, b]$, then $a$ and $b$ are the roots of the $y$ quadratic. For $a + b$ you need no roots: the sum is $-\dfrac{B}{A}$.`,
-      r`The range $[a, b]$ comes from $-2y^2 + 10y - 3 \geq 0$. What is $a + b$?`,
-      r`5`,
-      [[r`$-5$`, r`$-\frac{B}{A}$ is $-10$ divided by $-2$.`], [r`$\frac{3}{2}$`, r`That is the product of the roots, not the sum.`]],
-      r`Here $A = -2$ and $B = 10$.`
+      r`With $x$ terms top and bottom, collect them to read $A$, $B$, $C$: $y(x^2+1) = x^2 + x$ gives $A = y - 1$, $B = -1$, $C = y$. Then $B^2 - 4AC \geq 0$ is about $y$. If the range is $[a, b]$, these are its two roots: add them with "sum of roots".`,
+      r`The range of $\dfrac{x^2 + 4x + 1}{x^2 + 1}$ is $[a, b]$. What is $a + b$?`,
+      r`2`,
+      [[r`$-2$`, r`The sum of roots has a minus in front: minus the $y$ number over the $y^2$ number.`], [r`$-3$`, r`That is the product of the two ends, not their sum.`]],
+      r`$A = y - 1$, $B = -4$, $C = y - 1$. So $16 - 4(y-1)^2 \geq 0$.`
     )
   ),
 };

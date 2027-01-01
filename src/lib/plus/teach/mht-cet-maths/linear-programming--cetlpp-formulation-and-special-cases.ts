@@ -41,12 +41,12 @@ export const TEACH: TeachSet = {
   "cetlpp-infinitely-many-optima": teaching(
     r`Two neighbouring corners tie for best: every point between them is best too.`,
     step(
-      r`Sometimes two corners that share an edge give the same best value. Then every point on that edge gives it too.`,
+      r`The best value of $Z$ is found at a corner. But sometimes two corners of one edge tie for best. Then check the points between them too.`,
       r`$Z = x + y$ on this region. How many points give the maximum?`,
       r`Infinitely many`,
       [[r`Only two`, r`Try a point on the edge between the two corners, like $(3, 7)$.`], [r`Only one`, r`Work out $x + y$ at $(0, 10)$ and at $(6, 4)$.`]],
       r`Find the corners with the largest $x + y$. Then look at the points between them.`,
-      draw("The region", { O: [0, 0], A: [6, 0], B: [6, 4], C: [0, 10] }, [{ kind: "polygon", points: ["O", "A", "B", "C"] }, side("B", "C"), side("A", "B", undefined, false)], { O: "O", A: "(6, 0)", B: "(6, 4)", C: "(0, 10)" })
+      draw("The region", { O: [0, 0], A: [6, 0], B: [6, 4], C: [0, 10] }, [{ kind: "polygon", points: ["O", "A", "B", "C"] }, side("B", "C", undefined, false), side("A", "B", undefined, false)], { O: "O", A: "(6, 0)", B: "(6, 4)", C: "(0, 10)" })
     ),
     step(
       r`This happens when $Z$ is parallel to an edge: the numbers in front of $x$ and $y$ are in the same ratio. For $Z = 3x + 3y$ and the edge $x + y = 10$, it is $1 : 1$ in both.`,

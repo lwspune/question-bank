@@ -9,7 +9,7 @@ export const TEACH: TeachSet = {
   "cetaod-rolle-theorem": teaching(
     r`No break, no sharp corner, and $f(a) = f(b)$: then $f'(c) = 0$ for some $c$ between $a$ and $b$.`,
     step(
-      r`Draw a smooth line that starts and ends at the same height. If it goes up, it must come down again. Somewhere in between it is flat. This is Rolle's theorem.`,
+      r`Draw a smooth line that starts and ends at the same height. If it goes up, it must come down again. Somewhere in between it is flat, at a point we call $c$. We write the slope at $x$ as $f'(x)$, and a flat point has slope 0. This is Rolle's theorem.`,
       r`A smooth $f$ has $f(1) = 5$ and $f(4) = 5$. What must there be between 1 and 4?`,
       r`A point where $f'(x) = 0$`,
       [[r`A point where $f(x) = 0$`, r`The curve can stay high all the way. It need not come down to 0.`], [r`A point where $f'(x) = 5$`, r`5 is a height, not a slope.`]],
@@ -63,11 +63,11 @@ export const TEACH: TeachSet = {
       r`Here $g = x^2 - 3$ and $k = 1$. Solve $2x + x^2 - 3 = 0$.`
     ),
     step(
-      r`A root that sits exactly on an end does not count, even if the slope is 0 there.`,
-      r`For $x^2(x - 2)^2$ on $[0, 2]$, $f' = 0$ at $0, 1, 2$. What is $c$?`,
-      r`1`,
-      [[r`0`, r`0 is an end. $c$ must be strictly inside.`], [r`2`, r`2 is an end. $c$ must be strictly inside.`]],
-      r`Which of the three is between the ends?`
+      r`For a product, use the product rule, then take out the common bracket. For $x(x - 3)^2$ the slope is $(x - 3)^2 + 2x(x - 3) = (x - 3)(3x - 3)$. It is 0 at 1 and 3. A root on an end does not count, so on $[0, 3]$, $c = 1$.`,
+      r`Rolle holds for $x(x - 6)^2$ on $[0, 6]$. What is $c$?`,
+      r`2`,
+      [[r`6`, r`The slope is 0 at 6, but 6 is an end. $c$ must be strictly inside.`], [r`3`, r`3 is the middle, but the slope there is not 0. Differentiate and solve.`]],
+      r`Write the slope as $(x - 6)^2 + 2x(x - 6)$ and take out $(x - 6)$.`
     )
   ),
 
@@ -109,19 +109,19 @@ export const TEACH: TeachSet = {
       r`Lagrange's theorem: for a smooth curve, some $c$ inside has a tangent parallel to the chord. So $f'(c) =$ chord slope.`,
       r`What is $c$ for $f(x) = x^2$ on $[1, 5]$?`,
       r`3`,
-      [[r`6`, r`6 is the chord slope. Now solve $2c = 6$.`], [r`12`, r`You doubled the slope. Solve $2c = 6$.`]],
+      [[r`6`, r`6 is the chord slope, not $c$. Put $f'(x) = 2x$ equal to it at $c$.`], [r`12`, r`You doubled the slope. It is $f'(c) = 2c$ that must equal the slope.`]],
       r`First find $\frac{25 - 1}{4}$, then put $f'(c)$ equal to it.`,
       { title: "Tangent parallel to the chord", points: { A: [0, 0], B: [4, 4] }, names: { A: "a", B: "b" }, items: [{ kind: "curve", f: "x^2/4", x: [0, 4] }, side("A", "B"), { kind: "segment", from: [0.8, -0.2], to: [3.2, 2.2], tone: "brand" }] }
     ),
     step(
-      r`With a square root, write $f'(c)$, put it equal to the chord slope, and square both sides.`,
-      r`$\frac{c}{\sqrt{c^2 - 9}} = 2$ with $c$ between 3 and 5. What is $c$?`,
+      r`With a square root the steps are the same. The slope of $\sqrt{x^2 - 9}$ is $\frac{x}{\sqrt{x^2 - 9}}$. Put it equal to the chord slope and square.`,
+      r`For $f(x) = \sqrt{x^2 - 9}$ on $[3, 5]$, what is $c$?`,
       r`$\sqrt{12}$`,
       [[r`$\sqrt{18}$`, r`When you square, the 2 becomes 4.`], [r`$\sqrt{3}$`, r`The 4 multiplies both $c^2$ and 9.`]],
-      r`Square: $c^2 = 4(c^2 - 9)$.`
+      r`First find the chord slope from $f(3)$ and $f(5)$. Then solve $f'(c) =$ that number.`
     ),
     step(
-      r`Turn it round: $f(b) - f(a) = f'(c)(b - a)$. If the slope is never more than $M$, the rise is at most $M(b - a)$.`,
+      r`Turn it round: $f(b) - f(a) = f'(c)(b - a)$. Here $c$ is some point inside. If the slope is never more than $M$, the rise is at most $M(b - a)$.`,
       r`$f(2) = 3$ and $f'(x) \le 4$. What is the greatest $f(6)$ can be?`,
       r`19`,
       [[r`16`, r`16 is only the rise. Add the starting value 3.`], [r`27`, r`The width is $6 - 2$, not 6.`]],
@@ -146,11 +146,11 @@ export const TEACH: TeachSet = {
       r`Put $x = 5$ into the slope and set it to 0.`
     ),
     step(
-      r`With two unknowns use both. For $x^3 + ax^2 + bx$ on $[0, 3]$ with $c = 1$: the ends give $3a + b = -9$, and $f'(1) = 0$ gives $2a + b = -3$.`,
-      r`What are $a$ and $b$?`,
-      r`$a = -6$, $b = 9$`,
-      [[r`$a = 9$, $b = -6$`, r`Put them into $3a + b$. You do not get $-9$.`], [r`$a = -6$, $b = -15$`, r`Check the sign of $-2a$ when $a$ is minus.`]],
-      r`Take the second equation away from the first.`
+      r`With two unknowns use both. For $x^3 + ax^2 + bx$ on $[0, 3]$ with $c = 1$: the ends give $3a + b = -9$, $f'(1) = 0$ gives $2a + b = -3$. So $a = -6$, $b = 9$.`,
+      r`Rolle holds for $x^3 + ax^2 + bx$ on $[-3, 0]$ with $c = -1$. What are $a$ and $b$?`,
+      r`$a = 6$, $b = 9$`,
+      [[r`$a = -6$, $b = 9$`, r`These belong to the example. Here they make $f(-3)$ equal to $-108$, not 0.`], [r`$a = 0$, $b = -9$`, r`These fit the two ends only. The slope at $-1$ is not 0.`]],
+      r`Write $f(-3) = f(0)$. Then put $x = -1$ into $3x^2 + 2ax + b$ and set it to 0.`
     ),
     step(
       r`"The tangent is parallel to the chord" is the same idea. Find the chord slope, then solve $f'(x) =$ that slope.`,

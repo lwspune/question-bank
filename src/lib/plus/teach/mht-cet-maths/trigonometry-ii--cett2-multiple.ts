@@ -15,7 +15,7 @@ export const TEACH: TeachSet = {
       r`Use $1 - 2\sin^2 A$.`
     ),
     step(
-      r`Also $\sin 2A = 2\sin A\cos A$. If only $\tan A$ is known, use $\sin 2A = \dfrac{2\tan A}{1 + \tan^2 A}$.`,
+      r`Also $\sin 2A = 2\sin A\cos A$. If only $\tan A$ is known, use $\sin 2A = \dfrac{2\tan A}{1 + \tan^2 A}$. For $\tan 2A$ the bottom takes a minus: $\dfrac{2\tan A}{1 - \tan^2 A}$.`,
       r`$\tan A = 2$. What is $\sin 2A$?`,
       r`$\dfrac{4}{5}$`,
       [[r`$-\dfrac{4}{3}$`, r`That has a minus in the bottom. That formula is for $\tan 2A$.`], [r`$4$`, r`You doubled the value of tan. The bottom is missing.`]],
@@ -29,11 +29,11 @@ export const TEACH: TeachSet = {
       r`$\dfrac{1 + \frac{7}{25}}{2}$, then take the root.`
     ),
     step(
-      r`The root has two signs. Halve the range of x to find where $\frac{x}{2}$ lies. If x is between $180^\circ$ and $270^\circ$, then $\frac{x}{2}$ is between $90^\circ$ and $135^\circ$.`,
+      r`A square root can be plus or minus. Between $90^\circ$ and $180^\circ$ cos is minus and sin is plus. Halve the range of x to find where $\frac{x}{2}$ lies. If x is between $270^\circ$ and $360^\circ$, then $\frac{x}{2}$ is between $135^\circ$ and $180^\circ$.`,
       r`$\cos x = -\frac{7}{25}$ and $180^\circ < x < 270^\circ$. What is $\cos\frac{x}{2}$?`,
       r`$-\dfrac{3}{5}$`,
       [[r`$\dfrac{3}{5}$`, r`Check which quadrant $\frac{x}{2}$ is in before you pick the sign.`], [r`$-\dfrac{4}{5}$`, r`You used 1 minus. That gives sin, not cos.`]],
-      r`$\cos^2\frac{x}{2} = \dfrac{1 - \frac{7}{25}}{2}$. Then choose the sign in the second quadrant.`
+      r`$\cos^2\frac{x}{2} = \dfrac{1 - \frac{7}{25}}{2}$. Then halve the range of x and choose the sign.`
     )
   ),
 
@@ -62,10 +62,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Two values to keep: $\sin 18^\circ = \dfrac{\sqrt{5} - 1}{4}$ and $\cos 36^\circ = \dfrac{\sqrt{5} + 1}{4}$. They differ by one sign.`,
-      r`What is $\cos 72^\circ$?`,
-      r`$\dfrac{\sqrt{5} - 1}{4}$`,
-      [[r`$\dfrac{\sqrt{5} + 1}{4}$`, r`That is $\cos 36^\circ$. $72^\circ$ is a different angle.`], [r`$\dfrac{1 - \sqrt{5}}{4}$`, r`That is minus. Cos of an acute angle is plus.`]],
-      r`$72^\circ$ and $18^\circ$ add to $90^\circ$.`
+      r`What is $\cos 36^\circ - \cos 72^\circ$?`,
+      r`$\dfrac{1}{2}$`,
+      [[r`$\dfrac{\sqrt{5}}{2}$`, r`You added the two values. The question takes one away.`], [r`$-\dfrac{1}{2}$`, r`You took the bigger value from the smaller one.`]],
+      r`First turn $\cos 72^\circ$ into a sine. The two angles must add to $90^\circ$.`
     )
   ),
 };

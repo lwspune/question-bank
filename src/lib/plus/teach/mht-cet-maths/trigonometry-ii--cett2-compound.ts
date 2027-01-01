@@ -40,7 +40,7 @@ export const TEACH: TeachSet = {
   "cett2-tan-sums": teaching(
     r`A fixed sum of angles: write the tan formula for it and clear the fraction.`,
     step(
-      r`For a sum of two angles, $\tan(A + B) = \dfrac{\tan A + \tan B}{1 - \tan A\tan B}$. Note the minus in the bottom.`,
+      r`For a sum of two angles, $\tan(A + B) = \dfrac{\tan A + \tan B}{1 - \tan A\tan B}$. Note the minus in the bottom. For $A - B$, both signs flip.`,
       r`$\tan A = 2$ and $\tan B = \frac{1}{3}$. What is $\tan(A + B)$?`,
       r`7`,
       [[r`$\frac{7}{5}$`, r`The bottom takes a minus: 1 take away the product.`], [r`$\frac{7}{3}$`, r`You found only the top. Divide by the bottom too.`]],
@@ -54,14 +54,14 @@ export const TEACH: TeachSet = {
       r`$\frac{1}{3} + t = 1 - \frac{t}{3}$.`
     ),
     step(
-      r`Now $(1 + \tan A)(1 + \tan B)$ opens to $1 + \tan A + \tan B + \tan A\tan B$. The fraction rule tells what the last three add up to.`,
+      r`Now $(1 + \tan A)(1 + \tan B)$ opens to $1 + \tan A + \tan B + \tan A\tan B$. Tan repeats every $180^\circ$, so $\tan(180^\circ + x) = \tan x$. The fraction rule tells what the last three add up to.`,
       r`$A + B = 225^\circ$. What is $(1 + \tan A)(1 + \tan B)$?`,
       r`2`,
       [[r`0`, r`$\tan 225^\circ$ is plus 1, not minus 1.`], [r`1`, r`Do not lose the first 1 from the opened bracket.`]],
       r`$\tan 225^\circ = \tan 45^\circ$. So the same rule works.`
     ),
     step(
-      r`Since $3A = 2A + A$, put these in the formula and clear the fraction. You get $\tan 3A - \tan 2A - \tan A = \tan A\tan 2A\tan 3A$. It works for any two angles and their sum.`,
+      r`Since $3A = 2A + A$, write $\tan 3A$ with the sum formula, using $2A$ and $A$. Clear the fraction and you get $\tan 3A - \tan 2A - \tan A = \tan A\tan 2A\tan 3A$. It works for any two angles and their sum.`,
       r`Since $70^\circ = 50^\circ + 20^\circ$, what is $\tan 70^\circ - \tan 50^\circ - \tan 20^\circ$?`,
       r`$\tan 20^\circ\tan 50^\circ\tan 70^\circ$`,
       [[r`$-\tan 20^\circ\tan 50^\circ\tan 70^\circ$`, r`The sign is lost. Move the terms across one at a time.`], [r`0`, r`Tan of a sum is not the sum of tans.`]],

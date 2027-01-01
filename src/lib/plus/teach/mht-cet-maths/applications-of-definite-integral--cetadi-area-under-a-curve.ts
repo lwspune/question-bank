@@ -32,7 +32,7 @@ export const TEACH: TeachSet = {
       r`Now integrate between those two points, and put the upper limit minus the lower.`,
       r`What is the area under $y = 2x - x^2$ from 0 to 2?`,
       r`$\frac{4}{3}$`,
-      [[r`4`, r`That is only the $x^2$ part. Take away $\frac{8}{3}$.`], [r`$\frac{8}{3}$`, r`That is the part to take away from 4.`]],
+      [[r`4`, r`That is only the $2x$ part. The $-x^2$ part must be taken away.`], [r`$\frac{8}{3}$`, r`That is only the $x^2$ part. It is taken away from the $2x$ part.`]],
       r`Put 2 into $x^2 - \dfrac{x^3}{3}$.`
     ),
     step(
@@ -69,11 +69,11 @@ export const TEACH: TeachSet = {
       r`One triangle is from 0 to 1, the other from 1 to 3.`
     ),
     step(
-      r`For any curve: find the roots inside the limits, integrate between them, and add the sizes of the pieces.`,
-      r`Two pieces come out as $\frac{5}{12}$ and $-\frac{8}{3}$. What is the area?`,
-      r`$\frac{37}{12}$`,
-      [[r`$-\frac{9}{4}$`, r`You added them with signs. Make each plus first.`], [r`$\frac{9}{4}$`, r`Dropping the sign at the end is not enough. Make each piece plus, then add.`]],
-      r`Add $\frac{5}{12}$ and $\frac{32}{12}$.`
+      r`For any curve: find where it meets the axis inside the limits. Cut there, integrate each piece, and add the sizes.`,
+      r`What is the area between $y = x^2 - 1$ and the $x$ axis, from 0 to 2?`,
+      r`2`,
+      [[r`$\frac{2}{3}$`, r`That is one integral, where the part below cancels. Split it.`], [r`$\frac{4}{3}$`, r`That is only the piece above the axis. There is a piece below too.`]],
+      r`The curve meets the axis at $x = 1$. Find each piece on its own.`
     )
   ),
 
@@ -105,8 +105,8 @@ export const TEACH: TeachSet = {
       r`$y^2 = 4ax$ has a half above and a half below the $x$ axis. Between two upright lines, each strip is $2y$ tall.`,
       r`Area between $y^2 = 4x$ and the line $x = 1$?`,
       r`$\frac{8}{3}$`,
-      [[r`$\frac{4}{3}$`, r`That is the top half only. Double it.`], [r`4`, r`That is a rectangle. The curve cuts off part of it.`]],
-      r`Find $2\int_0^1 2\sqrt{x}\,dx$.`
+      [[r`$\frac{4}{3}$`, r`That is the top half only. There is a half below too.`], [r`4`, r`That is a rectangle. The curve cuts off part of it.`]],
+      r`Each strip runs from $-2\sqrt{x}$ up to $2\sqrt{x}$.`
     )
   ),
 
@@ -123,7 +123,7 @@ export const TEACH: TeachSet = {
       r`A given area is another equation. Integrate with the letters kept, then put it equal to the area.`,
       r`Area under $y = kx^2$ from 0 to 3 is 18. What is $k$?`,
       r`2`,
-      [[r`$\frac{2}{3}$`, r`$\int x^2\,dx$ is $\dfrac{x^3}{3}$, which gives $9k$.`], [r`9`, r`9 is the number with $k$. Divide 18 by it.`]],
+      [[r`$\frac{2}{3}$`, r`$\int x^2\,dx$ is $\dfrac{x^3}{3}$, which gives $9k$.`], [r`9`, r`9 is what multiplies $k$. You still have to find $k$.`]],
       r`$k \times \dfrac{3^3}{3} = 18$.`
     ),
     step(
@@ -143,14 +143,14 @@ export const TEACH: TeachSet = {
   ),
 
   "cetadi-halving-an-area-and-accumulated-change": teaching(
-    r`Halving: $\int_0^\alpha = $ half the total. A rate: integral is the change, then add the old value.`,
+    r`Half: area up to $\alpha$ is half the total. Rate: its integral is the change, then add the old value.`,
     step(
       r`A line $x = \alpha$ cuts an area into two equal parts. Find the whole area first. Then the area up to $\alpha$ is half of it.`,
       r`$y = 2x$ from 0 to 4. At which $\alpha$ is the area halved?`,
       r`$\sqrt{8}$`,
-      [[r`2`, r`Half the width is not half the area. The region is taller on the right.`], [r`8`, r`8 is half the area. Now solve $\alpha^2 = 8$.`]],
+      [[r`2`, r`Half the width is not half the area. The region is taller on the right.`], [r`8`, r`8 is half the area, not $\alpha$. Find where the area so far is 8.`]],
       r`The whole area is 16. Up to $\alpha$ it is $\alpha^2$.`,
-      { title: "The area to be cut in half", axes: { ticks: false }, items: [under((x) => (x * x) / 4, 0, 4), { kind: "curve", f: "x^2/4", x: [0, 4.4] }, { kind: "segment", from: [4, 0], to: [4, 4] }] }
+      { title: "The area to be cut in half", axes: { ticks: false }, items: [under((x) => 2 * x, 0, 4), { kind: "curve", f: "2*x", x: [0, 4.4], label: "y = 2x" }, { kind: "segment", from: [4, 0], to: [4, 8] }] }
     ),
     step(
       r`For curves the steps are the same, and $\alpha$ often comes as a cube root.`,

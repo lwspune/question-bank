@@ -25,16 +25,16 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Swapping the limits changes the sign. And you may cut an integral at any point: from 0 to 5 is 0 to 2, plus 2 to 5.`,
-      r`$\int_0^5 f = 8$ and $\int_0^2 f = 3$. What is $\int_5^2 f$?`,
+      r`$\int_0^5 f(x)\,dx = 8$ and $\int_0^2 f(x)\,dx = 3$. What is $\int_5^2 f(x)\,dx$?`,
       r`$-5$`,
       [[r`5`, r`The limits go from 5 back to 2, so the sign flips.`], [r`$-11$`, r`Take the 0 to 2 part away from the whole.`]],
       r`First find $\int_2^5 f$, then turn it round.`
     ),
     step(
-      r`If $x$ is a limit, differentiate both sides. $\int_0^x f(t)\,dt$ gives $f(x)$. With $x$ at the bottom, $\int_x^0 t f(t)\,dt$ gives $-x f(x)$.`,
+      r`If $x$ is a limit, differentiate both sides. Differentiating $\int_0^x f(t)\,dt$ gives $f(x)$. With $x$ at the bottom, $\int_x^0 t f(t)\,dt$ gives $-x f(x)$.`,
       r`$\int_0^x f(t)\,dt = 3x + \int_x^0 t f(t)\,dt$. What is $f(1)$?`,
       r`$\frac{3}{2}$`,
-      [[r`3`, r`The second integral also has a derivative.`], [r`$-\frac{3}{2}$`, r`You get $f + xf = 3$ with a plus. Check the signs.`]],
+      [[r`3`, r`The second integral also has a derivative.`], [r`$-\frac{3}{2}$`, r`Check the sign when you move $x f(x)$ to the left side.`]],
       r`Differentiate: $f(x) = 3 - x f(x)$.`
     )
   ),
@@ -52,7 +52,7 @@ export const TEACH: TeachSet = {
       r`Also learn $\int \frac{dx}{x^2 + a^2} = \frac{1}{a}\tan^{-1}\frac{x}{a}$.`,
       r`What is $\int_0^2 \frac{dx}{x^2 + 4}$?`,
       r`$\frac{\pi}{8}$`,
-      [[r`$\frac{\pi}{4}$`, r`Do not drop the $\frac{1}{a}$ in front.`], [r`$\frac{\pi}{16}$`, r`Here $a$ is 2, not 4.`]],
+      [[r`$\frac{\pi}{4}$`, r`Do not drop the $\frac{1}{a}$ in front.`], [r`$\frac{\pi}{16}$`, r`The number in front is $\frac{1}{a}$, and $a$ is 2, not 4.`]],
       r`$a = 2$, and $\tan^{-1} 1 = \frac{\pi}{4}$.`
     ),
     step(
@@ -88,7 +88,7 @@ export const TEACH: TeachSet = {
       r`Find $t$ at $x = 1$ and at $x = e$, then integrate $t^{-2}$.`
     ),
     step(
-      r`For $\sqrt{1 - x^2}$ put $x = \sin\theta$. The root becomes $\cos\theta$, and the limits become angles.`,
+      r`For $\sqrt{1 - x^2}$ put $x = \sin\theta$. The root becomes $\cos\theta$, $dx$ becomes $\cos\theta\,d\theta$, and the limits become angles.`,
       r`With $x = \sin\theta$, what do the limits 0 to $\frac{1}{2}$ become?`,
       r`0 to $\frac{\pi}{6}$`,
       [[r`0 to $\frac{\pi}{3}$`, r`$\sin\frac{\pi}{3}$ is $\frac{\sqrt{3}}{2}$.`], [r`0 to $\frac{1}{2}$`, r`Those are still $x$ values. Find the angle.`]],
@@ -96,11 +96,11 @@ export const TEACH: TeachSet = {
       draw("x = sin θ in a right triangle", { O: [0, 0], A: [4, 0], B: [4, 3] }, [side("O", "A", "√(1 − x²)", false), side("A", "B", "x", false), side("O", "B", "1", false), angle("A", "O", "B"), angle("O", "A", "B", "θ")])
     ),
     step(
-      r`For $\sqrt{\frac{a - x}{a + x}}$, multiply top and bottom inside the root by $a - x$. Then split into two easy parts.`,
-      r`What does $\sqrt{\frac{4 - x}{4 + x}}$ become?`,
-      r`$\frac{4 - x}{\sqrt{16 - x^2}}$`,
-      [[r`$\frac{4 - x}{\sqrt{16 + x^2}}$`, r`$(4 + x)(4 - x)$ has a minus.`], [r`$\frac{4 - x}{4 + x}$`, r`The square root has not gone from the bottom.`]],
-      r`The top becomes $(4 - x)^2$ and the bottom $16 - x^2$.`
+      r`For $\sqrt{\frac{a - x}{a + x}}$, multiply inside the root by $a - x$, top and bottom. You get $\frac{a - x}{\sqrt{a^2 - x^2}}$. Split it at the minus. The two parts integrate to $a\sin^{-1}\frac{x}{a} + \sqrt{a^2 - x^2}$.`,
+      r`What is $\int_0^2 \sqrt{\frac{2 - x}{2 + x}}\,dx$?`,
+      r`$\pi - 2$`,
+      [[r`$\pi + 2$`, r`The root is 0 at the top limit and 2 at the bottom. Check that sign.`], [r`$\pi$`, r`That is only the $\sin^{-1}$ part. The root part counts too.`]],
+      r`Put $a = 2$ and find $2\sin^{-1}\frac{x}{2} + \sqrt{4 - x^2}$ at 2 and at 0.`
     )
   ),
 
@@ -131,7 +131,7 @@ export const TEACH: TeachSet = {
       r`Some questions link two integrals. With $I_n = \int_1^e (\log x)^n dx$, by parts gives $I_n = e - n I_{n-1}$.`,
       r`$I_m + m I_8 = e$. What is $m$?`,
       r`9`,
-      [[r`8`, r`In the rule, the first index is one more than the second.`], [r`7`, r`The index goes up by one from $I_{n-1}$ to $I_n$, not down.`]],
+      [[r`8`, r`You used the same number as $I_8$. The two indexes in the rule differ.`], [r`7`, r`The index goes up by one from $I_{n-1}$ to $I_n$, not down.`]],
       r`Compare with $I_n + n I_{n-1} = e$.`
     )
   ),
@@ -156,14 +156,14 @@ export const TEACH: TeachSet = {
       r`So with $I_n = \int_0^{\pi/4} \tan^n x\,dx$, $I_n + I_{n-2} = \frac{1}{n - 1}$, where $n$ is the bigger index.`,
       r`What is $I_9 + I_7$?`,
       r`$\frac{1}{8}$`,
-      [[r`$\frac{1}{10}$`, r`Take 1 from the bigger index, do not add it.`], [r`$\frac{1}{9}$`, r`The bottom is one less than 9.`]],
+      [[r`$\frac{1}{10}$`, r`Take 1 from the bigger index, do not add it.`], [r`$\frac{1}{9}$`, r`You used 9 itself. The rule has $n - 1$ at the bottom.`]],
       r`The bigger index is 9.`
     ),
     step(
       r`For one $I_n$ alone, step down. $I_0 = \int_0^{\pi/4} 1\,dx = \frac{\pi}{4}$.`,
       r`What is $I_2$?`,
       r`$1 - \frac{\pi}{4}$`,
-      [[r`$1 + \frac{\pi}{4}$`, r`$I_2 + I_0 = 1$, so take $I_0$ away.`], [r`$\frac{1}{3}$`, r`The rule links $I_2$ with $I_0$, so find $I_0$ and take it away.`]],
+      [[r`$1 + \frac{\pi}{4}$`, r`$I_0$ sits beside $I_2$ in the rule. Check the sign when you move it.`], [r`$\frac{1}{3}$`, r`The rule links $I_2$ with $I_0$, so find $I_0$ and take it away.`]],
       r`$I_2 + I_0 = \frac{1}{2 - 1}$.`
     )
   ),

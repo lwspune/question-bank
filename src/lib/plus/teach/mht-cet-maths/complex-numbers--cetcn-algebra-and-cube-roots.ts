@@ -9,17 +9,17 @@ export const TEACH: TeachSet = {
   "cetcn-powers-of-i-and-standard-form": teaching(
     r`Powers of $i$ repeat every 4: $i, -1, -i, 1$. Keep the parts with $i$ and without $i$ apart.`,
     step(
-      r`$i$ is the number whose square is $-1$. Multiply by $i$ again and again: $i$, then $i^2 = -1$, then the next ones follow from that.`,
+      r`$i$ is the number whose square is $-1$, so $i = \sqrt{-1}$ and $\sqrt{-3} = i\sqrt{3}$. Multiply by $i$ again and again: $i$, then $i^2 = -1$, then the next ones follow from that.`,
       r`What is $i^3$?`,
       r`$-i$`,
       [[r`$i$`, r`$i^3 = i^2 \times i$, and $i^2$ has a minus.`], [r`$1$`, r`That is $i^4$. Here there are only three of them.`]],
       r`Write $i^3$ as $i^2 \times i$.`
     ),
     step(
-      r`Since $i^4 = 1$, every group of four drops out. So only the remainder after dividing the power by 4 matters: $i^{22} = i^2 = -1$.`,
+      r`$i^4 = (i^2)^2 = 1$, so every group of four drops out. Only the remainder after dividing the power by 4 matters: $i^{22} = i^2 = -1$. Remainder 0 gives 1.`,
       r`What is $i^{35}$?`,
       r`$-i$`,
-      [[r`$i$`, r`35 leaves remainder 3, not 1.`], [r`$-1$`, r`Divide 35 by 4, not by 3 or by 11. Find what is left over.`]],
+      [[r`$i$`, r`35 leaves remainder 3, not 1.`], [r`$-1$`, r`That needs remainder 2. Divide 35 by 4 again.`]],
       r`$35 = 32 + 3$.`
     ),
     step(
@@ -30,11 +30,11 @@ export const TEACH: TeachSet = {
       r`The four products are $2$, $3i$, $2i$ and $3i^2$.`
     ),
     step(
-      r`One product saves a lot of time in big powers: $(1 + i)^2 = 1 + 2i + i^2 = 2i$.`,
-      r`What is $(1 + i)^4$?`,
-      r`$-4$`,
-      [[r`$4$`, r`$(2i)^2$ has $i^2$ in it, and that is minus.`], [r`$2$`, r`Do not raise 1 and $i$ one at a time. Square $2i$.`]],
-      r`$(1 + i)^4 = (2i)^2$.`
+      r`One product saves a lot of time in big powers: $(1 + i)^2 = 1 + 2i + i^2 = 2i$. In the same way, $(1 - i)^2 = -2i$.`,
+      r`What is $(1 - i)^6$?`,
+      r`$8i$`,
+      [[r`$-8i$`, r`$(-2)^3 = -8$ and $i^3 = -i$. The two minus signs make a plus.`], [r`$-8$`, r`$i^3$ is not 1. It is $-i$, so an $i$ stays.`]],
+      r`Six is three twos: $(1 - i)^6 = (-2i)^3$.`
     )
   ),
 
@@ -51,7 +51,7 @@ export const TEACH: TeachSet = {
       r`A fraction with $i$ at the bottom is cleared this way. Multiply top and bottom by the conjugate of the bottom.`,
       r`What is $\dfrac{1}{1 + i}$?`,
       r`$\dfrac{1 - i}{2}$`,
-      [[r`$1 - i$`, r`You multiplied the top. The bottom also changes, to $1^2 + 1^2$.`], [r`$\dfrac{1 + i}{2}$`, r`The top is multiplied by $1 - i$ too.`]],
+      [[r`$1 - i$`, r`You multiplied only the top. The bottom is multiplied too, and it is not 1.`], [r`$\dfrac{1 + i}{2}$`, r`The top is multiplied by $1 - i$ too.`]],
       r`Multiply top and bottom by $1 - i$.`
     ),
     step(
@@ -76,7 +76,7 @@ export const TEACH: TeachSet = {
       r`A purely imaginary number has no plain part, like $5i$. A purely real number has no $i$ part, like 7.`,
       r`$(m - 2) + 5i$ is purely imaginary. What is $m$?`,
       r`2`,
-      [[r`$-2$`, r`Then the plain part is $-4$, and that does not vanish.`], [r`0`, r`Then the plain part is $-2$. It is the whole bracket that must be 0.`]],
+      [[r`$-2$`, r`Then the plain part is $-4$, not 0.`], [r`0`, r`Then the plain part is $-2$. It is the whole bracket that must be 0.`]],
       r`Which part must be zero here?`
     ),
     step(
@@ -87,14 +87,14 @@ export const TEACH: TeachSet = {
       r`Put the part without $i$ equal to 0.`
     ),
     step(
-      r`For purely real, put the $i$ part equal to 0.`,
-      r`$\dfrac{(a - 3) + (a + 3)i}{2}$ is purely real. What is $a$?`,
-      r`$-3$`,
-      [[r`3`, r`That removes the plain part and leaves $i$.`], [r`0`, r`Then the $i$ part is 3, not 0.`]],
-      r`The $i$ part is the bracket beside $i$.`
+      r`With $\sin\theta$ inside, do the same. Clear the bottom with its conjugate. The bottom turns plain, so only the two parts of the new top matter.`,
+      r`For $\dfrac{3 + 2i\sin\theta}{1 - 2i\sin\theta}$, what is the part without $i$ in the new top?`,
+      r`$3 - 4\sin^2\theta$`,
+      [[r`$3 + 4\sin^2\theta$`, r`The last product has $i^2$ in it, and that is minus 1.`], [r`$8\sin\theta$`, r`That is the number beside $i$.`]],
+      r`Multiply $(3 + 2i\sin\theta)(1 + 2i\sin\theta)$. Keep the terms with no $i$.`
     ),
     step(
-      r`With $\sin\theta$ inside, you may reach $\sin^2\theta = \sin^2\alpha$. Then $\theta = n\pi \pm \alpha$.`,
+      r`For purely imaginary, put that part, $3 - 4\sin^2\theta$, equal to 0. This gives $\sin^2\theta$ as a number. If $\alpha$ is an angle with that same $\sin^2$, then $\theta = n\pi \pm \alpha$, where $n$ is any integer.`,
       r`What does $\sin^2\theta = \dfrac{1}{4}$ give?`,
       r`$n\pi \pm \dfrac{\pi}{6}$`,
       [[r`$n\pi \pm \dfrac{\pi}{3}$`, r`$\sin\frac{\pi}{3}$ squared is $\frac{3}{4}$.`], [r`$2n\pi \pm \dfrac{\pi}{6}$`, r`This misses angles like $\frac{5\pi}{6}$, which also work.`]],
@@ -113,10 +113,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`When $z$ is in a fraction, cross-multiply and bring every $z$ to one side. $\dfrac{z - 2}{z + 2} = i$ gives $z(1 - i) = 2 + 2i$.`,
-      r`What does $\dfrac{z - 1}{z + 1} = i$ give?`,
-      r`$z(1 - i) = 1 + i$`,
-      [[r`$z(1 + i) = 1 + i$`, r`$iz$ changes sign when it moves to the left.`], [r`$z(1 - i) = -1 + i$`, r`The $-1$ becomes plus 1 when it moves to the right.`]],
-      r`Start with $z - 1 = iz + i$.`
+      r`What does $\dfrac{z - 1}{z + 3} = i$ give?`,
+      r`$z(1 - i) = 1 + 3i$`,
+      [[r`$z(1 + i) = 1 + 3i$`, r`$iz$ changes sign when it moves to the left.`], [r`$z(1 - i) = -1 + 3i$`, r`The $-1$ becomes plus 1 when it moves to the right.`]],
+      r`Start with $z - 1 = i(z + 3)$.`
     ),
     step(
       r`Then divide, and clear $i$ from the bottom with the conjugate.`,
@@ -159,7 +159,7 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Sometimes $x$ is hidden in a fraction. First write it as $a + ib$ using the conjugate, then do the same work.`,
-      r`If $x = \dfrac{25}{3 - 4i}$, what is $x$?`,
+      r`Write $x = \dfrac{25}{3 - 4i}$ in the form $a + ib$.`,
       r`$3 + 4i$`,
       [[r`$3 - 4i$`, r`Multiply top and bottom by $3 + 4i$, and keep it on top.`], [r`$75 + 100i$`, r`The bottom becomes 25. Divide by it.`]],
       r`Multiply top and bottom by $3 + 4i$.`
@@ -169,7 +169,7 @@ export const TEACH: TeachSet = {
   "cetcn-cube-roots-of-unity": teaching(
     r`$\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$. Cut powers by 3, then replace sums.`,
     step(
-      r`$x^3 = 1$ has three answers: 1, $\omega$ and $\omega^2$. Since $\omega^3 = 1$, drop groups of three from a power: $\omega^8 = \omega^2$.`,
+      r`$x^3 = 1$ has three answers: 1, and two with $i$ in them, called $\omega$ and $\omega^2$. Since $\omega^3 = 1$, drop groups of three from a power: $\omega^8 = \omega^2$.`,
       r`What is $\omega^{100}$?`,
       r`$\omega$`,
       [[r`$\omega^2$`, r`100 leaves remainder 1 when divided by 3.`], [r`$1$`, r`100 is not a multiple of 3.`]],
@@ -177,18 +177,18 @@ export const TEACH: TeachSet = {
       draw("The three cube roots of 1", { O: [0, 0], A: [1, 0], B: [-0.5, 0.866], C: [-0.5, -0.866] }, [{ kind: "circle", center: "O", r: 1 }], { O: "", A: "1", B: "ω", C: "ω²" })
     ),
     step(
-      r`The three roots add to zero: $1 + \omega + \omega^2 = 0$. So any two of them together equal minus the third.`,
+      r`The three roots add to zero: $1 + \omega + \omega^2 = 0$. So any two of them together equal minus the third. Also $\omega \times \omega^2 = 1$, so $\dfrac{1}{\omega} = \omega^2$.`,
       r`What is $1 + \omega^2$?`,
       r`$-\omega$`,
-      [[r`$\omega$`, r`Move $\omega$ to the other side and watch its sign.`], [r`$-\omega^2$`, r`That is $1 + \omega$. The missing one here is $\omega$.`]],
+      [[r`$\omega$`, r`Move $\omega$ to the other side and watch its sign.`], [r`$-\omega^2$`, r`That is the value of $1 + \omega$, not of $1 + \omega^2$.`]],
       r`Take $\omega$ away from both sides of $1 + \omega + \omega^2 = 0$.`
     ),
     step(
-      r`In a long bracket, first replace the two terms with the same sign. Then power it.`,
-      r`What is $1 - \omega + \omega^2$?`,
-      r`$-2\omega$`,
-      [[r`$0$`, r`The sum is zero only when all three are plus. Here $\omega$ has a minus.`], [r`$-2\omega^2$`, r`Group $1 + \omega^2$, not $1 + \omega$.`]],
-      r`$1 + \omega^2 = -\omega$. Then take away one more $\omega$.`
+      r`In a long bracket, first replace the two terms that have the same sign. Then raise what is left to the power.`,
+      r`What is $(1 - \omega + \omega^2)^3$?`,
+      r`$-8$`,
+      [[r`$0$`, r`The sum is zero only when all three are plus. Here $\omega$ has a minus.`], [r`$8$`, r`An odd power keeps the minus sign.`]],
+      r`First put $-\omega$ in place of $1 + \omega^2$. Then cube what you get.`
     ),
     step(
       r`The roots of $x^2 + x + 1 = 0$ are $\omega, \omega^2$. The roots of $x^2 - x + 1 = 0$ are $-\omega, -\omega^2$, with a minus.`,

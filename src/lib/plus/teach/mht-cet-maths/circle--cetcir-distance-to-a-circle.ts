@@ -24,7 +24,7 @@ export const TEACH: TeachSet = {
       r`$P$ is inside. One way it is a short step out, the other way it crosses the centre.`
     ),
     step(
-      r`For a line and a circle, use $p$, the distance from the centre to the line. The farthest point of the circle is $p + r$ away.`,
+      r`For a line and a circle, use $p$, the distance from the centre to the line. For centre $(0, 0)$ and line $ax + by = c$, $p = \dfrac{|c|}{\sqrt{a^2 + b^2}}$. If the line misses the circle, the nearest point is $p - r$ away and the farthest is $p + r$.`,
       r`Circle $x^2 + y^2 = 4$, line $3x + 4y = 25$. What is the greatest distance from the circle to the line?`,
       r`$7$`,
       [[r`$3$`, r`That is the least distance.`], [r`$27$`, r`Divide 25 by $\sqrt{9 + 16}$ to get $p$.`]],
@@ -42,7 +42,7 @@ export const TEACH: TeachSet = {
   "cetcir-line-cutting-the-circle": teaching(
     r`$p < r$ cuts, $p = r$ touches, $p > r$ misses. The chord is $2\sqrt{r^2 - p^2}$.`,
     step(
-      r`Take $p$, the distance from the centre to the line. If $p$ is less than $r$, the line cuts twice. If $p = r$ it touches, and if $p$ is more it misses.`,
+      r`Take $p$, the distance from the centre to the line. If $p$ is less than $r$, the line cuts twice. If $p = r$ it touches, and if $p$ is more it misses. From $(0, 0)$ to $ax + by = c$, $p = \dfrac{|c|}{\sqrt{a^2 + b^2}}$.`,
       r`How do $x^2 + y^2 = 9$ and $3x + 4y = 20$ meet?`,
       r`They do not meet`,
       [[r`At two points`, r`That needs $p$ less than 3. Find $p$.`], [r`At one point`, r`That needs $p$ equal to 3. Find $p$.`]],
@@ -90,7 +90,7 @@ export const TEACH: TeachSet = {
       r`$\cos\frac{\theta}{2} = \frac{2}{4}$.`
     ),
     step(
-      r`In an equilateral triangle, the centre of the circle through the corners also cuts each median as $2 : 1$. So $R$ is two thirds of the median.`,
+      r`In an equilateral triangle, the centre of the circle through the corners also cuts each median as $2 : 1$. A median joins a corner to the middle of the other side. So $R$ is two thirds of it.`,
       r`An equilateral triangle has corner $(3, 4)$, and its circle has centre $(0, 0)$. How long is the median from that corner?`,
       r`$\frac{15}{2}$`,
       [[r`$5$`, r`5 is $R$. The median goes on past the centre.`], [r`$\frac{10}{3}$`, r`The median is longer than $R$. Divide by $\frac{2}{3}$.`]],

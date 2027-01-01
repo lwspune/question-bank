@@ -27,21 +27,21 @@ export const TEACH: TeachSet = {
       r`What is the area between $y = x$ and $y = x^2$?`,
       r`$\frac{1}{6}$`,
       [[r`$-\frac{1}{6}$`, r`You took the lower curve first. At $x = \frac{1}{2}$, see which is higher.`], [r`$\frac{5}{6}$`, r`You added the two integrals. Take one from the other.`]],
-      r`They meet at 0 and 1. The line is on top, so integrate $x - x^2$.`
+      r`They meet at 0 and 1. Try $x = \frac{1}{2}$ to see which is on top.`
     ),
     step(
       r`Sometimes a line like $x = 2$ closes the region. Then that line gives one limit, and the crossing gives the other.`,
       r`What is the area between $y = 3x$, $y = x$ and $x = 2$?`,
       r`4`,
       [[r`6`, r`That is all the area under $y = 3x$. Take away the part under $y = x$.`], [r`8`, r`You added the two lines. The strip is the gap between them.`]],
-      r`The lines meet at $x = 0$. Integrate $3x - x$ up to 2.`
+      r`The lines meet at $x = 0$. Between 0 and 2, see which line is on top.`
     )
   ),
 
   "cetadi-two-parabolas-and-symmetric-regions": teaching(
-    r`$y^2 = 4ax$ and $x^2 = 4ay$ hold $\frac{16a^2}{3}$. Double a half only if both halves are there.`,
+    r`$y^2 = 4ax$ and $x^2 = 4ay$ hold an area of $\frac{16a^2}{3}$. Double a half only if both halves are there.`,
     step(
-      r`$y^2 = 4x$ opens to the right and $x^2 = 4y$ opens up. They meet at $(0, 0)$ and $(4, 4)$, and hold a leaf shape between them. In the same way, $4a$ gives the point $(4a, 4a)$.`,
+      r`$y^2 = 4x$ opens to the right and $x^2 = 4y$ opens up. They meet at $(0, 0)$ and $(4, 4)$, with a leaf shape between. In $y^2 = 4ax$ and $x^2 = 4ay$, they meet at $(4a, 4a)$.`,
       r`Apart from $(0, 0)$, where do $y^2 = 8x$ and $x^2 = 8y$ meet?`,
       r`$(8, 8)$`,
       [[r`$(2, 2)$`, r`2 is $a$. The crossing is at $4a$.`], [r`$(32, 32)$`, r`8 is already $4a$. Do not multiply it by 4 again.`]],
@@ -56,11 +56,11 @@ export const TEACH: TeachSet = {
       r`$4a = 8$, so $a = 2$.`
     ),
     step(
-      r`Some regions are the same on both sides of the $y$ axis. Between $y = |x|$ and $y = x^2$, find the right side, then double it.`,
+      r`Some regions are the same on both sides of the $y$ axis. For $y = |x|$ and $y = x^2$, find the right side, where $|x| = x$. Then double it.`,
       r`What is the whole area between $y = |x|$ and $y = \frac{x^2}{2}$?`,
       r`$\frac{4}{3}$`,
       [[r`$\frac{2}{3}$`, r`That is only the right side. There is one on the left too.`], [r`4`, r`You found only the area under the line. Take away the part under the curve.`]],
-      r`On the right they meet at $x = 2$. Integrate $x - \frac{x^2}{2}$, then double.`,
+      r`On the right, solve $x = \frac{x^2}{2}$ to get the limit. Remember the left side too.`,
       { title: "The same shape on both sides", axes: true, x: [-1.6, 1.6], y: [-0.4, 1.6], items: [{ kind: "curve", f: "x^2", x: [-1.25, 1.25], label: "y = x²" }, { kind: "segment", from: [0, 0], to: [1.4, 1.4] }, { kind: "segment", from: [0, 0], to: [-1.4, 1.4] }] }
     ),
     step(
@@ -97,11 +97,11 @@ export const TEACH: TeachSet = {
       r`First add 6 to both sides.`
     ),
     step(
-      r`Now integrate: $\int (\text{right} - \text{left})\,dy$. One integral covers the whole region.`,
-      r`What is the area between $x = y^2$ and the line $x = 1$?`,
-      r`$\frac{4}{3}$`,
-      [[r`$\frac{2}{3}$`, r`That is only the top half. $y$ runs from $-1$ to 1.`], [r`$-\frac{4}{3}$`, r`You took left minus right. The line is on the right.`]],
-      r`Integrate $1 - y^2$ from $-1$ to 1.`
+      r`Now integrate $\int (\text{right} - \text{left})\,dy$ from the lower $y$ to the upper $y$. One integral covers the whole region.`,
+      r`What is the area between $x = y^2$ and the line $x = y + 2$?`,
+      r`$\frac{9}{2}$`,
+      [[r`$\frac{15}{2}$`, r`You integrated only $y + 2$. Take away the $y^2$ part.`], [r`$\frac{10}{3}$`, r`That is the value at the top limit only. Take away the value at the bottom one.`]],
+      r`They meet at $y = -1$ and $y = 2$. The line is the right end.`
     )
   ),
 
@@ -115,7 +115,7 @@ export const TEACH: TeachSet = {
       r`Write it with $y$ alone on the left.`
     ),
     step(
-      r`Two inequalities may both say "below". A point must obey both, so the ceiling is the lower of the two curves.`,
+      r`Two inequalities may both say "below". A point must obey both, so the ceiling, the top edge, is the lower of the two curves.`,
       r`$y \le 1 + \sqrt{x}$ and $y \le 3 - x$. How high is the ceiling at $x = 0$?`,
       r`1`,
       [[r`3`, r`A height of 3 breaks the first rule. Take the lower one.`], [r`4`, r`Do not add them. Each is a limit on its own.`]],
@@ -127,14 +127,14 @@ export const TEACH: TeachSet = {
       r`$x = 1$`,
       [[r`$x = 2$`, r`There the line meets the $x$ axis. Put the two curves equal.`], [r`$x = -2$`, r`That is the other root. Here $x$ is 0 or more.`]],
       r`Solve $x^2 + x - 2 = 0$.`,
-      { title: "The top changes curve", axes: true, x: [-0.5, 2.5], y: [-0.5, 2.5], items: [{ kind: "curve", f: "x^2", x: [0, 1.5], label: "y = x²" }, { kind: "line", through: [[0, 2], [2, 0]], label: "y = 2 - x" }] }
+      { title: "The top changes curve", axes: { ticks: false }, x: [-0.5, 2.5], y: [-0.5, 2.5], items: [{ kind: "curve", f: "x^2", x: [0, 1.5], label: "y = x²" }, { kind: "line", through: [[0, 2], [2, 0]], label: "y = 2 - x" }] }
     ),
     step(
-      r`Use one integral for each part, with its own ceiling. Then add them. Here the floor is the $x$ axis.`,
-      r`Area for $x \ge 0$, $y \ge 0$, $y \le \sqrt{x}$ and $y \le 2 - x$?`,
+      r`Use one integral for each part: ceiling minus floor. Then add. The floor is the bottom edge, and it is not always the $x$ axis.`,
+      r`Area for $x \ge 0$, $y \ge 1$, $y \le 1 + \sqrt{x}$ and $y \le 3 - x$?`,
       r`$\frac{7}{6}$`,
-      [[r`$\frac{2}{3}$`, r`That is only the part up to $x = 1$. Add the part under the line.`], [r`$\frac{1}{2}$`, r`That is only the part under the line. Add the part up to $x = 1$.`]],
-      r`Use $\sqrt{x}$ from 0 to 1, and $2 - x$ from 1 to 2.`
+      [[r`$\frac{19}{6}$`, r`You went down to the $x$ axis. The floor here is $y = 1$.`], [r`$\frac{2}{3}$`, r`That is only the part up to $x = 1$. Add the part under the line.`]],
+      r`The ceilings cross at $x = 1$. The line meets the floor at $x = 2$.`
     )
   ),
 };

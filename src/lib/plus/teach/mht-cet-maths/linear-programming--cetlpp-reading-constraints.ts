@@ -58,10 +58,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Last, look at the axes. Right of the y axis means $x$ is not minus. Above the x axis means $y$ is not minus.`,
-      r`The shading is right of the y axis and above the x axis. What must the answer have?`,
-      r`$x \ge 0,\ y \ge 0$`,
-      [[r`$x \le 0,\ y \ge 0$`, r`$x \le 0$ is the left side of the y axis.`], [r`$xy \ge 0$`, r`This also allows both $x$ and $y$ to be minus.`]],
-      r`Think of the signs of $x$ and $y$ at the point $(2, 3)$.`
+      r`The shading is left of the y axis and above the x axis. What must the answer have?`,
+      r`$x \le 0,\ y \ge 0$`,
+      [[r`$x \ge 0,\ y \ge 0$`, r`$x \ge 0$ is the right side of the y axis.`], [r`$x \le 0,\ y \le 0$`, r`$y \le 0$ is below the x axis.`]],
+      r`Think of the signs of $x$ and $y$ at the point $(-2, 3)$.`
     )
   ),
 
@@ -89,10 +89,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`No clear point to test? Then move up or down from the line. In $2x - y$, going down makes $y$ smaller, so $2x - y$ gets bigger.`,
-      r`The shading is below the line $2x - y = 4$. Which is true of it?`,
-      r`$2x - y \ge 4$`,
-      [[r`$2x - y \le 4$`, r`Below does not always mean less. The $y$ has a minus in front.`], [r`$2x - y = 4$`, r`That is only the line. The shading is one side of it.`]],
-      r`On the line $2x - y$ is 4. Go down: take $y$ smaller and see what happens.`
+      r`The shading is above the line $x - 2y = 4$. Which is true of it?`,
+      r`$x - 2y \le 4$`,
+      [[r`$x - 2y \ge 4$`, r`Above does not always mean more. The $y$ has a minus in front.`], [r`$x - 2y = 4$`, r`That is only the line. The shading is one side of it.`]],
+      r`On the line $x - 2y$ is 4. Go up: take $y$ bigger and see what happens.`
     ),
     step(
       r`When both numbers in front are plus, it is direct: shading above the line is $\ge$, shading below it is $\le$.`,

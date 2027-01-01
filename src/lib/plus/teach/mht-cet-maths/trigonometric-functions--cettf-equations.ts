@@ -8,12 +8,12 @@ export const TEACH: TeachSet = {
   "cettf-general-solutions": teaching(
     r`Sine: $n\pi + (-1)^n\alpha$. Cosine: $2n\pi \pm \alpha$. Tangent: $n\pi + \alpha$.`,
     step(
-      r`A sine wave goes up and down for ever, so it meets the same height again and again. In the first half turn it meets it twice: at $\alpha$ and at $180^\circ - \alpha$.`,
+      r`A sine wave goes up and down for ever, so it meets the same height again and again. A height like $0.7$ is met twice in the first half turn: at $\alpha$ and at $180^\circ - \alpha$.`,
       r`$\sin 30^\circ = \frac{1}{2}$. Which other angle from $0^\circ$ to $180^\circ$ has sine $\frac{1}{2}$?`,
       r`$150^\circ$`,
       [[r`$210^\circ$`, r`Past $180^\circ$ the sine is minus.`], [r`$60^\circ$`, r`$\sin 60^\circ$ is $\frac{\sqrt{3}}{2}$.`]],
       r`Take $30^\circ$ back from $180^\circ$.`,
-      { title: "One height, met again and again", axes: { ticks: false }, y: [-1.4, 1.4], items: [{ kind: "curve", f: "sin(x)", x: [-3.14, 9.42] }, { kind: "line", through: [[0, 0.5], [1, 0.5]] }] }
+      { title: "One height, met again and again", axes: { ticks: false }, y: [-1.4, 1.4], items: [{ kind: "curve", f: "sin(x)", x: [-3.14, 9.42] }, { kind: "line", through: [[0, 0.7], [1, 0.7]] }] }
     ),
     step(
       r`All the answers of $\sin\theta = \sin\alpha$ fit one line: $\theta = n\pi + (-1)^n\alpha$. Here $n$ is any whole number, plus, minus or 0.`,
@@ -23,11 +23,11 @@ export const TEACH: TeachSet = {
       r`Put $n = 1$ in both places: $1\pi + (-1)^1 \times \frac{\pi}{6}$.`
     ),
     step(
-      r`Cosine is the same for $\alpha$ and $-\alpha$, and comes back after a full turn: $\theta = 2n\pi \pm \alpha$. Tangent comes back after a half turn: $\theta = n\pi + \alpha$.`,
-      r`What is the general solution of $\cos\theta = \frac{1}{2}$?`,
-      r`$2n\pi \pm \frac{\pi}{3}$`,
-      [[r`$n\pi + (-1)^n\frac{\pi}{3}$`, r`That is the pattern for sine.`], [r`$n\pi \pm \frac{\pi}{3}$`, r`At $n = 1$ this gives a cosine of minus a half. Cosine needs full turns.`]],
-      r`Which angle has cosine $\frac{1}{2}$? Then use the cosine pattern.`
+      r`Cosine is the same for $\alpha$ and $-\alpha$, and comes back after a full turn: $\theta = 2n\pi \pm \alpha$. Tangent comes back after a half turn: $\theta = n\pi + \alpha$. For a minus value, use $\cos(180^\circ - \alpha) = -\cos\alpha$.`,
+      r`What is the general solution of $\cos\theta = -\frac{1}{2}$?`,
+      r`$2n\pi \pm \frac{2\pi}{3}$`,
+      [[r`$2n\pi \pm \frac{\pi}{3}$`, r`That angle has cosine plus a half. Here it is minus.`], [r`$n\pi + (-1)^n\frac{2\pi}{3}$`, r`That is the pattern for sine.`]],
+      r`$\cos 60^\circ = \frac{1}{2}$, so take $60^\circ$ from $180^\circ$. Then use the cosine pattern.`
     ),
     step(
       r`Two different ratios? Change one first: $\cot\theta = \tan(\frac{\pi}{2} - \theta)$. Then both sides are tangents.`,
@@ -55,7 +55,7 @@ export const TEACH: TeachSet = {
       r`Find both values, then ask which one a sine can reach.`
     ),
     step(
-      r`$\tan x$ and $\sec x$ divide by $\cos x$. From $\tan x + \sec x = 2\cos x$ we get $\sin x = \frac{1}{2}$ or $\sin x = -1$.`,
+      r`$\tan x$ and $\sec x$ have $\cos x$ at the bottom. From $\tan x + \sec x = 2\cos x$ we get $\sin x = \frac{1}{2}$ or $\sin x = -1$.`,
       r`Which value must be thrown away?`,
       r`$\sin x = -1$`,
       [[r`$\sin x = \frac{1}{2}$`, r`Here $\cos x$ is not 0, so the equation works.`], [r`Neither`, r`Check each one: can $\cos x$ be 0 there?`]],
@@ -88,14 +88,14 @@ export const TEACH: TeachSet = {
       { title: "The wave stays between -R and R", axes: { ticks: false }, y: [-2.2, 2.2], items: [{ kind: "curve", f: "1.41*cos(x-0.785)", x: [-3.14, 6.28] }, { kind: "line", through: [[0, 1.41], [1, 1.41]] }, { kind: "line", through: [[0, -1.41], [1, -1.41]] }] }
     ),
     step(
-      r`To solve, write it as one cosine. Open $\cos(x - \phi)$ and match: $\cos x + \sin x = \sqrt{2}\cos(x - \frac{\pi}{4})$.`,
+      r`To solve, write it as one cosine, using $\cos(A - B) = \cos A\cos B + \sin A\sin B$. So $\cos(x - \frac{\pi}{4})$ opens to $\frac{1}{\sqrt{2}}(\cos x + \sin x)$. So $\cos x + \sin x = \sqrt{2}\cos(x - \frac{\pi}{4})$.`,
       r`Which one equals $\cos x - \sin x$?`,
       r`$\sqrt{2}\cos(x + \frac{\pi}{4})$`,
       [[r`$\sqrt{2}\cos(x - \frac{\pi}{4})$`, r`That opens to a plus $\sin x$.`], [r`$2\cos(x + \frac{\pi}{4})$`, r`The number in front is $\sqrt{1 + 1}$.`]],
       r`Open $\cos(x + \phi)$: it is $\cos x\cos\phi - \sin x\sin\phi$.`
     ),
     step(
-      r`Now use the cosine pattern. $\cos x + \sin x = 1$ gives $\cos(x - \frac{\pi}{4}) = \frac{1}{\sqrt{2}}$, so $x = 2n\pi$ or $2n\pi + \frac{\pi}{2}$.`,
+      r`Now use the cosine pattern. $\cos x + \sin x = 1$ gives $\cos(x - \frac{\pi}{4}) = \frac{1}{\sqrt{2}}$. So $x - \frac{\pi}{4} = 2n\pi \pm \frac{\pi}{4}$, and $x = 2n\pi$ or $2n\pi + \frac{\pi}{2}$.`,
       r`Solve $\cos x - \sin x = -1$ for $x$ from 0 to $2\pi$.`,
       r`$\frac{\pi}{2}$ and $\pi$`,
       [[r`$\frac{3\pi}{4}$ and $\frac{5\pi}{4}$`, r`Those are $x + \frac{\pi}{4}$. Take $\frac{\pi}{4}$ away.`], [r`0 and $\frac{3\pi}{2}$`, r`At these the left side is plus 1.`]],
@@ -113,7 +113,7 @@ export const TEACH: TeachSet = {
       r`$\sin x\,(\cos x - 1) = 0$.`
     ),
     step(
-      r`To make a product from a sum, use $\sin A + \sin B = 2\sin\frac{A+B}{2}\cos\frac{A-B}{2}$. It is half the total with sin, half the gap with cos.`,
+      r`To make a product from a sum, use $\sin A + \sin B = 2\sin\frac{A+B}{2}\cos\frac{A-B}{2}$. It is half the total with sin, half the gap with cos. Also $\cos A + \cos B = 2\cos\frac{A+B}{2}\cos\frac{A-B}{2}$.`,
       r`What is $\sin 5\theta + \sin\theta$ as a product?`,
       r`$2\sin 3\theta\cos 2\theta$`,
       [[r`$2\sin 2\theta\cos 3\theta$`, r`Half the total goes with sin, half the gap with cos.`], [r`$\sin 6\theta$`, r`You cannot add angles across two sines.`]],

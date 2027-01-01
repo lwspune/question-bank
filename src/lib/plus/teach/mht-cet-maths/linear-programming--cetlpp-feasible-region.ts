@@ -42,10 +42,10 @@ export const TEACH: TeachSet = {
   "cetlpp-bounded-unbounded-empty": teaching(
     r`Closed in on all sides: bounded. Runs off: unbounded. Rules that fight each other: empty.`,
     step(
-      r`A region is bounded if you can draw a circle around all of it. $x \ge 0$, $y \ge 0$, $x + y \le 3$ is a small triangle, so it is bounded.`,
+      r`A region is bounded if you can draw a circle around all of it. $x \ge 0$, $y \ge 0$, $x + y \le 3$ is a small triangle, so it is bounded. If it runs on for ever, it is unbounded. If no point fits at all, it is empty.`,
       r`What is the region $x \ge 0$, $y \ge 0$, $x + y \ge 3$?`,
       r`Unbounded`,
-      [[r`Bounded`, r`$\ge$ keeps the side away from $(0, 0)$, which goes on for ever.`], [r`Empty`, r`$(5, 5)$ fits all three.`]],
+      [[r`Bounded`, r`Put in very big numbers. Do they still fit? Can one circle hold them all?`], [r`Empty`, r`$(5, 5)$ fits all three.`]],
       r`Try a very big point like $(100, 100)$.`,
       draw("x + y at most 3, in the first quadrant", { O: [0, 0], A: [3, 0], B: [0, 3] }, [{ kind: "polygon", points: ["O", "A", "B"] }, { kind: "line", through: ["A", "B"], label: "x + y = 3" }], { O: "O", A: "", B: "" })
     ),
@@ -67,7 +67,7 @@ export const TEACH: TeachSet = {
       r`$|x - y| \le 1$ means $-1 \le x - y \le 1$. It is the band between two parallel lines.`,
       r`With $x, y \ge 0$, what is the region $|x - y| \le 1$?`,
       r`Unbounded`,
-      [[r`Bounded`, r`$(100, 100)$ fits, and so does any bigger pair.`], [r`A few points only`, r`All points between the two lines fit, not only whole numbers.`]],
+      [[r`Bounded`, r`$(100, 100)$ fits, and so does $(1000, 1000)$.`], [r`A few points only`, r`All points between the two lines fit, not only whole numbers.`]],
       r`Test $(50, 50)$ and $(500, 500)$.`
     )
   ),
@@ -78,14 +78,14 @@ export const TEACH: TeachSet = {
       r`The corners of a region sit where two boundary lines cross. Solve the two equations together.`,
       r`Where do $x + 2y = 8$ and $x = 4$ meet?`,
       r`$(4, 2)$`,
-      [[r`$(4, 4)$`, r`$2y = 4$, so halve it.`], [r`$(0, 4)$`, r`That point has $x = 0$, not 4.`]],
+      [[r`$(4, 4)$`, r`Put it in the first line: $4 + 8$ is 12, not 8.`], [r`$(0, 4)$`, r`That point has $x = 0$, not 4.`]],
       r`Put $x = 4$ into the first line.`
     ),
     step(
       r`Not every crossing is a corner. With $x \le 2$, $y \le 1$, $x + y \le 4$, the lines $x = 2$ and $x + y = 4$ meet at $(2, 2)$. It fails $y \le 1$.`,
-      r`Which is a corner of $x \le 2$, $y \le 3$, $x + y \le 4$, $x, y \ge 0$?`,
-      r`$(2, 2)$`,
-      [[r`$(2, 3)$`, r`$2 + 3 = 5$, which breaks $x + y \le 4$.`], [r`$(4, 0)$`, r`It breaks $x \le 2$.`]],
+      r`Which is a corner of $x \le 4$, $y \le 5$, $x + y \le 6$, $x, y \ge 0$?`,
+      r`$(4, 2)$`,
+      [[r`$(4, 5)$`, r`$4 + 5 = 9$, which breaks $x + y \le 6$.`], [r`$(6, 0)$`, r`It breaks $x \le 4$.`]],
       r`Test each point in all the rules.`,
       draw("The lines x = 2, y = 1 and x + y = 4", { O: [0, 0], A: [2, 0], B: [2, 1], C: [0, 1], P: [2, 2], D: [4, 0], E: [0, 4] }, [{ kind: "polygon", points: ["O", "A", "B", "C"] }, side("D", "E", undefined, false), side("A", "P")], { P: "P" })
     ),

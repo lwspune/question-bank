@@ -8,7 +8,7 @@ export const TEACH: TeachSet = {
   "cetdm-solve-ax-equals-b": teaching(
     r`Write the equations, subtract to remove letters, and check the answer in every equation.`,
     step(
-      r`$AX = B$ is three equations in a short form. Each row of $A$ holds the numbers in front of $x, y, z$. The same row of $B$ is the right side.`,
+      r`$AX = B$ is three equations in a short form. Each row of $A$ holds the numbers in front of $x, y, z$. The same row of $B$ is the right side. If $A^T$ is given, its columns are the rows of $A$.`,
       r`A row of $A$ is $1, 0, 2$ and the number in $B$ is 5. What is the equation?`,
       r`$x + 2z = 5$`,
       [[r`$x + 2y = 5$`, r`The 0 is in the $y$ place. The 2 goes with $z$.`], [r`$x + z = 2$`, r`The 2 is the number in front of $z$. The right side is 5.`]],
@@ -40,28 +40,28 @@ export const TEACH: TeachSet = {
   "cetdm-homogeneous-system-non-trivial-solution": teaching(
     r`All right sides 0, and $x, y, z$ not all zero: put $|A| = 0$.`,
     step(
-      r`Take three equations whose right sides are all 0. Then $x = 0$, $y = 0$, $z = 0$ always works. This is called the trivial solution.`,
-      r`Can such a system have no solution?`,
-      r`No, never`,
-      [[r`Yes, when $|A| = 0$`, r`Even then, putting all zeros still works.`], [r`Yes, when $|A| \ne 0$`, r`Then all zeros is the one solution. That is still a solution.`]],
-      r`Put 0 for every letter. Is each equation true?`
+      r`Take three equations whose right sides are all 0. Then $x = 0$, $y = 0$, $z = 0$ always works. So such a system always has a solution.`,
+      r`Which pair of equations has no solution?`,
+      r`$x + y = 0$, $2x + 2y = 5$`,
+      [[r`$x + y = 0$, $2x + 2y = 0$`, r`Both right sides are 0, so putting zeros works here.`], [r`$x - y = 0$, $x + y = 0$`, r`Put $x = 0$ and $y = 0$: both are true.`]],
+      r`Put 0 for $x$ and $y$ in each pair. Where that fails, check if the two lines can both be true.`
     ),
     step(
-      r`If $|A| \ne 0$, zeros are the only solution. For other answers, "not all zero", you need $|A| = 0$. Then there are endless solutions.`,
+      r`If $|A| \ne 0$, all zeros is the only solution, called trivial. In short the system is $AX = O$, where $O$ is all zeros. For a "non-trivial" solution (not all zero) you need $|A| = 0$. Then there are endless solutions.`,
       r`$x + 2y = 0$ and $2x + ky = 0$ have a solution that is not all zero. What is $k$?`,
       r`4`,
-      [[r`1`, r`The second row starts with 2, so it is twice the first. Double the 2 as well.`], [r`$-4$`, r`The determinant is $k - 4$, with a minus.`]],
+      [[r`1`, r`The second row starts with 2, so it is twice the first. Double the 2 as well.`], [r`$-4$`, r`In a determinant the second product is taken away, not added.`]],
       r`Set $1 \times k - 2 \times 2$ equal to 0.`
     ),
     step(
       r`With three letters it is the same rule. Open the $3 \times 3$ determinant along the first row, with signs plus, minus, plus, and put it equal to 0.`,
       r`$x + y = 0$, $y + z = 0$, $x + kz = 0$ have a solution that is not all zero. What is $k$?`,
       r`$-1$`,
-      [[r`1`, r`The second term is $-1 \times (0 - 1)$, which is $+1$. So $k + 1 = 0$.`], [r`0`, r`At $k = 0$ the determinant is 1, so only zeros work.`]],
+      [[r`1`, r`Check the sign of the second term: $-1 \times (0 - 1)$ is plus 1.`], [r`0`, r`At $k = 0$ the determinant is 1, so only zeros work.`]],
       r`The rows are $1, 1, 0$, then $0, 1, 1$, then $1, 0, k$.`
     ),
     step(
-      r`A question can hide these equations: planes through one line, or vectors adding to zero. Bring every term to one side first. In a vector sum, $#i$, $#j$ and $#k$ parts give one equation each.`,
+      r`Planes like $x = 2y + z$ pass through $(0,0,0)$. If three share a line, some answer is not all zero. Bring every term to one side. In a vector sum equal to zero, the $#i$, $#j$, $#k$ parts give one equation each.`,
       r`For the plane $ax = y + z$, which numbers go in the row for $x, y, z$?`,
       r`$a, -1, -1$`,
       [[r`$a, 1, 1$`, r`When $y$ and $z$ cross the equals sign, they turn minus.`], [r`$a, 0, 0$`, r`$y$ and $z$ are in the equation too.`]],
@@ -93,7 +93,7 @@ export const TEACH: TeachSet = {
       r`Which number stays the same when you put a minus in front?`
     ),
     step(
-      r`Let $A$ be symmetric and $B$ skew, both $3 \times 3$. Take $P = A^2B^2 - B^2A^2$. Turning it over flips the order, and $P^T = -P$. So $P$ is skew.`,
+      r`Let $A$ be symmetric and $B$ skew, both $3 \times 3$. Then $A^2$ and $B^2$ are symmetric. A transpose flips the order, so $(A^2B^2)^T = B^2A^2$. So for $P = A^2B^2 - B^2A^2$ we get $P^T = -P$: $P$ is skew.`,
       r`So $PX = O$ has`,
       r`Endless solutions`,
       [[r`Only $X = O$`, r`That needs $|P| \ne 0$, but $P$ is skew of order 3.`], [r`No solution`, r`$X = O$ always works here.`]],

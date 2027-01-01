@@ -30,7 +30,7 @@ export const TEACH: TeachSet = {
   "cetdiff-parametric-first-derivative": teaching(
     r`$\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$. $y$ on top.`,
     step(
-      r`Here $x$ and $y$ both depend on a third letter $t$. In a small time, $y$ changes by $\dfrac{dy}{dt}$ and $x$ by $\dfrac{dx}{dt}$. The slope is the first over the second.`,
+      r`Here $x$ and $y$ both depend on a third letter $t$. $y$ changes at the rate $\dfrac{dy}{dt}$ and $x$ at the rate $\dfrac{dx}{dt}$. The slope is the first over the second.`,
       r`$x = t^3$ and $y = t^2$. What is $\dfrac{dy}{dx}$?`,
       r`$\dfrac{2}{3t}$`,
       [[r`$\dfrac{3t}{2}$`, r`That is $x$ over $y$. The $y$ rate goes on top.`], [r`$6t^3$`, r`You multiplied the two rates. Divide them.`]],
@@ -63,14 +63,14 @@ export const TEACH: TeachSet = {
       r`$\frac{dy}{dx} = \frac{4t^3}{2t}$. Simplify first.`
     ),
     step(
-      r`Simplify $\dfrac{dy}{dx}$ before you differentiate it. Keep a minus when $t$ is at the bottom.`,
+      r`Simplify $\dfrac{dy}{dx}$ before you differentiate it. If $t$ is at the bottom, differentiating brings a minus.`,
       r`$x = t^2$, $y = 2t$. What is $\dfrac{d^2y}{dx^2}$?`,
       r`$-\dfrac{1}{2t^3}$`,
       [[r`$-\dfrac{1}{t^2}$`, r`That is the rate against $t$. Divide by $\frac{dx}{dt}$ too.`], [r`$0$`, r`$\frac{d^2y}{dt^2} = 0$ does not decide it. Use $\frac{dy}{dx}$.`]],
       r`$\frac{dy}{dx} = \frac1t$. Now go on.`
     ),
     step(
-      r`To find $\dfrac{d^2x}{dy^2}$ from $y$ in $x$, use $-\dfrac{y''}{(y')^3}$. The cube comes from differentiating $\frac{1}{y'}$ by $y$ instead of $x$.`,
+      r`When $y$ is given in $x$: $\dfrac{dx}{dy} = \dfrac{1}{y'}$. To differentiate this by $y$, differentiate by $x$, then divide by $y'$. So $\dfrac{d^2x}{dy^2} = -\dfrac{y''}{(y')^3}$.`,
       r`$y = x^3$. What is $\dfrac{d^2x}{dy^2}$?`,
       r`$-\dfrac{2}{9x^5}$`,
       [[r`$\dfrac{1}{6x}$`, r`It is not just $\frac{d^2y}{dx^2}$ turned over.`], [r`$-\dfrac{2}{3x^3}$`, r`The bottom has the cube of $y'$, not the square.`]],
@@ -128,14 +128,14 @@ export const TEACH: TeachSet = {
       flat
     ),
     step(
-      r`To show it for $h = f^2 + g^2$, differentiate and use what is given. Here $g = f'$ and $f'' = -f$, so $g'$ is $f''$.`,
+      r`To show that $h = f^2 + g^2$ stays fixed, differentiate and use what is given. Say $g = f'$ and $f'' = -f$. Then $g'$ is $f''$.`,
       r`What does $h' = 2ff' + 2gg'$ become?`,
-      r`$2fg - 2gf = 0$`,
+      r`$2fg - 2gf$`,
       [[r`$2fg + 2gf$`, r`The sign of $f'' = -f$ is missing.`], [r`$2f^2 - 2g^2$`, r`$f'$ is $g$, not $f$.`]],
       r`Put $f' = g$ and $g' = -f$.`
     ),
     step(
-      r`If $f'' = g''$, then $f' - g'$ has slope 0. So $f' - g'$ is fixed, and $f - g$ changes at that steady rate.`,
+      r`So $h' = 2fg - 2gf = 0$ and $h$ stays fixed. In the same way, if $f'' = g''$, then $f' - g'$ has slope 0. So $f' - g'$ is fixed, and $f - g$ changes at that steady rate.`,
       r`$f'' = g''$, $f'(1) = 5$, $g'(1) = 2$. What is $f'(7) - g'(7)$?`,
       r`3`,
       [[r`0`, r`The two slopes differ by a fixed amount, not by zero.`], [r`18`, r`The slope difference itself does not grow with $x$.`]],
@@ -160,7 +160,7 @@ export const TEACH: TeachSet = {
       r`Multiply $y''$ by $-3$ and by $3$.`
     ),
     step(
-      r`So for $\dfrac{1}{ax+b}$, the $n$th derivative is $\dfrac{(-1)^n\,n!\,a^n}{(ax+b)^{n+1}}$.`,
+      r`So for $\dfrac{1}{ax+b}$, the $n$th derivative is $\dfrac{(-1)^n\,n!\,a^n}{(ax+b)^{n+1}}$. Here $n!$ means $1\times2\times3\times\dots\times n$.`,
       r`What is the 9th derivative of $\dfrac{1}{2x+1}$?`,
       r`$\dfrac{-9!\,2^9}{(2x+1)^{10}}$`,
       [[r`$\dfrac{9!\,2^9}{(2x+1)^{10}}$`, r`$(-1)^9$ is not $+1$.`], [r`$\dfrac{-9!\,2^9}{(2x+1)^{9}}$`, r`The bottom power is one more than $n$.`]],

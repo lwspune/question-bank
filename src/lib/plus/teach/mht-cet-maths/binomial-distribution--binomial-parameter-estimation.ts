@@ -13,39 +13,39 @@ export const TEACH: TeachSet = {
   "cetbd-binomial-recall": teaching(
     r`$P(X = r) = {}^{n}C_r\,p^r q^{n-r}$, mean $np$, variance $npq$.`,
     step(
-      r`For $X \sim B(n, p)$, $P(X = r) = {}^{n}C_r\,p^r q^{n-r}$. The power $r$ is for successes and $n - r$ is for failures.`,
+      r`$X \sim B(n, p)$ means $n$ tries, each a success with chance $p$. $X$ counts the successes, and $q = 1 - p$ is the chance of failure. Then $P(X = r) = {}^{n}C_r\,p^r q^{n-r}$. Here $ {}^{n}C_r$ counts which $r$ tries succeed: $ {}^{n}C_0 = 1$, $ {}^{n}C_1 = n$, $ {}^{n}C_2 = \dfrac{n(n - 1)}{2}$.`,
       r`$X \sim B(4, \frac{1}{2})$. What is $P(X = 1)$?`,
       r`$\frac{1}{4}$`,
       [[r`$\frac{1}{16}$`, r`You left out $ {}^{4}C_1 = 4$.`], [r`$\frac{3}{8}$`, r`That is $P(X = 2)$.`]],
-      r`$4 \times \frac{1}{2} \times (\frac{1}{2})^3$.`
+      r`Count the places for the one success. Then multiply by the chance of one such order.`
     ),
     step(
-      r`The mean is $np$ and the variance is $npq$. With $n$ and $p$ known, "at most one" is $P(0) + P(1)$.`,
+      r`The mean $E(X)$, the average count, is $np$. The variance $\mathrm{Var}(X)$, the spread, is $npq$. With $n$ and $p$ known, "at most one" is $P(0) + P(1)$.`,
       r`$n = 6$ and $p = \frac{1}{2}$. What is $P(X \le 1)$?`,
       r`$\frac{7}{64}$`,
       [[r`$\frac{1}{64}$`, r`That is $P(0)$ only. Add $P(1)$.`], [r`$\frac{6}{64}$`, r`That is $P(1)$ only. Add $P(0)$.`]],
-      r`Add $1$ way for no success and $6$ ways for one success, each over 64.`
+      r`Count the ways for no success and for one success. Each way has chance $\frac{1}{64}$.`
     ),
     step(
-      r`If the sum and product of mean and variance are given, find the two numbers. The bigger one is the mean.`,
+      r`If the sum and product of mean and variance are given, find the two numbers. The bigger one is the mean, as $npq$ is less than $np$.`,
       r`Mean $+$ variance is 5 and mean $\times$ variance is 6. What is the mean?`,
       r`3`,
       [[r`2`, r`That is the variance. The mean is the bigger one.`], [r`6`, r`6 is the product of the two.`]],
       r`Which two numbers add to 5 and multiply to 6?`
     ),
     step(
-      r`Then $q = \dfrac{\text{variance}}{\text{mean}}$, $p = 1 - q$ and $n = \dfrac{\text{mean}}{p}$. "$P(X > 0)$" is $1 - q^n$.`,
+      r`Then $q = \dfrac{\text{variance}}{\text{mean}}$, $p = 1 - q$ and $n = \dfrac{\text{mean}}{p}$. $q^n$ is the chance of no success, so $P(X > 0) = 1 - q^n$.`,
       r`The mean is 3 and the variance is 2. What is $P(X > 0)$?`,
       r`$1 - (\frac{2}{3})^9$`,
       [[r`$(\frac{2}{3})^9$`, r`That is no success at all. Take it from 1.`], [r`$1 - (\frac{1}{3})^9$`, r`You used $p$. No success needs $q$.`]],
-      r`$q = \frac{2}{3}$, so $p = \frac{1}{3}$ and $n = 9$.`
+      r`Find $q$ first, then $p$, then $n$. No success at all has chance $q^n$.`
     )
   ),
 
   "cetbd-successive-term-ratio": teaching(
     r`$\dfrac{P(X = k)}{P(X = k - 1)} = \dfrac{n - k + 1}{k} \cdot \dfrac{p}{q}$.`,
     step(
-      r`Divide one chance by the one just before it. Going up by one success means one more $p$ and one $q$ fewer.`,
+      r`Divide one chance by the one just before it, such as $P(X = 2)$ by $P(X = 1)$. Write both in full, and most $p$'s and $q$'s cancel.`,
       r`In $\dfrac{P(X = 3)}{P(X = 2)}$, what is left of $p$ and $q$?`,
       r`$\frac{p}{q}$`,
       [[r`$\frac{q}{p}$`, r`The top has more successes, so $p$ stays on top.`], [r`$\frac{p^2}{q^2}$`, r`The top has just one more success than the bottom.`]],
@@ -63,13 +63,13 @@ export const TEACH: TeachSet = {
       r`$n = 5$, $p = \frac{1}{3}$. What is $\dfrac{P(X = 2)}{P(X = 1)}$?`,
       r`1`,
       [[r`2`, r`That is the ways part only. Multiply by $\frac{p}{q}$.`], [r`4`, r`You used $\frac{q}{p}$. It is $\frac{p}{q}$.`]],
-      r`$\dfrac{5 - 2 + 1}{2} = 2$ and $\frac{p}{q} = \frac{1}{2}$.`
+      r`First find $\dfrac{n - k + 1}{k}$ with $k = 2$. Then find $q$ and multiply by $\frac{p}{q}$.`
     ),
     step(
-      r`To pick the right formula from choices, test it at $k = 1$. $P(1)$ divided by $P(0)$ must be $n \cdot \frac{p}{q}$.`,
+      r`To check a formula from a list, put $k = 1$. $P(1)$ divided by $P(0)$ is $n \cdot \frac{p}{q}$, so the part before $\frac{p}{q}$ must give $n$.`,
       r`Which part gives $n$ when $k = 1$?`,
-      r`$\dfrac{n - k + 1}{k}$`,
-      [[r`$\dfrac{n - k}{k}$`, r`At $k = 1$ this gives $n - 1$.`], [r`$\dfrac{n - k + 1}{k + 1}$`, r`At $k = 1$ this gives half of $n$.`]],
+      r`$\dfrac{n + 1}{k} - 1$`,
+      [[r`$\dfrac{n + 1}{k}$`, r`At $k = 1$ this gives $n + 1$.`], [r`$\dfrac{n}{k} - 1$`, r`At $k = 1$ this gives $n - 1$.`]],
       r`Put 1 in place of $k$ in each.`
     )
   ),
@@ -98,11 +98,11 @@ export const TEACH: TeachSet = {
       r`$2(1 - p) = 3p$.`
     ),
     step(
-      r`If the successes differ by 2, squares are left. Take the square root, using the plus value. Then check what is asked: $p$, $q$ or $npq$.`,
+      r`If the two chances are two successes apart, like $P(X = 4)$ and $P(X = 2)$, squares are left after cancelling. Take the square root, using the plus value. Then check what is asked: $p$, $q$ or $npq$.`,
       r`$4p^2 = q^2$. What is $p$?`,
       r`$\frac{1}{3}$`,
       [[r`$\frac{1}{5}$`, r`Take the root first: $2p = q$, not $4p = q$.`], [r`$\frac{2}{3}$`, r`That is $q$.`]],
-      r`$2p = q = 1 - p$.`
+      r`Take the square root of both sides first. Then use $q = 1 - p$.`
     )
   ),
 
@@ -127,10 +127,10 @@ export const TEACH: TeachSet = {
       r`$n = 3$, $p = \frac{1}{5}$. What is $P(X = 2)$?`,
       r`$\frac{12}{125}$`,
       [[r`$\frac{48}{125}$`, r`That is $P(X = 1)$. $p$ needs the power 2.`], [r`$\frac{4}{125}$`, r`You left out $ {}^{3}C_2 = 3$.`]],
-      r`$3 \times (\frac{1}{5})^2 \times \frac{4}{5}$.`
+      r`There are two successes and one failure. Count the places for them too.`
     ),
     step(
-      r`If only one chance is given as a fraction, try simple values of $p$. Powers of 4 below hint at $\frac{1}{4}$ and $\frac{3}{4}$.`,
+      r`If only one chance is given as a fraction, try simple values of $p$. A bottom number like 64, a power of 4, hints at $\frac{1}{4}$ or $\frac{3}{4}$.`,
       r`$n = 4$ and $P(X = 3) = \frac{3}{64}$. Which $p$ fits?`,
       r`$\frac{1}{4}$`,
       [[r`$\frac{3}{4}$`, r`That gives $P(X = 3) = \frac{27}{64}$.`], [r`$\frac{1}{2}$`, r`That gives $P(X = 3) = \frac{1}{4}$.`]],
@@ -145,17 +145,17 @@ export const TEACH: TeachSet = {
       r`$ {}^{n}C_3 = {}^{n}C_5$. What is $n$?`,
       r`8`,
       [[r`2`, r`You took the difference. Add the two numbers.`], [r`15`, r`You multiplied. Add the two numbers.`]],
-      r`$3 + b = n$ with $b = 5$.`
+      r`Taking 3 leaves $n - 3$ behind. Match that with the other number.`
     ),
     step(
       r`For a fair coin every chance is $ {}^{n}C_r$ over $2^n$. So equal chances mean equal $ {}^{n}C_r$.`,
       r`Fair coin, $P(4 \text{ tails}) = P(6 \text{ tails})$. What is $P(2 \text{ tails})$?`,
       r`$\frac{45}{2^{10}}$`,
       [[r`$\frac{1}{2^{10}}$`, r`You left out $ {}^{10}C_2$.`], [r`$\frac{10}{2^{10}}$`, r`10 is $ {}^{10}C_1$. You need $ {}^{10}C_2$.`]],
-      r`First $n = 4 + 6$. Then find $ {}^{10}C_2$.`
+      r`Use the two equal chances to find $n$. Then count the ways to get 2 tails.`
     ),
     step(
-      r`All chances add to 1. If $P(X = r) = {}^{n}C_r \times k$, then $k \times 2^n = 1$.`,
+      r`All chances add to 1, and all the $ {}^{n}C_r$ add to $2^n$. So if $P(X = r) = {}^{n}C_r \times k$, then $k \times 2^n = 1$.`,
       r`$P(X = r) = \dfrac{{}^{n}C_r}{64}$. What is $n$?`,
       r`6`,
       [[r`32`, r`$2^n$ is 64, not $2n$.`], [r`64`, r`64 is $2^n$. Find the power.`]],
@@ -166,7 +166,7 @@ export const TEACH: TeachSet = {
       r`$P(X = r) = \dfrac{{}^{6}C_r}{64}$. What is $P(X \le 1)$?`,
       r`$\frac{7}{64}$`,
       [[r`$\frac{6}{64}$`, r`You left out $X = 0$.`], [r`$\frac{1}{64}$`, r`That is $X = 0$ only.`]],
-      r`$ {}^{6}C_0 + {}^{6}C_1$ over 64.`
+      r`Which values of $X$ are 1 or less? Add their chances.`
     )
   ),
 
@@ -177,7 +177,7 @@ export const TEACH: TeachSet = {
       r`A fair coin is tossed 8 times. Which number of heads is most likely?`,
       r`4`,
       [[r`8`, r`All heads can happen in only one way.`], [r`5`, r`$ {}^{8}C_5 = 56$, but one count has 70 ways.`]],
-      r`The biggest value sits in the middle, from 0 to 8.`,
+      r`Heads can be 0 to 8. Where was the tallest bar for 4 tosses?`,
       { title: "Ways to get each number of heads in 4 tosses", items: [1, 4, 6, 4, 1].flatMap((h, x) => bar(x, h)) }
     ),
     step(
@@ -192,7 +192,7 @@ export const TEACH: TeachSet = {
       r`$\dfrac{P(X = 3)}{P(X = 2)} = 0.5$. Which is more likely?`,
       r`$X = 2$`,
       [[r`$X = 3$`, r`A ratio below 1 means the top one is smaller.`], [r`Both the same`, r`That needs a ratio of exactly 1.`]],
-      r`$P(X = 3)$ is half of $P(X = 2)$.`
+      r`The ratio is the top chance divided by the bottom one. Is the top one bigger or smaller?`
     )
   ),
 };

@@ -8,10 +8,10 @@ export const TEACH: TeachSet = {
   "cetdm-cayley-hamilton-for-2x2": teaching(
     r`$A^2 - (\text{trace})A + |A|\,I = O$: minus the trace, plus the determinant.`,
     step(
-      r`For a 2 by 2, two numbers do a lot of work. The trace is the sum of the main diagonal. The determinant is $ad - bc$.`,
+      r`For a 2 by 2, two numbers do a lot of work. The trace is the sum of the main diagonal, top left to bottom right. The determinant is $ad - bc$.`,
       r`What is the trace of $\begin{bmatrix} 4 & 1 \\ 2 & -1 \end{bmatrix}$?`,
       r`3`,
-      [[r`$-6$`, r`That is the determinant. The trace is only a sum.`], [r`5`, r`Keep the minus: $4 + (-1)$.`]],
+      [[r`$-6$`, r`That is the determinant. The trace is only a sum.`], [r`5`, r`You added 1. The bottom number is minus, so keep its sign.`]],
       r`Add the two numbers on the main diagonal.`
     ),
     step(
@@ -57,15 +57,15 @@ export const TEACH: TeachSet = {
       r`Read the order in the question. In $A^{-1} = xA + yI$, $x$ sits with $A$, so $x = -\dfrac1d$ and $y = \dfrac{t}{d}$.`,
       r`$A = \begin{bmatrix} 2 & 1 \\ -3 & 2 \end{bmatrix}$ and $A^{-1} = xA + yI$. Find $(x, y)$.`,
       r`$\left(-\dfrac17, \dfrac47\right)$`,
-      [[r`$\left(\dfrac47, -\dfrac17\right)$`, r`You swapped them. $x$ multiplies $A$.`], [r`$\left(\dfrac17, -\dfrac47\right)$`, r`The number with $A$ is minus and the one with $I$ is plus.`]],
+      [[r`$\left(\dfrac47, -\dfrac17\right)$`, r`You swapped them. $x$ multiplies $A$.`], [r`$\left(\dfrac17, -\dfrac47\right)$`, r`Both signs are turned round.`]],
       r`Trace 4, determinant $4 + 3$.`
     ),
     step(
-      r`For a 3 by 3 you may be given a ready relation, or you find one by working out $A^2$. Then multiply by $A^{-1}$ in the same way.`,
-      r`$A^2 = 4A + 5I$. What is $A^{-1}$?`,
+      r`For a 3 by 3, work out $A^2$ and fit $A^2 = pA + qI$: an entry off the diagonal gives $p$, then a diagonal entry gives $q$. Then multiply by $A^{-1}$.`,
+      r`Row 1 of $A$ is $(1, 2, 2)$ and row 1 of $A^2$ is $(9, 8, 8)$, with $A^2 = pA + qI$. What is $A^{-1}$?`,
       r`$\dfrac{A - 4I}{5}$`,
-      [[r`$\dfrac{4I - A}{5}$`, r`Here $4A$ starts on the right side. Check the sign after moving it.`], [r`$A - 4I$`, r`That is $5A^{-1}$. Divide by 5.`]],
-      r`Multiply by $A^{-1}$: $A = 4I + 5A^{-1}$.`
+      [[r`$\dfrac{4I - A}{5}$`, r`The term $pA$ starts on the right side. Check the sign after moving it.`], [r`$A - 4I$`, r`That is $5A^{-1}$. Divide by 5.`]],
+      r`From the second entry, $8 = 2p$. From the first, $9 = p + q$. Then multiply the relation by $A^{-1}$.`
     )
   ),
 
@@ -86,18 +86,18 @@ export const TEACH: TeachSet = {
       r`$A - I + A^{-1} = O$.`
     ),
     step(
-      r`To invert $A + 3I$, make it a factor. If $A^2 - 4A + 3I = O$, then $(A + 3I)(A - 7I)$ is $A^2 - 4A - 21I$, which is $-24I$. So $(A + 3I)^{-1} = \dfrac{7I - A}{24}$.`,
+      r`To invert $A + 3I$ when $A^2 - 4A + 3I = O$, pair it with $A - 7I$: the 7 is picked so that $3 - 7$ gives the $-4$ in front of $A$. As $A^2 - 4A = -3I$, $(A + 3I)(A - 7I)$ is $A^2 - 4A - 21I$, which is $-3I - 21I = -24I$.`,
       r`$A^2 - 3A + 2I = O$. What is $(A + I)(A - 4I)$?`,
       r`$-6I$`,
-      [[r`$6I$`, r`$A^2 - 3A$ is $-2I$, and then $-4I$ more.`], [r`$-2I$`, r`You stopped at $A^2 - 3A$. Take away the $4I$ too.`]],
-      r`Open: $A^2 - 3A - 4I$. Put $A^2 - 3A = -2I$.`
+      [[r`$6I$`, r`Both parts are minus. Check the sign of $2I$ after moving it, and of $4I$.`], [r`$-2I$`, r`You stopped at $A^2 - 3A$. Take away the $4I$ too.`]],
+      r`Open the brackets. Then use the relation to swap out $A^2 - 3A$.`
     ),
     step(
       r`Then divide by that number. If $(A + kI)(A - mI) = cI$, then $(A + kI)^{-1} = \dfrac{A - mI}{c}$. Keep the sign of $c$.`,
       r`$(A + I)(A - 4I) = -6I$. What is $(A + I)^{-1}$?`,
       r`$\dfrac{4I - A}{6}$`,
       [[r`$\dfrac{A - 4I}{6}$`, r`The number on the right is $-6$, not 6.`], [r`$4I - A$`, r`That is 6 times the inverse.`]],
-      r`Divide both sides by $-6$.`
+      r`You want $A + I$ times something to give just $I$.`
     )
   ),
 
@@ -119,7 +119,7 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Sometimes the power first gives a number times $I$, like $A^3 = iI$. That is not $I$ yet. Go on until the number becomes 1.`,
-      r`$A^3 = iI$. Which power gives $I$ first?`,
+      r`$A^3 = iI$. Which of these powers is $I$?`,
       r`$A^{12}$`,
       [[r`$A^{3}$`, r`$A^3$ is $iI$, not $I$.`], [r`$A^{6}$`, r`$A^6 = i^2 I$, which is $-I$.`]],
       r`$i^4 = 1$. How many groups of 3 do you need?`

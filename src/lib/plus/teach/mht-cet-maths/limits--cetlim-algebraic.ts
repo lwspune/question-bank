@@ -8,14 +8,14 @@ export const TEACH: TeachSet = {
   "cetlim-recognise-zero-by-zero": teaching(
     r`Put the number in first. $\frac{0}{0}$ means there is a factor to cancel.`,
     step(
-      r`First, always put the number into the expression. If the bottom is not 0, you get an ordinary number, and that is the limit.`,
+      r`$\lim_{x\to3}$ asks what value the expression heads to as $x$ gets close to 3. First, put 3 into it. If the bottom is not 0, you get an ordinary number, and that is the limit.`,
       r`What is $\lim_{x\to3} \frac{x + 5}{x - 1}$?`,
       r`4`,
       [[r`8`, r`That is only the top.`], [r`$-5$`, r`You put $x = 0$. Use $x = 3$.`]],
       r`Put 3 on top and 3 below.`
     ),
     step(
-      r`If you get $\frac{0}{0}$, that is not an answer. It tells you that $x - a$ is hidden in both the top and the bottom.`,
+      r`If you get $\frac{0}{0}$, that is not an answer. It tells you that $x - a$ is hidden in both the top and the bottom. Here $a$ is the number $x$ goes to.`,
       r`Which gives $\frac{0}{0}$ at $x = 2$?`,
       r`$\frac{x^2 - 4}{x - 2}$`,
       [[r`$\frac{x^2 - 4}{x + 2}$`, r`The top is 0, but the bottom is 4. That is just 0.`], [r`$\frac{x + 2}{x - 2}$`, r`The bottom is 0, but the top is 4.`]],
@@ -61,11 +61,11 @@ export const TEACH: TeachSet = {
       r`After cancelling: $\frac{x + 2}{x^2 + 2x + 4}$.`
     ),
     step(
-      r`Two fractions that both blow up must be joined first. $\frac{1}{x - 1} - \frac{2}{x^2 - 1} = \frac{x - 1}{x^2 - 1}$, and then you can cancel.`,
-      r`What is $\lim_{x\to2} \left(\frac{1}{x - 2} - \frac{4}{x^2 - 4}\right)$?`,
-      r`$\frac{1}{4}$`,
-      [[r`0`, r`Huge minus huge is not 0. Join the fractions.`], [r`4`, r`You turned it over. Write the whole fraction after cancelling.`]],
-      r`The joined top is $x + 2 - 4$, over $x^2 - 4$.`
+      r`Two fractions that both blow up must be joined. Factor first: $x^3 - x = x(x - 1)(x + 1)$. So $\frac{1}{x - 1} - \frac{2}{x^3 - x} = \frac{x(x + 1) - 2}{x^3 - x}$. Now the top factors and $x - 1$ cancels.`,
+      r`What is $\lim_{x\to3} \left(\frac{1}{x - 3} - \frac{6}{x^3 - 4x^2 + 3x}\right)$?`,
+      r`$\frac{5}{6}$`,
+      [[r`0`, r`Huge minus huge need not be 0. Join the fractions.`], [r`$\frac{6}{5}$`, r`You turned it over. The factor left from the top stays on top.`]],
+      r`The bottom is $x(x - 1)(x - 3)$, so the joined top is $x(x - 1) - 6$.`
     )
   ),
 
@@ -79,14 +79,14 @@ export const TEACH: TeachSet = {
       r`Square the root, then square the 2, and subtract.`
     ),
     step(
-      r`So $\frac{\sqrt{1 + x} - 1}{x}$ becomes $\frac{x}{x(\sqrt{1 + x} + 1)}$. Cancel $x$ and put $x = 0$: the limit is $\frac{1}{2}$.`,
+      r`Multiply top and bottom of $\frac{\sqrt{1 + x} - 1}{x}$ by $\sqrt{1 + x} + 1$, its partner. It becomes $\frac{x}{x(\sqrt{1 + x} + 1)}$. Cancel $x$ and put $x = 0$: the limit is $\frac{1}{2}$.`,
       r`What is $\lim_{x\to0} \frac{\sqrt{x + 9} - 3}{x}$?`,
       r`$\frac{1}{6}$`,
       [[r`$\frac{1}{3}$`, r`The bottom is $\sqrt{9} + 3$, two terms.`], [r`0`, r`Cancel the $x$ before you put 0 in.`]],
       r`After cancelling you have $\frac{1}{\sqrt{x + 9} + 3}$.`
     ),
     step(
-      r`If both top and bottom have roots, do both. For $\sqrt{x + 3} - 2$ over $\sqrt{x} - 1$ at 1, each gives $x - 1$, and what is left is $\frac{1 + 1}{2 + 2}$.`,
+      r`If both top and bottom have roots, do both. For $\sqrt{x + 3} - 2$ over $\sqrt{x} - 1$ at 1, use both partners. The top becomes $\frac{x - 1}{\sqrt{x + 3} + 2}$, the bottom $\frac{x - 1}{\sqrt{x} + 1}$. Cancel $x - 1$, put 1: $\frac{1 + 1}{2 + 2}$.`,
       r`What is $\lim_{x\to4} \frac{\sqrt{x} - 2}{\sqrt{x + 5} - 3}$?`,
       r`$\frac{3}{2}$`,
       [[r`$\frac{2}{3}$`, r`You turned it over. The partner of the bottom goes on top.`], [r`1`, r`The two roots do not cancel each other. Rationalise both.`]],
@@ -137,7 +137,7 @@ export const TEACH: TeachSet = {
   "cetlim-derivative-in-disguise": teaching(
     r`$\frac{f(x) - f(a)}{x - a}$ is $f'(a)$. For $\frac{0}{0}$ only, differentiate top and bottom separately.`,
     step(
-      r`$\frac{f(x) - f(a)}{x - a}$ is the slope of the line joining two points on a curve. As they meet, it becomes the slope of the tangent, $f'(a)$.`,
+      r`$\frac{f(x) - f(a)}{x - a}$ is the slope of the line joining two points on a curve. As they meet, it becomes the tangent's slope, $f'(a)$. Finding it is called differentiating: $x^n$ gives $nx^{n-1}$, $x$ gives 1, a number gives 0.`,
       r`What is $\lim_{x\to2} \frac{x^3 + x - 10}{x - 2}$?`,
       r`13`,
       [[r`10`, r`That is the value $f(2)$. You want the slope.`], [r`12`, r`The slope of $x$ is 1. Add it.`]],
@@ -177,25 +177,25 @@ export const TEACH: TeachSet = {
       r`Make $3^2 + k$ equal to 0.`
     ),
     step(
-      r`With two unknown letters, that gives your first equation. Put $a$ into the top and set it to 0.`,
+      r`With two unknown letters, that gives your first equation. Put the number that makes the bottom 0 into the top, and set the top to 0.`,
       r`$\lim_{x\to1} \frac{x^2 + ax + b}{x - 1}$ is finite. Which holds?`,
       r`$1 + a + b = 0$`,
       [[r`$a + b = 0$`, r`You left out $x^2$, which is 1 at $x = 1$.`], [r`$1 - a + b = 0$`, r`That puts $x = -1$. Here $x = 1$.`]],
       r`Put $x = 1$ in the top and set it to 0.`
     ),
     step(
-      r`Now the top is $\frac{0}{0}$ with the bottom, so the limit is the top's slope at that point. For $x^2 + ax + b$ at 2, the slope is $4 + a$.`,
+      r`Now you have $\frac{0}{0}$. With $x - 2$ below, the limit is the slope of the top at 2. The slope of $x^2 + ax + b$ is $2x + a$, so at 2 it is $4 + a$.`,
       r`$\lim_{x\to1} \frac{x^2 + ax + b}{x - 1} = 5$. What is $a + b$?`,
       r`$-1$`,
       [[r`7`, r`$b$ is minus, from $1 + a + b = 0$.`], [r`1`, r`The signs are turned. Find $a$ from the slope, then $b$.`]],
       r`$2 + a = 5$, then $1 + a + b = 0$.`
     ),
     step(
-      r`If the bottom is $(x - 1)^2$, the top must have $(x - 1)^2$ too. For a cubic, write it as $(x - 1)^2(x + k)$. The limit is then $1 + k$.`,
-      r`$p(x) = (x - 2)^2(x + k)$ and $\lim_{x\to2} \frac{p(x)}{(x - 2)^2} = 7$. What is $k$?`,
-      r`5`,
-      [[r`7`, r`The other factor is $x + k$. Put $x = 2$ in it.`], [r`9`, r`$2 + k = 7$, so take 2 away.`]],
-      r`Cancel the squares, then put $x = 2$.`
+      r`If the bottom is $(x - 1)^2$, the top has it too. A top $x^3 + ax^2 + bx + c$ is then $(x - 1)^2(x + k)$. The limit is $1 + k$. Multiply out to read $a$, $b$, $c$.`,
+      r`$\lim_{x\to2} \frac{x^3 + ax^2 + bx + c}{(x - 2)^2} = 7$. What is $c$?`,
+      r`20`,
+      [[r`5`, r`5 is $k$. The number term of $(x - 2)^2(x + k)$ is $4k$.`], [r`$-20$`, r`$(x - 2)^2$ ends in $+4$, not $-4$.`]],
+      r`$2 + k = 7$. Then multiply the number terms of $(x - 2)^2$ and $x + k$.`
     )
   ),
 };

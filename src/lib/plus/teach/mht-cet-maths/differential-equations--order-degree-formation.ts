@@ -55,7 +55,7 @@ export const TEACH: TeachSet = {
       r`Ignore the powers and compare the derivatives only.`
     ),
     step(
-      r`Roots, fraction powers, sin or a fraction line do not change the order either. Just find the highest derivative anywhere.`,
+      r`Roots, fraction powers, sin or a fraction line do not change the order either. Just find the highest derivative anywhere. A dash is a short way to write: $y'$ is $\frac{dy}{dx}$, $y''$ is the second derivative, $y'''$ the third.`,
       r`What is the order of $\sqrt{y'''} + \sin(y') = (y'')^4$?`,
       r`3`,
       [[r`4`, r`4 is a power on $y''$.`], [r`2`, r`There is a $y'''$ under the root. It still counts.`]],
@@ -66,7 +66,7 @@ export const TEACH: TeachSet = {
   "cetde-degree-clear-radicals": teaching(
     r`Remove roots, fraction powers and denominators first. Then degree is the power of the highest derivative.`,
     step(
-      r`The degree is the power of the highest order derivative. In $(y'')^3 + y' = x$ the highest is $y''$, so the degree is 3. Powers of lower ones do not matter.`,
+      r`Here $y'$ means the first derivative and $y''$ the second. The degree is the biggest power of the highest derivative. In $(y'')^3 + y' = x$ the highest is $y''$, so the degree is 3. Powers of lower ones do not matter.`,
       r`What is the degree of $(y'')^2 + (y')^7 = 0$?`,
       r`2`,
       [[r`7`, r`7 sits on $y'$, which is not the highest derivative.`], [r`9`, r`Powers are not added. Read one power only.`]],
@@ -76,8 +76,8 @@ export const TEACH: TeachSet = {
       r`If a derivative is under a root, remove the root first. For $\sqrt{y''} = y'$, square both sides: $y'' = (y')^2$. The degree is 1.`,
       r`What is the degree of $\sqrt{1 + (y')^2} = y''$?`,
       r`2`,
-      [[r`1`, r`Square first. The right side becomes $(y'')^2$.`], [r`$\frac{1}{2}$`, r`A degree is read only after the root is gone.`]],
-      r`Square both sides: $1 + (y')^2 = (y'')^2$.`
+      [[r`1`, r`Remove the root first. Then read the power of $y''$.`], [r`$\frac{1}{2}$`, r`A degree is read only after the root is gone.`]],
+      r`Square both sides. What happens to $y''$ on the right?`
     ),
     step(
       r`With two fraction powers, raise both sides to the LCM of the bottom numbers. For $(y'')^{1/2} = (y')^{1/3}$, take power 6: $(y'')^3 = (y')^2$.`,
@@ -91,7 +91,7 @@ export const TEACH: TeachSet = {
       r`What is the degree of $y'' + \dfrac{4}{y''} = x$?`,
       r`2`,
       [[r`1`, r`Multiply by $y''$ first. The first term changes.`], [r`Not defined`, r`A fraction can be cleared by multiplying.`]],
-      r`It becomes $(y'')^2 + 4 = xy''$.`
+      r`Multiply all three terms by $y''$. Then find its biggest power.`
     )
   ),
 
@@ -148,7 +148,7 @@ export const TEACH: TeachSet = {
       r`What is the order for $y = (c_1 - c_2)e^{2x} + c_3\cos(x + c_4)$?`,
       r`3`,
       [[r`4`, r`$c_1 - c_2$ is just one number.`], [r`2`, r`$c_4$ is inside the cos, so it stays on its own.`]],
-      r`Count: the number before $e^{2x}$, the number before cos, and the number inside cos.`
+      r`First write $c_1 - c_2$ as one letter. Then count every free letter that is left.`
     )
   ),
 
@@ -164,24 +164,24 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Anything that is fixed is not a constant to remove. All lines through $(1, 2)$ are $y - 2 = m(x - 1)$. Only $m$ is free, so the order is 1.`,
-      r`$(y - k)^2 = 8(x - h)$, where $h$ and $k$ are free. What is the order?`,
+      r`$(y - k)^2 = 8(x - h)$, is a parabola with a fixed latus rectum of 8, and $h$, $k$ are free. What is the order?`,
       r`2`,
       [[r`3`, r`The 8 is fixed. It is not an arbitrary constant.`], [r`1`, r`Both $h$ and $k$ are free.`]],
       r`Count only the free letters.`
     ),
     step(
-      r`Parabolas with axis parallel to the y axis are $y = ax^2 + bx + c$. Three free letters, so three derivatives: $\frac{d^3y}{dx^3} = 0$.`,
+      r`Parabolas with axis parallel to the y axis are $y = ax^2 + bx + c$. Three free letters, so three derivatives: $\frac{d^3y}{dx^3} = 0$. In the same way, all straight lines give $\frac{d^2y}{dx^2} = 0$.`,
       r`All circles $(x - h)^2 + (y - k)^2 = p^2$, with $h, k, p$ free. What is the order?`,
       r`3`,
       [[r`2`, r`The radius $p$ is free too.`], [r`1`, r`The squares are not the order. Count the free letters.`]],
-      r`Centre needs two numbers and the radius one.`
+      r`Which letters can change from circle to circle? Count each one.`
     ),
     step(
       r`Read the degree from the final equation. For $y = mx + \frac{1}{m}$, one derivative gives $m = y'$. So $y = xy' + \frac{1}{y'}$, then $yy' = x(y')^2 + 1$: degree 2.`,
       r`For $y = mx + m^3$, what is the degree?`,
       r`3`,
       [[r`1`, r`1 is the order. Put $y'$ in place of $m$ and read its power.`], [r`2`, r`Here $m$ is cubed, not turned over.`]],
-      r`It becomes $y = xy' + (y')^3$.`
+      r`Differentiate once to find what $m$ is. Then put that in place of $m$.`
     )
   ),
 
@@ -209,11 +209,11 @@ export const TEACH: TeachSet = {
       r`Differentiate twice and compare with $y$.`
     ),
     step(
-      r`Sometimes one derivative leaves a constant still there. Make it stand alone, then differentiate again so that it drops out.`,
-      r`What is the equation for $(x - a)^2 = 2(y - b)$?`,
-      r`$y'' = 1$`,
-      [[r`$y' = x$`, r`One derivative gives $x - a = y'$. The $a$ cannot be dropped.`], [r`$y'' = 0$`, r`The derivative of $x$ is 1, not 0.`]],
-      r`First you get $x - a = y'$. Differentiate once more.`
+      r`Sometimes one derivative leaves a constant still there. Then differentiate again. For $(x - a)^2 = 2(y - b)$, once gives $x - a = y'$, and again gives $1 = y''$. If a constant is still left, replace it using the first result.`,
+      r`What is the equation for $(y - a)^2 = 4(x - b)$?`,
+      r`$2y'' + (y')^3 = 0$`,
+      [[r`$(y - a)y'' + (y')^2 = 0$`, r`$a$ is still there. The first derivative tells you what $y - a$ equals.`], [r`$y'' = 0$`, r`Here $y$ is squared, so after one derivative $y - a$ still multiplies $y'$.`]],
+      r`Once gives $(y - a)y' = 2$. Use the product rule, then put $\frac{2}{y'}$ for $y - a$.`
     )
   ),
 
@@ -228,7 +228,7 @@ export const TEACH: TeachSet = {
       { title: "Circles through the origin, centres on the x axis", axes: { ticks: false }, items: [{ kind: "circle", center: [1, 0], r: 1 }, { kind: "circle", center: [2, 0], r: 2 }, { kind: "circle", center: [-1.5, 0], r: 1.5 }] }
     ),
     step(
-      r`Now remove $a$. Differentiate $x^2 + y^2 = 2ax$ to get $2x + 2yy' = 2a$. This gives $a = x + yy'$. Put it back into the circle.`,
+      r`Now remove $a$. Since $y$ changes with $x$, the derivative of $y^2$ is $2yy'$. So differentiate $x^2 + y^2 = 2ax$ to get $2x + 2yy' = 2a$. This gives $a = x + yy'$. Put it back into the circle.`,
       r`What do you get?`,
       r`$y^2 = x^2 + 2xyy'$`,
       [[r`$y^2 = x^2 - 2xyy'$`, r`$2ax$ is $2x^2 + 2xyy'$. Both are plus.`], [r`$x^2 + y^2 = x + yy'$`, r`$x + yy'$ is $a$ only. The circle has $2ax$.`]],
@@ -246,7 +246,7 @@ export const TEACH: TeachSet = {
       r`Centre $(3, -1)$, any radius. What is $y'$?`,
       r`$\dfrac{3 - x}{y + 1}$`,
       [[r`$\dfrac{x - 3}{y + 1}$`, r`The term $x - 3$ changes sign when it crosses.`], [r`$\dfrac{3 - x}{y - 1}$`, r`The centre has $y = -1$, so the bracket is $y - (-1)$.`]],
-      r`Start with $(x - 3) + (y + 1)y' = 0$.`
+      r`Write the circle with centre $(3, -1)$ first. Then differentiate it.`
     )
   ),
 
@@ -264,17 +264,17 @@ export const TEACH: TeachSet = {
       r`$y = e^{-mx}$ solves $y'' + 5y' + 4y = 0$. What is $m$?`,
       r`1 or 4`,
       [[r`$-1$ or $-4$`, r`That is for $e^{mx}$. Here $y'$ brings down $-m$.`], [r`2 or 3`, r`Their product must be 4, from the last number.`]],
-      r`It gives $m^2 - 5m + 4 = 0$.`
+      r`Here $y' = -me^{-mx}$. Find $y''$ too, put both in, and cancel $e^{-mx}$.`
     ),
     step(
       r`If $x$ and $y$ are both given through $t$, then $\frac{dy}{dx}$ is $\frac{dy}{dt}$ divided by $\frac{dx}{dt}$.`,
       r`$x = t^2$, $y = t^3$. What is $\frac{dy}{dx}$?`,
       r`$\dfrac{3t}{2}$`,
       [[r`$3t^2$`, r`That is only $\frac{dy}{dt}$. Divide by $\frac{dx}{dt}$.`], [r`$\dfrac{2}{3t}$`, r`You divided the wrong way round.`]],
-      r`Divide $3t^2$ by $2t$.`
+      r`Differentiate $x$ and $y$ with respect to $t$. Then divide.`
     ),
     step(
-      r`To name the family, solve the equation. $y\,\frac{dy}{dx} = x$ gives $y\,dy = x\,dx$, so $y^2 - x^2 = c$. These are hyperbolas.`,
+      r`To name the family, solve the equation. $y\,\frac{dy}{dx} = x$ gives $y\,dy = x\,dx$, so $y^2 - x^2 = c$. When $c$ is not 0, these are hyperbolas.`,
       r`What does $x + y\,\dfrac{dy}{dx} = 0$ give?`,
       r`Circles`,
       [[r`Hyperbolas`, r`Here the two squares come with a plus sign.`], [r`Straight lines`, r`Both $x$ and $y$ become squared when you integrate.`]],

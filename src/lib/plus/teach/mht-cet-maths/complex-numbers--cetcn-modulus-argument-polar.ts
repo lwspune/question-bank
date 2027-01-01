@@ -31,7 +31,7 @@ export const TEACH: TeachSet = {
       r`$|1 + i| = \sqrt{2}$, so the top length is $(\sqrt{2})^4$.`
     ),
     step(
-      r`A square root works the same way. If $w^2 = z$, then $|w|^2 = |z|$. The conjugate has the same length too.`,
+      r`A square root works the same way. If $w^2 = z$, then $|w|^2 = |z|$. The conjugate $x - iy$ has the same length as $x + iy$.`,
       r`$w^2 = 6 + 8i$. What is $|w|$?`,
       r`$\sqrt{10}$`,
       [[r`10`, r`That is $|w^2|$. Take one more root.`], [r`5`, r`A square root does not halve the length.`]],
@@ -42,7 +42,7 @@ export const TEACH: TeachSet = {
   "cetcn-argument-and-quadrant": teaching(
     r`Find the small angle, then see the quadrant: $\alpha$, $\pi - \alpha$, $-(\pi - \alpha)$, $-\alpha$.`,
     step(
-      r`The argument is the angle the arrow makes with the positive x axis. For a point in the first quarter, $\tan\theta = \frac{y}{x}$ gives it straight away.`,
+      r`The argument is the angle the arrow makes with the positive x axis. For a point in the first quarter, $\tan\theta = \frac{y}{x}$ gives it straight away. Angles are written with $\pi = 180^\circ$.`,
       r`What is the argument of $\sqrt{3} + i$?`,
       r`$\dfrac{\pi}{6}$`,
       [[r`$\dfrac{\pi}{3}$`, r`$\tan\theta$ is $y$ over $x$, not $x$ over $y$.`], [r`$\dfrac{\pi}{4}$`, r`That needs $x$ and $y$ to be equal.`]],
@@ -73,30 +73,30 @@ export const TEACH: TeachSet = {
   ),
 
   "cetcn-polar-form-and-de-moivre": teaching(
-    r`In polar form a power multiplies the angle. Turn $\sin\theta + i\cos\theta$ into $i(\cos\theta - i\sin\theta)$ first.`,
+    r`A power $n$ makes the length $r^n$ and the angle $n\theta$; a fraction takes away the bottom angle. Turn $\sin\theta + i\cos\theta$ into $i(\cos\theta - i\sin\theta)$ first.`,
     step(
-      r`An arrow is also fixed by its length $r$ and angle $\theta$: $z = r(\cos\theta + i\sin\theta)$. This is the polar form.`,
+      r`An arrow is also fixed by its length $r$ and angle $\theta$: $z = r(\cos\theta + i\sin\theta)$. This is the polar form, also written $re^{i\theta}$.`,
       r`What is the polar form of $1 + i$?`,
       r`$\sqrt{2}\left(\cos\dfrac{\pi}{4} + i\sin\dfrac{\pi}{4}\right)$`,
       [[r`$2\left(\cos\dfrac{\pi}{4} + i\sin\dfrac{\pi}{4}\right)$`, r`2 is the square of the length. Take the root.`], [r`$\cos\dfrac{\pi}{4} + i\sin\dfrac{\pi}{4}$`, r`This arrow has length 1. Yours is longer.`]],
       r`Find the length of $1 + i$, then its angle.`
     ),
     step(
-      r`Multiplying numbers adds their angles. So a power $n$ multiplies the angle by $n$: $(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta$.`,
-      r`What is $\left(\cos\dfrac{\pi}{9} + i\sin\dfrac{\pi}{9}\right)^3$?`,
-      r`$\cos\dfrac{\pi}{3} + i\sin\dfrac{\pi}{3}$`,
-      [[r`$3\cos\dfrac{\pi}{9} + 3i\sin\dfrac{\pi}{9}$`, r`The 3 goes inside, to the angle. It does not go in front.`], [r`$\cos\dfrac{\pi}{27} + i\sin\dfrac{\pi}{27}$`, r`The angle is multiplied by 3, not divided.`]],
-      r`Work out 3 times $\frac{\pi}{9}$.`
+      r`Multiplying numbers multiplies lengths and adds angles. So for a whole number power $n$, the length becomes $r^n$ and the angle becomes $n\theta$.`,
+      r`What is $\left[2\left(\cos\dfrac{\pi}{9} + i\sin\dfrac{\pi}{9}\right)\right]^3$?`,
+      r`$8\left(\cos\dfrac{\pi}{3} + i\sin\dfrac{\pi}{3}\right)$`,
+      [[r`$6\left(\cos\dfrac{\pi}{3} + i\sin\dfrac{\pi}{3}\right)$`, r`You did 2 times 3. The length needs $2 \times 2 \times 2$.`], [r`$2\left(\cos\dfrac{\pi}{3} + i\sin\dfrac{\pi}{3}\right)$`, r`The length 2 takes the power too.`]],
+      r`Do two things: cube the 2, and take the angle 3 times.`
     ),
     step(
-      r`In a fraction of powers, find each angle first. Then take the bottom angle from the top angle.`,
-      r`$\dfrac{(\cos 3\theta + i\sin 3\theta)^4}{(\cos 2\theta + i\sin 2\theta)^5}$ is $\cos A + i\sin A$. What is $A$?`,
-      r`$2\theta$`,
-      [[r`$22\theta$`, r`You added. A fraction needs the bottom angle taken away.`], [r`$-\theta$`, r`Multiply each angle by its power first.`]],
-      r`The top angle is $12\theta$ and the bottom angle is $10\theta$.`
+      r`The conjugate $1 - i$ has the same length $r$ as $1 + i$, but its angle is $-\theta$, not $\theta$. So when you add the two $n$th powers, the $i\sin$ parts cancel: the sum is $2r^n\cos n\theta$.`,
+      r`What is $(1 + i)^4 + (1 - i)^4$?`,
+      r`$-8$`,
+      [[r`$-4$`, r`That is only one of the two powers. Add both.`], [r`$8$`, r`Check $\cos\pi$. It is $-1$.`]],
+      r`Here $r = \sqrt{2}$, $\theta = \dfrac{\pi}{4}$ and $n = 4$.`
     ),
     step(
-      r`$\sin\theta + i\cos\theta$ is not in polar form: sin and cos are the wrong way round. Write it as $i(\cos\theta - i\sin\theta)$, then power it.`,
+      r`$\sin\theta + i\cos\theta$ is not in polar form: sin and cos are the wrong way round. Write it as $i(\cos\theta - i\sin\theta)$. The bracket has angle $-\theta$. Then power both parts.`,
       r`What is $(\sin\theta + i\cos\theta)^4$?`,
       r`$\cos 4\theta - i\sin 4\theta$`,
       [[r`$\sin 4\theta + i\cos 4\theta$`, r`The angle rule needs cos first. Rewrite the bracket.`], [r`$\cos 4\theta + i\sin 4\theta$`, r`The minus inside the bracket stays with the angle.`]],
@@ -114,14 +114,14 @@ export const TEACH: TeachSet = {
       r`Compare the $i$ parts on both sides.`
     ),
     step(
-      r`The plain parts give $\sqrt{x^2 + b^2} = a - x$. Square both sides. The $x^2$ cancels and $x$ comes out.`,
+      r`The parts without $i$ give $|z| + x = a$, so $\sqrt{x^2 + b^2} = a - x$. Square both sides. The $x^2$ cancels and $x$ comes out.`,
       r`$\sqrt{x^2 + 1} = 3 - x$. What is $x$?`,
       r`$\dfrac{4}{3}$`,
-      [[r`$\dfrac{3}{2}$`, r`The 1 got lost. Keep it when you square.`], [r`$\dfrac{5}{3}$`, r`$6x = 9 - 1$, not $9 + 1$.`]],
+      [[r`$\dfrac{3}{2}$`, r`The 1 got lost. Keep it when you square.`], [r`$\dfrac{5}{3}$`, r`The 1 changes sign when it crosses to the other side.`]],
       r`$x^2 + 1 = 9 - 6x + x^2$.`
     ),
     step(
-      r`Then $|z|$ is what the right side says: $|z| = a - x$.`,
+      r`The plain parts say $|z| + x = a$. So once you have $x$, you get $|z| = a - x$.`,
       r`$|z| + z = 6 + 2i$ gives $x = \dfrac{8}{3}$. What is $|z|$?`,
       r`$\dfrac{10}{3}$`,
       [[r`$\dfrac{8}{3}$`, r`That is $x$. The question asks for $|z|$.`], [r`$\dfrac{26}{3}$`, r`$|z| + x = 6$, so take $x$ away from 6.`]],
@@ -153,7 +153,7 @@ export const TEACH: TeachSet = {
       r`Compare what is under the two roots.`
     ),
     step(
-      r`Now put $a$ back and clear the bottom with its conjugate. For $a = 2$: $\dfrac{2i(2 + i)}{5} = -\dfrac{2}{5} + \dfrac{4}{5}i$.`,
+      r`Now put $a$ back and clear the bottom with its conjugate. For $a = 2$: $\dfrac{2i}{2 - i} = \dfrac{2i(2 + i)}{5} = -\dfrac{2}{5} + \dfrac{4}{5}i$.`,
       r`What is $z = \dfrac{2i}{3 - i}$?`,
       r`$-\dfrac{1}{5} + \dfrac{3}{5}i$`,
       [[r`$\dfrac{1}{5} + \dfrac{3}{5}i$`, r`$2i \times i$ is $-2$, so the plain part is minus.`], [r`$-\dfrac{1}{5} - \dfrac{3}{5}i$`, r`$2i \times 3$ is plus $6i$.`]],

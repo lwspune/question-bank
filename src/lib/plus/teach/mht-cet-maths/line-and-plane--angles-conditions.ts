@@ -7,61 +7,66 @@ const r = String.raw;
 /** MHT-CET Maths, Line and Plane: Angles between lines and planes, direction conditions. */
 export const TEACH: TeachSet = {
   "cetlp-dr-dc-foundations": teaching(
-    r`Bottom numbers give a line's direction, front numbers give a plane's normal. Divide by the length for cosines.`,
+    r`Line: direction from the bottom numbers, when each top is like $x - 2$. Plane: normal from the front numbers. Divide by length for cosines.`,
     step(
-      r`A line's direction is any arrow along it. Its three parts are called direction ratios. In the fraction form of a line they are the bottom numbers.`,
+      r`A line's direction is any arrow along it. Its three parts are called direction ratios. In a line written as fractions, with tops like $x - 5$, they are the bottom numbers.`,
       r`What are direction ratios of $\frac{x-1}{2} = \frac{y+3}{-1} = \frac{z}{2}$?`,
       r`$2, -1, 2$`,
-      [[r`$1, -3, 0$`, r`These come from the top numbers. They give a point.`], [r`$-1, 3, 0$`, r`That is a point on the line, not its direction.`]],
+      [[r`$1, -3, 0$`, r`That is a point on the line, not its direction.`], [r`$-1, 3, 0$`, r`You copied the numbers from the tops. Look below the fraction bar.`]],
       r`Read only the numbers under the line in each fraction.`
     ),
     step(
-      r`Direction cosines are the ratios divided by the length of the arrow. Then their squares add to 1.`,
+      r`Direction cosines are the cos of the angles with the x, y and z axes. Get them by dividing each ratio by the arrow's length: square the ratios, add, take the root. The cosines' squares add to 1.`,
       r`What are the direction cosines for ratios $2, -1, 2$?`,
       r`$\frac{2}{3}, -\frac{1}{3}, \frac{2}{3}$`,
       [[r`$\frac{2}{9}, -\frac{1}{9}, \frac{2}{9}$`, r`9 is the sum of squares. Take its root to get the length.`], [r`$\frac{2}{3}, \frac{1}{3}, \frac{2}{3}$`, r`The middle ratio is minus, so its cosine is minus too.`]],
       r`The length is $\sqrt{4 + 1 + 4}$.`
     ),
     step(
-      r`A line may have $z = 5$ all along. Then it never climbs, and its z ratio is 0. Keep that 0 in your working.`,
-      r`A line goes along $\frac{x-1}{3} = \frac{y-2}{4}$ with $z = 5$. What is the length of its direction arrow $(3, 4, 0)$?`,
-      r`5`,
-      [[r`7`, r`Lengths need squares and a root, not a plain sum.`], [r`25`, r`That is the square of the length.`]],
-      r`Find $\sqrt{9 + 16 + 0}$.`,
-      draw("Seen from above: the line does not climb", { A: [0, 0], B: [3, 4], C: [3, 0] }, [arrow("A", "B"), side("A", "C", "3"), side("C", "B", "4")])
+      r`A line may have $z = 5$ all along. Then z never changes, so its z ratio is 0. Keep that 0 in your working.`,
+      r`A line has $x = 2$ all along, and $\frac{y-1}{3} = \frac{z+4}{4}$. What are its direction ratios?`,
+      r`$0, 3, 4$`,
+      [[r`$2, 3, 4$`, r`2 is the value of x. A ratio tells how much x changes.`], [r`$1, 3, 4$`, r`x does not change at all, so its ratio is not 1.`]],
+      r`How much does x change as you move along the line?`
+    ),
+    step(
+      r`A plane has one arrow standing at $90^\circ$ to it, called the normal. For $2x + 5y - z = 7$ it is $(2, 5, -1)$, the numbers in front.`,
+      r`What is the normal of the plane $3x - 4y + z = 5$?`,
+      r`$(3, -4, 1)$`,
+      [[r`$(3, 4, 1)$`, r`The minus sign belongs to the y part.`], [r`$(3, -4, 5)$`, r`5 is on the right side. Read what stands in front of z.`]],
+      r`Read the number in front of x, then y, then z, with signs.`
     )
   ),
 
   "cetlp-angle-between-lines": teaching(
     r`Use only the directions. Take the dot product without its sign, divided by both lengths.`,
     step(
-      r`The angle between two lines depends only on their directions. Dot them and divide by both lengths to get $\cos\theta$.`,
+      r`The angle between two lines depends only on their directions. Dot them: multiply matching parts and add. Then divide by both lengths to get $\cos\theta$.`,
       r`What is the angle between directions $(1, 0, 0)$ and $(1, 1, 0)$?`,
       r`$45^\circ$`,
       [[r`$60^\circ$`, r`The second length is $\sqrt{2}$, not 2.`], [r`$90^\circ$`, r`The dot product is 1, not 0.`]],
-      r`Dot product 1, lengths 1 and $\sqrt{2}$.`,
-      draw("Only the directions matter", { O: [0, 0], A: [4, 0], B: [3, 3] }, [arrow("O", "A"), arrow("O", "B"), angle("O", "A", "B", "θ")])
+      r`Dot product 1, lengths 1 and $\sqrt{2}$.`
     ),
     step(
-      r`Two lines make a small angle and a big one. Questions want the acute one. So drop the minus sign of the dot product.`,
+      r`Two lines make a small angle and a big one. Questions want the acute one, below $90^\circ$. So drop the minus sign of the dot product.`,
       r`The dot product is $-3$ and both lengths are $\sqrt{6}$. What is $\cos\theta$ for the acute angle?`,
       r`$\frac{1}{2}$`,
       [[r`$-\frac{1}{2}$`, r`A minus cosine gives the wide angle.`], [r`$\frac{1}{12}$`, r`$\sqrt{6} \times \sqrt{6}$ is 6, not 36.`]],
       r`Take 3 over the product of the two lengths.`
     ),
     step(
-      r`Some lines come as $2x = 3y = -z$. Divide all of it by 6 to get $\frac{x}{3} = \frac{y}{2} = \frac{z}{-6}$. Now the bottom numbers are the direction.`,
+      r`Some lines come as $2x = 3y = -z$. Divide all of it by 6, which 2 and 3 both go into, to get $\frac{x}{3} = \frac{y}{2} = \frac{z}{-6}$. Now the bottom numbers are the direction.`,
       r`What is the direction of $6x = 3y = -2z$?`,
       r`$1, 2, -3$`,
       [[r`$6, 3, -2$`, r`These are the numbers in front. The direction is the bottom numbers.`], [r`$1, 2, 3$`, r`The z part has a minus sign. Keep it.`]],
       r`Divide every part by 6.`
     ),
     step(
-      r`In a cube of side 1, a diagonal has direction $(1, 1, 1)$ and an edge $(1, 0, 0)$. So $\cos\theta = \frac{1}{\sqrt{3}}$.`,
-      r`A right triangle has next side 1 and long side $\sqrt{3}$ for $\theta$. What is $\tan\theta$?`,
+      r`In a cube of side 1, a diagonal has direction $(1, 1, 1)$ and an edge $(1, 0, 0)$. So $\cos\theta = \frac{1}{\sqrt{3}}$. Answers often use tan: $\tan^{-1} 2$ means the angle whose tan is 2.`,
+      r`In a right triangle, the side next to $\theta$ is 1 and the longest side is $\sqrt{3}$. What is $\tan\theta$?`,
       r`$\sqrt{2}$`,
-      [[r`$\frac{1}{\sqrt{2}}$`, r`tan is the far side over the next side, not the other way.`], [r`$\sqrt{3}$`, r`That is the long side. tan uses the far side.`]],
-      r`First find the far side: $\sqrt{3 - 1}$.`,
+      [[r`$\frac{1}{\sqrt{2}}$`, r`tan is the facing side over the next side, not the other way.`], [r`$\sqrt{3}$`, r`That is the longest side. tan uses the side facing the angle.`]],
+      r`First find the side facing $\theta$: $\sqrt{3 - 1}$.`,
       draw("The triangle for the cube angle", { A: [0, 0], B: [1, 0], C: [1, 1.414] }, [side("A", "B", "1", false), side("B", "C", undefined, false), side("A", "C", "√3", false), angle("A", "B", "C", "θ"), angle("B", "C", "A")])
     )
   ),
@@ -69,17 +74,17 @@ export const TEACH: TeachSet = {
   "cetlp-angle-between-planes": teaching(
     r`Angle between planes is the angle between their normals. With an unknown, square both sides.`,
     step(
-      r`A plane is fixed by its normal. So the angle between two planes is the angle between the two normals. Start with their dot product.`,
+      r`A plane's tilt is set by its normal, the numbers in front of x, y, z. So the angle between two planes is the angle between the normals. Start with their dot product.`,
       r`What is the dot product of the normals of $x + y + z = 2$ and $2x - y + z = 5$?`,
       r`2`,
       [[r`4`, r`The y part of the second normal is minus.`], [r`10`, r`The 2 and 5 on the right are not parts of the normals.`]],
       r`Use $(1, 1, 1)$ and $(2, -1, 1)$.`
     ),
     step(
-      r`Then divide by both lengths, as for lines: $\cos\theta = \dfrac{|@p\cdot@q|}{|@p||@q|}$.`,
+      r`Then divide by both lengths, as for lines: $\cos\theta = \dfrac{|@p\cdot@q|}{|@p||@q|}$. Here $@p, @q$ are the normals and $|@p|$ means length.`,
       r`Normals are $(1, 0, 1)$ and $(0, 1, 1)$. What is the angle?`,
       r`$60^\circ$`,
-      [[r`$45^\circ$`, r`That needs $\cos\theta = \frac{1}{\sqrt{2}}$. Both lengths go under the dot product.`], [r`$90^\circ$`, r`The dot product is 1, not 0.`]],
+      [[r`$45^\circ$`, r`You divided by only one length. Divide by both.`], [r`$90^\circ$`, r`The dot product is 1, not 0.`]],
       r`Dot product 1. Each length is $\sqrt{2}$.`
     ),
     step(
@@ -101,7 +106,7 @@ export const TEACH: TeachSet = {
   "cetlp-angle-line-plane": teaching(
     r`Line with plane uses sin: dot the direction with the normal, divide by both lengths.`,
     step(
-      r`The formula only knows the normal, which is at $90^\circ$ to the plane. So the angle with the plane is what is left from $90^\circ$.`,
+      r`We find this angle using the normal, which is at $90^\circ$ to the plane. The angle with the plane is what is left from $90^\circ$.`,
       r`A line makes $70^\circ$ with the normal. What is its angle with the plane?`,
       r`$20^\circ$`,
       [[r`$70^\circ$`, r`That is the angle with the normal.`], [r`$110^\circ$`, r`Take it from $90^\circ$, not from $180^\circ$.`]],
@@ -109,25 +114,25 @@ export const TEACH: TeachSet = {
       draw("Line, plane and normal", { P: [-1, 0], Q: [5, 0], O: [0, 0], N: [0, 4], L: [3.464, 2] }, [side("P", "Q", "plane", false), arrow("O", "N", "normal"), arrow("O", "L", "line"), angle("O", "Q", "L", "θ")])
     ),
     step(
-      r`Because of this swap, the formula gives $\sin\theta$: $\sin\theta = \dfrac{|@d\cdot@n|}{|@d||@n|}$, where $@d$ is the line's direction and $@n$ the normal.`,
+      r`So the cos with the normal is the sin with the plane: $\sin\theta = \dfrac{|@d\cdot@n|}{|@d||@n|}$. In $@r = @a + \lambda@d$ the direction is $@d$. In $@r\cdot@n = 10$ the normal is $@n$. $3#i + #j - 2#k$ means $(3, 1, -2)$.`,
       r`$@d = (1, -1, 2)$ and $@n = (2, 1, 1)$. What is the angle between line and plane?`,
       r`$30^\circ$`,
       [[r`$60^\circ$`, r`You took the value as cos. Here it is sin.`], [r`$\sin^{-1}\frac{5}{6}$`, r`$-1 \times 1$ is minus 1 in the dot product.`]],
       r`Dot product 3. Each length is $\sqrt{6}$.`
     ),
     step(
-      r`Make each part of the line look like $x$ minus a number, over a number. $2 - y$ is $-(y - 2)$, so its ratio is minus.`,
+      r`Make each part of the line look like $x$ minus a number, over a number. $5 - y$ is $-(y - 5)$, so its ratio is minus. $3z - 9$ is $3(z - 3)$, so divide top and bottom by 3.`,
       r`What is the direction of $x - 1 = 2 - y = \frac{2z - 6}{4}$?`,
       r`$1, -1, 2$`,
       [[r`$1, 1, 2$`, r`$2 - y$ turns the sign of the middle part.`], [r`$1, -1, 4$`, r`Divide $2z - 6$ and 4 by 2 first.`]],
       r`Make each top a single letter minus a number, then look at the bottoms.`
     ),
     step(
-      r`Sometimes the angle is given as a $\cos^{-1}$. Change it to sin before you use the formula: $\sin\theta = \sqrt{1 - \cos^2\theta}$.`,
-      r`$\theta = \cos^{-1}\frac{4}{5}$. What is $\sin\theta$?`,
-      r`$\frac{3}{5}$`,
-      [[r`$\frac{4}{5}$`, r`That is the cos of the angle, not the sin.`], [r`$\frac{1}{5}$`, r`Square first, then take from 1, then the root.`]],
-      r`Find $\sqrt{1 - \frac{16}{25}}$.`
+      r`Some questions give the angle and hide a number $k$. If the angle is a $\cos^{-1}$, first get $\sin\theta = \sqrt{1 - \cos^2\theta}$. Put it in the formula and square.`,
+      r`$\theta = \cos^{-1}\frac{2\sqrt{2}}{3}$, direction $(1, 0, 0)$, normal $(1, 2, k)$. What is $k^2$?`,
+      r`4`,
+      [[r`9`, r`The length of the normal also has 1 and 4 under its root.`], [r`8`, r`The 2 in the normal also counts in its length.`]],
+      r`$\sin\theta = \frac{1}{3}$, so $\dfrac{1}{\sqrt{5 + k^2}} = \dfrac{1}{3}$.`
     )
   ),
 
@@ -137,7 +142,7 @@ export const TEACH: TeachSet = {
       r`No angle number needed here. If two lines are perpendicular, the dot product of their directions is 0.`,
       r`Directions $(m, 2, -1)$ and $(3, -1, 4)$ are perpendicular. What is $m$?`,
       r`2`,
-      [[r`$-2$`, r`$3m - 6 = 0$, so move the 6 across with a plus.`], [r`$\frac{2}{3}$`, r`$2 \times (-1)$ is minus 2. Check the middle sign.`]],
+      [[r`$-2$`, r`A number changes sign when it moves to the other side.`], [r`$\frac{2}{3}$`, r`$2 \times (-1)$ is minus 2. Check the middle sign.`]],
       r`$3m - 2 - 4 = 0$.`
     ),
     step(
@@ -151,7 +156,7 @@ export const TEACH: TeachSet = {
       r`A line parallel to a plane runs across the normal. So the line's direction dot the normal is 0, not proportional to it.`,
       r`A line with direction $(4, b, 2)$ is parallel to $3x - 2y + 5z = 1$. What is $b$?`,
       r`11`,
-      [[r`$-\frac{8}{3}$`, r`That makes the direction proportional to the normal, so the line stabs the plane.`], [r`$-11$`, r`$22 - 2b = 0$. Move $2b$ across.`]],
+      [[r`$-\frac{8}{3}$`, r`You matched numbers in proportion, as for parallel arrows. Here the line is across the normal.`], [r`$-11$`, r`Check the sign when you move the $b$ term to the other side.`]],
       r`$12 - 2b + 10 = 0$.`,
       draw("The line runs across the normal", { P: [-3, 0], Q: [3, 0], O: [0, 0], N: [0, 2.5], A: [-2, 1.5], B: [2.5, 1.5] }, [side("P", "Q", "plane", false), arrow("O", "N", "normal"), arrow("A", "B", "line")])
     ),
@@ -171,14 +176,14 @@ export const TEACH: TeachSet = {
       r`A line is parallel to a plane, but one of its points is not on it. Does the line lie in the plane?`,
       r`No, it runs beside the plane`,
       [[r`Yes, since it is parallel`, r`A parallel line can float above the plane.`], [r`No, it cuts through once`, r`A parallel line never pierces the plane.`]],
-      r`Think of a ruler held level above a table.`,
-      draw("Parallel, but floating above", { P: [-3, 0], Q: [3, 0], A: [-2.5, 1.5], B: [2.5, 1.5] }, [side("P", "Q", "plane", false), side("A", "B", "line", false)])
+      r`Think of a ruler held level. Must it touch the table?`,
+      draw("A line parallel to a plane", { P: [-3, 0], Q: [3, 0], A: [-2.5, 1.5], B: [2.5, 1.5] }, [side("P", "Q", "plane", false), side("A", "B", "line", false)])
     ),
     step(
-      r`Read the point of the line with care. In $\frac{z + m}{2}$ the point has $z = -m$.`,
+      r`Read the point of the line with care. It makes each top zero. So $\frac{y + 3}{2}$ means the point has $y = -3$.`,
       r`Which point is on $\frac{x - 4}{1} = \frac{y - 2}{1} = \frac{z + m}{2}$?`,
       r`$(4, 2, -m)$`,
-      [[r`$(4, 2, m)$`, r`z plus m is zero when z is minus m.`], [r`$(1, 1, 2)$`, r`Those are the bottom numbers, the direction.`]],
+      [[r`$(4, 2, m)$`, r`Put your z into $z + m$. The top must become 0.`], [r`$(1, 1, 2)$`, r`Those are the bottom numbers, the direction.`]],
       r`Make each top equal to zero.`
     ),
     step(
@@ -207,24 +212,24 @@ export const TEACH: TeachSet = {
       r`$0 + 2\cos^2\beta = 1$.`
     ),
     step(
-      r`To find the sum of the three angles, add the given one and the two equal ones.`,
-      r`A line makes $45^\circ$ with x, and $60^\circ$ with both y and z. What is the sum?`,
+      r`To find the sum of the three angles, first get the equal angle from the squares. Then count it twice.`,
+      r`A line makes $45^\circ$ with x and equal acute angles with y and z. What is the sum of the three angles?`,
       r`$165^\circ$`,
-      [[r`$105^\circ$`, r`The $60^\circ$ angle comes twice.`], [r`$180^\circ$`, r`The angles of a line with the axes need not add to 180.`]],
-      r`Add $45$ and $60$ and $60$.`
+      [[r`$105^\circ$`, r`The equal angle comes twice.`], [r`$180^\circ$`, r`The angles of a line with the axes need not add to 180.`]],
+      r`Start with $\frac{1}{2} + 2\cos^2\beta = 1$.`
     ),
     step(
-      r`Two rules on $l, m, n$: use the simple one to remove $n$. With $l + m + n = 0$, put $n = -(l + m)$.`,
-      r`Also $l^2 = m^2 + n^2$. This turns into $m(l + m) = 0$. Which cases follow?`,
+      r`Call the three direction cosines $l, m, n$. Given two rules on them, use the simple one to remove $n$. With $l + m + n = 0$, put $n = -(l + m)$.`,
+      r`Also $l^2 = m^2 + n^2$. So $l^2 = m^2 + (l + m)^2$, which tidies to $m(l + m) = 0$. Which cases follow?`,
       r`$m = 0$ or $l + m = 0$`,
       [[r`only $m = 0$`, r`The bracket can also be zero. That gives a second line.`], [r`$l = 0$ or $m = 0$`, r`The second factor is $l + m$, not $l$.`]],
       r`A product is zero when one of the factors is zero.`
     ),
     step(
-      r`Each case gives one line. $m = 0$ gives $(1, 0, -1)$. $l = -m$ gives $(1, -1, 0)$. Then find the angle between them.`,
+      r`Each case gives one line: put it into $n = -(l + m)$. $m = 0$ gives $(1, 0, -1)$. $l = -m$ gives $(1, -1, 0)$. Then find the angle between them.`,
       r`What is the acute angle between $(1, 0, -1)$ and $(1, -1, 0)$?`,
       r`$60^\circ$`,
-      [[r`$90^\circ$`, r`The dot product is 1, not 0.`], [r`$30^\circ$`, r`The value is $\cos\theta = \frac{1}{2}$, not $\frac{\sqrt{3}}{2}$.`]],
+      [[r`$90^\circ$`, r`The dot product is 1, not 0.`], [r`$30^\circ$`, r`$30^\circ$ needs $\cos\theta = \frac{\sqrt{3}}{2}$. Work out your value again.`]],
       r`Dot product 1, each length $\sqrt{2}$.`
     )
   ),
@@ -240,7 +245,7 @@ export const TEACH: TeachSet = {
       draw("Two planes seen end on", { A: [-3, 0], B: [3, 0], C: [-2, -2], D: [2, 2], O: [0, 0] }, [side("A", "B", "plane", false), side("C", "D", "plane", false)], { O: "line" })
     ),
     step(
-      r`So the direction of the line is the cross product of the two normals.`,
+      r`So its direction is the cross product of the two normals: $(a, b, c)\times(d, e, f) = (bf - ce,\ cd - af,\ ae - bd)$. $#i, #j, #k$ mark the three parts.`,
       r`What is $(2, 3, 1)\times(1, 3, 2)$?`,
       r`$3#i - 3#j + 3#k$`,
       [[r`$3#i + 3#j + 3#k$`, r`The middle part needs its sign changed.`], [r`$2#i + 9#j + 2#k$`, r`You multiplied column by column. A cross product multiplies across.`]],

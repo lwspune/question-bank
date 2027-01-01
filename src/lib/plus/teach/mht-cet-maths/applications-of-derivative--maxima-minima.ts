@@ -16,14 +16,14 @@ export const TEACH: TeachSet = {
       r`Find the slope $f'(x)$ first. Then put it equal to 0.`
     ),
     step(
-      r`To get the greatest height, find where the slope is 0. Then put that value back into the height.`,
-      r`A ball has height $h = 10t - 5t^2$. What is its greatest height?`,
-      r`5`,
-      [[r`1`, r`That is the time at the top. Put it back into $h$.`], [r`10`, r`10 is the speed at the start, not a height.`]],
-      r`$10 - 10t = 0$ gives the time. Put that time into $10t - 5t^2$.`
+      r`For a greatest height, find the flat $x$, then put it back. If $x$ is also in the power, take $\log$ (base $e$) first: for $y = (1/x)^x$, $\log y = -x \log x$. Its slope is $-\log x - 1$.`,
+      r`For $x > 0$, what is the greatest value of $(1/x)^x$?`,
+      r`$e^{1/e}$`,
+      [[r`$\frac{1}{e}$`, r`That is the $x$ where it is flat. Put it back into $(1/x)^x$.`], [r`$e^{-1/e}$`, r`At $x = \frac{1}{e}$, the base $\frac{1}{x}$ is $e$, not $\frac{1}{e}$.`]],
+      r`Solve $-\log x - 1 = 0$, so $\log x = -1$. Then put that $x$ into $(1/x)^x$.`
     ),
     step(
-      r`A sharp corner, like the bottom of a V, has no single slope. A top or bottom can hide there, so these points count too.`,
+      r`A sharp corner, like the bottom of a V, has no single slope. A top or bottom can hide there too. Flat points and corners are called critical points.`,
       r`Which $x$ is a critical point of $y = |x + 3|$?`,
       r`$-3$`,
       [[r`$3$`, r`At $x = 3$ the inside is 6, so the graph is a straight line there.`], [r`There is none`, r`The slope is never 0, but at the corner there is no slope at all. That counts.`]],
@@ -31,7 +31,7 @@ export const TEACH: TeachSet = {
       draw("A corner: no single slope", { A: [0, 2], V: [2, 0], B: [4, 2] }, [side("A", "V", undefined, false), side("V", "B", undefined, false)], { V: "corner" })
     ),
     step(
-      r`These points are called critical points. A top or bottom can be only at one of them, but not every one is a top or bottom.`,
+      r`A top or bottom can be only at a critical point. But not every critical point is a top or a bottom.`,
       r`$y = (x - 1)^3$ has slope 0 at $x = 1$. What is there?`,
       r`Neither a peak nor a valley`,
       [[r`A peak`, r`Just after 1 the curve is higher than at 1.`], [r`A valley`, r`Just before 1 the curve is lower than at 1.`]],
@@ -56,14 +56,14 @@ export const TEACH: TeachSet = {
       r`Find the sign of the product at $x = 4$ and at $x = 6$.`
     ),
     step(
-      r`A squared factor is never minus. So the sign does not change when you pass its root, and there is no top or bottom there.`,
+      r`A squared factor is never minus, so it cannot change the sign. If only that factor is 0 at a point, there is no top or bottom there.`,
       r`$f'(x) = (x - 2)^2(x - 7)$. At which $x$ does $f$ turn?`,
       r`Only $x = 7$`,
       [[r`$x = 2$ and $x = 7$`, r`$(x - 2)^2$ stays plus on both sides of 2, so the sign stays the same.`], [r`Only $x = 2$`, r`At 2 the slope is minus on both sides. Look at 7.`]],
       r`Check the sign at 1, at 3 and at 8.`
     ),
     step(
-      r`On an open interval, also look at the far ends. A value the curve only creeps towards is never reached, so it is not a minimum.`,
+      r`Some ranges, like $x > 0$, have no end points. Look far out too. A value the curve only creeps towards is never reached, so it is not a minimum.`,
       r`For $x > 0$, what is the minimum value of $\dfrac{1}{x}$?`,
       r`It does not exist`,
       [[r`0`, r`$\frac{1}{x}$ gets close to 0 but is never equal to it.`], [r`1`, r`At $x = 2$ the value is already smaller than 1.`]],
@@ -74,7 +74,7 @@ export const TEACH: TeachSet = {
   "cetaod-second-derivative-test": teaching(
     r`At a flat point: $f''$ minus is a maximum, $f''$ plus is a minimum. If $f'' = 0$, check the sign of $f'$.`,
     step(
-      r`$f''(x)$ tells how the curve bends. Plus bends up like a bowl, so a flat point there is the bottom. Minus bends down like a cap.`,
+      r`$f''(x)$ is the slope of $f'(x)$. It tells how the curve bends. Plus bends up like a bowl, so a flat point there is the bottom. Minus bends down like a cap.`,
       r`$f'(2) = 0$ and $f''(2) = -6$. What is at $x = 2$?`,
       r`A maximum`,
       [[r`A minimum`, r`Minus bends down like a cap. Where is the flat point of a cap?`], [r`Neither`, r`The slope is 0 and $f''$ is not 0, so it is one of the two.`]],
@@ -113,7 +113,7 @@ export const TEACH: TeachSet = {
       r`$f'(x) = 2x + a$. Put $x = 3$.`
     ),
     step(
-      r`For the slope: $\alpha \log |x|$ gives $\dfrac{\alpha}{x}$, and $\beta x^2$ gives $2\beta x$.`,
+      r`The slope of $\log |x|$ is $\dfrac{1}{x}$, also when $x$ is minus. A letter in front of a term stays in front.`,
       r`What is $f'(x)$ for $f(x) = \alpha \log |x| + \beta x^2 + x$?`,
       r`$\frac{\alpha}{x} + 2\beta x + 1$`,
       [[r`$\frac{\alpha}{x} + \beta x + 1$`, r`The power 2 comes down in front of $\beta$.`], [r`$\frac{\alpha}{x} + 2\beta x$`, r`The last term $x$ has slope 1. Keep it.`]],
@@ -139,14 +139,14 @@ export const TEACH: TeachSet = {
     r`Turn the set into an interval. Compare $f$ at both ends and at the flat points inside it.`,
     step(
       r`When $x$ may only go from one number to another, the greatest value can sit at an end, where the curve is not flat at all.`,
-      r`What is the greatest value of $x^2$ for $x$ from 1 to 3?`,
+      r`What is the greatest value of $x^2$ for $x$ from $-1$ to 3?`,
       r`9`,
-      [[r`0`, r`$x = 0$ is outside 1 to 3.`], [r`1`, r`That is the value at the left end, the smallest one.`]],
-      r`The curve rises all the way from 1 to 3.`,
-      draw("Highest at an end", { A: [1, 0.5], B: [3, 4.5] }, [{ kind: "curve", f: "x^2/2", x: [1, 3] }])
+      [[r`0`, r`That is the value at the flat point, which is the bottom.`], [r`1`, r`That is the value at the left end. Check the other end too.`]],
+      r`Find $x^2$ at both ends and at the flat point. Compare the three.`,
+      draw("The end is above the hill", { A: [0.3, 1.5935], B: [4.4, 4.812] }, [{ kind: "curve", f: "(x^3-6*x^2+9*x+1)/2", x: [0.3, 4.4] }], { A: "", B: "end" })
     ),
     step(
-      r`The set is often given as an inequality. Take all terms to one side and factor. A product that is 0 or minus lies between its two roots.`,
+      r`The set is often given as an inequality. Take all terms to one side and factor. $(x - a)(x - b)$ is 0 or minus only from $a$ to $b$. Such a range is an interval.`,
       r`Which $x$ satisfy $x^2 + 12 \le 7x$?`,
       r`$3 \le x \le 4$`,
       [[r`$x \le 3$ or $x \ge 4$`, r`Out there the product is plus. Try $x = 0$.`], [r`$x \le 4$`, r`Try $x = 0$: $12 \le 0$ is false.`]],
@@ -163,7 +163,7 @@ export const TEACH: TeachSet = {
       r`Last, put every listed $x$ into $f$ itself and pick the biggest or smallest value.`,
       r`Greatest value of $x^2 - 2x$ when $x^2 + 3 \le 4x$?`,
       r`3`,
-      [[r`$-1$`, r`That is the smallest value, at $x = 1$.`], [r`0`, r`0 comes from $x = 0$, which is not in the set.`]],
+      [[r`$-1$`, r`That is the smallest value, at $x = 1$.`], [r`8`, r`8 comes from $x = 4$, but 4 is not in the set: $19 \le 16$ is false.`]],
       r`The set is $1 \le x \le 3$. Try the ends and any flat point.`
     )
   ),
@@ -171,7 +171,7 @@ export const TEACH: TeachSet = {
   "cetaod-optimisation-geometry-amgm": teaching(
     r`Plus numbers: fixed product, the sum is least when the parts are equal. Fixed sum, the product is most when equal.`,
     step(
-      r`Two plus numbers with product 36: $4 + 9 = 13$, but $6 + 6 = 12$. With the product fixed, the sum is smallest when the two parts are equal.`,
+      r`Two plus numbers with product 16: $2 + 8 = 10$, but $4 + 4 = 8$. With the product fixed, the sum is smallest when the two parts are equal.`,
       r`For $x > 0$, what is the minimum of $4x + \frac{9}{x}$?`,
       r`12`,
       [[r`13`, r`That is the value at $x = 1$. Make $4x$ equal to $\frac{9}{x}$ instead.`], [r`6`, r`6 is one part. There are two equal parts.`]],
@@ -192,11 +192,11 @@ export const TEACH: TeachSet = {
       r`Cut 10 in the ratio $3 : 2$.`
     ),
     step(
-      r`A sheet of area 32 has width $w$. Margins leave printed sides $w - \frac{1}{2}$ and $\frac{32}{w} - 1$. Multiply, and one letter is left.`,
-      r`Printed area is $\frac{65}{2} - w - \frac{16}{w}$. Which $w$ makes it greatest?`,
+      r`A margin comes off both sides: 25 cm at each side takes $\frac{1}{2}$ m off the width. A sheet of area 32 and width $w$ has height $\frac{32}{w}$. Write the printed area, then take away as little as you can.`,
+      r`Area 32 m². Margins: 50 cm at top and bottom, 25 cm at each side. Which width in metres gives the most printed area?`,
       r`4`,
-      [[r`16`, r`16 is the number on top, not the width that makes the two parts equal.`], [r`8`, r`At 8 you take away $8 + 2$. You can take away less.`]],
-      r`You want to take away as little as you can: make $w + \frac{16}{w}$ small.`
+      [[r`16`, r`Then $w + \frac{16}{w}$ is 17. It is smaller when its two parts are equal.`], [r`8`, r`At 8, $w + \frac{16}{w}$ is 10. You can take away less.`]],
+      r`Printed sides are $w - \frac{1}{2}$ and $\frac{32}{w} - 1$. Multiply, then make $w + \frac{16}{w}$ small.`
     )
   ),
 
@@ -221,7 +221,7 @@ export const TEACH: TeachSet = {
       r`Open tank: depth 2, volume 8. Base Rs 100, walls Rs 50 per square metre. Least cost?`,
       r`Rs 1200`,
       [[r`Rs 800`, r`That is the walls only. Add the base.`], [r`Rs 2000`, r`The walls cost 50 a square metre, not 100.`]],
-      r`Base area is 4, so each side is 2. There are four walls of area 4 each.`
+      r`Volume divided by depth gives the base area. Then price the base and four walls.`
     ),
     step(
       r`With a rule like $r^2 + h^2 = 27$, replace $r^2$ in the volume $\pi r^2 h$. Keeping $h$ avoids a root.`,
@@ -265,23 +265,23 @@ export const TEACH: TeachSet = {
   ),
 
   "cetaod-trig-rational-extrema": teaching(
-    r`$a\sin\theta + b\cos\theta$ goes up to $\sqrt{a^2 + b^2}$. $a\sec\theta - b\tan\theta$ goes down to $\sqrt{a^2 - b^2}$.`,
+    r`$a\sin\theta + b\cos\theta$ goes up to $\sqrt{a^2 + b^2}$. For acute $\theta$ and $a > b$, $a\sec\theta - b\tan\theta$ goes down to $\sqrt{a^2 - b^2}$.`,
     step(
       r`$a\sin\theta + b\cos\theta$ is one single wave. It goes up to $\sqrt{a^2 + b^2}$ and down to $-\sqrt{a^2 + b^2}$.`,
       r`What is the greatest value of $3\sin\theta + 4\cos\theta$?`,
       r`5`,
-      [[r`7`, r`sin and cos cannot both be 1 at the same angle.`], [r`1`, r`Square 3 and 4, add, and take the root.`]],
-      r`Find $\sqrt{9 + 16}$.`
+      [[r`7`, r`sin and cos cannot both be 1 at the same angle.`], [r`1`, r`That is $4 - 3$. At $\theta = 0$ the value is already 4.`]],
+      r`It is one wave. Its top uses the squares of both numbers.`
     ),
     step(
       r`With sec and tan it changes. For $a > b$ and an acute angle, the least value of $a\sec\theta - b\tan\theta$ is $\sqrt{a^2 - b^2}$.`,
       r`What is the least value of $5\sec\theta - 3\tan\theta$ for acute $\theta$?`,
       r`4`,
       [[r`$\sqrt{34}$`, r`The plus under the root is for sin and cos. Here it is minus.`], [r`2`, r`Square first, then subtract.`]],
-      r`Find $\sqrt{25 - 9}$.`
+      r`Use the two squares, with a minus between them under the root.`
     ),
     step(
-      r`For a fraction of two quadratics, put the slope to 0. Then put each flat $x$ back into the fraction: one gives the top, one the bottom.`,
+      r`For a fraction like the one below, put the slope to 0. Then put each flat $x$ back into the fraction: one gives the top, one the bottom.`,
       r`$f(x) = \frac{x^2 - x + 1}{x^2 + x + 1}$ is flat at $x = \pm 1$. Its minimum value is?`,
       r`$\frac{1}{3}$`,
       [[r`$3$`, r`That is the value at $x = -1$, the bigger one.`], [r`$1$`, r`1 is an $x$ value. Put it into the fraction.`]],

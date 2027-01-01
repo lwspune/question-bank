@@ -8,7 +8,7 @@ export const TEACH: TeachSet = {
   "cetlim-one-junction-condition": teaching(
     r`At each join, left piece = right piece = the value there. One join gives one equation.`,
     step(
-      r`A piecewise function can break only where the formula changes. At that join, put the point into both pieces and make them equal.`,
+      r`A simple formula has no break of its own. So look where the formula changes. At that join, put the point into both pieces and make them equal.`,
       r`$f(x) = 3x + k$ for $x \le 2$, and $x^2 + 5$ for $x > 2$. It is continuous. What is $k$?`,
       r`3`,
       [[r`9`, r`9 is the right piece at 2. The left piece is $6 + k$.`], [r`$-3$`, r`$6 + k = 9$, so the 6 changes sign when it crosses.`]],
@@ -30,7 +30,7 @@ export const TEACH: TeachSet = {
       r`Start from $2a + 1 = 2b + 5$.`
     ),
     step(
-      r`If the derivative must be continuous too, match two things at the join: the values and the slopes.`,
+      r`If the derivative must be continuous too, match two things at the join: the values and the slopes. Slope means derivative: for $x^2$ it is $2x$, for $kx$ it is $k$.`,
       r`$x^2 + b$ for $x < 1$, and $kx$ for $x \ge 1$. The derivative is continuous everywhere. What is $b$?`,
       r`1`,
       [[r`2`, r`2 is $k$, the common slope. Now match the values.`], [r`$-1$`, r`$1 + b = 2$. The 1 changes sign when it crosses.`]],
@@ -45,7 +45,7 @@ export const TEACH: TeachSet = {
       r`What is $\lim_{x \to 0^-} \frac{1 - \cos 6x}{x^2}$?`,
       r`18`,
       [[r`36`, r`You forgot to halve.`], [r`3`, r`The 6 must be squared.`]],
-      r`Work out $\frac{6^2}{2}$.`
+      r`Here $k$ is 6. Square it first.`
     ),
     step(
       r`On the root side, multiply top and bottom by the same terms with the middle sign changed. The $\sqrt{x}$ then cancels.`,
@@ -55,18 +55,18 @@ export const TEACH: TeachSet = {
       r`You get $\sqrt{9 + \sqrt{x}} + 3$.`
     ),
     step(
-      r`The value at the point must match both sides. If one side holds an unknown, set that side's limit equal to the known number.`,
-      r`$f(x) = \frac{\sin kx}{x} + 3$ for $x < 0$, and $f(0) = 7$. $f$ is continuous. What is $k$?`,
-      r`4`,
-      [[r`7`, r`The $+3$ is part of the left limit too.`], [r`10`, r`$k + 3 = 7$, so take 3 away.`]],
-      r`The left limit is $k + 3$.`
-    ),
-    step(
       r`At $\frac{\pi}{2}$, try factoring first. $\cos^2 x = (1 - \sin x)(1 + \sin x)$, so a factor $1 - \sin x$ can cancel.`,
       r`What is $\lim_{x \to \pi/2} \frac{1 - \sin^3 x}{3\cos^2 x}$?`,
       r`$\frac{1}{2}$`,
       [[r`$\frac{3}{2}$`, r`The 3 in the bottom stays there.`], [r`1`, r`The $1 + \sin x$ left below is 2, not 1.`]],
       r`$1 - \sin^3 x = (1 - \sin x)(1 + \sin x + \sin^2 x)$. Cancel, then put $\sin x = 1$.`
+    ),
+    step(
+      r`On the other side of $\frac{\pi}{2}$, put $x = \frac{\pi}{2} + h$. Then $1 - \sin x = 1 - \cos h$, which acts like $\frac{h^2}{2}$. Also $\pi - 2x = -2h$. Set the limit equal to the known value.`,
+      r`$\lim_{x \to \pi/2^+} \frac{b(1 - \sin x)}{(\pi - 2x)^2} = \frac{1}{2}$. What is $b$?`,
+      r`4`,
+      [[r`1`, r`The whole of $-2h$ is squared, so the 2 becomes 4.`], [r`2`, r`$(-2h)^2$ is $4h^2$, not $2h^2$.`]],
+      r`The bottom is $4h^2$. The top is like $\frac{bh^2}{2}$.`
     )
   ),
 
@@ -94,8 +94,8 @@ export const TEACH: TeachSet = {
       r`First, $\frac{6}{\log b} = \frac{3}{\log 2}$.`
     ),
     step(
-      r`Sometimes one side factors: $8^x - 4^x - 2^x + 1 = (4^x - 1)(2^x - 1)$. Over $x^2$ it heads to $\log 4 \cdot \log 2$, which is $2(\log 2)^2$.`,
-      r`$\lambda \log 4 = 2(\log 2)^2$. What is $e^\lambda$?`,
+      r`Sometimes one side factors: $8^x - 4^x - 2^x + 1 = (4^x - 1)(2^x - 1)$. Over $x^2$ it heads to $\log 4 \cdot \log 2$, which is $2(\log 2)^2$. Also remember that $e^{\log m} = m$.`,
+      r`The other piece, $e^x \sin x + x + \lambda \log 4$, is $\lambda \log 4$ at $x = 0$. So $\lambda \log 4 = 2(\log 2)^2$. What is $e^\lambda$?`,
       r`2`,
       [[r`4`, r`$\log 4$ is $2\log 2$, and that 2 cancels the other 2.`], [r`$\log 2$`, r`That is $\lambda$. Now find $e^\lambda$.`]],
       r`Write $\log 4 = 2\log 2$ on the left, then find $\lambda$.`
@@ -126,11 +126,11 @@ export const TEACH: TeachSet = {
       r`Solve $x - 4 = 1$ and $x - 4 = -1$.`
     ),
     step(
-      r`With trig pieces, just put the angle in carefully. Remember $\sin \frac{\pi}{4} = \frac{1}{\sqrt{2}}$.`,
-      r`What is $x + a\sqrt{2}\sin x$ at $x = \frac{\pi}{4}$?`,
-      r`$\frac{\pi}{4} + a$`,
-      [[r`$\frac{\pi}{4} + a\sqrt{2}$`, r`You left out $\sin \frac{\pi}{4}$.`], [r`$\frac{\pi}{4} + \frac{a}{2}$`, r`$\sin \frac{\pi}{4}$ is not $\frac{1}{2\sqrt{2}}$.`]],
-      r`Multiply $\sqrt{2}$ by $\frac{1}{\sqrt{2}}$.`
+      r`With trig pieces, put the angle into both sides, then make them equal. Remember $\sin \frac{\pi}{4} = \frac{1}{\sqrt{2}}$ and $\cot \frac{\pi}{4} = 1$.`,
+      r`$x + a\sqrt{2}\sin x$ for $x \le \frac{\pi}{4}$, and $4x\cot x + b$ after it. Continuous. What is $a - b$?`,
+      r`$\frac{3\pi}{4}$`,
+      [[r`$\pi$`, r`The left piece also has $x$, which is $\frac{\pi}{4}$ here.`], [r`$\frac{5\pi}{4}$`, r`$\frac{\pi}{4}$ changes sign when it crosses.`]],
+      r`Left side: $\frac{\pi}{4} + a$. Right side: $\pi + b$.`
     )
   ),
 
@@ -149,17 +149,17 @@ export const TEACH: TeachSet = {
       r`0`,
       [[r`5`, r`The 5 multiplies something that shrinks to 0.`], [r`There is no limit`, r`The swing is now trapped in a space that closes up.`]],
       r`It always lies between $-5x^2$ and $5x^2$.`,
-      { title: "x sin(1/x), trapped between x and -x", axes: { ticks: false }, x: [-0.6, 0.6], y: [-0.6, 0.6], points: {}, items: [{ kind: "curve", f: "x", x: [-0.6, 0.6], tone: "muted" }, { kind: "curve", f: "-x", x: [-0.6, 0.6], tone: "muted" }, { kind: "curve", f: "x*sin(1/x)", x: [-0.6, -0.05] }, { kind: "curve", f: "x*sin(1/x)", x: [0.05, 0.6] }] }
+      { title: "x² sin(1/x), trapped between x² and -x²", axes: { ticks: false }, x: [-0.6, 0.6], y: [-0.36, 0.36], points: {}, items: [{ kind: "curve", f: "x^2", x: [-0.6, 0.6], tone: "muted" }, { kind: "curve", f: "-x^2", x: [-0.6, 0.6], tone: "muted" }, { kind: "curve", f: "x^2*sin(1/x)", x: [-0.6, -0.05] }, { kind: "curve", f: "x^2*sin(1/x)", x: [0.05, 0.6] }] }
     ),
     step(
-      r`So $bx^2\sin\frac{1}{x}$ heads to 0 for any number $b$. With $f(0) = 0$, continuity puts no condition on $b$.`,
+      r`A number in front, like $b$, only makes the trap wider or narrower. Its two edges still close in at 0. For continuity, compare that limit with $f(0)$.`,
       r`$f(x) = kx^2\sin\frac{1}{x}$ for $x \ne 0$, $f(0) = 0$. For which $k$ is it continuous at 0?`,
       r`Every real $k$`,
       [[r`Only $k = 0$`, r`Try $k = 100$. $100x^2$ still goes to 0.`], [r`Only rational $k$`, r`The squeeze works for any real number.`]],
       r`Does the limit change when $k$ changes?`
     ),
     step(
-      r`The other side may look like $a^2(x - |x|)$ for $x < 0$. For a minus $x$, $|x|$ is $-x$.`,
+      r`The other side may look like $a^2(x - |x|)$ for $x < 0$. For a minus $x$, $|x|$ is $-x$. What is left goes to 0 for any $a$, so $a$ is free too.`,
       r`For $x < 0$, what is $x - |x|$?`,
       r`$2x$`,
       [[r`0`, r`$|x|$ equals $x$ only when $x$ is not minus.`], [r`$-2x$`, r`Try $x = -3$: $-3 - 3$ is $-6$.`]],

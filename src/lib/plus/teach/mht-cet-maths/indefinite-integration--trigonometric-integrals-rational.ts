@@ -31,11 +31,11 @@ export const TEACH: TeachSet = {
       r`The integral becomes $\int \frac{2\,dt}{(1 + t)^2}$.`
     ),
     step(
-      r`With both $\sin x$ and $\cos x$, a term in $t$ stays below. Write the bottom as a number and a square, then use the log or $\tan^{-1}$ result.`,
-      r`In $\sin x + \cos x$ the top is $1 + 2t - t^2$. Which is equal to it?`,
-      r`$2 - (t - 1)^2$`,
-      [[r`$2 - (t + 1)^2$`, r`Open it: it gives $-2t$, but we need $+2t$.`], [r`$(t - 1)^2 - 2$`, r`Open it: it starts with $+t^2$, but we need $-t^2$.`]],
-      r`Open each one and compare with $1 + 2t - t^2$.`
+      r`For $\frac{1}{\sin x + \cos x}$, the bottom is $1 + 2t - t^2$ over $1 + t^2$. Write $1 + 2t - t^2 = 2 - (t - 1)^2$. Then use $\int \frac{du}{a^2 - u^2} = \frac{1}{2a}\log\left|\frac{a + u}{a - u}\right|$.`,
+      r`What is $\int \frac{2\,dt}{2 - (t - 1)^2}$?`,
+      r`$\frac{1}{\sqrt{2}}\log\left|\frac{\sqrt{2} + t - 1}{\sqrt{2} - t + 1}\right| + c$`,
+      [[r`$\frac{1}{2\sqrt{2}}\log\left|\frac{\sqrt{2} + t - 1}{\sqrt{2} - t + 1}\right| + c$`, r`The 2 on top got lost.`], [r`$\frac{1}{\sqrt{2}}\log\left|\frac{\sqrt{2} - t + 1}{\sqrt{2} + t - 1}\right| + c$`, r`It is upside down. Match the two parts of the log with the rule again.`]],
+      r`Here $a = \sqrt{2}$ and $u = t - 1$. The 2 on top stays in front.`
     )
   ),
 
@@ -45,7 +45,7 @@ export const TEACH: TeachSet = {
       r`For squares like $\sin^2 x$, divide top and bottom by $\cos^2 x$. The top becomes $\sec^2 x$. A plain number becomes that number times $\sec^2 x$.`,
       r`In $\int \frac{dx}{1 + \sin^2 x}$, what does the bottom become after dividing?`,
       r`$1 + 2\tan^2 x$`,
-      [[r`$1 + \tan^2 x$`, r`The 1 is divided too, and it becomes $\sec^2 x$. Then add the other part.`], [r`$2 + \tan^2 x$`, r`$\sec^2 x$ is $1 + \tan^2 x$, not $2$. Add the tan parts.`]],
+      [[r`$1 + \tan^2 x$`, r`The 1 is divided too, and it becomes $\sec^2 x$. Then add the other part.`], [r`$2 + \tan^2 x$`, r`$\sec^2 x$ is $1 + \tan^2 x$. Add $\tan^2 x$ to it, and count the plain numbers and the tan parts again.`]],
       r`Divide each part: $\frac{1}{\cos^2 x} + \frac{\sin^2 x}{\cos^2 x}$.`
     ),
     step(
@@ -56,11 +56,11 @@ export const TEACH: TeachSet = {
       r`It becomes $\int \frac{dt}{1 + (2t)^2}$.`
     ),
     step(
-      r`With $\sin 2x$ or $\cos 2x$, also put $t = \tan x$: $\sin 2x = \frac{2t}{1 + t^2}$, $\cos 2x = \frac{1 - t^2}{1 + t^2}$, $dx = \frac{dt}{1 + t^2}$.`,
+      r`$\sin 2x$ can be divided too. It is $2\sin x\cos x$, so $\frac{\sin 2x}{\cos^2 x} = 2\tan x$. Then put $t = \tan x$ as before.`,
       r`What does $\int \frac{dx}{2 + \sin 2x}$ become?`,
       r`$\int \frac{dt}{2t^2 + 2t + 2}$`,
-      [[r`$\int \frac{dt}{2t + 2}$`, r`The 2 must be written over $1 + t^2$ too, so a $t^2$ stays.`], [r`$\int \frac{2\,dt}{2t^2 + 2t + 2}$`, r`With $t = \tan x$, $dx$ has no 2 on top.`]],
-      r`$2 + \sin 2x = \frac{2(1 + t^2) + 2t}{1 + t^2}$. Then use $dx$.`
+      [[r`$\int \frac{dt}{2t + 2}$`, r`The plain 2 is divided too. It becomes $2\sec^2 x$, which has a $t^2$ in it.`], [r`$\int \frac{2\,dt}{2t^2 + 2t + 2}$`, r`The top is $\sec^2 x\,dx$, which is just $dt$.`]],
+      r`Divide each part by $\cos^2 x$: first the 2, then $\sin 2x$.`
     ),
     step(
       r`If a middle term is left, complete the square: $t^2 + t + 1 = \left(t + \frac{1}{2}\right)^2 + \frac{3}{4}$. Then it is the $\tan^{-1}$ form.`,
@@ -75,10 +75,10 @@ export const TEACH: TeachSet = {
     r`Take the sine of the difference of the two angles. It splits the fraction into two cots, or two tans.`,
     step(
       r`Look at $\frac{1}{\sin(x - a)\sin(x - b)}$. If you take one angle away from the other, $x$ goes. Only a fixed number is left.`,
-      r`What is $\left(x - \frac{\pi}{6}\right) - \left(x - \frac{\pi}{2}\right)$?`,
-      r`$\frac{\pi}{3}$`,
-      [[r`$-\frac{\pi}{3}$`, r`Taking away a minus turns it into plus.`], [r`$2x - \frac{2\pi}{3}$`, r`You added them. Taking away makes $x$ cancel.`]],
-      r`It is $-\frac{\pi}{6} + \frac{\pi}{2}$.`
+      r`What is $(x - a) - (x - b)$?`,
+      r`$b - a$`,
+      [[r`$a - b$`, r`Open the brackets again. Taking away $-b$ gives $+b$.`], [r`$2x - a - b$`, r`You added them. Taking away makes $x$ cancel.`]],
+      r`It is $x - a - x + b$.`
     ),
     step(
       r`Use $\sin(A - B) = \sin A\cos B - \cos A\sin B$. Divide by $\sin A\sin B$: $\frac{\sin(A - B)}{\sin A\sin B} = \cot B - \cot A$.`,
@@ -116,7 +116,7 @@ export const TEACH: TeachSet = {
       r`Now split. $\frac{1}{(t + 1)(t + 3)} = \frac{1}{2}\left(\frac{1}{t + 1} - \frac{1}{t + 3}\right)$. The 2 is the gap between 1 and 3.`,
       r`How does $\frac{1}{(t + 1)(t + 2)}$ split?`,
       r`$\frac{1}{t + 1} - \frac{1}{t + 2}$`,
-      [[r`$\frac{1}{t + 2} - \frac{1}{t + 1}$`, r`Join them again: the top comes out as minus 1.`], [r`$\frac{1}{2}\left(\frac{1}{t + 1} - \frac{1}{t + 2}\right)$`, r`The gap between 1 and 2 is 1, not 2.`]],
+      [[r`$\frac{1}{t + 2} - \frac{1}{t + 1}$`, r`Join them again: the top comes out as minus 1.`], [r`$\frac{1}{2}\left(\frac{1}{t + 1} - \frac{1}{t + 2}\right)$`, r`The number in front comes from the gap. Find the gap between 1 and 2 again.`]],
       r`Join each choice into one fraction and look at the top.`
     ),
     step(
@@ -127,7 +127,7 @@ export const TEACH: TeachSet = {
       r`Integrate $\frac{1}{t + 1} - \frac{1}{t + 2}$.`
     ),
     step(
-      r`With no spare $\cos x$ alone, make one: $\cos^3 x = (1 - \sin^2 x)\cos x$. Then $t = \sin x$ leaves only $t$.`,
+      r`If the top is $\cos^3 x$, take one $\cos x$ out: $\cos^3 x = (1 - \sin^2 x)\cos x$. Then put $t = \sin x$, and everything is in $t$.`,
       r`What is $\int \frac{\cos^3 x}{\sin^2 x + \sin x}\,dx$?`,
       r`$\log|\sin x| - \sin x + c$`,
       [[r`$\log|\sin x| + \sin x + c$`, r`After cancelling $1 + t$, the top is $1 - t$.`], [r`$\log|\cos x| - \cos x + c$`, r`Here $t$ stands for $\sin x$.`]],
@@ -187,7 +187,7 @@ export const TEACH: TeachSet = {
       r`Then the first part gives $Ax$. The second gives $B\log|\text{bottom}|$.`,
       r`What is $\int \frac{3\sin x + \cos x}{\sin x + \cos x}\,dx$?`,
       r`$2x - \log|\sin x + \cos x| + c$`,
-      [[r`$2x + \log|\sin x + \cos x| + c$`, r`$A + B$ is the cos number, which is 1. So $B$ is minus.`], [r`$-x + 2\log|\sin x + \cos x| + c$`, r`$A$ goes with $x$, and $B$ with the log.`]],
+      [[r`$2x + \log|\sin x + \cos x| + c$`, r`Check $B$ again: $A + B$ must be the number with $\cos x$.`], [r`$-x + 2\log|\sin x + \cos x| + c$`, r`$A$ goes with $x$, and $B$ with the log.`]],
       r`$A - B = 3$ and $A + B = 1$.`
     ),
     step(

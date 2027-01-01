@@ -33,7 +33,7 @@ export const TEACH: TeachSet = {
       r`$2R = \dfrac{6}{\sin 30^\circ}$.`
     ),
     step(
-      r`Three angles in A.P. add to $180^\circ$, so the middle one is $60^\circ$. Then the sine rule finds another angle from two sides.`,
+      r`Angles in A.P. go up in equal steps. The three add to $180^\circ$, so the middle one is $60^\circ$. Then the sine rule finds another angle from two sides.`,
       r`Angles are in A.P. with $B = 60^\circ$, and $b : c = \sqrt{3} : \sqrt{2}$. What is $C$?`,
       r`$45^\circ$`,
       [[r`$75^\circ$`, r`That is angle $A$. The question asks for $C$.`], [r`$30^\circ$`, r`Then $\sin C$ would be $\frac{1}{2}$, and $b : c$ would be $\sqrt{3} : 1$.`]],
@@ -69,7 +69,7 @@ export const TEACH: TeachSet = {
       r`Sides given as sums in a ratio? Add the three to get $a + b + c$, then take each sum away from it.`,
       r`$\frac{b+c}{11} = \frac{c+a}{12} = \frac{a+b}{13} = k$. What is $a : b : c$?`,
       r`$7 : 6 : 5$`,
-      [[r`$11 : 12 : 13$`, r`Those are the sums of pairs, not the sides.`], [r`$5 : 6 : 7$`, r`$a$ is the total take away $b + c$, which is the smallest sum.`]],
+      [[r`$11 : 12 : 13$`, r`Those are the sums of pairs, not the sides.`], [r`$5 : 6 : 7$`, r`$b + c$ is the smallest sum, so $a$ is the longest side, not the shortest.`]],
       r`Adding gives $a + b + c = 18k$. Then $a = 18k - 11k$.`
     )
   ),
@@ -100,21 +100,21 @@ export const TEACH: TeachSet = {
   ),
 
   "cettf-projection-rule": teaching(
-    r`$a = b\cos C + c\cos B$. Each side is the sum of the shadows of the other two.`,
+    r`$a = b\cos C + c\cos B$. Take each other side times the cos of the angle it makes with this side, and add.`,
     step(
-      r`Drop a line from $A$ straight down to $BC$. It cuts side $a$ into two parts, one next to $B$ and one next to $C$.`,
-      r`In the right triangle at $B$'s end, the side is $c$. How long is the part next to $B$?`,
+      r`In this triangle, drop a line from $A$ straight down to $BC$. It cuts side $a$ into two parts, one next to $B$ and one next to $C$.`,
+      r`Look at the right triangle $ABD$. Its longest side is $c$. How long is $BD$?`,
       r`$c\cos B$`,
       [[r`$c\sin B$`, r`That is the height of the dropped line.`], [r`$b\cos C$`, r`That is the other part, next to $C$.`]],
-      r`It lies next to angle $B$, and the long side of that right triangle is $c$.`,
+      r`$BD$ lies next to angle $B$. Cos is the side next to the angle over the longest side.`,
       draw("The foot cuts BC in two", { B: [0, 0], C: [7, 0], A: [2.5, 4], D: [2.5, 0] }, [edge("A", "B", "c"), edge("A", "C", "b"), edge("B", "C"), side("A", "D"), angle("D", "C", "A")], { A: "A", B: "B", C: "C", D: "D" })
     ),
     step(
-      r`The two parts make the whole side: $a = b\cos C + c\cos B$. In the same way, $b = c\cos A + a\cos C$ and $c = a\cos B + b\cos A$.`,
-      r`What is $b\cos C + c\cos B + a$?`,
-      r`$2a$`,
-      [[r`$a$`, r`The first two already make $a$, and one more $a$ is added.`], [r`$a + b + c$`, r`The first two terms make one side only.`]],
-      r`Replace the first two terms by one letter.`
+      r`The two parts make the whole side: $a = b\cos C + c\cos B$. In the same way, $b = c\cos A + a\cos C$ and $c = a\cos B + b\cos A$. For a half angle, use $\cos^2\frac{C}{2} = \frac{1 + \cos C}{2}$.`,
+      r`What is $b\cos^2\frac{C}{2} + c\cos^2\frac{B}{2}$?`,
+      r`$\dfrac{a + b + c}{2}$`,
+      [[r`$a + b + c$`, r`Each half angle formula has a 2 in the bottom. Keep it.`], [r`$\dfrac{b + c}{2}$`, r`You left out the cos parts: $b\cos C + c\cos B$ is not 0.`]],
+      r`Use the half angle rule on both. Then look for $b\cos C + c\cos B$.`
     ),
     step(
       r`In long sums, pick out the pairs that match a rule. For example, $a\cos B$ pairs with $b\cos A$ to make $c$.`,
@@ -127,7 +127,7 @@ export const TEACH: TeachSet = {
       r`$a\cos B$ and $b\cos A$ are the two parts of side $c$. If they are equal, the foot from $C$ is the middle of $AB$.`,
       r`If $a\cos B = b\cos A$, the triangle has`,
       r`$a = b$`,
-      [[r`$C = 90^\circ$`, r`The equal parts sit on side $c$. This says nothing about angle $C$.`], [r`$b = c$`, r`The equal parts meet $a$ and $b$, not $c$ and $b$.`]],
+      [[r`$C = 90^\circ$`, r`The equal parts sit on side $c$. This says nothing about angle $C$.`], [r`$b = c$`, r`The two equal parts lie along $c$, next to sides $a$ and $b$.`]],
       r`A height that lands in the middle of the base means two equal sides.`
     )
   ),

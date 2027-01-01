@@ -31,12 +31,12 @@ export const TEACH: TeachSet = {
   ),
 
   "mlog-the-five-connectives": teaching(
-    r`AND needs both true. OR fails only when both are false. IF THEN fails only for T then F. IFF needs a match.`,
+    r`AND needs both true. OR fails only when both are false. IF THEN fails only for T then F. IF AND ONLY IF needs a match.`,
     step(
-      r`We join small statements into bigger ones. $p \wedge q$ means p and q, and is true only when both are true. $\sim p$ means not p, and flips the value.`,
+      r`Letters like p and q stand for statements, and we join them. $p \wedge q$ means p and q, and is true only when both are true. $\sim p$ means not p, and flips the value.`,
       r`p is T and q is F. Which of these is true?`,
       r`$p \wedge \sim q$`,
-      [[r`$p \wedge q$`, r`AND needs both parts true, and q is false.`], [r`$\sim p \wedge q$`, r`Here not p is F and q is F, so nothing is true.`]],
+      [[r`$p \wedge q$`, r`AND needs both parts true, and q is false.`], [r`$\sim p \wedge q$`, r`Here not p is F and q is F, so AND gives F.`]],
       r`Write T or F under each letter, flip where you see $\sim$, then look for two T.`
     ),
     step(
@@ -55,21 +55,21 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`$p \leftrightarrow q$ means "p if and only if q". It is true when both sides have the same value, even if both are false.`,
-      r`p is F and q is F. Which of these is true?`,
-      r`$p \leftrightarrow q$`,
-      [[r`$p \vee q$`, r`OR needs at least one true part.`], [r`$p \wedge q$`, r`AND needs both parts true.`]],
-      r`Both are false. Which sign only asks whether the two sides agree?`
+      r`p is T, q is F, r is F. Which of these is true?`,
+      r`$q \leftrightarrow r$`,
+      [[r`$p \leftrightarrow q$`, r`p is T and q is F. The two sides differ.`], [r`$q \vee r$`, r`OR needs at least one true part.`]],
+      r`For each one, write the two values side by side. Then use the rule of that sign.`
     )
   ),
 
   "mlog-conditional-and-vacuous-truth": teaching(
     r`$p \to q$ is false only for T then F. It is the same as $\sim p \vee q$.`,
     step(
-      r`Think of a promise: "If it rains, I will bring an umbrella." I break it only if it rains and I come without one. On a dry day the promise is not broken.`,
+      r`Think of a promise: "If it rains, I will bring an umbrella." The promise is false only if I have broken it. If I have not broken it, it is true.`,
       r`It does not rain, and I bring no umbrella. What is the value of the promise?`,
-      r`True, as it was not broken`,
+      r`True, though I brought no umbrella`,
       [[r`False, as I brought no umbrella`, r`The promise only talks about a rainy day.`], [r`It has no value on a dry day`, r`In logic every statement is marked T or F.`]],
-      r`Ask one thing: did it rain and I still came without the umbrella?`
+      r`Ask one thing: on this day, did I fail to do what I had promised?`
     ),
     step(
       r`So if the first part is false, $p \to q$ is true, whatever comes after. Check the pattern of T and F, not whether the words make sense.`,
@@ -171,7 +171,7 @@ export const TEACH: TeachSet = {
       r`A quick test for an arrow: try to make it false. That needs a true left side and a false right side. If that can never happen, it is a tautology.`,
       r`What would it take to make $(p \wedge q) \to q$ false?`,
       r`$p \wedge q$ true with q false, which cannot happen`,
-      [[r`$p \wedge q$ false with q true, which can happen`, r`That is F then T, and this arrow is true.`], [r`$p \wedge q$ false with q false, which can happen`, r`That is F then F, and this arrow is true.`]],
+      [[r`$p \wedge q$ true with q false, which can happen`, r`Think again. If $p \wedge q$ is true, what must q be?`], [r`$p \wedge q$ false with q false, which cannot happen`, r`That is F then F, and this arrow is true.`]],
       r`The bad case is a true left side and a false right side. Can both happen here?`
     ),
     step(
@@ -193,7 +193,7 @@ export const TEACH: TeachSet = {
       r`Check if 51 has a small factor. Then find the value of $\sqrt{9}$.`
     ),
     step(
-      r`After that it is one line of logic. Put the two values into each option and work it out.`,
+      r`Here is a fact you may need: a complex cube root $\omega$ of 1 gives $1 + \omega + \omega^2 = 0$. Mark p and q, then work out each option.`,
       r`p: $1 + \omega + \omega^2 = 1$, where $\omega$ is a complex cube root of 1. q: 2 is a prime. Which is true?`,
       r`$\sim p \wedge q$`,
       [[r`$p \wedge q$`, r`Check p again. What do the three cube roots of 1 add up to?`], [r`$p \vee \sim q$`, r`Here neither side holds. Check p and $\sim q$ one by one.`]],
@@ -208,9 +208,9 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Watch the words. "But" joins two claims just like "and". A real number is also a complex number, with imaginary part 0.`,
-      r`What is the value of "6 is even, but 6 is a complex number"?`,
-      r`True, as both parts hold`,
-      [[r`False, as 6 is real and not complex`, r`Real numbers sit inside the complex numbers: $6 = 6 + 0i$.`], [r`False, as "but" lets only one part be true`, r`In logic "but" works the same as "and".`]],
+      r`What is the value of "7 is odd, but 7 is not a complex number"?`,
+      r`False, as the second part is false`,
+      [[r`True, as 7 is real and so not complex`, r`Real numbers sit inside the complex numbers: $7 = 7 + 0i$.`], [r`True, as "but" needs only the first part`, r`In logic "but" works the same as "and".`]],
       r`Mark the two parts one by one, then join them with AND.`
     )
   ),

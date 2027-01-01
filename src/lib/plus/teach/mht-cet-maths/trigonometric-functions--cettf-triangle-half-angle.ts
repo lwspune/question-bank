@@ -32,10 +32,10 @@ export const TEACH: TeachSet = {
       r`$2s = a + b + c = 4c$. Then use $\frac{s-c}{s}$.`
     ),
     step(
-      r`$\cos^2\frac{C}{2} = \frac{1 + \cos C}{2}$. Using this and $a = b\cos C + c\cos B$, the sum $a\cos^2\frac{C}{2} + c\cos^2\frac{A}{2}$ comes to $s$.`,
+      r`A half-angle square opens up as $\cos^2\frac{B}{2} = \frac{1 + \cos B}{2}$. Then the cosine parts join by a side rule: $c = a\cos B + b\cos A$.`,
       r`What is $a\cos^2\frac{B}{2} + b\cos^2\frac{A}{2}$?`,
       r`$s$`,
-      [[r`$2s$`, r`Each half-angle square carries a half.`], [r`$c$`, r`$c$ is only the part with cosines. The plain halves add too.`]],
+      [[r`$2s$`, r`Each half-angle square carries a half.`], [r`$c$`, r`You kept only the cosines. The 1 on top of each square adds $a$ and $b$ too.`]],
       r`Open each square as $\frac{1 + \cos}{2}$ and then group.`
     )
   ),
@@ -50,7 +50,7 @@ export const TEACH: TeachSet = {
       r`First take $A$ away from $180^\circ$.`
     ),
     step(
-      r`Napier's rule gives half the gap: $\tan\frac{B-C}{2} = \dfrac{b-c}{b+c}\cot\frac{A}{2}$. The bigger side goes first on top.`,
+      r`Napier's rule gives the tan of half the gap: $\tan\frac{B-C}{2} = \dfrac{b-c}{b+c}\cot\frac{A}{2}$. The bigger side goes first on top.`,
       r`$b = 3$, $c = 1$, $A = 60^\circ$. What is $\tan\frac{B-C}{2}$?`,
       r`$\frac{\sqrt{3}}{2}$`,
       [[r`$\frac{1}{2\sqrt{3}}$`, r`You used $\tan 30^\circ$. The rule takes $\cot\frac{A}{2}$.`], [r`$2\sqrt{3}$`, r`The sides fraction is the difference over the sum.`]],
@@ -84,10 +84,10 @@ export const TEACH: TeachSet = {
     ),
     step(
       r`Let $S$ be the sum of $\tan\frac{A}{2}$ and $\tan\frac{B}{2}$, and $P$ their product. The tan of a sum gives $\dfrac{S}{1-P} = 1$.`,
-      r`If $S = \frac{3}{4}$, what is $P$?`,
-      r`$\frac{1}{4}$`,
-      [[r`$\frac{7}{4}$`, r`The rule is $S = 1 - P$, not $S = 1 + P$.`], [r`$\frac{3}{4}$`, r`$S$ and $P$ are not equal. They add to 1.`]],
-      r`$\frac{3}{4} = 1 - P$.`
+      r`If $S = \frac{6}{7}$, what is $P$?`,
+      r`$\frac{1}{7}$`,
+      [[r`$\frac{13}{7}$`, r`You added $S$ and 1. Here $S$ and $P$ together make 1.`], [r`$\frac{6}{7}$`, r`$S$ and $P$ are not equal. Look at what $\dfrac{S}{1-P} = 1$ says.`]],
+      r`$\frac{6}{7} = 1 - P$.`
     ),
     step(
       r`For roots of $px^2 + qx + r = 0$, $S = -\frac{q}{p}$ and $P = \frac{r}{p}$. Put them in $S = 1 - P$ and you get $p + q = r$.`,
@@ -99,8 +99,8 @@ export const TEACH: TeachSet = {
     step(
       r`The letters change from question to question. Only the place counts: the first number plus the second equals the third.`,
       r`Which equation can have $\tan\frac{A}{2}$ and $\tan\frac{B}{2}$ as roots, with $C = 90^\circ$?`,
-      r`$6x^2 - 5x + 1 = 0$`,
-      [[r`$x^2 - 5x + 6 = 0$`, r`$1 + (-5)$ is not 6.`], [r`$6x^2 + 5x + 1 = 0$`, r`$6 + 5$ is not 1. Its roots are minus.`]],
+      r`$15x^2 - 13x + 2 = 0$`,
+      [[r`$x^2 - 5x + 6 = 0$`, r`$1 + (-5)$ is not 6.`], [r`$15x^2 + 13x + 2 = 0$`, r`$15 + 13$ is not 2. Its roots are minus.`]],
       r`Test first number plus second number against the third.`
     )
   ),
@@ -123,7 +123,7 @@ export const TEACH: TeachSet = {
       r`$84 = \frac{1}{2} \times 14 \times 15 \times \sin A$.`
     ),
     step(
-      r`Watch for right triangles. Sides like $3 : 4 : 5$ have a right angle, so the area is half of the two shorter sides. No root is needed.`,
+      r`Watch for right triangles. Sides like $3 : 4 : 5$ have a right angle, so the area is half of one shorter side times the other. No root is needed.`,
       r`What is the area of the triangle with sides 5, 12, 13?`,
       r`30`,
       [[r`60`, r`Halve the product of the two shorter sides.`], [r`$\frac{65}{2}$`, r`13 is the long side. It is not one of the sides at the right angle.`]],

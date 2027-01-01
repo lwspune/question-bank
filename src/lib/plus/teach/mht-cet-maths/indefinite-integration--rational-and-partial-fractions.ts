@@ -29,7 +29,7 @@ export const TEACH: TeachSet = {
       r`There is a root, and $x^2$ has a plus.`
     ),
     step(
-      r`For $\frac{x^2 + 1}{x^4 - x^2 + 1}$, divide top and bottom by $x^2$. The top is the derivative of $t = x - \frac{1}{x}$, and the bottom is $t^2 + 1$.`,
+      r`For $\frac{x^2 + 1}{x^4 - x^2 + 1}$, divide top and bottom by $x^2$. The new top is the derivative of $t = x - \frac{1}{x}$. And $t^2 = x^2 - 2 + \frac{1}{x^2}$, so the new bottom is $t^2 + 1$. The answer is $\tan^{-1}t + c$.`,
       r`If $t = x + \frac{1}{x}$, what is $x^2 + 1 + \frac{1}{x^2}$?`,
       r`$t^2 - 1$`,
       [[r`$t^2 + 1$`, r`$t^2$ already has a 2 in it. Count that.`], [r`$t^2 + 3$`, r`The 2 in $t^2$ must be taken away, not added.`]],
@@ -40,7 +40,7 @@ export const TEACH: TeachSet = {
   "completing-the-square": teaching(
     r`Write the quadratic as a square plus or minus a number. Then use the standard result.`,
     step(
-      r`$x^2 + 6x + 13$ is not a standard form yet. Take half of 6, which is 3: $x^2 + 6x + 13 = (x + 3)^2 + 4$.`,
+      r`$x^2 + 6x + 13$ is not a standard form yet. Take half of 6, which is 3. $(x + 3)^2$ gives $x^2 + 6x + 9$, and 4 more makes 13. So $x^2 + 6x + 13 = (x + 3)^2 + 4$.`,
       r`Write $x^2 + 4x + 7$ the same way.`,
       r`$(x + 2)^2 + 3$`,
       [[r`$(x + 2)^2 + 7$`, r`The square already gives a 4. Take it from the 7.`], [r`$(x + 4)^2 - 9$`, r`Take half of the number with $x$.`]],
@@ -54,14 +54,14 @@ export const TEACH: TeachSet = {
       r`First write the bottom as a square plus a number.`
     ),
     step(
-      r`If $x^2$ has a minus, take the minus out first: $5 - 4x - x^2 = -(x^2 + 4x - 5) = 9 - (x + 2)^2$.`,
+      r`If $x^2$ has a minus, take the minus out first: $5 - 4x - x^2 = -(x^2 + 4x - 5)$. Inside, $x^2 + 4x - 5 = (x + 2)^2 - 9$. So we get $9 - (x + 2)^2$.`,
       r`Write $7 + 6x - x^2$ this way.`,
       r`$16 - (x - 3)^2$`,
       [[r`$16 - (x + 3)^2$`, r`Open it: it gives $-6x$, but we need $+6x$.`], [r`$(x - 3)^2 - 16$`, r`This has $+x^2$. The minus was lost.`]],
       r`Take out the minus: $-(x^2 - 6x - 7)$.`
     ),
     step(
-      r`For $a^2 - u^2$ with no root, the result is $\frac{1}{2a}\log\left|\frac{a + u}{a - u}\right|$. Here $u$ is the part in the square.`,
+      r`With $a^2 - u^2$ below and no root, $\int \frac{du}{a^2 - u^2} = \frac{1}{2a}\log\left|\frac{a + u}{a - u}\right|$. Here $u$ is the part in the square.`,
       r`What is $\int \frac{dx}{7 + 6x - x^2}$?`,
       r`$\frac{1}{8}\log\left|\frac{1 + x}{7 - x}\right| + c$`,
       [[r`$\frac{1}{4}\log\left|\frac{1 + x}{7 - x}\right| + c$`, r`The number in front is $\frac{1}{2a}$, not $\frac{1}{a}$.`], [r`$\frac{1}{8}\log\left|\frac{7 - x}{1 + x}\right| + c$`, r`$a + u$ goes on top.`]],
@@ -79,14 +79,14 @@ export const TEACH: TeachSet = {
       r`First match the $x$ terms, then the numbers.`
     ),
     step(
-      r`The derivative part is quick. $\frac{D'}{D}$ gives $\log|D|$, and $\frac{D'}{\sqrt{D}}$ gives $2\sqrt{D}$.`,
+      r`Call the quadratic $D$ and its derivative $D'$. The integral of $\frac{D'}{D}$ is $\log|D|$. The integral of $\frac{D'}{\sqrt{D}}$ is $2\sqrt{D}$.`,
       r`What is $\int \frac{2x + 4}{\sqrt{x^2 + 4x + 5}}\,dx$?`,
       r`$2\sqrt{x^2 + 4x + 5} + c$`,
       [[r`$\sqrt{x^2 + 4x + 5} + c$`, r`Differentiating a root brings a $\frac{1}{2}$, so a 2 is needed.`], [r`$\log|x^2 + 4x + 5| + c$`, r`The bottom is under a root here.`]],
       r`It is $\int \frac{dt}{\sqrt{t}}$ with $t = x^2 + 4x + 5$.`
     ),
     step(
-      r`The left over number $B$ needs completing the square. Here $x^2 + 4x + 5 = (x + 2)^2 + 1$.`,
+      r`The left over number $B$ stays on top of the quadratic. For that part, complete the square. Here $x^2 + 4x + 5 = (x + 2)^2 + 1$.`,
       r`What is $\int \frac{2x + 5}{x^2 + 4x + 5}\,dx$?`,
       r`$\log|x^2 + 4x + 5| + \tan^{-1}(x + 2) + c$`,
       [[r`$\log|x^2 + 4x + 5| + 5\tan^{-1}(x + 2) + c$`, r`$2x + 4$ is already used in the log. Only the rest of 5 is left.`], [r`$\log|x^2 + 4x + 5| + c$`, r`$2x + 5$ is more than the derivative. Do the rest too.`]],
@@ -102,7 +102,7 @@ export const TEACH: TeachSet = {
   ),
 
   "partial-fraction-decomposition": teaching(
-    r`Divide first if needed. Then split by the factors below, and each piece gives a log or $\tan^{-1}$.`,
+    r`Divide first if needed. Then split by the factors below and integrate each piece.`,
     step(
       r`When the top is as big as the bottom, divide first: $\frac{x}{x + 2} = \frac{(x + 2) - 2}{x + 2} = 1 - \frac{2}{x + 2}$.`,
       r`What is $\int \frac{x}{x + 3}\,dx$?`,
@@ -111,7 +111,7 @@ export const TEACH: TeachSet = {
       r`Write $x = (x + 3) - 3$.`
     ),
     step(
-      r`For two different factors, write $\frac{A}{x - a} + \frac{B}{x - b}$. To get $A$, cover its factor and put $x = a$ in the rest.`,
+      r`For two different factors, write $\frac{A}{x - a} + \frac{B}{x - b}$. To get $A$, hide the factor $x - a$ in the given fraction and put $x = a$ in what is left.`,
       r`$\frac{3x + 5}{(x + 1)(x + 3)} = \frac{A}{x + 1} + \frac{B}{x + 3}$. What are $A$ and $B$?`,
       r`$A = 1$, $B = 2$`,
       [[r`$A = 2$, $B = 1$`, r`These are swapped. Cover $x + 1$ and put $x = -1$.`], [r`$A = 1$, $B = -2$`, r`For $B$, both the top and the bottom are minus.`]],

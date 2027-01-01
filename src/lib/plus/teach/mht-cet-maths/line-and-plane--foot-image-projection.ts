@@ -24,18 +24,18 @@ export const TEACH: TeachSet = {
       draw("PF meets the line at a right angle", { A: [0, 0], B: [6, 0], P: [2, 3], F: [2, 0] }, [{ kind: "line", through: ["A", "B"] }, side("P", "F", undefined, false), angle("F", "B", "P")], { P: "P", F: "F" })
     ),
     step(
-      r`Right angle means dot product 0. So $@{PF}\cdot@d = 0$, where $@d$ is the direction of the line. This gives $\lambda$.`,
+      r`Right angle means dot product 0. So $@{PF}\cdot@d = 0$, where $@d$ is the direction of the line: the bottom numbers of the fractions. Multiply matching parts and add. This gives $\lambda$.`,
       r`$@{PF} = (\lambda-1, 2\lambda, \lambda-2)$ and $@d = (1, 2, 1)$. What is $\lambda$?`,
       r`$\frac{1}{2}$`,
       [[r`$\frac{3}{4}$`, r`You added the parts of PF. First multiply each by the matching part of $@d$.`], [r`$-\frac{1}{2}$`, r`The sign is wrong. $6\lambda - 3 = 0$ gives a plus value.`]],
       r`$1(\lambda - 1) + 2(2\lambda) + 1(\lambda - 2) = 0$.`
     ),
     step(
-      r`Last, put $\lambda$ back into F. The question wants the point, not $\lambda$.`,
-      r`$F = (\lambda, 2\lambda, \lambda+1)$ and $\lambda = \frac{1}{2}$. What is the foot?`,
-      r`$(\frac{1}{2}, 1, \frac{3}{2})$`,
-      [[r`$(-\frac{1}{2}, 1, -\frac{3}{2})$`, r`That is the arrow PF. The foot is the point F on the line.`], [r`$(\frac{1}{2}, 1, \frac{1}{2})$`, r`The last part is $\lambda + 1$. The 1 was dropped.`]],
-      r`Write $\frac{1}{2}$ in place of $\lambda$ in all three parts.`
+      r`Last, put $\lambda$ back into F. The question wants the point, not $\lambda$. If the line joins B and C, its direction is C take away B, and F is $B + \lambda@d$.`,
+      r`Find the foot from $P(3, 2, 5)$ to the line joining $B(1, 0, 1)$ and $C(2, 1, 1)$.`,
+      r`$(3, 2, 1)$`,
+      [[r`$(0, 0, -4)$`, r`That is the arrow PF. The foot is the point F on the line.`], [r`$(2, 2, 0)$`, r`That is only $\lambda@d$. The walk starts at B, so add B.`]],
+      r`$@d = (1, 1, 0)$ and $F = (1+\lambda, \lambda, 1)$. Now use $@{PF}\cdot@d = 0$.`
     )
   ),
 
@@ -64,11 +64,11 @@ export const TEACH: TeachSet = {
       r`$2(1+2t) - (2-t) + 2(2t) = 9$.`
     ),
     step(
-      r`Now put $t$ back. That point is the foot.`,
-      r`The point is $(1+2t, 2-t, 2t)$ and $t = 1$. What is the foot?`,
-      r`$(3, 1, 2)$`,
-      [[r`$(2, -1, 2)$`, r`That is $t$ times the normal only. The walk starts from P.`], [r`$(5, 0, 4)$`, r`That goes twice as far and passes the plane.`]],
-      r`Write 1 in place of $t$ in all three parts.`
+      r`Now put $t$ back. That point is the foot. Do all of it: walk along the normal, put the point in the plane, find $t$, put $t$ back.`,
+      r`What is the foot of the perpendicular from the origin to $x + 2y + 2z = 18$?`,
+      r`$(2, 4, 4)$`,
+      [[r`$(1, 2, 2)$`, r`That is only the normal. Find $t$ and multiply by it.`], [r`$(6, 12, 12)$`, r`You divided 18 by the length 3. Put the point in the plane to find $t$.`]],
+      r`The point is $(t, 2t, 2t)$. Put it into the plane.`
     )
   ),
 
@@ -87,7 +87,7 @@ export const TEACH: TeachSet = {
       r`$(4, 1, 5)$`,
       [[r`$(1, 1, 2)$`, r`That is the middle of P and F. The image is beyond F.`], [r`$(-2, 1, -1)$`, r`You turned it round. Double F, then take away P.`]],
       r`Double each part of F, then take away the part of P.`,
-      draw("F is halfway from P to Q", { A: [0, 0], B: [6, 0], P: [1.8, 2], F: [2.6, 0], Q: [3.4, -2] }, [{ kind: "line", through: ["A", "B"], label: "mirror" }, side("P", "F", undefined, false), side("F", "Q")], { P: "P", F: "F", Q: "Q" })
+      draw("F is halfway from P to Q", { A: [0, 0], B: [6, 0], P: [2, 2], F: [2, 0], Q: [2, -2] }, [{ kind: "line", through: ["A", "B"], label: "mirror" }, side("P", "F", undefined, false), side("F", "Q"), angle("F", "B", "P")], { P: "P", F: "F", Q: "Q" })
     ),
     step(
       r`If the walk to the foot is $t$ times the normal, the walk to the image is $2t$ times it. So $Q = P + 2t@n$.`,
@@ -151,20 +151,20 @@ export const TEACH: TeachSet = {
       r`Think of a level rod above a flat mirror. Its image is a level rod below, pointing the same way.`,
       r`A line with direction $(2, -1, 3)$ is parallel to the mirror plane. What is the direction of its image?`,
       r`$(2, -1, 3)$`,
-      [[r`$(-2, 1, -3)$`, r`The line does not turn round. Only its place changes.`], [r`The plane's normal`, r`The image stays parallel to the plane. It does not stand up.`]],
+      [[r`$(2, -1, -3)$`, r`Changing one sign tilts the line. Only its place changes.`], [r`The plane's normal`, r`The image stays parallel to the plane. It does not stand up.`]],
       r`The rod and its image never meet and never tilt.`,
       draw("A line and its image", { A: [0, 0], B: [7, 0], C: [1, 1.8], D: [5, 1.8], E: [1, -1.8], G: [5, -1.8] }, [{ kind: "line", through: ["A", "B"], label: "mirror" }, arrow("C", "D", "line"), { kind: "segment", from: "E", to: "G", label: "image", dash: true }])
     ),
     step(
       r`So only one point needs the mirror. Take a point of the line, find its image, and write a line there with the old direction.`,
-      r`A parallel line has direction $(1, -1, 0)$ and the point $(2, 2, 2)$, whose image is $(0, 0, 0)$. What is the image line?`,
-      r`$\frac{x}{1} = \frac{y}{-1} = \frac{z}{0}$`,
-      [[r`$\frac{x-2}{1} = \frac{y-2}{-1} = \frac{z-2}{0}$`, r`That is the first line again. Use the image point.`], [r`$\frac{x-1}{1} = \frac{y-1}{-1} = \frac{z-1}{0}$`, r`That goes through the middle point, which lies on the plane.`]],
-      r`The image line goes through $(0, 0, 0)$. The bottom numbers do not change.`
+      r`A parallel line has direction $(1, 1, -2)$ and the point $(2, 2, 2)$, whose image is $(0, 0, 0)$. What is the image line?`,
+      r`$\frac{x}{1} = \frac{y}{1} = \frac{z}{-2}$`,
+      [[r`$\frac{x-2}{1} = \frac{y-2}{1} = \frac{z-2}{-2}$`, r`That is the first line again. Use the image point.`], [r`$\frac{x-1}{1} = \frac{y-1}{1} = \frac{z-1}{-2}$`, r`That goes through the middle point, which lies on the plane.`]],
+      r`Pick the point that lies on the new line. A parallel line keeps its direction after the mirror.`
     ),
     step(
       r`Some questions then want a plane that holds the image point Q and a given line. Both the line's direction and an arrow from the line to Q lie in that plane.`,
-      r`The line goes through O with direction $@d$. What is a normal of the plane holding it and Q?`,
+      r`The line goes through the origin O with direction $@d$. What is a normal of the plane holding it and Q?`,
       r`$@d \times @{OQ}$`,
       [[r`$@d\cdot@{OQ}$`, r`That is only a number. A normal needs a direction.`], [r`$@d$`, r`$@d$ lies inside the plane, so it cannot stand straight out of it.`]],
       r`You need an arrow at right angles to both $@d$ and $@{OQ}$.`
@@ -174,7 +174,7 @@ export const TEACH: TeachSet = {
   "cetlp-projection-onto-line": teaching(
     r`Shadow on a line: $\dfrac{|@{AB}\cdot@d|}{|@d|}$.`,
     step(
-      r`Shine light straight down on a line. The shadow of the segment AB is its projection. Its length is AB times cos of the angle.`,
+      r`Shine light straight down on a line. The shadow of the segment AB is its projection. Its length is AB times cos of the angle AB makes with the line.`,
       r`AB is 10 long and makes $60^\circ$ with the line. How long is the shadow?`,
       r`5`,
       [[r`10`, r`The shadow is 10 only when AB lies along the line.`], [r`$5\sqrt{3}$`, r`That uses sin, which gives the height. The shadow uses cos.`]],
@@ -189,18 +189,18 @@ export const TEACH: TeachSet = {
       r`Take each part of A from the same part of B.`
     ),
     step(
-      r`Then dot it with the line's direction $@d$, and divide by the length of $@d$. That is $|@{AB}|\cos\theta$ again.`,
+      r`Then dot it with the line's direction $@d$, and divide by the length of $@d$: square its parts, add, take the root. That is AB times cos of the angle again.`,
       r`$@{AB} = (3, 2, -1)$ and $@d = (2, 1, 2)$. How long is the projection?`,
       r`2`,
       [[r`6`, r`6 is the dot product. Divide by $|@d|$.`], [r`$\frac{2}{3}$`, r`You divided by $|@d|^2 = 9$. Divide by $|@d| = 3$.`]],
       r`The dot product is $6 + 2 - 2 = 6$, and $|@d| = \sqrt{4+1+4}$.`
     ),
     step(
-      r`A length is never minus. If the dot product comes out minus, drop the sign.`,
-      r`$@{AB}\cdot@d = -10$ and $@d = (3, 0, 4)$. How long is the projection?`,
-      r`2`,
-      [[r`$-2$`, r`A length cannot be minus.`], [r`$\frac{10}{7}$`, r`The length of $@d$ is $\sqrt{9+16}$, not $3 + 4$.`]],
-      r`$|@d| = 5$. Divide 10 by it.`
+      r`A length is never minus. If the dot product comes out minus, drop the sign. The direction of a line is also called its direction ratios.`,
+      r`$A(2, 1, 0)$, $B(1, 0, 2)$. How long is the projection of AB on a line with direction ratios $(2, 2, 1)$?`,
+      r`$\frac{2}{3}$`,
+      [[r`$\frac{10}{3}$`, r`You added the points. $@{AB}$ is B take away A.`], [r`$\frac{2}{9}$`, r`You divided by $|@d|^2 = 9$. Divide by $|@d|$.`]],
+      r`Find $@{AB}$ first. Then dot it with $(2, 2, 1)$ and divide by the length of $(2, 2, 1)$.`
     )
   ),
 
@@ -233,7 +233,7 @@ export const TEACH: TeachSet = {
       r`$A(1, 2, 3)$, $B(3, 2, 3)$. How long is the projection of AB on $x + y + z = 5$?`,
       r`$\sqrt{\dfrac{8}{3}}$`,
       [[r`$\dfrac{2}{\sqrt{3}}$`, r`That is the part along the normal. Take its square from $|@{AB}|^2$.`], [r`$\dfrac{8}{3}$`, r`That is the square of the shadow. Take the root.`]],
-      r`$@{AB} = (2, 0, 0)$. Its square is 4, and the normal part squared is $\frac{4}{3}$.`
+      r`$@{AB} = (2, 0, 0)$. Find its part along $(1, 1, 1)$, then use the two squares.`
     )
   ),
 };

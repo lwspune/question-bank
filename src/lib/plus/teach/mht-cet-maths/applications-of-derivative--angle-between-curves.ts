@@ -34,7 +34,7 @@ export const TEACH: TeachSet = {
       r`$2$ and $\dfrac{1}{2}$`,
       [[r`$2$ and $2$`, r`For $x = y^2$ you get $1 = 2y\dfrac{dy}{dx}$. Solve for $\dfrac{dy}{dx}$.`], [r`$2$ and $1$`, r`For the second curve $1 = 2y\dfrac{dy}{dx}$. Do not lose the 2.`]],
       r`First curve: $\dfrac{dy}{dx} = 2x$. Second curve: $1 = 2y\dfrac{dy}{dx}$.`,
-      { title: "Two curves, one shared point", points: { P: [1, 1] }, names: { P: "P(1, 1)" }, axes: true, items: [{ kind: "curve", f: "x^2", x: [0, 1.5], label: "y = x²" }, { kind: "curve", f: "sqrt(x)", x: [0, 2.2], label: "x = y²" }] }
+      { title: "Two curves meeting at P", points: { P: [1, 1] }, names: { P: "P(1, 1)" }, axes: true, items: [{ kind: "curve", f: "x^2", x: [0, 1.5], label: "y = x²" }, { kind: "curve", f: "sqrt(x)", x: [0, 2.2], label: "x = y²" }] }
     )
   ),
 
@@ -55,7 +55,7 @@ export const TEACH: TeachSet = {
       r`Top: $-2 - 2$. Bottom: $1 + (-2)(2)$.`
     ),
     step(
-      r`In a full question, find the slopes first. A curve like $xy = 6$ is $y = \dfrac{6}{x}$, so its slope is $-\dfrac{6}{x^2}$.`,
+      r`In a full question, find the slopes first. A curve like $xy = 6$ is $y = \dfrac{6}{x}$, so its slope is $-\dfrac{6}{x^2}$. In the same way, $y = \dfrac{6}{x^2}$ has slope $-\dfrac{12}{x^3}$.`,
       r`$xy = 2$ and $x^2 y = 4$ meet at $(2, 1)$. What is $\tan\theta$?`,
       r`$\dfrac{1}{3}$`,
       [[r`1`, r`Two minus slopes have a plus product. The bottom is 1 plus it.`], [r`3`, r`The fraction is upside down. The difference of the slopes goes on top.`]],
@@ -91,7 +91,7 @@ export const TEACH: TeachSet = {
       r`A minus slope only means the tangent goes down. Take its size, $|m|$, to get the sharp angle.`,
       r`$x^3 + y^2 + 2x + 2y = 0$ passes through $(0, 0)$. What sharp angle does it make there with the X-axis?`,
       r`$\dfrac{\pi}{4}$`,
-      [[r`$\dfrac{\pi}{2}$`, r`That needs an upright tangent. Here $\dfrac{dy}{dx}$ has a normal value.`], [r`0`, r`0 needs a flat tangent. The $2x$ gives it a slope.`]],
+      [[r`$\dfrac{\pi}{2}$`, r`That needs an upright tangent. Here $\dfrac{dy}{dx}$ comes out as a plain number.`], [r`0`, r`0 needs a flat tangent. The $2x$ gives it a slope.`]],
       r`At $(0, 0)$ only $2 + 2\dfrac{dy}{dx} = 0$ is left.`
     ),
     step(
@@ -111,7 +111,7 @@ export const TEACH: TeachSet = {
       r`$-\dfrac{3}{2}$`,
       [[r`$\dfrac{3}{2}$`, r`Then the product is plus 1. A sign is missing.`], [r`$-\dfrac{2}{3}$`, r`The product is then $-\dfrac{4}{9}$. It must be $-1$.`]],
       r`$\dfrac{2}{3} \times m = -1$. Find $m$.`,
-      { title: "Crossing at right angles", points: { O: [0, 0], P: [1.414, 1.414], T: [0, 2.828] }, names: { P: "P" }, items: [{ kind: "circle", center: "O", r: 2 }, { kind: "line", through: ["O", "P"] }, { kind: "line", through: ["P", "T"] }, { kind: "angle", at: "P", from: "O", to: "T" }] }
+      { title: "Crossing at right angles", points: { O: [0, 0], P: [1.414, 1.414], T: [0, 2.828] }, names: { P: "P" }, items: [{ kind: "circle", center: "O", r: 2, label: "circle" }, { kind: "line", through: ["O", "P"] }, { kind: "line", through: ["P", "T"], label: "tangent" }, { kind: "angle", at: "P", from: "O", to: "T" }] }
     ),
     step(
       r`One curve often has an unknown letter in it. Differentiate as usual and let the letter stay, like any other number.`,
@@ -144,7 +144,7 @@ export const TEACH: TeachSet = {
       r`3`,
       [[r`$-\dfrac{1}{3}$`, r`That slope is perpendicular to the line. The tangent runs alongside it.`], [r`$-5$`, r`$-5$ is where the line cuts the Y-axis. It is not the slope.`]],
       r`Parallel lines have equal slopes. Read the slope of the line.`,
-      { title: "The tangent at the nearest point", points: { P: [1, 1] }, names: { P: "P" }, axes: { ticks: false }, y: [-3, 5], items: [{ kind: "curve", f: "x^2", x: [-1.5, 2.2] }, { kind: "curve", f: "2*x-4", x: [0, 3], label: "line" }, { kind: "curve", f: "2*x-1", x: [-0.5, 2.5], tone: "amber" }] }
+      { title: "The tangent at the nearest point", points: { P: [1, 1] }, names: { P: "P" }, axes: { ticks: false }, y: [-3, 5], items: [{ kind: "curve", f: "x^2", x: [-1.5, 2.2] }, { kind: "curve", f: "2*x-4", x: [0, 3], label: "line" }, { kind: "curve", f: "2*x-1", x: [-0.5, 2.5], label: "tangent", tone: "amber" }] }
     ),
     step(
       r`So put $\dfrac{dy}{dx}$ of the curve equal to the slope of the line, and solve. That gives the nearest point.`,
@@ -154,7 +154,7 @@ export const TEACH: TeachSet = {
       r`$2x = 4$. Then find $y$ on the curve.`
     ),
     step(
-      r`Then measure from that point to the line. Write the line as $ax + by + c = 0$. The distance is $\dfrac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}$.`,
+      r`Now measure from that point, called $(x_0, y_0)$, to the line. First bring every term of the line to one side: $ax + by + c = 0$. The distance is $\dfrac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}$.`,
       r`How far is $(1, 2)$ from the line $3x + 4y - 1 = 0$?`,
       r`2`,
       [[r`10`, r`That is only the top. Divide by $\sqrt{a^2 + b^2}$.`], [r`$\dfrac{10}{7}$`, r`The bottom is the root of $3^2 + 4^2$, not $3 + 4$.`]],

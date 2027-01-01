@@ -7,9 +7,9 @@ const r = String.raw;
 /** MHT-CET Maths, Line and Plane: Intersection, Coplanarity, and Skew Lines. */
 export const TEACH: TeachSet = {
   "cetlp-line-parametric-point": teaching(
-    r`Put each fraction equal to $t$. The top gives the point, the bottom gives the direction.`,
+    r`Put each fraction equal to $t$, then solve for $x$, $y$, $z$. The numbers with $t$ are the direction.`,
     step(
-      r`Start at a point of the line and walk along its direction. After $t$ steps you are at: point plus $t$ times direction. Each $t$ gives one point.`,
+      r`Start at a point of the line and walk along its direction. After $t$ steps you are at: point plus $t$ times direction. This is the general point. In $@r = @a + t@d$, $@a$ is the point and $@d$ the direction; $\hat{i}, \hat{j}, \hat{k}$ mark their three numbers.`,
       r`A line starts at $(1, 2, 0)$ with direction $(3, 0, 1)$. Which point is at $t = 2$?`,
       r`$(7, 2, 2)$`,
       [[r`$(6, 0, 2)$`, r`That is only the walk. Add the starting point.`], [r`$(4, 2, 1)$`, r`That is one step. You need two.`]],
@@ -56,7 +56,7 @@ export const TEACH: TeachSet = {
       draw("A line meets a plane", { A: [0, 0], B: [7, 0], C: [1.5, 2.4], D: [5.5, -2.4], M: [3.5, 0] }, [{ kind: "line", through: ["A", "B"], label: "plane" }, { kind: "line", through: ["C", "D"], label: "line" }], { M: "M" })
     ),
     step(
-      r`The coordinate planes are easy. A plane is named by the two axes in it, and the missing letter is 0. So on the XZ plane, $y = 0$.`,
+      r`The coordinate planes are easy. A plane is named by the two axes in it, and the missing letter is 0. So on the XZ plane (also written XOZ), $y = 0$.`,
       r`Which is 0 on the YZ plane?`,
       r`$x$`,
       [[r`$y$`, r`$y$ is in the name YZ. The missing letter is the one.`], [r`$z$`, r`$z$ is in the name YZ. The missing letter is the one.`]],
@@ -82,14 +82,14 @@ export const TEACH: TeachSet = {
       draw("Two lines meet at one point", { A: [0, 0], B: [6, 4], C: [0, 4], D: [6, 0], M: [3, 2] }, [{ kind: "line", through: ["A", "B"] }, { kind: "line", through: ["C", "D"] }], { M: "M" })
     ),
     step(
-      r`$x$ and $y$ give two equations. Solve them together for $t$ and $s$.`,
+      r`Solve two of them together for $t$ and $s$, say $x$ and $y$. If one has an unknown letter in it, pick the other two.`,
       r`$t - s = 1$ and $2t - s = 3$. What are $t$ and $s$?`,
       r`$t=2, s=1$`,
       [[r`$t=1, s=2$`, r`These are swapped. $1 - 2$ is minus 1, not 1.`], [r`$t=4, s=3$`, r`This fits the first, but $8 - 3$ is 5, not 3.`]],
       r`Take the first equation away from the second.`
     ),
     step(
-      r`Now test the third equation. Two equations almost always have an answer, even when the lines miss. The third one decides.`,
+      r`Now test the third equation. Two equations almost always have an answer, even when the lines miss. The third one decides. If it holds an unknown letter, it gives that letter.`,
       r`$t = 2$, $s = 1$. The third equation is $1+t = 5-2s$. Do the lines meet?`,
       r`Yes, both sides are 3`,
       [[r`No, the sides are 3 and 5`, r`$2s$ was not taken away. The right side is $5 - 2$.`], [r`Yes, no test is needed`, r`Without the test you may get a point for lines that never meet.`]],
@@ -114,21 +114,21 @@ export const TEACH: TeachSet = {
       r`Second point take away first point, part by part.`
     ),
     step(
-      r`Flat means their scalar triple product is 0. So write a determinant: joining arrow, then the two directions. If it is not 0, the lines are skew: they miss.`,
+      r`Flat means their scalar triple product is 0. So write a determinant: joining arrow, then the two directions. If not 0, the lines miss (skew). To open: each number of row 1 times the 2 by 2 left after crossing out its row and column, signs $+,-,+$.`,
       r`Open the determinant with rows $(1, 1, 0)$, $(1, k, 1)$, $(0, 1, 1)$.`,
       r`$k-2$`,
       [[r`$k$`, r`The middle term of the opening has a minus sign.`], [r`$k-1$`, r`The second number of row 1 is 1, so its term counts too.`]],
       r`$1(k \cdot 1 - 1 \cdot 1) - 1(1 \cdot 1 - 1 \cdot 0) + 0$.`
     ),
     step(
-      r`When $k$ is in both direction rows, you get $k^2$. Then there are usually two values, and both work.`,
+      r`When $k$ is in both direction rows, you can get $k^2$. So solve the equation fully, and do not stop at the first value you find.`,
       r`The determinant gives $k^2 - 5k + 6 = 0$. Which values of $k$ work?`,
       r`2 and 3`,
       [[r`2 only`, r`A square equation has a second root here. Find it too.`], [r`$-2$ and $-3$`, r`The signs are turned. These add to minus 5, but they must add to 5.`]],
       r`Two numbers that add to 5 and multiply to 6.`
     ),
     step(
-      r`Some questions then ask for the plane holding both lines. Its normal is $@d_1\times@d_2$, and it passes through a point of either line.`,
+      r`Some questions then ask for the plane holding both lines. If the lines meet, its normal is $@d_1\times@d_2$, and it passes through a point of either line. A plane with normal $(a,b,c)$ is $ax+by+cz+d=0$.`,
       r`A plane has normal $(0, 1, -1)$ and passes through $(1, 2, 3)$. What is its equation?`,
       r`$y - z + 1 = 0$`,
       [[r`$y - z = 0$`, r`The point does not fit: $2 - 3$ is not 0.`], [r`$y - z - 1 = 0$`, r`The sign of the last number is wrong. $2 - 3 - 1$ is not 0.`]],
@@ -178,14 +178,14 @@ export const TEACH: TeachSet = {
       r`You need the product that stands at right angles to both.`
     ),
     step(
-      r`Work out that cross product with care. The middle part has its own minus sign in the opening.`,
+      r`Work out that cross product with care. $(a,b,c)\times(p,q,r) = (br-cq,\ -(ar-cp),\ aq-bp)$. Mind the middle minus.`,
       r`What is $(2, 3, 4)\times(3, 4, 5)$?`,
       r`$(-1, 2, -1)$`,
       [[r`$(-1, -2, -1)$`, r`The middle sign is wrong: $-(2 \cdot 5 - 4 \cdot 3) = +2$.`], [r`$(6, 12, 20)$`, r`A cross product does not multiply matching parts.`]],
       r`First part $3 \cdot 5 - 4 \cdot 4$. Middle $-(2 \cdot 5 - 4 \cdot 3)$.`
     ),
     step(
-      r`Take the arrow joining a point of each line, $@a_2 - @a_1$. Its shadow on $@n$ is the gap: dot it with $@n$, drop any minus, divide by $|@n|$.`,
+      r`Let $@n = @d_1\times@d_2$, and $@a_2 - @a_1$ join a point of each line. The shadow of that arrow on $@n$ is the gap: dot it with $@n$, drop any minus, divide by $|@n|$. Dot: multiply matching parts and add. $|@n|$: root of the sum of squares.`,
       r`$@a_2 - @a_1 = (1, 2, 1)$ and $@n = (2, 1, 2)$. What is the shortest distance?`,
       r`2`,
       [[r`6`, r`6 is the top only. Divide by $|@n|$.`], [r`$\frac{2}{3}$`, r`You divided by $|@n|^2 = 9$. Divide by $|@n| = 3$.`]],
@@ -210,7 +210,7 @@ export const TEACH: TeachSet = {
       r`One product gives an arrow at right angles to two arrows.`
     ),
     step(
-      r`Only the numbers in front of $x$, $y$, $z$ are used. The constants on the right play no part.`,
+      r`Only the numbers in front of $x$, $y$, $z$ are used. The constants on the right play no part. In $@r\cdot@n = d$, the normal is $@n$.`,
       r`The normals are $(2, 1, -1)$ and $(1, 1, 1)$. What is the direction of the line?`,
       r`$(2, -3, 1)$`,
       [[r`$(2, 3, 1)$`, r`The middle part has a minus: $-(2 \cdot 1 - (-1) \cdot 1) = -3$.`], [r`$(3, 2, 0)$`, r`You added the normals. Take the cross product.`]],
@@ -267,12 +267,12 @@ export const TEACH: TeachSet = {
   "cetlp-line-in-plane-condition": teaching(
     r`Line in a plane: $@d\cdot@n = 0$, and one point of the line fits the plane.`,
     step(
-      r`To lie in a plane, a line must first run level with it. That means its direction $@d$ is at right angles to the normal $@n$.`,
+      r`To lie in a plane, a line must first run level with it. That means its direction $@d$ is at right angles to the normal $@n$, the arrow standing straight out of the plane: $(a,b,c)$ in $ax+by+cz=d$. Dot: multiply matching parts and add.`,
       r`How do you write that?`,
       r`$@d\cdot@n = 0$`,
       [[r`$@d\times@n = \vec{0}$`, r`That makes $@d$ parallel to the normal, so the line stands up from the plane.`], [r`$@d = @n$`, r`Then the line goes straight out of the plane.`]],
       r`Which product is 0 for a right angle?`,
-      draw("Level with the plane: on it, or above it", { A: [0, 0], B: [7, 0], C: [1, 1.8], D: [6, 1.8], M: [2, 0] }, [{ kind: "line", through: ["A", "B"] }, { kind: "line", through: ["C", "D"] }, arrow("M", "B", "line in the plane")], { M: "" })
+      draw("Level with the plane: on it, or above it", { A: [0, 0], B: [7, 0], C: [1, 1.8], D: [6, 1.8], M: [2, 0], N: [5, 0] }, [{ kind: "line", through: ["A", "B"], label: "plane" }, { kind: "line", through: ["C", "D"], label: "line above" }, arrow("M", "N", "line in it")], { M: "" })
     ),
     step(
       r`Level is not enough: the line could float above. So one point of the line must also fit the plane's equation.`,
@@ -285,7 +285,7 @@ export const TEACH: TeachSet = {
       r`With two unknowns, use one fact for each. The dot product finds an unknown in the direction or the normal.`,
       r`A line with direction $(1, 2, k)$ lies in $2x + y - z = 4$. What is $k$?`,
       r`4`,
-      [[r`$-4$`, r`$2 + 2 - k = 0$, so $k$ is plus.`], [r`0`, r`Then the dot product is 4, not 0.`]],
+      [[r`$-4$`, r`The last part is $k$ times minus 1. Keep that minus sign.`], [r`0`, r`Then the dot product is 4, not 0.`]],
       r`Dot $(1, 2, k)$ with $(2, 1, -1)$.`
     ),
     step(

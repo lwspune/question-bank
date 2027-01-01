@@ -41,7 +41,7 @@ export async function loadMember(admin: SupabaseClient, userId: string): Promise
     console.error("v+ member", error.message);
     return null;
   }
-  return data ? { userId, examId: data.exam_id as string, exam: (data.exams as unknown as { name: string } | null)?.name ?? "", days: (data.days as number | null | undefined) ?? null, subjects: data.subjects as string[], live: data.live === true } : null;
+  return data ? { userId, examId: data.exam_id as string, exam: String([data.exams].flat()[0]?.name ?? ""), days: (data.days as number | null | undefined) ?? null, subjects: data.subjects as string[], live: data.live === true } : null;
 }
 
 export async function loadCatalog(admin: SupabaseClient, examId: string): Promise<Catalog> {

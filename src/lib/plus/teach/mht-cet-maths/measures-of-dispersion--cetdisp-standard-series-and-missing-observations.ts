@@ -8,7 +8,7 @@ export const TEACH: TeachSet = {
   "cetdisp-variance-of-first-n-naturals": teaching(
     r`Variance of 1 to $n$ is $\frac{n^2 - 1}{12}$. Evens are 4 times that.`,
     step(
-      r`For the numbers 1, 2, 3 up to $n$, the variance is $\frac{n^2 - 1}{12}$. For 1, 2, 3 that is $\frac{8}{12}$.`,
+      r`For the natural numbers 1, 2, 3 up to $n$, the variance is $\frac{n^2 - 1}{12}$. For 1, 2, 3 that is $\frac{8}{12}$.`,
       r`What is the variance of 1, 2, 3, 4, 5?`,
       r`2`,
       [[r`3`, r`3 is the mean. The question asks for the variance.`], [r`$\dfrac{25}{12}$`, r`The top is $n^2 - 1$, not $n^2$.`]],
@@ -40,17 +40,17 @@ export const TEACH: TeachSet = {
   "cetdisp-two-missing-observations": teaching(
     r`Mean gives $x + y$. Variance gives $x^2 + y^2$. Then $2xy = (x+y)^2 - (x^2+y^2)$.`,
     step(
-      r`Two values are unknown. The mean gives the total of all values, so take away the ones you know. What is left is $x + y$.`,
+      r`Two values are unknown. The total of all values is the mean times how many there are. Take away the ones you know. What is left is $x + y$.`,
       r`Five values have mean 6. Three are 5, 6, 7 and the others are $x$ and $y$. What is $x + y$?`,
       r`12`,
       [[r`18`, r`That is the total of the known ones. Take it from the whole total.`], [r`30`, r`That is the total of all five. Take away the known ones.`]],
       r`All five add to $5 \times 6$.`
     ),
     step(
-      r`The variance gives the squares: $\sum x^2 = n(\sigma^2 + \bar{x}^2)$. Take away the known squares, and $x^2 + y^2$ is left.`,
+      r`The variance gives the squares. $\sum x^2$ means all the squares added up. It equals $n(\sigma^2 + \bar{x}^2)$: $n$ values, variance $\sigma^2$, mean $\bar{x}$. Take away the known squares, and $x^2 + y^2$ is left.`,
       r`Same five values (mean 6, three of them 5, 6, 7). The variance is 2. What is $x^2 + y^2$?`,
       r`80`,
-      [[r`190`, r`That is the sum of all five squares. Take away the known ones.`], [r`100`, r`Take away the squares of 5, 6 and 7, not the numbers.`]],
+      [[r`190`, r`That is the sum of all five squares. Take away the known ones.`], [r`172`, r`Take away the squares of 5, 6 and 7, not the numbers.`]],
       r`All squares: $5 \times (2 + 36)$. The known squares are 25, 36, 49.`
     ),
     step(
@@ -93,11 +93,11 @@ export const TEACH: TeachSet = {
       r`$\frac{2 + k^2}{3} - \frac{k^2}{9} = \frac{8}{3}$.`
     ),
     step(
-      r`If the mean is given, first find the missing value from the total. Then use deviations from the mean. Their squares, averaged, are the variance.`,
+      r`If the mean is given, first find the missing value from the total. Then find each gap from the mean. The average of the squared gaps is the variance. Its root is the SD.`,
       r`2, 4, 6 and a missing value have mean 5. What is the variance?`,
       r`5`,
-      [[r`20`, r`That is the sum of the squared deviations. Divide by 4.`], [r`$\sqrt{5}$`, r`That is the standard deviation, not the variance.`]],
-      r`The missing value is 8. Deviations: $-3$, $-1$, 1, 3.`
+      [[r`20`, r`That is the sum of the squared gaps. Divide by 4.`], [r`$\sqrt{5}$`, r`That is the standard deviation, not the variance.`]],
+      r`The missing value is 8. Gaps from 5: $-3$, $-1$, 1, 3.`
     )
   ),
 };
