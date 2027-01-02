@@ -47,8 +47,15 @@ apparatus, biology parts.
    `pair.py`). Five solutions corrected on the way (`data/overrides.json`, and the lanes' own files).
    RE-ATTACHING A TEXTBOOK CHAPTER'S FIGURES (ncert, stateboard, mh-sb-9, mh-sb-11,
    mh-ssc-10-text) BRINGS THE COPIED PICTURES BACK: run the books batches again after it.
-3. NEXT. Official exam papers, board papers included. Reasoning puzzles last, and only where the crop is poor: one
-   wrong line changes the answer.
+3. STARTED 2027-01-02. Sorted first: 14,681 pictures (14,089 different). In this order:
+   a. Textbook art shown with our solutions (CBSE 10 and 12, HSC, SSC: 294) and coaching pictures
+      (NEET practice, LWS mocks): 657 pictures in 21 slices, `drawn/papers/` (BRIEF.md, kit over
+      `../books/kit.mjs`, numbers from 2000). 25 uses repeat a picture already redrawn: reuse it.
+   b. Scans with a serial number or stamp across them: UP Board, MP Board, BPSC AEDO and the like.
+   c. Other board papers, then entrance papers. JEE Mains alone is 3,014, mostly molecules.
+   d. Reasoning puzzles last (about 4,500, SSC most of them), and only where the crop is poor: one
+      wrong line changes the answer.
+   MHT-CET 2026 (PCM) was drawn by us already: settle it as `ours`.
 
 Every batch is checked pair by pair on a before/after sheet (`scripts/pictures/sheet.py`):
 green = matches the print, amber = differs, with the difference written beside it. The note
