@@ -8973,6 +8973,150 @@ export type Database = {
           },
         ]
       }
+      video_computers: {
+        Row: {
+          created_at: string
+          id: string
+          key_hash: string | null
+          machine_hash: string | null
+          making_seconds: number
+          name: string
+          off_at: string | null
+          pair_hash: string | null
+          pair_until: string | null
+          paused: boolean
+          problem: string | null
+          problem_at: string | null
+          seen_at: string | null
+          specs: string | null
+          videos_made: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          key_hash?: string | null
+          machine_hash?: string | null
+          making_seconds?: number
+          name: string
+          off_at?: string | null
+          pair_hash?: string | null
+          pair_until?: string | null
+          paused?: boolean
+          problem?: string | null
+          problem_at?: string | null
+          seen_at?: string | null
+          specs?: string | null
+          videos_made?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          key_hash?: string | null
+          machine_hash?: string | null
+          making_seconds?: number
+          name?: string
+          off_at?: string | null
+          pair_hash?: string | null
+          pair_until?: string | null
+          paused?: boolean
+          problem?: string | null
+          problem_at?: string | null
+          seen_at?: string | null
+          specs?: string | null
+          videos_made?: number
+        }
+        Relationships: []
+      }
+      video_jobs: {
+        Row: {
+          added_at: string
+          beat_at: string | null
+          computer_id: string | null
+          concept_id: string
+          failures: number
+          lesson_hash: string
+          live_at: string | null
+          lost: number
+          package: string
+          position: number
+          problem: string | null
+          progress: number
+          seconds: number
+          status: string
+          taken_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          added_at?: string
+          beat_at?: string | null
+          computer_id?: string | null
+          concept_id: string
+          failures?: number
+          lesson_hash: string
+          live_at?: string | null
+          lost?: number
+          package: string
+          position?: number
+          problem?: string | null
+          progress?: number
+          seconds: number
+          status?: string
+          taken_at?: string | null
+        }
+        Update: {
+          added_at?: string
+          beat_at?: string | null
+          computer_id?: string | null
+          concept_id?: string
+          failures?: number
+          lesson_hash?: string
+          live_at?: string | null
+          lost?: number
+          package?: string
+          position?: number
+          problem?: string | null
+          progress?: number
+          seconds?: number
+          status?: string
+          taken_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_jobs_computer_id_fkey"
+            columns: ["computer_id"]
+            isOneToOne: false
+            referencedRelation: "video_computers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "video_jobs_concept_id_fkey"
+            columns: ["concept_id"]
+            isOneToOne: true
+            referencedRelation: "learn_concepts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_work: {
+        Row: {
+          files: NonNullable<Json>
+          only_row: boolean
+          paused: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          files?: NonNullable<Json>
+          only_row?: boolean
+          paused?: boolean
+        }
+        Update: {
+          files?: NonNullable<Json>
+          only_row?: boolean
+          paused?: boolean
+        }
+        Relationships: []
+      }
       vocab_entries: {
         Row: {
           antonyms: string[]
@@ -9150,135 +9294,6 @@ export type Database = {
           updated_at?: string
           verdict?: string
           why_passes?: string | null
-        }
-        Relationships: []
-      }
-      video_computers: {
-        Row: {
-          created_at: string
-          id: string
-          key_hash: string | null
-          machine_hash: string | null
-          making_seconds: number
-          name: string
-          off_at: string | null
-          pair_hash: string | null
-          pair_until: string | null
-          paused: boolean
-          problem: string | null
-          problem_at: string | null
-          seen_at: string | null
-          specs: string | null
-          videos_made: number
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          id?: string
-          key_hash?: string | null
-          machine_hash?: string | null
-          making_seconds?: number
-          name: string
-          off_at?: string | null
-          pair_hash?: string | null
-          pair_until?: string | null
-          paused?: boolean
-          problem?: string | null
-          problem_at?: string | null
-          seen_at?: string | null
-          specs?: string | null
-          videos_made?: number
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          key_hash?: string | null
-          machine_hash?: string | null
-          making_seconds?: number
-          name?: string
-          off_at?: string | null
-          pair_hash?: string | null
-          pair_until?: string | null
-          paused?: boolean
-          problem?: string | null
-          problem_at?: string | null
-          seen_at?: string | null
-          specs?: string | null
-          videos_made?: number
-        }
-        Relationships: []
-      }
-      video_jobs: {
-        Row: {
-          added_at: string
-          beat_at: string | null
-          computer_id: string | null
-          concept_id: string
-          failures: number
-          lesson_hash: string
-          live_at: string | null
-          lost: number
-          package: string
-          position: number
-          problem: string | null
-          progress: number
-          seconds: number
-          status: string
-          taken_at: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          added_at?: string
-          beat_at?: string | null
-          computer_id?: string | null
-          concept_id: string
-          failures?: number
-          lesson_hash: string
-          live_at?: string | null
-          lost?: number
-          package: string
-          position?: number
-          problem?: string | null
-          progress?: number
-          seconds: number
-          status?: string
-          taken_at?: string | null
-        }
-        Update: {
-          added_at?: string
-          beat_at?: string | null
-          computer_id?: string | null
-          concept_id?: string
-          failures?: number
-          lesson_hash?: string
-          live_at?: string | null
-          lost?: number
-          package?: string
-          position?: number
-          problem?: string | null
-          progress?: number
-          seconds?: number
-          status?: string
-          taken_at?: string | null
-        }
-        Relationships: []
-      }
-      video_work: {
-        Row: {
-          files: Json
-          only_row: boolean
-          paused: boolean
-        }
-        ComputedFields: never
-        Insert: {
-          files?: Json
-          only_row?: boolean
-          paused?: boolean
-        }
-        Update: {
-          files?: Json
-          only_row?: boolean
-          paused?: boolean
         }
         Relationships: []
       }
@@ -9942,7 +9957,10 @@ export type Database = {
       }
       learn_seed_chapter: { Args: { p: Json }; Returns: Json }
       learn_seed_courses: { Args: { p: Json }; Returns: Json }
-      learn_video: { Args: { p_chapter: string; p_concept: string }; Returns: Json }
+      learn_video: {
+        Args: { p_chapter: string; p_concept: string }
+        Returns: Json
+      }
       learn_video_lessons: { Args: { p_course: string }; Returns: Json }
       learn_video_save: {
         Args: {
@@ -10313,14 +10331,45 @@ export type Database = {
         }
         Returns: Json
       }
-      video_computer_enter: { Args: { p_key_hash: string; p_machine: string; p_specs: string | null }; Returns: Json }
-      video_computer_pair: { Args: { p_key_hash: string; p_pair_hash: string }; Returns: string }
-      video_computers_state: { Args: never; Returns: Json }
-      video_job_add: { Args: { p_lesson: string; p_package: string; p_position: number; p_seconds: number }; Returns: undefined }
-      video_job_beat: { Args: { p_computer: string; p_lesson: string; p_progress: number }; Returns: boolean }
-      video_job_failed: { Args: { p_computer: string; p_lesson: string; p_problem: string; p_stop?: boolean }; Returns: undefined }
-      video_job_live: { Args: { p_computer: string; p_lesson: string; p_making_seconds: number }; Returns: boolean }
-      video_job_mine: { Args: { p_computer: string; p_lesson: string }; Returns: string }
+      video_computer_enter: {
+        Args: { p_key_hash: string; p_machine: string; p_specs: string }
+        Returns: Json
+      }
+      video_computer_pair: {
+        Args: { p_key_hash: string; p_pair_hash: string }
+        Returns: string
+      }
+      video_computers_state: { Args: Record<PropertyKey, never>; Returns: Json }
+      video_job_add: {
+        Args: {
+          p_lesson: string
+          p_package: string
+          p_position: number
+          p_seconds: number
+        }
+        Returns: undefined
+      }
+      video_job_beat: {
+        Args: { p_computer: string; p_lesson: string; p_progress: number }
+        Returns: boolean
+      }
+      video_job_failed: {
+        Args: {
+          p_computer: string
+          p_lesson: string
+          p_problem: string
+          p_stop?: boolean
+        }
+        Returns: undefined
+      }
+      video_job_live: {
+        Args: { p_computer: string; p_lesson: string; p_making_seconds: number }
+        Returns: boolean
+      }
+      video_job_mine: {
+        Args: { p_computer: string; p_lesson: string }
+        Returns: string
+      }
       video_job_take: { Args: { p_computer: string }; Returns: Json }
     }
     Enums: {
