@@ -111,8 +111,13 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
   // The exam focus (2026-11-08): a two-exam student's chosen exam opens here,
   // and the header's chips stand in for the page's own exam row. A link that
   // names an exam still wins.
+  const satExams = [...new Set(perf.lanes.map((l) => l.exam))];
+  const focusExams = header.focus.switchable
+    ? header.focus.options.flatMap((slug) => getExamBySlug(slug)?.examName ?? [])
+    : [];
   const pf = performanceFocus({
-    satExams: [...new Set(perf.lanes.map((l) => l.exam))],
+    satExams,
+    focusExams,
     filterExamName: header.focus.filterExamName,
     urlExam: searchParams.exam,
   });
@@ -120,7 +125,10 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
     exam: pf.exam,
     subject: searchParams.subject,
   });
-  const focusExam = header.focus.selected ? getExamBySlug(header.focus.selected) : null;
+  // The exam a chip asked for: a tap under All (`?exam=`), else the focus.
+  const chosenExam =
+    searchParams.exam && focusExams.includes(searchParams.exam) ? searchParams.exam : header.focus.filterExamName;
+  const focusExam = pf.noPaperFor ? EXAM_REGISTRY.find((e) => e.examName === pf.noPaperFor) : null;
   // Offer the lock only on a lane that HAD a projection to hide, and one worth
   // showing (2026-12-08): under a quarter of the marks tested it is mostly
   // zeros, so no trial day is spent on it and no lock card offers it.
@@ -153,7 +161,7 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
   const soFar = practice
     ? practiceSoFar(
         withPractice(payload, built, practice, now).lanes,
-        header.focus.filterExamName,
+        chosenExam,
         latestEvidenceExam(built, practice)
       )
     : null;
@@ -193,7 +201,16 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
     <>
       <AppHeader />
       <main className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
-        <MeHeader data={header} active="progress" readOnly={false} />
+        <MeHeader
+          data={header}
+          active="progress"
+          readOnly={false}
+          examPage={{
+            path: "/performance",
+            shownExam: pf.noPaperFor ?? nav.selectedExam ?? chosenExam ?? soFar?.exam ?? null,
+            extraExams: satExams,
+          }}
+        />
 
         {pf.noPaperFor && focusExam ? (
           <>
@@ -211,7 +228,7 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
             projectionNote={projectionNote}
             starter={starter}
             practice={practiceCard}
-            showExamRow={pf.showExamRow}
+            showExamRow={pf.showExamRow && !header.focus.switchable}
             trend={
               trend && trendOf ? (
                 <AttemptsTrend
@@ -241,14 +258,14 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
 }
 
 /** The focus exam has no marked paper, though another exam does: say so, and
- *  offer that exam's papers. "All" in the header shows the others. */
+ *  offer that exam's papers. The header's exam row has the others. */
 function NoPaperFor({ examName, href }: { examName: string; href: string }) {
   return (
     <section className="rounded-xl border bg-card p-6">
       <h2 className="font-semibold">No marked {examName} paper yet</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Sit one {examName} paper and this page shows your score, chapters and mistakes for it. Tap All above to see
-        your other papers.
+        Sit one {examName} paper and this page shows your score, chapters and mistakes for it. Your other
+        exams are in the row above.
       </p>
       <Link
         prefetch={false}
