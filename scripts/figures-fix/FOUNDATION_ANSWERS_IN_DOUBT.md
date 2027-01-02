@@ -29,6 +29,13 @@ NOT APPLIED YET: wait for the owner's yes.
 | d927aee4 | Light WS3 Q41 | C (III) | **B (IV)** | III passes through C and comes straight back: right. IV is parallel but misses F |
 | eb36cc73 | Motion WS1 Q20 | D | **C** | Interval 2 is at the flat bottom of the curve, so v1 > v2. The sheet prints these two the other way round |
 | 6381f131 | Magnetic WS2 Q21 | B | **A** | The near sides and arrows make the loops clockwise from above: current goes down, A to B |
+| 70668cb9 | Sound WS2 Q23 | A | **B (i)** | Only (i) measures both angles from the normal |
+| de6d409b | Sound WS2 Q24 | D | **B (ii)** | Inverted and still at the wall, so just reflected |
+| 2bd03c78 | Human Eye WS1 Q56 | A | **D** | r is taken from the extended incident ray, e and D are misplaced |
+| 2be65644 | Human Eye WS1 Q58 | B | **D** | Only A and e are right: i is from the face, r from the extended ray, D where the normals meet |
+| 792e43e7 | Work WS2 Q19 | A | **C** | (i) rests on the wide face, (ii) on the narrow one; our description had them reversed |
+| 03f893f3 | Sound WS2 Q22 | C | **D** | Only D has level tubes meeting at the normal. C was a letter left behind when the options were put in A to D order |
+| f0e43cd5 | Life Processes WS1 Q49 | A | **D** | Our copy dropped "+ Energy" from c) and d). Printed d) gives energy in both steps. Options corrected too |
 
 Answer right, something else wrong:
 - 89c1b409 Electricity WS1 Q33: C stands, but each switch sits ACROSS its resistor. S1, S3, S5 closed short the whole lower branch. Solution wrong.
@@ -42,6 +49,17 @@ Answer right, something else wrong:
 Also to fix with them: the bracketed picture descriptions in these questions, which are ours
 and not the worksheet's; remove them now that the picture shows everything.
 
-Option order (checked for all 2,946 rows): about 111 lists are ordered differently from their
-worksheet. Harmless: our answers were worked from our own copy, so the letter still names the
-right text. Not reordered.
+Option order. 111 lists are ordered differently from their worksheet. Every live answer was then
+compared by TEXT with our own source files: 2,919 of 2,946 agree. Of the 27 that differ, most are
+options now shown as pictures or earlier corrections; one was a real slip (Sound WS2 Q22, above).
+The 77 questions where the order could decide the answer were solved again: the stored answer is
+right in all but the ones listed here.
+
+Left alone: 02f61ecb Force WS2 Q15. Newton's first law and Galileo's law of inertia say the same
+thing in statements B and D, so options B and D can both be defended. Stored B kept.
+
+Not checked: the printed options of every text question against our copy. f0e43cd5 shows that a
+copying slip is possible.
+
+Corrections live in foundation_answers.py; build_foundation_manifest.py turns them and the redraw
+verdicts into the three foundation-*.json batches.
