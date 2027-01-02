@@ -65,7 +65,7 @@ export default async function BasicsGapsPage(props: { searchParams: Promise<{ al
                 Videos to make next ({gaps.videos.length})
               </h2>
               <p className="mb-3 text-sm text-muted-foreground">
-                Lessons without a video, by how many students missed an idea they teach. {gaps.withVideo} of these lessons already have one.
+                Lessons without a video, by how many students missed an idea they teach. Already have a video: {gaps.withVideo}.
               </p>
               <ol className="divide-y rounded-xl border bg-card">
                 {cut(gaps.videos).map((v) => (
