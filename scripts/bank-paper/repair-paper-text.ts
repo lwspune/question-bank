@@ -38,6 +38,7 @@ import { contentHash } from "../../src/lib/upload/hash";
 import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { auditPaperText, type PaperTextRow } from "./paper-text";
 import { recordReviews } from "../../src/lib/reviews/service";
+import { assertNoWatermark } from "../lib/figures/upload";
 
 const RUN_LABEL = "bank-paper:paper-text-repair-2026-08-23";
 
@@ -209,6 +210,7 @@ async function main() {
   const q28 = plan.find((p) => p.row.id === Q28)!;
   const bytes = readFileSync(FIG_PATH);
   const objectPath = `${(q28.row as any).org_id}/q28-convex-lens-${Date.now()}.png`;
+  await assertNoWatermark(bytes, "Q28");
   const up = await db.storage.from("question-images").upload(objectPath, bytes, { contentType: "image/png" });
   if (up.error) throw new Error(`figure upload: ${up.error.message}`);
   const setImg = await db.from("questions").update({ image_url: objectPath }).eq("id", Q28);

@@ -16,7 +16,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { uploadImage, type AllowedMime } from "../../src/lib/storage/images";
+import { uploadImage, type AllowedMime } from "../lib/figures/upload";
 import { ORG_ID, EXAM_ID, loadShift, recordsPath, mediaDir, requireShiftId } from "./config";
 
 type Rec = { questionNumber: number; imageRefs: string[] };

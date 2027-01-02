@@ -18,7 +18,7 @@ import { Client } from "pg";
 import { solutionHash } from "../../src/lib/chat/boardAnswer";
 import { hasMethodNote } from "../../src/lib/questions/methodNotes";
 import { parseStoredSteps, type StoredStep } from "../../src/lib/steps/core";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { contentHash } from "../../src/lib/upload/hash";
 import { literalNewlineFields } from "../../src/lib/upload/textGuard";
 import { checkVisual, parseSolutionVisual, sentenceStarts, solutionFingerprint, stepTexts } from "../../src/lib/visuals/visual";

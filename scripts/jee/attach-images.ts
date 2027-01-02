@@ -16,7 +16,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { basename, join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import type { AllowedMime } from "../../src/lib/storage/images";
 import { ORG_ID, EXAM_ID, loadPaper, recordsPath, mediaDir, requirePaperId } from "./config";
 

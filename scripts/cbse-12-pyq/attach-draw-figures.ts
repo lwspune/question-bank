@@ -26,6 +26,7 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import { DATA, OUT, ORG_ID, classOfPaperId } from "./config";
+import { assertNoWatermark } from "../lib/figures/upload";
 
 const BUCKET = "question-images";
 const MAX_BYTES = 1_000_000;
@@ -112,6 +113,7 @@ async function main() {
   if (problems.length) throw new Error("refusing to attach — resolve the problems above first.");
 
   for (const p of plan) {
+    await assertNoWatermark(p.bytes, p.key);
     const { error: upErr } = await client.storage.from(BUCKET).upload(p.key, p.bytes, { contentType: "image/png", upsert: true });
     if (upErr) throw new Error(`${p.e.ref}: upload failed — ${upErr.message}`);
     const { data: pub } = client.storage.from(BUCKET).getPublicUrl(p.key);

@@ -23,7 +23,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { requirePaper, EXAM_ID, ORG_ID, OUT } from "./config";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 
 // Only the two types the storage helper accepts. A .gif or .emf figure is a
 // hard error rather than a silent skip: the alternative is a stem that still

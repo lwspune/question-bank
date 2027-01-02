@@ -18,7 +18,7 @@ import { join, relative } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage, deleteImage } from "../../src/lib/storage/images";
+import { uploadImage, deleteImage } from "../lib/figures/upload";
 import { planBatch, applyEdit, type Batch } from "./plan";
 
 const LWS_ORG = "5d528776-1263-4d77-bc12-f2836fd6073f"; // the storage folder every other attach script writes to

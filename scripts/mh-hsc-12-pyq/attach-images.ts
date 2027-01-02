@@ -18,6 +18,7 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { OUT, EXAM_ID, requireChapter, questionsJsonPath } from "./config";
 import type { PyqQuestion } from "./lib";
+import { assertNoWatermark } from "../lib/figures/upload";
 
 const BUCKET = "question-images";
 const MAX_BYTES = 1_000_000;
@@ -98,6 +99,7 @@ async function main() {
   }
 
   for (const p of plan) {
+    await assertNoWatermark(p.file, p.key);
     const { error: upErr } = await client.storage.from(BUCKET)
       .upload(p.key, readFileSync(p.file), { contentType: "image/png", upsert: true });
     if (upErr) throw new Error(`${p.ref}: upload failed — ${upErr.message}`);

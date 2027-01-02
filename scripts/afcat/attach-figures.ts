@@ -24,6 +24,7 @@ import { buildChapter, readJson } from "./build";
 import { loadChapter, qid } from "./read";
 import type { ShufflePlan } from "../worksheets/lib";
 import { adminClient, afcatExamId } from "./db";
+import { assertNoWatermark } from "../lib/figures/upload";
 
 const BUCKET = "question-images";
 
@@ -95,6 +96,7 @@ async function main() {
   if (!apply) return console.log(`[dry run] ${plan.length} figure(s); look at ${dir}, then pass --apply.`);
 
   for (const p of plan) {
+    await assertNoWatermark(p.job.out, p.job.id);
     const { error: upErr } = await client.storage.from(BUCKET).upload(p.job.key, readFileSync(p.job.out), { contentType: "image/png", upsert: true });
     if (upErr) throw new Error(`${p.job.id}: upload failed: ${upErr.message}`);
     const { error } = await client.from("questions").update({ image_url: p.job.key }).eq("id", p.questionId);

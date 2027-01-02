@@ -37,7 +37,7 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 

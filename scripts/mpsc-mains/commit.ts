@@ -29,6 +29,7 @@ import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { validateRow } from "../../src/lib/upload/validate";
 import { CREATED_BY, DATA_DIR, EXAMS, ORG_ID, dataPath, expectedNumbers, pyqNoteFor, requirePaper, sourceFileFor } from "./config";
 import { buildRows, questionIssues, type KeyLetter, type MainsQuestion } from "./lib";
+import { assertNoWatermark } from "../lib/figures/upload";
 
 const BUCKET = "question-images";
 export const DERIVED_MODEL = "claude-opus-5-5 · single pass (MPSC Mains: no official key on file)";
@@ -195,6 +196,7 @@ async function main() {
       if (!row) continue;
       const path = `mpsc-mains/${paper.id}/q${n}.png`;
       const bytes = readFileSync(join(DATA_DIR, "figures", paper.id, `q${n}.png`));
+      await assertNoWatermark(bytes, `Q${n}`);
       const { error: upErr } = await client.storage.from(BUCKET).upload(path, bytes, { contentType: "image/png", upsert: true });
       if (upErr) {
         problems.push(`Q${n}: figure upload — ${upErr.message}`);

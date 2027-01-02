@@ -15,7 +15,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { ORG_ID, requireExamIdOf, requireShift } from "./config";
 import { figureRow, rowHash } from "./liveFigures";
 

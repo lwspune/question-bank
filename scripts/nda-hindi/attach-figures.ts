@@ -14,6 +14,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
+import { assertNoWatermark } from "../lib/figures/upload";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 const BUCKET = "question-images";
@@ -47,6 +48,7 @@ async function main() {
   if (!apply) return console.log(`[dry run] ${plan.length} figure(s) to attach; pass --apply.`);
 
   for (const p of plan) {
+    await assertNoWatermark(p.job.file, p.key);
     const { error: upErr } = await client.storage
       .from(BUCKET)
       .upload(p.key, readFileSync(p.job.file), { contentType: "image/png", upsert: true });

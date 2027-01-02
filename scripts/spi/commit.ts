@@ -19,7 +19,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { commitStaged } from "../../src/lib/upload/commit";
 import { parseCommitRows, type CommitRow } from "../ssc-cgl/rows";
 import { CREATED_BY, DERIVED_MODEL, EXAM_NAME, ORG_ID, OUT, requirePaper } from "./config";

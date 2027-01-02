@@ -50,7 +50,7 @@ import { readdirSync } from "node:fs";
 import { referencesFigure } from "../lib/figureRefs";
 import { resolveSource } from "../lib/figures/sources";
 import { cropFigures, type FigSpec } from "../lib/figures/crop";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 

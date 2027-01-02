@@ -27,6 +27,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { DATA, OUT, ORG_ID, classOfPaperId } from "./config";
+import { assertNoWatermark } from "../lib/figures/upload";
 
 const BUCKET = "question-images";
 const MAX_BYTES = 1_000_000;
@@ -134,6 +135,7 @@ async function main() {
 
   let n = 0;
   for (const p of plan) {
+    await assertNoWatermark(p.bytes, p.key);
     const { error: upErr } = await client.storage
       .from(BUCKET)
       .upload(p.key, p.bytes, { contentType: "image/png", upsert: true });

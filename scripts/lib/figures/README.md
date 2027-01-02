@@ -48,3 +48,12 @@ Hit independently on two different MH-SSC-10 papers in one session:
 3. Blank-box charts, pastel/monochrome-tinted papers and photographs with light sky/background
    are the high-risk shapes. Cross-check against the PDF's own vector/raster extents
    (`get_drawings()` / `get_image_info()`) rather than the ink bound when in doubt.
+
+## Watermarks: every upload is checked
+
+Import `uploadImage` from `scripts/lib/figures/upload` (not `src/lib/storage/images`),
+or call `assertNoWatermark` before a direct `.upload(`. `tests/figure-upload-gate.test.ts`
+fails a script that does neither. The check sees light-blue, grey and coloured marks
+lying on the paper (`watermark.ts`). It cannot see a mark over a photo or half-tone, nor
+a very faint one: look at those crops with the contrast raised. A refused picture that
+is clean goes through with `--watermark-checked`, after someone has looked at it.
