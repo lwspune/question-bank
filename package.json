@@ -96,6 +96,8 @@
     "results:auto": "tsx scripts/results/auto.ts",
     "blog:draft": "tsx scripts/blog/draft.ts",
     "calendar": "tsx scripts/exam-calendar/run.ts",
+    "app:links": "tsx scripts/institute-app/build.ts --links",
+    "app:build": "tsx scripts/institute-app/build.ts",
     "data:snapshots": "tsx scripts/data-api/build-snapshots.ts",
     "score:load-key": "tsx scripts/score-calc/load-nta-key.ts",
     "papers:smoke": "tsx scripts/question-papers/smoke.ts",
