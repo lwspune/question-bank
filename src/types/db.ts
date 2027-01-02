@@ -5609,6 +5609,63 @@ export type Database = {
           },
         ]
       }
+      question_pictures: {
+        Row: {
+          checked_at: string | null
+          checked_by: string | null
+          complicated: boolean
+          created_at: string
+          drawn_with: string | null
+          keep_as_is: boolean
+          kind: string | null
+          note: string | null
+          origin: string
+          path: string
+          recipe: string | null
+          replaces: string | null
+          source: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string | null
+          checked_by?: string | null
+          complicated?: boolean
+          created_at?: string
+          drawn_with?: string | null
+          keep_as_is?: boolean
+          kind?: string | null
+          note?: string | null
+          origin?: string
+          path: string
+          recipe?: string | null
+          replaces?: string | null
+          source?: string | null
+        }
+        Update: {
+          checked_at?: string | null
+          checked_by?: string | null
+          complicated?: boolean
+          created_at?: string
+          drawn_with?: string | null
+          keep_as_is?: boolean
+          kind?: string | null
+          note?: string | null
+          origin?: string
+          path?: string
+          recipe?: string | null
+          replaces?: string | null
+          source?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_pictures_replaces_fkey"
+            columns: ["replaces"]
+            isOneToOne: false
+            referencedRelation: "question_pictures"
+            referencedColumns: ["path"]
+          },
+        ]
+      }
       question_principle_tags: {
         Row: {
           principle_slug: string
