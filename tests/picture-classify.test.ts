@@ -19,6 +19,12 @@ describe("classifyPicture", () => {
     expect(classifyPicture(use({}), { ...none, question })?.origin).toBe("ours");
     expect([...question].map(([k, v]) => [k, v.origin])).toEqual([["q1", "ours"], ["q2", "copied"], ["q3", "cleaned"]]);
   });
+  it("takes the kind, the complicated tag and the maker a manifest gives its figure", () => {
+    const question = new Map<string, Verdict>();
+    readFixManifest("b.json", { figures: { a: { file: "drawn/x.png", kind: "biology", complicated: true, drawnWith: "Claude, SVG" }, b: { file: "drawn/y.png", kind: "geometry" } }, rows: [{ id: "q1", figure: "a" }, { id: "q2", figure: "b" }] }, question);
+    expect(question.get("q1")).toMatchObject({ kind: "biology", complicated: true, drawnWith: "Claude, SVG" });
+    expect(question.get("q2")?.complicated).toBeUndefined();
+  });
   it("reads a solution batch: a spec is ours with its kind, a page box is a copy", () => {
     const solution = new Map<string, Verdict>();
     readSolutionBatch("w.json", { figures: [{ ids: ["q1"], draw: { kind: "plot" } }, { ids: ["q2"] }] }, solution);

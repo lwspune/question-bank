@@ -5,7 +5,7 @@
  * redraw batches.
  */
 export type Origin = "ours" | "copied" | "cleaned";
-export type Verdict = { origin: Origin; kind?: string; recipe: string };
+export type Verdict = { origin: Origin; kind?: string; recipe: string; complicated?: true; drawnWith?: string };
 export type PictureUse = { questionId: string; exam: string; slot: "question" | "solution" | "option"; kind: "pyq" | "practice"; source: string };
 /** What the batch files say about one question's picture. */
 export type BatchRecords = { question: Map<string, Verdict>; solution: Map<string, Verdict> };
@@ -32,10 +32,11 @@ type FixManifest = { figures: Record<string, unknown>; rows: { id: string; figur
 /** A figures-fix manifest: `file` is one we drew (or cleaned), anything else a crop. */
 export function readFixManifest(name: string, m: FixManifest, into: Map<string, Verdict>): void {
   for (const r of m.rows) {
-    const f = r.figure ? (m.figures[r.figure] as { file?: string; existing?: string } | undefined) : undefined;
+    const f = r.figure ? (m.figures[r.figure] as { file?: string; existing?: string; kind?: string; complicated?: boolean; drawnWith?: string } | undefined) : undefined;
     if (!f || f.existing) continue;
     const cleaned = !!f.file && /wm-(rimc|cuet26)/.test(f.file);
-    into.set(r.id, { origin: cleaned ? "cleaned" : f.file ? "ours" : "copied", recipe: `scripts/figures-fix/manifest/${name}` });
+    into.set(r.id, { origin: cleaned ? "cleaned" : f.file ? "ours" : "copied", recipe: `scripts/figures-fix/manifest/${name}`,
+      ...(f.kind ? { kind: f.kind } : {}), ...(f.complicated ? { complicated: true as const } : {}), ...(f.drawnWith ? { drawnWith: f.drawnWith } : {}) });
   }
 }
 
