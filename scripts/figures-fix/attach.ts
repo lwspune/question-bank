@@ -38,6 +38,8 @@ type ManifestRow = {
   /** Key into `figures`. Omitted when the source prints no figure and the fix
    *  is only to remove a description the transcriber invented. */
   figure?: string;
+  /** Key into `figures`: REPLACES the picture shown with the solution. */
+  solutionFigure?: string;
   /** How to remove the prose stand-in from `text`; null keeps the text. */
   stripText?: Strip;
   /** Same for `context` (a set's shared passage is stored on every member). */
@@ -232,10 +234,10 @@ async function main() {
   const m: Manifest = JSON.parse(readFileSync(file, "utf8"));
   for (const r of m.rows) {
     // A row may change only its options: the stem already carries its figure.
-    if (!r.figure && !r.stripText && !r.stripContext && r.solution === undefined && !r.options && !r.optionText && !r.clearFigure && !r.answer) {
+    if (!r.figure && !r.solutionFigure && !r.stripText && !r.stripContext && r.solution === undefined && !r.options && !r.optionText && !r.clearFigure && !r.answer) {
       throw new Error(`row ${r.id} has no figure, strip, solution or option change`);
     }
-    for (const key of [...(r.figure ? [r.figure] : []), ...Object.values(r.options ?? {})]) {
+    for (const key of [...(r.figure ? [r.figure] : []), ...(r.solutionFigure ? [r.solutionFigure] : []), ...Object.values(r.options ?? {})]) {
       if (!m.figures[key]) throw new Error(`row ${r.id} names unknown figure ${key}`);
     }
   }
@@ -247,7 +249,7 @@ async function main() {
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
   const { data, error } = await db
     .from("questions")
-    .select("id, org_id, text, context, image_url, question_number, visibility, solution")
+    .select("id, org_id, text, context, image_url, solution_image_url, question_number, visibility, solution")
     .in("id", m.rows.map((r) => r.id));
   if (error) throw new Error(error.message);
   const byId = new Map((data ?? []).map((q) => [q.id as string, q]));
@@ -303,6 +305,7 @@ async function main() {
       text: q.text,
       context: q.context,
       image_url: q.image_url,
+      ...(m.rows.find((x) => x.id === q.id)?.solutionFigure ? { solution_image_url: q.solution_image_url } : {}),
       options: opts.map(({ o }) => ({ id: o.id, label: o.label, text: o.text, image_url: o.image_url })),
     }));
     writeFileSync(backup, JSON.stringify(before, null, 2) + "\n");
@@ -326,7 +329,7 @@ async function main() {
   for (const { r, q, text, context, opts, tr, move } of plan) {
     const textChanged = text !== q.text;
     const contextChanged = context !== q.context;
-    console.log(`\n[${q.question_number ?? "?"}] ${r.id}  figure=${r.clearFigure ? "CLEARED" : r.figure ?? "none"}${q.image_url ? "  (image already set)" : ""}`);
+    console.log(`\n[${q.question_number ?? "?"}] ${r.id}  figure=${r.clearFigure ? "CLEARED" : r.figure ?? "none"}${r.solutionFigure ? ` solution=${r.solutionFigure}` : ""}${q.image_url ? "  (image already set)" : ""}`);
     if (textChanged) console.log(`  text:    ${String(q.text).replace(/\s+/g, " ").slice(0, 140)}\n       -> ${String(text).replace(/\s+/g, " ").slice(0, 140)}`);
     if (r.solution !== undefined && r.solution !== q.solution) console.log(`  solution -> ${r.solution.replace(/\s+/g, " ").slice(0, 140)}`);
     if (contextChanged) console.log(`  context: ${String(q.context).replace(/\s+/g, " ").slice(0, 140)}\n       -> ${String(context).replace(/\s+/g, " ").slice(0, 140)}`);
@@ -364,6 +367,7 @@ async function main() {
     // for the removal, so a replacement batch is applied once.
     if (r.figure && (!q.image_url || r.clearFigure)) patch.image_url = await upload(r.figure, q.org_id as string);
     else if (r.clearFigure && q.image_url) patch.image_url = null;
+    if (r.solutionFigure) patch.solution_image_url = await upload(r.solutionFigure, q.org_id as string);
     if (textChanged) patch.text = text;
     if (r.solution !== undefined && r.solution !== q.solution) patch.solution = r.solution;
     // A passage that was all stand-in is cleared to NULL, not "", so nothing

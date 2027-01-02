@@ -344,6 +344,8 @@ chapter's Ex 7.3 Q1(i)–(x) exactly — and the chapter contains no 7.4 anywher
 the resolved number, or it will hunt a block that does not exist.**
 
 ## Book defects recorded so far
+
+> The textbook pictures live now are our own drawings (2027-01-02, `PICTURES_SPEC.md` batch 2). Re-attaching figures here brings the copied ones back: run `scripts/figures-fix/attach.ts` for `books-1` to `books-7` again after it.
 - The Part-1/Part-2 answer sections misspell three of their own headers:
   `DETERMINANTS AND MARTICES`, `PERMUTIONS AND COMBINATIONS`, `MISECLLANEOUS EXERCISE`.
   Navigation-only; do not carry those spellings into chapter names.

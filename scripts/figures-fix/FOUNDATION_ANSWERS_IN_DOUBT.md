@@ -120,3 +120,23 @@ The worksheet itself is wrong, keep PRIVATE: db1ce6b0 and e04a5824 (no option is
 Corrections live in foundation_answers.py; build_foundation_manifest.py turns them and the redraw
 verdicts into the three foundation-*.json batches.
 The option and stem check has its own file, foundation_options.py, which writes foundation-options-*.json.
+
+## The last 34, settled by judgement 2027-01-02
+
+The owner: "take your best judgement call for those 34". Our copies match the printed worksheets, so
+these are faults in the worksheets. Data and solutions: foundation_judged.py; old values:
+backup/foundation-judged.before.json. Every one now has a solution.
+
+- **Answer changed (8):** 8f0ff4d5 to D (only the lining thickens with the follicle); ab089f7e to C
+  (stem now asks for the CORRECT statement: A, B and D are all false); e8e867d3 to B (statement C now
+  says the medium CAN be a gas); b5041812 to A (all three readings change); a8e69b37 to D; f0e78e51 to
+  B (narrow tube, polished metal); 9590527b to A (9K - K = 8K); 4bca846f to A (found in the same pass:
+  Haldane said INORGANIC molecules; chromosomes do carry the hereditary factors).
+- **Wording mended, answer kept:** eaa6ec10 (cerebellum with posture and balance), e2acb012 D,
+  9a9601c4 (asks for the term for a base that dissolves in water), 1775cfcb (potassium bromide and
+  chlorine), 769ae5e0 C, 09feabbe A, b6c8493c (boiling point added), 812e5bf0 A, 1623565f,
+  934c6270 (responses A and D), 2688e605 and 5110e5d3 A, 7a3e090f C, 7ce1d5a5 C, 95fb380e C,
+  9147a3dd and e7acd15a (joule, not erg), cf619098 (under water).
+- **Kept as printed:** f23ed72c, f8fce68e, 99f4aed3, 760f4dac, d3a29c86, 2317780f, 473690ad, d13a8f4d,
+  efdeed7e (the picture now live names dilute hydrochloric acid, so red stands).
+- **38 more questions** whose options are single letters had numbered statements; lettered too.

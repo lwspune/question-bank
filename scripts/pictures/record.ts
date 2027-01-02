@@ -36,7 +36,7 @@ async function main() {
   const apply = process.argv.includes("--apply");
   const records: BatchRecords = { question: new Map(), solution: new Map() };
   const fixDir = join(SCRIPTS, "figures-fix"), solDir = join(SCRIPTS, "solution-figures", "data");
-  for (const f of names(join(fixDir, "manifest"), ".json")) readFixManifest(f, json(join(fixDir, "manifest", f)), records.question);
+  for (const f of names(join(fixDir, "manifest"), ".json")) readFixManifest(f, json(join(fixDir, "manifest", f)), records.question, records.solution);
   for (const f of names(solDir, ".json")) readSolutionBatch(f, json(join(solDir, f)), records.solution);
 
   const db = new Client({ connectionString: process.env.SUPABASE_DB_URL });
