@@ -89,3 +89,4 @@ Added after slice 8: correct a plain misspelling in the book's labels (vaccum, A
   If the picture and the stored solution disagree on a fact, still write `CHECK:`.
 - A slot `s` picture must show what ITS solution says. If the solution names a part the picture does not label, add the label. If the picture is a different figure from the one the solution describes (four bases for a three-base chain, a four-stage series for "one pollen grain"), draw what the solution describes. Say so in `differs`.
 - Dots and textures stay inside their outline: put them in a `<clipPath>` of that outline. Use `curve`, not `poly`, for smooth graphs.
+- A picture printed WITH a question (slot q or an option) must not hint at the answer: no colour the original lacks where colour means something (blue and red blood vessels, charge signs, hot and cold). Leave it plain. Keep every faint mark that carries meaning (fumes, bubbles, drops).
