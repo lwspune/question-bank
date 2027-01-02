@@ -1,3 +1,4 @@
+import { slugify } from "@/lib/slug";
 import { sessionsByChapter, type ChapterSessions } from "./registry";
 
 /**
@@ -54,7 +55,7 @@ export type LessonCourse = {
 
 type CourseOf = { exam: string; subject: string };
 
-export const courseSlug = (c: CourseOf) => `${c.exam} ${c.subject}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+export const courseSlug = (c: CourseOf) => slugify(`${c.exam} ${c.subject}`);
 export const courseHref = (c: CourseOf) => `/dashboard/lessons?course=${courseSlug(c)}`;
 
 export function lessonCourses(): LessonCourse[] {
