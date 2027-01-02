@@ -74,7 +74,7 @@ export function BilingualOption({ q, opt }: { q: Bilingual; opt: Bilingual["opti
 }
 
 /** The switch, wired to the shared preference — drop it anywhere. */
-export function QuestionLangSwitch({ className, alt, size }: { className?: string; alt?: AltLang; size?: "sm" | "md" }) {
+export function QuestionLangSwitch({ className, alt, size }: { className?: string; alt?: AltLang; size?: "sm" | "md" | "row" }) {
   const [lang, setLang] = useQuestionLang(alt);
   const change = (next: typeof lang) => {
     if (next !== lang) trackFunnel("question_lang_switch", { lang: next, via: "switch" });

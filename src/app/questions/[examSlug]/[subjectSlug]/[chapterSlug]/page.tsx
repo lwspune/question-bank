@@ -69,6 +69,7 @@ import { yearChoices, yearsBetween } from "@/lib/pyqs/yearChoices";
 import { practiceLink } from "@/lib/pyqs/practiceLink";
 import { chapterLangSwitch } from "@/lib/pyqs/langSwitch";
 import { QuestionLangDefaultProvider } from "@/lib/i18n/QuestionLangDefault";
+import { QuestionLangSwitch } from "@/components/i18n/BilingualText";
 import KnowMore from "@/components/KnowMore";
 import ChapterProgress from "@/app/questions/_components/ChapterProgress";
 import RememberPyqChapter from "@/app/questions/_components/RememberPyqChapter";
@@ -529,16 +530,26 @@ export default async function ChapterQuestionsPage(props: Params) {
             phone these lines pushed the first question below the fold.
             <details> keeps them in the HTML, so the facts search engines and
             ChatGPT quote are still on the page. */}
-        <KnowMore summary="About this chapter" className="mt-2">
-          <p>{landingLead(landing)}</p>
-          {headerLines.length > 0 && (
-            <ul className="space-y-0.5">
-              {headerLines.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
+        {/* The language switch shares the line (owner, 2027-01-02). Floated, so
+            it stays put when the fold opens, and the fold drops below it on a
+            phone too narrow for both. */}
+        <div className="mt-2 flow-root">
+          {langSwitch && (
+            <QuestionLangDefaultProvider value={langSwitch.defaultLang}>
+              <QuestionLangSwitch alt={langSwitch.alt} size="row" className="float-right ml-2" />
+            </QuestionLangDefaultProvider>
           )}
-        </KnowMore>
+          <KnowMore summary="About this chapter" className={langSwitch ? "[&>summary]:min-h-10" : undefined}>
+            <p>{landingLead(landing)}</p>
+            {headerLines.length > 0 && (
+              <ul className="space-y-0.5">
+                {headerLines.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            )}
+          </KnowMore>
+        </div>
 
         <ChapterProgress
           chapterId={landing.chapterId}
@@ -575,7 +586,6 @@ export default async function ChapterQuestionsPage(props: Params) {
             <QuestionLangDefaultProvider value={langSwitch?.defaultLang ?? null}>
               <ChapterQuestions
                 actions={actions}
-                langSwitch={langSwitch?.alt ?? null}
                 taught={taught}
                 ranges={years.ranges}
                 more={years.more}
