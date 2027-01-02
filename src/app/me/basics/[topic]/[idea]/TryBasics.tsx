@@ -11,7 +11,11 @@ import { CHECK_SKIP } from "@/lib/chat/checkLine";
 const FILLED =
   "inline-flex h-11 items-center justify-center rounded-lg bg-brand px-5 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
-export default function TryBasics({ basics, answeredToday }: { basics: Basic[]; answeredToday: boolean }) {
+const OUTLINED =
+  "inline-flex h-11 items-center justify-center rounded-lg border px-5 text-sm font-semibold transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+/** `lessonFirst`: a lesson stands above with the page's filled button, so the start button here is outlined. */
+export default function TryBasics({ basics, answeredToday, lessonFirst = false }: { basics: Basic[]; answeredToday: boolean; lessonFirst?: boolean }) {
   const [at, setAt] = useState<number | null>(null);
   const [picks, setPicks] = useState<number[]>([]);
   const [saved, setSaved] = useState(true);
@@ -35,7 +39,7 @@ export default function TryBasics({ basics, answeredToday }: { basics: Basic[]; 
   if (at === null) {
     return (
       <div className="mt-5 space-y-2">
-        <button type="button" onClick={() => setAt(0)} className={FILLED}>
+        <button type="button" onClick={() => setAt(0)} className={lessonFirst ? OUTLINED : FILLED}>
           Try the basics
         </button>
         <p className="text-sm text-muted-foreground">

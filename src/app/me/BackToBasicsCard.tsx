@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { BACK_PATH, backHref, backLine, homeBack, type BackChapter } from "@/lib/basics/back";
+import { TEACH_LABEL } from "@/lib/basics/teach";
 import { istDayKey } from "@/lib/email/dueNudge";
 
 const LINK =
   "text-sm font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded";
 
-/** Chapters with their missed ideas, each with its Learn link: the Home card's rows and /me/basics. */
+/** Chapters with their missed ideas, each with its Watch, Learn or Read link (lib/basics/teach): the Home card's rows and /me/basics. */
 export function BackChapters({ chapters, today }: { chapters: readonly BackChapter[]; today: string }) {
   return (
     <div className="space-y-4">
@@ -21,8 +22,8 @@ export function BackChapters({ chapters, today }: { chapters: readonly BackChapt
                   <p className="text-sm">{idea.name}</p>
                   <p className="text-xs text-muted-foreground">{backLine(idea, today)}</p>
                 </div>
-                <Link href={backHref(idea.concept)} prefetch={false} aria-label={`Learn ${idea.name}`} className={`inline-flex min-h-11 shrink-0 items-center px-1 ${LINK}`}>
-                  Learn
+                <Link href={backHref(idea.concept)} prefetch={false} aria-label={`${TEACH_LABEL[idea.teach ?? "read"]}: ${idea.name}`} className={`inline-flex min-h-11 shrink-0 items-center px-1 ${LINK}`}>
+                  {TEACH_LABEL[idea.teach ?? "read"]}
                 </Link>
               </li>
             ))}
