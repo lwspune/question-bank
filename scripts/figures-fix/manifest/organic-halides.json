@@ -1,0 +1,749 @@
+{
+ "batch": "organic-halides",
+ "figures": {
+  "chiral-iodo": {
+   "file": "drawn/organic/halides/chiral-iodo.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "chiral-bromo": {
+   "file": "drawn/organic/halides/chiral-bromo.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "chiral-c4h9br": {
+   "file": "drawn/organic/halides/chiral-c4h9br.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "optical-iodo": {
+   "file": "drawn/organic/halides/optical-iodo.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "diiodobutanes": {
+   "file": "drawn/organic/halides/diiodobutanes.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "three-centres": {
+   "file": "drawn/organic/halides/three-centres.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "saytzeff-butane": {
+   "file": "drawn/organic/halides/saytzeff-butane.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "saytzeff-pentane": {
+   "file": "drawn/organic/halides/saytzeff-pentane.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "elim-1-chlorobutane": {
+   "file": "drawn/organic/halides/elim-1-chlorobutane.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "alkene-substitution": {
+   "file": "drawn/organic/halides/alkene-substitution.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "e2-tbubr": {
+   "file": "drawn/organic/halides/e2-tbubr.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "e2-isopropyl": {
+   "file": "drawn/organic/halides/e2-isopropyl.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "tbubr-isobutylene": {
+   "file": "drawn/organic/halides/tbubr-isobutylene.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "ease-of-elimination": {
+   "file": "drawn/organic/halides/ease-of-elimination.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "propene-hbr": {
+   "file": "drawn/organic/halides/propene-hbr.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "methylcyclohexene-hbr": {
+   "file": "drawn/organic/halides/methylcyclohexene-hbr.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "tertiary-alcohol-hbr": {
+   "file": "drawn/organic/halides/tertiary-alcohol-hbr.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn1-tbubr": {
+   "file": "drawn/organic/halides/sn1-tbubr.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn1-tbui": {
+   "file": "drawn/organic/halides/sn1-tbui.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "tbubr-agf": {
+   "file": "drawn/organic/halides/tbubr-agf.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn1-racemise": {
+   "file": "drawn/organic/halides/sn1-racemise.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn2": {
+   "file": "drawn/organic/halides/sn2.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn2-crowding-cl": {
+   "file": "drawn/organic/halides/sn2-crowding-cl.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn2-crowding-br": {
+   "file": "drawn/organic/halides/sn2-crowding-br.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn2-crowding-x": {
+   "file": "drawn/organic/halides/sn2-crowding-x.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn1-or-sn2": {
+   "file": "drawn/organic/halides/sn1-or-sn2.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn2-leaving-group": {
+   "file": "drawn/organic/halides/sn2-leaving-group.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "sn2-ethyl": {
+   "file": "drawn/organic/halides/sn2-ethyl.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "snar-four": {
+   "file": "drawn/organic/halides/snar-four.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "snar-three": {
+   "file": "drawn/organic/halides/snar-three.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "picryl-chloride": {
+   "file": "drawn/organic/halides/picryl-chloride.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "meta-nitro": {
+   "file": "drawn/organic/halides/meta-nitro.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "chlorobenzene-resonance": {
+   "file": "drawn/organic/halides/chlorobenzene-resonance.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "haloarene-nitration": {
+   "file": "drawn/organic/halides/haloarene-nitration.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "haloarene-electrophile": {
+   "file": "drawn/organic/halides/haloarene-electrophile.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "fittig-cl": {
+   "file": "drawn/organic/halides/fittig-cl.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "fittig-br": {
+   "file": "drawn/organic/halides/fittig-br.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "fittig-x": {
+   "file": "drawn/organic/halides/fittig-x.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "wurtz-fittig": {
+   "file": "drawn/organic/halides/wurtz-fittig.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "wurtz-fittig-toluene": {
+   "file": "drawn/organic/halides/wurtz-fittig-toluene.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "wurtz-tbu": {
+   "file": "drawn/organic/halides/wurtz-tbu.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "wurtz-mixed": {
+   "file": "drawn/organic/halides/wurtz-mixed.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "kinds-of-halide": {
+   "file": "drawn/organic/halides/kinds-of-halide.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "allylic-or-not": {
+   "file": "drawn/organic/halides/allylic-or-not.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "benzylic-or-not": {
+   "file": "drawn/organic/halides/benzylic-or-not.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "haloalkyne": {
+   "file": "drawn/organic/halides/haloalkyne.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "allyl-bromide": {
+   "file": "drawn/organic/halides/allyl-bromide.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "bromo-methylpentene": {
+   "file": "drawn/organic/halides/bromo-methylpentene.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "butan-2-ol-from-chloro": {
+   "file": "drawn/organic/halides/butan-2-ol-from-chloro.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "butan-2-ol-from-bromo": {
+   "file": "drawn/organic/halides/butan-2-ol-from-bromo.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "ethyl-acetate": {
+   "file": "drawn/organic/halides/ethyl-acetate.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "ethyl-propanoate": {
+   "file": "drawn/organic/halides/ethyl-propanoate.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "nitrite": {
+   "file": "drawn/organic/halides/nitrite.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "cyanide": {
+   "file": "drawn/organic/halides/cyanide.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "propene-to-chloropropane": {
+   "file": "drawn/organic/halides/propene-to-chloropropane.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "grignard-butane": {
+   "file": "drawn/organic/halides/grignard-butane.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "ddt": {
+   "file": "drawn/organic/halides/ddt.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "bhc": {
+   "file": "drawn/organic/halides/bhc.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "phosgene": {
+   "file": "drawn/organic/halides/phosgene.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "mustard-gas": {
+   "file": "drawn/organic/halides/mustard-gas.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "tear-gas": {
+   "file": "drawn/organic/halides/tear-gas.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  },
+  "count-chlorines": {
+   "file": "drawn/organic/halides/count-chlorines.png",
+   "kind": "reaction",
+   "drawnWith": "chem.py, spec in solution-figures/data/organic/halides.json"
+  }
+ },
+ "rows": [
+  {
+   "id": "6d3d45a5-6f88-4c08-af02-4081141f24d6",
+   "solutionFigure": "chiral-iodo"
+  },
+  {
+   "id": "a1ac5478-1521-42d2-8611-1a138a99cc1f",
+   "solutionFigure": "chiral-iodo"
+  },
+  {
+   "id": "b38624c9-e7cb-437b-85f6-fa6fd029f412",
+   "solutionFigure": "chiral-bromo"
+  },
+  {
+   "id": "245b0d98-1049-4069-bfe5-78db0b1eb8c8",
+   "solutionFigure": "chiral-c4h9br"
+  },
+  {
+   "id": "1de535fe-f86c-45c8-9a0a-6982949f32e5",
+   "solutionFigure": "optical-iodo"
+  },
+  {
+   "id": "df7deef6-5746-48f2-a555-fc7aaa49b164",
+   "solutionFigure": "diiodobutanes"
+  },
+  {
+   "id": "97fa9ffc-6386-495b-ac81-9f2983090928",
+   "solutionFigure": "three-centres"
+  },
+  {
+   "id": "7305c305-7d41-450a-9d05-e95e839ecbc7",
+   "solutionFigure": "saytzeff-butane"
+  },
+  {
+   "id": "e68649c6-783f-444e-8035-484adbbbff46",
+   "solutionFigure": "saytzeff-butane"
+  },
+  {
+   "id": "8ce449b4-aa8b-4f56-abb6-6ca1b916c6ee",
+   "solutionFigure": "saytzeff-pentane"
+  },
+  {
+   "id": "8397fc3c-ab6c-449b-87ba-effe2a17347f",
+   "solutionFigure": "elim-1-chlorobutane"
+  },
+  {
+   "id": "a1ad74ae-3195-4896-b209-6b4dcd1f675d",
+   "solutionFigure": "alkene-substitution"
+  },
+  {
+   "id": "edb7bf65-3782-4b01-aa37-706ab3658208",
+   "solutionFigure": "e2-tbubr"
+  },
+  {
+   "id": "b7a5f2b2-8b35-4dcf-bd21-6aba65a620c0",
+   "solutionFigure": "e2-isopropyl"
+  },
+  {
+   "id": "a476b7a2-9a2f-4919-a599-7eea338337e6",
+   "solutionFigure": "tbubr-isobutylene"
+  },
+  {
+   "id": "7e2f2e63-eea4-49a9-b5eb-fa0133512ef0",
+   "solutionFigure": "ease-of-elimination"
+  },
+  {
+   "id": "7e332c4b-840b-436a-b4d0-0807fff8224b",
+   "solutionFigure": "propene-hbr"
+  },
+  {
+   "id": "24e315b9-50d3-4847-bb9b-24e008f857b2",
+   "solutionFigure": "methylcyclohexene-hbr"
+  },
+  {
+   "id": "28160466-9d55-4000-ab00-58305f571d63",
+   "solutionFigure": "methylcyclohexene-hbr"
+  },
+  {
+   "id": "6e8feae1-2915-4aa2-8567-7af44507a2ae",
+   "solutionFigure": "tertiary-alcohol-hbr"
+  },
+  {
+   "id": "06e7deeb-da0e-4641-902e-9b242787144d",
+   "solutionFigure": "sn1-tbubr"
+  },
+  {
+   "id": "23372d79-7588-45fd-a4ec-3a8c008a2542",
+   "solutionFigure": "sn1-tbubr"
+  },
+  {
+   "id": "766df090-3d75-4b30-bf0a-263cee58f238",
+   "solutionFigure": "sn1-tbubr"
+  },
+  {
+   "id": "a5c4e710-7585-40a4-b834-3d1dbf10e524",
+   "solutionFigure": "sn1-tbui"
+  },
+  {
+   "id": "9026daef-d45c-45cf-8611-11f119783f19",
+   "solutionFigure": "sn1-tbui"
+  },
+  {
+   "id": "30fca6e3-d10c-4785-a7e2-b5a04ca973fd",
+   "solutionFigure": "tbubr-agf"
+  },
+  {
+   "id": "927c6512-ba71-4a6a-8dab-182036e0c6b9",
+   "solutionFigure": "tbubr-agf"
+  },
+  {
+   "id": "b5d11339-f3f0-4bad-9266-6ca44174d5e7",
+   "solutionFigure": "tbubr-agf"
+  },
+  {
+   "id": "4f0351e5-82fc-435d-9dc9-e2fec8d23c2d",
+   "solutionFigure": "sn1-racemise"
+  },
+  {
+   "id": "b732d69c-ed9e-4b49-84a4-dc35655c12a6",
+   "solutionFigure": "sn2"
+  },
+  {
+   "id": "0d512c7a-df53-4337-ba6b-555fbcdaadfa",
+   "solutionFigure": "sn2"
+  },
+  {
+   "id": "4ead8f21-7d2f-44b0-adf6-703e57cba1ea",
+   "solutionFigure": "sn2"
+  },
+  {
+   "id": "68916152-5001-4352-b781-e7827714ef72",
+   "solutionFigure": "sn2"
+  },
+  {
+   "id": "c5fb401d-cc17-4530-838f-ef5c02fe24af",
+   "solutionFigure": "sn2"
+  },
+  {
+   "id": "c0de8afa-9a28-4805-b00f-8ee94208aeef",
+   "solutionFigure": "sn2-crowding-cl"
+  },
+  {
+   "id": "e37b8d70-1611-411a-9735-2473ae922173",
+   "solutionFigure": "sn2-crowding-br"
+  },
+  {
+   "id": "db85902d-3799-414c-bf7e-9085a1a126a9",
+   "solutionFigure": "sn2-crowding-x"
+  },
+  {
+   "id": "35df6f81-51e7-40bf-a89b-482a988dbfe3",
+   "solutionFigure": "sn1-or-sn2"
+  },
+  {
+   "id": "ed9fa195-db5c-4e82-be31-8f753d4f98bf",
+   "solutionFigure": "sn2-leaving-group"
+  },
+  {
+   "id": "b5f149b7-30cc-4c13-8b7d-c50d3cf81747",
+   "solutionFigure": "sn2-ethyl"
+  },
+  {
+   "id": "8dff047f-72e6-4e55-bf1e-c7b19dca15bf",
+   "solutionFigure": "snar-four"
+  },
+  {
+   "id": "29b0ecdd-1cd8-414d-bbcc-08bde24ccffb",
+   "solutionFigure": "snar-three"
+  },
+  {
+   "id": "16f9519d-f877-44a3-9f54-8b11c0a63d2e",
+   "solutionFigure": "picryl-chloride"
+  },
+  {
+   "id": "ae654cdc-409a-407d-a034-d38611df3d79",
+   "solutionFigure": "picryl-chloride"
+  },
+  {
+   "id": "199132d1-dde2-4f41-9189-c4e99d3d8b58",
+   "solutionFigure": "meta-nitro"
+  },
+  {
+   "id": "eebf43a0-b4cf-44b1-8065-d5988a9f852b",
+   "solutionFigure": "meta-nitro"
+  },
+  {
+   "id": "93f4df06-deef-45ce-a20d-004388fbee92",
+   "solutionFigure": "chlorobenzene-resonance"
+  },
+  {
+   "id": "8b27d386-9214-4d2c-9e67-696b70a6d50a",
+   "solutionFigure": "haloarene-nitration"
+  },
+  {
+   "id": "c678350a-c3cc-47e4-a868-551a492b9e41",
+   "solutionFigure": "haloarene-nitration"
+  },
+  {
+   "id": "a5576f3d-0e71-4afd-950a-a7594d16a280",
+   "solutionFigure": "haloarene-electrophile"
+  },
+  {
+   "id": "5d6cf452-d6f1-4cac-a6cf-4de3308b2077",
+   "solutionFigure": "fittig-cl"
+  },
+  {
+   "id": "67b41ac2-d9f1-4a89-aaf3-1d55bbb5b6bc",
+   "solutionFigure": "fittig-cl"
+  },
+  {
+   "id": "c904c771-c4ff-4356-9f99-2b3c380a189c",
+   "solutionFigure": "fittig-br"
+  },
+  {
+   "id": "7790ad08-a31b-44b2-9d62-43d774511587",
+   "solutionFigure": "fittig-x"
+  },
+  {
+   "id": "5fdd388b-3a35-472a-9b88-cd5d7da50f35",
+   "solutionFigure": "wurtz-fittig"
+  },
+  {
+   "id": "da0f7096-a190-46db-bbf0-31675385f640",
+   "solutionFigure": "wurtz-fittig"
+  },
+  {
+   "id": "d914023f-4dbd-46d9-ae48-1e247b75255c",
+   "solutionFigure": "wurtz-fittig-toluene"
+  },
+  {
+   "id": "be4e5cb5-fc7f-47be-ae03-33e4d4f60346",
+   "solutionFigure": "wurtz-tbu"
+  },
+  {
+   "id": "4a10de86-1666-4282-a06f-7f52215473c9",
+   "solutionFigure": "wurtz-mixed"
+  },
+  {
+   "id": "26d6c585-f2bb-45d2-97b9-cee5a9893026",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "900da075-4e45-49e8-aa0c-475a0c309c01",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "276eff3b-e3ce-4aba-a56e-7ef3994d3ee4",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "78e1967c-501b-4337-8f59-c1e3d9038490",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "3bc9f039-e577-476b-8b28-d787d433afbf",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "eb58281c-9b63-4e63-98b8-fe84f61c8553",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "79e6119c-44d6-4b3f-9ad0-8e2d155a19a0",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "e3ece87d-41a3-4c93-848b-1fd94d73c239",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "d7d50278-86b8-4ca5-89b8-e0cc657d982e",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "be1586df-e00a-492f-8028-9f0d37bfb8ad",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "0c96de79-30ae-4981-9b37-684d44055ca6",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "e52f843e-e316-452c-a3bd-6bd7126c17f6",
+   "solutionFigure": "kinds-of-halide"
+  },
+  {
+   "id": "813687a5-29a1-4dca-b6b2-844208b83182",
+   "solutionFigure": "allylic-or-not"
+  },
+  {
+   "id": "a0376a19-ef52-4c94-a2a1-4cda9befe4e6",
+   "solutionFigure": "allylic-or-not"
+  },
+  {
+   "id": "579d61d2-147f-446f-b76a-4e894827ebfe",
+   "solutionFigure": "benzylic-or-not"
+  },
+  {
+   "id": "44ea5d6a-1eda-49b9-946f-0ecc4597d56a",
+   "solutionFigure": "haloalkyne"
+  },
+  {
+   "id": "6d72d98a-0376-4f48-baba-ff7b492ccbcb",
+   "solutionFigure": "allyl-bromide"
+  },
+  {
+   "id": "804143d8-afea-4e73-98a7-7727d4ebd508",
+   "solutionFigure": "bromo-methylpentene"
+  },
+  {
+   "id": "434c1cef-1b09-49ae-aa8b-878710de5afe",
+   "solutionFigure": "butan-2-ol-from-chloro"
+  },
+  {
+   "id": "b3894d11-5726-48ba-8e14-34ead7a02642",
+   "solutionFigure": "butan-2-ol-from-bromo"
+  },
+  {
+   "id": "2456f540-0a70-4821-bcf2-dfd8d692aedb",
+   "solutionFigure": "ethyl-acetate"
+  },
+  {
+   "id": "cbf12cc4-2634-45d9-bf81-2ee32faeb70a",
+   "solutionFigure": "ethyl-acetate"
+  },
+  {
+   "id": "48ad7296-381d-4104-bd1c-94108d4948a8",
+   "solutionFigure": "ethyl-propanoate"
+  },
+  {
+   "id": "05ed76dc-562e-4c33-8494-ac40957d0096",
+   "solutionFigure": "nitrite"
+  },
+  {
+   "id": "3e91187e-2826-45f3-b471-2ed3d8d92bef",
+   "solutionFigure": "nitrite"
+  },
+  {
+   "id": "57242d60-73f6-4fed-b4c2-56bf97f54ad7",
+   "solutionFigure": "nitrite"
+  },
+  {
+   "id": "ae3f4695-784a-4725-9283-c1de1f0bae94",
+   "solutionFigure": "nitrite"
+  },
+  {
+   "id": "e6045814-ade8-40b7-a6a7-3ca82fb28690",
+   "solutionFigure": "nitrite"
+  },
+  {
+   "id": "9298ba88-ebb9-4dae-b91a-2122e3aa4d50",
+   "solutionFigure": "nitrite"
+  },
+  {
+   "id": "c6c99b40-ab7a-4d16-abb4-76a55c06742b",
+   "solutionFigure": "cyanide"
+  },
+  {
+   "id": "e871e661-3c25-4641-a45d-e0d7cae2c5f4",
+   "solutionFigure": "cyanide"
+  },
+  {
+   "id": "57ed1d3d-3e31-4307-9f22-1add19d00ef6",
+   "solutionFigure": "cyanide"
+  },
+  {
+   "id": "a9e91920-04be-4fdb-a7ac-81bb0acfc451",
+   "solutionFigure": "cyanide"
+  },
+  {
+   "id": "cc844fd5-7160-4f0c-a420-ba946f4cfe5b",
+   "solutionFigure": "cyanide"
+  },
+  {
+   "id": "c23cdd14-5cfd-4bbd-be7a-f2985aaa369c",
+   "solutionFigure": "propene-to-chloropropane"
+  },
+  {
+   "id": "d4570f7b-c962-4d97-a766-cb3fd9dc1c8b",
+   "solutionFigure": "grignard-butane"
+  },
+  {
+   "id": "743087a3-c9a7-40c7-84e6-f3bc3c565acb",
+   "solutionFigure": "ddt"
+  },
+  {
+   "id": "4ce4f90f-76d3-414a-b79f-411ab1550553",
+   "solutionFigure": "ddt"
+  },
+  {
+   "id": "b658ccbc-ea83-4b71-ad9b-e3884f1a3488",
+   "solutionFigure": "bhc"
+  },
+  {
+   "id": "f7dece93-3846-4113-be23-bf6dbdedb9d4",
+   "solutionFigure": "bhc"
+  },
+  {
+   "id": "0445de5c-74e6-4f2c-9043-2dcda339129b",
+   "solutionFigure": "phosgene"
+  },
+  {
+   "id": "289f060b-2c4e-45bd-a05d-8e63ed4fe062",
+   "solutionFigure": "phosgene"
+  },
+  {
+   "id": "fdec14af-e466-43b1-963c-bf6a1a3b1449",
+   "solutionFigure": "phosgene"
+  },
+  {
+   "id": "4cff867d-2b5d-4d73-90ab-17a594100f75",
+   "solutionFigure": "mustard-gas"
+  },
+  {
+   "id": "f0fa6862-b47b-44c1-98a6-b4727aafb257",
+   "solutionFigure": "mustard-gas"
+  },
+  {
+   "id": "fed8bc51-bb7d-4ead-b3f6-6353b994a014",
+   "solutionFigure": "mustard-gas"
+  },
+  {
+   "id": "b357a858-009d-4da3-a8a1-adb0a6062c1d",
+   "solutionFigure": "tear-gas"
+  },
+  {
+   "id": "cad8f1e2-0c66-4594-b76f-012aef9fb15c",
+   "solutionFigure": "tear-gas"
+  },
+  {
+   "id": "59d9c881-0622-47c1-b52c-fa012eeedc31",
+   "solutionFigure": "count-chlorines"
+  }
+ ]
+}
