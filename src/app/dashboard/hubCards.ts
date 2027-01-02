@@ -46,6 +46,7 @@ import {
   Trophy,
   Upload,
   Users,
+  MonitorPlay,
   Video,
   type LucideIcon,
 } from "lucide-react";
@@ -153,6 +154,8 @@ export const HUB_SECTIONS: readonly HubSection[] = [
         "Ready one-hour classes to teach from the projector, from basic to exam level."),
       card("/dashboard/learn-videos", Video, "superadmin", "Lesson videos",
         "Upload a video for a Learn lesson: it takes the place of the slides within a minute. No deploy needed."),
+      card("/dashboard/video-computers", MonitorPlay, "superadmin", "Video computers",
+        "The school computers that make lesson videos: what each is doing, and how far the list is."),
       card("/dashboard/branches", Building2, "admin", "Branches",
         "Your campuses. Batches file under a branch; teachers are assigned to branches."),
       card("/dashboard/members", Users, "admin", "Members",
