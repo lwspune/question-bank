@@ -51,11 +51,20 @@ apparatus, biology parts.
    a. Textbook art shown with our solutions (CBSE 10 and 12, HSC, SSC: 294) and coaching pictures
       (NEET practice, LWS mocks): 657 pictures in 21 slices, `drawn/papers/` (BRIEF.md, kit over
       `../books/kit.mjs`, numbers from 2000). 25 uses repeat a picture already redrawn: reuse it.
-   b. Scans with a serial number or stamp across them: UP Board, MP Board, BPSC AEDO and the like.
-   c. Other board papers, then entrance papers. JEE Mains alone is 3,014, mostly molecules.
-   d. Reasoning puzzles last (about 4,500, SSC most of them), and only where the crop is poor: one
-      wrong line changes the answer.
-   MHT-CET 2026 (PCM) was drawn by us already: settle it as `ours`.
+   144 NEET pictures (GPCC NKL books) in part a were ours already: `drawn/papers/data/already-ours.json`.
+4. THEN EVERY PICTURE THAT IS NOT OURS, EXAM BY EXAM, over time (owner, 2027-01-02, replaces the old
+   order b-d): "redraw all which we haven't drawn, once for all", "exam wise and over the gradual period".
+   - One exam is one batch: count, settle what is already ours, draw, sheet, owner's yes, live, merge.
+   - First inside an exam: pictures with a stamp, serial number or grey scan. Exams with those go first
+     (UP, MP, Rajasthan and Bihar boards, BPSC AEDO), then NEET, CBSE 10 and 12, HSC and SSC, MHT-CET,
+     JEE, the other entrance exams, and the SSC reasoning puzzles last (one wrong line changes an answer).
+   - Settle as `ours` before drawing: MHT-CET 2026 (PCM). Never send our own drawing to be redrawn.
+   - Cannot reach zero by drawing: photographs, India's outline and pictures tagged complicated. They are
+     kept and listed per exam.
+   - Open the printed page whenever a crop lost a part: in part a it had lost whole graphs.
+   Not ours on 2027-01-02, before batch 3 went live: 14,819 (JEE Mains 3,014; SSC CGL 2,942 with Tier II;
+   CBSE 10 1,014; CBSE 12 816; MHT-CET 737; UCEED 694; SSC CPO 614; NEET 564; NEST 452; SSC CHSL 404;
+   SSC 10 308; the other 60 or so exams under 250 each).
 
 Every batch is checked pair by pair on a before/after sheet (`scripts/pictures/sheet.py`):
 green = matches the print, amber = differs, with the difference written beside it. The note
