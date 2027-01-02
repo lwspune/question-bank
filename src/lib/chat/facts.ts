@@ -400,7 +400,7 @@ export const NAV_FACTS: readonly string[] = [
   "\"How was this?\" (Useful, Okay or Not useful, with an optional line) may show at the end of a drill, a notes checkpoint, a Learn lesson or a download, at most once a day. It goes to the team.",
   DIAGNOSE_V_FACT,
   "/refunds, /terms, /privacy: the refund policy, the terms of use and the privacy policy.",
-  "/app: how to install the PYQ Vault app. There is no app in the Play Store or App Store, but the site installs like one and opens in its own window: on Android, /app has an Install button (or Chrome's three-dot menu, then Add to Home screen); on iPhone, Safari's Share button, then Add to Home Screen.",
+  "/app: how to install the PYQ Vault app. There is no app in the Play Store or App Store, but the site installs like one and opens in its own window: on Android, /app has an Install button (or Chrome's three-dot menu, then Add to Home screen); on iPhone, Safari's Share button, then Add to Home Screen. Some institutes give their students their own Android app (PYQ Vault under the institute's name); when it opens it asks once to join the institute's class, and Not now skips that.",
   // The teacher site's www page, once live (lib/teacher/landing TEACHER_SITE_LIVE).
   ...teacherLandingNavFacts(),
 ];
