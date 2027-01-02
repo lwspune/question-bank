@@ -1,7 +1,7 @@
 {
   "1": {
     "answer": "A",
-    "reason": "FLAWED (keep PRIVATE): P=18500 Pa not among options (closest 1.6e4)"
+    "reason": "Settled 2027-01-02 from the original worksheet: scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md. Each liquid fills half the tank, so each is 1 m deep. Pressure due to water \\(= h\\rho g = 1 \\times 1000 \\times 10 = 1.0 \\times 10^{4}\\ N\\ m^{-2}\\). Pressure due to oil \\(= 1 \\times 600 \\times 10 = 0.6 \\times 10^{4}\\ N\\ m^{-2}\\). Total pressure at the bottom \\(= 1.6 \\times 10^{4}\\ N\\ m^{-2}\\). So the answer is (A) \\(1.6 \\times 10^{4}\\ N\\ m^{-2}\\)."
   },
   "2": {
     "answer": "C",
@@ -68,8 +68,8 @@
     "reason": "The Moon's low gravity means gas molecules easily exceed escape velocity, so it cannot retain an atmosphere."
   },
   "18": {
-    "answer": "A",
-    "reason": "By the shell theorem the field due to a spherical shell is zero inside it, provided no other (external) mass contributes a field."
+    "answer": "C",
+    "reason": "Settled 2027-01-02 from the original worksheet: scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md. The question asks only for the acceleration due to the shell itself. At any point inside a uniform spherical shell, the pulls from all its parts cancel each other. Other masses, inside or outside, add their own pull but do not change this. So the answer is (C) zero always."
   },
   "19": {
     "answer": "A",
@@ -156,8 +156,8 @@
     "reason": "When thrown up the body moves upward while g acts downward, so acceleration is opposite to the direction of motion."
   },
   "40": {
-    "answer": "D",
-    "reason": "Weight at Earth = 60 x 10 = 600 N (start) and at Mars = 60 x 4 = 240 N (end at t0). During the constant-velocity trip the passenger always feels SOME net gravitational pull (Earth's pull falls, Mars's pull grows), so the net force decreases to a positive minimum near the neutral point and then rises to 240 N - it never reaches zero (rules out R) or goes negative (rules out unphysical S), and it does dip noticeably (rules out the barely-dipping P). The curve that dips to a positive minimum and returns to ~240 N is Q = option D."
+    "answer": "B",
+    "reason": "Settled 2027-01-02 from the original worksheet: scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md. At the start the passenger is on the Earth, so the weight is \\(60 \\times 10 = 600\\) N. On Mars the weight is \\(60 \\times 4 = 240\\) N. On the way, the Earth pulls back and Mars pulls forward. At one point the two pulls are equal, so the net force is zero. The graph must fall from 600 N to zero and then rise to 240 N. Only curve R does this. So the answer is (B) R."
   },
   "41": {
     "answer": "A",

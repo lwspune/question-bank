@@ -76,8 +76,8 @@
     "reason": "At grazing incidence i=90 deg, sin i = 1, so sin r = 1/n and r = sin^-1(1/n) = the critical angle."
   },
   "20": {
-    "answer": "C",
-    "reason": "Deviation by two mirrors = 360 - 2*theta = 200 => theta=80 deg. Number of images n = 360/theta - 1 = 4.5 - 1 = 3.5; take floor => 3 images."
+    "answer": "A",
+    "reason": "Settled 2027-01-02 from the original worksheet: scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md. For two plane mirrors at an angle \\(\\theta\\), a ray reflected once from each turns through \\(360^\\circ - 2\\theta\\). \\(360^\\circ - 2\\theta = 200^\\circ\\), so \\(\\theta = 80^\\circ\\). \\(\\frac{360^\\circ}{\\theta} = \\frac{360^\\circ}{80^\\circ} = 4.5\\). When this is not a whole number, the number of images is its whole part, which is 4. So the answer is (A) 4."
   },
   "21": {
     "answer": "A",
@@ -169,7 +169,7 @@
   },
   "43": {
     "answer": "A",
-    "reason": "A convex mirror always forms a virtual, erect, diminished image; conventionally the object/image is described between pole and focus."
+    "reason": "Settled 2027-01-02 from the original worksheet: scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md. A concave mirror forms a virtual, erect and magnified image only when the object is very close to it, between the pole and the focus. At the focus the image is at infinity. Beyond the focus the image is real and inverted. So the answer is (A) between pole and focus."
   },
   "44": {
     "answer": "C",
@@ -193,7 +193,7 @@
   },
   "49": {
     "answer": "A",
-    "reason": "CONFIRMED (TIR threshold; D=1e9>c also invalid but A intended): OX (vertical) and OY (horizontal) are radii meeting at a right angle at O, so triangle OXY is isosceles-right and the ray XY strikes the surface at Y at 45 deg to the normal OY. For total internal reflection (ray stays inside and reaches Z), 45 deg must be >= critical angle, i.e. sin45 >= sin(theta_c) = 1/n = v/c. Thus v <= c x sin45 = 3e8 x 0.707 = 2.12e8 m/s. The speed therefore CANNOT exceed 2.12e8; option A (2.4e8) violates this. (Note: option D, 1.0e9, also 'cannot be' since it exceeds c; A is the intended TIR-threshold answer.)"
+    "reason": "Settled 2027-01-02 from the original worksheet: scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md. All the light from X is reflected at Y and reaches Z, so there is total internal reflection at Y. The ray XY makes an angle of \\(45^\\circ\\) with the normal OY, because OX = OY and the angle at O is \\(90^\\circ\\). For total internal reflection \\(n \\sin 45^\\circ \\ge 1\\), so \\(n \\ge \\sqrt{2}\\). Speed in glass \\(v = \\frac{c}{n} \\le \\frac{3 \\times 10^{8}}{\\sqrt{2}} = 2.1 \\times 10^{8}\\) m s\\(^{-1}\\). Only \\(2.4 \\times 10^{8}\\) m s\\(^{-1}\\) is more than this. So the answer is (A) \\(2.4 \\times 10^{8}\\) m s\\(^{-1}\\)."
   },
   "50": {
     "answer": "C",
