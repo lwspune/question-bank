@@ -452,6 +452,8 @@ Run in the Supabase SQL editor with the service role.
 
 **No daily paper limit for one account (migration 0378).** The 5-papers-a-day limit covers staff too. To lift it for a named account, add a row to `paper_limit_exempt` (service role): `insert into paper_limit_exempt (user_id, note) values ('<uuid>', '<who, why, date>');` and delete the row to put the limit back. Its downloads then skip the three daily-count tables; `export_events` still logs them, and the 200-questions-a-file and hourly request limits still apply. On the list since 2026-12-26: Siddharth Bhat (teacher).
 
+**An institute's own Android app (2027-01-02).** Its name and logo on the phone, the same website inside. Steps in `scripts/institute-app/README.md`; the address bar goes only after the push that adds its line to `assetlinks.json`. The signing key is outside the repo (`~/.pyqvault-android/keys`): keep a copy off this laptop.
+
 **Classes and homework (2026-12-30, migration 0396).** A teacher needs no branch: Account menu, My classes, make a batch, share its link. Homework (`/dashboard/homework`) is free for the student and never counts as a free test. A batch with no branch is seen only by its maker and the institute's admins, so file it under a branch when another teacher must see it.
 
 ### Flipping visibility on existing questions
