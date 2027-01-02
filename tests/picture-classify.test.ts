@@ -52,4 +52,12 @@ describe("classifyPicture", () => {
       expect(into.get("q1").origin).toBe("ours");
     }
   });
+
+  it("files a redrawn solution picture under the solution, and an older crop batch never undoes it", () => {
+    const question = new Map<string, Verdict>(), solution = new Map<string, Verdict>();
+    readFixManifest("b.json", { figures: { s: { file: "drawn/s.png", kind: "ray" } }, rows: [{ id: "q1", solutionFigure: "s" }] }, question, solution);
+    readSolutionBatch("w.json", { figures: [{ ids: ["q1"] }] }, solution);
+    expect(question.has("q1")).toBe(false);
+    expect(solution.get("q1")).toMatchObject({ origin: "ours", kind: "ray" });
+  });
 });

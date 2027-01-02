@@ -28,12 +28,12 @@ export function classifyPicture(use: PictureUse, records: BatchRecords): Verdict
   return null;
 }
 
-type FixManifest = { figures: Record<string, unknown>; rows: { id: string; figure?: string; options?: Record<string, string> }[] };
+type FixManifest = { figures: Record<string, unknown>; rows: { id: string; figure?: string; solutionFigure?: string; options?: Record<string, string> }[] };
 /** A figures-fix manifest: `file` is one we drew (or cleaned), anything else a crop.
  *  A redraw replaces a crop, so an older crop batch never outranks it. */
-export function readFixManifest(name: string, m: FixManifest, into: Map<string, Verdict>): void {
-  const uses = m.rows.flatMap((r) => [[r.id, r.figure] as const, ...Object.entries(r.options ?? {}).map(([l, k]) => [`${r.id}:${l}`, k] as const)]);
-  for (const [at, key] of uses) {
+export function readFixManifest(name: string, m: FixManifest, into: Map<string, Verdict>, solutions: Map<string, Verdict> = new Map()): void {
+  const uses = m.rows.flatMap((r) => [[r.id, r.figure, into] as const, [r.id, r.solutionFigure, solutions] as const, ...Object.entries(r.options ?? {}).map(([l, k]) => [`${r.id}:${l}`, k, into] as const)]);
+  for (const [at, key, into] of uses) {
     const f = key ? (m.figures[key] as { file?: string; existing?: string; kind?: string; complicated?: boolean; drawnWith?: string; differs?: string } | undefined) : undefined;
     if (!f || f.existing) continue;
     const cleaned = !!f.file && /wm-(rimc|cuet26)/.test(f.file);
@@ -46,6 +46,7 @@ export function readFixManifest(name: string, m: FixManifest, into: Map<string, 
 type SolutionBatch = { figures?: { ids?: string[]; draw?: { kind?: string } }[] };
 export function readSolutionBatch(name: string, b: SolutionBatch, into: Map<string, Verdict>): void {
   for (const f of b.figures ?? []) for (const id of f.ids ?? []) {
+    if (!f.draw && into.get(id)?.origin === "ours") continue;
     into.set(id, { origin: f.draw ? "ours" : "copied", ...(f.draw?.kind ? { kind: f.draw.kind } : {}), recipe: `scripts/solution-figures/data/${name}` });
   }
 }
