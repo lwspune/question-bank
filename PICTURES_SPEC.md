@@ -51,6 +51,9 @@ apparatus, biology parts.
    a. Textbook art shown with our solutions (CBSE 10 and 12, HSC, SSC: 294) and coaching pictures
       (NEET practice, LWS mocks): 657 pictures in 21 slices, `drawn/papers/` (BRIEF.md, kit over
       `../books/kit.mjs`, numbers from 2000). 25 uses repeat a picture already redrawn: reuse it.
+   LIVE 2027-01-02 (batch 3, `manifest/papers-1..4.json`, built by `build_papers_manifest.py`): 513 new
+   drawings on 737 questions. A run that stops part-way can be run again: `resume.ts` reuses what it uploaded.
+   Our pale fills trip the watermark gate: look at the flagged ones, then `--watermark-checked`.
    144 NEET pictures (GPCC NKL books) in part a were ours already: `drawn/papers/data/already-ours.json`.
 4. THEN EVERY PICTURE THAT IS NOT OURS, EXAM BY EXAM, over time (owner, 2027-01-02, replaces the old
    order b-d): "redraw all which we haven't drawn, once for all", "exam wise and over the gradual period".
@@ -62,7 +65,7 @@ apparatus, biology parts.
    - Cannot reach zero by drawing: photographs, India's outline and pictures tagged complicated. They are
      kept and listed per exam.
    - Open the printed page whenever a crop lost a part: in part a it had lost whole graphs.
-   Not ours on 2027-01-02, before batch 3 went live: 14,819 (JEE Mains 3,014; SSC CGL 2,942 with Tier II;
+   Not ours after batch 3: 14,102. Before it: 14,819 (JEE Mains 3,014; SSC CGL 2,942 with Tier II;
    CBSE 10 1,014; CBSE 12 816; MHT-CET 737; UCEED 694; SSC CPO 614; NEET 564; NEST 452; SSC CHSL 404;
    SSC 10 308; the other 60 or so exams under 250 each).
 

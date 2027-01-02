@@ -24,6 +24,7 @@ import { uploadImage, MAX_SIZE_BYTES } from "../lib/figures/upload";
 import { literalNewlineFields } from "../../src/lib/upload/textGuard";
 import { cropFigures, type FigSpec } from "../lib/figures/crop";
 import { answerMove, type AnswerOption } from "./answer-move";
+import { alreadyUploaded, type PictureState } from "./resume";
 import { stripFigureDescriptions, removeExactlyOnce } from "../lib/figures/strip";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -313,7 +314,10 @@ async function main() {
   }
 
   // One upload per figure, shared by every row that uses it (a set's members).
-  const uploaded = new Map<string, string>();
+  // After a run that stopped part-way, start from what it had already uploaded.
+  const live = plan.map(({ q, opts }) => ({ id: q.id, image_url: q.image_url, solution_image_url: q.solution_image_url, options: opts.map(({ o }) => o) })) as PictureState[];
+  const uploaded = existsSync(backup) ? alreadyUploaded(m.rows, JSON.parse(readFileSync(backup, "utf8")), live) : new Map<string, string>();
+  if (uploaded.size) console.log(`reusing ${uploaded.size} picture(s) an earlier run uploaded`);
   const upload = async (key: string, orgId: string): Promise<string> => {
     // A set sibling may already carry the figure: reuse its stored object.
     const f = m.figures[key];
