@@ -109,7 +109,7 @@ Data and reasons: foundation_options.py; old values: backup/foundation-options-1
 
 Sound WS1 Q62 (596a9d37): the worksheet file itself lost option (a), so it now reads "None of these".
 
-Ready to publish, still PRIVATE (owner's call), each now has a right answer and a solution: b2b98368
+PUBLISHED 2027-01-02 on the owner's yes (19), each now has a right answer and a solution: b2b98368
 76f86ce7 7ed66c7e d353d86b a613b030 4b5d2eda e8952590 cc96e64c 3b6f9dc2 f709462c 7ef8ae40 d703241b
 2fccf8f4 e610fe37 0a0ab72e c0d6b7e0 804c41e4 58634322 edf157bd.
 
