@@ -37,6 +37,7 @@ const NOT_FOR_V: Record<string, string> = {
   books: "staff book editor (the public ebooks are /store)",
   upload: "staff only",
   uploads: "staff only",
+  "video-generation": "opened on a school computer that makes our lesson videos; only the superadmin can add one",
   join: "a teacher's class join link; opened from the link, and V is told about it with /me/homework",
   welcome: "the first-run screen after sign-up; it opens itself",
   progress: "redirects to /performance, which V names",

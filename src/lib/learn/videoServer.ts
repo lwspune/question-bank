@@ -70,7 +70,7 @@ export async function startVideoUpload(lessonId: string, captions: boolean, now:
     partsOf(captions).map(async (part) => {
       const { data, error } = await bucket.createSignedUploadUrl(videoObjectPath({ id: lessonId, version }, part));
       if (error) throw new Error(`signing ${part}: ${error.message}`);
-      return { part, path: data.path, token: data.token };
+      return { part, path: data.path, token: data.token, url: data.signedUrl };
     }),
   );
   return { version, uploads };
