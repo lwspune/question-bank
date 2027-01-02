@@ -21,8 +21,8 @@ describe("classifyPicture", () => {
   });
   it("takes the kind, the complicated tag and the maker a manifest gives its figure", () => {
     const question = new Map<string, Verdict>();
-    readFixManifest("b.json", { figures: { a: { file: "drawn/x.png", kind: "biology", complicated: true, drawnWith: "Claude, SVG" }, b: { file: "drawn/y.png", kind: "geometry" } }, rows: [{ id: "q1", figure: "a" }, { id: "q2", figure: "b" }] }, question);
-    expect(question.get("q1")).toMatchObject({ kind: "biology", complicated: true, drawnWith: "Claude, SVG" });
+    readFixManifest("b.json", { figures: { a: { file: "drawn/x.png", kind: "biology", complicated: true, drawnWith: "Claude, SVG", differs: "Label moved." }, b: { file: "drawn/y.png", kind: "geometry" } }, rows: [{ id: "q1", figure: "a" }, { id: "q2", figure: "b" }] }, question);
+    expect(question.get("q1")).toMatchObject({ kind: "biology", complicated: true, drawnWith: "Claude, SVG", differs: "Label moved." });
     expect(question.get("q2")?.complicated).toBeUndefined();
   });
   it("reads a solution batch: a spec is ours with its kind, a page box is a copy", () => {
