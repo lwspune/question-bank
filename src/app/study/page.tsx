@@ -14,6 +14,11 @@ import { readChatSettings } from "@/lib/chat/settingsAdmin";
 import { loadOwnPool } from "@/lib/drill/compose";
 import { getOwnAllowance, serveThese } from "@/lib/drill/service";
 import type { DrillAllowance } from "@/lib/drill/allowance";
+import { scopeToExam, type DueQuestion } from "@/lib/drill/select";
+import { getExamBySlug } from "@/lib/exam/examContext";
+import { getExamIdMap } from "@/lib/exam/examIdMap";
+import { loadFocus } from "@/lib/me/focusServer";
+import { getNotesExamGroups } from "@/lib/notes/notesNav";
 import { readFocusExam } from "@/lib/pulse/build";
 import { isIntlHost } from "@/lib/sites/intl";
 import { loadFreshStepsMany } from "@/lib/steps/service";
@@ -30,6 +35,7 @@ import {
   studyOn,
   type Lesson,
 } from "@/lib/study/core";
+import { noLesson, type NoLesson } from "@/lib/study/none";
 import { lessonNow, loadAnswers, loadChapterName, loadLessons, type LessonNow } from "@/lib/study/query";
 import { dueRecall, firstLesson, ideaNames, lessonChapters } from "@/lib/study/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -37,7 +43,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import LessonShell from "./LessonShell";
 import { CheckPart, LearntButton, QuestionsPart, RecallPart } from "./parts";
 import StudyFrame from "./StudyFrame";
-import { CHOICES, FILLED } from "./styles";
+import { CHOICES, FILLED, OUTLINED } from "./styles";
 import { EndView, LearnView, PlanView, chapterLine } from "./views";
 import VLine from "./VLine";
 
@@ -113,23 +119,26 @@ async function planView({ db, userId, admin, now }: Ctx, ask: { chapterId?: stri
   // A chapter asked for by name comes first, then the rest in their order.
   const order = [...chapters.filter((c) => c.chapterId === ask.chapterId), ...chapters.filter((c) => c.chapterId !== ask.chapterId)];
   const found = await firstLesson(userId, pool.drillable, order, now);
+  const none = found ? null : await whyNone(db, userId, scopeToExam(pool.drillable, focusExam));
   const view = surfaceViewedEvent(userId, "study", now);
   await logActivityOnce(db, userId, {
     ...view,
     dedupeKey: `${view.dedupeKey}:plan`,
-    metadata: { ...view.metadata, action: found ? "plan" : "none", ...(found ? { chapterId: found.chapter.chapterId } : {}) },
+    metadata: { ...view.metadata, ...(found ? { action: "plan", chapterId: found.chapter.chapterId } : { action: "none", why: none?.why }) },
   });
 
   if (!found) {
     return (
       <StudyFrame sub="A short lesson, led by V">
         <VLine>
-          <p>I have no lesson for you right now. I make one when you have 3 or more mistakes waiting in a chapter of JEE Main, NDA, MHT-CET, CBSE Class 12 or Maharashtra HSC.</p>
+          <p>{none!.line}</p>
         </VLine>
         <div className={`mt-4 ${CHOICES}`}>
-          <Link href="/review" prefetch={false} className={FILLED}>
-            Go to your mistakes
-          </Link>
+          {none!.links.map((l, i) => (
+            <Link key={l.href} href={l.href} prefetch={false} className={i === 0 ? FILLED : OUTLINED}>
+              {l.label}
+            </Link>
+          ))}
         </div>
       </StudyFrame>
     );
@@ -158,6 +167,19 @@ async function planView({ db, userId, admin, now }: Ctx, ask: { chapterId?: stri
       others={chapters.filter((c) => c.chapterId !== chapter.chapterId)}
     />
   );
+}
+
+/** The student's exam is read only here: most visits have a lesson. */
+async function whyNone(db: Db, userId: string, due: DueQuestion[]): Promise<NoLesson> {
+  const slug = await getExamIdMap()
+    .then((ids) => loadFocus(db, userId, ids))
+    .then((f) => f.selected)
+    .catch((e: unknown) => {
+      console.error("study exam read failed", e instanceof Error ? e.message : e);
+      return null;
+    });
+  const hasNotes = slug !== null && getNotesExamGroups().some((g) => g.slug === slug);
+  return noLesson({ due, exam: getExamBySlug(slug), notesHref: hasNotes ? `/notes/${slug}` : null });
 }
 
 /* ---------------------------------------------------------- the open lesson */
