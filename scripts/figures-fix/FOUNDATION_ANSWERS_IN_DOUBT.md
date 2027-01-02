@@ -3,7 +3,7 @@
 Each was settled from the worksheet's own Word/PDF file (its picture at full size and its
 exact wording), our redraw, and the science. No worksheet has an answer key: every stored
 answer was derived by us, often from a picture description WE wrote, and some are wrong.
-NOT APPLIED YET: wait for the owner's yes.
+APPLIED 2027-01-02 on the owner's yes, with the redrawn pictures. Before-state: backup/foundation-*.before.json.
 
 | Row | Worksheet | Stored | Final | Why |
 |---|---|---|---|---|

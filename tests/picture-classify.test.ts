@@ -35,4 +35,21 @@ describe("classifyPicture", () => {
     const question = new Map<string, Verdict>([["q1", { origin: "ours", recipe: "r" }]]);
     expect(classifyPicture(use({ slot: "option" }), { ...none, question })?.origin).toBe("copied");
   });
+
+  it("knows an option's redrawn picture from its manifest, by question and letter", () => {
+    const records = { question: new Map(), solution: new Map() };
+    readFixManifest("b.json", { figures: { x: { file: "drawn/x.png", drawnWith: "SVG" } }, rows: [{ id: "q1", options: { B: "x" } }] }, records.question);
+    const use = { questionId: "q1", exam: "Foundation Course", slot: "option" as const, kind: "practice" as const, source: "" };
+    expect(classifyPicture({ ...use, label: "B" }, records)).toMatchObject({ origin: "ours", drawnWith: "SVG" });
+    expect(classifyPicture({ ...use, label: "A" }, records)).toMatchObject({ origin: "copied" });
+  });
+
+  it("keeps a redraw over an older crop of the same picture, whichever file is read first", () => {
+    const crop = { figures: { x: { page: 1 } }, rows: [{ id: "q1", figure: "x" }] }, drawn = { figures: { x: { file: "drawn/x.png" } }, rows: [{ id: "q1", figure: "x" }] };
+    for (const order of [[crop, drawn], [drawn, crop]]) {
+      const into = new Map();
+      for (const m of order) readFixManifest("b.json", m, into);
+      expect(into.get("q1").origin).toBe("ours");
+    }
+  });
 });

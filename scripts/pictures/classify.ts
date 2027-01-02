@@ -6,8 +6,8 @@
  */
 export type Origin = "ours" | "copied" | "cleaned";
 export type Verdict = { origin: Origin; kind?: string; recipe: string; complicated?: true; drawnWith?: string; differs?: string };
-export type PictureUse = { questionId: string; exam: string; slot: "question" | "solution" | "option"; kind: "pyq" | "practice"; source: string };
-/** What the batch files say about one question's picture. */
+export type PictureUse = { questionId: string; exam: string; slot: "question" | "solution" | "option"; kind: "pyq" | "practice"; source: string; label?: string };
+/** What the batch files say about one question's picture (an option's is keyed "id:B"). */
 export type BatchRecords = { question: Map<string, Verdict>; solution: Map<string, Verdict> };
 
 const SCHOOL_6_9 = /^CBSE Class [6-9]$/;
@@ -19,7 +19,7 @@ const CROP_ONLY = new Set([
 ]);
 
 export function classifyPicture(use: PictureUse, records: BatchRecords): Verdict | null {
-  const said = use.slot === "solution" ? records.solution.get(use.questionId) : use.slot === "question" ? records.question.get(use.questionId) : undefined;
+  const said = use.slot === "solution" ? records.solution.get(use.questionId) : records.question.get(use.slot === "option" ? `${use.questionId}:${use.label}` : use.questionId);
   if (said) return said;
   if (use.slot === "solution") return null; // several lanes, drawn and cropped alike
   if (SCHOOL_6_9.test(use.exam)) return { origin: "ours", recipe: "scripts/ncert/data/figs" };
@@ -28,14 +28,17 @@ export function classifyPicture(use: PictureUse, records: BatchRecords): Verdict
   return null;
 }
 
-type FixManifest = { figures: Record<string, unknown>; rows: { id: string; figure?: string }[] };
-/** A figures-fix manifest: `file` is one we drew (or cleaned), anything else a crop. */
+type FixManifest = { figures: Record<string, unknown>; rows: { id: string; figure?: string; options?: Record<string, string> }[] };
+/** A figures-fix manifest: `file` is one we drew (or cleaned), anything else a crop.
+ *  A redraw replaces a crop, so an older crop batch never outranks it. */
 export function readFixManifest(name: string, m: FixManifest, into: Map<string, Verdict>): void {
-  for (const r of m.rows) {
-    const f = r.figure ? (m.figures[r.figure] as { file?: string; existing?: string; kind?: string; complicated?: boolean; drawnWith?: string; differs?: string } | undefined) : undefined;
+  const uses = m.rows.flatMap((r) => [[r.id, r.figure] as const, ...Object.entries(r.options ?? {}).map(([l, k]) => [`${r.id}:${l}`, k] as const)]);
+  for (const [at, key] of uses) {
+    const f = key ? (m.figures[key] as { file?: string; existing?: string; kind?: string; complicated?: boolean; drawnWith?: string; differs?: string } | undefined) : undefined;
     if (!f || f.existing) continue;
     const cleaned = !!f.file && /wm-(rimc|cuet26)/.test(f.file);
-    into.set(r.id, { origin: cleaned ? "cleaned" : f.file ? "ours" : "copied", recipe: `scripts/figures-fix/manifest/${name}`,
+    if (!f.file && into.get(at)?.origin === "ours") continue;
+    into.set(at, { origin: cleaned ? "cleaned" : f.file ? "ours" : "copied", recipe: `scripts/figures-fix/manifest/${name}`,
       ...(f.kind ? { kind: f.kind } : {}), ...(f.complicated ? { complicated: true as const } : {}), ...(f.drawnWith ? { drawnWith: f.drawnWith } : {}), ...(f.differs ? { differs: f.differs } : {}) });
   }
 }
