@@ -5,6 +5,9 @@ import SuggestExamCard from "@/app/me/SuggestExamCard";
 import ExamGuessCard from "@/app/me/ExamGuessCard";
 import TabStrip, { type Tab } from "@/components/TabStrip";
 import FocusChips from "./FocusChips";
+import ExamPickChips from "./ExamPickChips";
+import { examPicks } from "@/lib/me/examPicks";
+import { EXAM_REGISTRY, getExamBySlug } from "@/lib/exam/examContext";
 import type { MeHeaderData } from "@/lib/me/header";
 import type { ExamLink } from "@/lib/exam/examLinks";
 
@@ -34,6 +37,9 @@ export const ME_TABS: readonly Tab<MeTab>[] = [
  * "Studying for X?" card while the welcome-screen test runs; lib/profile/
  * examGuess), or a line asking them to choose.
  *
+ * `examPage` is set by the pages that draw one exam at a time (Map, Progress):
+ * the row is then their exam picker, with no "All" (lib/me/examPicks).
+ *
  * `readOnly` is the staff view of a student's /me: no control that saves, and
  * no student tab strip (the staff page has its own tabs). `active` absent: no
  * tab strip.
@@ -42,10 +48,18 @@ export default function MeHeader({
   data,
   active,
   readOnly,
+  examPage,
 }: {
   data: MeHeaderData;
   active?: MeTab;
   readOnly: boolean;
+  examPage?: {
+    path: string;
+    /** The exam on screen, by its database name. */
+    shownExam: string | null;
+    /** Exams outside the student's list that the page also has something for. */
+    extraExams?: readonly string[];
+  };
 }) {
   const { focus } = data;
   const labelOf = new Map(data.examLinks.map((l) => [l.slug, l.label]));
@@ -61,7 +75,26 @@ export default function MeHeader({
           <Greeting greeting={data.greeting} name={data.name} />
         )}
 
-        {focus.switchable ? (
+        {focus.switchable && examPage ? (
+          <section aria-label="Exam on this page" className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Exam</span>
+            <ExamPickChips
+              key={examPage.shownExam ?? ""}
+              picks={examPicks({
+                options: focus.options.flatMap((slug) => {
+                  const e = getExamBySlug(slug);
+                  return e ? [{ slug, examName: e.examName, label: labelOf.get(slug) ?? e.displayName }] : [];
+                }),
+                focus: focus.selected,
+                shownExam: examPage.shownExam,
+                extraExams: examPage.extraExams ?? [],
+                path: examPage.path,
+                labelFor: (name) => EXAM_REGISTRY.find((e) => e.examName === name)?.displayName ?? name,
+              })}
+            />
+            {!readOnly && <ChangeLink />}
+          </section>
+        ) : focus.switchable ? (
           <section aria-label="Exam in focus" className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Focus</span>
             <FocusChips

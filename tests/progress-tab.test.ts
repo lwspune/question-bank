@@ -55,14 +55,14 @@ describe("/progress: where the old Progress address opens", () => {
 
 describe("mapExamFor: the map follows the exam focus", () => {
   it("a link that names an exam wins, with the exam row", () => {
-    expect(mapExamFor({ laneExams: ["NDA", "CDS"], focusExamName: "CDS", urlExam: "NDA" })).toEqual({ exam: "NDA", showExamRow: true });
+    expect(mapExamFor({ mapExams: ["NDA", "CDS"], focusExamName: "CDS", urlExam: "NDA" })).toEqual({ exam: "NDA", showExamRow: true });
   });
   it("the focus exam opens, and the header's chips stand in for the exam row", () => {
-    expect(mapExamFor({ laneExams: ["NDA", "CDS"], focusExamName: "CDS", urlExam: undefined })).toEqual({ exam: "CDS", showExamRow: false });
+    expect(mapExamFor({ mapExams: ["NDA", "CDS"], focusExamName: "CDS", urlExam: undefined })).toEqual({ exam: "CDS", showExamRow: false });
   });
-  it("no focus, or a focus with nothing answered: the map's own default, with the row", () => {
-    expect(mapExamFor({ laneExams: ["NDA"], focusExamName: null, urlExam: undefined })).toEqual({ exam: undefined, showExamRow: true });
-    expect(mapExamFor({ laneExams: ["NDA"], focusExamName: "CDS", urlExam: undefined })).toEqual({ exam: undefined, showExamRow: true });
+  it("no focus, or a focus the map has nothing for: the map's own default, with the row", () => {
+    expect(mapExamFor({ mapExams: ["NDA"], focusExamName: null, urlExam: undefined })).toEqual({ exam: undefined, showExamRow: true });
+    expect(mapExamFor({ mapExams: ["NDA"], focusExamName: "CDS", urlExam: undefined })).toEqual({ exam: undefined, showExamRow: true });
   });
 });
 

@@ -91,14 +91,26 @@ export function parseFocusChoice(raw: unknown, targets: readonly string[]): Focu
 /**
  * How /performance follows the focus. A link that names an exam wins and keeps
  * the page's own exam row. Otherwise the focus picks the exam and the row goes
- * (the header chips do its job); a focus exam with no marked paper says so.
+ * (the header chips do its job); a focus exam with no marked paper says so,
+ * whether the focus or a tap on its chip (`?exam=`) asked for it.
  */
 export function performanceFocus(input: {
   /** Exams (by database name) the student has a marked paper in. */
   satExams: readonly string[];
   filterExamName: string | null;
   urlExam: string | undefined;
+  /** The chips' exams (2+ of them), by database name. */
+  focusExams?: readonly string[];
 }): { exam: string | undefined; showExamRow: boolean; noPaperFor: string | null } {
+  const { urlExam } = input;
+  if (
+    urlExam &&
+    input.satExams.length > 0 &&
+    !input.satExams.includes(urlExam) &&
+    input.focusExams?.includes(urlExam)
+  ) {
+    return { exam: undefined, showExamRow: false, noPaperFor: urlExam };
+  }
   // No marked paper in any exam: the page's own empty state (the starter card)
   // says it better than "none in this exam".
   if (input.urlExam || !input.filterExamName || input.satExams.length === 0) {

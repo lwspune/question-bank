@@ -28,7 +28,8 @@ export default function LanguageSwitch({
   onChange: (lang: QuestionLang) => void;
   alt?: AltLang;
   className?: string;
-  size?: "sm" | "md";
+  /** "row": full height but narrow on a phone, to share a line with other text. */
+  size?: "sm" | "md" | "row";
 }) {
   return (
     <div
@@ -36,7 +37,7 @@ export default function LanguageSwitch({
       aria-label={`Question language / ${langHeading(alt)}`}
       className={cn("inline-flex items-center gap-1 font-sans", className)}
     >
-      <Languages className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+      <Languages className={cn("h-3.5 w-3.5 text-muted-foreground", size === "row" && "max-sm:hidden")} aria-hidden />
       <div className="inline-flex rounded-md border bg-background p-0.5">
         {switchLangs(alt).map((lang) => (
           <button
@@ -48,7 +49,7 @@ export default function LanguageSwitch({
             onClick={() => onChange(lang)}
             className={cn(
               "rounded px-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
-              size === "sm" ? "h-7 text-xs" : "h-9 text-sm",
+              size === "sm" ? "h-7 text-xs" : size === "md" ? "h-9 text-sm" : "h-9 text-xs sm:text-sm",
               isLangChecked(lang, value, alt) ? "bg-brand text-brand-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground"
             )}
           >

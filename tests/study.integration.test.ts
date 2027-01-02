@@ -289,6 +289,9 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
     await answer(q.plain, false);
     expect(await homeStudy(admin, userId, due, null, new Date())).toMatchObject({ kind: "offer", chapterId, waiting: 3 });
     expect(await homeStudy(admin, userId, due.slice(0, 2), null, new Date())).toBeNull();
+    // The chapter has quick checks, but none is behind these mistakes: /study has no lesson, so Home offers none.
+    const noSteps = due.map((d) => ({ ...d, questionId: randomUUID() }));
+    expect(await homeStudy(admin, userId, noSteps, null, new Date())).toBeNull();
   });
 
   describe("the page", () => {
@@ -371,6 +374,19 @@ describe.skipIf(!HAS_ENV)("Study with V (0401)", () => {
       expect(html).toContain("Study question plain");
       await answer(q.plain, true);
       await expect(page({ recall: "1" })).rejects.toThrow("REDIRECT /study");
+    });
+
+    it("with no lesson to give, sends the student somewhere they can go", { timeout: 60_000 }, async () => {
+      await admin.from("user_activity").delete().eq("user_id", userId);
+      const saved = await admin.from("student_profiles").upsert({ user_id: userId, target_exams: ["mh-hsc-12"] }, { onConflict: "user_id" });
+      expect(saved.error).toBeNull();
+      const covered = await page();
+      expect(covered).toContain('href="/questions/mh-hsc-12"');
+      expect(covered).not.toContain('href="/review"');
+      await admin.from("student_profiles").update({ target_exams: ["mp-12"] }).eq("user_id", userId);
+      expect(await page()).toContain("I do not have lessons for");
+      const { data } = await admin.from("user_activity").select("metadata").eq("user_id", userId).eq("metadata->>action", "none");
+      expect(data).toEqual([{ metadata: expect.objectContaining({ why: "no_mistakes" }) }]);
     });
   });
 });
