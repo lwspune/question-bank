@@ -1,0 +1,52 @@
+import { start, save, line, text, poly, curve, path, dot, BLUE } from "./kit.mjs";
+// a hooked Greek nu, so that it cannot be read as the letter v (x, y = middle)
+const nu = (x, y, z) => path(`M${x - z * 0.34} ${y - z * 0.22}Q${x - z * 0.2} ${y - z * 0.4} ${x - z * 0.1} ${y - z * 0.3}L${x - z * 0.06} ${y + z * 0.33}C${x + z * 0.16} ${y + z * 0.18} ${x + z * 0.36} ${y - z * 0.06} ${x + z * 0.26} ${y - z * 0.34}`, { w: z * 0.085 });
+const nuSub = (j, x, y, z) => nu(x - z * 0.18, y, z * 0.9) + text(String(j), x + z * 0.32, y + z * 0.3, { s: z * 0.72 });
+const inImage = (k, s) => `<g transform="scale(${1 / k}) translate(-44 -24)">${s}</g>`;
+const kA = 1.818, kB = 1300 / 1086;
+const frequencies = () => {
+  const o = { s: 25 * kA }, a = { arrow: "end", h: 24 };
+  let s = line(44, 564, 1327, 564) + line(629, 24, 629, 564);
+  for (const x of [165, 316, 481]) s += line(x, 552, x, 576);
+  const c = { c: BLUE, w: 5.5 };
+  s += curve([[165, 564], [240, 534], [315, 490], [400, 430], [480, 360], [552, 307], [629, 272], [700, 251], [770, 238], [880, 229], [990, 226], [1092, 229]], c);
+  s += curve([[316, 564], [385, 536], [450, 498], [520, 440], [568, 385], [603, 330], [629, 292], [665, 264], [699, 249]], c);
+  s += curve([[481, 564], [530, 540], [570, 505], [602, 455], [628, 398], [645, 340], [665, 298], [695, 265], [741, 243]], c);
+  s += line(893, 240, 893, 562, { arrow: "both", h: 24 });
+  s += text("−V_{03}", 160, 603, o) + text("−V_{02}", 316, 603, o) + text("−V_{01}", 482, 603, o) + text("0", 631, 598, o);
+  s += text("Collector plate potential", 952, 603, o) + line(1238, 600, 1305, 600, a);
+  s += text("Retarding potential", 400, 672, o) + line(165, 668, 52, 668, a);
+  s += text("Photoelectric", 472, 178, o) + text("current", 463, 222, o) + line(584, 150, 586, 50, a);
+  const z = o.s;
+  s += nuSub(3, 178, 328, z) + text(">", 229, 328, o) + nuSub(2, 272, 328, z) + text(">", 323, 328, o) + nuSub(1, 366, 328, z);
+  s += nuSub(3, 333, 434, z) + nuSub(2, 455, 455, z) + nuSub(1, 557, 466, z);
+  s += text("Saturation current", 910, 381, { ...o, a: "start" });
+  return inImage(kA, s);
+};
+const intensities = () => {
+  const o = { s: 25 * kB }, a = { arrow: "end", h: 17 }, c = { c: BLUE, w: 3.8 };
+  let s = line(60, 615, 890, 615) + line(480, 40, 480, 615);
+  s += curve([[313, 615], [350, 590], [385, 549], [404, 495], [413, 430], [427, 385], [452, 350], [480, 328], [530, 309], [600, 298], [660, 294], [760, 292], [833, 293]], c);
+  s += curve([[313, 615], [360, 595], [400, 564], [425, 525], [437, 478], [447, 428], [465, 397], [495, 374], [540, 357], [610, 345], [700, 341], [840, 342]], c);
+  s += curve([[313, 615], [370, 598], [410, 576], [436, 547], [453, 504], [470, 462], [488, 438], [522, 417], [582, 399], [660, 390], [750, 387], [840, 388]], c);
+  s += dot(313, 615, { r: 5 }) + line(276, 550, 309, 608, a) + text("Stopping potential", 231, 534, o);
+  s += text("*I*_3 > *I*_2 > *I*_1", 732, 262, o) + text("*I*_3", 857, 301, o) + text("*I*_2", 860, 346, o) + text("*I*_1", 860, 392, o);
+  s += text("Photocurrent", 444, 216, { ...o, r: -90 }) + line(444, 103, 445, 40, a);
+  s += text("−*V*_0", 298, 639, o) + text("0", 481, 636, o);
+  s += text("Retarding potential", 306, 675, o) + line(143, 674, 53, 674, a);
+  s += text("Collector plate", 567, 676, { ...o, a: "start" }) + text("potential", 567, 713, { ...o, a: "start" }) + line(814, 678, 876, 678, a);
+  return inImage(kB, s);
+};
+const linear = () => {
+  const o = { s: 25 * kB }, a = { arrow: "end", h: 17 };
+  let s = line(244, 785, 244, 1258) + line(244, 1258, 746, 1258) + line(244, 1257, 660, 894, { c: BLUE, w: 3.8 });
+  s += text("Photoelectric current", 209, 1080, { ...o, r: -90 }) + line(208, 906, 208, 803, a);
+  s += text("Intensity of light", 484, 1292, o) + line(616, 1291, 731, 1291, a);
+  return inImage(kB, s);
+};
+start("b2135", 724, 1016, { fs: 21, sw: 1.8 });
+await save(`<g transform="translate(8.5 0)">${frequencies()}</g><g transform="translate(8 416)">${intensities()}</g>`);
+start("b2136", 707, 1086, { fs: 21, sw: 2.2 });
+await save(intensities() + linear());
+start("b2137", 715, 374, { fs: 21, sw: 3.2 });
+await save(frequencies());

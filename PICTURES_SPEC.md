@@ -47,8 +47,27 @@ apparatus, biology parts.
    `pair.py`). Five solutions corrected on the way (`data/overrides.json`, and the lanes' own files).
    RE-ATTACHING A TEXTBOOK CHAPTER'S FIGURES (ncert, stateboard, mh-sb-9, mh-sb-11,
    mh-ssc-10-text) BRINGS THE COPIED PICTURES BACK: run the books batches again after it.
-3. NEXT. Official exam papers, board papers included. Reasoning puzzles last, and only where the crop is poor: one
-   wrong line changes the answer.
+3. STARTED 2027-01-02. Sorted first: 14,681 pictures (14,089 different). In this order:
+   a. Textbook art shown with our solutions (CBSE 10 and 12, HSC, SSC: 294) and coaching pictures
+      (NEET practice, LWS mocks): 657 pictures in 21 slices, `drawn/papers/` (BRIEF.md, kit over
+      `../books/kit.mjs`, numbers from 2000). 25 uses repeat a picture already redrawn: reuse it.
+   LIVE 2027-01-02 (batch 3, `manifest/papers-1..4.json`, built by `build_papers_manifest.py`): 513 new
+   drawings on 737 questions. A run that stops part-way can be run again: `resume.ts` reuses what it uploaded.
+   Our pale fills trip the watermark gate: look at the flagged ones, then `--watermark-checked`.
+   144 NEET pictures (GPCC NKL books) in part a were ours already: `drawn/papers/data/already-ours.json`.
+4. THEN EVERY PICTURE THAT IS NOT OURS, EXAM BY EXAM, over time (owner, 2027-01-02, replaces the old
+   order b-d): "redraw all which we haven't drawn, once for all", "exam wise and over the gradual period".
+   - One exam is one batch: count, settle what is already ours, draw, sheet, owner's yes, live, merge.
+   - First inside an exam: pictures with a stamp, serial number or grey scan. Exams with those go first
+     (UP, MP, Rajasthan and Bihar boards, BPSC AEDO), then NEET, CBSE 10 and 12, HSC and SSC, MHT-CET,
+     JEE, the other entrance exams, and the SSC reasoning puzzles last (one wrong line changes an answer).
+   - Settle as `ours` before drawing: MHT-CET 2026 (PCM). Never send our own drawing to be redrawn.
+   - Cannot reach zero by drawing: photographs, India's outline and pictures tagged complicated. They are
+     kept and listed per exam.
+   - Open the printed page whenever a crop lost a part: in part a it had lost whole graphs.
+   Not ours after batch 3: 14,102. Before it: 14,819 (JEE Mains 3,014; SSC CGL 2,942 with Tier II;
+   CBSE 10 1,014; CBSE 12 816; MHT-CET 737; UCEED 694; SSC CPO 614; NEET 564; NEST 452; SSC CHSL 404;
+   SSC 10 308; the other 60 or so exams under 250 each).
 
 Every batch is checked pair by pair on a before/after sheet (`scripts/pictures/sheet.py`):
 green = matches the print, amber = differs, with the difference written beside it. The note

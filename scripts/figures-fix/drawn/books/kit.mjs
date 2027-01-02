@@ -7,7 +7,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const HERE = dirname(fileURLToPath(import.meta.url));
+// KIT_OUT = the folder the drawings go to (default: this one)
+const HERE = process.env.KIT_OUT ?? dirname(fileURLToPath(import.meta.url));
 export const INK = "#1f2937", BLUE = "#1d4ed8", RED = "#b91c1c", GREEN = "#15803d", PURPLE = "#7e22ce", ORANGE = "#c2410c", GREY = "#6b7280";
 /** Pale fills */
 export const F = { blue: "#dbeafe", sky: "#bae6fd", grey: "#e5e7eb", dark: "#9ca3af", red: "#fecaca", pink: "#fbcfe8", green: "#bbf7d0", yellow: "#fef08a", orange: "#fed7aa", purple: "#e9d5ff", white: "#ffffff" };
