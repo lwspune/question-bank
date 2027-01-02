@@ -19,11 +19,29 @@ NOT APPLIED YET: wait for the owner's yes.
 | e69bd493 | Cell WS2 Q18 | A | **D** + notice | Onion stores sugar, not starch. Amyloplast is the only starch store offered, though it is a plastid, not a cell |
 | 53b2c3b3 | Matter WS1 Q36 | B | **C** | In b the bulb only touches the surface; in c it is inside the ice and clear of the bottom |
 | 46c6dfba | Metals WS2 Q29 | A | **C** | Gas bubbles up and pushes the water down: downward displacement of water |
+| 0ec15b1a | Atom WS1 Q6 | D | **A** (ii, iv) | Atom 2 has 4 in its first shell (limit 2); atom 4 has 9 in its second (limit 8) |
+| d49ed84c | Gravitation WS2 Q9 | B (D) | **D (C)** | Only can C is filled to its spout |
+| 713587c4 | Gravitation WS2 Q11 | A | **C** | Water rises from 5 to 9 ml, so 4 cm3; 8/4 = 2 g/cm3 |
+| d7487e0a | Light WS2 Q16 | A | **D** | A distant object's image is real and inverted: the arrow points down |
+| 356c3542 | Light WS3 Q23 | D | **C** | The pins are upright, so when the feet line up the heads do too |
+| 64403c16 | Light WS3 Q25 | A | **C** | The marked angles are with the surface, not the normal: outside ones equal, inside one larger |
+| ea927c90 | Light WS3 Q26 | D | **C** | Sharp image and a level scale. The sheet prints c) D, d) C; ours are in order |
+| d927aee4 | Light WS3 Q41 | C (III) | **B (IV)** | III passes through C and comes straight back: right. IV is parallel but misses F |
+| eb36cc73 | Motion WS1 Q20 | D | **C** | Interval 2 is at the flat bottom of the curve, so v1 > v2. The sheet prints these two the other way round |
+| 6381f131 | Magnetic WS2 Q21 | B | **A** | The near sides and arrows make the loops clockwise from above: current goes down, A to B |
 
 Answer right, something else wrong:
+- 89c1b409 Electricity WS1 Q33: C stands, but each switch sits ACROSS its resistor. S1, S3, S5 closed short the whole lower branch. Solution wrong.
+- 707dfed8 Gravitation WS2 Q10: D stands. All three cans stand alike; C collects in a plain beaker, which cannot measure volume. Solution wrong.
+- 91339aaa Gravitation WS2 Q16: A stands as the only possible reading; the print is smudged.
+- 473690ad Atom WS2 Q39: D stands. P shows 6 electrons in its N shell (2+8+8+6 = 24), not 7 as our text says.
 - efdeed7e Acids WS3 Q15: C (red) stands. The live picture is Q14's; the worksheet's own says dilute hydrochloric acid. Redrawn from it.
 - 916243ae Tissues WS2 Q72: A stands. At full size sketch A has thick double walls with pits: sclerenchyma. (First read as wrong from a small crop.)
 - 8914c333 Matter WS2 Q7: D (III) stands, directly under the fan.
 
 Also to fix with them: the bracketed picture descriptions in these questions, which are ours
 and not the worksheet's; remove them now that the picture shows everything.
+
+Option order (checked for all 2,946 rows): about 111 lists are ordered differently from their
+worksheet. Harmless: our answers were worked from our own copy, so the letter still names the
+right text. Not reordered.
