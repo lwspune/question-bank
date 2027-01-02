@@ -58,6 +58,7 @@ KINDS (each spec is {"kind": ..., ...}):
              field lines COMPUTED (Coulomb 1/r^2; a current loop's diametral section by Biot-Savart,
              current > 0 anticlockwise seen from above); equipotentials dashed at the V values given
   curve3d    {x, y, z: "expr in t", t: [a, b], arrows: [{from, to, label}], view: [elev, azim], aspect}
+  reaction   organic structures and curved-arrow mechanisms, each molecule checked against its SMILES: see chem.py
   stack      {panels: [spec, ...], captions: ["(i) ...", ...]}   panels one above another, any kind
              but stack; for two graphs with different axes or two separate circuits
 """
@@ -72,6 +73,8 @@ import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+
+import chem  # noqa: E402  (organic structures and mechanisms)
 
 INK = "#111111"
 RAY = "#1d4ed8"
@@ -1113,7 +1116,7 @@ def draw_bookmap(s, out):
     finish(fig, out)
 
 
-KINDS = {"bookmap": draw_bookmap, "map": draw_map, "complex": draw_complex, "field": draw_field, "curve3d": draw_curve3d, "stack": draw_stack, "plot": draw_plot, "histogram": draw_histogram, "bar": draw_bar, "pie": draw_pie, "geometry": draw_geometry, "ray": draw_ray, "circuit": draw_circuit, "structure": draw_structure}
+KINDS = {"bookmap": draw_bookmap, "map": draw_map, "complex": draw_complex, "field": draw_field, "curve3d": draw_curve3d, "stack": draw_stack, "plot": draw_plot, "histogram": draw_histogram, "bar": draw_bar, "pie": draw_pie, "geometry": draw_geometry, "ray": draw_ray, "circuit": draw_circuit, "structure": draw_structure, "reaction": chem.draw_reaction}
 
 
 def draw(spec, out):
@@ -1292,6 +1295,8 @@ def selftest():
     # Structure grids stay two to a row at most, so names stay legible on a phone.
     assert structure_per_row(8, 4) == 2 and structure_per_row(8, None) == 2, "8 molecules: two per row"
     assert structure_per_row(1, None) == 1 and structure_per_row(3, 1) == 1, "one molecule, or one asked: one per row"
+    with tempfile.TemporaryDirectory() as tmp:
+        chem.selftest(tmp)
     print("selftest ok")
 
 
