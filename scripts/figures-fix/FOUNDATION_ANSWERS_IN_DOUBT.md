@@ -58,8 +58,65 @@ right in all but the ones listed here.
 Left alone: 02f61ecb Force WS2 Q15. Newton's first law and Galileo's law of inertia say the same
 thing in statements B and D, so options B and D can both be defended. Stored B kept.
 
-Not checked: the printed options of every text question against our copy. f0e43cd5 shows that a
-copying slip is possible.
+## The printed options and stems of every question (done 2027-01-02, LIVE)
+
+All 2,946 Foundation questions were compared with their worksheets. 233 were changed: 276 options,
+36 stems, 74 solutions and 39 answers (27 on public questions). Most were copying slips in a wrong
+option, often two options that said the same thing. Every changed answer was read on the page itself.
+Data and reasons: foundation_options.py; old values: backup/foundation-options-1 and -2.
+
+| Question | Worksheet | Shown | Was | Now |
+|---|---|---|---|---|
+| b2b98368 | Acids Bases and Salts WS1 Q10 | private | C | **B** |
+| 76f86ce7 | Sound WS2 Q39 | private | C | **B** |
+| 7ed66c7e | Work and Energy WS2 Q32 | private | C | **B** |
+| d353d86b | Heredity and Evolution WS1 Q50 | private | C | **B** |
+| 949d7ed7 | Atoms and Molecules WS1 Q41 | public | A | **D** |
+| 83569687 | The Fundamental Unit of Life WS2 Q12 | public | D | **A** |
+| 4b5d2eda | The Fundamental Unit of Life WS2 Q44 | private | D | **B** |
+| d26b621e | Atoms and Molecules WS1 Q54 | public | A | **C** |
+| e8952590 | Is Matter Around Us Pure WS1 Q67 | private | A | **C** |
+| 6029776a | Is Matter Around Us Pure WS1 Q68 | public | A | **D** |
+| 36fe737b | Matter in Our Surroundings WS1 Q3 | public | B | **A** |
+| 3b6f9dc2 | Work and Energy WS1 Q53 | private | A | **C** |
+| f709462c | Sound WS1 Q45 | private | C | **B** |
+| a7254098 | Motion WS1 Q40 | public | A | **B** |
+| 7ef8ae40 | Magnetic Effects of Electric Current WS2 Q52 | private | A | **C** |
+| 8ad23764 | Structure of the Atom WS2 Q13 | public | B | **D** |
+| e610fe37 | Light Reflection and Refraction WS3 Q22 | private | C | **D** |
+| 0a0ab72e | Light Reflection and Refraction WS3 Q62 | private | A | **B** |
+| e96ef0fa | Magnetic Effects of Electric Current WS2 Q48 | public | C | **A** |
+| 04b339ea | How Do Organisms Reproduce WS1 Q63 | public | D | **B** |
+| 804c41e4 | Matter in Our Surroundings WS1 Q13 | private | B | **A** |
+| 76ac9edf | Life Processes WS2 Q2 | public | C | **D** |
+| 49cc6aa4 | Life Processes WS2 Q12 | public | C | **A** |
+| 285ece23 | Acids Bases and Salts WS1 Q58 | public | A | **C** |
+| d7721043 | Acids Bases and Salts WS2 Q57 | public | A | **B** |
+| c6214384 | Chemical Reactions and Equations WS1 Q23 | public | A | **D** |
+| f41e04c1 | Metals and Non metals WS1 Q3 | public | C | **D** |
+| 71cbaae7 | Gravitation WS1 Q18 | public | A | **C** |
+| fc4c854f | Light Reflection and Refraction WS2 Q37 | public | A | **B** |
+| 39758536 | Light Reflection and Refraction WS2 Q42 | public | A | **C** |
+| 91137eba | Sound WS1 Q66 | public | B | **A** |
+| 9a895b6c | Light Reflection and Refraction WS1 Q20 | public | C | **A** |
+| fba65bd2 | Electricity WS1 Q6 | public | A | **D** |
+| aea5da7f | Metals and Non metals WS2 Q45 | public | A | **B** |
+| 748574ad | Light Reflection and Refraction WS2 Q63 | public | A | **D** |
+| dc080027 | Gravitation WS1 Q40 | public | D | **B** |
+| 83b05c75 | Is Matter Around Us Pure WS1 Q52 | public | C | **D** |
+| d3d5f640 | Motion WS1 Q29 | public | B | **D** |
+| 9a4a1d17 | Magnetic Effects of Electric Current WS2 Q27 | public | C | **B** |
+
+Sound WS1 Q62 (596a9d37): the worksheet file itself lost option (a), so it now reads "None of these".
+
+Ready to publish, still PRIVATE (owner's call), each now has a right answer and a solution: b2b98368
+76f86ce7 7ed66c7e d353d86b a613b030 4b5d2eda e8952590 cc96e64c 3b6f9dc2 f709462c 7ef8ae40 d703241b
+2fccf8f4 e610fe37 0a0ab72e c0d6b7e0 804c41e4 58634322 edf157bd.
+
+The worksheet itself is wrong, keep PRIVATE: db1ce6b0 and e04a5824 (no option is right), 4f303d24
+(a salivary gland is not ductless), 6ce724d8 (right value 4.2 x 10^-3 T is not offered), cbc8d8fc
+(two options fit), b26c8fe2 (several options fit), 83414b77 (supersonic speed is not a waveform).
 
 Corrections live in foundation_answers.py; build_foundation_manifest.py turns them and the redraw
 verdicts into the three foundation-*.json batches.
+The option and stem check has its own file, foundation_options.py, which writes foundation-options-*.json.
