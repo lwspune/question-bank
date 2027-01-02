@@ -50,7 +50,12 @@ describe("the chapter page wires the switch", () => {
     expect(page).toContain("<QuestionLangDefaultProvider");
   });
 
-  it("renders the shared switch above the questions", () => {
-    expect(questions).toContain("<QuestionLangSwitch");
+  // Owner, 2027-01-02: beside "About this chapter", not in a row of its own.
+  it("renders the switch once, on the About this chapter line, with the exam's default", () => {
+    expect(questions).not.toContain("QuestionLangSwitch");
+    expect(page.match(/<QuestionLangSwitch\b/g)).toHaveLength(1);
+    const at = page.indexOf("<QuestionLangSwitch");
+    expect(at).toBeLessThan(page.indexOf('summary="About this chapter"'));
+    expect(page.indexOf("<QuestionLangDefaultProvider")).toBeLessThan(at);
   });
 });

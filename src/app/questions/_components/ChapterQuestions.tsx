@@ -12,7 +12,6 @@ import { yearsBetween } from "@/lib/pyqs/yearChoices";
 import { topicsHeading } from "@/lib/pyqs/topics";
 import { PYQS_CONTINUE_EVENT } from "@/lib/pyqs/continueTap";
 import type { AltLang } from "@/lib/i18n/bilingual";
-import { QuestionLangSwitch } from "@/components/i18n/BilingualText";
 import ChapterTopics, { type ChapterTopic } from "./ChapterTopics";
 import ChapterDownload from "./ChapterDownload";
 
@@ -52,7 +51,6 @@ export default function ChapterQuestions({
   subjectId,
   maxYear,
   altLang,
-  langSwitch,
   taught,
   countHeading = false,
   actions,
@@ -60,8 +58,6 @@ export default function ChapterQuestions({
 }: View & {
   /** The chapter's own links (notes, chapter test) at the start of the top row; server-rendered. */
   actions?: React.ReactNode;
-  /** The language switch's second language, where a question here is translated (lib/pyqs/langSwitch). */
-  langSwitch: AltLang | null;
   /** All years · Last 5 years · Last 3 years (those that differ from All). */
   ranges: YearChoice[];
   /** One choice per year, newest first, shown after a tap on More. */
@@ -171,7 +167,6 @@ export default function ChapterQuestions({
         />
       </div>
       {allHeading && <h2 className="mb-3 mt-5 text-section">{allHeading}</h2>}
-      {langSwitch && <QuestionLangSwitch alt={langSwitch} size="md" className="mb-3" />}
       {ranges.length > 0 && (
         <div className={allHeading ? undefined : "mt-4"}>
           <div
