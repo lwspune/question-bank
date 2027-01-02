@@ -34,7 +34,7 @@ describe.skipIf(!HAS_ENV)("question_pictures (migration 0411)", () => {
     if (ch.error) throw new Error(ch.error.message);
     const exam = (ch.data.subjects as unknown as { exam_id: string }).exam_id;
     // created_by is required: borrow the seed bank's author.
-    const author = await db.from("questions").select("created_by").limit(1).single();
+    const author = await db.from("questions").select("created_by").order("created_at", { ascending: true }).limit(1).single();
     if (author.error) throw new Error(author.error.message);
     const q = await db.from("questions").insert({
       created_by: author.data.created_by,

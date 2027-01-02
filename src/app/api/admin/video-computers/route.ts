@@ -10,6 +10,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { HttpError, requireSuperadmin } from "@/lib/auth";
 import { VideoError } from "@/lib/learn/videoServer";
+import { boundedArray } from "@/lib/validation/boundedArray";
 import { isHash } from "@/lib/videoComputers/pair";
 import { approve, createLinks, pause, pauseAll, readState, removeComputer, renewLink, retryLesson, switchOff } from "@/lib/videoComputers/server";
 
@@ -17,7 +18,7 @@ const id = z.uuid();
 const name = z.string().trim().min(1).max(40);
 const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("approve"), code: z.string().refine(isHash), name }),
-  z.object({ action: z.literal("links"), names: z.array(name).min(1).max(40) }),
+  z.object({ action: z.literal("links"), names: boundedArray(name, 40).min(1) }),
   z.object({ action: z.literal("renew"), id }),
   z.object({ action: z.literal("pause"), id, on: z.boolean() }),
   z.object({ action: z.literal("pauseAll"), on: z.boolean() }),
