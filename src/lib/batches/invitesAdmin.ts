@@ -561,6 +561,49 @@ export async function readJoinTarget(rawCode: string): Promise<JoinTarget | null
   return { batchName: data.name, orgName: data.org?.name ?? "An institute", open: data.join_open && !data.archived };
 }
 
+export type AppClass = JoinTarget & { code: string; enrolled: boolean };
+
+/**
+ * The class an institute's Android app offers (lib/institute/appStart), or null
+ * when it is gone or has no code. `enrolled` is true for a student in ANY class
+ * of that institute: one a teacher moved to their real batch is not asked again.
+ */
+export async function readAppClass(batchId: string, userId: string | null): Promise<AppClass | null> {
+  const admin = createSupabaseAdminClient();
+  const { data, error } = await admin
+    .from("batches")
+    .select("name, archived, join_open, join_code, org_id, org:organizations(name)")
+    .eq("id", batchId)
+    .maybeSingle<{
+      name: string;
+      archived: boolean;
+      join_open: boolean;
+      join_code: string | null;
+      org_id: string;
+      org: { name: string } | null;
+    }>();
+  if (error) throw new Error(`readAppClass: ${error.message}`);
+  if (!data?.join_code) return null;
+
+  let enrolled = false;
+  if (userId) {
+    const { count, error: readError } = await admin
+      .from("batch_enrollments")
+      .select("batch_id, batches!inner(org_id)", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .eq("batches.org_id", data.org_id);
+    if (readError) throw new Error(`readAppClass enrolled: ${readError.message}`);
+    enrolled = (count ?? 0) > 0;
+  }
+  return {
+    batchName: data.name,
+    orgName: data.org?.name ?? "An institute",
+    open: data.join_open && !data.archived,
+    code: data.join_code,
+    enrolled,
+  };
+}
+
 /**
  * A student joins by typing the code.
  *

@@ -14,6 +14,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { appStartPath } from "../../src/lib/institute/appStart";
 import { type AppsFile, buildAssetLinks, findApp, validateApps } from "./lib";
 
 const HERE = join(process.cwd(), "scripts", "institute-app");
@@ -58,7 +59,7 @@ async function generateProject(app: ReturnType<typeof findApp>, art: string, pro
     const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
     const twa = await TwaManifest.fromWebManifest("https://www.pyqvault.com/manifest.webmanifest");
     Object.assign(twa, {
-      packageId: app.packageId, name: app.name, launcherName: app.name,
+      packageId: app.packageId, name: app.name, launcherName: app.name, startUrl: appStartPath(app.slug),
       appVersionCode: app.versionCode, appVersionName: `1.0.${app.versionCode}`, enableNotifications: true,
       iconUrl: `${base}/icon.png`, maskableIconUrl: `${base}/icon.png`, monochromeIconUrl: `${base}/notify.png`,
     });
@@ -121,6 +122,8 @@ async function main() {
     const badging = run(join(TOOLS, "aapt2.exe"), ["dump", "badging", signed]);
     if (!certs.includes(list.fingerprint.replaceAll(":", "").toLowerCase())) throw new Error("signed with a key that is not the one in apps.json");
     if (!badging.includes(`package: name='${app.packageId}' versionCode='${app.versionCode}'`)) throw new Error("wrong package id or version in the APK");
+    const strings = run(join(TOOLS, "aapt2.exe"), ["dump", "resources", signed]);
+    if (!strings.includes(`"https://www.pyqvault.com${appStartPath(app.slug)}"`)) throw new Error("the APK opens on the wrong page");
     if (!badging.includes(`application-label:'${app.name}'`)) throw new Error("wrong name in the APK");
 
     const out = join(homedir(), "Downloads", `${app.name}.apk`);

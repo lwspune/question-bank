@@ -7,6 +7,7 @@ import { getSessionUser } from "@/lib/auth";
 import { readJoinTarget } from "@/lib/batches/invitesAdmin";
 import { joinPath } from "@/lib/batches/joinLink";
 import { normalizeJoinCode } from "@/lib/batches/joinCode";
+import JoinTerms from "@/components/batches/JoinTerms";
 import JoinClass from "./JoinClass";
 
 /**
@@ -35,13 +36,7 @@ export default async function JoinPage(props: { params: Promise<{ code: string }
           <p className="mt-1 text-sm text-muted-foreground">{target.orgName}</p>
           {target.open ? (
             <>
-              <p className="mt-4 text-sm">
-                Your teacher sets homework here and you get your marks as soon as you hand it in. It&apos;s free.
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Teachers at {target.orgName} will see your homework, mock test results and progress. You can leave at any
-                time from your account page.
-              </p>
+              <JoinTerms orgName={target.orgName} />
               <div className="mt-6">
                 {user ? (
                   <JoinClass code={code} />

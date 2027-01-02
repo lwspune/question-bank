@@ -15,6 +15,7 @@ import {
   rotateJoinCode,
   setJoinOpen,
   joinByCode,
+  readAppClass,
   loadRoster,
 } from "@/lib/batches/invitesAdmin";
 import { formatJoinCode } from "@/lib/batches/joinCode";
@@ -163,6 +164,24 @@ describe.skipIf(!HAS_ENV)("join by code (migration 0085)", () => {
     expect(roster.students.map((s) => s.userId)).toContain(samId);
 
     await admin.auth.admin.deleteUser(otherId);
+  });
+
+  it("an institute's app reads its class by id, and knows a student already in the institute", async () => {
+    const before = await readAppClass(batchId, samId);
+    expect(before).toMatchObject({ batchName: `Morning ${RUN_ID}`, orgName: ORG_NAME, open: true, enrolled: true });
+    expect((await joinByCode({ userId: samId, rawCode: before!.code })).kind).toBe("already_member");
+    expect((await readAppClass(batchId, null))?.enrolled).toBe(false);
+    expect((await readAppClass(batchId, adminId))?.enrolled).toBe(false);
+
+    // Moved to another class of the SAME institute: still in it, so never asked again.
+    const { data: second } = await admin.from("batches").insert({ org_id: orgId, name: `Evening ${RUN_ID}` }).select("id").single();
+    await admin.from("batch_enrollments").insert({ batch_id: second!.id, user_id: samId });
+    await admin.from("batch_enrollments").delete().eq("batch_id", batchId).eq("user_id", samId);
+    expect((await readAppClass(batchId, samId))?.enrolled).toBe(true);
+
+    await setJoinOpen(adminClient, batchId, false);
+    expect((await readAppClass(batchId, samId))?.open).toBe(false);
+    expect(await readAppClass("00000000-0000-4000-8000-000000000000", samId)).toBeNull();
   });
 
   it("a teacher of another org cannot mint a code for this batch", async () => {

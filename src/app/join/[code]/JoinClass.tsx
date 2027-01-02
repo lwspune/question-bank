@@ -6,8 +6,8 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
-/** Join the class behind this link, then land on the homework it brings. */
-export default function JoinClass({ code }: { code: string }) {
+/** Join the class behind this link, then land on the homework it brings (an institute's app: on Home). */
+export default function JoinClass({ code, next = "/me/homework", label = "Join class" }: { code: string; next?: string; label?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
@@ -26,7 +26,7 @@ export default function JoinClass({ code }: { code: string }) {
         return;
       }
       toast.success(json.already ? `You are already in ${json.batchName}.` : `Joined ${json.batchName}.`);
-      router.push("/me/homework");
+      router.push(next);
     } catch {
       toast.error("Could not reach the server. Please try again.");
       setBusy(false);
@@ -36,7 +36,7 @@ export default function JoinClass({ code }: { code: string }) {
   return (
     <Button variant="brand" className="h-11 w-full sm:w-auto" disabled={busy} onClick={() => void join()}>
       {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-      Join class
+      {label}
     </Button>
   );
 }
