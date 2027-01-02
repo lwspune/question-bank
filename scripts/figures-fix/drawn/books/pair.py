@@ -2,7 +2,7 @@
 usage: pair.py <slice.json> <old dir> <out dir> [first [last]]   (numbers = the pictures' "i")"""
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageChops
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.environ.get("KIT_OUT") or os.path.dirname(os.path.abspath(__file__))
 S, B, O = sys.argv[1:4]
 lo = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 hi = int(sys.argv[5]) if len(sys.argv) > 5 else (lo if len(sys.argv) > 4 else 10**9)
