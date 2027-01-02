@@ -36,6 +36,10 @@ apparatus, biology parts.
 3. Official exam papers. Reasoning puzzles last, and only where the crop is poor: one
    wrong line changes the answer.
 
+Every batch is checked pair by pair on a before/after sheet (`scripts/pictures/sheet.py`):
+green = matches the print, amber = differs, with the difference written beside it. The note
+comes from the figure's `differs` in the manifest (owner, 2027-01-02).
+
 One batch: settle `origin`, draw, compare each with its original at full size, send the
 owner a before/after sheet, apply through `scripts/figures-fix/attach.ts`
 (`clearFigure` + `figure`), then set kind, complicated, drawn_with, recipe and checked_by.

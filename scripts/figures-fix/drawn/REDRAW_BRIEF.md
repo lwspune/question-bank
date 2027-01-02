@@ -17,7 +17,10 @@ agents. Keep tool output small (never print the slice whole; read it in parts).
    Read `svg-kit.mjs` and at least batch2 first. Reuse your own helper functions: many
    pictures in a slice are alike (test tubes, ray diagrams, atoms, circuits).
 2. `verdicts-N.json` in the slice's folder: an array, one entry per picture:
-   `{ "id", "slot", "name", "action": "draw" | "keep", "kind", "complicated": true|false, "note" }`
+   `{ "id", "slot", "name", "action": "draw" | "keep", "kind", "complicated": true|false, "differs", "note" }`
+   - `differs`: every way your drawing is not the same as the print (a label left out, a shape
+     redrawn to scale, a pointer moved), in one short plain sentence; `""` when it matches.
+     The owner sees it in amber on the before/after sheet. An unlisted difference is a mistake.
    - `kind`: geometry, circuit, graph, chart, flow chart, molecule, mechanics, ray,
      biology, apparatus, scene, map, photo, table, symbols.
    - `complicated`: true when the drawing needs an illustrator's hand (organs, cells,
