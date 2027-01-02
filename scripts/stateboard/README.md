@@ -137,6 +137,8 @@ PDF only arrives later, run it as a post-flip pass (it's idempotent).
    `apply-errata` is idempotent, so simply re-running it restores the missing brackets.
 
 ### 7. Figures + solution_image (gate before PUBLIC)
+
+> The textbook pictures live now are our own drawings (2027-01-02, `PICTURES_SPEC.md` batch 2). Re-attaching figures here brings the copied ones back: run `scripts/figures-fix/attach.ts` for `books-1` to `books-7` again after it.
 - **Figures the student must read** (circuits, diagrams) → `snap-crop.ts` + `attach-images.ts`
   (ink-bounding via the shared `scripts/lib/figures/snapcrop.py`; montage-verify — never trust an
   agent's self-verify of its own crop). See [[figure-snapcrop-verify]].

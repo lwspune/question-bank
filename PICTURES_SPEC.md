@@ -35,11 +35,19 @@ apparatus, biology parts.
    DONE 2027-01-02: SSC 2022 and 2020, and all of Foundation (371 pictures; 29 wrong answers
    found while redrawing, `scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md`), and all of AFCAT (276 questions,
    255 drawings, every answer stands; kit, line-by-line overlay and agent brief in
-   `scripts/figures-fix/drawn/afc/`). Batch 1 is finished. Next: batch 2.
+   `scripts/figures-fix/drawn/afc/`). Batch 1 is finished.
    Where a stored answer came from a description of the picture, solve the question again from
    the original: a manifest row's `answer` moves the key.
-2. NCERT and Balbharati crops.
-3. Official exam papers. Reasoning puzzles last, and only where the crop is poor: one
+2. NCERT and Balbharati crops (the textbook rows, not the board papers).
+   DONE 2027-01-02: 843 pictures redrawn on 978 questions, each looked at over its original.
+   Kept: 101 too complicated (tagged), 23 photos and artwork, 6 India maps (never drawn by us).
+   210 were ours already. Batches `manifest/books-1..7.json`, built by
+   `build_books_manifest.py` from `drawn/books/data/`; drawings `drawn/books/s<slice>-*.mjs`
+   (`KIT_MARGIN=1` for the final run, without it a drawing lies exactly on the print for
+   `pair.py`). Five solutions corrected on the way (`data/overrides.json`, and the lanes' own files).
+   RE-ATTACHING A TEXTBOOK CHAPTER'S FIGURES (ncert, stateboard, mh-sb-9, mh-sb-11,
+   mh-ssc-10-text) BRINGS THE COPIED PICTURES BACK: run the books batches again after it.
+3. NEXT. Official exam papers, board papers included. Reasoning puzzles last, and only where the crop is poor: one
    wrong line changes the answer.
 
 Every batch is checked pair by pair on a before/after sheet (`scripts/pictures/sheet.py`):

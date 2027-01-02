@@ -1,5 +1,7 @@
 # NCERT (CBSE Class 12) — solution-diagram authoring brief
 
+> The textbook pictures live now are our own drawings (2027-01-02, `PICTURES_SPEC.md` batch 2). Re-attaching figures here brings the copied ones back: run `scripts/figures-fix/attach.ts` for `books-1` to `books-7` again after it.
+
 You author the DATA for a chapter's model-answer diagrams. A Python renderer
 (`scripts/ncert/render_solution_diagrams.py`) turns your JSON into PNGs; you never draw
 anything yourself and you never write Python.
