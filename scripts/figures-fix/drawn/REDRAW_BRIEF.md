@@ -21,6 +21,8 @@ agents. Keep tool output small (never print the slice whole; read it in parts).
    - `differs`: every way your drawing is not the same as the print (a label left out, a shape
      redrawn to scale, a pointer moved), in one short plain sentence; `""` when it matches.
      The owner sees it in amber on the before/after sheet. An unlisted difference is a mistake.
+     Colour, tint, shading, smoother lines and a left-out dotted background are NOT differences:
+     leave them out, or the real ones are hidden.
    - `kind`: geometry, circuit, graph, chart, flow chart, molecule, mechanics, ray,
      biology, apparatus, scene, map, photo, table, symbols.
    - `complicated`: true when the drawing needs an illustrator's hand (organs, cells,
