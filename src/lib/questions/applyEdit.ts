@@ -1,6 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EditQuestionPayload } from "./edit";
-import { deleteImage } from "@/lib/storage/images";
 import { setTagsForQuestion } from "@/lib/tags/conceptTags";
 import { validateConceptTag } from "@/lib/notes/subtopicSlugRegistry";
 
@@ -227,7 +226,8 @@ export async function applyEdit(
     }
   }
 
-  // Orphan cleanup: any old image path no longer referenced gets deleted.
+  // Replaced pictures are KEPT in storage (owner, 2027-01-02): question_pictures
+  // (0411) links each new version to the one before it. They are only reported.
   const newPaths = new Set<string>();
   if (payload.imageUrl) newPaths.add(payload.imageUrl);
   for (const opt of payload.options) {
@@ -239,18 +239,6 @@ export async function applyEdit(
     if (opt.image_url) oldPaths.add(opt.image_url);
   }
   const orphans = Array.from(oldPaths).filter((p) => !newPaths.has(p));
-  await Promise.all(
-    orphans.map(async (path) => {
-      try {
-        await deleteImage(client, path);
-      } catch (err) {
-        console.warn(
-          `failed to delete orphaned image ${path}: ${err instanceof Error ? err.message : err}`
-        );
-      }
-    })
-  );
-
   return { kind: "ok", orphanedImagePaths: orphans };
 }
 

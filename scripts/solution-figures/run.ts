@@ -18,7 +18,7 @@ import { join, relative } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage, deleteImage } from "../lib/figures/upload";
+import { uploadImage } from "../lib/figures/upload";
 import { planBatch, applyEdit, type Batch } from "./plan";
 
 const LWS_ORG = "5d528776-1263-4d77-bc12-f2836fd6073f"; // the storage folder every other attach script writes to
@@ -198,17 +198,8 @@ async function main() {
   for (const e of editsToWrite) {
     await retry(`${e.id} edit`, () => client.from("questions").update({ solution: e.next }).eq("id", e.id));
   }
-  // An image --force replaced is deleted once no question points at it, so a
-  // re-crop does not leave its first version orphaned in storage.
-  for (const old of replaced) {
-    if ([...uploaded.values()].includes(old)) continue;
-    const { count, error } = await client.from("questions").select("id", { count: "exact", head: true }).or(`image_url.eq.${old},solution_image_url.eq.${old}`);
-    if (error) throw new Error(`orphan check ${old}: ${error.message}`);
-    if (count === 0) {
-      await deleteImage(client, old);
-      console.log(`  deleted replaced image ${old}`);
-    }
-  }
+  // A replaced image stays in storage, linked from the new one (question_pictures, 0411).
+  for (const old of replaced) if (![...uploaded.values()].includes(old)) console.log(`  kept replaced image ${old}`);
   console.log(`done: ${toAttach.length} attached, ${editsToWrite.length} solutions edited.`);
 }
 

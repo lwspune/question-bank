@@ -4,8 +4,8 @@
  *
  *   npx tsx scripts/solution-figures/recrop-ncert.ts            # measure every image, write the report, change nothing
  *   npx tsx scripts/solution-figures/recrop-ncert.ts --apply    # replace the ones the watermark crossed
- *   ... --only="<label part>" [--reviewed] [--keep-old]          # just the labels containing it; --reviewed also
- *       replaces a MISMATCH, or a scrap of the mark too small to count (someone has looked at new/ against live/); --keep-old leaves the old files in storage
+ *   ... --only="<label part>" [--reviewed]          # just the labels containing it; --reviewed also
+ *       replaces a MISMATCH, or a scrap of the mark too small to count (someone has looked at new/ against live/)
  *
  * Four records name a figure's page and box, and are read here as they are:
  *   - scripts/ncert/data/<chapter>.*fig.json       stem figures (questions.image_url)
@@ -21,14 +21,14 @@
  * a record that no longer reproduces the live image is reported and left alone;
  * an image the watermark never crossed is left alone, and so is one an earlier run
  * already replaced ("done"); the rest are replaced
- * (new object, row repointed, old object deleted once nothing points at it).
+ * (new object, row repointed, the old object stays in storage).
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, mkdtempSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage, deleteImage } from "../lib/figures/upload";
+import { uploadImage } from "../lib/figures/upload";
 import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import { CHAPTERS, SOURCE_ROOT, EXAM_ID_CBSE_12 } from "../ncert/config";
 import { decideRecrop } from "./recrop";
@@ -104,7 +104,6 @@ async function main() {
   const apply = process.argv.includes("--apply");
   const only = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length);
   const reviewed = process.argv.includes("--reviewed");
-  const keepOld = process.argv.includes("--keep-old");
   if (reviewed && !only) throw new Error("--reviewed needs --only: a MISMATCH is replaced only after someone has looked at it");
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -160,18 +159,16 @@ async function main() {
   console.log(`${jobs.length} records, ${live.length} live images measured: ${JSON.stringify(tally)}; ${report.length} notes in ${join(OUT, "report.txt")}`);
   if (!apply) { console.log("[dry run] look at out/recrop-ncert/new/ against live/, then --apply."); return; }
 
-  let replaced = 0, deleted = 0;
+  let replaced = 0;
   for (const r of toReplace) {
     const path = await uploadImage(db, LWS_ORG, readFileSync(r.newPng), "image/png");
     const { error } = await db.from("questions").update({ [r.job.field]: path }).in("id", r.ids).eq(r.job.field, r.value);
     if (error) throw new Error(`${r.job.label}: ${error.message}`);
     replaced += r.ids.length;
     const old = r.value.startsWith("http") ? r.value.split(PUBLIC_PREFIX)[1] : r.value;
-    const { count } = await db.from("questions").select("id", { count: "exact", head: true }).or(`image_url.eq.${r.value},solution_image_url.eq.${r.value}`);
-    if (keepOld) console.log(`kept old ${old} -> new ${path}  ${r.job.label}`);
-    else if (old && count === 0 && existsSync(r.newPng)) { await deleteImage(db, old); deleted++; }
+    console.log(`kept old ${old} -> new ${path}  ${r.job.label}`);
   }
-  console.log(`done: ${replaced} rows repointed to ${toReplace.length} new images; ${deleted} old images deleted.`);
+  console.log(`done: ${replaced} rows repointed to ${toReplace.length} new images; the old ones stay in storage.`);
 }
 
 main().catch((e) => {
