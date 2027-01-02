@@ -23,6 +23,7 @@ import { createClient } from "@supabase/supabase-js";
 import { uploadImage, MAX_SIZE_BYTES } from "../lib/figures/upload";
 import { literalNewlineFields } from "../../src/lib/upload/textGuard";
 import { cropFigures, type FigSpec } from "../lib/figures/crop";
+import { answerMove, type AnswerOption } from "./answer-move";
 import { stripFigureDescriptions, removeExactlyOnce } from "../lib/figures/strip";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -62,6 +63,9 @@ type ManifestRow = {
    *  figure). Without it an option that has a picture keeps it. The old URL
    *  goes to the backup. */
   replaceOptionFigures?: boolean;
+  /** The correct option's letter, when the stored answer was wrong. Say why in
+   *  the batch's notes. The old one goes to the backup. */
+  answer?: string;
   note?: string;
 };
 /** A region of the batch PDF, or an image embedded in a Word file (used when a
@@ -228,7 +232,7 @@ async function main() {
   const m: Manifest = JSON.parse(readFileSync(file, "utf8"));
   for (const r of m.rows) {
     // A row may change only its options: the stem already carries its figure.
-    if (!r.figure && !r.stripText && !r.stripContext && r.solution === undefined && !r.options && !r.optionText && !r.clearFigure) {
+    if (!r.figure && !r.stripText && !r.stripContext && r.solution === undefined && !r.options && !r.optionText && !r.clearFigure && !r.answer) {
       throw new Error(`row ${r.id} has no figure, strip, solution or option change`);
     }
     for (const key of [...(r.figure ? [r.figure] : []), ...Object.values(r.options ?? {})]) {
@@ -247,9 +251,9 @@ async function main() {
     .in("id", m.rows.map((r) => r.id));
   if (error) throw new Error(error.message);
   const byId = new Map((data ?? []).map((q) => [q.id as string, q]));
-  const withOptions = m.rows.filter((r) => r.options || r.optionText).map((r) => r.id);
+  const withOptions = m.rows.filter((r) => r.options || r.optionText || r.answer).map((r) => r.id);
   const { data: optRows, error: oErr } = withOptions.length
-    ? await db.from("options").select("id, question_id, label, text, image_url").in("question_id", withOptions)
+    ? await db.from("options").select("id, question_id, label, text, image_url, is_correct").in("question_id", withOptions)
     : { data: [], error: null };
   if (oErr) throw new Error(oErr.message);
   const withTr = m.rows.filter((r) => r.stripTranslation).map((r) => r.id);
@@ -282,7 +286,8 @@ async function main() {
       if (!after.trim()) throw new Error(`${r.id}: stripping would empty the translation`);
       tr = { before: t.text as string, after };
     }
-    return { r, q, text, context, opts, tr };
+    const move = r.answer ? answerMove((optRows ?? []).filter((x) => x.question_id === r.id) as AnswerOption[], r.answer) : [];
+    return { r, q, text, context, opts, tr, move };
   });
 
   // Keep the rows exactly as they were before the first --apply, so a batch can
@@ -290,10 +295,11 @@ async function main() {
   const backup = join(__dirname, "backup", `${batch}.before.json`);
   if (apply && !existsSync(backup)) {
     mkdirSync(dirname(backup), { recursive: true });
-    const before = plan.map(({ q, opts, tr }) => ({
+    const before = plan.map(({ q, opts, tr, move }) => ({
       id: q.id,
       ...(tr ? { translation_mr: tr.before } : {}),
       ...(m.rows.find((x) => x.id === q.id)?.solution !== undefined ? { solution: q.solution } : {}),
+      ...(move.length ? { answer: move[0].label } : {}),
       text: q.text,
       context: q.context,
       image_url: q.image_url,
@@ -317,7 +323,7 @@ async function main() {
     }
     return path;
   };
-  for (const { r, q, text, context, opts, tr } of plan) {
+  for (const { r, q, text, context, opts, tr, move } of plan) {
     const textChanged = text !== q.text;
     const contextChanged = context !== q.context;
     console.log(`\n[${q.question_number ?? "?"}] ${r.id}  figure=${r.clearFigure ? "CLEARED" : r.figure ?? "none"}${q.image_url ? "  (image already set)" : ""}`);
@@ -327,6 +333,7 @@ async function main() {
     for (const { o, key, text: ot } of opts) {
       console.log(`  option ${o.label}: figure=${key ?? "-"}${o.image_url ? " (image already set)" : ""}${ot !== o.text ? `  text -> ${JSON.stringify(ot.slice(0, 60))}` : ""}`);
     }
+    if (move.length) console.log(`  ANSWER: ${move[0].label} -> ${move[1].label}`);
     if (tr && tr.after !== tr.before) console.log(`  mr text: ${tr.before.replace(/\s+/g, " ").slice(0, 100)}\n       -> ${tr.after.replace(/\s+/g, " ").slice(0, 100)}`);
     if (!apply) continue;
 
@@ -343,6 +350,13 @@ async function main() {
       if (Object.keys(oPatch).length === 0) continue;
       const { error: e2 } = await db.from("options").update(oPatch).eq("id", o.id);
       if (e2) throw new Error(`${r.id} option ${o.label}: ${e2.message}`);
+    }
+    if (move.length) {
+      // One statement, so the question is never left with no answer or two.
+      const rows = move.map((o) => ({ id: o.id, question_id: o.question_id, label: o.label, text: r.optionText?.[o.label] ?? o.text, is_correct: o.is_correct }));
+      const { error: e4 } = await db.from("options").upsert(rows, { onConflict: "id" });
+      if (e4) throw new Error(`${r.id} answer: ${e4.message}`);
+      console.log("  applied: answer");
     }
     const patch: Record<string, string | null> = {};
     // clearFigure with a figure REPLACES the stem picture (it held the options

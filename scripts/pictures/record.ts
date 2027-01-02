@@ -6,7 +6,8 @@
  *   npm run pictures:record                # report + what --apply would write
  *   npm run pictures:record -- --apply     # write it
  *
- * Only an "unknown" origin is ever filled, so a person's ruling stands. New
+ * Only an "unknown" origin, or a "copied" no person checked that a batch file says
+ * we drew, is ever filled, so a person's ruling stands. New
  * pictures are added by the database itself; run this after a redraw batch.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -20,12 +21,15 @@ const json = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const names = (dir: string, end: string) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(end)) : []);
 const bucketPath = (u: string) => u.replace(/^https?:\/\/[^/]+\/storage\/v1\/object\/public\/question-images\//, "");
 
+// A lane's blanket "copied" gives way to a batch file that says we drew it; a person's ruling never does.
+const FILL = "(p.origin = 'unknown' or (p.origin = 'copied' and x.origin = 'ours' and p.checked_by is null))";
+
 const USES = `
-  select private.picture_path(u.v) path, u.slot, q.id, e.name exam, q.question_kind kind, q.source_file source
+  select private.picture_path(u.v) path, u.slot, null::text "label", q.id, e.name exam, q.question_kind kind, q.source_file source
   from questions q join exams e on e.id = q.exam_id
   cross join lateral (values (q.image_url, 'question'), (q.solution_image_url, 'solution')) u(v, slot) where u.v is not null
   union all
-  select private.picture_path(o.image_url), 'option', q.id, e.name, q.question_kind, q.source_file
+  select private.picture_path(o.image_url), 'option', o.label::text, q.id, e.name, q.question_kind, q.source_file
   from options o join questions q on q.id = o.question_id join exams e on e.id = q.exam_id where o.image_url is not null`;
 
 async function main() {
@@ -59,14 +63,16 @@ async function main() {
     for (const [n, o] of links) if (!stored.has(o)) links.delete(n); // an earlier run deleted the file: nothing to link to
 
     console.log(`${uses.length} uses; batch files and lanes name the maker of ${verdicts.size} pictures; ${links.size} earlier versions to link.`);
+    const v = [...verdicts];
+    const { rows: [fill] } = await db.query(`select count(*) filter (where p.origin = 'unknown') u, count(*) filter (where p.origin = 'copied') c from question_pictures p join unnest($1::text[], $2::text[]) x(path, origin) on p.path = x.path where ${FILL}`, [v.map((e) => e[0]), v.map((e) => e[1].origin)]);
+    console.log(`to fill: ${fill.u} unknown, ${fill.c} marked copied that a batch file says we drew.`);
     if (apply) {
       await db.query("begin");
-      const v = [...verdicts];
       const a = await db.query(
-        `update question_pictures p set origin = x.origin, kind = coalesce(p.kind, x.kind), recipe = coalesce(p.recipe, nullif(x.recipe, '')),
+        `update question_pictures p set origin = x.origin, kind = coalesce(p.kind, x.kind), recipe = coalesce(case when p.origin = 'copied' then nullif(x.recipe, '') end, p.recipe, nullif(x.recipe, '')),
            complicated = p.complicated or x.complicated, drawn_with = coalesce(p.drawn_with, x.drawn_with),
            note = coalesce(p.note, x.differs)
-         from unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::boolean[], $6::text[], $7::text[]) x(path, origin, kind, recipe, complicated, drawn_with, differs) where p.path = x.path and p.origin = 'unknown'`,
+         from unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::boolean[], $6::text[], $7::text[]) x(path, origin, kind, recipe, complicated, drawn_with, differs) where p.path = x.path and ${FILL}`,
         [v.map((e) => e[0]), v.map((e) => e[1].origin), v.map((e) => e[1].kind ?? null), v.map((e) => e[1].recipe), v.map((e) => !!e[1].complicated), v.map((e) => e[1].drawnWith ?? null), v.map((e) => (e[1].differs ? `Differs from the print: ${e[1].differs}`.slice(0, 500) : null))],
       );
       const n = [...links.keys()], o = [...links.values()];
