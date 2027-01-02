@@ -7,7 +7,7 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { existsSync, readFileSync } from "node:fs";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { ORG_ID, figurePath } from "./config";
 import { apSitting } from "./lib";
 

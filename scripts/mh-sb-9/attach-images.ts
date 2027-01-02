@@ -18,7 +18,7 @@ import { readFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage, MAX_SIZE_BYTES } from "../../src/lib/storage/images";
+import { uploadImage, MAX_SIZE_BYTES } from "../lib/figures/upload";
 import { ORG_ID, EXAM_ID, OUT, DATA, requireChapter } from "./config";
 
 function loadEnv() {

@@ -35,6 +35,7 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { DATA, EXAM_ID, PAPERS, requirePaper, type Paper } from "./config";
 import { grammarFor } from "./lib";
+import { assertNoWatermark } from "../../lib/figures/upload";
 
 const BUCKET = "question-images";
 const PREFIX = "logic-12-pyq"; // every figure in this corpus is a Mathematical Logic circuit
@@ -225,6 +226,7 @@ async function main() {
   }
 
   for (const p of plan) {
+    await assertNoWatermark(p.file, p.key);
     const { error: upErr } = await client.storage
       .from(BUCKET)
       .upload(p.key, readFileSync(p.file), { contentType: "image/png", upsert: true });

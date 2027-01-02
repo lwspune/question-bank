@@ -21,7 +21,7 @@ import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { commitStaged } from "../../../src/lib/upload/commit";
-import { uploadImage } from "../../../src/lib/storage/images";
+import { uploadImage } from "../../lib/figures/upload";
 import { CREATED_BY, EXAM_NAME, ORG_ID } from "../config";
 import { CAMBRIDGE_YEARS, FIGURES, checkAllTwins, loadTwinFile } from "./check";
 import { buildTwinRow } from "./lib";

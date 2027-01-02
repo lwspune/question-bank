@@ -28,7 +28,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage, deleteImage } from "../../src/lib/storage/images";
+import { uploadImage, deleteImage } from "../lib/figures/upload";
 import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import { CHAPTERS, SOURCE_ROOT, EXAM_ID_CBSE_12 } from "../ncert/config";
 import { decideRecrop } from "./recrop";

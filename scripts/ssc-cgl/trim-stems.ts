@@ -20,7 +20,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { FIGURES, ORG_ID, SHIFTS, requireExamIdOf } from "./config";
 import { figureRow, rowHash } from "./liveFigures";
 import { keepKey, loadKeep, trimStemPng } from "./stemTrimImage";

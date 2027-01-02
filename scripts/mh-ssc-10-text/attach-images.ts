@@ -17,7 +17,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { cropFigures } from "../lib/figures/crop";
 import { ORG_ID, EXAM_ID, OUT, DATA, requireChapter } from "./config";
 

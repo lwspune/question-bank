@@ -16,6 +16,7 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { DATA, EXAM_ID, requirePaper } from "./config";
 import { grammarFor } from "./lib";
+import { assertNoWatermark } from "../../lib/figures/upload";
 
 const envLocal = join(process.cwd(), ".env.local");
 if (existsSync(envLocal)) require("dotenv").config({ path: envLocal, override: true });
@@ -52,6 +53,7 @@ async function main() {
   const key = `${PREFIX}/paper-${id}-${ref.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`;
   console.log(`${id} ${ref} -> row ${rowId}\n  was: ${row.image_url}\n  now: ${key}`);
   if (!apply) return console.log("DRY RUN: add --apply.");
+  await assertNoWatermark(join(DATA, "figures", file), ref);
   const { error: upErr } = await db.storage.from(BUCKET).upload(key, readFileSync(join(DATA, "figures", file)), { contentType: "image/png", upsert: false });
   if (upErr && !/exists/i.test(upErr.message)) throw new Error(`upload: ${upErr.message}`);
   const { error: uErr } = await db.from("questions").update({ image_url: key }).eq("id", rowId);

@@ -21,7 +21,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage, MAX_SIZE_BYTES } from "../../src/lib/storage/images";
+import { uploadImage, MAX_SIZE_BYTES } from "../lib/figures/upload";
 import { EXAM_ID, ORG_ID, OUT, dataPath, requirePaper } from "./config";
 
 function loadEnv() {

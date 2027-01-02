@@ -18,7 +18,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage } from "../../../src/lib/storage/images";
+import { uploadImage } from "../../lib/figures/upload";
 import { ORG_ID } from "../../jee/config";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });

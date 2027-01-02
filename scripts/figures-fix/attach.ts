@@ -20,7 +20,7 @@ import { readFileSync, existsSync, writeFileSync, mkdirSync, statSync } from "no
 import { spawnSync } from "node:child_process";
 import { join, dirname, extname } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage, MAX_SIZE_BYTES } from "../../src/lib/storage/images";
+import { uploadImage, MAX_SIZE_BYTES } from "../lib/figures/upload";
 import { literalNewlineFields } from "../../src/lib/upload/textGuard";
 import { cropFigures, type FigSpec } from "../lib/figures/crop";
 import { stripFigureDescriptions, removeExactlyOnce } from "../lib/figures/strip";

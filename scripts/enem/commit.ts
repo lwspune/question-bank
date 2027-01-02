@@ -25,7 +25,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { commitStaged } from "../../src/lib/upload/commit";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { CREATED_BY, EXAM_NAME, ORG_ID, PYQ_MONTH, YEARS } from "./config";
 import { buildRow, pyqNoteFor } from "./lib";
 import { checkPaper, figurePath, loadPaper } from "./check";

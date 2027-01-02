@@ -18,7 +18,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, isAbsolute } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { ORG_ID, EXAM_ID, DATA, requireChapter } from "./config";
 
 function loadEnv() {

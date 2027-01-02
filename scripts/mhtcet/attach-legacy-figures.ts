@@ -30,7 +30,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { uploadImage, type AllowedMime } from "../../src/lib/storage/images";
+import { uploadImage, type AllowedMime } from "../lib/figures/upload";
 
 type Label = "A" | "B" | "C" | "D";
 

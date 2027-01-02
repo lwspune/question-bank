@@ -24,7 +24,7 @@ import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { ORG_ID, EXAM_ID, OUT, DATA, requireWorksheet } from "./config";
 
 function loadEnv() {

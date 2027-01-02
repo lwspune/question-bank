@@ -22,7 +22,7 @@ import { createClient } from "@supabase/supabase-js";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { commitStaged } from "../../src/lib/upload/commit";
-import { uploadImage } from "../../src/lib/storage/images";
+import { uploadImage } from "../lib/figures/upload";
 import { CREATED_BY, EXAM_NAME, ORG_ID, VISIBILITY, figurePath, publishBlockFor } from "./config";
 import { buildRow, validatePaper } from "./lib";
 import { YEARS, loadPaper, mathErrors } from "./check";
