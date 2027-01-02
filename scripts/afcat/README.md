@@ -139,6 +139,9 @@ file only when it is the folder's only copy.
    steps 3-10 of the per-chapter loop.
 6. **Figures:** after the commit, `npx tsx scripts/afcat/attach-figures.ts
    <chapter> --apply` uploads each crop to `question-images` and sets `image_url`.
+   All 276 were redrawn as our own on 2027-01-02 (`scripts/figures-fix/manifest/afcat-pictures-1`
+   and `-2`). Running this again on a shipped chapter puts the copied crops back: re-run
+   `scripts/figures-fix/attach.ts` for both batches after it.
 
 The books' keys are good but not clean: across the chapters below, ~1 in 20
 needed a decision (wrong key, no option right, a stem that cannot give one

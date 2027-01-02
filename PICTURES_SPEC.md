@@ -33,7 +33,9 @@ apparatus, biology parts.
 1. Publishers and coaching: the rest of the Target Publications 2022 SSC papers,
    AFCAT book sets, Foundation worksheets.
    DONE 2027-01-02: SSC 2022 and 2020, and all of Foundation (371 pictures; 29 wrong answers
-   found while redrawing, `scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md`). Next: AFCAT.
+   found while redrawing, `scripts/figures-fix/FOUNDATION_ANSWERS_IN_DOUBT.md`), and all of AFCAT (276 questions,
+   255 drawings, every answer stands; kit, line-by-line overlay and agent brief in
+   `scripts/figures-fix/drawn/afc/`). Batch 1 is finished. Next: batch 2.
    Where a stored answer came from a description of the picture, solve the question again from
    the original: a manifest row's `answer` moves the key.
 2. NCERT and Balbharati crops.
