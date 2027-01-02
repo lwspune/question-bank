@@ -64,6 +64,7 @@ export async function homeStudy(db: SupabaseClient, userId: string, due: readonl
     const [name, names] = await Promise.all([loadChapterName(admin, last.chapterId), ideaNames(admin, idea ? [idea] : [])]);
     return { kind: "recall", chapter: name.chapter, idea: idea ? names[idea] : null };
   }
-  const [first] = await lessonChapters(due, examName);
-  return first ? { kind: "offer", ...first } : null;
+  // The same rule as /study: a chapter can have quick checks with none behind this student's own mistakes.
+  const first = await firstLesson(userId, due, await lessonChapters(due, examName), now);
+  return first ? { kind: "offer", ...first.chapter } : null;
 }

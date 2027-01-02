@@ -192,7 +192,7 @@ export const SURFACES = [
   // list = /me/basics, idea = one idea's page, with metadata.concept).
   "back_basics",
   // Study with V (2026-12-31, 0401, lib/study, experiment study-with-v): metadata.action (home_offer, home_carryOn,
-  // home_recall = the card on Home; plan or none = the plan page; end = the end screen) and metadata.chapterId.
+  // home_recall = the card on Home; plan or none = the plan page, none with why (lib/study/none); end = the end screen) and metadata.chapterId.
   // Starts and finishes are public.v_lessons rows, answers are the drill's and the quick checks' own.
   "study",
   // /welcome (2026-12-22), with metadata.view confirm | cold: which version of
