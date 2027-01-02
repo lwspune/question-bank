@@ -55,7 +55,9 @@ export function backLine(item: BackItem, today: string): string {
 }
 
 export type BackName = { name: string; chapterId: string; chapter: string; /** "NDA Mathematics" */ place: string };
-export type BackIdea = BackItem & { name: string };
+/** What the idea's link opens: its lesson's video, its Learn lesson, or our short note (./teach). */
+export type TeachKind = "watch" | "learn" | "read";
+export type BackIdea = BackItem & { name: string; teach?: TeachKind };
 export type BackChapter = { chapterId: string; chapter: string; place: string; ideas: BackIdea[] };
 
 /** By chapter, the chapter with the newest miss first. An idea no live check carries any more is left out. */

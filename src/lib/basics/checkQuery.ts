@@ -12,6 +12,8 @@ import { readInChunks } from "@/lib/supabase/readInChunks";
 import { backList, groupBack, type BackChapter, type BackName, type BackPick } from "./back";
 import { basicsNote, conceptLabel, declinedLately, pickThree, subtopicsOf, type OfferAnswer } from "./check";
 import type { Basic } from "./plan";
+import { teachFor, type Teach } from "./teach";
+import { loadLiveLessons } from "./teachQuery";
 import { KNOWN_DAYS, type CommonBasicRef } from "./query";
 
 export type TopicBasics = (chapterId: string, topics: string[]) => Promise<CommonBasicRef[]>;
@@ -119,7 +121,20 @@ export async function loadBackToBasics(db: SupabaseClient, userId: string): Prom
     at: r.created_at,
   }));
   const items = backList(picks);
-  return groupBack(items, await loadIdeaNames(db, items.map((i) => i.concept)));
+  const concepts = items.map((i) => i.concept);
+  const [names, teach] = await Promise.all([loadIdeaNames(db, concepts), loadTeach(db, concepts)]);
+  return groupBack(items, names).map((c) => ({ ...c, ideas: c.ideas.map((i) => ({ ...i, teach: teach.get(i.concept)?.kind ?? "read" })) }));
+}
+
+/** What teaches each idea now. A failed read falls back to the notes: the list must not go because a lesson could not be read. */
+async function loadTeach(db: SupabaseClient, concepts: readonly string[]): Promise<Map<string, Teach>> {
+  try {
+    const live = await loadLiveLessons(db, concepts);
+    return new Map(concepts.map((c) => [c, teachFor(c, live)]));
+  } catch (e) {
+    console.error("back to basics lessons failed", e instanceof Error ? e.message : e);
+    return new Map();
+  }
 }
 
 type CheckRow = {
@@ -149,14 +164,14 @@ const nameOf = (r: CheckRow): BackName => ({
   place: [r.chapters?.subjects?.exams?.name, r.chapters?.subjects?.name].filter(Boolean).join(" "),
 });
 
-async function loadIdeaNames(db: SupabaseClient, concepts: readonly string[]): Promise<Map<string, BackName>> {
+export async function loadIdeaNames(db: SupabaseClient, concepts: readonly string[]): Promise<Map<string, BackName>> {
   const out = new Map<string, BackName>();
   if (concepts.length === 0) return out;
   for (const r of await loadIdeaChecks(db, concepts)) if (!out.has(r.concept)) out.set(r.concept, nameOf(r));
   return out;
 }
 
-export type BackIdeaPage = BackName & { concept: string; /** Still to answer today; empty when all were. */ basics: Basic[]; answeredToday: boolean };
+export type BackIdeaPage = BackName & { concept: string; /** Still to answer today; empty when all were. */ basics: Basic[]; answeredToday: boolean; /** What to learn it from first. */ teach: Teach };
 
 /** One idea's page: its name, and up to three of its quick questions not yet answered today. Null for an unknown idea. */
 export async function loadBackIdea(
@@ -168,9 +183,10 @@ export async function loadBackIdea(
   const { chapter_id: chapterId } = checks[0];
   const ids = new Set(checks.map((c) => c.id));
   const refs = (await (input.topicBasics ?? ((c, t) => loadTopicBasics(db, c, t)))(chapterId, [input.concept.split("/")[0]])).filter((r) => ids.has(r.checkId));
-  const [hosts, today] = await Promise.all([
+  const [hosts, today, teach] = await Promise.all([
     loadFreshStepsMany(db, [...new Set(refs.map((r) => r.questionId))]),
     db.from("step_check_answers").select("check_id").eq("user_id", input.userId).eq("day", istDayKey(input.now)).in("check_id", [...ids]),
+    loadTeach(db, [input.concept]),
   ]);
   if (today.error) throw new Error(`back idea: ${today.error.message}`);
   const done = new Set(((today.data ?? []) as { check_id: string }[]).map((r) => r.check_id));
@@ -179,7 +195,7 @@ export async function loadBackIdea(
     const check = step < 0 ? null : r.set.steps[step].check;
     return check && !done.has(r.checkId) ? [{ ...check, checkId: r.checkId, questionId: r.questionId, step, behind: [] }] : [];
   });
-  return { ...nameOf(checks[0]), concept: input.concept, basics: basics.slice(0, 3), answeredToday: done.size > 0 };
+  return { ...nameOf(checks[0]), concept: input.concept, basics: basics.slice(0, 3), answeredToday: done.size > 0, teach: teach.get(input.concept) ?? { kind: "read" } };
 }
 
 /**

@@ -112,6 +112,7 @@
     "ebooks:build": "tsx --tsconfig scripts/books/tsconfig.render.json scripts/ebooks/build.ts",
     "books:smoke": "tsx scripts/books/smoke.ts",
     "learn:import": "tsx scripts/learn/import.ts",
+    "basics:match": "tsx --env-file=.env.local scripts/basics/match-sheet.ts",
     "learn:smoke": "tsx scripts/learn/smoke.ts",
     "learn:links": "tsx scripts/learn/links.ts",
     "video:work": "tsx scripts/video-computers/work.ts",
