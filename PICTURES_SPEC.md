@@ -36,6 +36,40 @@ apparatus, biology parts.
 3. Official exam papers. Reasoning puzzles last, and only where the crop is poor: one
    wrong line changes the answer.
 
+Every batch is checked pair by pair on a before/after sheet (`scripts/pictures/sheet.py`):
+green = matches the print, amber = differs, with the difference written beside it. The note
+comes from the figure's `differs` in the manifest (owner, 2027-01-02).
+
 One batch: settle `origin`, draw, compare each with its original at full size, send the
 owner a before/after sheet, apply through `scripts/figures-fix/attach.ts`
 (`clearFigure` + `figure`), then set kind, complicated, drawn_with, recipe and checked_by.
+
+## Picking up the complicated pictures (for another person or AI)
+The list is in the database, not in this file. Each row gives the question, the picture
+live now and the original it came from:
+
+```sql
+with recursive v as (
+  select p.path live, p.path, p.replaces from question_pictures p where p.complicated
+  union all select v.live, o.path, o.replaces from v join question_pictures o on o.path = v.replaces
+)
+select q.id, e.name exam, q.source_file, q.question_number, p.kind, p.note, p.recipe,
+       p.path live_now, v.path original, q.text, q.context, q.solution
+from question_pictures p
+join v on v.live = p.path and v.replaces is null
+join questions q on private.picture_path(q.image_url) = p.path
+join exams e on e.id = q.exam_id
+where p.complicated order by e.name, q.source_file, q.question_number;
+```
+
+A path opens at `<project url>/storage/v1/object/public/question-images/<path>`. The table
+needs the service role. Then, for each picture:
+
+1. Draw from the ORIGINAL, and read the question and answer: the new picture must still give
+   that answer, with every label, arrow and count right. Blank boxes stay blank.
+2. Put the PNG (under 1 MB) in `scripts/figures-fix/drawn/` and name it in a new manifest in
+   `scripts/figures-fix/manifest/`, with `kind`, `complicated`, `drawnWith` (the model) and
+   `differs`. Copy `pictures-batch-2.json`.
+3. Make the before/after sheet, get the owner's yes, then `attach.ts <batch> --apply` and
+   `npm run pictures:record -- --apply`. Never write `image_url` by hand, never delete a file.
+   The database links the new version to the one before by itself.

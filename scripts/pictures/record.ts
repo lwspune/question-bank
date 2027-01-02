@@ -63,9 +63,11 @@ async function main() {
       await db.query("begin");
       const v = [...verdicts];
       const a = await db.query(
-        `update question_pictures p set origin = x.origin, kind = coalesce(p.kind, x.kind), recipe = coalesce(p.recipe, nullif(x.recipe, ''))
-         from unnest($1::text[], $2::text[], $3::text[], $4::text[]) x(path, origin, kind, recipe) where p.path = x.path and p.origin = 'unknown'`,
-        [v.map((e) => e[0]), v.map((e) => e[1].origin), v.map((e) => e[1].kind ?? null), v.map((e) => e[1].recipe)],
+        `update question_pictures p set origin = x.origin, kind = coalesce(p.kind, x.kind), recipe = coalesce(p.recipe, nullif(x.recipe, '')),
+           complicated = p.complicated or x.complicated, drawn_with = coalesce(p.drawn_with, x.drawn_with),
+           note = coalesce(p.note, x.differs)
+         from unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::boolean[], $6::text[], $7::text[]) x(path, origin, kind, recipe, complicated, drawn_with, differs) where p.path = x.path and p.origin = 'unknown'`,
+        [v.map((e) => e[0]), v.map((e) => e[1].origin), v.map((e) => e[1].kind ?? null), v.map((e) => e[1].recipe), v.map((e) => !!e[1].complicated), v.map((e) => e[1].drawnWith ?? null), v.map((e) => (e[1].differs ? `Differs from the print: ${e[1].differs}`.slice(0, 500) : null))],
       );
       const n = [...links.keys()], o = [...links.values()];
       await db.query("insert into question_pictures (path, origin, source) select distinct on (x.o) x.o, 'copied', p.source from unnest($1::text[], $2::text[]) x(n, o) join question_pictures p on p.path = x.n on conflict (path) do nothing", [n, o]);
