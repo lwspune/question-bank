@@ -1,0 +1,32 @@
+import { describe, it, expect } from "vitest";
+import { classifyPicture, readFixManifest, readSolutionBatch, type Verdict, type PictureUse } from "../scripts/pictures/classify";
+
+const use = (p: Partial<PictureUse>): PictureUse => ({ questionId: "q1", exam: "NEET", slot: "question", kind: "pyq", source: "x.pdf", ...p });
+const none = { question: new Map<string, Verdict>(), solution: new Map<string, Verdict>() };
+
+describe("classifyPicture", () => {
+  it("knows a lane that only crops, and the Class 6 to 9 drawings", () => {
+    expect(classifyPicture(use({}), none)?.origin).toBe("copied");
+    expect(classifyPicture(use({ exam: "CBSE Class 7" }), none)?.origin).toBe("ours");
+  });
+  it("leaves a mixed lane unknown rather than guessing", () => {
+    expect(classifyPicture(use({ exam: "Homi Bhabha Class 9" }), none)).toBeNull();
+    expect(classifyPicture(use({ slot: "solution" }), none)).toBeNull();
+  });
+  it("lets a batch record outrank the lane", () => {
+    const question = new Map<string, Verdict>();
+    readFixManifest("b.json", { figures: { a: { file: "drawn/x.png" }, b: { page: 1, bbox: [] }, c: { file: "drawn/wm-rimc-2020-horse.png" }, d: { existing: "p.png" } }, rows: [{ id: "q1", figure: "a" }, { id: "q2", figure: "b" }, { id: "q3", figure: "c" }, { id: "q4", figure: "d" }, { id: "q5" }] }, question);
+    expect(classifyPicture(use({}), { ...none, question })?.origin).toBe("ours");
+    expect([...question].map(([k, v]) => [k, v.origin])).toEqual([["q1", "ours"], ["q2", "copied"], ["q3", "cleaned"]]);
+  });
+  it("reads a solution batch: a spec is ours with its kind, a page box is a copy", () => {
+    const solution = new Map<string, Verdict>();
+    readSolutionBatch("w.json", { figures: [{ ids: ["q1"], draw: { kind: "plot" } }, { ids: ["q2"] }] }, solution);
+    expect(solution.get("q1")).toMatchObject({ origin: "ours", kind: "plot" });
+    expect(solution.get("q2")?.origin).toBe("copied");
+  });
+  it("does not apply the stem's record to an option's picture", () => {
+    const question = new Map<string, Verdict>([["q1", { origin: "ours", recipe: "r" }]]);
+    expect(classifyPicture(use({ slot: "option" }), { ...none, question })?.origin).toBe("copied");
+  });
+});

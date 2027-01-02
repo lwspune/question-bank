@@ -38,6 +38,14 @@ describe("scripts that upload question pictures", () => {
   });
 });
 
+describe("replaced pictures are kept (owner, 2027-01-02)", () => {
+  it("no script and no edit deletes one", () => {
+    const edit = readFileSync(join(__dirname, "..", "src/lib/questions/applyEdit.ts"), "utf8");
+    expect(files.filter((f) => /deleteImage\(/.test(readFileSync(join(SCRIPTS, f), "utf8")))).toEqual([]);
+    expect(edit).not.toMatch(/deleteImage/);
+  });
+});
+
 describe("assertNoWatermark", () => {
   const picture = (mark: string) =>
     sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="white"/><path d="M20 100H280" stroke="black" stroke-width="2"/>${mark}</svg>`)).png().toBuffer();
