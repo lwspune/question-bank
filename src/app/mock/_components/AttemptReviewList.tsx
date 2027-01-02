@@ -18,6 +18,7 @@ import { altLangOf, altLangOfAny } from "@/lib/i18n/bilingual";
 import CancelledNotice from "@/components/question/CancelledNotice";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import RepeatLineView from "@/components/question/RepeatLineView";
+import ZoomableImage from "@/components/question/ZoomableImage";
 
 /**
  * The per-question review list for one attempt.
@@ -169,8 +170,7 @@ function ReviewCard({
       )}
       <BilingualStem q={item} field="text" className="mt-2 font-serif text-[15px] leading-relaxed [&_.katex]:max-w-full" />
       {item.imageUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={publicImageUrl(supabaseUrl, item.imageUrl)} alt="Question diagram" className="mt-3 max-h-60 w-auto rounded border" />
+        <div className="mt-3"><ZoomableImage src={publicImageUrl(supabaseUrl, item.imageUrl)} alt="Question diagram" className="max-h-60 w-auto rounded border" /></div>
       )}
 
       {written ? null : item.format === "numeric" ? (
@@ -272,8 +272,7 @@ function ReviewCard({
                 <>
                   <BilingualSolution q={item} />
                   {item.solutionImageUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={publicImageUrl(supabaseUrl, item.solutionImageUrl)} alt="Solution diagram" className="mt-3 max-h-60 w-auto rounded border" />
+                    <div className="mt-3"><ZoomableImage src={publicImageUrl(supabaseUrl, item.solutionImageUrl)} alt="Solution diagram" className="max-h-60 w-auto rounded border" /></div>
                   )}
                 </>
               }

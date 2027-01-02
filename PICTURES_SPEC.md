@@ -23,7 +23,10 @@ draw and crop: settle those by looking, never by guessing.
 
 ## Engine
 `scripts/solution-figures/draw.py` draws from a spec (plot, geometry, circuit, ray,
-structure, map, field and more) and can check its own numbers. Beside it: lane scripts
+structure, map, field and more) and can check its own numbers. Kind `reaction` (`chem.py`) draws
+bond-line structures and mechanisms and refuses one that does not match its SMILES;
+`halides.py` is the first chapter (MHT-CET Halogen Derivatives, 62 drawings on 108 solutions,
+live 2027-01-02). Beside it: lane scripts
 (Homi Bhabha, MHT-CET 2026, milschool, kseab, SSC charts) and
 `scripts/figures-fix/drawn/watermark-redraws.mjs` (icons, apparatus, biology in SVG).
 Next: one entry point over these, then new kinds: reasoning figures, mechanics,
