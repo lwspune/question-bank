@@ -190,4 +190,4 @@ export function parseBasicsSet(raw: unknown): Basic[] | null {
 
 /** What V is told while the switch is on (owner rule: V knows everything a student sees). */
 export const BASICS_CHECK_V_FACT =
-  'After "How did you get it?" the window may ask 3 free questions on the basics before explaining. Misses go to Back to basics on Home (/me/basics), with a lesson or note.';
+  'After "How did you get it?" the window may first ask 3 free basics questions. Misses go to Back to basics on Home (/me/basics), with lessons.';
