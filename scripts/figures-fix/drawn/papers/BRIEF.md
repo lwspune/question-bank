@@ -82,3 +82,8 @@ Added after slice 8: correct a plain misspelling in the book's labels (vaccum, A
 - Molecules: count atoms, bonds, charges, lone pairs and wedge/hash directions against the old picture,
   one structure at a time. A double bond in the wrong place is a wrong answer.
 - Option letters: if slot is `oA`, `oB`..., draw the option alone, with no letter unless printed.
+- **Slot `s` pictures teach the answer, so they must be RIGHT.** If the book's picture has a slip (i and r
+  swapped, a compass needle against its own label, two rays in the wrong order, a wrong sign), draw it
+  correctly and say so in `differs`. This goes for slot `s` only: a picture printed WITH the question
+  (`q`, `oA`...) is drawn exactly as printed, slips and all, with the slip in `note`.
+  If the picture and the stored solution disagree on a fact, still write `CHECK:`.
